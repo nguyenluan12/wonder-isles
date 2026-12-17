@@ -277,3 +277,14 @@ h1, h2, h3 { margin: 0.3em 0; line-height: 1.2; }
 
 /* Điều khiển bằng bàn phím: viền rõ ràng, không ảnh hưởng chạm. */
 button:focus-visible, input:focus-visible, select:focus-visible { outline: 4px solid #2563eb; outline-offset: 3px; }
+
+.counter { white-space: nowrap; }
+@media (max-width: 480px) {
+  .topbar-right { flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+  .icon-btn { width: 46px; height: 46px; font-size: 1.25rem; }
+  .counter { padding: 4px 10px; font-size: 1rem; }
+  .island { width: 116px; border-width: 4px; }
+  .island .asset-xl { font-size: 2.8rem; }
+  .island-name { font-size: 0.85rem; }
+  .decor { font-size: 1.8rem; }
+}

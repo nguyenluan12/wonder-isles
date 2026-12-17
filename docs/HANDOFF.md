@@ -32,7 +32,7 @@
 ## Ý tưởng tiếp theo không cần máy chủ (chọn theo thứ tự)
 1. Thêm nội dung: mỗi vùng hiện có khoảng 14–20 câu mỗi dải → nâng lên 30 để ít lặp. Thêm vùng Toán cho Mầm, ví dụ "Bãi Hình Khối" (hình học: nhận dạng hình, có thể dùng `sort-bins`).
 2. Xưởng câu hỏi: cho phép thêm hình (chọn từ theme pack), xuất/nhập bộ câu hỏi bằng file JSON để chia sẻ.
-3. Kiểm thử trên điện thoại (Playwright project `phone` 390×844) và chỉnh CSS.
+3. ~~Kiểm thử điện thoại~~ (đã có project `phone` 390×844 trong Playwright; CSS `@media (max-width: 480px)`).
 4. Bài Khám phá có hoạt cảnh (motion) cho bước `show`.
 
 ## Ghi chú kỹ thuật dễ vấp
