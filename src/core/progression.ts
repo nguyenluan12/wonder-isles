@@ -1,0 +1,25 @@
+import type { Region } from "../content/types";
+import type { Stars } from "./rewards";
+
+export type NodeResult = { completed: boolean; stars: Stars };
+export type NodeResults = Record<string, NodeResult>;
+
+export function isNodeUnlocked(region: Region, nodeId: string, nodes: NodeResults): boolean {
+  const idx = region.nodes.findIndex((n) => n.id === nodeId);
+  if (idx < 0) return false;
+  if (idx === 0) return true;
+  return nodes[region.nodes[idx - 1].id]?.completed === true;
+}
+
+export function isRegionConquered(region: Region, nodes: NodeResults): boolean {
+  const last = region.nodes[region.nodes.length - 1];
+  return nodes[last.id]?.completed === true;
+}
+
+export function mergeNodeResult(prev: NodeResult | undefined, stars: Stars): NodeResult {
+  return { completed: true, stars: Math.max(prev?.stars ?? 0, stars) as Stars };
+}
+
+export function totalStars(nodes: NodeResults): number {
+  return Object.values(nodes).reduce((sum, n) => sum + n.stars, 0);
+}
