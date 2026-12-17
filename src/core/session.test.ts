@@ -1,0 +1,149 @@
+import { describe, expect, it } from "vitest";
+import type { ItemSource } from "../content/types";
+import { answer, createSession, summarize, type SessionState } from "./session";
+import { NEW_SKILL } from "./skill";
+
+/** Nguồn giả: mỗi lần gọi trả về một câu mới với id duy nhất. */
+const source: ItemSource = (req) => ({
+  id: `${req.skillId}-d${req.difficulty}-n${req.excludeIds.size}`,
+  skillId: req.skillId,
+  tier: "choi",
+  difficulty: req.difficulty,
+  minigame: "number-input",
+  payload: { answer: 1 },
+  prompt: "?",
+  hints: ["a", "b", "c"],
+});
+
+const emptySource: ItemSource = () => null;
+
+const ok = { correct: true };
+const no = { correct: false };
+
+function play(state: SessionState, results: { correct: boolean; errorTag?: string }[]) {
+  return results.reduce((s, r) => answer(s, r, source), state);
+}
+
+const skills = { "math.add": NEW_SKILL, "math.sub": NEW_SKILL };
+
+describe("practice session", () => {
+  const start = () => createSession({ kind: "practice", skillIds: ["math.add", "math.sub"], skills }, source);
+
+  it("starts with a current item", () => {
+    const s = start();
+    expect(s.current).not.toBeNull();
+    expect(s.itemsUsed).toBe(1);
+    expect(s.done).toBe(false);
+  });
+
+  it("finishes after 6 items and awards 3 stars for a perfect run", () => {
+    const s = play(start(), Array(6).fill(ok));
+    expect(s.done).toBe(true);
+    const sum = summarize(s);
+    expect(sum).toMatchObject({ firstTryCorrect: 6, firstTryTotal: 6, ratio: 1, stars: 3, shells: 11 });
+  });
+
+  it("raises hint level on wrong answers up to 3 and stays on the same item", () => {
+    const s0 = start();
+    const s = play(s0, [no, no, no, no]);
+    expect(s.hintLevel).toBe(3);
+    expect(s.current?.id).toBe(s0.current?.id);
+    expect(s.firstTryTotal).toBe(1);
+    expect(s.firstTryCorrect).toBe(0);
+  });
+
+  it("advances and resets the hint after a correct answer following mistakes", () => {
+    const s = play(start(), [no, ok]);
+    expect(s.hintLevel).toBe(0);
+    expect(s.itemsUsed).toBe(2);
+    expect(s.firstTryCorrect).toBe(0);
+  });
+
+  it("alternates skills round-robin", () => {
+    let s = start();
+    const ids: string[] = [s.current!.skillId];
+    for (let i = 0; i < 3; i++) {
+      s = answer(s, ok, source);
+      ids.push(s.current!.skillId);
+    }
+    expect(ids).toEqual(["math.add", "math.sub", "math.add", "math.sub"]);
+  });
+
+  it("adapts difficulty within the session", () => {
+    let s = createSession({ kind: "practice", skillIds: ["math.add"], skills }, source);
+    s = play(s, [ok, ok, ok]);
+    expect(s.current?.difficulty).toBe(2);
+  });
+
+  it("collects error tags", () => {
+    const s = play(start(), [{ correct: false, errorTag: "add.forgot-carry" }, ok]);
+    expect(summarize(s).errorTags).toEqual(["add.forgot-carry"]);
+  });
+});
+
+describe("challenge session", () => {
+  const start = () =>
+    createSession({ kind: "challenge", skillIds: ["math.add", "math.sub"], skills }, source);
+
+  it("defeats the guardian after 6 first-try correct answers", () => {
+    let s = start();
+    expect(s.bossHp).toBe(6);
+    s = answer(s, ok, source);
+    expect(s.lastEvent).toBe("boss-hit");
+    expect(s.bossHp).toBe(5);
+    s = play(s, Array(5).fill(ok));
+    expect(s.done).toBe(true);
+    expect(summarize(s)).toMatchObject({ itemsUsed: 6, stars: 3 });
+  });
+
+  it("raises a shield on a wrong answer and does not hit after a hint", () => {
+    let s = answer(start(), no, source);
+    expect(s.lastEvent).toBe("boss-shield");
+    expect(s.bossHp).toBe(6);
+    s = answer(s, ok, source);
+    expect(s.bossHp).toBe(6);
+    expect(s.lastEvent).toBe("correct");
+  });
+
+  it("lets the child through after 14 items even if the guardian stands", () => {
+    const s = play(start(), Array(14).fill([no, ok]).flat());
+    expect(s.done).toBe(true);
+    expect(s.bossHp).toBe(6);
+    expect(summarize(s)).toMatchObject({ itemsUsed: 14, stars: 1 });
+  });
+});
+
+describe("patrol session", () => {
+  it("starts with the lowest-mastery skill", () => {
+    const s = createSession(
+      {
+        kind: "patrol",
+        skillIds: ["math.add", "math.sub"],
+        skills: { "math.add": { ...NEW_SKILL, mastery: 80 }, "math.sub": { ...NEW_SKILL, mastery: 10 } },
+      },
+      source,
+    );
+    expect(s.current?.skillId).toBe("math.sub");
+  });
+
+  it("finishes after 5 items, with no stars and no node bonus", () => {
+    let s = createSession({ kind: "patrol", skillIds: ["math.add"], skills }, source);
+    s = play(s, Array(5).fill(ok));
+    expect(s.done).toBe(true);
+    expect(summarize(s)).toMatchObject({ stars: 0, shells: 5, ratio: 1 });
+  });
+});
+
+describe("empty content", () => {
+  it("ends immediately with nothing awarded", () => {
+    const s = createSession({ kind: "practice", skillIds: ["math.add"], skills }, emptySource);
+    expect(s.done).toBe(true);
+    expect(s.current).toBeNull();
+    expect(summarize(s)).toMatchObject({ itemsUsed: 0, stars: 0, shells: 0 });
+  });
+
+  it("ignores answers once done", () => {
+    const s = createSession({ kind: "practice", skillIds: ["math.add"], skills }, emptySource);
+    expect(answer(s, ok, source)).toBe(s);
+  });
+});
