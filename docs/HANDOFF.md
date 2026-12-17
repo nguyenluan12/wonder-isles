@@ -10,6 +10,10 @@ Chủ dự án cho Claude tự quyết git. Quy ước: `master` là nhánh chí
 - Thú đồng hành: `shell/components/CompanionArt.tsx` (SVG 3 loài × 3 giai đoạn, `mood`: idle/cheer/sad/think/talk/sleep, chớp mắt, thở) + `Companion.tsx` (phụ kiện theo vị trí head/eyes/neck, zzz, lấp lánh, bóng thoại động).
 - Bản đồ: `IslandArt.tsx` (đảo minh họa, hải đăng quét sáng khi chinh phục, sương mù trôi), `SeaBackground.tsx` (sóng, mây, thuyền, cá heo — CSS animation).
 - Hiệu ứng: `Burst.tsx` (pháo giấy bung/mưa), `CountUp.tsx`, `play/Guardian.tsx` (lơ lửng, trúng đòn chớp sáng + "−1", gục), chuyển cảnh vào màn (`AnimatedRoutes` trong `App.tsx`), hover nổi nút.
+- Nở trứng: `EggArt.tsx` (lắc → nứt theo đường zíc zắc → bật nắp), chuỗi pha trong `CreateProfileScreen` (`HATCH_MS`).
+- Màn vùng: lối đi uốn lượn SVG (`RegionScreen`, `nodePoint`), nút tròn "hòn đá", nút hiện tại phát vầng sáng + thú đứng cạnh.
+- Đáp án: đúng → xanh + dấu tick bật ra; sai → rung + chớp đỏ (`minigames/shared/ChoiceGrid.tsx`).
+- **Lưu ý test E2E:** đừng dùng animation `transform` lặp vô hạn trên phần tử cần bấm — Playwright chờ phần tử "đứng yên" mãi. Dùng `box-shadow`/màu cho hiệu ứng lặp.
 - Xem nhanh: `npm run dev` → `#/dev/gallery` (chỉ có ở dev).
 - Mọi hoạt ảnh tôn trọng `prefers-reduced-motion` (`useReducedMotion` / media query).
 

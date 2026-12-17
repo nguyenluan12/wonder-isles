@@ -1,4 +1,6 @@
+import { motion } from "motion/react";
 import { useState } from "react";
+import { Asset } from "../../shell/components/Asset";
 import type { Choice } from "../../content/types";
 import type { AnswerResult, HintLevel } from "../types";
 import { CardContent } from "./Card";
@@ -36,17 +38,24 @@ export function ChoiceGrid({ choices, answerId, hintLevel, onAnswer }: Props) {
           const wrong = wrongIds.includes(c.id);
           const hint = hintLevel >= 3 && c.id === answerId;
           return (
-            <button
+            <motion.button
               type="button"
               key={c.id}
               data-choice
               data-hint={hint ? "true" : undefined}
-              className={`choice ${wrong ? "choice-wrong" : ""} ${hint ? "hint-glow" : ""}`}
+              className={`choice ${wrong ? "choice-wrong" : ""} ${hint ? "hint-glow" : ""} ${solved && c.id === answerId ? "choice-correct" : ""}`}
               disabled={wrong || solved}
+              animate={wrong ? { x: [0, -10, 10, -6, 6, 0] } : solved && c.id === answerId ? { scale: [1, 1.12, 1] } : {}}
+              transition={{ duration: 0.4 }}
               onClick={() => choose(c)}
             >
               <CardContent card={c} count={c.count} />
-            </button>
+              {solved && c.id === answerId && (
+                <motion.span className="choice-badge" initial={{ scale: 0, rotate: -45 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring" }}>
+                  <Asset k="ui-check" size="md" decorative />
+                </motion.span>
+              )}
+            </motion.button>
           );
         })}
     </div>

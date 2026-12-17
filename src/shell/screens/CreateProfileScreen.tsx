@@ -10,14 +10,16 @@ import { tierForAge } from "../../core/tier";
 import { generateMath } from "../../subjects/math/generator";
 import { PlacementQuiz } from "../play/PlacementQuiz";
 import { useGame } from "../../state/GameProvider";
+import { Burst } from "../components/Burst";
 import { Companion, SPECIES_NAMES } from "../components/Companion";
+import { EggArt, type EggPhase } from "../components/EggArt";
 import { TopBar } from "../components/TopBar";
 import { useAutoSpeak } from "../hooks";
 import { Asset } from "../components/Asset";
 
 const AGES = [4, 5, 6, 7, 8, 9, 10, 11];
-const EGG_COLORS: Record<CompanionSpecies, string> = { "rong-lua": "#fb7185", "cu-meo": "#fbbf24", "rua-bien": "#34d399" };
-export const HATCH_MS = 1800;
+const EGG_COLORS: Record<CompanionSpecies, string> = { "rong-lua": "#34d399", "cu-meo": "#f59e0b", "rua-bien": "#38bdf8" };
+export const HATCH_MS = 2200;
 
 type Step = "name" | "age" | "egg" | "hatch" | "placement";
 
@@ -31,13 +33,20 @@ export function CreateProfileScreen() {
   const [species, setSpecies] = useState<CompanionSpecies | null>(null);
   const [hatched, setHatched] = useState(false);
 
+  // Nở trứng: lắc → nứt → bật nắp → thú nhảy ra (tổng HATCH_MS).
+  const [hatchPhase, setHatchPhase] = useState<EggPhase>("wobble");
   useEffect(() => {
     if (step !== "hatch") return;
-    const id = setTimeout(() => {
-      setHatched(true);
-      playSfx("hatch");
-    }, HATCH_MS);
-    return () => clearTimeout(id);
+    setHatchPhase("wobble");
+    const timers = [
+      setTimeout(() => setHatchPhase("crack"), HATCH_MS * 0.45),
+      setTimeout(() => setHatchPhase("open"), HATCH_MS * 0.8),
+      setTimeout(() => {
+        setHatched(true);
+        playSfx("hatch");
+      }, HATCH_MS),
+    ];
+    return () => timers.forEach(clearTimeout);
   }, [step]);
 
   const greeting = species ? t("create.hatched", { name: name.trim(), species: SPECIES_NAMES[species] }) : "";
@@ -111,47 +120,49 @@ export function CreateProfileScreen() {
           <div className="stack">
             <h2>{t("create.eggTitle")}</h2>
             <div className="egg-grid">
-              {COMPANION_SPECIES.map((s) => (
-                <button
+              {COMPANION_SPECIES.map((s, i) => (
+                <motion.button
                   type="button"
                   key={s}
-                  className="egg"
-                  style={{ background: EGG_COLORS[s] }}
+                  className="egg-choice"
                   aria-label={SPECIES_NAMES[s]}
+                  initial={{ y: 40, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  transition={{ type: "spring", delay: i * 0.12 }}
+                  whileHover={{ y: -10, rotate: [0, -6, 6, 0] }}
+                  whileTap={{ scale: 0.92 }}
                   onClick={() => {
                     setSpecies(s);
                     setStep("hatch");
                   }}
                 >
-                  <Asset k="egg" size="xxl" decorative />
-                </button>
+                  <EggArt color={EGG_COLORS[s]} />
+                </motion.button>
               ))}
             </div>
           </div>
         )}
 
         {step === "hatch" && species && (
-          <div className="stack">
+          <div className="stack hatch-stage">
             {!hatched ? (
               <>
-                <motion.div
-                  className="egg egg-big"
-                  style={{ background: EGG_COLORS[species] }}
-                  animate={{ rotate: [0, -12, 12, -12, 12, 0] }}
-                  transition={{ duration: 0.8, repeat: Infinity }}
-                >
-                  <Asset k="egg" size="xxl" decorative />
-                </motion.div>
+                <div className="egg-big">
+                  <EggArt color={EGG_COLORS[species]} phase={hatchPhase} />
+                </div>
                 <h2>{t("create.hatching")}</h2>
               </>
             ) : (
               <>
-                <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring" }}>
-                  <Companion species={species} stage={1} size="lg" message={greeting} />
+                <Burst trigger="hatch" count={30} spread={180} />
+                <motion.div initial={{ scale: 0, y: 40 }} animate={{ scale: 1, y: 0 }} transition={{ type: "spring", stiffness: 260, damping: 12 }}>
+                  <Companion species={species} stage={1} size="lg" mood="cheer" message={greeting} />
                 </motion.div>
-                <button type="button" className="btn btn-primary" onClick={() => setStep("placement")}>
-                  {t("create.start")} <Asset k="ui-rocket" size="md" decorative />
-                </button>
+                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }}>
+                  <button type="button" className="btn btn-primary" onClick={() => setStep("placement")}>
+                    {t("create.start")} <Asset k="ui-rocket" size="md" decorative />
+                  </button>
+                </motion.div>
               </>
             )}
           </div>

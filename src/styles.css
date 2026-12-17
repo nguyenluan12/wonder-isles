@@ -71,6 +71,10 @@ h1, h2, h3 { margin: 0.3em 0; line-height: 1.2; }
 .age-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; width: 100%; }
 .btn-age { padding: 8px; }
 .egg-grid { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
+.egg-choice { width: 120px; height: 130px; border: none; background: none; padding: 0; }
+.egg-art { width: 100%; height: 100%; overflow: visible; }
+.egg-big { width: 180px; height: 195px; }
+.hatch-stage { position: relative; }
 .egg { width: 110px; height: 140px; border-radius: 50% 50% 46% 46% / 60% 60% 40% 40%; border: 5px solid white; font-size: 3.4rem; box-shadow: 0 8px 0 #0002; display: flex; align-items: center; justify-content: center; }
 .egg-big { width: 150px; height: 190px; font-size: 4.6rem; }
 
@@ -134,9 +138,19 @@ h1, h2, h3 { margin: 0.3em 0; line-height: 1.2; }
 .fog-banner { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: #e2e8f0; border-radius: var(--radius); padding: 12px 16px; }
 .fog-banner p { margin: 0; }
 .lit-banner { text-align: center; font-weight: 800; font-size: 1.2rem; margin: 0; }
-.node-path { list-style: none; padding: 0; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; width: 100%; max-width: 420px; }
-.node-path li:nth-child(even) { align-self: flex-end; }
-.node-path li:nth-child(odd) { align-self: flex-start; }
+.trail { position: relative; width: 100%; max-width: 520px; margin: 0 auto; }
+.trail-path { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.trail-path path { fill: none; stroke-width: 10; stroke-linecap: round; }
+.trail-walked { stroke: color-mix(in srgb, var(--island) 80%, white); }
+.trail-locked { stroke: #cbd5e1; stroke-dasharray: 2 18; }
+.node-path { list-style: none; padding: 0; margin: 0; }
+.node-path li { position: absolute; translate: -50% -50%; }
+.node-current { animation: glow-ring 1.6s ease-in-out infinite; }
+@keyframes glow-ring {
+  0%, 100% { box-shadow: 0 0 0 4px #facc1580, 0 6px 0 color-mix(in srgb, var(--island) 70%, black); }
+  50% { box-shadow: 0 0 0 14px #facc1540, 0 6px 0 color-mix(in srgb, var(--island) 70%, black); }
+}
+.trail-companion { position: absolute; right: -56px; top: -18px; pointer-events: none; }
 .node { display: flex; flex-direction: column; align-items: center; width: 170px; padding: 14px; border: none; border-radius: var(--radius); background: var(--card); box-shadow: 0 6px 0 color-mix(in srgb, var(--island) 70%, black); }
 .node:disabled { opacity: 0.55; box-shadow: 0 6px 0 #0002; }
 .node-done { outline: 4px solid var(--good); }
@@ -174,7 +188,11 @@ h1, h2, h3 { margin: 0.3em 0; line-height: 1.2; }
 .choice, .card { min-width: 120px; min-height: 96px; padding: 10px 16px; border: 4px solid transparent; border-radius: var(--radius); background: var(--card); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; box-shadow: 0 6px 0 #0002; }
 .choice:active:not(:disabled), .card:active:not(:disabled) { transform: translateY(3px); }
 .choice:disabled, .card:disabled { opacity: 0.4; }
-.choice-wrong { opacity: 0.35; text-decoration: line-through; }
+.choice-wrong { opacity: 0.35; text-decoration: line-through; animation: wrong-flash 0.5s; }
+@keyframes wrong-flash { 0% { background: #fecaca; border-color: var(--bad); } 100% { background: var(--card); } }
+.choice { position: relative; }
+.choice-correct { border-color: var(--good) !important; background: #dcfce7 !important; opacity: 1 !important; }
+.choice-badge { position: absolute; top: -12px; right: -12px; }
 .card-assets { display: flex; flex-wrap: wrap; justify-content: center; max-width: 150px; gap: 2px; }
 .card-text { font-size: 1.5rem; font-weight: 800; }
 .hint-glow { border-color: var(--glow); box-shadow: 0 0 0 6px #facc1566, 0 6px 0 #0002; animation: pulse 1s ease-in-out infinite; }
@@ -354,3 +372,12 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 4px s
 .sync-state { font-weight: 800; }
 .sync-error { color: var(--bad); }
 .sync-offline { color: #b45309; }
+
+/* Nút trên lối đi: hòn đá tròn */
+.trail .node { width: 118px; height: 118px; padding: 8px; border-radius: 50%; gap: 0; justify-content: center; border: 4px solid #fff; }
+.trail .node:disabled { opacity: 1; background: #e2e8f0; filter: grayscale(0.5); border-color: #f1f5f9; }
+.trail .node-title { font-size: 0.85rem; line-height: 1.1; }
+.trail .node-icon .asset-lg { font-size: 2.2rem; }
+.trail .node-stars .asset { font-size: 0.95rem; }
+.trail .node-challenge { width: 136px; height: 136px; background: color-mix(in srgb, var(--island) 30%, white); }
+.trail .node-done { outline: none; border-color: var(--good); }
