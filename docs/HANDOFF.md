@@ -60,6 +60,7 @@ Spec: `docs/superpowers/specs/2026-12-18-hoat-hinh-duolingo.md` (bảng lấy/kh
 Toán: Rừng Cộng Trừ, Bãi Hình Khối (Mầm/Chồi), Núi Nhân Chia (Chồi/Tán), tất cả do bộ sinh câu hỏi tạo. Anh: Chợ Cảng (`en.*`), Vườn Thú (`en2.*`), Nhà Của Em (`en3.*`). Lý: Hồ Chìm Nổi (`ph.*`), Thung Lũng Nam Châm (`ph2.*`), Xưởng Ánh Sáng (`ph3.*`). Cộng thêm Đảo Của Em tự soạn. Mỗi vùng Anh/Lý có khoảng 14–20 câu mỗi dải.
 
 ## Việc tiếp theo (theo thứ tự)
+- **Kịch bản "Ngôi Nhà Trên Đảo"** (phần thưởng/mua sắm/khu nhà nhiều phòng, xe, vườn, sau này nhiều người chơi): `docs/superpowers/specs/2026-12-18-ngoi-nha-tren-dao.md` — đã đánh giá hiện trạng và chia 5 giai đoạn. Chờ chủ dự án duyệt rồi làm Giai đoạn 1 (sổ cái vỏ sò + sửa chơi-lại-để-cày là phần nền, làm trước).
 0. **Tiếp đợt hoạt hình/Duolingo:** vẽ Hộ Vệ thành nhân vật SVG có hoạt ảnh (đang là emoji), "Ôn lại câu sai" cuối bài luyện tập (cần sửa `core/session` — luật đang khóa bằng test, làm cẩn thận), thú phản ứng ở màn đảo/bản đồ (chạy tới đảo), hoạt cảnh kể chuyện ngắn mở đầu mỗi vùng.
 1. **Chạy test tích hợp Supabase** khi chủ dự án đã tạo tài khoản phụ huynh thử (hướng dẫn ở `docs/next/supabase-sync.md`). Nếu đăng ký báo lỗi email/redirect thì nhắc chủ dự án chỉnh Site URL.
 2. **Nội dung:** đưa Vườn Thú, Nhà Của Em, Thung Lũng Nam Châm, Xưởng Ánh Sáng lên ~30 câu mỗi dải (Chợ Cảng và Hồ Chìm Nổi đã đạt).
