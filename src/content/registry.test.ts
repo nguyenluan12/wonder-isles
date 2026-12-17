@@ -1,0 +1,84 @@
+import { describe, expect, it } from "vitest";
+import { findRegion, SUBJECTS } from "./registry";
+import { IslandSchema, RegionSchema, SkillSchema } from "./schema";
+import type { Difficulty, SubjectModule } from "./types";
+import { validateItem, validateLesson } from "./validate";
+
+const DIFFICULTIES: Difficulty[] = [1, 2, 3, 4, 5];
+
+describe.each(SUBJECTS.map((s) => [s.id, s] as [string, SubjectModule]))("subject %s", (_id, subject) => {
+  const skillIds = new Set(subject.skills.map((s) => s.id));
+
+  it("has a valid island", () => {
+    expect(IslandSchema.safeParse(subject.island).success).toBe(true);
+  });
+
+  it("has valid skills", () => {
+    for (const skill of subject.skills) expect(SkillSchema.safeParse(skill).success).toBe(true);
+  });
+
+  it("has valid regions on its own island that use known skills", () => {
+    for (const region of subject.regions) {
+      expect(RegionSchema.safeParse(region).success).toBe(true);
+      expect(region.islandId).toBe(subject.island.id);
+      for (const s of region.skills) expect(skillIds).toContain(s);
+    }
+  });
+
+  it("starts every region with a lesson and ends it with a challenge", () => {
+    for (const region of subject.regions) {
+      expect(region.nodes[0].kind).toBe("lesson");
+      expect(region.nodes[region.nodes.length - 1].kind).toBe("challenge");
+    }
+  });
+
+  it("has only valid bank items that use known skills", () => {
+    for (const item of subject.items ?? []) {
+      const r = validateItem(item);
+      expect(r.ok, r.ok ? "" : r.error).toBe(true);
+      expect(skillIds).toContain(item.skillId);
+    }
+  });
+
+  it("has only valid lessons for known regions", () => {
+    const regionIds = new Set(subject.regions.map((r) => r.id));
+    for (const lesson of subject.lessons) {
+      const r = validateLesson(lesson);
+      expect(r.ok, r.ok ? "" : r.error).toBe(true);
+      expect(regionIds).toContain(lesson.regionId);
+    }
+  });
+
+  it("generates valid items for every skill, tier and difficulty", () => {
+    if (!subject.generate) return;
+    for (const skill of subject.skills) {
+      for (const tier of skill.tiers) {
+        for (const difficulty of DIFFICULTIES) {
+          const items = subject.generate({ skillId: skill.id, tier, difficulty, count: 20, seed: 1 });
+          for (const item of items) {
+            const r = validateItem(item);
+            expect(r.ok, r.ok ? "" : r.error).toBe(true);
+          }
+        }
+      }
+    }
+  });
+});
+
+describe("registry", () => {
+  it("has globally unique skill, region and node ids", () => {
+    const skills = SUBJECTS.flatMap((s) => s.skills.map((k) => k.id));
+    const regions = SUBJECTS.flatMap((s) => s.regions.map((r) => r.id));
+    const nodes = SUBJECTS.flatMap((s) => s.regions.flatMap((r) => r.nodes.map((n) => n.id)));
+    expect(new Set(skills).size).toBe(skills.length);
+    expect(new Set(regions).size).toBe(regions.length);
+    expect(new Set(nodes).size).toBe(nodes.length);
+  });
+
+  it("finds a region with its subject", () => {
+    const found = findRegion("rung-cong-tru");
+    expect(found?.subject.id).toBe("math");
+    expect(found?.region.name).toBe("Rừng Cộng Trừ");
+    expect(findRegion("nope")).toBeNull();
+  });
+});
