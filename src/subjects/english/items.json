@@ -10308,5 +10308,203 @@
       ],
       "answerId": "watermelon"
     }
+  },
+  {
+    "id": "en.choi.101",
+    "skillId": "en.numbers",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe số tiếng Anh và chọn số đúng!",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Số có đuôi 'teen' là từ 13 đến 19.",
+      "'three' là số 3; 'thirteen' có đuôi 'teen' là 13."
+    ],
+    "payload": {
+      "say": "three",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "n13",
+          "text": "13"
+        },
+        {
+          "id": "n8",
+          "text": "8"
+        },
+        {
+          "id": "n3",
+          "text": "3"
+        }
+      ],
+      "answerId": "n3"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.choi.102",
+    "skillId": "en.numbers",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "listen-choose",
+    "prompt": "Nghe số tiếng Anh và chọn số đúng!",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Số có đuôi 'teen' là từ 13 đến 19.",
+      "'thirteen' có đuôi 'teen' nên là số 13."
+    ],
+    "payload": {
+      "say": "thirteen",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "n30",
+          "text": "30"
+        },
+        {
+          "id": "n13",
+          "text": "13"
+        },
+        {
+          "id": "n3",
+          "text": "3"
+        }
+      ],
+      "answerId": "n13"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.choi.103",
+    "skillId": "en.numbers",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "listen-choose",
+    "prompt": "Nghe số tiếng Anh và chọn số đúng!",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Số có đuôi 'teen' là từ 13 đến 19.",
+      "'seventeen' = seven (7) + teen → 17."
+    ],
+    "payload": {
+      "say": "seventeen",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "n17",
+          "text": "17"
+        },
+        {
+          "id": "n7",
+          "text": "7"
+        },
+        {
+          "id": "n11",
+          "text": "11"
+        }
+      ],
+      "answerId": "n17"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.choi.104",
+    "skillId": "en.numbers",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "listen-choose",
+    "prompt": "Nghe số tiếng Anh và chọn số đúng!",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Số có đuôi 'teen' là từ 13 đến 19.",
+      "'eighteen' = eight (8) + teen → 18."
+    ],
+    "payload": {
+      "say": "eighteen",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "n8",
+          "text": "8"
+        },
+        {
+          "id": "n80",
+          "text": "80"
+        },
+        {
+          "id": "n18",
+          "text": "18"
+        }
+      ],
+      "answerId": "n18"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.choi.105",
+    "skillId": "en.numbers",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "listen-choose",
+    "prompt": "Nghe số tiếng Anh và chọn số đúng!",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Số có đuôi 'teen' là từ 13 đến 19.",
+      "'nineteen' = nine (9) + teen → 19."
+    ],
+    "payload": {
+      "say": "nineteen",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "n10",
+          "text": "10"
+        },
+        {
+          "id": "n19",
+          "text": "19"
+        },
+        {
+          "id": "n9",
+          "text": "9"
+        }
+      ],
+      "answerId": "n19"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.choi.106",
+    "skillId": "en.numbers",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe số tiếng Anh và chọn số đúng!",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Số có đuôi 'teen' là từ 13 đến 19.",
+      "'ten' là số 10."
+    ],
+    "payload": {
+      "say": "ten",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "n10",
+          "text": "10"
+        },
+        {
+          "id": "n2",
+          "text": "2"
+        },
+        {
+          "id": "n20",
+          "text": "20"
+        }
+      ],
+      "answerId": "n10"
+    },
+    "promptLang": "vi-VN"
   }
 ]

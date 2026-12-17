@@ -11642,5 +11642,353 @@
       ],
       "answerId": "dung"
     }
+  },
+  {
+    "id": "ph.choi.101",
+    "skillId": "phys.materials",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Đồng xu làm bằng gì?",
+    "hints": [
+      "Hãy nghĩ: vật này cứng hay mềm, trong suốt hay không?",
+      "Đồng xu cứng, sáng bóng, cầm thấy lạnh.",
+      "Đồng xu làm bằng kim loại."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "coin",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "mat-wood",
+          "asset": "mat-wood",
+          "text": "Gỗ"
+        },
+        {
+          "id": "mat-plastic",
+          "asset": "mat-plastic",
+          "text": "Nhựa"
+        },
+        {
+          "id": "mat-metal",
+          "asset": "mat-metal",
+          "text": "Kim loại"
+        }
+      ],
+      "answerId": "mat-metal"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.choi.102",
+    "skillId": "phys.materials",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Cái đinh làm bằng gì?",
+    "hints": [
+      "Hãy nghĩ: vật này cứng hay mềm, trong suốt hay không?",
+      "Đinh phải thật cứng để đóng vào gỗ.",
+      "Cái đinh làm bằng kim loại."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "nail",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "mat-plastic",
+          "asset": "mat-plastic",
+          "text": "Nhựa"
+        },
+        {
+          "id": "mat-metal",
+          "asset": "mat-metal",
+          "text": "Kim loại"
+        },
+        {
+          "id": "mat-glass",
+          "asset": "mat-glass",
+          "text": "Thủy tinh"
+        }
+      ],
+      "answerId": "mat-metal"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.choi.103",
+    "skillId": "phys.materials",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Tấm gương soi làm bằng gì?",
+    "hints": [
+      "Hãy nghĩ: vật này cứng hay mềm, trong suốt hay không?",
+      "Gương phẳng, nhẵn, soi thấy mặt mình.",
+      "Tấm gương làm bằng thủy tinh."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "mirror",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "mat-glass",
+          "asset": "mat-glass",
+          "text": "Thủy tinh"
+        },
+        {
+          "id": "mat-wood",
+          "asset": "mat-wood",
+          "text": "Gỗ"
+        },
+        {
+          "id": "mat-stone",
+          "asset": "mat-stone",
+          "text": "Đá"
+        }
+      ],
+      "answerId": "mat-glass"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.choi.104",
+    "skillId": "phys.materials",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Ô kính cửa sổ làm bằng gì?",
+    "hints": [
+      "Hãy nghĩ: vật này cứng hay mềm, trong suốt hay không?",
+      "Nhìn xuyên qua được — vật liệu nào trong suốt?",
+      "Ô kính cửa sổ làm bằng thủy tinh."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "obj-window",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "mat-wood",
+          "asset": "mat-wood",
+          "text": "Gỗ"
+        },
+        {
+          "id": "mat-stone",
+          "asset": "mat-stone",
+          "text": "Đá"
+        },
+        {
+          "id": "mat-glass",
+          "asset": "mat-glass",
+          "text": "Thủy tinh"
+        }
+      ],
+      "answerId": "mat-glass"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.choi.105",
+    "skillId": "phys.materials",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Ngọn núi được tạo nên chủ yếu từ gì?",
+    "hints": [
+      "Hãy nghĩ: vật này cứng hay mềm, trong suốt hay không?",
+      "Núi rất to, rất cứng, có từ rất lâu rồi.",
+      "Ngọn núi được tạo nên chủ yếu từ đá."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "obj-mountain",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "mat-glass",
+          "asset": "mat-glass",
+          "text": "Thủy tinh"
+        },
+        {
+          "id": "mat-stone",
+          "asset": "mat-stone",
+          "text": "Đá"
+        },
+        {
+          "id": "mat-plastic",
+          "asset": "mat-plastic",
+          "text": "Nhựa"
+        }
+      ],
+      "answerId": "mat-stone"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.choi.106",
+    "skillId": "phys.materials",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Cái nĩa ăn cơm ở nhà thường làm bằng gì?",
+    "hints": [
+      "Hãy nghĩ: vật này cứng hay mềm, trong suốt hay không?",
+      "Nĩa cứng, sáng bóng, rửa đi rửa lại không hỏng.",
+      "Cái nĩa thường làm bằng kim loại."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "fork",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "mat-metal",
+          "asset": "mat-metal",
+          "text": "Kim loại"
+        },
+        {
+          "id": "mat-stone",
+          "asset": "mat-stone",
+          "text": "Đá"
+        },
+        {
+          "id": "mat-glass",
+          "asset": "mat-glass",
+          "text": "Thủy tinh"
+        }
+      ],
+      "answerId": "mat-metal"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.choi.107",
+    "skillId": "phys.materials",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "drag-match",
+    "prompt": "Ghép mỗi đồ vật với vật liệu làm ra nó!",
+    "hints": [
+      "Chạm một đồ vật rồi chạm vật liệu của nó nhé!",
+      "Trong suốt là thủy tinh; sáng bóng, lạnh là kim loại.",
+      "Làm từng cặp một, bắt đầu từ đồ con biết chắc nhất."
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "asset": "coin"
+          },
+          "right": {
+            "asset": "mat-metal",
+            "text": "Kim loại"
+          }
+        },
+        {
+          "left": {
+            "asset": "mirror"
+          },
+          "right": {
+            "asset": "mat-glass",
+            "text": "Thủy tinh"
+          }
+        },
+        {
+          "left": {
+            "asset": "log"
+          },
+          "right": {
+            "asset": "mat-wood",
+            "text": "Gỗ"
+          }
+        },
+        {
+          "left": {
+            "asset": "obj-mountain"
+          },
+          "right": {
+            "asset": "mat-stone",
+            "text": "Đá"
+          }
+        }
+      ]
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.choi.108",
+    "skillId": "phys.materials",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "drag-match",
+    "prompt": "Ghép mỗi đồ vật với vật liệu làm ra nó!",
+    "hints": [
+      "Chạm một đồ vật rồi chạm vật liệu của nó nhé!",
+      "Trong suốt là thủy tinh; sáng bóng, lạnh là kim loại.",
+      "Làm từng cặp một, bắt đầu từ đồ con biết chắc nhất."
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "asset": "nail"
+          },
+          "right": {
+            "asset": "mat-metal",
+            "text": "Kim loại"
+          }
+        },
+        {
+          "left": {
+            "asset": "obj-window"
+          },
+          "right": {
+            "asset": "mat-glass",
+            "text": "Thủy tinh"
+          }
+        },
+        {
+          "left": {
+            "asset": "pencil"
+          },
+          "right": {
+            "asset": "mat-wood",
+            "text": "Gỗ"
+          }
+        },
+        {
+          "left": {
+            "asset": "stone"
+          },
+          "right": {
+            "asset": "mat-stone",
+            "text": "Đá"
+          }
+        }
+      ]
+    },
+    "promptLang": "vi-VN"
   }
 ]
