@@ -147,6 +147,20 @@ export function answer(state: SessionState, result: AnswerResult, source: ItemSo
   return draw(advanced, source);
 }
 
+/** Bỏ qua câu hiện tại (vd. plugin lỗi) — không tính điểm, không trừ máu Hộ Vệ. */
+export function skip(state: SessionState, source: ItemSource): SessionState {
+  if (state.done || !state.current) return state;
+  const advanced: SessionState = {
+    ...state,
+    current: null,
+    attemptedCurrent: false,
+    hintLevel: 0,
+    lastEvent: null,
+  };
+  if (advanced.itemsUsed >= maxItems(state.kind)) return { ...advanced, done: true };
+  return draw(advanced, source);
+}
+
 export function summarize(state: SessionState): SessionSummary {
   const played = state.itemsUsed > 0;
   let stars: Stars = 0;

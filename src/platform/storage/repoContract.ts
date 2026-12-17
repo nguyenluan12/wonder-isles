@@ -44,6 +44,7 @@ export function runRepoContract(name: string, makeRepo: () => ProgressRepo) {
         nodes: { "r.lesson": { completed: true, stars: 0 as const } },
         skills: { "math.add": { mastery: 20, difficulty: 2 as const, correctStreak: 1, wrongStreak: 0 } },
         regions: { r: { intervalDays: 2, nextReviewAt: 123 } },
+        errorTags: { "add.forgot-carry": 2 },
       };
       await repo.saveProgress(progress);
       progress.nodes["r.lesson"].completed = false;
@@ -51,6 +52,7 @@ export function runRepoContract(name: string, makeRepo: () => ProgressRepo) {
       expect(loaded.nodes["r.lesson"].completed).toBe(true);
       expect(loaded.skills["math.add"].mastery).toBe(20);
       expect(loaded.regions.r.intervalDays).toBe(2);
+      expect(loaded.errorTags).toEqual({ "add.forgot-carry": 2 });
     });
 
     it("accumulates playtime per profile and day", async () => {

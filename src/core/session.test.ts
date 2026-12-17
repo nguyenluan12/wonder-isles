@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { ItemSource } from "../content/types";
-import { answer, createSession, summarize, type SessionState } from "./session";
+import { answer, createSession, skip, summarize, type SessionState } from "./session";
 import { NEW_SKILL } from "./skill";
 
 /** Nguồn giả: mỗi lần gọi trả về một câu mới với id duy nhất. */
@@ -145,5 +145,28 @@ describe("empty content", () => {
   it("ignores answers once done", () => {
     const s = createSession({ kind: "practice", skillIds: ["math.add"], skills }, emptySource);
     expect(answer(s, ok, source)).toBe(s);
+  });
+});
+
+describe("skip", () => {
+  it("moves to the next item without scoring or hitting the guardian", () => {
+    const s0 = createSession({ kind: "challenge", skillIds: ["math.add"], skills }, source);
+    const s = skip(s0, source);
+    expect(s.current?.id).not.toBe(s0.current?.id);
+    expect(s.itemsUsed).toBe(2);
+    expect(s.firstTryTotal).toBe(0);
+    expect(s.bossHp).toBe(6);
+    expect(s.skills).toEqual(s0.skills);
+  });
+
+  it("resets the hint level", () => {
+    const s0 = createSession({ kind: "practice", skillIds: ["math.add"], skills }, source);
+    expect(skip(answer(s0, no, source), source).hintLevel).toBe(0);
+  });
+
+  it("ends the session when skipping the last item", () => {
+    let s = createSession({ kind: "patrol", skillIds: ["math.add"], skills }, source);
+    for (let i = 0; i < 5; i++) s = skip(s, source);
+    expect(s.done).toBe(true);
   });
 });

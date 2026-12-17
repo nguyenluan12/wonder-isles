@@ -62,7 +62,9 @@ export class DexieRepo implements ProgressRepo {
   }
 
   async getProgress(profileId: string) {
-    return (await this.db.progress.get(profileId)) ?? emptyProgress(profileId);
+    const row = await this.db.progress.get(profileId);
+    // Gộp với bản rỗng để dữ liệu cũ thiếu trường mới vẫn đủ trường.
+    return { ...emptyProgress(profileId), ...row };
   }
 
   async saveProgress(p: ProfileProgress) {

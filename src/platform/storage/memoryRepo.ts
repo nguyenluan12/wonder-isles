@@ -36,7 +36,7 @@ export class MemoryRepo implements ProgressRepo {
 
   async getProgress(profileId: string) {
     const p = this.progress.get(profileId);
-    return p ? clone(p) : emptyProgress(profileId);
+    return { ...emptyProgress(profileId), ...(p ? clone(p) : {}) };
   }
 
   async saveProgress(p: ProfileProgress) {

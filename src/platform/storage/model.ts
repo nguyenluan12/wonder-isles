@@ -22,6 +22,8 @@ export type ProfileProgress = {
   skills: Record<string, SkillProgress>;
   /** Trạng thái sương mù của các vùng đã chinh phục. */
   regions: Record<string, FogState>;
+  /** Số lần gặp mỗi kiểu lỗi, vd. { "add.forgot-carry": 3 }. */
+  errorTags: Record<string, number>;
 };
 
 export type ProfileSettings = { dailyLimitMinutes: number | null };
@@ -29,7 +31,7 @@ export type ProfileSettings = { dailyLimitMinutes: number | null };
 export const DEFAULT_SETTINGS: ProfileSettings = { dailyLimitMinutes: null };
 
 export function emptyProgress(profileId: string): ProfileProgress {
-  return { profileId, nodes: {}, skills: {}, regions: {} };
+  return { profileId, nodes: {}, skills: {}, regions: {}, errorTags: {} };
 }
 
 /** Lớp lưu trữ. Mốc B sẽ có thêm bản đồng bộ server với cùng interface. */
