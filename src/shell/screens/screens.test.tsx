@@ -398,6 +398,17 @@ describe("home", () => {
     expect(await screen.findByText("Hôm nay chơi đủ rồi!")).toBeInTheDocument();
   });
 
+  it("rests the home island (not the islands) when the parent's home-time limit is used", async () => {
+    await renderApp("#/home/living", async (s) => {
+      await withChild()(s);
+      await s.getState().saveSettings(s.getState().profile!.id, { dailyLimitMinutes: null, homeLimitMinutes: 10 });
+      await s.getState().addPlaytime(600, "home");
+    });
+    expect(await screen.findByText("Khu nhà nghỉ ngơi rồi!")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Ra các đảo" }));
+    expect(await screen.findByText("Đảo Số Học")).toBeInTheDocument();
+  });
+
   it("lets the companion sleep in the bed the child bought", async () => {
     await renderApp("#/home", async (s) => {
       await withChild()(s);
@@ -451,6 +462,8 @@ describe("parent corner", () => {
     expect(screen.getByText(/Nhà: Lều nhỏ/)).toBeInTheDocument();
     expect(screen.getByText(/Biệt danh: Rồng Lửa /)).toBeInTheDocument();
     expect(screen.getByText(/Trong 7 ngày: khoảng 2 phút học .*, 1 phút trang trí khu nhà/)).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText(/Thời gian ở khu nhà mỗi ngày/), { target: { value: "15" } });
+    await waitFor(() => expect(screen.getByLabelText(/Thời gian ở khu nhà mỗi ngày/)).toHaveValue("15"));
     const shopMath = screen.getByRole("checkbox", { name: /mua xong còn bao nhiêu vỏ/ });
     expect(shopMath).toBeChecked();
     fireEvent.click(shopMath);

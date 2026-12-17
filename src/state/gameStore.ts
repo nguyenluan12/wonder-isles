@@ -60,6 +60,8 @@ export type GameState = {
   settings: ProfileSettings;
   /** Số giây đã chơi hôm nay của hồ sơ đang chọn. */
   playedToday: number;
+  /** Số giây ở khu nhà hôm nay (đã nằm trong `playedToday`). */
+  homeToday: number;
   /** Bộ câu hỏi tự soạn (Đảo Của Em). */
   customQuestions: CustomQuestion[];
   /** Trạng thái tài khoản phụ huynh + đồng bộ. */
@@ -123,6 +125,11 @@ export type HomeBuyError = "not-enough-shells" | "unknown";
 
 type Options = { persistent: boolean; now?: () => number; newId?: () => string };
 
+/** Hết thời gian ở khu nhà trong ngày (phụ huynh đặt) — các đảo học vẫn mở. */
+export function isHomeResting(s: Pick<GameState, "homeToday" | "settings">): boolean {
+  return isOverLimit(s.homeToday, s.settings.homeLimitMinutes ?? null);
+}
+
 export function isSleeping(s: Pick<GameState, "playedToday" | "settings">): boolean {
   return isOverLimit(s.playedToday, s.settings.dailyLimitMinutes);
 }
@@ -156,6 +163,7 @@ export function createGameStore(repo: ProgressRepo, opts: Options): GameStore {
       progress: null,
       settings: DEFAULT_SETTINGS,
       playedToday: 0,
+      homeToday: 0,
       customQuestions: [],
       sync: UNCONFIGURED.status(),
 
@@ -228,16 +236,18 @@ export function createGameStore(repo: ProgressRepo, opts: Options): GameStore {
       async selectProfile(id) {
         const profile = get().profiles.find((p) => p.id === id) ?? (await repo.listProfiles()).find((p) => p.id === id);
         if (!profile) return;
-        const [progress, settings, playedToday] = await Promise.all([
+        const today = dateKey(now());
+        const [progress, settings, playedToday, homeToday] = await Promise.all([
           repo.getProgress(id),
           repo.getSettings(id),
-          repo.getPlaytime(id, dateKey(now())),
+          repo.getPlaytime(id, today),
+          repo.getPlaytime(id, homeTimeKey(today)),
         ]);
-        set({ profile, progress, settings, playedToday });
+        set({ profile, progress, settings, playedToday, homeToday });
       },
 
       signOut() {
-        set({ profile: null, progress: null, settings: DEFAULT_SETTINGS, playedToday: 0 });
+        set({ profile: null, progress: null, settings: DEFAULT_SETTINGS, playedToday: 0, homeToday: 0 });
       },
 
       async completeLesson(nodeId) {
@@ -420,7 +430,7 @@ export function createGameStore(repo: ProgressRepo, opts: Options): GameStore {
         const date = dateKey(now());
         await repo.addPlaytime(profile.id, date, seconds);
         if (area === "home") await repo.addPlaytime(profile.id, homeTimeKey(date), seconds);
-        set((s) => ({ playedToday: s.playedToday + seconds }));
+        set((s) => ({ playedToday: s.playedToday + seconds, homeToday: s.homeToday + (area === "home" ? seconds : 0) }));
       },
 
       async getReport(profileId) {

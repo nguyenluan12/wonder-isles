@@ -55,6 +55,8 @@ export type ProfileSettings = {
   dailyLimitMinutes: number | null;
   /** "Tính giúp thú" khi mua đồ (mặc định bật; false = tắt). */
   shopMath?: boolean;
+  /** Số phút tối đa ở khu nhà mỗi ngày (nằm trong giới hạn ngày); null/không có = không giới hạn riêng. */
+  homeLimitMinutes?: number | null;
 };
 
 export const DEFAULT_SETTINGS: ProfileSettings = { dailyLimitMinutes: null };

@@ -4,7 +4,7 @@ import { HOUSE_LEVELS, inventory } from "../core/home";
 import { ACCESSORIES } from "../core/shop";
 import type { SessionSummary } from "../core/session";
 import { MemoryRepo } from "../platform/storage/memoryRepo";
-import { createGameStore, isSleeping } from "./gameStore";
+import { createGameStore, isHomeResting, isSleeping } from "./gameStore";
 
 const NOW = new Date(2026, 11, 17, 10, 0).getTime();
 
@@ -152,6 +152,20 @@ describe("gameStore", () => {
     await store.getState().addPlaytime(60);
     expect(isSleeping(store.getState())).toBe(true);
     expect(await repo.getPlaytime("p1", "2026-12-17")).toBe(60);
+  });
+
+  it("rests the home island once the parent's home-time limit is used, while learning stays open", async () => {
+    const store = make();
+    await store.getState().createProfile({ name: "Na", age: 5, species: "rong-lua" });
+    await store.getState().saveSettings("p1", { dailyLimitMinutes: null, homeLimitMinutes: 1 });
+    await store.getState().addPlaytime(60);
+    expect(isHomeResting(store.getState())).toBe(false);
+    await store.getState().addPlaytime(60, "home");
+    expect(isHomeResting(store.getState())).toBe(true);
+    expect(isSleeping(store.getState())).toBe(false);
+    // Chọn lại hồ sơ: số phút ở nhà hôm nay được nạp lại từ kho
+    await store.getState().selectProfile("p1");
+    expect(store.getState().homeToday).toBe(60);
   });
 
   it("reports on any profile for the parent corner", async () => {

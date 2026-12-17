@@ -20,6 +20,7 @@ import { Asset } from "../components/Asset";
 import type { Profile } from "../../platform/storage/model";
 
 const LIMITS = [null, 15, 30, 45, 60, 90];
+const HOME_LIMITS = [null, 10, 15, 20, 30];
 
 function newQuestion() {
   return { a: 11 + Math.floor(Math.random() * 19), b: 3 + Math.floor(Math.random() * 7) };
@@ -128,6 +129,24 @@ function Report({ profileId }: { profileId: string }) {
           }}
         >
           {LIMITS.map((m) => (
+            <option key={m ?? "none"} value={m ?? ""}>
+              {m === null ? t("parent.noLimit") : t("parent.minutes", { count: m })}
+            </option>
+          ))}
+        </select>
+      </label>
+
+      <label className="limit">
+        {t("parent.homeLimit")}{" "}
+        <select
+          value={settings.homeLimitMinutes ?? ""}
+          onChange={async (e) => {
+            const next = { ...settings, homeLimitMinutes: e.target.value === "" ? null : Number(e.target.value) };
+            await saveSettings(profile.id, next);
+            setReport({ ...report, settings: next });
+          }}
+        >
+          {HOME_LIMITS.map((m) => (
             <option key={m ?? "none"} value={m ?? ""}>
               {m === null ? t("parent.noLimit") : t("parent.minutes", { count: m })}
             </option>

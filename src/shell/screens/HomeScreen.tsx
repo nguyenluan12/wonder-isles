@@ -21,7 +21,7 @@ import { earnedBadges } from "../../core/badges";
 import { totalStars } from "../../core/progression";
 import { playSfx } from "../../platform/sfx";
 import { useGame } from "../../state/GameProvider";
-import { isSleeping } from "../../state/gameStore";
+import { isHomeResting, isSleeping } from "../../state/gameStore";
 import { SleepScreen } from "./SleepScreen";
 import { Asset } from "../components/Asset";
 import { Companion } from "../components/Companion";
@@ -38,8 +38,28 @@ import { badgeInputOf, companionOf, findRegion, useActive, useAutoSpeak } from "
 /** Hết giờ chơi trong ngày thì khu nhà cũng nghỉ (giới hạn của phụ huynh tính cả thời gian ở nhà). */
 export function HomeScreen() {
   const sleepingNow = useGame(isSleeping);
-  const [blocked] = useState(sleepingNow);
-  return blocked ? <SleepScreen /> : <Home />;
+  const restingNow = useGame(isHomeResting);
+  // Chụp trạng thái lúc vào màn: đang trang trí dở thì không bị đuổi ra giữa chừng.
+  const [blocked] = useState(sleepingNow ? "sleep" : restingNow ? "rest" : null);
+  return blocked === "sleep" ? <SleepScreen /> : blocked === "rest" ? <HomeRest /> : <Home />;
+}
+
+/** Hết thời gian ở khu nhà hôm nay (phụ huynh đặt): thú mời bé quay lại các đảo học. */
+export function HomeRest() {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const { profile, progress } = useActive();
+  return (
+    <main className="screen screen-center home-rest">
+      <h1>
+        <Asset k={levelDef(houseLevel(profile.ledger)).asset} size="lg" decorative /> {t("home.restTitle")}
+      </h1>
+      <Companion {...companionOf(profile, progress)} size="lg" mood="wave" message={t("home.restText")} />
+      <button type="button" className="btn btn-primary" onClick={() => navigate("/map")}>
+        {t("home.restGo")}
+      </button>
+    </main>
+  );
 }
 
 function Home() {

@@ -26,7 +26,8 @@ import {
 import { checkoutQuestion, type CheckoutQuestion } from "../../core/checkout";
 import { playSfx } from "../../platform/sfx";
 import { useGame } from "../../state/GameProvider";
-import { isSleeping } from "../../state/gameStore";
+import { isHomeResting, isSleeping } from "../../state/gameStore";
+import { HomeRest } from "./HomeScreen";
 import { SleepScreen } from "./SleepScreen";
 import { Asset } from "../components/Asset";
 import { accessoryOf } from "../components/Companion";
@@ -60,8 +61,10 @@ export function RoomScreen() {
   const { profile, progress } = useActive();
   const room = roomDef(roomId);
   const sleepingNow = useGame(isSleeping);
-  const [blocked] = useState(sleepingNow);
-  if (blocked) return <SleepScreen />;
+  const restingNow = useGame(isHomeResting);
+  const [blocked] = useState(sleepingNow ? "sleep" : restingNow ? "rest" : null);
+  if (blocked === "sleep") return <SleepScreen />;
+  if (blocked === "rest") return <HomeRest />;
   if (!room || !roomOpen(room, houseLevel(profile.ledger), Object.keys(progress.regions))) return <Navigate to="/home" replace />;
   return <Room room={room} />;
 }

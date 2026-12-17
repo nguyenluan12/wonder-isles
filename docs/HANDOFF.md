@@ -47,6 +47,9 @@ Spec + mục 10 "Trạng thái triển khai": `docs/superpowers/specs/2026-12-18
   - `RoomDef.region` cùng `roomOpen(room, level, conquered)` và `unlockedRooms(level, conquered = [])`. `conquered` lấy từ `Object.keys(progress.regions)`.
   - Chặn ở `RoomScreen`, `buyHomeItem` và thẻ trên màn nhà ("Mở khi chinh phục …"). `homeSnapshot` nhận thêm `conquered`.
   - 6 món mới. Hải đăng mini dùng lại hình hải đăng vẽ tay. Thêm chủ đề "Ao Sen Yên Bình".
+- [x] **Giới hạn khu nhà** (`ProfileSettings.homeLimitMinutes`, góc phụ huynh: không giới hạn/10/15/20/30 phút):
+  - Store có `homeToday`, nạp ở `selectProfile` từ dòng `homeTimeKey`. `isHomeResting(state)` cho biết đã hết giờ ở nhà.
+  - `HomeScreen`/`RoomScreen` chụp trạng thái lúc vào màn: hết giờ ngày thì hiện `SleepScreen`, hết giờ nhà thì hiện `HomeRest` (mời ra đảo học). Các đảo học vẫn mở.
 - [x] **Ngủ trên giường:** `SleepScreen` có giường (`ownedCount(ledger, "giuong") > 0`) thì vẽ thú nằm trên giường + câu `sleep.inBed` (spec 3.8).
 - [x] **Thời gian ở khu nhà:**
   - `PlaytimeTracker` (`App.tsx`) gọi `addPlaytime(s, "home")` khi hash bắt đầu bằng `#/home`. Thời gian này cộng vào tổng ngày và cộng thêm vào dòng riêng `"<ngày>:home"` (`homeTimeKey`, cùng bảng playtime, không đổi schema).
@@ -115,13 +118,13 @@ Toán: Rừng Cộng Trừ, Bãi Hình Khối (Mầm/Chồi), Núi Nhân Chia (C
 3. **Mốc C:** đóng gói Capacitor (`docs/next/capacitor.md`); giáo viên/lớp học (phác thảo ở cuối `docs/next/supabase-sync.md`).
 
 ## Việc kế tiếp đề xuất (đo ngày 2026-12-18)
-1. **Giảm gói chính.** `dist/assets/index-*.js` nặng 1,4 MB (394 KB gzip). Các phần lớn:
+1. **Giảm gói chính.** Ban đầu `dist/assets/index-*.js` nặng 1,4 MB (394 KB gzip), sau khi bỏ trùng SVG còn 367 KB. Các phần lớn:
    - `art.generated.ts`: 373 KB thô / 121 KB gzip.
    - `english/items.json`: 226 KB thô / 18 KB gzip.
    - `physics/items.json`: 274 KB thô / 20 KB gzip.
 
    ĐÃ làm: `build-art.ts` ghi mỗi SVG một lần (bảng `SVG` + `KEY`), phần art gzip 121 → 96 KB. zod cần ở runtime (plugin kiểm payload) nên giữ.
-   Hướng làm tiếp: tách art thành chunk riêng (nạp bằng `await import` trước khi render trong `main.tsx`, hoặc tách theo nhóm khóa `hi-*` cho màn nhà); nạp ngân hàng câu theo môn khi vào đảo (`registry` cần API bất đồng bộ).
+   Nhận định: tách riêng hình đồ nhà ít lợi vì bản đồ (màn đầu) cần hình nhà và xe; ngân hàng câu chỉ khoảng 38 KB gzip. Nếu vẫn muốn: tách art thành chunk riêng (nạp bằng `await import` trước khi render trong `main.tsx`, hoặc tách theo nhóm khóa `hi-*` cho màn nhà); nạp ngân hàng câu theo môn khi vào đảo (`registry` cần API bất đồng bộ).
 2. ~~Ao cá~~ ĐÃ làm.
 3. **Ảnh SVG riêng** cho Hộ Vệ và đồ nội thất. Mẫu vẽ tay nằm trong `custom-art.ts` (tủ quần áo, xích đu, bập bênh).
 4. **Giai đoạn 4 bạn bè:** theo `docs/next/ban-be.md`, cần tài khoản Supabase thử.
