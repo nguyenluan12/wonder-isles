@@ -363,6 +363,7 @@ describe("home", () => {
       await s.getState().setHomeGoal("sofa");
     });
     expect(await screen.findByText("Còn 45 vỏ nữa là mua được Ghế sofa!")).toBeInTheDocument();
+    expect(screen.getByText(/Còn 45 vỏ nữa là đủ mua Ghế sofa đó!/)).toBeInTheDocument();
   });
 });
 

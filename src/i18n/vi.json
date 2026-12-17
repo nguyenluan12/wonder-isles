@@ -44,7 +44,8 @@
     "badges": "Huy hiệu",
     "musicOn": "Bật nhạc nền",
     "musicOff": "Tắt nhạc nền",
-    "goal": "Heo đất: {{name}}"
+    "goal": "Heo đất: {{name}}",
+    "goalNudge": "Còn {{count}} vỏ nữa là đủ mua {{name}} đó!"
   },
   "region": {
     "patrolTitle": "Sương mù đang phủ {{region}}!",

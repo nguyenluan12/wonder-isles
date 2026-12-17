@@ -14,7 +14,7 @@ import { Companion } from "../components/Companion";
 import { Counter, TopBar } from "../components/TopBar";
 import { suggestNext } from "../suggest";
 import { GoalCard } from "../components/home/GoalCard";
-import { houseLevel, levelDef } from "../../core/home";
+import { homeItem, houseLevel, levelDef } from "../../core/home";
 import { vehicleDef } from "../../core/vehicles";
 import { playSfx } from "../../platform/sfx";
 import { companionOf, islandPath, regionStatus, regionsForTier, getSubjects, useActive } from "../hooks";
@@ -45,6 +45,10 @@ export function MapScreen() {
       : suggestion.kind === "node"
         ? t("map.suggestNode", { name: profile.name, node: suggestion.nodeTitle, region: suggestion.regionName })
         : t("map.suggestDone", { name: profile.name });
+  // Nối việc học với món bé đang để dành (heo đất).
+  const goal = profile.home.goal ? homeItem(profile.home.goal) : undefined;
+  const goalMissing = goal ? goal.price - profile.shells : 0;
+  const nudge = goal && goalMissing > 0 && suggestion.kind !== "done" ? ` ${t("map.goalNudge", { count: goalMissing, name: goal.name })}` : "";
 
   return (
     <main className="screen sea map-screen">
@@ -155,7 +159,7 @@ export function MapScreen() {
       <GoalCard compact />
 
       <div className="map-companion">
-        <Companion {...companion} sleeping={sleeping} mood="wave" message={sleeping ? t("sleep.title") : suggestionText} />
+        <Companion {...companion} sleeping={sleeping} mood="wave" message={sleeping ? t("sleep.title") : suggestionText + nudge} />
         {!sleeping && suggestion.kind !== "done" && (
           <button
             type="button"
