@@ -10,6 +10,17 @@ export const CUSTOM_ART: Record<string, string> = {
       `<path d="M12 5.5 16 2l4 3.5z" fill="#334155"/>` +
       `<path d="M9 30h14" stroke="#475569" stroke-width="1.6" stroke-linecap="round"/>`,
   ),
+  "hi-tu-quan-ao": svg(
+    `<rect x="5" y="4" width="22" height="24" rx="2" fill="#b45309" stroke="#78350f" stroke-width="1.2"/>` +
+      `<path d="M5 6.5h22" stroke="#78350f" stroke-width="1"/>` +
+      `<rect x="7" y="8" width="8.4" height="17.5" rx="1" fill="#f59e0b" stroke="#92400e" stroke-width=".8"/>` +
+      `<rect x="16.6" y="8" width="8.4" height="17.5" rx="1" fill="#f59e0b" stroke="#92400e" stroke-width=".8"/>` +
+      `<circle cx="14" cy="16.5" r="1" fill="#fde68a" stroke="#78350f" stroke-width=".5"/>` +
+      `<circle cx="18" cy="16.5" r="1" fill="#fde68a" stroke="#78350f" stroke-width=".5"/>` +
+      `<path d="M9.5 11.5c1.2-1 2.6-1 3.8 0M19 11.5c1.2-1 2.6-1 3.8 0" stroke="#fde68a" stroke-width=".9" fill="none" stroke-linecap="round"/>` +
+      `<path d="M7 28v2M25 28v2" stroke="#78350f" stroke-width="2" stroke-linecap="round"/>` +
+      `<path d="M4 4.2 16 1.5l12 2.7z" fill="#92400e"/>`,
+  ),
   "shape-circle": svg(`<circle cx="16" cy="16" r="12" fill="#3b82f6" stroke="#1d4ed8" stroke-width="2"/>`),
   "shape-square": svg(`<rect x="5" y="5" width="22" height="22" rx="2" fill="#f97316" stroke="#c2410c" stroke-width="2"/>`),
   "shape-triangle": svg(`<path d="M16 4 29 27H3z" fill="#ef4444" stroke="#b91c1c" stroke-width="2" stroke-linejoin="round"/>`),

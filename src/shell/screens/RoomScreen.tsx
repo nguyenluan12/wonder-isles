@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Navigate, useParams } from "react-router";
+import { Navigate, useNavigate, useParams } from "react-router";
 import {
   fits,
   HOME_ITEMS,
@@ -50,6 +50,7 @@ const ACTION_MOOD: Record<CompanionAction, Mood> = {
   read: "think",
   watch: "wow",
   smell: "cheer",
+  dress: "wave",
 };
 
 export function RoomScreen() {
@@ -63,8 +64,13 @@ export function RoomScreen() {
   return <Room room={room} />;
 }
 
+const DRESS_MS = 900;
+
 function Room({ room }: { room: RoomDef }) {
   const { t } = useTranslation();
+  const navigate = useNavigate();
+  const dressTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(dressTimer.current), []);
   const { profile, progress } = useActive();
   const place = useGame((s) => s.placeHomeItem);
   const move = useGame((s) => s.moveHomeItem);
@@ -210,7 +216,18 @@ function Room({ room }: { room: RoomDef }) {
           layout={layout}
           wall={paintTrial && paintDef(paintTrial)?.kind === "wall" ? paintTrial : roomLayout?.wall}
           floor={paintTrial && paintDef(paintTrial)?.kind === "floor" ? paintTrial : roomLayout?.floor}
-          onItem={editing ? undefined : (spot, id) => goTo(spot, id)}
+          onItem={
+            editing
+              ? undefined
+              : (spot, id) => {
+                  goTo(spot, id);
+                  // Tủ quần áo: thú đi tới tủ rồi sang tiệm phụ kiện; nút quay lại đưa về đúng phòng này.
+                  if (homeItem(id)?.action === "dress") {
+                    clearTimeout(dressTimer.current);
+                    dressTimer.current = setTimeout(() => navigate("/shop", { state: { back: `/home/${room.id}` } }), DRESS_MS);
+                  }
+                }
+          }
           renderSpot={(spot, id) => (
             <>
               {trial?.spot === spot.id && trialItem && (

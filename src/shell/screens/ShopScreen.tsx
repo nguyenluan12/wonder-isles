@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useLocation } from "react-router";
 import { ACCESSORIES } from "../../core/shop";
 import { playSfx } from "../../platform/sfx";
 import { useGame } from "../../state/GameProvider";
@@ -11,6 +12,9 @@ import { companionOf, useActive } from "../hooks";
 
 export function ShopScreen() {
   const { t } = useTranslation();
+  // Vào từ tủ quần áo trong nhà thì quay lại đúng căn phòng đó.
+  const from = (useLocation().state as { back?: string } | null)?.back;
+  const back = from?.startsWith("/home") ? from : "/map";
   const { profile, progress } = useActive();
   const buy = useGame((s) => s.buyAccessory);
   const equip = useGame((s) => s.equipAccessory);
@@ -31,7 +35,7 @@ export function ShopScreen() {
 
   return (
     <main className="screen shop-screen">
-      <TopBar back="/map" title={t("shop.title")}>
+      <TopBar back={back} title={t("shop.title")}>
         <Counter icon="shell" value={profile.shells} label={t("common.shells")} />
       </TopBar>
       <div className="shop-stage">

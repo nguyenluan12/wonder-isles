@@ -226,6 +226,7 @@ export const THEME: Record<string, AssetDef> = {
   "hi-cua-so": { emoji: "🪟", label: "cửa sổ" },
   "hi-giuong": { emoji: "🛏️", label: "giường" },
   "hi-gau-bong": { emoji: "🧸", label: "gấu bông" },
+  "hi-tu-quan-ao": { emoji: "🚪", label: "tủ quần áo" },
   "hi-yoyo": { emoji: "🪀", label: "yo-yo" },
   "hi-guong": { emoji: "🪞", label: "gương" },
   "hi-chuong-gio": { emoji: "🎐", label: "chuông gió" },

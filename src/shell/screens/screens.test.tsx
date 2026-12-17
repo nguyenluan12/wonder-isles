@@ -361,6 +361,23 @@ describe("home", () => {
     expect(await screen.findByText("✨ Phòng Âm Nhạc ✨")).toBeInTheDocument();
   });
 
+  it("opens the accessory shop from the bedroom wardrobe, and comes back to the bedroom", async () => {
+    await renderApp("#/home/bedroom", async (s) => {
+      await withChild()(s);
+      await s.getState().finishHomeIntro();
+      const p = s.getState().profile!;
+      const spent = { h2: { item: "house:2", price: 0, at: 1 }, w: { item: "home:tu-quan-ao", price: 0, at: 1 } };
+      s.setState({
+        profile: withLedger({ ...p, home: { ...p.home, rooms: { bedroom: { placed: { f1: "tu-quan-ao" }, at: 1 } } } }, { ...p.ledger, spent: { ...p.ledger.spent, ...spent } }),
+      });
+    });
+    fireEvent.click(await screen.findByRole("button", { name: "Tủ quần áo" }));
+    expect(await screen.findByText("Mình thay đồ nhé!")).toBeInTheDocument();
+    await waitFor(() => expect(window.location.hash).toBe("#/shop"), { timeout: 3000 });
+    fireEvent.click(await screen.findByRole("button", { name: "Quay lại" }));
+    await waitFor(() => expect(window.location.hash).toBe("#/home/bedroom"));
+  });
+
   it("rests when today's play time is used up", async () => {
     await renderApp("#/home", async (s) => {
       await withChild()(s);

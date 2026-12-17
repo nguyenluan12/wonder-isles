@@ -13,7 +13,7 @@ export type RoomId = "living" | "garden" | "bedroom" | "kitchen" | "bath" | "stu
 export type SpotKind = "wall" | "floor" | "yard";
 export type Level = 1 | 2 | 3 | 4 | 5;
 /** Hành động thú làm với món đồ (để ngôi nhà "sống"). */
-export type CompanionAction = "sit" | "sleep" | "eat" | "play" | "read" | "watch" | "smell";
+export type CompanionAction = "sit" | "sleep" | "eat" | "play" | "read" | "watch" | "smell" | "dress";
 
 /** x, y: % trong khung cảnh phòng; y là chân món đồ (đồ đứng trên điểm này). */
 export type Spot = { id: string; kind: SpotKind; x: number; y: number };
@@ -153,6 +153,8 @@ export const HOME_ITEMS: readonly HomeItem[] = [
   item("chuong-gio", "Chuông gió", 12, "wall", ["bedroom", "living"]),
   item("cap-sach", "Cặp sách", 10, "floor", ["bedroom", "study"]),
   item("den-ngu", "Đèn ngủ", 14, "floor", ["bedroom"]),
+  /** Chạm tủ (ngoài chế độ trang trí) → thú mở tủ, sang tiệm phụ kiện để thay đồ. */
+  item("tu-quan-ao", "Tủ quần áo", 40, "floor", ["bedroom"], { action: "dress", big: true }),
   // Bếp
   item("dua-hau", "Dưa hấu", 10, "floor", ["kitchen"], { action: "eat" }),
   item("banh-kem", "Bánh kem", 25, "floor", ["kitchen", "living"], { action: "eat" }),
