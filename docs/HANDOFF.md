@@ -16,7 +16,7 @@
 - [x] Nhiều vùng mỗi đảo (`/island/:id`, `isRegionUnlocked`: vùng sau mở khi hạ Hộ Vệ vùng trước; vùng không có kỹ năng cho dải tuổi thì ẩn) + "Núi Nhân Chia" (`subjects/math/muldiv.ts`, Chồi/Tán)
 - [x] PWA: `public/manifest.webmanifest`, `public/icon.svg`, service worker sinh lúc build (`src/pwa/swSource.ts` + plugin trong `vite.config.ts`, precache toàn bộ bundle, `ignoreVary`), đăng ký trong `main.tsx` (chỉ bản build). Đã kiểm tra thủ công: offline vẫn tạo hồ sơ + chơi. Các màn (trừ hồ sơ) lazy-load. `base: "./"`.
 - [x] Hiệu ứng âm thanh tổng hợp (`platform/sfx.ts`, nút 🔊/🔇 trên bản đồ, lưu localStorage)
-- [ ] Plugin mới `sort-bins` (phân loại vào nhóm) + vùng mới cho Lý ("Thung Lũng Nam Châm") và Anh ("Vườn Thú")
+- [x] Plugin `sort-bins` (chạm đồ vật → chạm nhóm) + vùng "Thung Lũng Nam Châm" (`phys.magnets`, id câu `ph2.*`) và "Vườn Thú" (`en.animals`, id `en2.*`). Hiện có 6 vùng: mỗi đảo 2 vùng.
 - [ ] Tài khoản phụ huynh + đồng bộ Supabase — **cần chủ dự án cung cấp project Supabase**; thiết kế: cài `SupabaseRepo implements ProgressRepo` trong `platform/storage`, không đổi interface.
 
 ## Mốc C (sau)

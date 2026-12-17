@@ -1433,5 +1433,1994 @@
       "answerId": "dung"
     },
     "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph2.mam.001",
+    "skillId": "phys.magnets",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào bị nam châm hút? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật làm bằng sắt, thép thường bị nam châm hút.",
+      "Gỗ, nhựa, giấy, vải, thủy tinh không bị hút. Vàng cũng không!",
+      "Bị hút: kim băng, lưỡi kéo."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "hut",
+          "label": "Bị hút",
+          "asset": "magnet"
+        },
+        {
+          "id": "khong",
+          "label": "Không bị hút",
+          "asset": "no-magnet"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "safety-pin"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "scissors"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "bottle"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph2.mam.002",
+    "skillId": "phys.magnets",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào bị nam châm hút? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật làm bằng sắt, thép thường bị nam châm hút.",
+      "Gỗ, nhựa, giấy, vải, thủy tinh không bị hút. Vàng cũng không!",
+      "Bị hút: đinh ghim, kẹp giấy."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "hut",
+          "label": "Bị hút",
+          "asset": "magnet"
+        },
+        {
+          "id": "khong",
+          "label": "Không bị hút",
+          "asset": "no-magnet"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "pin"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "paperclip"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "pencil"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph2.mam.003",
+    "skillId": "phys.magnets",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào bị nam châm hút? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật làm bằng sắt, thép thường bị nam châm hút.",
+      "Gỗ, nhựa, giấy, vải, thủy tinh không bị hút. Vàng cũng không!",
+      "Bị hút: kim băng, đinh ghim."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "hut",
+          "label": "Bị hút",
+          "asset": "magnet"
+        },
+        {
+          "id": "khong",
+          "label": "Không bị hút",
+          "asset": "no-magnet"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "safety-pin"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "pin"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "ring"
+          },
+          "bin": "khong",
+          "errorTag": "physics.all-metals-magnetic"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph2.mam.004",
+    "skillId": "phys.magnets",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào bị nam châm hút? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật làm bằng sắt, thép thường bị nam châm hút.",
+      "Gỗ, nhựa, giấy, vải, thủy tinh không bị hút. Vàng cũng không!",
+      "Bị hút: đinh ghim, kẹp giấy."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "hut",
+          "label": "Bị hút",
+          "asset": "magnet"
+        },
+        {
+          "id": "khong",
+          "label": "Không bị hút",
+          "asset": "no-magnet"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "pin"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "paperclip"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "ring"
+          },
+          "bin": "khong",
+          "errorTag": "physics.all-metals-magnetic"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph2.mam.005",
+    "skillId": "phys.magnets",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào bị nam châm hút? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật làm bằng sắt, thép thường bị nam châm hút.",
+      "Gỗ, nhựa, giấy, vải, thủy tinh không bị hút. Vàng cũng không!",
+      "Bị hút: con ốc sắt, cờ lê."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "hut",
+          "label": "Bị hút",
+          "asset": "magnet"
+        },
+        {
+          "id": "khong",
+          "label": "Không bị hút",
+          "asset": "no-magnet"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "nail"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "wrench"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "duck"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph2.mam.006",
+    "skillId": "phys.magnets",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào bị nam châm hút? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật làm bằng sắt, thép thường bị nam châm hút.",
+      "Gỗ, nhựa, giấy, vải, thủy tinh không bị hút. Vàng cũng không!",
+      "Bị hút: con ốc sắt, cờ lê."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "hut",
+          "label": "Bị hút",
+          "asset": "magnet"
+        },
+        {
+          "id": "khong",
+          "label": "Không bị hút",
+          "asset": "no-magnet"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "nail"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "wrench"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "sock"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph2.mam.007",
+    "skillId": "phys.magnets",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào bị nam châm hút? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật làm bằng sắt, thép thường bị nam châm hút.",
+      "Gỗ, nhựa, giấy, vải, thủy tinh không bị hút. Vàng cũng không!",
+      "Bị hút: lưỡi kéo, cờ lê."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "hut",
+          "label": "Bị hút",
+          "asset": "magnet"
+        },
+        {
+          "id": "khong",
+          "label": "Không bị hút",
+          "asset": "no-magnet"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "scissors"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "wrench"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "bottle"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph2.mam.008",
+    "skillId": "phys.magnets",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào bị nam châm hút? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật làm bằng sắt, thép thường bị nam châm hút.",
+      "Gỗ, nhựa, giấy, vải, thủy tinh không bị hút. Vàng cũng không!",
+      "Bị hút: cờ lê, kẹp giấy."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "hut",
+          "label": "Bị hút",
+          "asset": "magnet"
+        },
+        {
+          "id": "khong",
+          "label": "Không bị hút",
+          "asset": "no-magnet"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "wrench"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "paperclip"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "marble"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph2.mam.009",
+    "skillId": "phys.magnets",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào bị nam châm hút? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật làm bằng sắt, thép thường bị nam châm hút.",
+      "Gỗ, nhựa, giấy, vải, thủy tinh không bị hút. Vàng cũng không!",
+      "Bị hút: hộp sắt, con ốc sắt."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "hut",
+          "label": "Bị hút",
+          "asset": "magnet"
+        },
+        {
+          "id": "khong",
+          "label": "Không bị hút",
+          "asset": "no-magnet"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "can"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "nail"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "pencil"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph2.mam.010",
+    "skillId": "phys.magnets",
+    "tier": "mam",
+    "difficulty": 4,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào bị nam châm hút? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật làm bằng sắt, thép thường bị nam châm hút.",
+      "Gỗ, nhựa, giấy, vải, thủy tinh không bị hút. Vàng cũng không!",
+      "Bị hút: kim băng, mỏ neo."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "hut",
+          "label": "Bị hút",
+          "asset": "magnet"
+        },
+        {
+          "id": "khong",
+          "label": "Không bị hút",
+          "asset": "no-magnet"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "safety-pin"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "anchor"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "sock"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph2.mam.011",
+    "skillId": "phys.magnets",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Nam châm hút vật nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Tìm vật làm bằng sắt nhé!",
+      "Gỗ, nhựa, giấy, vải không bị hút.",
+      "Đinh ghim bị nam châm hút."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "magnet",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "bottle",
+          "asset": "bottle"
+        },
+        {
+          "id": "sponge",
+          "asset": "sponge"
+        },
+        {
+          "id": "pin",
+          "asset": "pin"
+        }
+      ],
+      "answerId": "pin"
+    }
+  },
+  {
+    "id": "ph2.mam.012",
+    "skillId": "phys.magnets",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Nam châm hút vật nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Tìm vật làm bằng sắt nhé!",
+      "Gỗ, nhựa, giấy, vải không bị hút.",
+      "Đinh ghim bị nam châm hút."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "magnet",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "ring",
+          "asset": "ring"
+        },
+        {
+          "id": "pin",
+          "asset": "pin"
+        },
+        {
+          "id": "sponge",
+          "asset": "sponge"
+        }
+      ],
+      "answerId": "pin"
+    }
+  },
+  {
+    "id": "ph2.mam.013",
+    "skillId": "phys.magnets",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Nam châm hút vật nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Tìm vật làm bằng sắt nhé!",
+      "Gỗ, nhựa, giấy, vải không bị hút.",
+      "Kẹp giấy bị nam châm hút."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "magnet",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "paperclip",
+          "asset": "paperclip"
+        },
+        {
+          "id": "sponge",
+          "asset": "sponge"
+        },
+        {
+          "id": "bottle",
+          "asset": "bottle"
+        }
+      ],
+      "answerId": "paperclip"
+    }
+  },
+  {
+    "id": "ph2.mam.014",
+    "skillId": "phys.magnets",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Nam châm hút vật nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Tìm vật làm bằng sắt nhé!",
+      "Gỗ, nhựa, giấy, vải không bị hút.",
+      "Kẹp giấy bị nam châm hút."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "magnet",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "feather",
+          "asset": "feather"
+        },
+        {
+          "id": "paperclip",
+          "asset": "paperclip"
+        },
+        {
+          "id": "pencil",
+          "asset": "pencil"
+        }
+      ],
+      "answerId": "paperclip"
+    }
+  },
+  {
+    "id": "ph2.choi.015",
+    "skillId": "phys.magnets",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào bị nam châm hút? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật làm bằng sắt, thép thường bị nam châm hút.",
+      "Gỗ, nhựa, giấy, vải, thủy tinh không bị hút. Vàng cũng không!",
+      "Bị hút: kẹp giấy, lưỡi kéo."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "hut",
+          "label": "Bị hút",
+          "asset": "magnet"
+        },
+        {
+          "id": "khong",
+          "label": "Không bị hút",
+          "asset": "no-magnet"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "paperclip",
+            "text": "Kẹp giấy"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "scissors",
+            "text": "Lưỡi kéo"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "sock",
+            "text": "Chiếc tất"
+          },
+          "bin": "khong"
+        },
+        {
+          "card": {
+            "asset": "apple",
+            "text": "Quả táo"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph2.choi.016",
+    "skillId": "phys.magnets",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào bị nam châm hút? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật làm bằng sắt, thép thường bị nam châm hút.",
+      "Gỗ, nhựa, giấy, vải, thủy tinh không bị hút. Vàng cũng không!",
+      "Bị hút: kẹp giấy, lưỡi kéo."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "hut",
+          "label": "Bị hút",
+          "asset": "magnet"
+        },
+        {
+          "id": "khong",
+          "label": "Không bị hút",
+          "asset": "no-magnet"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "paperclip",
+            "text": "Kẹp giấy"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "scissors",
+            "text": "Lưỡi kéo"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "ring",
+            "text": "Nhẫn vàng"
+          },
+          "bin": "khong",
+          "errorTag": "physics.all-metals-magnetic"
+        },
+        {
+          "card": {
+            "asset": "log",
+            "text": "Khúc gỗ"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph2.choi.017",
+    "skillId": "phys.magnets",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào bị nam châm hút? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật làm bằng sắt, thép thường bị nam châm hút.",
+      "Gỗ, nhựa, giấy, vải, thủy tinh không bị hút. Vàng cũng không!",
+      "Bị hút: cờ lê, mỏ neo."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "hut",
+          "label": "Bị hút",
+          "asset": "magnet"
+        },
+        {
+          "id": "khong",
+          "label": "Không bị hút",
+          "asset": "no-magnet"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "wrench",
+            "text": "Cờ lê"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "anchor",
+            "text": "Mỏ neo"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "feather",
+            "text": "Lông vũ"
+          },
+          "bin": "khong"
+        },
+        {
+          "card": {
+            "asset": "sponge",
+            "text": "Bọt biển"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph2.choi.018",
+    "skillId": "phys.magnets",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào bị nam châm hút? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật làm bằng sắt, thép thường bị nam châm hút.",
+      "Gỗ, nhựa, giấy, vải, thủy tinh không bị hút. Vàng cũng không!",
+      "Bị hút: đinh ghim, kim băng."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "hut",
+          "label": "Bị hút",
+          "asset": "magnet"
+        },
+        {
+          "id": "khong",
+          "label": "Không bị hút",
+          "asset": "no-magnet"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "pin",
+            "text": "Đinh ghim"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "safety-pin",
+            "text": "Kim băng"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "sock",
+            "text": "Chiếc tất"
+          },
+          "bin": "khong"
+        },
+        {
+          "card": {
+            "asset": "paper",
+            "text": "Tờ giấy"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph2.choi.019",
+    "skillId": "phys.magnets",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào bị nam châm hút? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật làm bằng sắt, thép thường bị nam châm hút.",
+      "Gỗ, nhựa, giấy, vải, thủy tinh không bị hút. Vàng cũng không!",
+      "Bị hút: cờ lê, con ốc sắt."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "hut",
+          "label": "Bị hút",
+          "asset": "magnet"
+        },
+        {
+          "id": "khong",
+          "label": "Không bị hút",
+          "asset": "no-magnet"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "wrench",
+            "text": "Cờ lê"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "nail",
+            "text": "Con ốc sắt"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "log",
+            "text": "Khúc gỗ"
+          },
+          "bin": "khong"
+        },
+        {
+          "card": {
+            "asset": "sponge",
+            "text": "Bọt biển"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph2.choi.020",
+    "skillId": "phys.magnets",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào bị nam châm hút? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật làm bằng sắt, thép thường bị nam châm hút.",
+      "Gỗ, nhựa, giấy, vải, thủy tinh không bị hút. Vàng cũng không!",
+      "Bị hút: con ốc sắt, hộp sắt."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "hut",
+          "label": "Bị hút",
+          "asset": "magnet"
+        },
+        {
+          "id": "khong",
+          "label": "Không bị hút",
+          "asset": "no-magnet"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "nail",
+            "text": "Con ốc sắt"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "can",
+            "text": "Hộp sắt"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "marble",
+            "text": "Viên bi thủy tinh"
+          },
+          "bin": "khong"
+        },
+        {
+          "card": {
+            "asset": "ring",
+            "text": "Nhẫn vàng"
+          },
+          "bin": "khong",
+          "errorTag": "physics.all-metals-magnetic"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph2.choi.021",
+    "skillId": "phys.magnets",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào bị nam châm hút? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật làm bằng sắt, thép thường bị nam châm hút.",
+      "Gỗ, nhựa, giấy, vải, thủy tinh không bị hút. Vàng cũng không!",
+      "Bị hút: mỏ neo, con ốc sắt."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "hut",
+          "label": "Bị hút",
+          "asset": "magnet"
+        },
+        {
+          "id": "khong",
+          "label": "Không bị hút",
+          "asset": "no-magnet"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "anchor",
+            "text": "Mỏ neo"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "nail",
+            "text": "Con ốc sắt"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "apple",
+            "text": "Quả táo"
+          },
+          "bin": "khong"
+        },
+        {
+          "card": {
+            "asset": "sock",
+            "text": "Chiếc tất"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph2.choi.022",
+    "skillId": "phys.magnets",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào bị nam châm hút? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật làm bằng sắt, thép thường bị nam châm hút.",
+      "Gỗ, nhựa, giấy, vải, thủy tinh không bị hút. Vàng cũng không!",
+      "Bị hút: kẹp giấy, mỏ neo."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "hut",
+          "label": "Bị hút",
+          "asset": "magnet"
+        },
+        {
+          "id": "khong",
+          "label": "Không bị hút",
+          "asset": "no-magnet"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "paperclip",
+            "text": "Kẹp giấy"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "anchor",
+            "text": "Mỏ neo"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "duck",
+            "text": "Vịt cao su"
+          },
+          "bin": "khong"
+        },
+        {
+          "card": {
+            "asset": "ring",
+            "text": "Nhẫn vàng"
+          },
+          "bin": "khong",
+          "errorTag": "physics.all-metals-magnetic"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph2.choi.023",
+    "skillId": "phys.magnets",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Vì sao kẹp giấy bị nam châm hút?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Nam châm hút sắt.",
+      "Vì kẹp giấy làm bằng thép, trong thép có sắt."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "paperclip",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai0",
+          "text": "Vì kẹp giấy rất nhỏ"
+        },
+        {
+          "id": "sai1",
+          "text": "Vì kẹp giấy màu bạc"
+        },
+        {
+          "id": "dung",
+          "text": "Vì kẹp giấy làm bằng thép, trong thép có sắt"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph2.choi.024",
+    "skillId": "phys.magnets",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Vì sao bút chì không bị nam châm hút?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Gỗ không bị hút.",
+      "Vì bút chì làm bằng gỗ."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "pencil",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "dung",
+          "text": "Vì bút chì làm bằng gỗ"
+        },
+        {
+          "id": "sai1",
+          "text": "Vì bút chì có màu vàng"
+        },
+        {
+          "id": "sai0",
+          "text": "Vì bút chì quá dài"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph2.choi.025",
+    "skillId": "phys.magnets",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Muốn nhặt đinh rơi trong cát, dùng gì là nhanh nhất?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Đinh làm bằng sắt.",
+      "Một thanh nam châm."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "nail",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai1",
+          "text": "Một tờ giấy"
+        },
+        {
+          "id": "dung",
+          "text": "Một thanh nam châm"
+        },
+        {
+          "id": "sai0",
+          "text": "Một cái thìa nhựa"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph2.choi.026",
+    "skillId": "phys.magnets",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Nhẫn vàng là kim loại. Nam châm có hút nhẫn vàng không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Không phải kim loại nào cũng bị hút.",
+      "Không, vì vàng không bị nam châm hút."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "ring",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai1",
+          "text": "Có, vì nhẫn nhỏ"
+        },
+        {
+          "id": "sai0",
+          "text": "Có, vì mọi kim loại đều bị hút",
+          "errorTag": "physics.all-metals-magnetic"
+        },
+        {
+          "id": "dung",
+          "text": "Không, vì vàng không bị nam châm hút"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph2.choi.027",
+    "skillId": "phys.magnets",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Đồ vật nào sau đây KHÔNG bị nam châm hút?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Vải không bị hút.",
+      "Chiếc tất len."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "sock",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai0",
+          "text": "Kim băng"
+        },
+        {
+          "id": "sai1",
+          "text": "Cờ lê"
+        },
+        {
+          "id": "dung",
+          "text": "Chiếc tất len"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph2.choi.028",
+    "skillId": "phys.magnets",
+    "tier": "choi",
+    "difficulty": 5,
+    "minigame": "multiple-choice",
+    "prompt": "Cửa tủ lạnh giữ được tờ giấy nhờ nam châm nhỏ. Vì sao?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Nam châm hút cửa thép, giấy kẹp ở giữa.",
+      "Vì cửa tủ lạnh làm bằng thép nên hút nam châm."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "magnet",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai0",
+          "text": "Vì tờ giấy bị nam châm hút"
+        },
+        {
+          "id": "dung",
+          "text": "Vì cửa tủ lạnh làm bằng thép nên hút nam châm"
+        },
+        {
+          "id": "sai1",
+          "text": "Vì tủ lạnh rất lạnh"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph2.tan.029",
+    "skillId": "phys.magnets",
+    "tier": "tan",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Đặt cực Bắc của nam châm này gần cực Nam của nam châm kia. Chúng sẽ thế nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Hai cực khác tên thì hút nhau.",
+      "Hút nhau."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "magnet",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai0",
+          "text": "Đẩy nhau"
+        },
+        {
+          "id": "sai1",
+          "text": "Không có gì xảy ra"
+        },
+        {
+          "id": "dung",
+          "text": "Hút nhau"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph2.tan.030",
+    "skillId": "phys.magnets",
+    "tier": "tan",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Đặt hai cực Bắc của hai nam châm gần nhau. Chúng sẽ thế nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Hai cực cùng tên thì đẩy nhau.",
+      "Đẩy nhau."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "magnet",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "dung",
+          "text": "Đẩy nhau"
+        },
+        {
+          "id": "sai0",
+          "text": "Hút nhau"
+        },
+        {
+          "id": "sai1",
+          "text": "Dính chặt vào nhau"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph2.tan.031",
+    "skillId": "phys.magnets",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Nam châm có hút được kẹp giấy qua một tờ giấy mỏng không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Lực từ đi xuyên qua giấy, nước, nhựa mỏng.",
+      "Có, lực hút đi xuyên qua giấy."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "magnet",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai1",
+          "text": "Chỉ khi giấy bị ướt"
+        },
+        {
+          "id": "sai0",
+          "text": "Không, giấy chặn lực hút"
+        },
+        {
+          "id": "dung",
+          "text": "Có, lực hút đi xuyên qua giấy"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph2.tan.032",
+    "skillId": "phys.magnets",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Nam châm hút mạnh nhất ở đâu?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Hai cực là chỗ hút mạnh nhất.",
+      "Ở hai đầu (hai cực)."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "magnet",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai1",
+          "text": "Hút đều mọi chỗ"
+        },
+        {
+          "id": "dung",
+          "text": "Ở hai đầu (hai cực)"
+        },
+        {
+          "id": "sai0",
+          "text": "Ở chính giữa"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph2.tan.033",
+    "skillId": "phys.magnets",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "La bàn chỉ hướng được là nhờ gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Trái Đất giống một nam châm khổng lồ.",
+      "Kim la bàn là một nam châm nhỏ."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "magnet",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai0",
+          "text": "Kim la bàn làm bằng nhựa"
+        },
+        {
+          "id": "sai1",
+          "text": "Gió thổi kim quay"
+        },
+        {
+          "id": "dung",
+          "text": "Kim la bàn là một nam châm nhỏ"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph2.tan.034",
+    "skillId": "phys.magnets",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Kim la bàn luôn chỉ về hướng nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Một đầu kim luôn chỉ về phía Bắc.",
+      "Hướng Bắc – Nam."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "magnet",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai1",
+          "text": "Bất kỳ hướng nào"
+        },
+        {
+          "id": "dung",
+          "text": "Hướng Bắc – Nam"
+        },
+        {
+          "id": "sai0",
+          "text": "Hướng Đông – Tây"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph2.tan.035",
+    "skillId": "phys.magnets",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Đưa nam châm lại gần một hộp sắt đặt trong chậu nước. Điều gì xảy ra?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Lực từ đi xuyên qua nước.",
+      "Hộp vẫn bị hút qua nước."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "magnet",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai0",
+          "text": "Nước làm mất lực hút"
+        },
+        {
+          "id": "sai1",
+          "text": "Hộp bị đẩy ra xa"
+        },
+        {
+          "id": "dung",
+          "text": "Hộp vẫn bị hút qua nước"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph2.tan.036",
+    "skillId": "phys.magnets",
+    "tier": "tan",
+    "difficulty": 5,
+    "minigame": "multiple-choice",
+    "prompt": "Cắt đôi một thanh nam châm. Mỗi nửa sẽ thế nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Nam châm nhỏ đến đâu cũng có hai cực.",
+      "Mỗi nửa lại có đủ hai cực Bắc và Nam."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "magnet",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai0",
+          "text": "Một nửa chỉ có cực Bắc, nửa kia chỉ có cực Nam"
+        },
+        {
+          "id": "sai1",
+          "text": "Cả hai nửa hết là nam châm"
+        },
+        {
+          "id": "dung",
+          "text": "Mỗi nửa lại có đủ hai cực Bắc và Nam"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph2.tan.037",
+    "skillId": "phys.magnets",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào bị nam châm hút? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật làm bằng sắt, thép thường bị nam châm hút.",
+      "Gỗ, nhựa, giấy, vải, thủy tinh không bị hút. Vàng cũng không!",
+      "Bị hút: con ốc sắt, mỏ neo, kẹp giấy."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "hut",
+          "label": "Bị hút",
+          "asset": "magnet"
+        },
+        {
+          "id": "khong",
+          "label": "Không bị hút",
+          "asset": "no-magnet"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "nail",
+            "text": "Con ốc sắt"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "anchor",
+            "text": "Mỏ neo"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "paperclip",
+            "text": "Kẹp giấy"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "apple",
+            "text": "Quả táo"
+          },
+          "bin": "khong"
+        },
+        {
+          "card": {
+            "asset": "ring",
+            "text": "Nhẫn vàng"
+          },
+          "bin": "khong",
+          "errorTag": "physics.all-metals-magnetic"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph2.tan.038",
+    "skillId": "phys.magnets",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào bị nam châm hút? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật làm bằng sắt, thép thường bị nam châm hút.",
+      "Gỗ, nhựa, giấy, vải, thủy tinh không bị hút. Vàng cũng không!",
+      "Bị hút: cờ lê, kim băng, hộp sắt."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "hut",
+          "label": "Bị hút",
+          "asset": "magnet"
+        },
+        {
+          "id": "khong",
+          "label": "Không bị hút",
+          "asset": "no-magnet"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "wrench",
+            "text": "Cờ lê"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "safety-pin",
+            "text": "Kim băng"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "can",
+            "text": "Hộp sắt"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "sponge",
+            "text": "Bọt biển"
+          },
+          "bin": "khong"
+        },
+        {
+          "card": {
+            "asset": "feather",
+            "text": "Lông vũ"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph2.tan.039",
+    "skillId": "phys.magnets",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào bị nam châm hút? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật làm bằng sắt, thép thường bị nam châm hút.",
+      "Gỗ, nhựa, giấy, vải, thủy tinh không bị hút. Vàng cũng không!",
+      "Bị hút: kim băng, mỏ neo, con ốc sắt."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "hut",
+          "label": "Bị hút",
+          "asset": "magnet"
+        },
+        {
+          "id": "khong",
+          "label": "Không bị hút",
+          "asset": "no-magnet"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "safety-pin",
+            "text": "Kim băng"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "anchor",
+            "text": "Mỏ neo"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "nail",
+            "text": "Con ốc sắt"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "sock",
+            "text": "Chiếc tất"
+          },
+          "bin": "khong"
+        },
+        {
+          "card": {
+            "asset": "feather",
+            "text": "Lông vũ"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph2.tan.040",
+    "skillId": "phys.magnets",
+    "tier": "tan",
+    "difficulty": 5,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào bị nam châm hút? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật làm bằng sắt, thép thường bị nam châm hút.",
+      "Gỗ, nhựa, giấy, vải, thủy tinh không bị hút. Vàng cũng không!",
+      "Bị hút: kim băng, lưỡi kéo, đinh ghim."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "hut",
+          "label": "Bị hút",
+          "asset": "magnet"
+        },
+        {
+          "id": "khong",
+          "label": "Không bị hút",
+          "asset": "no-magnet"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "safety-pin",
+            "text": "Kim băng"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "scissors",
+            "text": "Lưỡi kéo"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "pin",
+            "text": "Đinh ghim"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "bottle",
+            "text": "Chai nhựa"
+          },
+          "bin": "khong"
+        },
+        {
+          "card": {
+            "asset": "log",
+            "text": "Khúc gỗ"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph2.tan.041",
+    "skillId": "phys.magnets",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Nhẫn vàng là kim loại. Nam châm có hút nhẫn vàng không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Không phải kim loại nào cũng bị hút.",
+      "Không, vì vàng không bị nam châm hút."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "ring",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai0",
+          "text": "Có, vì mọi kim loại đều bị hút",
+          "errorTag": "physics.all-metals-magnetic"
+        },
+        {
+          "id": "sai1",
+          "text": "Có, vì nhẫn nhỏ"
+        },
+        {
+          "id": "dung",
+          "text": "Không, vì vàng không bị nam châm hút"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph2.tan.042",
+    "skillId": "phys.magnets",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Đồ vật nào sau đây KHÔNG bị nam châm hút?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Vải không bị hút.",
+      "Chiếc tất len."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "sock",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai0",
+          "text": "Kim băng"
+        },
+        {
+          "id": "sai1",
+          "text": "Cờ lê"
+        },
+        {
+          "id": "dung",
+          "text": "Chiếc tất len"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph2.tan.043",
+    "skillId": "phys.magnets",
+    "tier": "tan",
+    "difficulty": 5,
+    "minigame": "multiple-choice",
+    "prompt": "Cửa tủ lạnh giữ được tờ giấy nhờ nam châm nhỏ. Vì sao?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Nam châm hút cửa thép, giấy kẹp ở giữa.",
+      "Vì cửa tủ lạnh làm bằng thép nên hút nam châm."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "magnet",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai0",
+          "text": "Vì tờ giấy bị nam châm hút"
+        },
+        {
+          "id": "sai1",
+          "text": "Vì tủ lạnh rất lạnh"
+        },
+        {
+          "id": "dung",
+          "text": "Vì cửa tủ lạnh làm bằng thép nên hút nam châm"
+        }
+      ],
+      "answerId": "dung"
+    }
   }
 ]

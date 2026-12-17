@@ -119,7 +119,9 @@
     "physics_big-always-floats": "Nghĩ rằng vật to thì luôn nổi",
     "physics_same-size-same-weight": "Nghĩ rằng cùng kích thước thì cùng nặng",
     "mul_added-instead": "Cộng thay vì nhân",
-    "div_subtracted-instead": "Trừ thay vì chia"
+    "div_subtracted-instead": "Trừ thay vì chia",
+    "physics_all-metals-magnetic": "Nghĩ rằng mọi kim loại đều bị nam châm hút",
+    "sort_wrong": "Xếp nhầm nhóm"
   },
   "minigame": {
     "listenAgain": "Nghe lại",

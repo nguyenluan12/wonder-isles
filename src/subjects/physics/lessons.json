@@ -208,5 +208,254 @@
         }
       }
     ]
+  },
+  {
+    "id": "lesson.thung-lung-nam-cham.mam",
+    "regionId": "thung-lung-nam-cham",
+    "tier": "mam",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Đây là nam châm! Nam châm có thể hút một số đồ vật về phía nó."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "magnet",
+            "count": 1
+          },
+          {
+            "asset": "paperclip",
+            "count": 3
+          }
+        ],
+        "caption": "Nam châm hút kẹp giấy bằng thép"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "magnet",
+            "count": 1
+          },
+          {
+            "asset": "log",
+            "count": 1
+          }
+        ],
+        "caption": "Nam châm không hút khúc gỗ"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.thung-lung-nam-cham.mam.1",
+          "skillId": "phys.magnets",
+          "tier": "mam",
+          "difficulty": 1,
+          "minigame": "sort-bins",
+          "prompt": "Vật nào bị nam châm hút? Xếp vào đúng nhóm nhé!",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Vật bằng sắt thường bị hút.",
+            "Gỗ không bị hút.",
+            "Con ốc sắt bị hút, khúc gỗ thì không."
+          ],
+          "payload": {
+            "bins": [
+              {
+                "id": "hut",
+                "label": "Bị hút",
+                "asset": "magnet"
+              },
+              {
+                "id": "khong",
+                "label": "Không bị hút",
+                "asset": "no-magnet"
+              }
+            ],
+            "items": [
+              {
+                "card": {
+                  "asset": "nail"
+                },
+                "bin": "hut"
+              },
+              {
+                "card": {
+                  "asset": "log"
+                },
+                "bin": "khong"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "lesson.thung-lung-nam-cham.choi",
+    "regionId": "thung-lung-nam-cham",
+    "tier": "choi",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Nam châm hút những vật làm bằng sắt hoặc thép."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "nail",
+            "count": 1
+          },
+          {
+            "asset": "safety-pin",
+            "count": 1
+          },
+          {
+            "asset": "wrench",
+            "count": 1
+          }
+        ],
+        "caption": "Ốc sắt, kim băng, cờ lê: bị hút"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "pencil",
+            "count": 1
+          },
+          {
+            "asset": "bottle",
+            "count": 1
+          },
+          {
+            "asset": "sock",
+            "count": 1
+          }
+        ],
+        "caption": "Gỗ, nhựa, vải: không bị hút"
+      },
+      {
+        "type": "say",
+        "text": "Chú ý: nhẫn vàng là kim loại nhưng nam châm không hút đâu nhé!"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.thung-lung-nam-cham.choi.1",
+          "skillId": "phys.magnets",
+          "tier": "choi",
+          "difficulty": 1,
+          "minigame": "sort-bins",
+          "prompt": "Xếp đồ vật vào đúng nhóm nhé!",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Vật bằng sắt, thép thì bị hút.",
+            "Vàng không bị hút.",
+            "Kim băng bị hút; nhẫn vàng và bút chì thì không."
+          ],
+          "payload": {
+            "bins": [
+              {
+                "id": "hut",
+                "label": "Bị hút",
+                "asset": "magnet"
+              },
+              {
+                "id": "khong",
+                "label": "Không bị hút",
+                "asset": "no-magnet"
+              }
+            ],
+            "items": [
+              {
+                "card": {
+                  "asset": "safety-pin",
+                  "text": "Kim băng"
+                },
+                "bin": "hut"
+              },
+              {
+                "card": {
+                  "asset": "ring",
+                  "text": "Nhẫn vàng"
+                },
+                "bin": "khong",
+                "errorTag": "physics.all-metals-magnetic"
+              },
+              {
+                "card": {
+                  "asset": "pencil",
+                  "text": "Bút chì"
+                },
+                "bin": "khong"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "lesson.thung-lung-nam-cham.tan",
+    "regionId": "thung-lung-nam-cham",
+    "tier": "tan",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Mỗi nam châm có hai cực: cực Bắc và cực Nam."
+      },
+      {
+        "type": "say",
+        "text": "Hai cực khác tên thì hút nhau, hai cực cùng tên thì đẩy nhau."
+      },
+      {
+        "type": "say",
+        "text": "Lực hút của nam châm còn đi xuyên qua được giấy, nước và nhựa mỏng."
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.thung-lung-nam-cham.tan.1",
+          "skillId": "phys.magnets",
+          "tier": "tan",
+          "difficulty": 1,
+          "minigame": "multiple-choice",
+          "prompt": "Đặt hai cực Nam của hai nam châm gần nhau. Chúng sẽ thế nào?",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Hai cực này cùng tên hay khác tên?",
+            "Cùng tên thì đẩy nhau.",
+            "Hai cực Nam đẩy nhau."
+          ],
+          "payload": {
+            "visuals": [
+              {
+                "asset": "magnet",
+                "count": 2
+              }
+            ],
+            "choices": [
+              {
+                "id": "day",
+                "text": "Đẩy nhau"
+              },
+              {
+                "id": "hut",
+                "text": "Hút nhau"
+              },
+              {
+                "id": "im",
+                "text": "Không có gì xảy ra"
+              }
+            ],
+            "answerId": "day"
+          }
+        }
+      }
+    ]
   }
 ]

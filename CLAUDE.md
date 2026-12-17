@@ -30,7 +30,9 @@ Trước khi commit: `npm run typecheck && npm test` (và `npm run test:e2e` n�
 | `assets/theme.ts` | Theme pack: khóa tài nguyên → emoji tạm | — |
 | `i18n/vi.json` | Mọi chuỗi UI. Khóa chứa `.` thì thay bằng `_` (vd. errorTags) | — |
 
-Router: HashRouter (`src/App.tsx`). Luồng: `/` hồ sơ → `/new` → `/map` → `/region/:id` → `/play/:regionId/:nodeId` | `/patrol/:regionId`; `/shop`, `/parent`.
+Router: HashRouter (`src/App.tsx`, các màn lazy-load). Luồng: `/` hồ sơ → `/new` (tên → tuổi → trứng → nở → kiểm tra hành trang) → `/map` → `/island/:id` (nếu đảo có >1 vùng cho dải tuổi) → `/region/:id` → `/play/:regionId/:nodeId` | `/patrol/:regionId`; `/shop`, `/home`, `/parent`.
+
+Mini-game hiện có (7): multiple-choice, number-input, drag-match (chạm-để-ghép), order-sequence, listen-choose, float-sink-lab, sort-bins.
 
 ## Luật chơi (giá trị chuẩn — đừng đổi tùy tiện, có test khóa)
 Mastery `round(0.8m + 0.2·(đúng?100:0))` chỉ lần thử đầu · độ khó 1–5: +1 sau 3 đúng liên tiếp, −1 sau 2 sai · gợi ý 3 bậc (bậc 2 bỏ 1 phương án sai, bậc 3 làm nổi bật đáp án `data-hint="true"`) · luyện tập 6 câu (≥90% 3★, ≥70% 2★) · Hộ Vệ 6 máu, tối đa 14 câu (≤7 câu 3★, ≤10 2★) · tuần tra 5 câu, interval ×2 nếu ≥80% (tối đa 30 ngày), về 1 ngày nếu <50% · vỏ sò +1/câu đúng lần đầu, +5/nút · thú tiến hóa ở 9★ và 24★ · tuổi→dải: ≤5 mam, 6–7 choi, ≥8 tan.

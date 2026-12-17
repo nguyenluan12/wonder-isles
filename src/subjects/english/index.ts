@@ -12,9 +12,25 @@ export const englishSubject: SubjectModule = {
     mapPosition: { x: 72, y: 30 },
   },
   skills: [
-    { id: "en.vocab", name: "Từ vựng: trái cây & màu sắc", gdptRef: "GDPT 2018 – Tiếng Anh tiểu học: từ vựng chủ đề đồ ăn, màu sắc", tiers: ["mam", "choi", "tan"] },
+    {
+      id: "en.vocab",
+      name: "Từ vựng: trái cây & màu sắc",
+      gdptRef: "GDPT 2018 – Tiếng Anh tiểu học: từ vựng chủ đề đồ ăn, màu sắc",
+      tiers: ["mam", "choi", "tan"],
+    },
     { id: "en.numbers", name: "Số đếm tiếng Anh", gdptRef: "GDPT 2018 – Tiếng Anh tiểu học: số đếm", tiers: ["mam", "choi"] },
-    { id: "en.sentences", name: "Câu giao tiếp khi mua bán", gdptRef: "GDPT 2018 – Tiếng Anh tiểu học: hỏi đáp mua bán", tiers: ["tan"] },
+    {
+      id: "en.animals",
+      name: "Con vật quanh em",
+      gdptRef: "GDPT 2018 – Tiếng Anh tiểu học: chủ đề con vật",
+      tiers: ["mam", "choi", "tan"],
+    },
+    {
+      id: "en.sentences",
+      name: "Câu giao tiếp khi mua bán",
+      gdptRef: "GDPT 2018 – Tiếng Anh tiểu học: hỏi đáp mua bán",
+      tiers: ["tan"],
+    },
   ],
   regions: [
     {
@@ -28,6 +44,19 @@ export const englishSubject: SubjectModule = {
         { id: "cho-cang.practice-2", kind: "practice", title: "Luyện tập 2" },
         { id: "cho-cang.practice-3", kind: "practice", title: "Luyện tập 3" },
         { id: "cho-cang.challenge", kind: "challenge", title: "Hộ Vệ Chợ Cảng" },
+      ],
+    },
+    {
+      id: "vuon-thu",
+      islandId: "ngon-tu",
+      name: "Vườn Thú",
+      skills: ["en.animals"],
+      nodes: [
+        { id: "vuon-thu.lesson", kind: "lesson", title: "Khám phá" },
+        { id: "vuon-thu.practice-1", kind: "practice", title: "Luyện tập 1" },
+        { id: "vuon-thu.practice-2", kind: "practice", title: "Luyện tập 2" },
+        { id: "vuon-thu.practice-3", kind: "practice", title: "Luyện tập 3" },
+        { id: "vuon-thu.challenge", kind: "challenge", title: "Hộ Vệ Vườn Thú" },
       ],
     },
   ],

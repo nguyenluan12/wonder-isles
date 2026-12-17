@@ -12,8 +12,24 @@ export const physicsSubject: SubjectModule = {
     mapPosition: { x: 52, y: 74 },
   },
   skills: [
-    { id: "phys.float-sink", name: "Dự đoán vật chìm hay nổi", gdptRef: "GDPT 2018 – Tự nhiên và Xã hội / Khoa học: tính chất của nước, vật chìm nổi", tiers: ["mam", "choi", "tan"] },
-    { id: "phys.materials", name: "Vật liệu quanh em", gdptRef: "GDPT 2018 – Khoa học: một số vật liệu thông dụng", tiers: ["choi", "tan"] },
+    {
+      id: "phys.float-sink",
+      name: "Dự đoán vật chìm hay nổi",
+      gdptRef: "GDPT 2018 – Tự nhiên và Xã hội / Khoa học: tính chất của nước, vật chìm nổi",
+      tiers: ["mam", "choi", "tan"],
+    },
+    {
+      id: "phys.materials",
+      name: "Vật liệu quanh em",
+      gdptRef: "GDPT 2018 – Khoa học: một số vật liệu thông dụng",
+      tiers: ["choi", "tan"],
+    },
+    {
+      id: "phys.magnets",
+      name: "Nam châm hút gì?",
+      gdptRef: "GDPT 2018 – Khoa học: nam châm (mở rộng)",
+      tiers: ["mam", "choi", "tan"],
+    },
     { id: "phys.density", name: "Vì sao vật nổi hay chìm", gdptRef: "GDPT 2018 – Khoa học: nước và không khí", tiers: ["tan"] },
   ],
   regions: [
@@ -28,6 +44,19 @@ export const physicsSubject: SubjectModule = {
         { id: "ho-chim-noi.practice-2", kind: "practice", title: "Luyện tập 2" },
         { id: "ho-chim-noi.practice-3", kind: "practice", title: "Luyện tập 3" },
         { id: "ho-chim-noi.challenge", kind: "challenge", title: "Hộ Vệ Hồ" },
+      ],
+    },
+    {
+      id: "thung-lung-nam-cham",
+      islandId: "nang-luong",
+      name: "Thung Lũng Nam Châm",
+      skills: ["phys.magnets"],
+      nodes: [
+        { id: "thung-lung-nam-cham.lesson", kind: "lesson", title: "Khám phá" },
+        { id: "thung-lung-nam-cham.practice-1", kind: "practice", title: "Luyện tập 1" },
+        { id: "thung-lung-nam-cham.practice-2", kind: "practice", title: "Luyện tập 2" },
+        { id: "thung-lung-nam-cham.practice-3", kind: "practice", title: "Luyện tập 3" },
+        { id: "thung-lung-nam-cham.challenge", kind: "challenge", title: "Hộ Vệ Thung Lũng" },
       ],
     },
   ],

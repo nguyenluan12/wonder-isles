@@ -219,5 +219,205 @@
         }
       }
     ]
+  },
+  {
+    "id": "lesson.vuon-thu.mam",
+    "regionId": "vuon-thu",
+    "tier": "mam",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Chào mừng đến Vườn Thú! Mình cùng học tên con vật bằng tiếng Anh nhé."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "cat",
+            "count": 1
+          }
+        ],
+        "caption": "cat — con mèo"
+      },
+      {
+        "type": "say",
+        "text": "cat",
+        "lang": "en-US"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "dog",
+            "count": 1
+          }
+        ],
+        "caption": "dog — con chó"
+      },
+      {
+        "type": "say",
+        "text": "dog",
+        "lang": "en-US"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.vuon-thu.mam.1",
+          "skillId": "en.animals",
+          "tier": "mam",
+          "difficulty": 1,
+          "minigame": "listen-choose",
+          "prompt": "Nghe và chạm vào con vật đúng nhé!",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Nghe lại thật kỹ nhé!",
+            "Con vật này kêu meo meo.",
+            "'cat' là con mèo."
+          ],
+          "payload": {
+            "say": "cat",
+            "lang": "en-US",
+            "choices": [
+              {
+                "id": "dog",
+                "asset": "dog"
+              },
+              {
+                "id": "cat",
+                "asset": "cat"
+              }
+            ],
+            "answerId": "cat"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "lesson.vuon-thu.choi",
+    "regionId": "vuon-thu",
+    "tier": "choi",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Có con vật sống trên cạn, có con sống dưới nước."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "horse",
+            "count": 1
+          },
+          {
+            "asset": "rabbit",
+            "count": 1
+          }
+        ],
+        "caption": "horse, rabbit — trên cạn"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "fish",
+            "count": 1
+          },
+          {
+            "asset": "crab",
+            "count": 1
+          }
+        ],
+        "caption": "fish, crab — dưới nước"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.vuon-thu.choi.1",
+          "skillId": "en.animals",
+          "tier": "choi",
+          "difficulty": 1,
+          "minigame": "sort-bins",
+          "prompt": "Con vật nào sống trên cạn, con nào sống dưới nước?",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Nghĩ xem con vật này bơi hay đi bộ.",
+            "Cá sống dưới nước.",
+            "horse: trên cạn · fish: dưới nước."
+          ],
+          "payload": {
+            "bins": [
+              {
+                "id": "land",
+                "label": "Trên cạn",
+                "asset": "land"
+              },
+              {
+                "id": "water",
+                "label": "Dưới nước",
+                "asset": "water"
+              }
+            ],
+            "items": [
+              {
+                "card": {
+                  "asset": "horse",
+                  "text": "horse"
+                },
+                "bin": "land"
+              },
+              {
+                "card": {
+                  "asset": "fish",
+                  "text": "fish"
+                },
+                "bin": "water"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "lesson.vuon-thu.tan",
+    "regionId": "vuon-thu",
+    "tier": "tan",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Để nói con vật biết làm gì, dùng 'can': Birds can fly. Fish can swim."
+      },
+      {
+        "type": "say",
+        "text": "Birds can fly. Fish can swim.",
+        "lang": "en-US"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.vuon-thu.tan.1",
+          "skillId": "en.animals",
+          "tier": "tan",
+          "difficulty": 1,
+          "minigame": "order-sequence",
+          "prompt": "Sắp xếp thành câu: \"Con thỏ biết nhảy\"",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Câu bắt đầu bằng con vật.",
+            "Sau 'Rabbits' là 'can'.",
+            "Câu đúng: Rabbits can hop."
+          ],
+          "payload": {
+            "tokens": [
+              "Rabbits",
+              "can",
+              "hop"
+            ],
+            "lang": "en-US"
+          }
+        }
+      }
+    ]
   }
 ]

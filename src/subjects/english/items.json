@@ -1932,5 +1932,1566 @@
       "answerId": "o1"
     },
     "promptLang": "vi-VN"
+  },
+  {
+    "id": "en2.mam.001",
+    "skillId": "en.animals",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào con vật đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là tên một con vật.",
+      "'cat' là con mèo."
+    ],
+    "payload": {
+      "say": "cat",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "bird",
+          "asset": "bird"
+        },
+        {
+          "id": "cat",
+          "asset": "cat"
+        },
+        {
+          "id": "pig",
+          "asset": "pig"
+        }
+      ],
+      "answerId": "cat"
+    }
+  },
+  {
+    "id": "en2.mam.002",
+    "skillId": "en.animals",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào con vật đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là tên một con vật.",
+      "'dog' là con chó."
+    ],
+    "payload": {
+      "say": "dog",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "cow",
+          "asset": "cow"
+        },
+        {
+          "id": "lion",
+          "asset": "lion"
+        },
+        {
+          "id": "dog",
+          "asset": "dog"
+        }
+      ],
+      "answerId": "dog"
+    }
+  },
+  {
+    "id": "en2.mam.003",
+    "skillId": "en.animals",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào con vật đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là tên một con vật.",
+      "'bird' là con chim."
+    ],
+    "payload": {
+      "say": "bird",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "bird",
+          "asset": "bird"
+        },
+        {
+          "id": "rabbit",
+          "asset": "rabbit"
+        },
+        {
+          "id": "elephant",
+          "asset": "elephant"
+        }
+      ],
+      "answerId": "bird"
+    }
+  },
+  {
+    "id": "en2.mam.004",
+    "skillId": "en.animals",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào con vật đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là tên một con vật.",
+      "'cow' là con bò."
+    ],
+    "payload": {
+      "say": "cow",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "cow",
+          "asset": "cow"
+        },
+        {
+          "id": "lion",
+          "asset": "lion"
+        },
+        {
+          "id": "pig",
+          "asset": "pig"
+        }
+      ],
+      "answerId": "cow"
+    }
+  },
+  {
+    "id": "en2.mam.005",
+    "skillId": "en.animals",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào con vật đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là tên một con vật.",
+      "'pig' là con lợn."
+    ],
+    "payload": {
+      "say": "pig",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "monkey",
+          "asset": "monkey"
+        },
+        {
+          "id": "pig",
+          "asset": "pig"
+        },
+        {
+          "id": "dog",
+          "asset": "dog"
+        }
+      ],
+      "answerId": "pig"
+    }
+  },
+  {
+    "id": "en2.mam.006",
+    "skillId": "en.animals",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào con vật đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là tên một con vật.",
+      "'elephant' là con voi."
+    ],
+    "payload": {
+      "say": "elephant",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "elephant",
+          "asset": "elephant"
+        },
+        {
+          "id": "pig",
+          "asset": "pig"
+        },
+        {
+          "id": "monkey",
+          "asset": "monkey"
+        }
+      ],
+      "answerId": "elephant"
+    }
+  },
+  {
+    "id": "en2.mam.007",
+    "skillId": "en.animals",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào con vật đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là tên một con vật.",
+      "'monkey' là con khỉ."
+    ],
+    "payload": {
+      "say": "monkey",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "monkey",
+          "asset": "monkey"
+        },
+        {
+          "id": "horse",
+          "asset": "horse"
+        },
+        {
+          "id": "lion",
+          "asset": "lion"
+        }
+      ],
+      "answerId": "monkey"
+    }
+  },
+  {
+    "id": "en2.mam.008",
+    "skillId": "en.animals",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào con vật đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là tên một con vật.",
+      "'lion' là con sư tử."
+    ],
+    "payload": {
+      "say": "lion",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "lion",
+          "asset": "lion"
+        },
+        {
+          "id": "pig",
+          "asset": "pig"
+        },
+        {
+          "id": "monkey",
+          "asset": "monkey"
+        }
+      ],
+      "answerId": "lion"
+    }
+  },
+  {
+    "id": "en2.mam.009",
+    "skillId": "en.animals",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào con vật đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là tên một con vật.",
+      "'rabbit' là con thỏ."
+    ],
+    "payload": {
+      "say": "rabbit",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "dog",
+          "asset": "dog"
+        },
+        {
+          "id": "rabbit",
+          "asset": "rabbit"
+        },
+        {
+          "id": "pig",
+          "asset": "pig"
+        }
+      ],
+      "answerId": "rabbit"
+    }
+  },
+  {
+    "id": "en2.mam.010",
+    "skillId": "en.animals",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào con vật đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là tên một con vật.",
+      "'horse' là con ngựa."
+    ],
+    "payload": {
+      "say": "horse",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "rabbit",
+          "asset": "rabbit"
+        },
+        {
+          "id": "horse",
+          "asset": "horse"
+        },
+        {
+          "id": "bird",
+          "asset": "bird"
+        }
+      ],
+      "answerId": "horse"
+    }
+  },
+  {
+    "id": "en2.mam.011",
+    "skillId": "en.animals",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "sort-bins",
+    "prompt": "Con vật nào sống trên cạn, con nào sống dưới nước?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem con vật này bơi hay đi bộ.",
+      "Cá, cua, bạch tuộc, cá voi sống dưới nước.",
+      "Dưới nước: con cá."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "land",
+          "label": "Trên cạn",
+          "asset": "land"
+        },
+        {
+          "id": "water",
+          "label": "Dưới nước",
+          "asset": "water"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "cow"
+          },
+          "bin": "land"
+        },
+        {
+          "card": {
+            "asset": "rabbit"
+          },
+          "bin": "land"
+        },
+        {
+          "card": {
+            "asset": "fish"
+          },
+          "bin": "water"
+        }
+      ]
+    }
+  },
+  {
+    "id": "en2.mam.012",
+    "skillId": "en.animals",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "sort-bins",
+    "prompt": "Con vật nào sống trên cạn, con nào sống dưới nước?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem con vật này bơi hay đi bộ.",
+      "Cá, cua, bạch tuộc, cá voi sống dưới nước.",
+      "Dưới nước: con cá."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "land",
+          "label": "Trên cạn",
+          "asset": "land"
+        },
+        {
+          "id": "water",
+          "label": "Dưới nước",
+          "asset": "water"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "rabbit"
+          },
+          "bin": "land"
+        },
+        {
+          "card": {
+            "asset": "cat"
+          },
+          "bin": "land"
+        },
+        {
+          "card": {
+            "asset": "fish"
+          },
+          "bin": "water"
+        }
+      ]
+    }
+  },
+  {
+    "id": "en2.mam.013",
+    "skillId": "en.animals",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Con vật nào sống trên cạn, con nào sống dưới nước?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem con vật này bơi hay đi bộ.",
+      "Cá, cua, bạch tuộc, cá voi sống dưới nước.",
+      "Dưới nước: cá voi."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "land",
+          "label": "Trên cạn",
+          "asset": "land"
+        },
+        {
+          "id": "water",
+          "label": "Dưới nước",
+          "asset": "water"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "bird"
+          },
+          "bin": "land"
+        },
+        {
+          "card": {
+            "asset": "pig"
+          },
+          "bin": "land"
+        },
+        {
+          "card": {
+            "asset": "whale"
+          },
+          "bin": "water"
+        }
+      ]
+    }
+  },
+  {
+    "id": "en2.mam.014",
+    "skillId": "en.animals",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Con vật nào sống trên cạn, con nào sống dưới nước?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem con vật này bơi hay đi bộ.",
+      "Cá, cua, bạch tuộc, cá voi sống dưới nước.",
+      "Dưới nước: bạch tuộc."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "land",
+          "label": "Trên cạn",
+          "asset": "land"
+        },
+        {
+          "id": "water",
+          "label": "Dưới nước",
+          "asset": "water"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "elephant"
+          },
+          "bin": "land"
+        },
+        {
+          "card": {
+            "asset": "cat"
+          },
+          "bin": "land"
+        },
+        {
+          "card": {
+            "asset": "octopus"
+          },
+          "bin": "water"
+        }
+      ]
+    }
+  },
+  {
+    "id": "en2.choi.015",
+    "skillId": "en.animals",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "drag-match",
+    "prompt": "Ghép mỗi từ tiếng Anh với con vật đúng!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc từng từ thật chậm nhé.",
+      "Chạm vào một từ, rồi chạm vào con vật của nó.",
+      "cat = con mèo · dog = con chó · bird = con chim"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "cat"
+          },
+          "right": {
+            "asset": "cat"
+          }
+        },
+        {
+          "left": {
+            "text": "dog"
+          },
+          "right": {
+            "asset": "dog"
+          }
+        },
+        {
+          "left": {
+            "text": "bird"
+          },
+          "right": {
+            "asset": "bird"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "en2.choi.016",
+    "skillId": "en.animals",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "drag-match",
+    "prompt": "Ghép mỗi từ tiếng Anh với con vật đúng!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc từng từ thật chậm nhé.",
+      "Chạm vào một từ, rồi chạm vào con vật của nó.",
+      "cow = con bò · pig = con lợn · elephant = con voi"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "cow"
+          },
+          "right": {
+            "asset": "cow"
+          }
+        },
+        {
+          "left": {
+            "text": "pig"
+          },
+          "right": {
+            "asset": "pig"
+          }
+        },
+        {
+          "left": {
+            "text": "elephant"
+          },
+          "right": {
+            "asset": "elephant"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "en2.choi.017",
+    "skillId": "en.animals",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "drag-match",
+    "prompt": "Ghép mỗi từ tiếng Anh với con vật đúng!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc từng từ thật chậm nhé.",
+      "Chạm vào một từ, rồi chạm vào con vật của nó.",
+      "monkey = con khỉ · lion = con sư tử · rabbit = con thỏ"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "monkey"
+          },
+          "right": {
+            "asset": "monkey"
+          }
+        },
+        {
+          "left": {
+            "text": "lion"
+          },
+          "right": {
+            "asset": "lion"
+          }
+        },
+        {
+          "left": {
+            "text": "rabbit"
+          },
+          "right": {
+            "asset": "rabbit"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "en2.choi.018",
+    "skillId": "en.animals",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "drag-match",
+    "prompt": "Ghép mỗi từ tiếng Anh với con vật đúng!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc từng từ thật chậm nhé.",
+      "Chạm vào một từ, rồi chạm vào con vật của nó.",
+      "horse = con ngựa · fish = con cá · whale = cá voi"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "horse"
+          },
+          "right": {
+            "asset": "horse"
+          }
+        },
+        {
+          "left": {
+            "text": "fish"
+          },
+          "right": {
+            "asset": "fish"
+          }
+        },
+        {
+          "left": {
+            "text": "whale"
+          },
+          "right": {
+            "asset": "whale"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "en2.choi.019",
+    "skillId": "en.animals",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "drag-match",
+    "prompt": "Ghép mỗi từ tiếng Anh với con vật đúng!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc từng từ thật chậm nhé.",
+      "Chạm vào một từ, rồi chạm vào con vật của nó.",
+      "whale = cá voi · crab = con cua · octopus = bạch tuộc"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "whale"
+          },
+          "right": {
+            "asset": "whale"
+          }
+        },
+        {
+          "left": {
+            "text": "crab"
+          },
+          "right": {
+            "asset": "crab"
+          }
+        },
+        {
+          "left": {
+            "text": "octopus"
+          },
+          "right": {
+            "asset": "octopus"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "en2.choi.020",
+    "skillId": "en.animals",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Hình nào là 'dog'?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại từ tiếng Anh nhé.",
+      "Đây là tên một con vật.",
+      "'dog' là con chó."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "whale",
+          "asset": "whale"
+        },
+        {
+          "id": "dog",
+          "asset": "dog"
+        },
+        {
+          "id": "fish",
+          "asset": "fish"
+        }
+      ],
+      "answerId": "dog"
+    }
+  },
+  {
+    "id": "en2.choi.021",
+    "skillId": "en.animals",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Hình nào là 'whale'?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại từ tiếng Anh nhé.",
+      "Đây là tên một con vật.",
+      "'whale' là cá voi."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "cat",
+          "asset": "cat"
+        },
+        {
+          "id": "whale",
+          "asset": "whale"
+        },
+        {
+          "id": "lion",
+          "asset": "lion"
+        }
+      ],
+      "answerId": "whale"
+    }
+  },
+  {
+    "id": "en2.choi.022",
+    "skillId": "en.animals",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Hình nào là 'pig'?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại từ tiếng Anh nhé.",
+      "Đây là tên một con vật.",
+      "'pig' là con lợn."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "rabbit",
+          "asset": "rabbit"
+        },
+        {
+          "id": "pig",
+          "asset": "pig"
+        },
+        {
+          "id": "lion",
+          "asset": "lion"
+        }
+      ],
+      "answerId": "pig"
+    }
+  },
+  {
+    "id": "en2.choi.023",
+    "skillId": "en.animals",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Hình nào là 'octopus'?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại từ tiếng Anh nhé.",
+      "Đây là tên một con vật.",
+      "'octopus' là bạch tuộc."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "monkey",
+          "asset": "monkey"
+        },
+        {
+          "id": "cat",
+          "asset": "cat"
+        },
+        {
+          "id": "octopus",
+          "asset": "octopus"
+        }
+      ],
+      "answerId": "octopus"
+    }
+  },
+  {
+    "id": "en2.choi.024",
+    "skillId": "en.animals",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Hình nào là 'elephant'?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại từ tiếng Anh nhé.",
+      "Đây là tên một con vật.",
+      "'elephant' là con voi."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "bird",
+          "asset": "bird"
+        },
+        {
+          "id": "lion",
+          "asset": "lion"
+        },
+        {
+          "id": "elephant",
+          "asset": "elephant"
+        }
+      ],
+      "answerId": "elephant"
+    }
+  },
+  {
+    "id": "en2.choi.025",
+    "skillId": "en.animals",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Hình nào là 'lion'?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại từ tiếng Anh nhé.",
+      "Đây là tên một con vật.",
+      "'lion' là con sư tử."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "fish",
+          "asset": "fish"
+        },
+        {
+          "id": "lion",
+          "asset": "lion"
+        },
+        {
+          "id": "pig",
+          "asset": "pig"
+        }
+      ],
+      "answerId": "lion"
+    }
+  },
+  {
+    "id": "en2.choi.026",
+    "skillId": "en.animals",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Con vật nào sống trên cạn, con nào sống dưới nước?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem con vật này bơi hay đi bộ.",
+      "Cá, cua, bạch tuộc, cá voi sống dưới nước.",
+      "Dưới nước: con cá, bạch tuộc."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "land",
+          "label": "Trên cạn",
+          "asset": "land"
+        },
+        {
+          "id": "water",
+          "label": "Dưới nước",
+          "asset": "water"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "rabbit",
+            "text": "rabbit"
+          },
+          "bin": "land"
+        },
+        {
+          "card": {
+            "asset": "dog",
+            "text": "dog"
+          },
+          "bin": "land"
+        },
+        {
+          "card": {
+            "asset": "fish",
+            "text": "fish"
+          },
+          "bin": "water"
+        },
+        {
+          "card": {
+            "asset": "octopus",
+            "text": "octopus"
+          },
+          "bin": "water"
+        }
+      ]
+    }
+  },
+  {
+    "id": "en2.choi.027",
+    "skillId": "en.animals",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Con vật nào sống trên cạn, con nào sống dưới nước?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem con vật này bơi hay đi bộ.",
+      "Cá, cua, bạch tuộc, cá voi sống dưới nước.",
+      "Dưới nước: con cá, bạch tuộc."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "land",
+          "label": "Trên cạn",
+          "asset": "land"
+        },
+        {
+          "id": "water",
+          "label": "Dưới nước",
+          "asset": "water"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "rabbit",
+            "text": "rabbit"
+          },
+          "bin": "land"
+        },
+        {
+          "card": {
+            "asset": "monkey",
+            "text": "monkey"
+          },
+          "bin": "land"
+        },
+        {
+          "card": {
+            "asset": "fish",
+            "text": "fish"
+          },
+          "bin": "water"
+        },
+        {
+          "card": {
+            "asset": "octopus",
+            "text": "octopus"
+          },
+          "bin": "water"
+        }
+      ]
+    }
+  },
+  {
+    "id": "en2.choi.028",
+    "skillId": "en.animals",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "sort-bins",
+    "prompt": "Con vật nào sống trên cạn, con nào sống dưới nước?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem con vật này bơi hay đi bộ.",
+      "Cá, cua, bạch tuộc, cá voi sống dưới nước.",
+      "Dưới nước: con cua, cá voi."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "land",
+          "label": "Trên cạn",
+          "asset": "land"
+        },
+        {
+          "id": "water",
+          "label": "Dưới nước",
+          "asset": "water"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "lion",
+            "text": "lion"
+          },
+          "bin": "land"
+        },
+        {
+          "card": {
+            "asset": "cow",
+            "text": "cow"
+          },
+          "bin": "land"
+        },
+        {
+          "card": {
+            "asset": "crab",
+            "text": "crab"
+          },
+          "bin": "water"
+        },
+        {
+          "card": {
+            "asset": "whale",
+            "text": "whale"
+          },
+          "bin": "water"
+        }
+      ]
+    }
+  },
+  {
+    "id": "en2.choi.029",
+    "skillId": "en.animals",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "sort-bins",
+    "prompt": "Con vật nào sống trên cạn, con nào sống dưới nước?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem con vật này bơi hay đi bộ.",
+      "Cá, cua, bạch tuộc, cá voi sống dưới nước.",
+      "Dưới nước: cá voi, bạch tuộc."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "land",
+          "label": "Trên cạn",
+          "asset": "land"
+        },
+        {
+          "id": "water",
+          "label": "Dưới nước",
+          "asset": "water"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "lion",
+            "text": "lion"
+          },
+          "bin": "land"
+        },
+        {
+          "card": {
+            "asset": "cow",
+            "text": "cow"
+          },
+          "bin": "land"
+        },
+        {
+          "card": {
+            "asset": "whale",
+            "text": "whale"
+          },
+          "bin": "water"
+        },
+        {
+          "card": {
+            "asset": "octopus",
+            "text": "octopus"
+          },
+          "bin": "water"
+        }
+      ]
+    }
+  },
+  {
+    "id": "en2.tan.030",
+    "skillId": "en.animals",
+    "tier": "tan",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Which animal can fly?",
+    "promptLang": "en-US",
+    "hints": [
+      "Đọc kỹ câu hỏi tiếng Anh nhé.",
+      "Gợi ý: con vật đó là con chim.",
+      "The answer is 'bird'."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "bird",
+          "asset": "bird",
+          "text": "bird"
+        },
+        {
+          "id": "fish",
+          "asset": "fish",
+          "text": "fish"
+        },
+        {
+          "id": "lion",
+          "asset": "lion",
+          "text": "lion"
+        }
+      ],
+      "answerId": "bird"
+    }
+  },
+  {
+    "id": "en2.tan.031",
+    "skillId": "en.animals",
+    "tier": "tan",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Which animal lives in the sea and is very big?",
+    "promptLang": "en-US",
+    "hints": [
+      "Đọc kỹ câu hỏi tiếng Anh nhé.",
+      "Gợi ý: con vật đó là cá voi.",
+      "The answer is 'whale'."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "crab",
+          "asset": "crab",
+          "text": "crab"
+        },
+        {
+          "id": "whale",
+          "asset": "whale",
+          "text": "whale"
+        },
+        {
+          "id": "fish",
+          "asset": "fish",
+          "text": "fish"
+        }
+      ],
+      "answerId": "whale"
+    }
+  },
+  {
+    "id": "en2.tan.032",
+    "skillId": "en.animals",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Which animal says 'moo'?",
+    "promptLang": "en-US",
+    "hints": [
+      "Đọc kỹ câu hỏi tiếng Anh nhé.",
+      "Gợi ý: con vật đó là con bò.",
+      "The answer is 'cow'."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "lion",
+          "asset": "lion",
+          "text": "lion"
+        },
+        {
+          "id": "crab",
+          "asset": "crab",
+          "text": "crab"
+        },
+        {
+          "id": "cow",
+          "asset": "cow",
+          "text": "cow"
+        }
+      ],
+      "answerId": "cow"
+    }
+  },
+  {
+    "id": "en2.tan.033",
+    "skillId": "en.animals",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Which animal is big and grey with a long nose?",
+    "promptLang": "en-US",
+    "hints": [
+      "Đọc kỹ câu hỏi tiếng Anh nhé.",
+      "Gợi ý: con vật đó là con voi.",
+      "The answer is 'elephant'."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "elephant",
+          "asset": "elephant",
+          "text": "elephant"
+        },
+        {
+          "id": "octopus",
+          "asset": "octopus",
+          "text": "octopus"
+        },
+        {
+          "id": "fish",
+          "asset": "fish",
+          "text": "fish"
+        }
+      ],
+      "answerId": "elephant"
+    }
+  },
+  {
+    "id": "en2.tan.034",
+    "skillId": "en.animals",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Which animal likes bananas?",
+    "promptLang": "en-US",
+    "hints": [
+      "Đọc kỹ câu hỏi tiếng Anh nhé.",
+      "Gợi ý: con vật đó là con khỉ.",
+      "The answer is 'monkey'."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "monkey",
+          "asset": "monkey",
+          "text": "monkey"
+        },
+        {
+          "id": "octopus",
+          "asset": "octopus",
+          "text": "octopus"
+        },
+        {
+          "id": "whale",
+          "asset": "whale",
+          "text": "whale"
+        }
+      ],
+      "answerId": "monkey"
+    }
+  },
+  {
+    "id": "en2.tan.035",
+    "skillId": "en.animals",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Which animal is the king of the jungle?",
+    "promptLang": "en-US",
+    "hints": [
+      "Đọc kỹ câu hỏi tiếng Anh nhé.",
+      "Gợi ý: con vật đó là con sư tử.",
+      "The answer is 'lion'."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "monkey",
+          "asset": "monkey",
+          "text": "monkey"
+        },
+        {
+          "id": "whale",
+          "asset": "whale",
+          "text": "whale"
+        },
+        {
+          "id": "lion",
+          "asset": "lion",
+          "text": "lion"
+        }
+      ],
+      "answerId": "lion"
+    }
+  },
+  {
+    "id": "en2.tan.036",
+    "skillId": "en.animals",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Which animal has eight legs and lives in the sea?",
+    "promptLang": "en-US",
+    "hints": [
+      "Đọc kỹ câu hỏi tiếng Anh nhé.",
+      "Gợi ý: con vật đó là bạch tuộc.",
+      "The answer is 'octopus'."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "fish",
+          "asset": "fish",
+          "text": "fish"
+        },
+        {
+          "id": "crab",
+          "asset": "crab",
+          "text": "crab"
+        },
+        {
+          "id": "octopus",
+          "asset": "octopus",
+          "text": "octopus"
+        }
+      ],
+      "answerId": "octopus"
+    }
+  },
+  {
+    "id": "en2.tan.037",
+    "skillId": "en.animals",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Which animal can hop and has long ears?",
+    "promptLang": "en-US",
+    "hints": [
+      "Đọc kỹ câu hỏi tiếng Anh nhé.",
+      "Gợi ý: con vật đó là con thỏ.",
+      "The answer is 'rabbit'."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "cow",
+          "asset": "cow",
+          "text": "cow"
+        },
+        {
+          "id": "elephant",
+          "asset": "elephant",
+          "text": "elephant"
+        },
+        {
+          "id": "rabbit",
+          "asset": "rabbit",
+          "text": "rabbit"
+        }
+      ],
+      "answerId": "rabbit"
+    }
+  },
+  {
+    "id": "en2.tan.038",
+    "skillId": "en.animals",
+    "tier": "tan",
+    "difficulty": 1,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu: \"Cá biết bơi\"",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu thường bắt đầu bằng con vật (The cat, Fish...) hoặc 'I'.",
+      "Từ đầu tiên là 'Fish'.",
+      "Câu đúng: Fish can swim."
+    ],
+    "payload": {
+      "tokens": [
+        "Fish",
+        "can",
+        "swim"
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en2.tan.039",
+    "skillId": "en.animals",
+    "tier": "tan",
+    "difficulty": 1,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu: \"Chim biết bay\"",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu thường bắt đầu bằng con vật (The cat, Fish...) hoặc 'I'.",
+      "Từ đầu tiên là 'Birds'.",
+      "Câu đúng: Birds can fly."
+    ],
+    "payload": {
+      "tokens": [
+        "Birds",
+        "can",
+        "fly"
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en2.tan.040",
+    "skillId": "en.animals",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu: \"Con mèo đang ngủ\"",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu thường bắt đầu bằng con vật (The cat, Fish...) hoặc 'I'.",
+      "Từ đầu tiên là 'The'.",
+      "Câu đúng: The cat is sleeping."
+    ],
+    "payload": {
+      "tokens": [
+        "The",
+        "cat",
+        "is",
+        "sleeping"
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en2.tan.041",
+    "skillId": "en.animals",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu: \"Con khỉ thích chuối\"",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu thường bắt đầu bằng con vật (The cat, Fish...) hoặc 'I'.",
+      "Từ đầu tiên là 'The'.",
+      "Câu đúng: The monkey likes bananas."
+    ],
+    "payload": {
+      "tokens": [
+        "The",
+        "monkey",
+        "likes",
+        "bananas"
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en2.tan.042",
+    "skillId": "en.animals",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu: \"Tôi thấy một con voi to\"",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu thường bắt đầu bằng con vật (The cat, Fish...) hoặc 'I'.",
+      "Từ đầu tiên là 'I'.",
+      "Câu đúng: I can see a big elephant."
+    ],
+    "payload": {
+      "tokens": [
+        "I",
+        "can",
+        "see",
+        "a",
+        "big",
+        "elephant"
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en2.tan.043",
+    "skillId": "en.animals",
+    "tier": "tan",
+    "difficulty": 5,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu: \"Con sư tử rất khỏe\"",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu thường bắt đầu bằng con vật (The cat, Fish...) hoặc 'I'.",
+      "Từ đầu tiên là 'The'.",
+      "Câu đúng: The lion is very strong."
+    ],
+    "payload": {
+      "tokens": [
+        "The",
+        "lion",
+        "is",
+        "very",
+        "strong"
+      ],
+      "lang": "en-US"
+    }
   }
 ]
