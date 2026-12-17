@@ -1417,11 +1417,11 @@
     "tier": "tan",
     "difficulty": 1,
     "minigame": "multiple-choice",
-    "prompt": "What color is a grapes?",
+    "prompt": "What color are grapes?",
     "hints": [
       "Hãy nghĩ đến màu của quả này ngoài đời nhé.",
       "'grapes' là chùm nho.",
-      "A grapes is purple."
+      "Grapes are purple."
     ],
     "payload": {
       "visuals": [
@@ -1528,11 +1528,11 @@
     "tier": "tan",
     "difficulty": 2,
     "minigame": "multiple-choice",
-    "prompt": "What color is a orange?",
+    "prompt": "What color is an orange?",
     "hints": [
       "Hãy nghĩ đến màu của quả này ngoài đời nhé.",
       "'orange' là quả cam.",
-      "A orange is orange."
+      "An orange is orange."
     ],
     "payload": {
       "visuals": [
@@ -9952,6 +9952,361 @@
         }
       ],
       "answerId": "n5"
+    }
+  },
+  {
+    "id": "en.tan.101",
+    "skillId": "en.vocab",
+    "tier": "tan",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Từ nào có nghĩa là 'quả chanh'?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc từng từ tiếng Anh nhé.",
+      "Đây là tên một món ăn hoặc loại quả.",
+      "'quả chanh' là 'lemon'."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "lemon",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "lemon",
+          "text": "lemon"
+        },
+        {
+          "id": "cake",
+          "text": "cake"
+        },
+        {
+          "id": "coconut",
+          "text": "coconut"
+        }
+      ],
+      "answerId": "lemon"
+    }
+  },
+  {
+    "id": "en.tan.102",
+    "skillId": "en.vocab",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Từ nào có nghĩa là 'quả anh đào'?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc từng từ tiếng Anh nhé.",
+      "Đây là tên một món ăn hoặc loại quả.",
+      "'quả anh đào' là 'cherry'."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "cherry",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "milk",
+          "text": "milk"
+        },
+        {
+          "id": "ice-cream",
+          "text": "ice cream"
+        },
+        {
+          "id": "cherry",
+          "text": "cherry"
+        }
+      ],
+      "answerId": "cherry"
+    }
+  },
+  {
+    "id": "en.tan.103",
+    "skillId": "en.vocab",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Từ nào có nghĩa là 'bánh mì'?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc từng từ tiếng Anh nhé.",
+      "Đây là tên một món ăn hoặc loại quả.",
+      "'bánh mì' là 'bread'."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "bread",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "cherry",
+          "text": "cherry"
+        },
+        {
+          "id": "apple",
+          "text": "apple"
+        },
+        {
+          "id": "bread",
+          "text": "bread"
+        }
+      ],
+      "answerId": "bread"
+    }
+  },
+  {
+    "id": "en.tan.104",
+    "skillId": "en.vocab",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Từ nào có nghĩa là 'quả trứng'?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc từng từ tiếng Anh nhé.",
+      "Đây là tên một món ăn hoặc loại quả.",
+      "'quả trứng' là 'egg'."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "egg",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "bread",
+          "text": "bread"
+        },
+        {
+          "id": "coconut",
+          "text": "coconut"
+        },
+        {
+          "id": "egg",
+          "text": "egg"
+        }
+      ],
+      "answerId": "egg"
+    }
+  },
+  {
+    "id": "en.tan.105",
+    "skillId": "en.vocab",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Từ nào có nghĩa là 'kem'?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc từng từ tiếng Anh nhé.",
+      "Đây là tên một món ăn hoặc loại quả.",
+      "'kem' là 'ice cream'."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "ice-cream",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "egg",
+          "text": "egg"
+        },
+        {
+          "id": "ice-cream",
+          "text": "ice cream"
+        },
+        {
+          "id": "banana",
+          "text": "banana"
+        }
+      ],
+      "answerId": "ice-cream"
+    }
+  },
+  {
+    "id": "en.tan.106",
+    "skillId": "en.vocab",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Which one is sour?",
+    "promptLang": "en-US",
+    "hints": [
+      "Đọc kỹ câu hỏi tiếng Anh nhé.",
+      "Gợi ý: Quả này rất chua.",
+      "The answer is 'lemon'."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "cake",
+          "asset": "cake",
+          "text": "cake"
+        },
+        {
+          "id": "ice-cream",
+          "asset": "ice-cream",
+          "text": "ice cream"
+        },
+        {
+          "id": "lemon",
+          "asset": "lemon",
+          "text": "lemon"
+        }
+      ],
+      "answerId": "lemon"
+    }
+  },
+  {
+    "id": "en.tan.107",
+    "skillId": "en.vocab",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Which one do hens lay?",
+    "promptLang": "en-US",
+    "hints": [
+      "Đọc kỹ câu hỏi tiếng Anh nhé.",
+      "Gợi ý: Gà mái đẻ ra nó.",
+      "The answer is 'egg'."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "egg",
+          "asset": "egg",
+          "text": "egg"
+        },
+        {
+          "id": "cherry",
+          "asset": "cherry",
+          "text": "cherry"
+        },
+        {
+          "id": "bread",
+          "asset": "bread",
+          "text": "bread"
+        }
+      ],
+      "answerId": "egg"
+    }
+  },
+  {
+    "id": "en.tan.108",
+    "skillId": "en.vocab",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Which one is cold and sweet?",
+    "promptLang": "en-US",
+    "hints": [
+      "Đọc kỹ câu hỏi tiếng Anh nhé.",
+      "Gợi ý: Món này lạnh và ngọt.",
+      "The answer is 'ice cream'."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "bread",
+          "asset": "bread",
+          "text": "bread"
+        },
+        {
+          "id": "egg",
+          "asset": "egg",
+          "text": "egg"
+        },
+        {
+          "id": "ice-cream",
+          "asset": "ice-cream",
+          "text": "ice cream"
+        }
+      ],
+      "answerId": "ice-cream"
+    }
+  },
+  {
+    "id": "en.tan.109",
+    "skillId": "en.vocab",
+    "tier": "tan",
+    "difficulty": 5,
+    "minigame": "multiple-choice",
+    "prompt": "Which one is a drink?",
+    "promptLang": "en-US",
+    "hints": [
+      "Đọc kỹ câu hỏi tiếng Anh nhé.",
+      "Gợi ý: Ta uống nó mỗi sáng.",
+      "The answer is 'milk'."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "bread",
+          "asset": "bread",
+          "text": "bread"
+        },
+        {
+          "id": "apple",
+          "asset": "apple",
+          "text": "apple"
+        },
+        {
+          "id": "milk",
+          "asset": "milk",
+          "text": "milk"
+        }
+      ],
+      "answerId": "milk"
+    }
+  },
+  {
+    "id": "en.tan.110",
+    "skillId": "en.vocab",
+    "tier": "tan",
+    "difficulty": 5,
+    "minigame": "multiple-choice",
+    "prompt": "Which fruit is big and green outside but red inside?",
+    "promptLang": "en-US",
+    "hints": [
+      "Đọc kỹ câu hỏi tiếng Anh nhé.",
+      "Gợi ý: Quả to, vỏ xanh, ruột đỏ.",
+      "The answer is 'watermelon'."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "lemon",
+          "asset": "lemon",
+          "text": "lemon"
+        },
+        {
+          "id": "banana",
+          "asset": "banana",
+          "text": "banana"
+        },
+        {
+          "id": "watermelon",
+          "asset": "watermelon",
+          "text": "watermelon"
+        }
+      ],
+      "answerId": "watermelon"
     }
   }
 ]
