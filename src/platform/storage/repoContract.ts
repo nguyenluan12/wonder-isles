@@ -1,0 +1,86 @@
+import { beforeEach, describe, expect, it } from "vitest";
+import { emptyProgress, type Profile, type ProgressRepo } from "./model";
+
+const profile = (id: string, createdAt: number): Profile => ({
+  id,
+  name: `Bé ${id}`,
+  age: 6,
+  tier: "choi",
+  companionSpecies: "cu-meo",
+  accessories: [],
+  equippedAccessory: null,
+  shells: 0,
+  createdAt,
+});
+
+/** Mọi cài đặt ProgressRepo phải qua cùng bộ test này. */
+export function runRepoContract(name: string, makeRepo: () => ProgressRepo) {
+  describe(`${name} ProgressRepo`, () => {
+    let repo: ProgressRepo;
+    beforeEach(() => {
+      repo = makeRepo();
+    });
+
+    it("starts with no profiles", async () => {
+      expect(await repo.listProfiles()).toEqual([]);
+    });
+
+    it("lists profiles oldest first and updates by id", async () => {
+      await repo.saveProfile(profile("b", 2));
+      await repo.saveProfile(profile("a", 1));
+      await repo.saveProfile({ ...profile("b", 2), shells: 10 });
+      const list = await repo.listProfiles();
+      expect(list.map((p) => p.id)).toEqual(["a", "b"]);
+      expect(list[1].shells).toBe(10);
+    });
+
+    it("returns empty progress for a new profile", async () => {
+      expect(await repo.getProgress("a")).toEqual(emptyProgress("a"));
+    });
+
+    it("round-trips progress without sharing references", async () => {
+      const progress = {
+        profileId: "a",
+        nodes: { "r.lesson": { completed: true, stars: 0 as const } },
+        skills: { "math.add": { mastery: 20, difficulty: 2 as const, correctStreak: 1, wrongStreak: 0 } },
+        regions: { r: { intervalDays: 2, nextReviewAt: 123 } },
+      };
+      await repo.saveProgress(progress);
+      progress.nodes["r.lesson"].completed = false;
+      const loaded = await repo.getProgress("a");
+      expect(loaded.nodes["r.lesson"].completed).toBe(true);
+      expect(loaded.skills["math.add"].mastery).toBe(20);
+      expect(loaded.regions.r.intervalDays).toBe(2);
+    });
+
+    it("accumulates playtime per profile and day", async () => {
+      await repo.addPlaytime("a", "2026-01-01", 30);
+      await repo.addPlaytime("a", "2026-01-01", 45);
+      await repo.addPlaytime("a", "2026-01-02", 10);
+      expect(await repo.getPlaytime("a", "2026-01-01")).toBe(75);
+      expect(await repo.getPlaytime("a", "2026-01-02")).toBe(10);
+      expect(await repo.getPlaytime("b", "2026-01-01")).toBe(0);
+    });
+
+    it("defaults to no time limit and saves settings", async () => {
+      expect(await repo.getSettings("a")).toEqual({ dailyLimitMinutes: null });
+      await repo.saveSettings("a", { dailyLimitMinutes: 30 });
+      expect(await repo.getSettings("a")).toEqual({ dailyLimitMinutes: 30 });
+    });
+
+    it("deletes a profile together with its progress, playtime and settings", async () => {
+      await repo.saveProfile(profile("a", 1));
+      await repo.saveProfile(profile("b", 2));
+      await repo.saveProgress({ ...emptyProgress("a"), regions: { r: { intervalDays: 1, nextReviewAt: 1 } } });
+      await repo.addPlaytime("a", "2026-01-01", 30);
+      await repo.addPlaytime("b", "2026-01-01", 5);
+      await repo.saveSettings("a", { dailyLimitMinutes: 30 });
+      await repo.deleteProfile("a");
+      expect((await repo.listProfiles()).map((p) => p.id)).toEqual(["b"]);
+      expect(await repo.getProgress("a")).toEqual(emptyProgress("a"));
+      expect(await repo.getPlaytime("a", "2026-01-01")).toBe(0);
+      expect(await repo.getPlaytime("b", "2026-01-01")).toBe(5);
+      expect(await repo.getSettings("a")).toEqual({ dailyLimitMinutes: null });
+    });
+  });
+}

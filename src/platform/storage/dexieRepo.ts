@@ -1,0 +1,92 @@
+import Dexie, { type Table } from "dexie";
+import {
+  DEFAULT_SETTINGS,
+  emptyProgress,
+  type Profile,
+  type ProfileProgress,
+  type ProfileSettings,
+  type ProgressRepo,
+} from "./model";
+
+type PlaytimeRow = { key: string; profileId: string; date: string; seconds: number };
+type SettingsRow = ProfileSettings & { profileId: string };
+
+class GameDb extends Dexie {
+  declare profiles: Table<Profile, string>;
+  declare progress: Table<ProfileProgress, string>;
+  declare playtime: Table<PlaytimeRow, string>;
+  declare settings: Table<SettingsRow, string>;
+
+  constructor(name: string) {
+    super(name);
+    // Đổi cấu trúc dữ liệu: thêm this.version(2)... kèm upgrade(), không sửa version(1).
+    this.version(1).stores({
+      profiles: "id",
+      progress: "profileId",
+      playtime: "key, profileId",
+      settings: "profileId",
+    });
+  }
+}
+
+const playtimeKey = (profileId: string, date: string) => `${profileId}|${date}`;
+
+export class DexieRepo implements ProgressRepo {
+  private db: GameDb;
+
+  constructor(dbName: string) {
+    this.db = new GameDb(dbName);
+  }
+
+  async open() {
+    await this.db.open();
+  }
+
+  async listProfiles() {
+    const all = await this.db.profiles.toArray();
+    return all.sort((a, b) => a.createdAt - b.createdAt);
+  }
+
+  async saveProfile(p: Profile) {
+    await this.db.profiles.put(p);
+  }
+
+  async deleteProfile(id: string) {
+    const { profiles, progress, playtime, settings } = this.db;
+    await this.db.transaction("rw", [profiles, progress, playtime, settings], async () => {
+      await profiles.delete(id);
+      await progress.delete(id);
+      await settings.delete(id);
+      await playtime.where("profileId").equals(id).delete();
+    });
+  }
+
+  async getProgress(profileId: string) {
+    return (await this.db.progress.get(profileId)) ?? emptyProgress(profileId);
+  }
+
+  async saveProgress(p: ProfileProgress) {
+    await this.db.progress.put(p);
+  }
+
+  async addPlaytime(profileId: string, date: string, seconds: number) {
+    const key = playtimeKey(profileId, date);
+    await this.db.transaction("rw", this.db.playtime, async () => {
+      const row = await this.db.playtime.get(key);
+      await this.db.playtime.put({ key, profileId, date, seconds: (row?.seconds ?? 0) + seconds });
+    });
+  }
+
+  async getPlaytime(profileId: string, date: string) {
+    return (await this.db.playtime.get(playtimeKey(profileId, date)))?.seconds ?? 0;
+  }
+
+  async getSettings(profileId: string) {
+    const row = await this.db.settings.get(profileId);
+    return row ? { dailyLimitMinutes: row.dailyLimitMinutes } : { ...DEFAULT_SETTINGS };
+  }
+
+  async saveSettings(profileId: string, s: ProfileSettings) {
+    await this.db.settings.put({ profileId, ...s });
+  }
+}
