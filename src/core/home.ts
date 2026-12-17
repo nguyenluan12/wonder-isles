@@ -9,7 +9,7 @@
 import { BADGES } from "./badges";
 import { countOwned, type Ledger, type Purchase } from "./wallet";
 
-export type RoomId = "living" | "garden" | "bedroom" | "kitchen" | "bath" | "study" | "pet" | "attic";
+export type RoomId = "living" | "garden" | "playground" | "bedroom" | "kitchen" | "bath" | "study" | "pet" | "attic";
 export type SpotKind = "wall" | "floor" | "yard";
 export type Level = 1 | 2 | 3 | 4 | 5;
 /** Hành động thú làm với món đồ (để ngôi nhà "sống"). */
@@ -64,7 +64,7 @@ export function ownsPaint(ledger: Ledger, id: string): boolean {
 export function paintRoom(home: HomeState, ledger: Ledger, level: number, room: RoomId, paintId: string, at: number): HomeState | null {
   const def = roomDef(room);
   const p = paintDef(paintId);
-  if (!def || !p || room === "garden" || def.level > level || !ownsPaint(ledger, paintId)) return null;
+  if (!def || !p || isOutdoor(room) || def.level > level || !ownsPaint(ledger, paintId)) return null;
   const current = home.rooms[room] ?? { placed: {}, at };
   return { ...home, rooms: { ...home.rooms, [room]: { ...current, [p.kind]: paintId, at } } };
 }
@@ -113,6 +113,7 @@ const YARD: readonly Spot[] = [
 export const ROOMS: readonly RoomDef[] = [
   { id: "living", name: "Phòng khách", asset: "room-living", level: 1, spots: INDOOR },
   { id: "garden", name: "Vườn", asset: "room-garden", level: 1, spots: YARD },
+  { id: "playground", name: "Sân chơi", asset: "room-playground", level: 2, spots: YARD },
   { id: "bedroom", name: "Phòng ngủ", asset: "room-bedroom", level: 2, spots: INDOOR },
   { id: "kitchen", name: "Bếp", asset: "room-kitchen", level: 3, spots: INDOOR },
   { id: "bath", name: "Phòng tắm", asset: "room-bath", level: 3, spots: INDOOR },
@@ -190,20 +191,34 @@ export const HOME_ITEMS: readonly HomeItem[] = [
   item("den-long", "Đèn lồng", 10, "yard", ["garden"]),
   item("cay-dua", "Cây dừa", 12, "yard", ["garden"], { big: true }),
   item("ruong-bau", "Rương báu", 18, "yard", ["garden"]),
-  item("leu", "Lều cắm trại", 20, "yard", ["garden"], { action: "sleep", big: true }),
-  item("ngua-go", "Ngựa gỗ", 25, "yard", ["garden"], { action: "play" }),
+  item("leu", "Lều cắm trại", 20, "yard", ["garden", "playground"], { action: "sleep", big: true }),
+  item("ngua-go", "Ngựa gỗ", 25, "yard", ["garden", "playground"], { action: "play" }),
   item("cau-vong", "Cầu vồng", 30, "yard", ["garden"], { big: true }),
-  item("lau-dai", "Lâu đài cát", 35, "yard", ["garden"], { action: "play" }),
+  item("lau-dai", "Lâu đài cát", 35, "yard", ["garden", "playground"], { action: "play" }),
   item("hoa-tulip", "Hoa tulip", 6, "yard", ["garden"], { action: "smell" }),
   item("nam", "Cây nấm", 5, "yard", ["garden"]),
   item("cay-xanh", "Cây cổ thụ", 20, "yard", ["garden"], { big: true }),
-  item("dieu", "Con diều", 15, "yard", ["garden"], { action: "play" }),
+  item("dieu", "Con diều", 15, "yard", ["garden", "playground"], { action: "play" }),
   item("to-chim", "Tổ chim", 10, "yard", ["garden"], { action: "watch" }),
-  item("cau-truot", "Cầu trượt", 70, "yard", ["garden"], { action: "play", big: true }),
+  item("cau-truot", "Cầu trượt", 70, "yard", ["garden", "playground"], { action: "play", big: true }),
+  // Sân chơi (nhà cấp 2)
+  item("xich-du", "Xích đu", 45, "yard", ["playground", "garden"], { action: "play", big: true }),
+  item("bap-benh", "Bập bênh", 40, "yard", ["playground"], { action: "play", big: true }),
+  item("phao-boi", "Phao bơi", 12, "yard", ["playground"], { action: "play" }),
+  item("bong-ro", "Quả bóng rổ", 10, "yard", ["playground"], { action: "play" }),
+  item("dia-nem", "Đĩa ném", 8, "yard", ["playground"], { action: "play" }),
+  item("van-truot", "Ván trượt", 20, "yard", ["playground"], { action: "play" }),
+  item("xe-truot", "Xe trượt scooter", 25, "yard", ["playground"], { action: "play" }),
+  item("ngua-quay", "Ngựa quay", 120, "yard", ["playground"], { action: "play", big: true }),
   item("dai-phun-nuoc", "Đài phun nước", 90, "yard", ["garden"], { action: "watch", big: true }),
   // Đồ thành tích: mỗi huy hiệu đạt được thành một món treo tường (không bán).
   ...BADGES.map((b): HomeItem => ({ id: `huy-hieu-${b.id}`, asset: b.asset, name: b.name, price: 0, kind: "wall", rooms: ALL_IN, award: b.id })),
 ];
+
+/** Khu ngoài trời (Vườn, Sân chơi): chỉ có điểm đặt kiểu sân, không sơn tường/sàn. */
+export function isOutdoor(room: RoomId): boolean {
+  return room === "garden" || room === "playground";
+}
 
 /** Bộ sưu tập: đặt đủ THEME_SIZE món cùng chủ đề trong một phòng → phòng "bừng sáng" (không thưởng vỏ). */
 export type ThemeDef = { id: string; name: string; items: readonly string[] };
@@ -216,6 +231,7 @@ export const THEMES: readonly ThemeDef[] = [
   { id: "vuon-hoa", name: "Vườn Hoa Thơm", items: ["hoa", "hoa-tulip", "chau-cay", "binh-hoa", "nam", "to-chim", "cay-xanh"] },
   { id: "bien-xanh", name: "Bờ Biển Xanh", items: ["cay-dua", "ruong-bau", "lau-dai", "ca-canh", "cau-vong"] },
   { id: "gio-tam", name: "Giờ Tắm Vui Vẻ", items: ["bon-tam", "vit-cao-su", "xa-phong", "ban-chai", "voi-sen"] },
+  { id: "san-choi", name: "Sân Chơi Sôi Động", items: ["xich-du", "bap-benh", "cau-truot", "ngua-quay", "van-truot", "xe-truot", "phao-boi"] },
   { id: "tham-hiem", name: "Góc Nhà Thám Hiểm", items: ["vali", "ban-do", "may-anh", "kinh-thien-van", "dong-ho-cat", "qua-dia-cau"] },
   { id: "thanh-tich", name: "Phòng Truyền Thống", items: BADGES.map((b) => `huy-hieu-${b.id}`) },
 ];

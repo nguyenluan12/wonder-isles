@@ -788,3 +788,13 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .sleep-text { color: #1e293b; max-width: 340px; text-align: center; }
 .night .btn:not(.btn-primary) { color: #1e293b; }
 .sleep-text::before, .sleep-text::after { display: none; }
+/* Sân chơi: nền cát + thảm cao su */
+.scene-playground .scene-back::after { display: none; }
+.scene-playground .scene-back { background:
+    radial-gradient(ellipse 15% 7% at 28% 86%, #fb923c 0 96%, transparent 100%),
+    radial-gradient(ellipse 13% 6% at 74% 90%, #38bdf8 0 96%, transparent 100%),
+    radial-gradient(circle at 18% 16%, #fde047 0 5%, #fde04755 5.5% 8%, transparent 8.5%),
+    radial-gradient(ellipse at 70% 20%, #fff 0 5%, transparent 5.5%), radial-gradient(ellipse at 76% 18%, #fff 0 4%, transparent 4.5%),
+    linear-gradient(#bae6fd 0 40%, #fcd34d 40% 41%, #fde68a 41% 100%); }
+.dh-playground { margin-top: 12px; border-radius: 28px; box-shadow: 0 8px 0 #b4530955; aspect-ratio: 16 / 5; }
+.dh-playground.dh-locked { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: repeating-linear-gradient(45deg, #fef3c7 0 12px, #fde68a 12px 24px); border: 4px dashed #d97706; cursor: default; }

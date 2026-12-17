@@ -21,6 +21,18 @@ export const CUSTOM_ART: Record<string, string> = {
       `<path d="M7 28v2M25 28v2" stroke="#78350f" stroke-width="2" stroke-linecap="round"/>` +
       `<path d="M4 4.2 16 1.5l12 2.7z" fill="#92400e"/>`,
   ),
+  "hi-xich-du": svg(
+    `<path d="M4 30 9 4M28 30 23 4" stroke="#b45309" stroke-width="2.4" stroke-linecap="round"/>` +
+      `<path d="M7 4h18" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>` +
+      `<path d="M12 5v15M20 5v15" stroke="#64748b" stroke-width="1.2"/>` +
+      `<rect x="10" y="19.5" width="12" height="2.6" rx="1.2" fill="#ef4444" stroke="#991b1b" stroke-width=".6"/>`,
+  ),
+  "hi-bap-benh": svg(
+    `<path d="M13 27h6l-3-8z" fill="#f59e0b" stroke="#b45309" stroke-width="1"/>` +
+      `<path d="M2 23.5 30 15" stroke="#3b82f6" stroke-width="3" stroke-linecap="round"/>` +
+      `<path d="M5 20v-3M27 13v-3" stroke="#1e3a8a" stroke-width="1.6" stroke-linecap="round"/>` +
+      `<path d="M3.5 17h3M25.5 10h3" stroke="#1e3a8a" stroke-width="1.6" stroke-linecap="round"/>`,
+  ),
   "shape-circle": svg(`<circle cx="16" cy="16" r="12" fill="#3b82f6" stroke="#1d4ed8" stroke-width="2"/>`),
   "shape-square": svg(`<rect x="5" y="5" width="22" height="22" rx="2" fill="#f97316" stroke="#c2410c" stroke-width="2"/>`),
   "shape-triangle": svg(`<path d="M16 4 29 27H3z" fill="#ef4444" stroke="#b91c1c" stroke-width="2" stroke-linejoin="round"/>`),

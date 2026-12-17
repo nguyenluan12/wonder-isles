@@ -6,6 +6,8 @@ import {
   houseLevel,
   levelDef,
   ROOMS,
+  isOutdoor,
+  roomDef,
   unlockedRooms,
   upgradeStatus,
   visibleLayout,
@@ -73,8 +75,9 @@ function Home() {
     regions: Object.keys(progress.regions).length,
     shells: profile.shells,
   });
-  const indoor = ROOMS.filter((r) => r.id !== "garden");
-  const garden = ROOMS.find((r) => r.id === "garden")!;
+  const indoor = ROOMS.filter((r) => !isOutdoor(r.id));
+  const garden = roomDef("garden")!;
+  const playground = roomDef("playground")!;
   const companion = companionOf(profile, progress);
   useAutoSpeak(profile.tier === "mam" && seenIntro ? t("home.tip") : null, "vi-VN", seenIntro);
   const visitor = visitorFor(Object.keys(progress.regions), dateKey(Date.now()));
@@ -137,6 +140,23 @@ function Home() {
         </button>
         {visitor && <GuardianVisit regionId={visitor} tier={profile.tier} />}
         </div>
+        {playground.level <= level ? (
+          <button
+            type="button"
+            className="dh-garden dh-playground"
+            aria-label={`${t("home.enter", { room: playground.name })} · ${t("home.items", { count: Object.keys(visibleLayout(profile.home, profile.ledger, "playground")).length })}`}
+            onClick={() => navigate("/home/playground")}
+          >
+            <RoomScene room={playground} layout={visibleLayout(profile.home, profile.ledger, "playground")} mini />
+            <span className="dh-label">{playground.name}</span>
+          </button>
+        ) : (
+          <div className="dh-garden dh-playground dh-locked" aria-label={`${playground.name} · ${t("home.lockedRoom", { house: levelDef(playground.level).name })}`}>
+            <Asset k="ui-lock" size="lg" decorative />
+            <span className="dh-label">{playground.name}</span>
+            <span className="dh-need">{t("home.lockedRoom", { house: levelDef(playground.level).name })}</span>
+          </div>
+        )}
         <div className="home-companion">
           <Companion {...companion} mood="wave" size="sm" message={t("home.tip")} />
         </div>

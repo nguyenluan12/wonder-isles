@@ -307,7 +307,7 @@ Mỗi giai đoạn: viết test trước cho `core/`, `npm run verify` xanh, xem
 
 Khác với bản kịch bản ở trên (đã quyết khi làm):
 - **Ga-ra là một thẻ trên màn Đảo Nhà, không phải khu riêng.** Xe đạp và thuyền mua được ngay để có mục tiêu sớm. Giá 60→800 (xem `core/vehicles.ts`).
-- **Phòng tắm mở ở cấp 3, phòng của thú ở cấp 4, gác mái ngắm sao ở cấp 5.** Chưa có sân chơi và ao cá riêng (đồ chơi ngoài trời nằm trong Vườn).
+- **Phòng tắm mở ở cấp 3, phòng của thú ở cấp 4, gác mái ngắm sao ở cấp 5.** Sân chơi mở ở cấp 2, là khu ngoài trời riêng cạnh Vườn. Chưa có ao cá / bến thuyền.
 - **Món của bộ sưu tập là danh sách theo chủ đề (`THEMES`), không phải trường trên từng món.** Hoàn thành bộ không có huy hiệu riêng.
 - **Hộ Vệ đố bài không cộng vào mastery** (giữ nguyên luật mastery đã khóa bằng test).
 - **Chưa có bậc nhiều người chơi (mục 7).**

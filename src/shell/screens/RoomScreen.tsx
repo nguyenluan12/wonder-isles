@@ -19,6 +19,7 @@ import {
   type RoomDef,
   type Spot,
   themeProgress,
+  isOutdoor,
   THEME_SIZE,
 } from "../../core/home";
 import { checkoutQuestion, type CheckoutQuestion } from "../../core/checkout";
@@ -346,7 +347,7 @@ function Room({ room }: { room: RoomDef }) {
           )}
 
           <div className="deco-tabs" role="tablist">
-            {(room.id === "garden" ? (["store", "shop"] as const) : (["store", "shop", "paint"] as const)).map((k) => (
+            {(isOutdoor(room.id) ? (["store", "shop"] as const) : (["store", "shop", "paint"] as const)).map((k) => (
               <button
                 key={k}
                 type="button"
@@ -476,7 +477,7 @@ function TrayItem(props: {
 /** Thú đi lại trong phòng: thỉnh thoảng tự tới dùng một món; chạm món thì tới ngay. */
 function usePet(room: RoomDef, layout: Record<string, string>, wander: boolean) {
   const { t } = useTranslation();
-  const floorY = room.id === "garden" ? 74 : 86;
+  const floorY = isOutdoor(room.id) ? 74 : 86;
   const [pet, setPet] = useState<Pet>({
     x: 50,
     y: floorY,

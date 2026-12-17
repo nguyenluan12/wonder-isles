@@ -380,6 +380,14 @@ describe("home", () => {
     await waitFor(() => expect(window.location.hash).toBe("#/home/bedroom"), { timeout: 3000 });
   });
 
+  it("shows the playground next to the garden, locked until the wooden house", async () => {
+    await renderApp("#/home", async (s) => {
+      await withChild()(s);
+      await s.getState().finishHomeIntro();
+    });
+    expect(await screen.findByLabelText("Sân chơi · Mở khi có Nhà gỗ")).toBeInTheDocument();
+  });
+
   it("rests when today's play time is used up", async () => {
     await renderApp("#/home", async (s) => {
       await withChild()(s);
