@@ -26,7 +26,7 @@ describe("create profile flow", () => {
   it("goes from name to age to egg to hatching, then lands on the map", async () => {
     const store = await renderApp("#/");
     fireEvent.click(screen.getByRole("button", { name: /Thêm nhà thám hiểm/ }));
-    fireEvent.change(screen.getByRole("textbox", { name: "Nhập tên" }), { target: { value: "Bin" } });
+    fireEvent.change(await screen.findByRole("textbox", { name: "Nhập tên" }), { target: { value: "Bin" } });
     fireEvent.click(screen.getByRole("button", { name: /Tiếp/ }));
     fireEvent.click(screen.getByRole("button", { name: "7 tuổi" }));
     fireEvent.click(screen.getByRole("button", { name: "Cú Mèo" }));
@@ -81,6 +81,7 @@ describe("lesson", () => {
   it("plays the Mầm math lesson to the end and unlocks practice", async () => {
     const store = await renderApp("#/play/rung-cong-tru/rung-cong-tru.lesson", withChild(4));
     // Bước kể chuyện/trình diễn → bấm Tiếp đến khi gặp câu thử.
+    await screen.findByRole("button", { name: /^Tiếp/ });
     while (screen.queryByRole("button", { name: /^Tiếp/ })) {
       fireEvent.click(screen.getByRole("button", { name: /^Tiếp/ }));
     }
