@@ -109,6 +109,8 @@ Toán: Rừng Cộng Trừ, Bãi Hình Khối (Mầm/Chồi), Núi Nhân Chia (C
 ## Ghi chú kỹ thuật dễ vấp
 - Màn hình (trừ ProfilesScreen) được lazy-load → trong test dùng `findBy…` cho phần tử đầu tiên của màn mới.
 - Sửa file bằng script thay chuỗi: kiểm tra `assert old in s` — prettier hay ngắt dòng làm chuỗi cũ không còn khớp (đã từng gây lỗi lặng lẽ).
+- **Dùng `npm run verify > log 2>&1 && git commit …`**. Không dùng `;`, vì `;` vẫn commit khi verify đỏ (đã xảy ra ở aca2734; sửa ở commit sau).
+- Test đi qua màn tải lười (vd. `/shop`): chờ tiêu đề màn mới rồi mới bấm nút trong `header` của nó. Màn cũ đang thoát vẫn còn nút "Quay lại".
 - Luôn nối lệnh bằng `&&` (test → commit) để không commit khi test đỏ. **Đừng** chèn `| grep` trước `&&` — grep làm mất mã lỗi (đã từng commit khi E2E đỏ).
 - Kiểm tra offline: `npm run build && npx vite preview --port 5299`, rồi script Playwright dùng `context.setOffline(true)` (không có test tự động cho phần này).
 - Thêm vùng: khai báo trong `regions` của môn; registry test yêu cầu bài Khám phá cho mỗi dải mà vùng phục vụ (dải lấy từ `skill.tiers`).
