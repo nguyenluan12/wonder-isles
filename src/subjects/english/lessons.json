@@ -419,5 +419,222 @@
         }
       }
     ]
+  },
+  {
+    "id": "lesson.nha-cua-em.mam",
+    "regionId": "nha-cua-em",
+    "tier": "mam",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Chào mừng đến Nhà Của Em! Mình học tên đồ vật trong nhà nhé."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "bed",
+            "count": 1
+          }
+        ],
+        "caption": "bed — cái giường"
+      },
+      {
+        "type": "say",
+        "text": "bed",
+        "lang": "en-US"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "cup",
+            "count": 1
+          }
+        ],
+        "caption": "cup — cái cốc"
+      },
+      {
+        "type": "say",
+        "text": "cup",
+        "lang": "en-US"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.nha-cua-em.mam.1",
+          "skillId": "en.house",
+          "tier": "mam",
+          "difficulty": 1,
+          "minigame": "listen-choose",
+          "prompt": "Nghe và chạm vào đồ vật đúng nhé!",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Nghe lại thật kỹ nhé!",
+            "Em ngủ trên đồ vật này.",
+            "'bed' là cái giường."
+          ],
+          "payload": {
+            "say": "bed",
+            "lang": "en-US",
+            "choices": [
+              {
+                "id": "cup",
+                "asset": "cup"
+              },
+              {
+                "id": "bed",
+                "asset": "bed"
+              }
+            ],
+            "answerId": "bed"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "lesson.nha-cua-em.choi",
+    "regionId": "nha-cua-em",
+    "tier": "choi",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Mỗi phòng trong nhà có những đồ vật riêng."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "bed",
+            "count": 1
+          },
+          {
+            "asset": "bulb",
+            "count": 1
+          }
+        ],
+        "caption": "bedroom — phòng ngủ: bed, lamp"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "pan",
+            "count": 1
+          },
+          {
+            "asset": "cup",
+            "count": 1
+          }
+        ],
+        "caption": "kitchen — nhà bếp: pan, cup"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "bath",
+            "count": 1
+          },
+          {
+            "asset": "toothbrush",
+            "count": 1
+          }
+        ],
+        "caption": "bathroom — phòng tắm: bathtub, toothbrush"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.nha-cua-em.choi.1",
+          "skillId": "en.house",
+          "tier": "choi",
+          "difficulty": 1,
+          "minigame": "sort-bins",
+          "prompt": "Mỗi đồ vật thường ở phòng nào?",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Nghĩ xem em dùng đồ vật này ở đâu.",
+            "Cái chảo dùng để nấu ăn.",
+            "bed: phòng ngủ · pan: nhà bếp."
+          ],
+          "payload": {
+            "bins": [
+              {
+                "id": "bedroom",
+                "label": "Phòng ngủ",
+                "asset": "bed"
+              },
+              {
+                "id": "kitchen",
+                "label": "Nhà bếp",
+                "asset": "pan"
+              }
+            ],
+            "items": [
+              {
+                "card": {
+                  "asset": "bed",
+                  "text": "bed"
+                },
+                "bin": "bedroom"
+              },
+              {
+                "card": {
+                  "asset": "pan",
+                  "text": "pan"
+                },
+                "bin": "kitchen"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "lesson.nha-cua-em.tan",
+    "regionId": "nha-cua-em",
+    "tier": "tan",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Để nói đồ vật ở đâu, dùng 'in' (ở trong) và 'on' (ở trên)."
+      },
+      {
+        "type": "say",
+        "text": "The milk is in the fridge. The cup is on the table.",
+        "lang": "en-US"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.nha-cua-em.tan.1",
+          "skillId": "en.house",
+          "tier": "tan",
+          "difficulty": 1,
+          "minigame": "order-sequence",
+          "prompt": "Sắp xếp thành câu: \"Quyển sách ở trên giường\"",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Câu bắt đầu bằng 'The book'.",
+            "Sau 'is' là 'on'.",
+            "Câu đúng: The book is on the bed."
+          ],
+          "payload": {
+            "tokens": [
+              "The",
+              "book",
+              "is",
+              "on",
+              "the",
+              "bed"
+            ],
+            "lang": "en-US"
+          }
+        }
+      }
+    ]
   }
 ]

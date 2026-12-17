@@ -3493,5 +3493,1636 @@
       ],
       "lang": "en-US"
     }
+  },
+  {
+    "id": "en3.mam.001",
+    "skillId": "en.house",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào đồ vật đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là một đồ vật trong nhà.",
+      "'bed' là cái giường."
+    ],
+    "payload": {
+      "say": "bed",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "bed",
+          "asset": "bed"
+        },
+        {
+          "id": "plate",
+          "asset": "plate"
+        },
+        {
+          "id": "spoon",
+          "asset": "spoon"
+        }
+      ],
+      "answerId": "bed"
+    }
+  },
+  {
+    "id": "en3.mam.002",
+    "skillId": "en.house",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào đồ vật đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là một đồ vật trong nhà.",
+      "'lamp' là cái đèn."
+    ],
+    "payload": {
+      "say": "lamp",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "spoon",
+          "asset": "spoon"
+        },
+        {
+          "id": "cup",
+          "asset": "cup"
+        },
+        {
+          "id": "lamp",
+          "asset": "bulb"
+        }
+      ],
+      "answerId": "lamp"
+    }
+  },
+  {
+    "id": "en3.mam.003",
+    "skillId": "en.house",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào đồ vật đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là một đồ vật trong nhà.",
+      "'clock' là đồng hồ."
+    ],
+    "payload": {
+      "say": "clock",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "spoon",
+          "asset": "spoon"
+        },
+        {
+          "id": "clock",
+          "asset": "obj-clock"
+        },
+        {
+          "id": "cup",
+          "asset": "cup"
+        }
+      ],
+      "answerId": "clock"
+    }
+  },
+  {
+    "id": "en3.mam.004",
+    "skillId": "en.house",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào đồ vật đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là một đồ vật trong nhà.",
+      "'book' là quyển sách."
+    ],
+    "payload": {
+      "say": "book",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "bed",
+          "asset": "bed"
+        },
+        {
+          "id": "bath",
+          "asset": "bath"
+        },
+        {
+          "id": "book",
+          "asset": "book"
+        }
+      ],
+      "answerId": "book"
+    }
+  },
+  {
+    "id": "en3.mam.005",
+    "skillId": "en.house",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào đồ vật đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là một đồ vật trong nhà.",
+      "'cup' là cái cốc."
+    ],
+    "payload": {
+      "say": "cup",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "bed",
+          "asset": "bed"
+        },
+        {
+          "id": "cup",
+          "asset": "cup"
+        },
+        {
+          "id": "plate",
+          "asset": "plate"
+        }
+      ],
+      "answerId": "cup"
+    }
+  },
+  {
+    "id": "en3.mam.006",
+    "skillId": "en.house",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào đồ vật đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là một đồ vật trong nhà.",
+      "'spoon' là cái thìa."
+    ],
+    "payload": {
+      "say": "spoon",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "spoon",
+          "asset": "spoon"
+        },
+        {
+          "id": "cup",
+          "asset": "cup"
+        },
+        {
+          "id": "toothbrush",
+          "asset": "toothbrush"
+        }
+      ],
+      "answerId": "spoon"
+    }
+  },
+  {
+    "id": "en3.mam.007",
+    "skillId": "en.house",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào đồ vật đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là một đồ vật trong nhà.",
+      "'pan' là cái chảo."
+    ],
+    "payload": {
+      "say": "pan",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "pan",
+          "asset": "pan"
+        },
+        {
+          "id": "lamp",
+          "asset": "bulb"
+        },
+        {
+          "id": "toothbrush",
+          "asset": "toothbrush"
+        }
+      ],
+      "answerId": "pan"
+    }
+  },
+  {
+    "id": "en3.mam.008",
+    "skillId": "en.house",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào đồ vật đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là một đồ vật trong nhà.",
+      "'plate' là cái đĩa."
+    ],
+    "payload": {
+      "say": "plate",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "lamp",
+          "asset": "bulb"
+        },
+        {
+          "id": "cup",
+          "asset": "cup"
+        },
+        {
+          "id": "plate",
+          "asset": "plate"
+        }
+      ],
+      "answerId": "plate"
+    }
+  },
+  {
+    "id": "en3.mam.009",
+    "skillId": "en.house",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào đồ vật đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là một đồ vật trong nhà.",
+      "'bathtub' là bồn tắm."
+    ],
+    "payload": {
+      "say": "bathtub",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "toothbrush",
+          "asset": "toothbrush"
+        },
+        {
+          "id": "bath",
+          "asset": "bath"
+        },
+        {
+          "id": "spoon",
+          "asset": "spoon"
+        }
+      ],
+      "answerId": "bath"
+    }
+  },
+  {
+    "id": "en3.mam.010",
+    "skillId": "en.house",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào đồ vật đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là một đồ vật trong nhà.",
+      "'toothbrush' là bàn chải đánh răng."
+    ],
+    "payload": {
+      "say": "toothbrush",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "clock",
+          "asset": "obj-clock"
+        },
+        {
+          "id": "toothbrush",
+          "asset": "toothbrush"
+        },
+        {
+          "id": "lamp",
+          "asset": "bulb"
+        }
+      ],
+      "answerId": "toothbrush"
+    }
+  },
+  {
+    "id": "en3.mam.011",
+    "skillId": "en.house",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "sort-bins",
+    "prompt": "Mỗi đồ vật thường ở phòng nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem em dùng đồ vật này ở đâu.",
+      "Đồ ăn uống ở bếp, đồ vệ sinh ở phòng tắm, đồ ngủ ở phòng ngủ.",
+      "đồng hồ: Phòng ngủ · cái đèn: Phòng ngủ · cái đĩa: Nhà bếp · cái chảo: Nhà bếp"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "bedroom",
+          "label": "Phòng ngủ",
+          "asset": "bed"
+        },
+        {
+          "id": "kitchen",
+          "label": "Nhà bếp",
+          "asset": "pan"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "obj-clock"
+          },
+          "bin": "bedroom"
+        },
+        {
+          "card": {
+            "asset": "bulb"
+          },
+          "bin": "bedroom"
+        },
+        {
+          "card": {
+            "asset": "plate"
+          },
+          "bin": "kitchen"
+        },
+        {
+          "card": {
+            "asset": "pan"
+          },
+          "bin": "kitchen"
+        }
+      ]
+    }
+  },
+  {
+    "id": "en3.mam.012",
+    "skillId": "en.house",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "sort-bins",
+    "prompt": "Mỗi đồ vật thường ở phòng nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem em dùng đồ vật này ở đâu.",
+      "Đồ ăn uống ở bếp, đồ vệ sinh ở phòng tắm, đồ ngủ ở phòng ngủ.",
+      "cái thìa: Nhà bếp · cái chảo: Nhà bếp · bồn tắm: Phòng tắm · xà phòng: Phòng tắm"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "kitchen",
+          "label": "Nhà bếp",
+          "asset": "pan"
+        },
+        {
+          "id": "bathroom",
+          "label": "Phòng tắm",
+          "asset": "bath"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "spoon"
+          },
+          "bin": "kitchen"
+        },
+        {
+          "card": {
+            "asset": "pan"
+          },
+          "bin": "kitchen"
+        },
+        {
+          "card": {
+            "asset": "bath"
+          },
+          "bin": "bathroom"
+        },
+        {
+          "card": {
+            "asset": "soap"
+          },
+          "bin": "bathroom"
+        }
+      ]
+    }
+  },
+  {
+    "id": "en3.mam.013",
+    "skillId": "en.house",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Mỗi đồ vật thường ở phòng nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem em dùng đồ vật này ở đâu.",
+      "Đồ ăn uống ở bếp, đồ vệ sinh ở phòng tắm, đồ ngủ ở phòng ngủ.",
+      "cái giường: Phòng ngủ · đồng hồ: Phòng ngủ · cái đĩa: Nhà bếp · cái chảo: Nhà bếp"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "bedroom",
+          "label": "Phòng ngủ",
+          "asset": "bed"
+        },
+        {
+          "id": "kitchen",
+          "label": "Nhà bếp",
+          "asset": "pan"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "bed"
+          },
+          "bin": "bedroom"
+        },
+        {
+          "card": {
+            "asset": "obj-clock"
+          },
+          "bin": "bedroom"
+        },
+        {
+          "card": {
+            "asset": "plate"
+          },
+          "bin": "kitchen"
+        },
+        {
+          "card": {
+            "asset": "pan"
+          },
+          "bin": "kitchen"
+        }
+      ]
+    }
+  },
+  {
+    "id": "en3.mam.014",
+    "skillId": "en.house",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Mỗi đồ vật thường ở phòng nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem em dùng đồ vật này ở đâu.",
+      "Đồ ăn uống ở bếp, đồ vệ sinh ở phòng tắm, đồ ngủ ở phòng ngủ.",
+      "cái chảo: Nhà bếp · cái cốc: Nhà bếp · bồn tắm: Phòng tắm · bàn chải đánh răng: Phòng tắm"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "kitchen",
+          "label": "Nhà bếp",
+          "asset": "pan"
+        },
+        {
+          "id": "bathroom",
+          "label": "Phòng tắm",
+          "asset": "bath"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "pan"
+          },
+          "bin": "kitchen"
+        },
+        {
+          "card": {
+            "asset": "cup"
+          },
+          "bin": "kitchen"
+        },
+        {
+          "card": {
+            "asset": "bath"
+          },
+          "bin": "bathroom"
+        },
+        {
+          "card": {
+            "asset": "toothbrush"
+          },
+          "bin": "bathroom"
+        }
+      ]
+    }
+  },
+  {
+    "id": "en3.choi.015",
+    "skillId": "en.house",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "drag-match",
+    "prompt": "Ghép mỗi từ tiếng Anh với đồ vật đúng!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc từng từ thật chậm nhé.",
+      "Chạm vào một từ, rồi chạm vào đồ vật của nó.",
+      "bed = cái giường · lamp = cái đèn · clock = đồng hồ"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "bed"
+          },
+          "right": {
+            "asset": "bed"
+          }
+        },
+        {
+          "left": {
+            "text": "lamp"
+          },
+          "right": {
+            "asset": "bulb"
+          }
+        },
+        {
+          "left": {
+            "text": "clock"
+          },
+          "right": {
+            "asset": "obj-clock"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "en3.choi.016",
+    "skillId": "en.house",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "drag-match",
+    "prompt": "Ghép mỗi từ tiếng Anh với đồ vật đúng!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc từng từ thật chậm nhé.",
+      "Chạm vào một từ, rồi chạm vào đồ vật của nó.",
+      "book = quyển sách · cup = cái cốc · spoon = cái thìa"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "book"
+          },
+          "right": {
+            "asset": "book"
+          }
+        },
+        {
+          "left": {
+            "text": "cup"
+          },
+          "right": {
+            "asset": "cup"
+          }
+        },
+        {
+          "left": {
+            "text": "spoon"
+          },
+          "right": {
+            "asset": "spoon"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "en3.choi.017",
+    "skillId": "en.house",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "drag-match",
+    "prompt": "Ghép mỗi từ tiếng Anh với đồ vật đúng!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc từng từ thật chậm nhé.",
+      "Chạm vào một từ, rồi chạm vào đồ vật của nó.",
+      "pan = cái chảo · plate = cái đĩa · bathtub = bồn tắm"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "pan"
+          },
+          "right": {
+            "asset": "pan"
+          }
+        },
+        {
+          "left": {
+            "text": "plate"
+          },
+          "right": {
+            "asset": "plate"
+          }
+        },
+        {
+          "left": {
+            "text": "bathtub"
+          },
+          "right": {
+            "asset": "bath"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "en3.choi.018",
+    "skillId": "en.house",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "drag-match",
+    "prompt": "Ghép mỗi từ tiếng Anh với đồ vật đúng!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc từng từ thật chậm nhé.",
+      "Chạm vào một từ, rồi chạm vào đồ vật của nó.",
+      "toothbrush = bàn chải đánh răng · soap = xà phòng · chair = cái ghế"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "toothbrush"
+          },
+          "right": {
+            "asset": "toothbrush"
+          }
+        },
+        {
+          "left": {
+            "text": "soap"
+          },
+          "right": {
+            "asset": "soap"
+          }
+        },
+        {
+          "left": {
+            "text": "chair"
+          },
+          "right": {
+            "asset": "chair"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "en3.choi.019",
+    "skillId": "en.house",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "drag-match",
+    "prompt": "Ghép mỗi từ tiếng Anh với đồ vật đúng!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc từng từ thật chậm nhé.",
+      "Chạm vào một từ, rồi chạm vào đồ vật của nó.",
+      "sofa = ghế sofa · door = cánh cửa · window = cửa sổ"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "sofa"
+          },
+          "right": {
+            "asset": "sofa"
+          }
+        },
+        {
+          "left": {
+            "text": "door"
+          },
+          "right": {
+            "asset": "door"
+          }
+        },
+        {
+          "left": {
+            "text": "window"
+          },
+          "right": {
+            "asset": "window"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "en3.choi.020",
+    "skillId": "en.house",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Hình nào là 'lamp'?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại từ tiếng Anh nhé.",
+      "Đây là một đồ vật trong nhà.",
+      "'lamp' là cái đèn."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "pan",
+          "asset": "pan"
+        },
+        {
+          "id": "cup",
+          "asset": "cup"
+        },
+        {
+          "id": "lamp",
+          "asset": "bulb"
+        }
+      ],
+      "answerId": "lamp"
+    }
+  },
+  {
+    "id": "en3.choi.021",
+    "skillId": "en.house",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Hình nào là 'book'?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại từ tiếng Anh nhé.",
+      "Đây là một đồ vật trong nhà.",
+      "'book' là quyển sách."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "bath",
+          "asset": "bath"
+        },
+        {
+          "id": "soap",
+          "asset": "soap"
+        },
+        {
+          "id": "book",
+          "asset": "book"
+        }
+      ],
+      "answerId": "book"
+    }
+  },
+  {
+    "id": "en3.choi.022",
+    "skillId": "en.house",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Hình nào là 'plate'?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại từ tiếng Anh nhé.",
+      "Đây là một đồ vật trong nhà.",
+      "'plate' là cái đĩa."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "lamp",
+          "asset": "bulb"
+        },
+        {
+          "id": "plate",
+          "asset": "plate"
+        },
+        {
+          "id": "bath",
+          "asset": "bath"
+        }
+      ],
+      "answerId": "plate"
+    }
+  },
+  {
+    "id": "en3.choi.023",
+    "skillId": "en.house",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Hình nào là 'door'?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại từ tiếng Anh nhé.",
+      "Đây là một đồ vật trong nhà.",
+      "'door' là cánh cửa."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "window",
+          "asset": "window"
+        },
+        {
+          "id": "door",
+          "asset": "door"
+        },
+        {
+          "id": "bath",
+          "asset": "bath"
+        }
+      ],
+      "answerId": "door"
+    }
+  },
+  {
+    "id": "en3.choi.024",
+    "skillId": "en.house",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Hình nào là 'chair'?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại từ tiếng Anh nhé.",
+      "Đây là một đồ vật trong nhà.",
+      "'chair' là cái ghế."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "window",
+          "asset": "window"
+        },
+        {
+          "id": "plate",
+          "asset": "plate"
+        },
+        {
+          "id": "chair",
+          "asset": "chair"
+        }
+      ],
+      "answerId": "chair"
+    }
+  },
+  {
+    "id": "en3.choi.025",
+    "skillId": "en.house",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Hình nào là 'window'?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại từ tiếng Anh nhé.",
+      "Đây là một đồ vật trong nhà.",
+      "'window' là cửa sổ."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "plate",
+          "asset": "plate"
+        },
+        {
+          "id": "door",
+          "asset": "door"
+        },
+        {
+          "id": "window",
+          "asset": "window"
+        }
+      ],
+      "answerId": "window"
+    }
+  },
+  {
+    "id": "en3.choi.026",
+    "skillId": "en.house",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Mỗi đồ vật thường ở phòng nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem em dùng đồ vật này ở đâu.",
+      "Đồ ăn uống ở bếp, đồ vệ sinh ở phòng tắm, đồ ngủ ở phòng ngủ.",
+      "cái đèn: Phòng ngủ · đồng hồ: Phòng ngủ · xà phòng: Phòng tắm · bàn chải đánh răng: Phòng tắm"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "bedroom",
+          "label": "Phòng ngủ",
+          "asset": "bed"
+        },
+        {
+          "id": "bathroom",
+          "label": "Phòng tắm",
+          "asset": "bath"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "bulb",
+            "text": "lamp"
+          },
+          "bin": "bedroom"
+        },
+        {
+          "card": {
+            "asset": "obj-clock",
+            "text": "clock"
+          },
+          "bin": "bedroom"
+        },
+        {
+          "card": {
+            "asset": "soap",
+            "text": "soap"
+          },
+          "bin": "bathroom"
+        },
+        {
+          "card": {
+            "asset": "toothbrush",
+            "text": "toothbrush"
+          },
+          "bin": "bathroom"
+        }
+      ]
+    }
+  },
+  {
+    "id": "en3.choi.027",
+    "skillId": "en.house",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Mỗi đồ vật thường ở phòng nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem em dùng đồ vật này ở đâu.",
+      "Đồ ăn uống ở bếp, đồ vệ sinh ở phòng tắm, đồ ngủ ở phòng ngủ.",
+      "cái giường: Phòng ngủ · quyển sách: Phòng ngủ · bồn tắm: Phòng tắm · bàn chải đánh răng: Phòng tắm"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "bedroom",
+          "label": "Phòng ngủ",
+          "asset": "bed"
+        },
+        {
+          "id": "bathroom",
+          "label": "Phòng tắm",
+          "asset": "bath"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "bed",
+            "text": "bed"
+          },
+          "bin": "bedroom"
+        },
+        {
+          "card": {
+            "asset": "book",
+            "text": "book"
+          },
+          "bin": "bedroom"
+        },
+        {
+          "card": {
+            "asset": "bath",
+            "text": "bathtub"
+          },
+          "bin": "bathroom"
+        },
+        {
+          "card": {
+            "asset": "toothbrush",
+            "text": "toothbrush"
+          },
+          "bin": "bathroom"
+        }
+      ]
+    }
+  },
+  {
+    "id": "en3.choi.028",
+    "skillId": "en.house",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "sort-bins",
+    "prompt": "Mỗi đồ vật thường ở phòng nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem em dùng đồ vật này ở đâu.",
+      "Đồ ăn uống ở bếp, đồ vệ sinh ở phòng tắm, đồ ngủ ở phòng ngủ.",
+      "cái giường: Phòng ngủ · quyển sách: Phòng ngủ · cái đĩa: Nhà bếp · cái chảo: Nhà bếp · xà phòng: Phòng tắm · bàn chải đánh răng: Phòng tắm"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "bedroom",
+          "label": "Phòng ngủ",
+          "asset": "bed"
+        },
+        {
+          "id": "kitchen",
+          "label": "Nhà bếp",
+          "asset": "pan"
+        },
+        {
+          "id": "bathroom",
+          "label": "Phòng tắm",
+          "asset": "bath"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "bed",
+            "text": "bed"
+          },
+          "bin": "bedroom"
+        },
+        {
+          "card": {
+            "asset": "book",
+            "text": "book"
+          },
+          "bin": "bedroom"
+        },
+        {
+          "card": {
+            "asset": "plate",
+            "text": "plate"
+          },
+          "bin": "kitchen"
+        },
+        {
+          "card": {
+            "asset": "pan",
+            "text": "pan"
+          },
+          "bin": "kitchen"
+        },
+        {
+          "card": {
+            "asset": "soap",
+            "text": "soap"
+          },
+          "bin": "bathroom"
+        },
+        {
+          "card": {
+            "asset": "toothbrush",
+            "text": "toothbrush"
+          },
+          "bin": "bathroom"
+        }
+      ]
+    }
+  },
+  {
+    "id": "en3.choi.029",
+    "skillId": "en.house",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "sort-bins",
+    "prompt": "Mỗi đồ vật thường ở phòng nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem em dùng đồ vật này ở đâu.",
+      "Đồ ăn uống ở bếp, đồ vệ sinh ở phòng tắm, đồ ngủ ở phòng ngủ.",
+      "quyển sách: Phòng ngủ · cái giường: Phòng ngủ · cái thìa: Nhà bếp · cái đĩa: Nhà bếp · xà phòng: Phòng tắm · bồn tắm: Phòng tắm"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "bedroom",
+          "label": "Phòng ngủ",
+          "asset": "bed"
+        },
+        {
+          "id": "kitchen",
+          "label": "Nhà bếp",
+          "asset": "pan"
+        },
+        {
+          "id": "bathroom",
+          "label": "Phòng tắm",
+          "asset": "bath"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "book",
+            "text": "book"
+          },
+          "bin": "bedroom"
+        },
+        {
+          "card": {
+            "asset": "bed",
+            "text": "bed"
+          },
+          "bin": "bedroom"
+        },
+        {
+          "card": {
+            "asset": "spoon",
+            "text": "spoon"
+          },
+          "bin": "kitchen"
+        },
+        {
+          "card": {
+            "asset": "plate",
+            "text": "plate"
+          },
+          "bin": "kitchen"
+        },
+        {
+          "card": {
+            "asset": "soap",
+            "text": "soap"
+          },
+          "bin": "bathroom"
+        },
+        {
+          "card": {
+            "asset": "bath",
+            "text": "bathtub"
+          },
+          "bin": "bathroom"
+        }
+      ]
+    }
+  },
+  {
+    "id": "en3.tan.030",
+    "skillId": "en.house",
+    "tier": "tan",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Where do you sleep?",
+    "promptLang": "en-US",
+    "hints": [
+      "Đọc kỹ câu hỏi tiếng Anh nhé.",
+      "Gợi ý: đó là cái giường.",
+      "The answer is 'bed'."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "window",
+          "asset": "window",
+          "text": "window"
+        },
+        {
+          "id": "soap",
+          "asset": "soap",
+          "text": "soap"
+        },
+        {
+          "id": "bed",
+          "asset": "bed",
+          "text": "bed"
+        }
+      ],
+      "answerId": "bed"
+    }
+  },
+  {
+    "id": "en3.tan.031",
+    "skillId": "en.house",
+    "tier": "tan",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "What do you drink milk from?",
+    "promptLang": "en-US",
+    "hints": [
+      "Đọc kỹ câu hỏi tiếng Anh nhé.",
+      "Gợi ý: đó là cái cốc.",
+      "The answer is 'cup'."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "spoon",
+          "asset": "spoon",
+          "text": "spoon"
+        },
+        {
+          "id": "lamp",
+          "asset": "bulb",
+          "text": "lamp"
+        },
+        {
+          "id": "cup",
+          "asset": "cup",
+          "text": "cup"
+        }
+      ],
+      "answerId": "cup"
+    }
+  },
+  {
+    "id": "en3.tan.032",
+    "skillId": "en.house",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "What do you cook eggs in?",
+    "promptLang": "en-US",
+    "hints": [
+      "Đọc kỹ câu hỏi tiếng Anh nhé.",
+      "Gợi ý: đó là cái chảo.",
+      "The answer is 'pan'."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "pan",
+          "asset": "pan",
+          "text": "pan"
+        },
+        {
+          "id": "soap",
+          "asset": "soap",
+          "text": "soap"
+        },
+        {
+          "id": "clock",
+          "asset": "obj-clock",
+          "text": "clock"
+        }
+      ],
+      "answerId": "pan"
+    }
+  },
+  {
+    "id": "en3.tan.033",
+    "skillId": "en.house",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "What do you brush your teeth with?",
+    "promptLang": "en-US",
+    "hints": [
+      "Đọc kỹ câu hỏi tiếng Anh nhé.",
+      "Gợi ý: đó là bàn chải đánh răng.",
+      "The answer is 'toothbrush'."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "toothbrush",
+          "asset": "toothbrush",
+          "text": "toothbrush"
+        },
+        {
+          "id": "chair",
+          "asset": "chair",
+          "text": "chair"
+        },
+        {
+          "id": "pan",
+          "asset": "pan",
+          "text": "pan"
+        }
+      ],
+      "answerId": "toothbrush"
+    }
+  },
+  {
+    "id": "en3.tan.034",
+    "skillId": "en.house",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "What do you sit on?",
+    "promptLang": "en-US",
+    "hints": [
+      "Đọc kỹ câu hỏi tiếng Anh nhé.",
+      "Gợi ý: đó là cái ghế.",
+      "The answer is 'chair'."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "clock",
+          "asset": "obj-clock",
+          "text": "clock"
+        },
+        {
+          "id": "window",
+          "asset": "window",
+          "text": "window"
+        },
+        {
+          "id": "chair",
+          "asset": "chair",
+          "text": "chair"
+        }
+      ],
+      "answerId": "chair"
+    }
+  },
+  {
+    "id": "en3.tan.035",
+    "skillId": "en.house",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "What tells the time?",
+    "promptLang": "en-US",
+    "hints": [
+      "Đọc kỹ câu hỏi tiếng Anh nhé.",
+      "Gợi ý: đó là đồng hồ.",
+      "The answer is 'clock'."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "bed",
+          "asset": "bed",
+          "text": "bed"
+        },
+        {
+          "id": "window",
+          "asset": "window",
+          "text": "window"
+        },
+        {
+          "id": "clock",
+          "asset": "obj-clock",
+          "text": "clock"
+        }
+      ],
+      "answerId": "clock"
+    }
+  },
+  {
+    "id": "en3.tan.036",
+    "skillId": "en.house",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "What do you read?",
+    "promptLang": "en-US",
+    "hints": [
+      "Đọc kỹ câu hỏi tiếng Anh nhé.",
+      "Gợi ý: đó là quyển sách.",
+      "The answer is 'book'."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "door",
+          "asset": "door",
+          "text": "door"
+        },
+        {
+          "id": "toothbrush",
+          "asset": "toothbrush",
+          "text": "toothbrush"
+        },
+        {
+          "id": "book",
+          "asset": "book",
+          "text": "book"
+        }
+      ],
+      "answerId": "book"
+    }
+  },
+  {
+    "id": "en3.tan.037",
+    "skillId": "en.house",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "What do you open to go outside?",
+    "promptLang": "en-US",
+    "hints": [
+      "Đọc kỹ câu hỏi tiếng Anh nhé.",
+      "Gợi ý: đó là cánh cửa.",
+      "The answer is 'door'."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "door",
+          "asset": "door",
+          "text": "door"
+        },
+        {
+          "id": "plate",
+          "asset": "plate",
+          "text": "plate"
+        },
+        {
+          "id": "clock",
+          "asset": "obj-clock",
+          "text": "clock"
+        }
+      ],
+      "answerId": "door"
+    }
+  },
+  {
+    "id": "en3.tan.038",
+    "skillId": "en.house",
+    "tier": "tan",
+    "difficulty": 1,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu: \"Đây là giường của tôi\"",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu thường bắt đầu bằng 'This', 'The', 'I', 'There' hoặc 'Please'.",
+      "Từ đầu tiên là 'This'.",
+      "Câu đúng: This is my bed."
+    ],
+    "payload": {
+      "tokens": [
+        "This",
+        "is",
+        "my",
+        "bed"
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en3.tan.039",
+    "skillId": "en.house",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu: \"Cái cốc ở trên bàn\"",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu thường bắt đầu bằng 'This', 'The', 'I', 'There' hoặc 'Please'.",
+      "Từ đầu tiên là 'The'.",
+      "Câu đúng: The cup is on the table."
+    ],
+    "payload": {
+      "tokens": [
+        "The",
+        "cup",
+        "is",
+        "on",
+        "the",
+        "table"
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en3.tan.040",
+    "skillId": "en.house",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu: \"Tôi đánh răng mỗi sáng\"",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu thường bắt đầu bằng 'This', 'The', 'I', 'There' hoặc 'Please'.",
+      "Từ đầu tiên là 'I'.",
+      "Câu đúng: I brush my teeth every morning."
+    ],
+    "payload": {
+      "tokens": [
+        "I",
+        "brush",
+        "my",
+        "teeth",
+        "every",
+        "morning"
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en3.tan.041",
+    "skillId": "en.house",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu: \"Có một cái đèn trong phòng tôi\"",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu thường bắt đầu bằng 'This', 'The', 'I', 'There' hoặc 'Please'.",
+      "Từ đầu tiên là 'There'.",
+      "Câu đúng: There is a lamp in my room."
+    ],
+    "payload": {
+      "tokens": [
+        "There",
+        "is",
+        "a",
+        "lamp",
+        "in",
+        "my",
+        "room"
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en3.tan.042",
+    "skillId": "en.house",
+    "tier": "tan",
+    "difficulty": 5,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu: \"Làm ơn đóng cửa lại\"",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu thường bắt đầu bằng 'This', 'The', 'I', 'There' hoặc 'Please'.",
+      "Từ đầu tiên là 'Please'.",
+      "Câu đúng: Please close the door."
+    ],
+    "payload": {
+      "tokens": [
+        "Please",
+        "close",
+        "the",
+        "door"
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en3.tan.043",
+    "skillId": "en.house",
+    "tier": "tan",
+    "difficulty": 5,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu: \"Sữa ở trong tủ lạnh\"",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu thường bắt đầu bằng 'This', 'The', 'I', 'There' hoặc 'Please'.",
+      "Từ đầu tiên là 'The'.",
+      "Câu đúng: The milk is in the fridge."
+    ],
+    "payload": {
+      "tokens": [
+        "The",
+        "milk",
+        "is",
+        "in",
+        "the",
+        "fridge"
+      ],
+      "lang": "en-US"
+    }
   }
 ]

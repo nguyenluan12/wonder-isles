@@ -30,6 +30,7 @@ export const physicsSubject: SubjectModule = {
       gdptRef: "GDPT 2018 – Khoa học: nam châm (mở rộng)",
       tiers: ["mam", "choi", "tan"],
     },
+    { id: "phys.light", name: "Ánh sáng và bóng", gdptRef: "GDPT 2018 – Khoa học 4: ánh sáng", tiers: ["mam", "choi", "tan"] },
     { id: "phys.density", name: "Vì sao vật nổi hay chìm", gdptRef: "GDPT 2018 – Khoa học: nước và không khí", tiers: ["tan"] },
   ],
   regions: [
@@ -57,6 +58,19 @@ export const physicsSubject: SubjectModule = {
         { id: "thung-lung-nam-cham.practice-2", kind: "practice", title: "Luyện tập 2" },
         { id: "thung-lung-nam-cham.practice-3", kind: "practice", title: "Luyện tập 3" },
         { id: "thung-lung-nam-cham.challenge", kind: "challenge", title: "Hộ Vệ Thung Lũng" },
+      ],
+    },
+    {
+      id: "xuong-anh-sang",
+      islandId: "nang-luong",
+      name: "Xưởng Ánh Sáng",
+      skills: ["phys.light"],
+      nodes: [
+        { id: "xuong-anh-sang.lesson", kind: "lesson", title: "Khám phá" },
+        { id: "xuong-anh-sang.practice-1", kind: "practice", title: "Luyện tập 1" },
+        { id: "xuong-anh-sang.practice-2", kind: "practice", title: "Luyện tập 2" },
+        { id: "xuong-anh-sang.practice-3", kind: "practice", title: "Luyện tập 3" },
+        { id: "xuong-anh-sang.challenge", kind: "challenge", title: "Hộ Vệ Xưởng" },
       ],
     },
   ],

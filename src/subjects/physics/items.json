@@ -3422,5 +3422,2077 @@
       ],
       "answerId": "dung"
     }
+  },
+  {
+    "id": "ph3.mam.001",
+    "skillId": "phys.light",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào tự phát ra ánh sáng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật tự phát sáng thì sáng cả trong phòng tối.",
+      "Mặt trăng chỉ hắt lại ánh sáng Mặt Trời, không tự phát sáng.",
+      "Tự phát sáng: mặt trời, đèn pin."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "sang",
+          "label": "Tự phát sáng",
+          "asset": "bulb"
+        },
+        {
+          "id": "khong",
+          "label": "Không tự phát sáng",
+          "asset": "moon"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "sun"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "flashlight"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "moon"
+          },
+          "bin": "khong",
+          "errorTag": "physics.moon-glows"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph3.mam.002",
+    "skillId": "phys.light",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào tự phát ra ánh sáng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật tự phát sáng thì sáng cả trong phòng tối.",
+      "Mặt trăng chỉ hắt lại ánh sáng Mặt Trời, không tự phát sáng.",
+      "Tự phát sáng: mặt trời, ngọn nến đang cháy."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "sang",
+          "label": "Tự phát sáng",
+          "asset": "bulb"
+        },
+        {
+          "id": "khong",
+          "label": "Không tự phát sáng",
+          "asset": "moon"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "sun"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "candle"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "spoon"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph3.mam.003",
+    "skillId": "phys.light",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào tự phát ra ánh sáng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật tự phát sáng thì sáng cả trong phòng tối.",
+      "Mặt trăng chỉ hắt lại ánh sáng Mặt Trời, không tự phát sáng.",
+      "Tự phát sáng: đèn pin, bóng đèn."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "sang",
+          "label": "Tự phát sáng",
+          "asset": "bulb"
+        },
+        {
+          "id": "khong",
+          "label": "Không tự phát sáng",
+          "asset": "moon"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "flashlight"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "bulb"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "book"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph3.mam.004",
+    "skillId": "phys.light",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào tự phát ra ánh sáng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật tự phát sáng thì sáng cả trong phòng tối.",
+      "Mặt trăng chỉ hắt lại ánh sáng Mặt Trời, không tự phát sáng.",
+      "Tự phát sáng: bóng đèn, ngọn nến đang cháy."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "sang",
+          "label": "Tự phát sáng",
+          "asset": "bulb"
+        },
+        {
+          "id": "khong",
+          "label": "Không tự phát sáng",
+          "asset": "moon"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "bulb"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "candle"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "ball"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph3.mam.005",
+    "skillId": "phys.light",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào tự phát ra ánh sáng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật tự phát sáng thì sáng cả trong phòng tối.",
+      "Mặt trăng chỉ hắt lại ánh sáng Mặt Trời, không tự phát sáng.",
+      "Tự phát sáng: bóng đèn, ngọn nến đang cháy."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "sang",
+          "label": "Tự phát sáng",
+          "asset": "bulb"
+        },
+        {
+          "id": "khong",
+          "label": "Không tự phát sáng",
+          "asset": "moon"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "bulb"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "candle"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "apple"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph3.mam.006",
+    "skillId": "phys.light",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào tự phát ra ánh sáng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật tự phát sáng thì sáng cả trong phòng tối.",
+      "Mặt trăng chỉ hắt lại ánh sáng Mặt Trời, không tự phát sáng.",
+      "Tự phát sáng: ngôi sao trên trời, đống lửa."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "sang",
+          "label": "Tự phát sáng",
+          "asset": "bulb"
+        },
+        {
+          "id": "khong",
+          "label": "Không tự phát sáng",
+          "asset": "moon"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "sky-star"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "fire"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "moon"
+          },
+          "bin": "khong",
+          "errorTag": "physics.moon-glows"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph3.mam.007",
+    "skillId": "phys.light",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào tự phát ra ánh sáng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật tự phát sáng thì sáng cả trong phòng tối.",
+      "Mặt trăng chỉ hắt lại ánh sáng Mặt Trời, không tự phát sáng.",
+      "Tự phát sáng: ngôi sao trên trời, ngọn nến đang cháy."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "sang",
+          "label": "Tự phát sáng",
+          "asset": "bulb"
+        },
+        {
+          "id": "khong",
+          "label": "Không tự phát sáng",
+          "asset": "moon"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "sky-star"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "candle"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "apple"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph3.mam.008",
+    "skillId": "phys.light",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào tự phát ra ánh sáng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật tự phát sáng thì sáng cả trong phòng tối.",
+      "Mặt trăng chỉ hắt lại ánh sáng Mặt Trời, không tự phát sáng.",
+      "Tự phát sáng: mặt trời, ngọn nến đang cháy."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "sang",
+          "label": "Tự phát sáng",
+          "asset": "bulb"
+        },
+        {
+          "id": "khong",
+          "label": "Không tự phát sáng",
+          "asset": "moon"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "sun"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "candle"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "spoon"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph3.mam.009",
+    "skillId": "phys.light",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào tự phát ra ánh sáng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật tự phát sáng thì sáng cả trong phòng tối.",
+      "Mặt trăng chỉ hắt lại ánh sáng Mặt Trời, không tự phát sáng.",
+      "Tự phát sáng: ngôi sao trên trời, ngọn nến đang cháy."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "sang",
+          "label": "Tự phát sáng",
+          "asset": "bulb"
+        },
+        {
+          "id": "khong",
+          "label": "Không tự phát sáng",
+          "asset": "moon"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "sky-star"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "candle"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "book"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph3.mam.010",
+    "skillId": "phys.light",
+    "tier": "mam",
+    "difficulty": 4,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào tự phát ra ánh sáng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật tự phát sáng thì sáng cả trong phòng tối.",
+      "Mặt trăng chỉ hắt lại ánh sáng Mặt Trời, không tự phát sáng.",
+      "Tự phát sáng: đống lửa, bóng đèn."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "sang",
+          "label": "Tự phát sáng",
+          "asset": "bulb"
+        },
+        {
+          "id": "khong",
+          "label": "Không tự phát sáng",
+          "asset": "moon"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "fire"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "bulb"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "mirror"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph3.mam.011",
+    "skillId": "phys.light",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Phòng tối quá! Cần vật nào để nhìn thấy?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem vật nào sáng được cả trong bóng tối.",
+      "Mặt trăng không tự phát sáng.",
+      "Đáp án: đèn pin."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "flashlight",
+          "asset": "flashlight"
+        },
+        {
+          "id": "book",
+          "asset": "book"
+        },
+        {
+          "id": "ball",
+          "asset": "ball"
+        }
+      ],
+      "answerId": "flashlight"
+    }
+  },
+  {
+    "id": "ph3.mam.012",
+    "skillId": "phys.light",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Ban ngày, cái gì chiếu sáng cả bầu trời?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem vật nào sáng được cả trong bóng tối.",
+      "Mặt trăng không tự phát sáng.",
+      "Đáp án: mặt trời."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "chair",
+          "asset": "chair"
+        },
+        {
+          "id": "sun",
+          "asset": "sun"
+        },
+        {
+          "id": "moon",
+          "asset": "moon",
+          "errorTag": "physics.moon-glows"
+        }
+      ],
+      "answerId": "sun"
+    }
+  },
+  {
+    "id": "ph3.mam.013",
+    "skillId": "phys.light",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Vật nào tự phát sáng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem vật nào sáng được cả trong bóng tối.",
+      "Mặt trăng không tự phát sáng.",
+      "Đáp án: ngọn nến đang cháy."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "candle",
+          "asset": "candle"
+        },
+        {
+          "id": "apple",
+          "asset": "apple"
+        },
+        {
+          "id": "mirror",
+          "asset": "mirror"
+        }
+      ],
+      "answerId": "candle"
+    }
+  },
+  {
+    "id": "ph3.mam.014",
+    "skillId": "phys.light",
+    "tier": "mam",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Vật nào KHÔNG tự phát sáng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem vật nào sáng được cả trong bóng tối.",
+      "Mặt trăng không tự phát sáng.",
+      "Đáp án: mặt trăng."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "bulb",
+          "asset": "bulb"
+        },
+        {
+          "id": "moon",
+          "asset": "moon"
+        },
+        {
+          "id": "sun",
+          "asset": "sun"
+        }
+      ],
+      "answerId": "moon"
+    }
+  },
+  {
+    "id": "ph3.choi.015",
+    "skillId": "phys.light",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào cho ánh sáng đi qua, vật nào chắn ánh sáng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Thử nghĩ: nhìn xuyên qua vật này được không?",
+      "Kính và nước trong cho ánh sáng đi qua; gỗ, đá, sách thì chắn lại.",
+      "Cho đi qua: nước trong, mắt kính."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "qua",
+          "label": "Cho ánh sáng đi qua",
+          "asset": "window"
+        },
+        {
+          "id": "chan",
+          "label": "Chắn ánh sáng",
+          "asset": "door"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "water-drop",
+            "text": "Nước trong"
+          },
+          "bin": "qua"
+        },
+        {
+          "card": {
+            "asset": "glasses",
+            "text": "Mắt kính"
+          },
+          "bin": "qua"
+        },
+        {
+          "card": {
+            "asset": "stone",
+            "text": "Hòn đá"
+          },
+          "bin": "chan"
+        },
+        {
+          "card": {
+            "asset": "log",
+            "text": "Khúc gỗ"
+          },
+          "bin": "chan"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph3.choi.016",
+    "skillId": "phys.light",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào cho ánh sáng đi qua, vật nào chắn ánh sáng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Thử nghĩ: nhìn xuyên qua vật này được không?",
+      "Kính và nước trong cho ánh sáng đi qua; gỗ, đá, sách thì chắn lại.",
+      "Cho đi qua: tấm kính cửa sổ, mắt kính."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "qua",
+          "label": "Cho ánh sáng đi qua",
+          "asset": "window"
+        },
+        {
+          "id": "chan",
+          "label": "Chắn ánh sáng",
+          "asset": "door"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "window",
+            "text": "Tấm kính cửa sổ"
+          },
+          "bin": "qua"
+        },
+        {
+          "card": {
+            "asset": "glasses",
+            "text": "Mắt kính"
+          },
+          "bin": "qua"
+        },
+        {
+          "card": {
+            "asset": "stone",
+            "text": "Hòn đá"
+          },
+          "bin": "chan"
+        },
+        {
+          "card": {
+            "asset": "door",
+            "text": "Cánh cửa gỗ"
+          },
+          "bin": "chan"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph3.choi.017",
+    "skillId": "phys.light",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào cho ánh sáng đi qua, vật nào chắn ánh sáng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Thử nghĩ: nhìn xuyên qua vật này được không?",
+      "Kính và nước trong cho ánh sáng đi qua; gỗ, đá, sách thì chắn lại.",
+      "Cho đi qua: nước trong, tấm kính cửa sổ."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "qua",
+          "label": "Cho ánh sáng đi qua",
+          "asset": "window"
+        },
+        {
+          "id": "chan",
+          "label": "Chắn ánh sáng",
+          "asset": "door"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "water-drop",
+            "text": "Nước trong"
+          },
+          "bin": "qua"
+        },
+        {
+          "card": {
+            "asset": "window",
+            "text": "Tấm kính cửa sổ"
+          },
+          "bin": "qua"
+        },
+        {
+          "card": {
+            "asset": "stone",
+            "text": "Hòn đá"
+          },
+          "bin": "chan"
+        },
+        {
+          "card": {
+            "asset": "door",
+            "text": "Cánh cửa gỗ"
+          },
+          "bin": "chan"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph3.choi.018",
+    "skillId": "phys.light",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào cho ánh sáng đi qua, vật nào chắn ánh sáng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Thử nghĩ: nhìn xuyên qua vật này được không?",
+      "Kính và nước trong cho ánh sáng đi qua; gỗ, đá, sách thì chắn lại.",
+      "Cho đi qua: nước trong, tấm kính cửa sổ."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "qua",
+          "label": "Cho ánh sáng đi qua",
+          "asset": "window"
+        },
+        {
+          "id": "chan",
+          "label": "Chắn ánh sáng",
+          "asset": "door"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "water-drop",
+            "text": "Nước trong"
+          },
+          "bin": "qua"
+        },
+        {
+          "card": {
+            "asset": "window",
+            "text": "Tấm kính cửa sổ"
+          },
+          "bin": "qua"
+        },
+        {
+          "card": {
+            "asset": "book",
+            "text": "Quyển sách"
+          },
+          "bin": "chan"
+        },
+        {
+          "card": {
+            "asset": "stone",
+            "text": "Hòn đá"
+          },
+          "bin": "chan"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph3.choi.019",
+    "skillId": "phys.light",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào cho ánh sáng đi qua, vật nào chắn ánh sáng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Thử nghĩ: nhìn xuyên qua vật này được không?",
+      "Kính và nước trong cho ánh sáng đi qua; gỗ, đá, sách thì chắn lại.",
+      "Cho đi qua: mắt kính, tấm kính cửa sổ."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "qua",
+          "label": "Cho ánh sáng đi qua",
+          "asset": "window"
+        },
+        {
+          "id": "chan",
+          "label": "Chắn ánh sáng",
+          "asset": "door"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "glasses",
+            "text": "Mắt kính"
+          },
+          "bin": "qua"
+        },
+        {
+          "card": {
+            "asset": "window",
+            "text": "Tấm kính cửa sổ"
+          },
+          "bin": "qua"
+        },
+        {
+          "card": {
+            "asset": "log",
+            "text": "Khúc gỗ"
+          },
+          "bin": "chan"
+        },
+        {
+          "card": {
+            "asset": "door",
+            "text": "Cánh cửa gỗ"
+          },
+          "bin": "chan"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph3.choi.020",
+    "skillId": "phys.light",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào tự phát ra ánh sáng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật tự phát sáng thì sáng cả trong phòng tối.",
+      "Mặt trăng chỉ hắt lại ánh sáng Mặt Trời, không tự phát sáng.",
+      "Tự phát sáng: mặt trời, đèn pin."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "sang",
+          "label": "Tự phát sáng",
+          "asset": "bulb"
+        },
+        {
+          "id": "khong",
+          "label": "Không tự phát sáng",
+          "asset": "moon"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "sun",
+            "text": "Mặt trời"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "flashlight",
+            "text": "Đèn pin"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "mirror",
+            "text": "Cái gương"
+          },
+          "bin": "khong"
+        },
+        {
+          "card": {
+            "asset": "moon",
+            "text": "Mặt trăng"
+          },
+          "bin": "khong",
+          "errorTag": "physics.moon-glows"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph3.choi.021",
+    "skillId": "phys.light",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào tự phát ra ánh sáng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật tự phát sáng thì sáng cả trong phòng tối.",
+      "Mặt trăng chỉ hắt lại ánh sáng Mặt Trời, không tự phát sáng.",
+      "Tự phát sáng: ngọn nến đang cháy, đống lửa."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "sang",
+          "label": "Tự phát sáng",
+          "asset": "bulb"
+        },
+        {
+          "id": "khong",
+          "label": "Không tự phát sáng",
+          "asset": "moon"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "candle",
+            "text": "Ngọn nến đang cháy"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "fire",
+            "text": "Đống lửa"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "chair",
+            "text": "Cái ghế"
+          },
+          "bin": "khong"
+        },
+        {
+          "card": {
+            "asset": "ball",
+            "text": "Quả bóng"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph3.choi.022",
+    "skillId": "phys.light",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào tự phát ra ánh sáng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật tự phát sáng thì sáng cả trong phòng tối.",
+      "Mặt trăng chỉ hắt lại ánh sáng Mặt Trời, không tự phát sáng.",
+      "Tự phát sáng: đống lửa, mặt trời."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "sang",
+          "label": "Tự phát sáng",
+          "asset": "bulb"
+        },
+        {
+          "id": "khong",
+          "label": "Không tự phát sáng",
+          "asset": "moon"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "fire",
+            "text": "Đống lửa"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "sun",
+            "text": "Mặt trời"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "ball",
+            "text": "Quả bóng"
+          },
+          "bin": "khong"
+        },
+        {
+          "card": {
+            "asset": "moon",
+            "text": "Mặt trăng"
+          },
+          "bin": "khong",
+          "errorTag": "physics.moon-glows"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph3.choi.023",
+    "skillId": "phys.light",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào tự phát ra ánh sáng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật tự phát sáng thì sáng cả trong phòng tối.",
+      "Mặt trăng chỉ hắt lại ánh sáng Mặt Trời, không tự phát sáng.",
+      "Tự phát sáng: bóng đèn, ngọn nến đang cháy."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "sang",
+          "label": "Tự phát sáng",
+          "asset": "bulb"
+        },
+        {
+          "id": "khong",
+          "label": "Không tự phát sáng",
+          "asset": "moon"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "bulb",
+            "text": "Bóng đèn"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "candle",
+            "text": "Ngọn nến đang cháy"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "book",
+            "text": "Quyển sách"
+          },
+          "bin": "khong"
+        },
+        {
+          "card": {
+            "asset": "moon",
+            "text": "Mặt trăng"
+          },
+          "bin": "khong",
+          "errorTag": "physics.moon-glows"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph3.choi.024",
+    "skillId": "phys.light",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Bóng của em xuất hiện khi nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Bóng là chỗ ánh sáng bị chắn lại.",
+      "Khi em đứng chắn ánh sáng."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "flashlight",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai0",
+          "text": "Khi trời tối hẳn"
+        },
+        {
+          "id": "sai1",
+          "text": "Khi em nhắm mắt"
+        },
+        {
+          "id": "dung",
+          "text": "Khi em đứng chắn ánh sáng"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph3.choi.025",
+    "skillId": "phys.light",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Đèn chiếu từ bên trái, bóng của quả bóng nằm ở đâu?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Bóng nằm phía ngược với nguồn sáng.",
+      "Bên phải quả bóng."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "ball",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai1",
+          "text": "Ngay trên quả bóng"
+        },
+        {
+          "id": "sai0",
+          "text": "Bên trái quả bóng"
+        },
+        {
+          "id": "dung",
+          "text": "Bên phải quả bóng"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph3.choi.026",
+    "skillId": "phys.light",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Vì sao ta nhìn xuyên qua cửa kính được?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Vật trong suốt cho ánh sáng đi qua.",
+      "Vì kính cho ánh sáng đi qua."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "window",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "dung",
+          "text": "Vì kính cho ánh sáng đi qua"
+        },
+        {
+          "id": "sai0",
+          "text": "Vì kính rất cứng"
+        },
+        {
+          "id": "sai1",
+          "text": "Vì kính màu trắng"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph3.choi.027",
+    "skillId": "phys.light",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Muốn bóng to hơn, ta đưa vật lại gần hay ra xa đèn?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Vật càng gần đèn, bóng càng to.",
+      "Lại gần đèn."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "flashlight",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "dung",
+          "text": "Lại gần đèn"
+        },
+        {
+          "id": "sai0",
+          "text": "Ra xa đèn"
+        },
+        {
+          "id": "sai1",
+          "text": "Không thay đổi được"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph3.choi.028",
+    "skillId": "phys.light",
+    "tier": "choi",
+    "difficulty": 5,
+    "minigame": "multiple-choice",
+    "prompt": "Mặt trăng sáng vào ban đêm là vì sao?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Mặt trăng không tự phát sáng.",
+      "Mặt trăng hắt lại ánh sáng của Mặt Trời."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "moon",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "dung",
+          "text": "Mặt trăng hắt lại ánh sáng của Mặt Trời"
+        },
+        {
+          "id": "sai0",
+          "text": "Mặt trăng tự phát sáng như bóng đèn",
+          "errorTag": "physics.moon-glows"
+        },
+        {
+          "id": "sai1",
+          "text": "Mặt trăng là một ngôi sao"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph3.tan.029",
+    "skillId": "phys.light",
+    "tier": "tan",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Vì sao ta nhìn thấy quyển sách trong phòng có đèn?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Ta nhìn thấy vật khi có ánh sáng từ vật đi vào mắt.",
+      "Ánh sáng chiếu vào sách rồi hắt vào mắt ta."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "book",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "dung",
+          "text": "Ánh sáng chiếu vào sách rồi hắt vào mắt ta"
+        },
+        {
+          "id": "sai1",
+          "text": "Sách tự phát sáng"
+        },
+        {
+          "id": "sai0",
+          "text": "Mắt ta phát ra ánh sáng"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph3.tan.030",
+    "skillId": "phys.light",
+    "tier": "tan",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Buổi trưa, bóng của em ngắn hay dài?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Mặt Trời càng cao, bóng càng ngắn.",
+      "Ngắn, vì Mặt Trời ở gần đỉnh đầu."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "sun",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai1",
+          "text": "Không có bóng"
+        },
+        {
+          "id": "sai0",
+          "text": "Dài nhất trong ngày"
+        },
+        {
+          "id": "dung",
+          "text": "Ngắn, vì Mặt Trời ở gần đỉnh đầu"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph3.tan.031",
+    "skillId": "phys.light",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Gương phẳng làm gì với ánh sáng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Gương phản xạ ánh sáng rất tốt.",
+      "Hắt ánh sáng trở lại (phản xạ)."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "mirror",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai1",
+          "text": "Tự phát ra ánh sáng"
+        },
+        {
+          "id": "dung",
+          "text": "Hắt ánh sáng trở lại (phản xạ)"
+        },
+        {
+          "id": "sai0",
+          "text": "Hút hết ánh sáng"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph3.tan.032",
+    "skillId": "phys.light",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Cầu vồng xuất hiện khi nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Giọt nước tách ánh sáng trắng thành nhiều màu.",
+      "Khi ánh nắng chiếu qua những giọt nước mưa."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "rainbow",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "dung",
+          "text": "Khi ánh nắng chiếu qua những giọt nước mưa"
+        },
+        {
+          "id": "sai1",
+          "text": "Khi có gió mạnh"
+        },
+        {
+          "id": "sai0",
+          "text": "Khi trời tối"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph3.tan.033",
+    "skillId": "phys.light",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Ánh sáng đi theo đường nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Vì đi thẳng nên vật chắn sẽ tạo ra bóng.",
+      "Theo đường thẳng."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "flashlight",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai0",
+          "text": "Theo đường vòng"
+        },
+        {
+          "id": "sai1",
+          "text": "Theo đường zíc zắc"
+        },
+        {
+          "id": "dung",
+          "text": "Theo đường thẳng"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph3.tan.034",
+    "skillId": "phys.light",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Vì sao không nên nhìn thẳng vào Mặt Trời?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Bảo vệ mắt khỏi ánh sáng mạnh.",
+      "Vì ánh sáng quá mạnh có thể làm hại mắt."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "sun",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "dung",
+          "text": "Vì ánh sáng quá mạnh có thể làm hại mắt"
+        },
+        {
+          "id": "sai1",
+          "text": "Vì sẽ thấy cầu vồng"
+        },
+        {
+          "id": "sai0",
+          "text": "Vì Mặt Trời rất xa"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph3.tan.035",
+    "skillId": "phys.light",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc sách ở đâu là tốt cho mắt nhất?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Thiếu sáng hay chói đều có hại cho mắt.",
+      "Nơi đủ ánh sáng, không bị chói."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "book",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai0",
+          "text": "Trong phòng tối"
+        },
+        {
+          "id": "dung",
+          "text": "Nơi đủ ánh sáng, không bị chói"
+        },
+        {
+          "id": "sai1",
+          "text": "Dưới nắng gắt"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph3.tan.036",
+    "skillId": "phys.light",
+    "tier": "tan",
+    "difficulty": 5,
+    "minigame": "multiple-choice",
+    "prompt": "Mặt Trăng và Mặt Trời, cái nào là nguồn sáng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Nguồn sáng là vật tự phát ra ánh sáng.",
+      "Chỉ Mặt Trời là nguồn sáng."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "moon",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai1",
+          "text": "Chỉ Mặt Trăng là nguồn sáng"
+        },
+        {
+          "id": "sai0",
+          "text": "Cả hai đều là nguồn sáng",
+          "errorTag": "physics.moon-glows"
+        },
+        {
+          "id": "dung",
+          "text": "Chỉ Mặt Trời là nguồn sáng"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph3.tan.037",
+    "skillId": "phys.light",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào cho ánh sáng đi qua, vật nào chắn ánh sáng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Thử nghĩ: nhìn xuyên qua vật này được không?",
+      "Kính và nước trong cho ánh sáng đi qua; gỗ, đá, sách thì chắn lại.",
+      "Cho đi qua: mắt kính, tấm kính cửa sổ, nước trong."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "qua",
+          "label": "Cho ánh sáng đi qua",
+          "asset": "window"
+        },
+        {
+          "id": "chan",
+          "label": "Chắn ánh sáng",
+          "asset": "door"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "glasses",
+            "text": "Mắt kính"
+          },
+          "bin": "qua"
+        },
+        {
+          "card": {
+            "asset": "window",
+            "text": "Tấm kính cửa sổ"
+          },
+          "bin": "qua"
+        },
+        {
+          "card": {
+            "asset": "water-drop",
+            "text": "Nước trong"
+          },
+          "bin": "qua"
+        },
+        {
+          "card": {
+            "asset": "log",
+            "text": "Khúc gỗ"
+          },
+          "bin": "chan"
+        },
+        {
+          "card": {
+            "asset": "stone",
+            "text": "Hòn đá"
+          },
+          "bin": "chan"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph3.tan.038",
+    "skillId": "phys.light",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào cho ánh sáng đi qua, vật nào chắn ánh sáng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Thử nghĩ: nhìn xuyên qua vật này được không?",
+      "Kính và nước trong cho ánh sáng đi qua; gỗ, đá, sách thì chắn lại.",
+      "Cho đi qua: nước trong, mắt kính, tấm kính cửa sổ."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "qua",
+          "label": "Cho ánh sáng đi qua",
+          "asset": "window"
+        },
+        {
+          "id": "chan",
+          "label": "Chắn ánh sáng",
+          "asset": "door"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "water-drop",
+            "text": "Nước trong"
+          },
+          "bin": "qua"
+        },
+        {
+          "card": {
+            "asset": "glasses",
+            "text": "Mắt kính"
+          },
+          "bin": "qua"
+        },
+        {
+          "card": {
+            "asset": "window",
+            "text": "Tấm kính cửa sổ"
+          },
+          "bin": "qua"
+        },
+        {
+          "card": {
+            "asset": "stone",
+            "text": "Hòn đá"
+          },
+          "bin": "chan"
+        },
+        {
+          "card": {
+            "asset": "door",
+            "text": "Cánh cửa gỗ"
+          },
+          "bin": "chan"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph3.tan.039",
+    "skillId": "phys.light",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào cho ánh sáng đi qua, vật nào chắn ánh sáng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Thử nghĩ: nhìn xuyên qua vật này được không?",
+      "Kính và nước trong cho ánh sáng đi qua; gỗ, đá, sách thì chắn lại.",
+      "Cho đi qua: mắt kính, tấm kính cửa sổ, nước trong."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "qua",
+          "label": "Cho ánh sáng đi qua",
+          "asset": "window"
+        },
+        {
+          "id": "chan",
+          "label": "Chắn ánh sáng",
+          "asset": "door"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "glasses",
+            "text": "Mắt kính"
+          },
+          "bin": "qua"
+        },
+        {
+          "card": {
+            "asset": "window",
+            "text": "Tấm kính cửa sổ"
+          },
+          "bin": "qua"
+        },
+        {
+          "card": {
+            "asset": "water-drop",
+            "text": "Nước trong"
+          },
+          "bin": "qua"
+        },
+        {
+          "card": {
+            "asset": "chair",
+            "text": "Cái ghế"
+          },
+          "bin": "chan"
+        },
+        {
+          "card": {
+            "asset": "door",
+            "text": "Cánh cửa gỗ"
+          },
+          "bin": "chan"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph3.tan.040",
+    "skillId": "phys.light",
+    "tier": "tan",
+    "difficulty": 5,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào cho ánh sáng đi qua, vật nào chắn ánh sáng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Thử nghĩ: nhìn xuyên qua vật này được không?",
+      "Kính và nước trong cho ánh sáng đi qua; gỗ, đá, sách thì chắn lại.",
+      "Cho đi qua: nước trong, mắt kính, tấm kính cửa sổ."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "qua",
+          "label": "Cho ánh sáng đi qua",
+          "asset": "window"
+        },
+        {
+          "id": "chan",
+          "label": "Chắn ánh sáng",
+          "asset": "door"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "water-drop",
+            "text": "Nước trong"
+          },
+          "bin": "qua"
+        },
+        {
+          "card": {
+            "asset": "glasses",
+            "text": "Mắt kính"
+          },
+          "bin": "qua"
+        },
+        {
+          "card": {
+            "asset": "window",
+            "text": "Tấm kính cửa sổ"
+          },
+          "bin": "qua"
+        },
+        {
+          "card": {
+            "asset": "chair",
+            "text": "Cái ghế"
+          },
+          "bin": "chan"
+        },
+        {
+          "card": {
+            "asset": "door",
+            "text": "Cánh cửa gỗ"
+          },
+          "bin": "chan"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph3.tan.041",
+    "skillId": "phys.light",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào tự phát ra ánh sáng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật tự phát sáng thì sáng cả trong phòng tối.",
+      "Mặt trăng chỉ hắt lại ánh sáng Mặt Trời, không tự phát sáng.",
+      "Tự phát sáng: ngôi sao trên trời, đống lửa, mặt trời."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "sang",
+          "label": "Tự phát sáng",
+          "asset": "bulb"
+        },
+        {
+          "id": "khong",
+          "label": "Không tự phát sáng",
+          "asset": "moon"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "sky-star",
+            "text": "Ngôi sao trên trời"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "fire",
+            "text": "Đống lửa"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "sun",
+            "text": "Mặt trời"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "chair",
+            "text": "Cái ghế"
+          },
+          "bin": "khong"
+        },
+        {
+          "card": {
+            "asset": "moon",
+            "text": "Mặt trăng"
+          },
+          "bin": "khong",
+          "errorTag": "physics.moon-glows"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph3.tan.042",
+    "skillId": "phys.light",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào tự phát ra ánh sáng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật tự phát sáng thì sáng cả trong phòng tối.",
+      "Mặt trăng chỉ hắt lại ánh sáng Mặt Trời, không tự phát sáng.",
+      "Tự phát sáng: ngôi sao trên trời, ngọn nến đang cháy, bóng đèn."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "sang",
+          "label": "Tự phát sáng",
+          "asset": "bulb"
+        },
+        {
+          "id": "khong",
+          "label": "Không tự phát sáng",
+          "asset": "moon"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "sky-star",
+            "text": "Ngôi sao trên trời"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "candle",
+            "text": "Ngọn nến đang cháy"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "bulb",
+            "text": "Bóng đèn"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "mirror",
+            "text": "Cái gương"
+          },
+          "bin": "khong"
+        },
+        {
+          "card": {
+            "asset": "book",
+            "text": "Quyển sách"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph3.tan.043",
+    "skillId": "phys.light",
+    "tier": "tan",
+    "difficulty": 5,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào tự phát ra ánh sáng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật tự phát sáng thì sáng cả trong phòng tối.",
+      "Mặt trăng chỉ hắt lại ánh sáng Mặt Trời, không tự phát sáng.",
+      "Tự phát sáng: bóng đèn, ngọn nến đang cháy, đống lửa."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "sang",
+          "label": "Tự phát sáng",
+          "asset": "bulb"
+        },
+        {
+          "id": "khong",
+          "label": "Không tự phát sáng",
+          "asset": "moon"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "bulb",
+            "text": "Bóng đèn"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "candle",
+            "text": "Ngọn nến đang cháy"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "fire",
+            "text": "Đống lửa"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "spoon",
+            "text": "Chiếc thìa"
+          },
+          "bin": "khong"
+        },
+        {
+          "card": {
+            "asset": "moon",
+            "text": "Mặt trăng"
+          },
+          "bin": "khong",
+          "errorTag": "physics.moon-glows"
+        }
+      ]
+    }
   }
 ]

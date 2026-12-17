@@ -26,6 +26,12 @@ export const englishSubject: SubjectModule = {
       tiers: ["mam", "choi", "tan"],
     },
     {
+      id: "en.house",
+      name: "Đồ vật trong nhà",
+      gdptRef: "GDPT 2018 – Tiếng Anh tiểu học: chủ đề ngôi nhà",
+      tiers: ["mam", "choi", "tan"],
+    },
+    {
       id: "en.sentences",
       name: "Câu giao tiếp khi mua bán",
       gdptRef: "GDPT 2018 – Tiếng Anh tiểu học: hỏi đáp mua bán",
@@ -57,6 +63,19 @@ export const englishSubject: SubjectModule = {
         { id: "vuon-thu.practice-2", kind: "practice", title: "Luyện tập 2" },
         { id: "vuon-thu.practice-3", kind: "practice", title: "Luyện tập 3" },
         { id: "vuon-thu.challenge", kind: "challenge", title: "Hộ Vệ Vườn Thú" },
+      ],
+    },
+    {
+      id: "nha-cua-em",
+      islandId: "ngon-tu",
+      name: "Nhà Của Em",
+      skills: ["en.house"],
+      nodes: [
+        { id: "nha-cua-em.lesson", kind: "lesson", title: "Khám phá" },
+        { id: "nha-cua-em.practice-1", kind: "practice", title: "Luyện tập 1" },
+        { id: "nha-cua-em.practice-2", kind: "practice", title: "Luyện tập 2" },
+        { id: "nha-cua-em.practice-3", kind: "practice", title: "Luyện tập 3" },
+        { id: "nha-cua-em.challenge", kind: "challenge", title: "Hộ Vệ Ngôi Nhà" },
       ],
     },
   ],

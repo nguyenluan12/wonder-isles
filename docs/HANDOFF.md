@@ -35,7 +35,7 @@
 3. ~~Kiểm thử điện thoại~~ (đã có project `phone` 390×844 trong Playwright; CSS `@media (max-width: 480px)`).
 4. ~~Hoạt cảnh bước `show`~~ (đã xong: `VisualRow animated`, các hình lần lượt xuất hiện).
 5. Tăng ngân hàng câu Anh/Lý lên ~30 câu/dải/vùng (soạn trực tiếp vào `subjects/*/items.json`; id `en.*`, `en2.*`, `ph.*`, `ph2.*`; chạy `npm run validate:content`).
-6. Thêm vùng thứ 3 cho Anh ("Nhà Của Em" — đồ vật trong nhà) và Lý ("Xưởng Ánh Sáng" — ánh sáng & bóng).
+6. ~~Vùng thứ 3 cho Anh/Lý~~ (đã xong: "Nhà Của Em" `en.house` id `en3.*`; "Xưởng Ánh Sáng" `phys.light` id `ph3.*`). Hiện có: Toán 3 vùng (Rừng Cộng Trừ, Bãi Hình Khối, Núi Nhân Chia), Anh 3 (Chợ Cảng, Vườn Thú, Nhà Của Em), Lý 3 (Hồ Chìm Nổi, Thung Lũng Nam Châm, Xưởng Ánh Sáng) + Đảo Của Em tự soạn.
 
 ## Ghi chú kỹ thuật dễ vấp
 - Màn hình (trừ ProfilesScreen) được lazy-load → trong test dùng `findBy…` cho phần tử đầu tiên của màn mới.

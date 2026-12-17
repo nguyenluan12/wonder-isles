@@ -457,5 +457,219 @@
         }
       }
     ]
+  },
+  {
+    "id": "lesson.xuong-anh-sang.mam",
+    "regionId": "xuong-anh-sang",
+    "tier": "mam",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Chào mừng đến Xưởng Ánh Sáng! Có những vật tự phát ra ánh sáng."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "sun",
+            "count": 1
+          },
+          {
+            "asset": "bulb",
+            "count": 1
+          },
+          {
+            "asset": "candle",
+            "count": 1
+          }
+        ],
+        "caption": "Mặt trời, bóng đèn, ngọn nến: tự phát sáng"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "moon",
+            "count": 1
+          }
+        ],
+        "caption": "Mặt trăng không tự phát sáng — nó hắt lại ánh sáng Mặt Trời"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.xuong-anh-sang.mam.1",
+          "skillId": "phys.light",
+          "tier": "mam",
+          "difficulty": 1,
+          "minigame": "multiple-choice",
+          "prompt": "Vật nào tự phát sáng?",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Vật tự phát sáng thì sáng cả trong phòng tối.",
+            "Bóng đèn sáng khi bật công tắc.",
+            "Bóng đèn tự phát sáng."
+          ],
+          "payload": {
+            "choices": [
+              {
+                "id": "book",
+                "asset": "book"
+              },
+              {
+                "id": "bulb",
+                "asset": "bulb"
+              },
+              {
+                "id": "ball",
+                "asset": "ball"
+              }
+            ],
+            "answerId": "bulb"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "lesson.xuong-anh-sang.choi",
+    "regionId": "xuong-anh-sang",
+    "tier": "choi",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Có vật cho ánh sáng đi qua, như tấm kính. Có vật chắn ánh sáng lại, như cánh cửa gỗ."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "window",
+            "count": 1
+          }
+        ],
+        "caption": "Kính trong suốt: ánh sáng đi qua"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "door",
+            "count": 1
+          }
+        ],
+        "caption": "Cửa gỗ: chắn ánh sáng, tạo ra bóng"
+      },
+      {
+        "type": "say",
+        "text": "Bóng xuất hiện ở phía sau vật chắn sáng, ngược phía với đèn."
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.xuong-anh-sang.choi.1",
+          "skillId": "phys.light",
+          "tier": "choi",
+          "difficulty": 1,
+          "minigame": "sort-bins",
+          "prompt": "Vật nào cho ánh sáng đi qua, vật nào chắn ánh sáng?",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Nhìn xuyên qua vật này được không?",
+            "Kính cho ánh sáng đi qua.",
+            "Kính: đi qua · Sách: chắn."
+          ],
+          "payload": {
+            "bins": [
+              {
+                "id": "qua",
+                "label": "Cho ánh sáng đi qua",
+                "asset": "window"
+              },
+              {
+                "id": "chan",
+                "label": "Chắn ánh sáng",
+                "asset": "door"
+              }
+            ],
+            "items": [
+              {
+                "card": {
+                  "asset": "window",
+                  "text": "Tấm kính"
+                },
+                "bin": "qua"
+              },
+              {
+                "card": {
+                  "asset": "book",
+                  "text": "Quyển sách"
+                },
+                "bin": "chan"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "lesson.xuong-anh-sang.tan",
+    "regionId": "xuong-anh-sang",
+    "tier": "tan",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Ánh sáng đi theo đường thẳng. Khi gặp vật chắn, phía sau vật sẽ có bóng."
+      },
+      {
+        "type": "say",
+        "text": "Ta nhìn thấy một vật khi ánh sáng từ vật đó đi vào mắt ta."
+      },
+      {
+        "type": "say",
+        "text": "Gương phẳng hắt ánh sáng trở lại — đó là sự phản xạ ánh sáng."
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.xuong-anh-sang.tan.1",
+          "skillId": "phys.light",
+          "tier": "tan",
+          "difficulty": 1,
+          "minigame": "multiple-choice",
+          "prompt": "Ánh sáng đi theo đường nào?",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Nghĩ đến tia đèn pin trong phòng tối.",
+            "Vì đi thẳng nên mới có bóng.",
+            "Ánh sáng đi theo đường thẳng."
+          ],
+          "payload": {
+            "visuals": [
+              {
+                "asset": "flashlight",
+                "count": 1
+              }
+            ],
+            "choices": [
+              {
+                "id": "thang",
+                "text": "Đường thẳng"
+              },
+              {
+                "id": "vong",
+                "text": "Đường vòng"
+              },
+              {
+                "id": "zz",
+                "text": "Đường zíc zắc"
+              }
+            ],
+            "answerId": "thang"
+          }
+        }
+      }
+    ]
   }
 ]
