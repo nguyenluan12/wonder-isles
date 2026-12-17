@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
@@ -15,6 +15,8 @@ import { Counter, TopBar } from "../components/TopBar";
 import { suggestNext } from "../suggest";
 import { GoalCard } from "../components/home/GoalCard";
 import { houseLevel, levelDef } from "../../core/home";
+import { vehicleDef } from "../../core/vehicles";
+import { playSfx } from "../../platform/sfx";
 import { companionOf, islandPath, regionStatus, regionsForTier, getSubjects, useActive } from "../hooks";
 
 export function MapScreen() {
@@ -26,6 +28,16 @@ export function MapScreen() {
   const companion = companionOf(profile, progress);
   const [muted, setMutedState] = useState(isMuted);
   const [music, setMusicState] = useState(isMusicOn);
+  const vehicle = vehicleDef(profile.home.vehicle);
+  const still = useReducedMotion() ?? false;
+  const [travel, setTravel] = useState<{ x: number; y: number; to: string } | null>(null);
+  /** Có xe thì thú lái xe tới đảo rồi mới vào; không có xe (hoặc giảm chuyển động) thì vào luôn. */
+  const go = (to: string, x: number, y: number) => {
+    if (!vehicle || still) return navigate(to);
+    if (travel) return;
+    playSfx("tap");
+    setTravel({ x, y, to });
+  };
   const suggestion = suggestNext(getSubjects(), profile.tier, progress, Date.now());
   const suggestionText =
     suggestion.kind === "patrol"
@@ -101,7 +113,7 @@ export function MapScreen() {
               transition={{ type: "spring", stiffness: 180, damping: 14, delay: 0.08 * index }}
               whileHover={{ y: -6 }}
               whileTap={{ scale: 0.94 }}
-              onClick={() => navigate(islandPath(subject, profile.tier))}
+              onClick={() => go(islandPath(subject, profile.tier), subject.island.mapPosition.x, subject.island.mapPosition.y)}
             >
               <IslandArt color={subject.island.color} icon={subject.island.icon} conquered={status.conquered} foggy={status.foggy} />
               <span className="island-name">
@@ -121,11 +133,23 @@ export function MapScreen() {
           transition={{ type: "spring", stiffness: 180, damping: 14, delay: 0.3 }}
           whileHover={{ y: -6 }}
           whileTap={{ scale: 0.94 }}
-          onClick={() => navigate("/home")}
+          onClick={() => go("/home", 84, 66)}
         >
           <IslandArt color="#f59e0b" icon={levelDef(houseLevel(profile.ledger)).asset} conquered={false} foggy={false} />
           <span className="island-name">{t("home.island")}</span>
         </motion.button>
+        {vehicle && (
+          <motion.div
+            className="map-vehicle"
+            aria-hidden
+            initial={false}
+            animate={travel ? { left: `${travel.x}%`, top: `${travel.y}%`, scale: 1.25 } : { left: "70%", top: "86%", scale: 1 }}
+            transition={{ duration: travel ? 0.75 : 0, ease: "easeInOut" }}
+            onAnimationComplete={() => travel && navigate(travel.to)}
+          >
+            <Asset k={vehicle.asset} size="lg" decorative />
+          </motion.div>
+        )}
       </div>
 
       <GoalCard compact />

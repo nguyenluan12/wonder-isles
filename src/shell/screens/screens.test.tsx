@@ -7,6 +7,7 @@ import { exportQuestions } from "../../content/custom";
 import { setCustomSubject } from "../../content/registry";
 import { createGameStore } from "../../state/gameStore";
 import { isMusicOn } from "../../platform/music";
+import { withLedger } from "../../platform/storage/model";
 
 const resetCustomIsland = async () => setCustomSubject(null);
 
@@ -315,6 +316,23 @@ describe("home", () => {
     fireEvent.click(screen.getByRole("button", { name: "Tường kem (đã có)" }));
     await waitFor(() => expect(store.getState().profile?.home.rooms.living?.wall).toBe("tuong-kem"));
     expect(screen.getByRole("button", { name: "Tường hồng (đã có)" })).toBeInTheDocument();
+  });
+
+  it("buys a bicycle in the garage and rides it to an island on the map", async () => {
+    const store = await renderApp("#/home", async (s) => {
+      await withChild()(s);
+      await s.getState().finishHomeIntro();
+      const p = s.getState().profile!;
+      s.setState({ profile: withLedger(p, { ...p.ledger, earned: { ...p.ledger.earned, gift: { amount: 70, reason: "test", at: 1 } } }) });
+    });
+    expect(within(await screen.findByRole("region", { name: "Ga-ra" })).getByText("Cần Nhà gỗ")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Mua · 🐚 60 Xe đạp" }));
+    await waitFor(() => expect(store.getState().profile?.home.vehicle).toBe("xe-dap"));
+    expect(screen.getByRole("button", { name: "Đang lái: Xe đạp" })).toHaveAttribute("aria-pressed", "true");
+
+    fireEvent.click(screen.getByRole("button", { name: "Quay lại" }));
+    fireEvent.click(await screen.findByRole("button", { name: /Đảo Số Học/ }));
+    await waitFor(() => expect(window.location.hash).toMatch(/#\/(island|region)\//), { timeout: 3000 });
   });
 
   it("shows the savings goal on the map", async () => {

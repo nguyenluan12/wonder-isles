@@ -240,7 +240,15 @@
     "paintFloor": "Sàn nhà",
     "paintOwned": "{{name}} (đã có)",
     "paintBuy": "Mua {{name}} · 🐚 {{price}}",
-    "paintHint": "Đang thử {{name}}. Thích thì mua nhé!"
+    "paintHint": "Đang thử {{name}}. Thích thì mua nhé!",
+    "garageTitle": "Ga-ra",
+    "garageTip": "Chọn xe để thú lái tới các đảo!",
+    "vehicleBuy": "Mua · 🐚 {{price}}",
+    "vehicleUse": "Lái xe này",
+    "vehicleInUse": "Đang lái",
+    "vehicleWalk": "Đi bộ",
+    "vehicleNeedLevel": "Cần {{house}}",
+    "vehicleNeedRegions": "Cần chinh phục {{count}} vùng"
   },
   "island": {
     "unlockHint": "Hạ Hộ Vệ của vùng trước để mở vùng tiếp theo nhé!"

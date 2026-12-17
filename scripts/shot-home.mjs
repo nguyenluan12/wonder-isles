@@ -30,8 +30,8 @@ for (const [w, h, tag] of [[1000, 760, "wide"], [390, 800, "phone"]]) {
       a: { item: "home:sofa", price: 0, at: 4 }, b: { item: "home:tivi", price: 0, at: 4 }, c: { item: "home:chau-cay", price: 0, at: 4 },
       d: { item: "home:tranh", price: 0, at: 4 }, e: { item: "home:dong-ho", price: 0, at: 4 }, f: { item: "home:giuong", price: 0, at: 4 },
       g: { item: "home:gau-bong", price: 0, at: 4 }, h: { item: "home:cay-xanh", price: 0, at: 4 }, i: { item: "home:hoa", price: 0, at: 4 },
-      j: { item: "home:ngua-go", price: 0, at: 4 }, k: { item: "home:cau-truot", price: 0, at: 4 }, l: { item: "home:banh-kem", price: 0, at: 4 }, m: { item: "home:cua-so", price: 0, at: 4 } } };
-    p.home = { goal: "dan-piano", seenIntro: true, rooms: {
+      j: { item: "home:ngua-go", price: 0, at: 4 }, k: { item: "home:cau-truot", price: 0, at: 4 }, l: { item: "home:banh-kem", price: 0, at: 4 }, m: { item: "home:cua-so", price: 0, at: 4 }, v: { item: "vehicle:o-to", price: 0, at: 4 }, v2: { item: "vehicle:xe-dap", price: 0, at: 4 } } };
+    p.home = { goal: "dan-piano", seenIntro: true, vehicle: "o-to", rooms: {
       living: { at: 5, placed: { f1: "sofa", f4: "tivi", f3: "chau-cay", w1: "tranh", w2: "dong-ho", w3: "cua-so" } },
       bedroom: { at: 5, placed: { f1: "giuong", f3: "gau-bong" } },
       kitchen: { at: 5, placed: { f5: "banh-kem" } },

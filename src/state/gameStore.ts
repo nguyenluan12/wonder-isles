@@ -24,6 +24,7 @@ import {
 import { totalStars } from "../core/progression";
 import { rewardVisit } from "../core/visits";
 import { harvest, ripeFruits } from "../core/tree";
+import { ownsVehicle, vehicleDef, vehicleStatus } from "../core/vehicles";
 import { dateKey, isOverLimit, lastNDays } from "../core/playtime";
 import type { SessionSummary } from "../core/session";
 import { buyAccessory, type BuyError } from "../core/shop";
@@ -95,6 +96,9 @@ export type GameState = {
   setHomeGoal(itemId: string | null): Promise<void>;
   /** Sơn tường/lát sàn một phòng (mua mẫu nếu `buy` và chưa có). */
   paintHomeRoom(room: RoomId, paintId: string, buy?: boolean): Promise<HomeBuyError | null>;
+  /** Mua xe (cần đủ điều kiện) rồi chọn luôn. */
+  buyVehicle(id: string): Promise<HomeBuyError | null>;
+  selectVehicle(id: string | null): Promise<void>;
   /** Trả lời đúng "Tính giúp thú" khi mua: +1 vỏ. */
   rewardCheckout(): Promise<void>;
   /** Hái một quả trên Cây Tri Thức (+2 vỏ, mỗi lượt học một quả). */
@@ -343,6 +347,28 @@ export function createGameStore(repo: ProgressRepo, opts: Options): GameStore {
         if (!home) return "unknown";
         await commit(withLedger({ ...profile, home }, ledger), progress);
         return null;
+      },
+
+      async buyVehicle(id) {
+        const { profile, progress } = active();
+        const v = vehicleDef(id);
+        if (!v) return "unknown";
+        if (!ownsVehicle(profile.ledger, id)) {
+          const st = vehicleStatus(v, { level: houseLevel(profile.ledger), regions: Object.keys(progress.regions).length, shells: profile.shells });
+          if (!st.unlocked) return "unknown";
+          const paid = spend(profile.ledger, `buy:${newId()}`, `vehicle:${id}`, v.price, now());
+          if (!paid.ok) return paid.error;
+          await commit(withLedger({ ...profile, home: { ...profile.home, vehicle: id } }, paid.ledger), progress);
+          return null;
+        }
+        await commit({ ...profile, home: { ...profile.home, vehicle: id } }, progress);
+        return null;
+      },
+
+      async selectVehicle(id) {
+        const { profile, progress } = active();
+        if (id !== null && !ownsVehicle(profile.ledger, id)) return;
+        await commit({ ...profile, home: { ...profile.home, vehicle: id } }, progress);
       },
 
       async rewardCheckout() {

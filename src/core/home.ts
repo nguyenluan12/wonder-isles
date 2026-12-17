@@ -73,6 +73,8 @@ export type HomeState = {
   /** Món bé đang để dành mua (hiện thanh để dành trên bản đồ). */
   goal: string | null;
   seenIntro: boolean;
+  /** Xe đang chọn (thú lái tới các đảo trên bản đồ). */
+  vehicle?: string | null;
 };
 
 export const EMPTY_HOME: HomeState = { rooms: {}, goal: null, seenIntro: false };
@@ -343,7 +345,9 @@ export function mergeHome(primary: HomeState, other: HomeState): HomeState {
     const l = laterLayout(primary.rooms[r.id], other.rooms[r.id]);
     if (l) rooms[r.id] = l;
   }
-  return { rooms, goal: primary.goal, seenIntro: primary.seenIntro || other.seenIntro };
+  const merged: HomeState = { rooms, goal: primary.goal, seenIntro: primary.seenIntro || other.seenIntro };
+  const vehicle = primary.vehicle ?? other.vehicle;
+  return vehicle ? { ...merged, vehicle } : merged;
 }
 
 type OldHome = { placed: { item: string; slot: number }[] };

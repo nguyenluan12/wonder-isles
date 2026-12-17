@@ -703,3 +703,14 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .swatch[aria-pressed="true"] { outline: 4px solid var(--glow); outline-offset: 2px; }
 .swatch-price { position: absolute; left: 50%; bottom: -8px; translate: -50% 0; background: white; border-radius: 999px; padding: 0 6px; font-weight: 900; font-size: 0.8rem; box-shadow: 0 2px 0 #0002; white-space: nowrap; }
 .deco-tray.paint-tray { flex-direction: column; overflow: visible; }
+.garage-card { grid-column: 1 / -1; background: linear-gradient(#f1f5f9, #fff); border: 3px solid #94a3b8; border-radius: var(--radius); padding: 14px 18px; box-shadow: 0 6px 0 #0002; display: flex; flex-direction: column; gap: 8px; }
+.garage-card h2 { margin: 0; font-size: 1.2rem; display: flex; align-items: center; gap: 6px; }
+.garage-tip { margin: 0; color: var(--ink-soft); font-weight: 700; }
+.garage-list { list-style: none; margin: 0; padding: 4px 2px 10px; display: flex; gap: 12px; overflow-x: auto; }
+.garage-item { flex: none; width: 150px; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px; border-radius: 18px; background: white; border: 3px solid #e2e8f0; text-align: center; }
+.garage-item .btn { font-size: 1rem; padding: 4px 12px; min-height: 46px; }
+.garage-item.is-current { border-color: var(--primary); background: #fff7ed; }
+.garage-item.is-locked .asset { filter: grayscale(1); opacity: 0.5; }
+.garage-name { font-weight: 800; }
+.garage-need { font-size: 0.85rem; font-weight: 700; color: var(--ink-soft); }
+.map-vehicle { position: absolute; z-index: 3; translate: -50% -50%; pointer-events: none; filter: drop-shadow(0 4px 0 #0003); }
