@@ -13,6 +13,7 @@ import {
   paintDef,
   PAINTS,
   roomDef,
+  roomTheme,
   visibleLayout,
   type CompanionAction,
   type RoomDef,
@@ -89,7 +90,20 @@ function Room({ room }: { room: RoomDef }) {
   const layout = visibleLayout(profile.home, profile.ledger, room.id);
   const stock = inventory(profile.ledger, profile.home).filter((i) => i.item.rooms.includes(room.id));
   const shop = HOME_ITEMS.filter((i) => isForSale(i) && i.rooms.includes(room.id)).sort((a, b) => a.price - b.price);
-  const { pet, goTo } = usePet(room, layout, !editing);
+  const { pet, goTo, celebrate } = usePet(room, layout, !editing);
+  // Vừa hoàn thành một bộ sưu tập: phòng bừng sáng, thú nhảy múa.
+  const themeId = roomTheme(layout)?.id ?? null;
+  const prevTheme = useRef(themeId);
+  useEffect(() => {
+    if (themeId && themeId !== prevTheme.current) {
+      const name = roomTheme(layout)?.name ?? "";
+      playSfx("star");
+      setNote(t("home.themeDone", { name }));
+      celebrate(t("home.themeSay"));
+    }
+    prevTheme.current = themeId;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [themeId]);
   const companion = companionOf(profile, progress);
 
   const pickedItem = pick && pick.from !== "placed" ? homeItem(pick.id) : pick ? homeItem(layout[pick.spot] ?? "") : undefined;
@@ -493,7 +507,13 @@ function usePet(room: RoomDef, layout: Record<string, string>, wander: boolean) 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [wander, room.id]);
 
-  return { pet, goTo };
+  const celebrate = (say: string) => {
+    clear();
+    setPet((p) => ({ ...p, mood: "dance", say }));
+    timers.current.push(setTimeout(() => setPet((p) => ({ ...p, mood: "cheer", say: null })), 3000));
+  };
+
+  return { pet, goTo, celebrate };
 }
 
 function CheckoutQuiz({ quiz, name, onAnswer }: { quiz: CheckoutQuestion; name: string; onAnswer: (n: number | null) => void }) {

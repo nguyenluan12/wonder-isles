@@ -335,6 +335,19 @@ describe("home", () => {
     await waitFor(() => expect(window.location.hash).toMatch(/#\/(island|region)\//), { timeout: 3000 });
   });
 
+  it("lights up a room when a themed collection is complete", async () => {
+    await renderApp("#/home/living", async (s) => {
+      await withChild()(s);
+      await s.getState().finishHomeIntro();
+      const p = s.getState().profile!;
+      const spent = Object.fromEntries(["dan-piano", "dan-guitar", "tivi"].map((id) => [`t:${id}`, { item: `home:${id}`, price: 0, at: 1 }]));
+      s.setState({
+        profile: withLedger({ ...p, home: { ...p.home, rooms: { living: { placed: { f1: "dan-piano", f2: "dan-guitar", f3: "tivi" }, at: 1 } } } }, { ...p.ledger, spent: { ...p.ledger.spent, ...spent } }),
+      });
+    });
+    expect(await screen.findByText("✨ Phòng Âm Nhạc ✨")).toBeInTheDocument();
+  });
+
   it("shows the savings goal on the map", async () => {
     await renderApp("#/map", async (s) => {
       await withChild()(s);

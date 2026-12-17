@@ -184,6 +184,34 @@ export const HOME_ITEMS: readonly HomeItem[] = [
   ...BADGES.map((b): HomeItem => ({ id: `huy-hieu-${b.id}`, asset: b.asset, name: b.name, price: 0, kind: "wall", rooms: ALL_IN, award: b.id })),
 ];
 
+/** Bộ sưu tập: đặt đủ THEME_SIZE món cùng chủ đề trong một phòng → phòng "bừng sáng" (không thưởng vỏ). */
+export type ThemeDef = { id: string; name: string; items: readonly string[] };
+export const THEME_SIZE = 3;
+export const THEMES: readonly ThemeDef[] = [
+  { id: "am-nhac", name: "Phòng Âm Nhạc", items: ["dan-piano", "dan-guitar", "tivi", "chuong-gio"] },
+  { id: "khoa-hoc", name: "Góc Nhà Khoa Học", items: ["qua-dia-cau", "kinh-hien-vi", "kinh-thien-van", "ban-tinh", "ke-sach"] },
+  { id: "tiec-ngot", name: "Bữa Tiệc Ngọt", items: ["banh-kem", "dua-hau", "hu-mat", "am-tra", "noi-lau"] },
+  { id: "do-choi", name: "Thế Giới Đồ Chơi", items: ["gau-bong", "yoyo", "ngua-go", "dieu", "cau-truot"] },
+  { id: "vuon-hoa", name: "Vườn Hoa Thơm", items: ["hoa", "hoa-tulip", "chau-cay", "binh-hoa", "nam", "to-chim", "cay-xanh"] },
+  { id: "bien-xanh", name: "Bờ Biển Xanh", items: ["cay-dua", "ruong-bau", "lau-dai", "ca-canh", "cau-vong"] },
+  { id: "thanh-tich", name: "Phòng Truyền Thống", items: BADGES.map((b) => `huy-hieu-${b.id}`) },
+];
+
+/** Chủ đề đang "bừng sáng" của một phòng (nhiều chủ đề đủ thì lấy chủ đề có nhiều món nhất). */
+export function roomTheme(layout: Record<string, string>): ThemeDef | null {
+  let best: ThemeDef | null = null;
+  let bestCount = 0;
+  const placed = Object.values(layout);
+  for (const theme of THEMES) {
+    const n = placed.filter((id) => theme.items.includes(id)).length;
+    if (n >= THEME_SIZE && n > bestCount) {
+      best = theme;
+      bestCount = n;
+    }
+  }
+  return best;
+}
+
 /** Món bán ở cửa hàng (trừ đồ thành tích). */
 export const isForSale = (item: HomeItem): boolean => !item.award;
 

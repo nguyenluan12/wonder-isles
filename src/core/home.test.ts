@@ -1,6 +1,8 @@
 import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import {
+  roomTheme,
+  THEMES,
   ownsPaint,
   paintRoom,
   claimAwards,
@@ -170,5 +172,17 @@ describe("paint", () => {
     expect(paintRoom(h, paid, 1, "garden", "san-go", 5)).toBeNull();
     h = moveItem(h, "living", "f1", "f2", 6)!;
     expect(h.rooms.living?.wall).toBe("tuong-hong");
+  });
+});
+
+describe("themed collections", () => {
+  it("lights up a room with three items of one theme, choosing the fullest theme", () => {
+    expect(roomTheme({ f1: "dan-piano", f2: "dan-guitar" })).toBeNull();
+    expect(roomTheme({ f1: "dan-piano", f2: "dan-guitar", f3: "tivi" })?.id).toBe("am-nhac");
+    expect(roomTheme({ f1: "dan-piano", f2: "dan-guitar", f3: "tivi", y1: "hoa", y2: "nam", y3: "hoa-tulip", y4: "cay-xanh" })?.id).toBe("vuon-hoa");
+  });
+
+  it("only uses real catalogue items", () => {
+    for (const theme of THEMES) for (const id of theme.items) expect(homeItem(id)).toBeDefined();
   });
 });

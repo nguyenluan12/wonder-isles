@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { CSSProperties } from "react";
-import { homeItem, paintDef, type RoomDef, type Spot } from "../../../core/home";
+import { homeItem, paintDef, roomTheme, type RoomDef, type Spot } from "../../../core/home";
 import { Asset } from "../Asset";
 
 type Props = {
@@ -20,6 +20,7 @@ type Props = {
 
 /** Một khung cảnh phòng/vườn; vị trí món theo % nên co giãn theo khung (container query). */
 export function RoomScene({ room, layout, wall, floor, mini = false, renderSpot, onItem, children }: Props) {
+  const theme = roomTheme(layout);
   const w = paintDef(wall);
   const f = paintDef(floor);
   const style = {
@@ -27,7 +28,7 @@ export function RoomScene({ room, layout, wall, floor, mini = false, renderSpot,
     ...(f ? { "--floor": f.colors[0], "--floord": f.colors[1] } : {}),
   } as CSSProperties;
   return (
-    <div className={`room-scene scene-${room.id} ${mini ? "room-mini" : ""}`} data-room={room.id} data-floor={f?.id} style={style}>
+    <div className={`room-scene scene-${room.id} ${mini ? "room-mini" : ""}`} data-room={room.id} data-floor={f?.id} data-theme={theme?.id} style={style}>
       <div className="scene-back" aria-hidden />
       {room.spots.map((spot) => {
         const id = layout[spot.id];
@@ -52,7 +53,20 @@ export function RoomScene({ room, layout, wall, floor, mini = false, renderSpot,
           </div>
         );
       })}
+      {theme && (
+        <div className="theme-sparkles" aria-hidden>
+          {SPARKLES.map(([x, y, d], i) => (
+            <span key={i} style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${d}s` }} />
+          ))}
+        </div>
+      )}
+      {theme && !mini && <p className="theme-banner">✨ {theme.name} ✨</p>}
       {children}
     </div>
   );
 }
+
+/** Vị trí lấp lánh cố định (x%, y%, trễ s). */
+const SPARKLES: readonly [number, number, number][] = [
+  [8, 12, 0], [28, 22, 0.6], [46, 8, 1.2], [66, 18, 0.3], [88, 10, 0.9], [18, 50, 1.5], [78, 46, 0.45], [56, 40, 1.8],
+];

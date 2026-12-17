@@ -30,9 +30,9 @@ for (const [w, h, tag] of [[1000, 760, "wide"], [390, 800, "phone"]]) {
       a: { item: "home:sofa", price: 0, at: 4 }, b: { item: "home:tivi", price: 0, at: 4 }, c: { item: "home:chau-cay", price: 0, at: 4 },
       d: { item: "home:tranh", price: 0, at: 4 }, e: { item: "home:dong-ho", price: 0, at: 4 }, f: { item: "home:giuong", price: 0, at: 4 },
       g: { item: "home:gau-bong", price: 0, at: 4 }, h: { item: "home:cay-xanh", price: 0, at: 4 }, i: { item: "home:hoa", price: 0, at: 4 },
-      j: { item: "home:ngua-go", price: 0, at: 4 }, k: { item: "home:cau-truot", price: 0, at: 4 }, l: { item: "home:banh-kem", price: 0, at: 4 }, m: { item: "home:cua-so", price: 0, at: 4 }, v: { item: "vehicle:o-to", price: 0, at: 4 }, v2: { item: "vehicle:xe-dap", price: 0, at: 4 } } };
-    p.home = { goal: "dan-piano", seenIntro: true, vehicle: "o-to", rooms: {
-      living: { at: 5, placed: { f1: "sofa", f4: "tivi", f3: "chau-cay", w1: "tranh", w2: "dong-ho", w3: "cua-so" } },
+      j: { item: "home:ngua-go", price: 0, at: 4 }, k: { item: "home:cau-truot", price: 0, at: 4 }, l: { item: "home:banh-kem", price: 0, at: 4 }, m: { item: "home:cua-so", price: 0, at: 4 }, v: { item: "vehicle:o-to", price: 0, at: 4 }, v2: { item: "vehicle:xe-dap", price: 0, at: 4 }, n1: { item: "home:dan-guitar", price: 0, at: 4 }, n2: { item: "home:dan-piano", price: 0, at: 4 } } };
+    p.home = { goal: "cau-vong", seenIntro: true, vehicle: "o-to", rooms: {
+      living: { at: 5, placed: { f1: "sofa", f4: "tivi", f3: "chau-cay", f2: "dan-guitar", f5: "dan-piano", w1: "tranh", w2: "dong-ho", w3: "cua-so" } },
       bedroom: { at: 5, placed: { f1: "giuong", f3: "gau-bong" } },
       kitchen: { at: 5, placed: { f5: "banh-kem" } },
       garden: { at: 5, placed: { y1: "cay-xanh", y3: "hoa", y7: "ngua-go", y5: "cau-truot" } } } };
@@ -70,8 +70,8 @@ for (const [w, h, tag] of [[1000, 760, "wide"], [390, 800, "phone"]]) {
   await page.screenshot({ path: `${D}/h-living-${tag}.png` });
   await page.getByRole("button", { name: /Trang trí/ }).click();
   await page.getByRole("tab", { name: /Cửa hàng/ }).click();
-  await page.getByRole("button", { name: "Đàn piano, 80 vỏ sò" }).click();
-  await page.getByRole("button", { name: "Chỗ đặt 5" }).click();
+  await page.getByRole("button", { name: "Bể cá, 15 vỏ sò" }).click();
+  await page.getByRole("button", { name: /chỗ 5\)|Chỗ đặt 5/ }).click();
   await page.waitForTimeout(400);
   await page.screenshot({ path: `${D}/h-trial-${tag}.png`, fullPage: true });
   await page.goto(URL + "#/home/garden");

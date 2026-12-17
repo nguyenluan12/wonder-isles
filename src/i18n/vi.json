@@ -248,7 +248,9 @@
     "vehicleInUse": "Đang lái",
     "vehicleWalk": "Đi bộ",
     "vehicleNeedLevel": "Cần {{house}}",
-    "vehicleNeedRegions": "Cần chinh phục {{count}} vùng"
+    "vehicleNeedRegions": "Cần chinh phục {{count}} vùng",
+    "themeDone": "Hoàn thành bộ sưu tập: {{name}}! Phòng bừng sáng rồi!",
+    "themeSay": "Đẹp quá đi!"
   },
   "island": {
     "unlockHint": "Hạ Hộ Vệ của vùng trước để mở vùng tiếp theo nhé!"

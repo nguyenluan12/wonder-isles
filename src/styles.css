@@ -714,3 +714,9 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .garage-name { font-weight: 800; }
 .garage-need { font-size: 0.85rem; font-weight: 700; color: var(--ink-soft); }
 .map-vehicle { position: absolute; z-index: 3; translate: -50% -50%; pointer-events: none; filter: drop-shadow(0 4px 0 #0003); }
+.theme-banner { position: absolute; left: 50%; top: 3%; translate: -50% 0; z-index: 450; margin: 0; padding: 0.6cqw 2.4cqw; border-radius: 999px; background: linear-gradient(#fde68a, #f59e0b); color: #7c2d12; font-weight: 900; font-size: clamp(0.85rem, 2.6cqw, 1.3rem); box-shadow: 0 0.6cqw 0 #b45309; white-space: nowrap; }
+.theme-sparkles { position: absolute; inset: 0; pointer-events: none; z-index: 120; }
+.theme-sparkles span { position: absolute; width: 2.2cqw; height: 2.2cqw; background: #fde047; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: twinkle 2.4s ease-in-out infinite; opacity: 0; }
+@keyframes twinkle { 0%, 100% { opacity: 0; transform: scale(0.4) rotate(0deg); } 50% { opacity: 1; transform: scale(1) rotate(45deg); } }
+.room-scene[data-theme] { box-shadow: inset 0 0 0 0.6cqw #fde04799; }
+@media (prefers-reduced-motion: reduce) { .theme-sparkles span { animation: none; opacity: 0.8; } }
