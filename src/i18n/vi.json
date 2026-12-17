@@ -75,7 +75,9 @@
     "lighthouse": "Ngọn Hải Đăng đã sáng lên!",
     "evolved": "{{species}} đã tiến hóa!",
     "shellsEarned": "+{{count}} vỏ sò",
-    "firstTry": "Đúng ngay lần đầu: {{correct}}/{{total}}"
+    "firstTry": "Đúng ngay lần đầu: {{correct}}/{{total}}",
+    "accuracy": "Chính xác",
+    "time": "Thời gian"
   },
   "shop": {
     "title": "Tiệm phụ kiện",

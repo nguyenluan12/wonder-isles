@@ -193,6 +193,7 @@ export const THEME: Record<string, AssetDef> = {
   "ui-music": { emoji: "🎵", label: "nhạc nền" },
   "ui-bulb": { emoji: "💡", label: "gợi ý" },
   "ui-fire": { emoji: "🔥", label: "chuỗi đúng" },
+  "ui-clock": { emoji: "⏱️", label: "thời gian" },
   "ui-badges": { emoji: "🏅", label: "huy hiệu" },
   "ui-home": { emoji: "🏠", label: "khu nhà" },
   "ui-shop": { emoji: "🛍️", label: "tiệm" },

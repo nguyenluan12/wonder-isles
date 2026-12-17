@@ -11,14 +11,14 @@ vi.mock("../../platform/sfx", async (orig) => ({
   playSfx: (name: string) => played.push(name),
 }));
 
-async function renderResult(evolved: boolean, stars: 1 | 2 | 3 = 3, shells = 0) {
+async function renderResult(evolved: boolean, stars: 1 | 2 | 3 = 3, shells = 0, stats: { accuracy?: number; seconds?: number } = {}) {
   const store = createGameStore(new MemoryRepo(), { persistent: true });
   await store.getState().createProfile({ name: "Na", age: 6, species: "cu-meo" });
   store.setState((st) => ({ profile: st.profile && { ...st.profile, shells: 20 } }));
   played.length = 0;
   return render(
     <GameProvider store={store}>
-      <ResultScreen title="Hoàn thành!" stars={stars} lines={["Cú Mèo đã tiến hóa!"]} shells={shells} evolved={evolved} onContinue={() => {}} />
+      <ResultScreen title="Hoàn thành!" stars={stars} lines={["Cú Mèo đã tiến hóa!"]} shells={shells} evolved={evolved} {...stats} onContinue={() => {}} />
     </GameProvider>,
   );
 }
@@ -44,5 +44,12 @@ describe("ResultScreen", () => {
     const { container } = await renderResult(false, 3, 11);
     expect(screen.getByLabelText("Vỏ sò: 20")).toBeInTheDocument();
     expect(container.querySelectorAll("[data-testid='shell-flyer']")).toHaveLength(8);
+  });
+
+  it("shows Duolingo-style stat cards for accuracy, time and shells", async () => {
+    await renderResult(false, 2, 7, { accuracy: 5 / 6, seconds: 84 });
+    expect(screen.getByRole("group", { name: "Chính xác: 83%" })).toBeInTheDocument();
+    expect(screen.getByRole("group", { name: "Thời gian: 1:24" })).toBeInTheDocument();
+    expect(screen.getByRole("group", { name: "Vỏ sò: +7" })).toBeInTheDocument();
   });
 });

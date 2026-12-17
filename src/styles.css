@@ -476,3 +476,14 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 4px s
   .prompt-bubble.prompt-big p { font-size: 1.4rem; }
   .sheet-text strong { font-size: 1.3rem; }
 }
+
+/* Thẻ chỉ số màn kết quả (kiểu Duolingo) */
+.stat-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.stat-anchor { display: flex; }
+.stat-card { min-width: 120px; display: flex; flex-direction: column; border: 3px solid var(--tone); border-radius: 18px; background: var(--tone); overflow: hidden; box-shadow: 0 5px 0 color-mix(in srgb, var(--tone) 70%, black); }
+.stat-label { padding: 4px 12px; font-size: 0.95rem; font-weight: 800; color: #ffffff; text-transform: uppercase; letter-spacing: 0.04em; text-align: center; }
+.stat-value { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 14px; border-radius: 14px 14px 15px 15px; background: #ffffff; color: var(--tone-ink); font-size: 1.7rem; font-weight: 800; }
+.stat-green { --tone: #22c55e; --tone-ink: #15803d; }
+.stat-sky { --tone: #0ea5e9; --tone-ink: #0369a1; }
+.stat-gold { --tone: #f59e0b; --tone-ink: #b45309; }
+.result-screen .companion-lg .companion-body { width: 190px; height: 190px; --cw: 190px; }

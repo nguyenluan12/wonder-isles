@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { playSfx } from "../../platform/sfx";
 import { Burst } from "../components/Burst";
 import { CountUp } from "../components/CountUp";
@@ -13,9 +13,41 @@ import { ShellFlight } from "../components/ShellFlight";
 const STAR_STEP = 0.25; // giây giữa hai sao bật ra
 const MAX_FLYERS = 8;
 
-type Props = { title: string; stars: Stars | null; lines: string[]; shells?: number; evolved?: boolean; onContinue(): void };
+type Props = {
+  title: string;
+  stars: Stars | null;
+  lines: string[];
+  shells?: number;
+  evolved?: boolean;
+  /** Tỉ lệ đúng ngay lần đầu (0–1), nếu có. */
+  accuracy?: number;
+  /** Thời gian chơi (giây), nếu có. */
+  seconds?: number;
+  onContinue(): void;
+};
 
-export function ResultScreen({ title, stars, lines, shells = 0, evolved = false, onContinue }: Props) {
+const clock = (sec: number) => `${Math.floor(sec / 60)}:${String(Math.round(sec % 60)).padStart(2, "0")}`;
+
+/** Thẻ chỉ số kiểu Duolingo: dải màu tiêu đề + giá trị lớn, bật vào lần lượt. */
+function StatCard({ tone, label, value, icon, index, children }: { tone: string; label: string; value: string; icon: string; index: number; children?: ReactNode }) {
+  return (
+    <motion.div
+      role="group"
+      aria-label={`${label}: ${value}`}
+      className={`stat-card stat-${tone}`}
+      initial={{ opacity: 0, y: 24, scale: 0.8 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{ type: "spring", stiffness: 260, damping: 16, delay: 0.5 + index * 0.18 }}
+    >
+      <span className="stat-label" aria-hidden>{label}</span>
+      <span className="stat-value" aria-hidden>
+        <Asset k={icon} size="sm" decorative /> {children ?? value}
+      </span>
+    </motion.div>
+  );
+}
+
+export function ResultScreen({ title, stars, lines, shells = 0, evolved = false, accuracy, seconds, onContinue }: Props) {
   const { t } = useTranslation();
   useEffect(() => {
     // Mỗi sao bật ra kèm một tiếng "ting" (khớp nhịp hoạt ảnh), rồi mới đến khúc mừng.
@@ -28,7 +60,7 @@ export function ResultScreen({ title, stars, lines, shells = 0, evolved = false,
   const { profile, progress } = useActive();
   const still = useReducedMotion();
   const flyers = still ? 0 : Math.min(shells, MAX_FLYERS);
-  const fromRef = useRef<HTMLParagraphElement>(null);
+  const fromRef = useRef<HTMLDivElement>(null);
   const walletRef = useRef<HTMLSpanElement>(null);
   const [landed, setLanded] = useState(0);
   const startShells = Math.max(0, profile.shells - shells);
@@ -65,12 +97,22 @@ export function ResultScreen({ title, stars, lines, shells = 0, evolved = false,
           ))}
         </div>
       )}
-      {shells > 0 && (
-        <motion.p ref={fromRef} className="result-shells" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
-          <Asset k="shell" size="lg" decorative /> +<CountUp to={shells} /> <span>{t("common.shells").toLowerCase()}</span>
-          <span className="sr-only">{t("result.shellsEarned", { count: shells })}</span>
-        </motion.p>
-      )}
+      <div className="stat-cards">
+        {accuracy !== undefined && (
+          <StatCard tone="green" index={0} icon="ui-check" label={t("result.accuracy")} value={`${Math.round(accuracy * 100)}%`}>
+            <CountUp to={Math.round(accuracy * 100)} delay={0.7} />%
+          </StatCard>
+        )}
+        {seconds !== undefined && <StatCard tone="sky" index={1} icon="ui-clock" label={t("result.time")} value={clock(seconds)} />}
+        {shells > 0 && (
+          <div ref={fromRef} className="stat-anchor">
+            <StatCard tone="gold" index={2} icon="shell" label={t("common.shells")} value={`+${shells}`}>
+              +<CountUp to={shells} delay={0.9} />
+            </StatCard>
+            <span className="sr-only">{t("result.shellsEarned", { count: shells })}</span>
+          </div>
+        )}
+      </div>
       <ul className="result-lines">
         {lines.map((l) => (
           <li key={l}>{l}</li>

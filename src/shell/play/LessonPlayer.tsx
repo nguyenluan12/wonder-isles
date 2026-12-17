@@ -34,12 +34,15 @@ export function LessonPlayer({ subject, region, nodeId, onExit }: Props) {
   const [hint, setHint] = useState<HintLevel>(0);
   const [celebrating, setCelebrating] = useState(false);
   const [done, setDone] = useState(false);
+  const [startedAt] = useState(Date.now);
+  const finishedAt = useRef(0);
   const badgesBefore = useRef(earnedBadges(badgeInputOf(profile, progress)));
 
   const step = lesson?.steps[index];
   const total = lesson?.steps.length ?? 0;
 
   const finish = async () => {
+    finishedAt.current = Date.now();
     await completeLesson(nodeId);
     setDone(true);
   };
@@ -80,6 +83,7 @@ export function LessonPlayer({ subject, region, nodeId, onExit }: Props) {
         stars={null}
         lines={badgeLines(badgesBefore.current, earnedBadges(badgeInputOf(profile, progress)), t)}
         shells={SHELLS_PER_NODE}
+        seconds={(finishedAt.current - startedAt) / 1000}
         onContinue={onExit}
       />
     );

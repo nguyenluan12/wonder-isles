@@ -61,6 +61,8 @@ export function SessionPlayer({ subject, region, kind, nodeId, onExit }: Props) 
     badges: earnedBadges(badgeInputOf(profile, progress)),
   });
   const finishing = useRef(false);
+  const [startedAt] = useState(Date.now);
+  const finishedAt = useRef(0);
 
   const onAnswer = useCallback((r: AnswerResult) => setSession((s) => answer(s, r, source)), [source]);
   const onPluginError = useCallback(() => {
@@ -89,6 +91,7 @@ export function SessionPlayer({ subject, region, kind, nodeId, onExit }: Props) 
   useEffect(() => {
     if (!session.done || finishing.current) return;
     finishing.current = true;
+    finishedAt.current = Date.now();
     const s = summarize(session);
     if (s.itemsUsed === 0) setSummary(s);
     else void finishSession(region.id, nodeId, s).then(() => setSummary(s));
@@ -117,7 +120,6 @@ export function SessionPlayer({ subject, region, kind, nodeId, onExit }: Props) 
             : t("result.challengeGaveWay")
           : t("result.practice");
     const lines = [
-      t("result.firstTry", { correct: summary.firstTryCorrect, total: summary.firstTryTotal }),
       ...(kind === "challenge" && !before.current.conquered ? [t("result.lighthouse")] : []),
       ...(stageAfter > before.current.stage ? [t("result.evolved", { species: SPECIES_NAMES[profile.companionSpecies] })] : []),
       ...badgeLines(before.current.badges, earnedBadges(badgeInputOf(profile, progress)), t),
@@ -128,6 +130,8 @@ export function SessionPlayer({ subject, region, kind, nodeId, onExit }: Props) 
         stars={kind === "patrol" ? null : summary.stars}
         lines={lines}
         shells={summary.shells}
+        accuracy={summary.firstTryTotal > 0 ? summary.ratio : undefined}
+        seconds={(finishedAt.current - startedAt) / 1000}
         evolved={stageAfter > before.current.stage}
         onContinue={onExit}
       />
