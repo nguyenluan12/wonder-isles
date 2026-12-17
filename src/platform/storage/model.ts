@@ -3,7 +3,7 @@ import type { CustomQuestion } from "../../content/custom";
 import type { Tier } from "../../content/types";
 import type { CompanionSpecies } from "../../core/companion";
 import type { FogState } from "../../core/fog";
-import { EMPTY_HOME, type HomeState } from "../../core/home";
+import { EMPTY_HOME, isOldHome, migrateHome, type HomeState } from "../../core/home";
 import type { NodeResults } from "../../core/progression";
 import type { SkillProgress } from "../../core/skill";
 
@@ -31,8 +31,14 @@ export function withLedger<P extends Profile>(profile: P, ledger: Ledger): P {
 /** Bổ sung trường mới cho hồ sơ lưu từ phiên bản cũ. Số vỏ cũ thành khoản thu "legacy" (id cố định để mọi máy chuyển giống nhau). */
 export function normalizeProfile(p: Partial<Profile> & Pick<Profile, "id">): Profile {
   const base = { accessories: [], equippedAccessory: null, shells: 0, home: EMPTY_HOME, createdAt: 0, ...p } as Profile;
-  const ledger = p.ledger ?? (base.shells > 0 ? { earned: { legacy: { amount: base.shells, reason: "legacy", at: base.createdAt } }, spent: {} } : EMPTY_LEDGER);
-  return withLedger(base, ledger);
+  let ledger = p.ledger ?? (base.shells > 0 ? { earned: { legacy: { amount: base.shells, reason: "legacy", at: base.createdAt } }, spent: {} } : EMPTY_LEDGER);
+  let home: HomeState = { ...EMPTY_HOME, ...base.home };
+  if (isOldHome(base.home)) {
+    const m = migrateHome(base.home, base.createdAt);
+    home = m.home;
+    ledger = { ...ledger, spent: { ...m.spent, ...ledger.spent } };
+  }
+  return withLedger({ ...base, home }, ledger);
 }
 
 export type ProfileProgress = {

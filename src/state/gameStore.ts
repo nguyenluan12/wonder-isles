@@ -3,7 +3,19 @@ import { buildCustomSubject, type CustomQuestion } from "../content/custom";
 import { findRegion, setCustomSubject } from "../content/registry";
 import type { Tier } from "../content/types";
 import type { CompanionSpecies } from "../core/companion";
-import { buyHomeItem, EMPTY_HOME, moveHomeItem, type HomeBuyError } from "../core/home";
+import {
+  EMPTY_HOME,
+  homeItem,
+  houseLevel,
+  moveItem,
+  placeItem,
+  storeItem,
+  unlockedRooms,
+  upgradeStatus,
+  WELCOME_GIFT,
+  type RoomId,
+} from "../core/home";
+import { totalStars } from "../core/progression";
 import { dateKey, isOverLimit, lastNDays } from "../core/playtime";
 import type { SessionSummary } from "../core/session";
 import { buyAccessory, type BuyError } from "../core/shop";
@@ -64,8 +76,17 @@ export type GameState = {
   finishSession(regionId: string, nodeId: string | null, summary: SessionSummary): Promise<number>;
   buyAccessory(id: string): Promise<BuyError | null>;
   equipAccessory(id: string | null): Promise<void>;
+  /** Mua một món đồ nhà vào kho. */
   buyHomeItem(id: string): Promise<HomeBuyError | null>;
-  moveHomeItem(from: number, to: number): Promise<void>;
+  /** Đặt món từ kho vào điểm đặt (mua luôn nếu `buy` và kho chưa có). */
+  placeHomeItem(room: RoomId, spot: string, itemId: string, buy?: boolean): Promise<HomeBuyError | null>;
+  moveHomeItem(room: RoomId, from: string, to: string): Promise<void>;
+  storeHomeItem(room: RoomId, spot: string): Promise<void>;
+  /** Nâng cấp nhà nếu đủ điều kiện học + vỏ. */
+  upgradeHouse(): Promise<boolean>;
+  setHomeGoal(itemId: string | null): Promise<void>;
+  /** Xong cảnh mở đầu: tặng món quà chào mừng (một lần). */
+  finishHomeIntro(): Promise<void>;
   saveSettings(profileId: string, settings: ProfileSettings): Promise<void>;
   addPlaytime(seconds: number): Promise<void>;
   getReport(profileId: string): Promise<ProfileReport | null>;
@@ -73,6 +94,7 @@ export type GameState = {
 };
 
 export type GameStore = StoreApi<GameState>;
+export type HomeBuyError = "not-enough-shells" | "unknown";
 
 type Options = { persistent: boolean; now?: () => number; newId?: () => string };
 
@@ -227,17 +249,73 @@ export function createGameStore(repo: ProgressRepo, opts: Options): GameStore {
 
       async buyHomeItem(id) {
         const { profile, progress } = active();
-        const r = buyHomeItem(profile, id);
-        if (!r.ok) return r.error;
-        const paid = spend(profile.ledger, `buy:${newId()}`, `home:${id}`, profile.shells - r.value.shells, now());
+        const it = homeItem(id);
+        const level = houseLevel(profile.ledger);
+        if (!it || !unlockedRooms(level).some((r) => it.rooms.includes(r.id))) return "unknown";
+        const paid = spend(profile.ledger, `buy:${newId()}`, `home:${id}`, it.price, now());
         if (!paid.ok) return paid.error;
-        await commit(withLedger(r.value, paid.ledger), progress);
+        const home = profile.home.goal === id ? { ...profile.home, goal: null } : profile.home;
+        await commit(withLedger({ ...profile, home }, paid.ledger), progress);
         return null;
       },
 
-      async moveHomeItem(from, to) {
+      async placeHomeItem(room, spot, itemId, buy = false) {
         const { profile, progress } = active();
-        await commit({ ...profile, home: moveHomeItem(profile.home, from, to) }, progress);
+        const level = houseLevel(profile.ledger);
+        let ledger = profile.ledger;
+        let home = placeItem(profile.home, ledger, level, room, spot, itemId, now());
+        if (!home && buy) {
+          const it = homeItem(itemId);
+          if (!it) return "unknown";
+          const paid = spend(ledger, `buy:${newId()}`, `home:${itemId}`, it.price, now());
+          if (!paid.ok) return paid.error;
+          ledger = paid.ledger;
+          home = placeItem(profile.home, ledger, level, room, spot, itemId, now());
+        }
+        if (!home) return "unknown";
+        if (home.goal === itemId && ledger !== profile.ledger) home = { ...home, goal: null };
+        await commit(withLedger({ ...profile, home }, ledger), progress);
+        return null;
+      },
+
+      async moveHomeItem(room, from, to) {
+        const { profile, progress } = active();
+        const home = moveItem(profile.home, room, from, to, now());
+        if (home) await commit({ ...profile, home }, progress);
+      },
+
+      async storeHomeItem(room, spot) {
+        const { profile, progress } = active();
+        await commit({ ...profile, home: storeItem(profile.home, room, spot, now()) }, progress);
+      },
+
+      async upgradeHouse() {
+        const { profile, progress } = active();
+        const level = houseLevel(profile.ledger);
+        const st = upgradeStatus(level, {
+          stars: totalStars(progress.nodes),
+          regions: Object.keys(progress.regions).length,
+          shells: profile.shells,
+        });
+        if (!st?.ready) return false;
+        const paid = spend(profile.ledger, `house:${st.next.level}`, `house:${st.next.level}`, st.next.price, now());
+        if (!paid.ok) return false;
+        await commit(withLedger(profile, paid.ledger), progress);
+        return true;
+      },
+
+      async setHomeGoal(itemId) {
+        const { profile, progress } = active();
+        await commit({ ...profile, home: { ...profile.home, goal: itemId } }, progress);
+      },
+
+      async finishHomeIntro() {
+        const { profile, progress } = active();
+        if (profile.home.seenIntro) return;
+        // id cố định: dù xem cảnh mở đầu trên nhiều máy, quà chỉ tính một lần khi gộp.
+        const gift = spend(profile.ledger, "gift:welcome", `home:${WELCOME_GIFT}`, 0, now());
+        const ledger = gift.ok ? gift.ledger : profile.ledger;
+        await commit(withLedger({ ...profile, home: { ...profile.home, seenIntro: true } }, ledger), progress);
       },
 
       async saveSettings(profileId, settings) {

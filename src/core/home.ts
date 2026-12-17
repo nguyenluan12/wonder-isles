@@ -1,45 +1,313 @@
-export type HomeItem = { id: string; asset: string; name: string; price: number };
-export type HomeState = { placed: { item: string; slot: number }[] };
+/**
+ * "Ngôi Nhà Trên Đảo" — mô hình thuần của khu nhà (spec: docs/superpowers/specs/2026-12-18-ngoi-nha-tren-dao.md).
+ *
+ * - Sở hữu đồ & cấp nhà suy ra từ sổ cái vỏ sò (`core/wallet.ts`): mua đồ = khoản chi "home:<id>",
+ *   nâng cấp = khoản chi "house:<cấp>". Nhờ vậy gộp nhiều máy không mất gì.
+ * - Bố trí: mỗi phòng là map điểm đặt → món, kèm `at` (bản sửa sau thắng khi gộp, theo từng phòng).
+ * - Kho = đã mua − đang đặt (không lưu riêng nên không bao giờ lệch).
+ */
+import { countOwned, type Ledger, type Purchase } from "./wallet";
 
-export const HOME_SLOTS = 12;
-export const EMPTY_HOME: HomeState = { placed: [] };
+export type RoomId = "living" | "garden" | "bedroom" | "kitchen" | "study";
+export type SpotKind = "wall" | "floor" | "yard";
+export type Level = 1 | 2 | 3 | 4 | 5;
+/** Hành động thú làm với món đồ (để ngôi nhà "sống"). */
+export type CompanionAction = "sit" | "sleep" | "eat" | "play" | "read" | "watch" | "smell";
 
-export const HOME_ITEMS: readonly HomeItem[] = [
-  { id: "hoa", asset: "home-flower", name: "Hoa hướng dương", price: 8 },
-  { id: "den-long", asset: "home-lantern", name: "Đèn lồng", price: 10 },
-  { id: "cay-dua", asset: "home-palm", name: "Cây dừa", price: 12 },
-  { id: "ca-canh", asset: "home-fish", name: "Bể cá", price: 15 },
-  { id: "ruong-bau", asset: "home-chest", name: "Rương báu", price: 18 },
-  { id: "leu", asset: "home-tent", name: "Lều cắm trại", price: 20 },
-  { id: "ngua-go", asset: "home-carousel", name: "Ngựa gỗ", price: 25 },
-  { id: "cau-vong", asset: "home-rainbow", name: "Cầu vồng", price: 30 },
-  { id: "lau-dai", asset: "home-castle", name: "Lâu đài cát", price: 35 },
+/** x, y: % trong khung cảnh phòng; y là chân món đồ (đồ đứng trên điểm này). */
+export type Spot = { id: string; kind: SpotKind; x: number; y: number };
+export type RoomDef = { id: RoomId; name: string; asset: string; level: Level; spots: readonly Spot[] };
+export type HouseLevelDef = { level: Level; name: string; asset: string; price: number; stars: number; regions: number };
+export type HomeItem = {
+  id: string;
+  asset: string;
+  name: string;
+  price: number;
+  kind: SpotKind;
+  rooms: readonly RoomId[];
+  action?: CompanionAction;
+  /** Món to (sofa, giường…) vẽ lớn hơn. */
+  big?: boolean;
+};
+
+export type RoomLayout = { placed: Record<string, string>; at: number };
+export type HomeState = {
+  rooms: Partial<Record<RoomId, RoomLayout>>;
+  /** Món bé đang để dành mua (hiện thanh để dành trên bản đồ). */
+  goal: string | null;
+  seenIntro: boolean;
+};
+
+export const EMPTY_HOME: HomeState = { rooms: {}, goal: null, seenIntro: false };
+
+export const HOUSE_LEVELS: readonly HouseLevelDef[] = [
+  { level: 1, name: "Lều nhỏ", asset: "house-1", price: 0, stars: 0, regions: 0 },
+  { level: 2, name: "Nhà gỗ", asset: "house-2", price: 150, stars: 12, regions: 0 },
+  { level: 3, name: "Nhà gạch", asset: "house-3", price: 300, stars: 30, regions: 2 },
+  { level: 4, name: "Nhà hai tầng", asset: "house-4", price: 500, stars: 50, regions: 4 },
+  { level: 5, name: "Lâu đài bên biển", asset: "house-5", price: 800, stars: 75, regions: 6 },
 ];
 
-type Wallet = { shells: number; home: HomeState };
-export type HomeBuyError = "not-enough-shells" | "home-full" | "unknown";
+const INDOOR: readonly Spot[] = [
+  { id: "w1", kind: "wall", x: 20, y: 40 },
+  { id: "w2", kind: "wall", x: 50, y: 34 },
+  { id: "w3", kind: "wall", x: 80, y: 40 },
+  { id: "f1", kind: "floor", x: 16, y: 84 },
+  { id: "f2", kind: "floor", x: 38, y: 90 },
+  { id: "f3", kind: "floor", x: 62, y: 90 },
+  { id: "f4", kind: "floor", x: 84, y: 84 },
+  { id: "f5", kind: "floor", x: 50, y: 72 },
+];
 
-export function buyHomeItem<W extends Wallet>(
-  wallet: W,
+const YARD: readonly Spot[] = [
+  { id: "y1", kind: "yard", x: 12, y: 58 },
+  { id: "y2", kind: "yard", x: 32, y: 54 },
+  { id: "y3", kind: "yard", x: 52, y: 56 },
+  { id: "y4", kind: "yard", x: 72, y: 54 },
+  { id: "y5", kind: "yard", x: 90, y: 58 },
+  { id: "y6", kind: "yard", x: 20, y: 82 },
+  { id: "y7", kind: "yard", x: 42, y: 90 },
+  { id: "y8", kind: "yard", x: 64, y: 90 },
+  { id: "y9", kind: "yard", x: 84, y: 82 },
+];
+
+export const ROOMS: readonly RoomDef[] = [
+  { id: "living", name: "Phòng khách", asset: "room-living", level: 1, spots: INDOOR },
+  { id: "garden", name: "Vườn", asset: "room-garden", level: 1, spots: YARD },
+  { id: "bedroom", name: "Phòng ngủ", asset: "room-bedroom", level: 2, spots: INDOOR },
+  { id: "kitchen", name: "Bếp", asset: "room-kitchen", level: 3, spots: INDOOR },
+  { id: "study", name: "Phòng học", asset: "room-study", level: 4, spots: INDOOR },
+];
+
+const ALL_IN: readonly RoomId[] = ["living", "bedroom", "kitchen", "study"];
+
+const item = (
   id: string,
-): { ok: true; value: W } | { ok: false; error: HomeBuyError } {
-  const item = HOME_ITEMS.find((i) => i.id === id);
-  if (!item) return { ok: false, error: "unknown" };
-  if (wallet.shells < item.price) return { ok: false, error: "not-enough-shells" };
-  const used = new Set(wallet.home.placed.map((p) => p.slot));
-  const slot = Array.from({ length: HOME_SLOTS }, (_, i) => i).find((i) => !used.has(i));
-  if (slot === undefined) return { ok: false, error: "home-full" };
-  return {
-    ok: true,
-    value: { ...wallet, shells: wallet.shells - item.price, home: { placed: [...wallet.home.placed, { item: id, slot }] } },
-  };
+  name: string,
+  price: number,
+  kind: SpotKind,
+  rooms: readonly RoomId[],
+  extra: Partial<Pick<HomeItem, "action" | "big">> = {},
+): HomeItem => ({ id, asset: `hi-${id}`, name, price, kind, rooms, ...extra });
+
+export const HOME_ITEMS: readonly HomeItem[] = [
+  // Phòng khách
+  item("ghe", "Ghế gỗ", 20, "floor", ["living", "kitchen", "study"], { action: "sit" }),
+  item("sofa", "Ghế sofa", 45, "floor", ["living"], { action: "sit", big: true }),
+  item("tivi", "Tivi", 50, "floor", ["living"], { action: "watch" }),
+  item("dan-piano", "Đàn piano", 80, "floor", ["living"], { action: "play", big: true }),
+  item("dan-guitar", "Đàn guitar", 35, "floor", ["living", "bedroom"], { action: "play" }),
+  item("chau-cay", "Chậu cây xanh", 12, "floor", ALL_IN, { action: "smell" }),
+  item("binh-hoa", "Bình hoa", 10, "floor", ALL_IN, { action: "smell" }),
+  item("ca-canh", "Bể cá", 15, "floor", ["living", "bedroom"], { action: "watch" }),
+  item("tranh", "Tranh treo tường", 12, "wall", ALL_IN),
+  item("dong-ho", "Đồng hồ", 15, "wall", ALL_IN),
+  item("cua-so", "Cửa sổ", 10, "wall", ALL_IN),
+  // Phòng ngủ
+  item("giuong", "Giường", 50, "floor", ["bedroom"], { action: "sleep", big: true }),
+  item("gau-bong", "Gấu bông", 18, "floor", ["bedroom", "living"], { action: "play" }),
+  item("yoyo", "Yo-yo", 8, "floor", ["bedroom"], { action: "play" }),
+  item("guong", "Gương", 20, "wall", ["bedroom"]),
+  item("chuong-gio", "Chuông gió", 12, "wall", ["bedroom", "living"]),
+  item("cap-sach", "Cặp sách", 10, "floor", ["bedroom", "study"]),
+  item("den-ngu", "Đèn ngủ", 14, "floor", ["bedroom"]),
+  // Bếp
+  item("dua-hau", "Dưa hấu", 10, "floor", ["kitchen"], { action: "eat" }),
+  item("banh-kem", "Bánh kem", 25, "floor", ["kitchen", "living"], { action: "eat" }),
+  item("noi-lau", "Nồi canh", 20, "floor", ["kitchen"], { action: "eat" }),
+  item("am-tra", "Ấm trà", 15, "floor", ["kitchen", "living"]),
+  item("hu-mat", "Hũ mật ong", 12, "floor", ["kitchen"], { action: "eat" }),
+  item("chao", "Chảo", 10, "wall", ["kitchen"]),
+  // Phòng học
+  item("qua-dia-cau", "Quả địa cầu", 30, "floor", ["study"], { action: "read" }),
+  item("ke-sach", "Chồng sách", 15, "floor", ["study", "bedroom", "living"], { action: "read" }),
+  item("kinh-hien-vi", "Kính hiển vi", 45, "floor", ["study"], { action: "read" }),
+  item("kinh-thien-van", "Kính thiên văn", 60, "floor", ["study"], { action: "watch" }),
+  item("ban-tinh", "Bàn tính", 20, "floor", ["study"], { action: "read" }),
+  item("bang-mau", "Bảng màu vẽ", 15, "wall", ["study", "bedroom"]),
+  // Vườn (giữ id đồ của khu nhà cũ)
+  item("hoa", "Hoa hướng dương", 8, "yard", ["garden"], { action: "smell" }),
+  item("den-long", "Đèn lồng", 10, "yard", ["garden"]),
+  item("cay-dua", "Cây dừa", 12, "yard", ["garden"], { big: true }),
+  item("ruong-bau", "Rương báu", 18, "yard", ["garden"]),
+  item("leu", "Lều cắm trại", 20, "yard", ["garden"], { action: "sleep", big: true }),
+  item("ngua-go", "Ngựa gỗ", 25, "yard", ["garden"], { action: "play" }),
+  item("cau-vong", "Cầu vồng", 30, "yard", ["garden"], { big: true }),
+  item("lau-dai", "Lâu đài cát", 35, "yard", ["garden"], { action: "play" }),
+  item("hoa-tulip", "Hoa tulip", 6, "yard", ["garden"], { action: "smell" }),
+  item("nam", "Cây nấm", 5, "yard", ["garden"]),
+  item("cay-xanh", "Cây cổ thụ", 20, "yard", ["garden"], { big: true }),
+  item("dieu", "Con diều", 15, "yard", ["garden"], { action: "play" }),
+  item("to-chim", "Tổ chim", 10, "yard", ["garden"], { action: "watch" }),
+  item("cau-truot", "Cầu trượt", 70, "yard", ["garden"], { action: "play", big: true }),
+  item("dai-phun-nuoc", "Đài phun nước", 90, "yard", ["garden"], { action: "watch", big: true }),
+];
+
+/** Món tặng ở cảnh mở đầu (miễn phí, một lần). */
+export const WELCOME_GIFT = "den-long";
+
+const BY_ID = new Map(HOME_ITEMS.map((i) => [i.id, i]));
+export const homeItem = (id: string): HomeItem | undefined => BY_ID.get(id);
+export const roomDef = (id: string): RoomDef | undefined => ROOMS.find((r) => r.id === id);
+export const levelDef = (level: number): HouseLevelDef => HOUSE_LEVELS[Math.min(Math.max(level, 1), 5) - 1];
+
+export function houseLevel(ledger: Ledger): Level {
+  let level = 1;
+  for (const s of Object.values(ledger.spent)) {
+    const m = /^house:(\d)$/.exec(s.item);
+    if (m) level = Math.max(level, Number(m[1]));
+  }
+  return Math.min(level, 5) as Level;
 }
 
-/** Chuyển đồ sang ô khác; ô đích có đồ thì đổi chỗ. */
-export function moveHomeItem(home: HomeState, from: number, to: number): HomeState {
-  if (to < 0 || to >= HOME_SLOTS || from === to) return home;
-  if (!home.placed.some((p) => p.slot === from)) return home;
-  return {
-    placed: home.placed.map((p) => (p.slot === from ? { ...p, slot: to } : p.slot === to ? { ...p, slot: from } : p)),
-  };
+export function unlockedRooms(level: number): RoomDef[] {
+  return ROOMS.filter((r) => r.level <= level);
+}
+
+export type UpgradeStatus = {
+  next: HouseLevelDef;
+  starsOk: boolean;
+  regionsOk: boolean;
+  shellsOk: boolean;
+  ready: boolean;
+};
+
+export function upgradeStatus(level: number, have: { stars: number; regions: number; shells: number }): UpgradeStatus | null {
+  const next = HOUSE_LEVELS[level];
+  if (!next) return null;
+  const starsOk = have.stars >= next.stars;
+  const regionsOk = have.regions >= next.regions;
+  const shellsOk = have.shells >= next.price;
+  return { next, starsOk, regionsOk, shellsOk, ready: starsOk && regionsOk && shellsOk };
+}
+
+export function ownedCount(ledger: Ledger, id: string): number {
+  return countOwned(ledger, `home:${id}`);
+}
+
+/** Bố trí hiển thị: bỏ các món đặt vượt số đã mua (có thể xảy ra sau khi gộp nhiều máy). */
+export function visibleLayout(home: HomeState, ledger: Ledger, room: RoomId): Record<string, string> {
+  const used = new Map<string, number>();
+  for (const r of ROOMS) {
+    const placed = home.rooms[r.id]?.placed ?? {};
+    const out: Record<string, string> = {};
+    for (const spot of r.spots) {
+      const id = placed[spot.id];
+      if (!id || !BY_ID.has(id)) continue;
+      const n = (used.get(id) ?? 0) + 1;
+      if (n > ownedCount(ledger, id)) continue;
+      used.set(id, n);
+      out[spot.id] = id;
+    }
+    if (r.id === room) return out;
+  }
+  return {};
+}
+
+function placedCounts(home: HomeState): Map<string, number> {
+  const m = new Map<string, number>();
+  for (const layout of Object.values(home.rooms)) {
+    for (const id of Object.values(layout?.placed ?? {})) m.set(id, (m.get(id) ?? 0) + 1);
+  }
+  return m;
+}
+
+export function placedTotal(home: HomeState): number {
+  let n = 0;
+  for (const c of placedCounts(home).values()) n += c;
+  return n;
+}
+
+/** Kho của em: các món đã mua mà chưa đặt ở đâu. */
+export function inventory(ledger: Ledger, home: HomeState): { item: HomeItem; free: number }[] {
+  const placed = placedCounts(home);
+  const out: { item: HomeItem; free: number }[] = [];
+  for (const it of HOME_ITEMS) {
+    const free = ownedCount(ledger, it.id) - (placed.get(it.id) ?? 0);
+    if (free > 0) out.push({ item: it, free });
+  }
+  return out;
+}
+
+export function fits(item: HomeItem, room: RoomId, spot: Spot): boolean {
+  return item.rooms.includes(room) && item.kind === spot.kind;
+}
+
+function withRoom(home: HomeState, room: RoomId, placed: Record<string, string>, at: number): HomeState {
+  return { ...home, rooms: { ...home.rooms, [room]: { placed, at } } };
+}
+
+/** Đặt một món từ kho vào điểm đặt; món cũ ở điểm đó (nếu có) trở về kho. null nếu không hợp lệ. */
+export function placeItem(home: HomeState, ledger: Ledger, level: number, room: RoomId, spotId: string, itemId: string, at: number): HomeState | null {
+  const def = roomDef(room);
+  const spot = def?.spots.find((s) => s.id === spotId);
+  const it = homeItem(itemId);
+  if (!def || !spot || !it || def.level > level || !fits(it, room, spot)) return null;
+  const current = home.rooms[room]?.placed ?? {};
+  if (current[spotId] === itemId) return home;
+  const free = ownedCount(ledger, itemId) - (placedCounts(home).get(itemId) ?? 0);
+  if (free <= 0) return null;
+  return withRoom(home, room, { ...current, [spotId]: itemId }, at);
+}
+
+/** Dời món sang điểm khác cùng loại trong phòng; điểm đích có đồ thì đổi chỗ. */
+export function moveItem(home: HomeState, room: RoomId, from: string, to: string, at: number): HomeState | null {
+  const def = roomDef(room);
+  const a = def?.spots.find((s) => s.id === from);
+  const b = def?.spots.find((s) => s.id === to);
+  const placed = home.rooms[room]?.placed ?? {};
+  if (!a || !b || a.kind !== b.kind || !placed[from] || from === to) return null;
+  const next = { ...placed, [to]: placed[from] };
+  if (placed[to]) next[from] = placed[to];
+  else delete next[from];
+  return withRoom(home, room, next, at);
+}
+
+/** Cất món vào kho. */
+export function storeItem(home: HomeState, room: RoomId, spotId: string, at: number): HomeState {
+  const placed = { ...(home.rooms[room]?.placed ?? {}) };
+  if (!(spotId in placed)) return home;
+  delete placed[spotId];
+  return withRoom(home, room, placed, at);
+}
+
+function laterLayout(a: RoomLayout | undefined, b: RoomLayout | undefined): RoomLayout | undefined {
+  if (!a || !b) return a ?? b;
+  if (a.at !== b.at) return a.at > b.at ? a : b;
+  return JSON.stringify(a) >= JSON.stringify(b) ? a : b;
+}
+
+/** Gộp nhà từ hai máy: từng phòng lấy bản sửa sau cùng; mục tiêu theo `primary`. */
+export function mergeHome(primary: HomeState, other: HomeState): HomeState {
+  const rooms: HomeState["rooms"] = {};
+  for (const r of ROOMS) {
+    const l = laterLayout(primary.rooms[r.id], other.rooms[r.id]);
+    if (l) rooms[r.id] = l;
+  }
+  return { rooms, goal: primary.goal, seenIntro: primary.seenIntro || other.seenIntro };
+}
+
+type OldHome = { placed: { item: string; slot: number }[] };
+
+export function isOldHome(h: unknown): h is OldHome {
+  return !!h && Array.isArray((h as OldHome).placed);
+}
+
+/**
+ * Chuyển khu nhà 12 ô cũ: mọi món cũ thành khoản chi giá 0 (id cố định theo vị trí để mọi máy chuyển giống nhau);
+ * món vườn đặt vào Vườn theo thứ tự ô, món trong nhà (bể cá) vào kho.
+ */
+export function migrateHome(old: OldHome, at: number): { home: HomeState; spent: Record<string, Purchase> } {
+  const spent: Record<string, Purchase> = {};
+  const garden: Record<string, string> = {};
+  const yard = roomDef("garden")!.spots;
+  let next = 0;
+  for (const p of [...old.placed].sort((a, b) => a.slot - b.slot)) {
+    const it = homeItem(p.item);
+    if (!it) continue;
+    spent[`legacy:home:${p.slot}`] = { item: `home:${it.id}`, price: 0, at };
+    if (it.kind === "yard" && next < yard.length) garden[yard[next++].id] = it.id;
+  }
+  const rooms: HomeState["rooms"] = Object.keys(garden).length ? { garden: { placed: garden, at } } : {};
+  return { home: { rooms, goal: null, seenIntro: old.placed.length > 0 }, spent };
 }

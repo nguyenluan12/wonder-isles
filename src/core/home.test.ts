@@ -1,47 +1,139 @@
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
-import { buyHomeItem, EMPTY_HOME, HOME_ITEMS, HOME_SLOTS, moveHomeItem } from "./home";
+import {
+  EMPTY_HOME,
+  HOME_ITEMS,
+  HOUSE_LEVELS,
+  ROOMS,
+  homeItem,
+  houseLevel,
+  inventory,
+  mergeHome,
+  migrateHome,
+  moveItem,
+  placeItem,
+  placedTotal,
+  storeItem,
+  unlockedRooms,
+  upgradeStatus,
+  visibleLayout,
+  type HomeState,
+} from "./home";
+import { EMPTY_LEDGER, type Ledger } from "./wallet";
 
-const wallet = (shells: number) => ({ shells, home: EMPTY_HOME });
+const owning = (...items: string[]): Ledger => ({
+  earned: {},
+  spent: Object.fromEntries(items.map((id, i) => [`b${i}`, { item: `home:${id}`, price: 0, at: i }])),
+});
 
-describe("home", () => {
-  it("has a 12-slot yard and a catalogue of decorations", () => {
-    expect(HOME_SLOTS).toBe(12);
-    expect(HOME_ITEMS.length).toBeGreaterThanOrEqual(8);
+describe("home catalogue", () => {
+  it("has unique ids, valid rooms and every room offers things to buy", () => {
+    expect(new Set(HOME_ITEMS.map((i) => i.id)).size).toBe(HOME_ITEMS.length);
+    expect(HOME_ITEMS.length).toBeGreaterThanOrEqual(40);
+    for (const room of ROOMS) {
+      expect(new Set(room.spots.map((s) => s.id)).size).toBe(room.spots.length);
+      for (const kind of new Set(room.spots.map((s) => s.kind))) {
+        expect(HOME_ITEMS.some((i) => i.rooms.includes(room.id) && i.kind === kind)).toBe(true);
+      }
+    }
   });
 
-  it("buys an item into the first free slot", () => {
-    const item = HOME_ITEMS[0];
-    const r = buyHomeItem(wallet(100), item.id);
-    expect(r).toEqual({ ok: true, value: { shells: 100 - item.price, home: { placed: [{ item: item.id, slot: 0 }] } } });
+  it("keeps the old yard decorations so earlier purchases survive", () => {
+    for (const id of ["hoa", "den-long", "cay-dua", "ca-canh", "ruong-bau", "leu", "ngua-go", "cau-vong", "lau-dai"]) {
+      expect(homeItem(id)).toBeDefined();
+    }
+  });
+});
+
+describe("house levels", () => {
+  it("starts as a tent and rises with each house purchase in the ledger", () => {
+    expect(houseLevel(EMPTY_LEDGER)).toBe(1);
+    const l: Ledger = { earned: {}, spent: { a: { item: "house:2", price: 150, at: 1 }, b: { item: "house:3", price: 300, at: 2 } } };
+    expect(houseLevel(l)).toBe(3);
   });
 
-  it("allows owning the same decoration more than once", () => {
-    const item = HOME_ITEMS[0];
-    const once = buyHomeItem(wallet(100), item.id);
-    if (!once.ok) throw new Error("expected ok");
-    const twice = buyHomeItem(once.value, item.id);
-    expect(twice.ok && twice.value.home.placed.map((p) => p.slot)).toEqual([0, 1]);
+  it("unlocks rooms by level", () => {
+    expect(unlockedRooms(1).map((r) => r.id)).toEqual(["living", "garden"]);
+    expect(unlockedRooms(2).map((r) => r.id)).toContain("bedroom");
   });
 
-  it("refuses when shells are not enough or the item is unknown", () => {
-    expect(buyHomeItem(wallet(0), HOME_ITEMS[0].id)).toEqual({ ok: false, error: "not-enough-shells" });
-    expect(buyHomeItem(wallet(100), "nope")).toEqual({ ok: false, error: "unknown" });
+  it("needs learning (stars, conquered regions) and shells to upgrade", () => {
+    const next = HOUSE_LEVELS[1];
+    expect(upgradeStatus(1, { stars: 0, regions: 0, shells: 1000 })).toMatchObject({ next, starsOk: false, ready: false });
+    expect(upgradeStatus(1, { stars: next.stars, regions: next.regions, shells: next.price - 1 })).toMatchObject({ starsOk: true, shellsOk: false, ready: false });
+    expect(upgradeStatus(1, { stars: next.stars, regions: next.regions, shells: next.price })).toMatchObject({ ready: true });
+    expect(upgradeStatus(5, { stars: 999, regions: 99, shells: 9999 })).toBeNull();
+  });
+});
+
+describe("placing furniture", () => {
+  it("places an owned item on a matching spot and takes it out of storage", () => {
+    const ledger = owning("sofa");
+    const h = placeItem(EMPTY_HOME, ledger, 1, "living", "f1", "sofa", 5);
+    expect(h?.rooms.living).toEqual({ placed: { f1: "sofa" }, at: 5 });
+    expect(inventory(ledger, h!)).toEqual([]);
+    expect(placedTotal(h!)).toBe(1);
   });
 
-  it("refuses when the yard is full", () => {
-    const full = { shells: 999, home: { placed: Array.from({ length: HOME_SLOTS }, (_, slot) => ({ item: HOME_ITEMS[0].id, slot })) } };
-    expect(buyHomeItem(full, HOME_ITEMS[0].id)).toEqual({ ok: false, error: "home-full" });
+  it("refuses items not owned, wrong spot kind, wrong room or locked room", () => {
+    const ledger = owning("sofa", "tranh", "giuong");
+    expect(placeItem(EMPTY_HOME, EMPTY_LEDGER, 1, "living", "f1", "sofa", 1)).toBeNull();
+    expect(placeItem(EMPTY_HOME, ledger, 1, "living", "w1", "sofa", 1)).toBeNull();
+    expect(placeItem(EMPTY_HOME, ledger, 1, "garden", "y1", "sofa", 1)).toBeNull();
+    expect(placeItem(EMPTY_HOME, ledger, 1, "bedroom", "f1", "giuong", 1)).toBeNull();
+    expect(placeItem(EMPTY_HOME, ledger, 2, "bedroom", "f1", "giuong", 1)).not.toBeNull();
   });
 
-  it("moves an item to an empty slot or swaps with an occupied one", () => {
-    const home = { placed: [{ item: "a", slot: 0 }, { item: "b", slot: 1 }] };
-    expect(moveHomeItem(home, 0, 5).placed).toEqual([{ item: "a", slot: 5 }, { item: "b", slot: 1 }]);
-    expect(moveHomeItem(home, 0, 1).placed).toEqual([{ item: "a", slot: 1 }, { item: "b", slot: 0 }]);
+  it("cannot place more copies than owned, and replacing returns the old item to storage", () => {
+    const ledger = owning("ghe", "sofa");
+    const h1 = placeItem(EMPTY_HOME, ledger, 1, "living", "f1", "ghe", 1)!;
+    expect(placeItem(h1, ledger, 1, "living", "f2", "ghe", 2)).toBeNull();
+    const h2 = placeItem(h1, ledger, 1, "living", "f1", "sofa", 3)!;
+    expect(h2.rooms.living?.placed).toEqual({ f1: "sofa" });
+    expect(inventory(ledger, h2)).toEqual([{ item: homeItem("ghe"), free: 1 }]);
   });
 
-  it("ignores moves from empty or out-of-range slots", () => {
-    const home = { placed: [{ item: "a", slot: 0 }] };
-    expect(moveHomeItem(home, 3, 4)).toBe(home);
-    expect(moveHomeItem(home, 0, HOME_SLOTS)).toBe(home);
+  it("moves or swaps items between spots of the same kind and stores them", () => {
+    const ledger = owning("ghe", "sofa");
+    let h = placeItem(EMPTY_HOME, ledger, 1, "living", "f1", "ghe", 1)!;
+    h = placeItem(h, ledger, 1, "living", "f2", "sofa", 2)!;
+    h = moveItem(h, "living", "f1", "f2", 3)!;
+    expect(h.rooms.living?.placed).toEqual({ f1: "sofa", f2: "ghe" });
+    expect(moveItem(h, "living", "f1", "w1", 4)).toBeNull();
+    h = storeItem(h, "living", "f1", 5);
+    expect(h.rooms.living?.placed).toEqual({ f2: "ghe" });
+  });
+
+  it("hides placements that are not backed by a purchase", () => {
+    const home: HomeState = { ...EMPTY_HOME, rooms: { living: { placed: { f1: "sofa", f2: "sofa" }, at: 1 } } };
+    expect(visibleLayout(home, owning("sofa"), "living")).toEqual({ f1: "sofa" });
+  });
+});
+
+describe("home sync and migration", () => {
+  const layout = fc.record({ placed: fc.dictionary(fc.constantFrom("f1", "f2"), fc.constantFrom("ghe", "sofa")), at: fc.nat(5) });
+  const homeArb: fc.Arbitrary<HomeState> = fc.record({
+    rooms: fc.record({ living: layout, garden: layout }, { requiredKeys: [] }),
+    goal: fc.option(fc.constantFrom("sofa", "tivi"), { nil: null }),
+    seenIntro: fc.boolean(),
+  });
+
+  it("merges per room by latest edit, commutatively and idempotently for rooms", () => {
+    fc.assert(
+      fc.property(homeArb, homeArb, (a, b) => {
+        const ab = mergeHome(a, b);
+        expect(mergeHome(b, a).rooms).toEqual(ab.rooms);
+        expect(mergeHome(ab, ab)).toEqual(ab);
+        expect(ab.seenIntro).toBe(a.seenIntro || b.seenIntro);
+      }),
+    );
+  });
+
+  it("moves the old 12-slot yard into the garden and records the items as owned", () => {
+    const { home, spent } = migrateHome({ placed: [{ item: "hoa", slot: 3 }, { item: "ca-canh", slot: 0 }, { item: "hoa", slot: 7 }] }, 9);
+    expect(Object.values(spent).map((s) => s.item).sort()).toEqual(["home:ca-canh", "home:hoa", "home:hoa"]);
+    expect(Object.values(spent).every((s) => s.price === 0)).toBe(true);
+    expect(Object.values(home.rooms.garden?.placed ?? {})).toEqual(["hoa", "hoa"]);
+    expect(home.seenIntro).toBe(true);
   });
 });

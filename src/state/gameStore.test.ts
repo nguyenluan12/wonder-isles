@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { findRegion, getSubjects } from "../content/registry";
-import { HOME_ITEMS } from "../core/home";
+import { HOUSE_LEVELS, inventory } from "../core/home";
 import { ACCESSORIES } from "../core/shop";
 import type { SessionSummary } from "../core/session";
 import { MemoryRepo } from "../platform/storage/memoryRepo";
@@ -94,14 +94,45 @@ describe("gameStore", () => {
     expect(store.getState().profile).toMatchObject({ shells: 1, equippedAccessory: ACCESSORIES[0].id });
   });
 
-  it("buys and rearranges home decorations", async () => {
+  it("buys, places, moves and stores home decorations", async () => {
     const store = make();
     await store.getState().createProfile({ name: "Na", age: 5, species: "rong-lua" });
     await store.getState().finishSession("rung-cong-tru", "rung-cong-tru.practice-1", practice);
-    expect(await store.getState().buyHomeItem(HOME_ITEMS[0].id)).toBeNull();
-    await store.getState().moveHomeItem(0, 7);
-    expect(store.getState().profile?.home.placed).toEqual([{ item: HOME_ITEMS[0].id, slot: 7 }]);
-    expect((await repo.listProfiles())[0].home.placed[0].slot).toBe(7);
+    expect(store.getState().profile?.shells).toBe(11);
+    expect(await store.getState().buyHomeItem("giuong")).toBe("unknown"); // phòng ngủ chưa mở
+    expect(await store.getState().buyHomeItem("hoa")).toBeNull();
+    await store.getState().placeHomeItem("garden", "y1", "hoa");
+    await store.getState().moveHomeItem("garden", "y1", "y4");
+    expect(store.getState().profile?.home.rooms.garden?.placed).toEqual({ y4: "hoa" });
+    expect((await repo.listProfiles())[0].home.rooms.garden?.placed).toEqual({ y4: "hoa" });
+    expect(await store.getState().placeHomeItem("living", "f1", "ghe", true)).toBe("not-enough-shells");
+    expect(await store.getState().placeHomeItem("garden", "y2", "nam", true)).toBe("not-enough-shells");
+    await store.getState().storeHomeItem("garden", "y4");
+    const p = (await repo.listProfiles())[0];
+    expect(p.shells).toBe(3);
+    expect(inventory(p.ledger, p.home).map((i) => i.item.id)).toEqual(["hoa"]);
+  });
+
+  it("gives the welcome gift once and upgrades the house only with enough learning", async () => {
+    const store = make();
+    await store.getState().createProfile({ name: "Na", age: 5, species: "rong-lua" });
+    await store.getState().finishHomeIntro();
+    await store.getState().finishHomeIntro();
+    const p = store.getState().profile!;
+    expect(p.home.seenIntro).toBe(true);
+    expect(inventory(p.ledger, p.home).map((i) => [i.item.id, i.free])).toEqual([["den-long", 1]]);
+    expect(await store.getState().upgradeHouse()).toBe(false);
+    expect(HOUSE_LEVELS[1].stars).toBeGreaterThan(3);
+  });
+
+  it("clears the savings goal when the goal item is bought", async () => {
+    const store = make();
+    await store.getState().createProfile({ name: "Na", age: 5, species: "rong-lua" });
+    await store.getState().setHomeGoal("hoa");
+    expect(store.getState().profile?.home.goal).toBe("hoa");
+    await store.getState().finishSession("rung-cong-tru", "rung-cong-tru.practice-1", practice);
+    await store.getState().buyHomeItem("hoa");
+    expect(store.getState().profile?.home.goal).toBeNull();
   });
 
   it("tracks playtime and goes to sleep at the daily limit", async () => {

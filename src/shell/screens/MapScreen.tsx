@@ -13,6 +13,8 @@ import { SeaBackground } from "../components/SeaBackground";
 import { Companion } from "../components/Companion";
 import { Counter, TopBar } from "../components/TopBar";
 import { suggestNext } from "../suggest";
+import { GoalCard } from "../components/home/GoalCard";
+import { houseLevel, levelDef } from "../../core/home";
 import { companionOf, islandPath, regionStatus, regionsForTier, getSubjects, useActive } from "../hooks";
 
 export function MapScreen() {
@@ -110,7 +112,23 @@ export function MapScreen() {
             </motion.button>
           );
         })}
+        <motion.button
+          type="button"
+          className="island island-home"
+          style={{ left: "84%", top: "66%" }}
+          initial={{ scale: 0.6, opacity: 0, y: 20 }}
+          animate={{ scale: 1, opacity: 1, y: 0 }}
+          transition={{ type: "spring", stiffness: 180, damping: 14, delay: 0.3 }}
+          whileHover={{ y: -6 }}
+          whileTap={{ scale: 0.94 }}
+          onClick={() => navigate("/home")}
+        >
+          <IslandArt color="#f59e0b" icon={levelDef(houseLevel(profile.ledger)).asset} conquered={false} foggy={false} />
+          <span className="island-name">{t("home.island")}</span>
+        </motion.button>
       </div>
+
+      <GoalCard compact />
 
       <div className="map-companion">
         <Companion {...companion} sleeping={sleeping} mood="wave" message={sleeping ? t("sleep.title") : suggestionText} />

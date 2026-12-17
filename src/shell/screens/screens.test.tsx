@@ -194,18 +194,55 @@ describe("badges", () => {
 });
 
 describe("home", () => {
-  it("buys a decoration into the yard and moves it", async () => {
-    await renderApp("#/home", async (store) => {
-      await withChild()(store);
-      await store.getState().completeLesson("rung-cong-tru.lesson");
-      await store.getState().completeLesson("cho-cang.lesson");
+  it("welcomes with a gift that can be placed in the garden", async () => {
+    const store = await renderApp("#/home", withChild());
+    const dialog = await screen.findByRole("dialog", { name: "Đảo Nhà Của Em" });
+    expect(dialog).toHaveTextContent("Mới có một cái lều nhỏ");
+    fireEvent.click(screen.getByRole("button", { name: "Tiếp" }));
+    fireEvent.click(screen.getByRole("button", { name: "Tiếp" }));
+    fireEvent.click(screen.getByRole("button", { name: "Nhận quà" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    expect(screen.getByLabelText(/Phòng ngủ · Mở khi có Nhà gỗ/)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: /Vào Vườn/ }));
+    fireEvent.click(await screen.findByRole("button", { name: /Trang trí/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Đèn lồng, Có 1 trong kho" }));
+    expect(screen.getByRole("status")).toHaveTextContent("Chạm vào chỗ sáng để đặt Đèn lồng");
+    fireEvent.click(screen.getByRole("button", { name: "Chỗ đặt 3" }));
+    expect(await screen.findByRole("button", { name: "Đèn lồng (chỗ 3)" })).toBeInTheDocument();
+    expect(store.getState().profile?.home.rooms.garden?.placed).toEqual({ y3: "den-long" });
+    expect(screen.getByText("Kho trống. Mua đồ ở Cửa hàng nhé!")).toBeInTheDocument();
+  });
+
+  it("tries a shop item on a spot, then buys it or saves up for it", async () => {
+    const store = await renderApp("#/home/living", async (s) => {
+      await withChild()(s);
+      await s.getState().finishHomeIntro();
+      await s.getState().completeLesson("rung-cong-tru.lesson");
+      await s.getState().completeLesson("cho-cang.lesson");
     });
-    fireEvent.click(await screen.findByRole("button", { name: /Mua · 🐚 8 hoa hướng dương/ }));
-    const slot1 = await screen.findByRole("button", { name: "Ô 1: Hoa hướng dương" });
-    fireEvent.click(slot1);
-    fireEvent.click(screen.getByRole("button", { name: "Ô trống 6" }));
-    expect(await screen.findByRole("button", { name: "Ô 6: Hoa hướng dương" })).toBeInTheDocument();
-    expect(screen.getByLabelText("Vỏ sò: 2")).toBeInTheDocument();
+    fireEvent.click(await screen.findByRole("button", { name: /Trang trí/ }));
+    fireEvent.click(screen.getByRole("tab", { name: /Cửa hàng/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Ghế sofa, 45 vỏ sò" }));
+    fireEvent.click(screen.getByRole("button", { name: "Chỗ đặt 4" }));
+    expect(screen.getByRole("button", { name: /Mua Ghế sofa/ })).toBeDisabled();
+    expect(screen.getByText("Còn thiếu 35 vỏ")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Để dành món này/ }));
+    await waitFor(() => expect(store.getState().profile?.home.goal).toBe("sofa"));
+
+    fireEvent.click(screen.getByRole("button", { name: "Bình hoa, 10 vỏ sò" }));
+    fireEvent.click(screen.getByRole("button", { name: "Chỗ đặt 5" }));
+    fireEvent.click(screen.getByRole("button", { name: "Mua Bình hoa · 🐚 10" }));
+    expect(await screen.findByRole("button", { name: "Bình hoa (chỗ 5)" })).toBeInTheDocument();
+    expect(screen.getByLabelText("Vỏ sò: 0")).toBeInTheDocument();
+  });
+
+  it("shows the savings goal on the map", async () => {
+    await renderApp("#/map", async (s) => {
+      await withChild()(s);
+      await s.getState().setHomeGoal("sofa");
+    });
+    expect(await screen.findByText("Còn 45 vỏ nữa là mua được Ghế sofa!")).toBeInTheDocument();
   });
 });
 

@@ -42,7 +42,7 @@ const profile = (id: string): Profile => ({
   accessories: [],
   equippedAccessory: null,
   shells: 7,
-  home: { placed: [] },
+  home: { rooms: {}, goal: null, seenIntro: false },
   createdAt: 1,
   ledger: { earned: {}, spent: {} },
 });

@@ -149,11 +149,8 @@ export class SyncedRepo implements ProgressRepo {
       // Trường thường: máy còn bẩn thắng (như cũ). Vỏ sò và đồ đã mua: luôn hợp hai bên.
       const merged = !lp ? rp : dirty.has(`profile:${rp.id}`) ? mergeProfile(lp, rp) : mergeProfile(rp, lp);
       await this.local.saveProfile(merged);
-      const lostOnRemote =
-        Object.keys(merged.ledger.earned).length !== Object.keys(rp.ledger.earned).length ||
-        Object.keys(merged.ledger.spent).length !== Object.keys(rp.ledger.spent).length ||
-        merged.accessories.length !== rp.accessories.length;
-      if (lostOnRemote) dirty.add(`profile:${rp.id}`);
+      // Bản gộp có thứ máy chủ chưa có (vỏ, đồ, phòng sửa sau) → đẩy lên lại.
+      if (JSON.stringify(merged) !== JSON.stringify(rp)) dirty.add(`profile:${rp.id}`);
       changed = true;
     }
     for (const lp of await this.local.listProfiles()) {

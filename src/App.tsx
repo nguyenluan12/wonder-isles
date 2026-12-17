@@ -13,6 +13,7 @@ const CreateProfileScreen = lazy(() =>
   import("./shell/screens/CreateProfileScreen").then((m) => ({ default: m.CreateProfileScreen })),
 );
 const HomeScreen = lazy(() => import("./shell/screens/HomeScreen").then((m) => ({ default: m.HomeScreen })));
+const RoomScreen = lazy(() => import("./shell/screens/RoomScreen").then((m) => ({ default: m.RoomScreen })));
 const IslandScreen = lazy(() => import("./shell/screens/IslandScreen").then((m) => ({ default: m.IslandScreen })));
 const MapScreen = lazy(() => import("./shell/screens/MapScreen").then((m) => ({ default: m.MapScreen })));
 const ParentScreen = lazy(() => import("./shell/screens/ParentScreen").then((m) => ({ default: m.ParentScreen })));
@@ -71,6 +72,7 @@ function AnimatedRoutes() {
             <Route path="/patrol/:regionId" element={<PlayScreen patrol />} />
             <Route path="/shop" element={<ShopScreen />} />
             <Route path="/home" element={<HomeScreen />} />
+            <Route path="/home/:roomId" element={<RoomScreen />} />
             <Route path="/badges" element={<BadgesScreen />} />
           </Route>
           {import.meta.env.DEV && <Route path="/dev/gallery" element={<DevGallery />} />}

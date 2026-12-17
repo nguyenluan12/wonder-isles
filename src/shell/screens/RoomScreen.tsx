@@ -1,0 +1,367 @@
+import { AnimatePresence, motion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { Navigate, useParams } from "react-router";
+import {
+  fits,
+  HOME_ITEMS,
+  homeItem,
+  houseLevel,
+  inventory,
+  roomDef,
+  visibleLayout,
+  type CompanionAction,
+  type RoomDef,
+  type Spot,
+} from "../../core/home";
+import { playSfx } from "../../platform/sfx";
+import { useGame } from "../../state/GameProvider";
+import { Asset } from "../components/Asset";
+import { accessoryOf } from "../components/Companion";
+import { CompanionArt, type Mood } from "../components/CompanionArt";
+import { RoomScene } from "../components/home/RoomScene";
+import { Counter, TopBar } from "../components/TopBar";
+import { companionOf, useActive } from "../hooks";
+
+type Pick = { from: "store" | "shop"; id: string } | { from: "placed"; spot: string };
+type Pet = { x: number; y: number; mood: Mood; say: string | null; flip: boolean };
+
+const ACTION_MOOD: Record<CompanionAction, Mood> = {
+  sit: "idle",
+  sleep: "sleep",
+  eat: "cheer",
+  play: "dance",
+  read: "think",
+  watch: "wow",
+  smell: "cheer",
+};
+
+export function RoomScreen() {
+  const { roomId = "" } = useParams();
+  const { profile } = useActive();
+  const room = roomDef(roomId);
+  if (!room || room.level > houseLevel(profile.ledger)) return <Navigate to="/home" replace />;
+  return <Room room={room} />;
+}
+
+function Room({ room }: { room: RoomDef }) {
+  const { t } = useTranslation();
+  const { profile, progress } = useActive();
+  const place = useGame((s) => s.placeHomeItem);
+  const move = useGame((s) => s.moveHomeItem);
+  const store = useGame((s) => s.storeHomeItem);
+  const setGoal = useGame((s) => s.setHomeGoal);
+
+  const [editing, setEditing] = useState(false);
+  const [tab, setTab] = useState<"store" | "shop">("store");
+  const [pick, setPick] = useState<Pick | null>(null);
+  const [trial, setTrial] = useState<{ spot: string; id: string } | null>(null);
+  const [goalSaved, setGoalSaved] = useState(false);
+
+  const layout = visibleLayout(profile.home, profile.ledger, room.id);
+  const stock = inventory(profile.ledger, profile.home).filter((i) => i.item.rooms.includes(room.id));
+  const shop = HOME_ITEMS.filter((i) => i.rooms.includes(room.id)).sort((a, b) => a.price - b.price);
+  const { pet, goTo } = usePet(room, layout, !editing);
+  const companion = companionOf(profile, progress);
+
+  const pickedItem = pick && pick.from !== "placed" ? homeItem(pick.id) : pick ? homeItem(layout[pick.spot] ?? "") : undefined;
+  const spotValid = (spot: Spot) => {
+    if (!pick) return false;
+    if (pick.from === "placed") {
+      const kind = room.spots.find((s) => s.id === pick.spot)?.kind;
+      return spot.id !== pick.spot && spot.kind === kind;
+    }
+    const it = homeItem(pick.id);
+    return !!it && fits(it, room.id, spot);
+  };
+
+  const resetPick = () => {
+    setPick(null);
+    setTrial(null);
+  };
+
+  const onSpot = async (spot: Spot) => {
+    const here = layout[spot.id];
+    if (pick && spotValid(spot)) {
+      if (pick.from === "store") {
+        await place(room.id, spot.id, pick.id);
+        playSfx("tap");
+        goTo(spot, pick.id);
+        resetPick();
+      } else if (pick.from === "shop") {
+        setTrial({ spot: spot.id, id: pick.id });
+        setGoalSaved(false);
+      } else if (pick.from === "placed") {
+        await move(room.id, pick.spot, spot.id);
+        playSfx("tap");
+        resetPick();
+      }
+      return;
+    }
+    if (here) {
+      setTrial(null);
+      setPick(pick?.from === "placed" && pick.spot === spot.id ? null : { from: "placed", spot: spot.id });
+    } else resetPick();
+  };
+
+  const buy = async () => {
+    if (!trial) return;
+    const err = await place(room.id, trial.spot, trial.id, true);
+    if (err) return;
+    playSfx("coin");
+    const spot = room.spots.find((s) => s.id === trial.spot)!;
+    goTo(spot, trial.id, "wow");
+    resetPick();
+  };
+
+  const trialItem = trial ? homeItem(trial.id) : undefined;
+  const missing = trialItem ? Math.max(0, trialItem.price - profile.shells) : 0;
+  const hint = !editing
+    ? null
+    : pick?.from === "placed"
+      ? t("home.pickedPlaced")
+      : pickedItem
+        ? t("home.pickSpot", { name: pickedItem.name })
+        : null;
+
+  return (
+    <main className={`screen room-screen room-${room.id} ${editing ? "is-editing" : ""}`}>
+      <TopBar back="/home" title={room.name}>
+        <Counter icon="shell" value={profile.shells} label={t("common.shells")} />
+      </TopBar>
+
+      <div className="room-frame">
+        <RoomScene
+          room={room}
+          layout={layout}
+          onItem={editing ? undefined : (spot, id) => goTo(spot, id)}
+          renderSpot={(spot, id) => (
+            <>
+              {trial?.spot === spot.id && trialItem && (
+                <span className={`room-item item-trial ${trialItem.big ? "item-big" : ""}`}>
+                  <Asset k={trialItem.asset} size="xl" decorative />
+                </span>
+              )}
+              {editing && (
+                <button
+                  type="button"
+                  className="spot-target"
+                  data-valid={spotValid(spot) || undefined}
+                  data-picked={(pick?.from === "placed" && pick.spot === spot.id) || undefined}
+                  aria-label={
+                    id
+                      ? t("home.spotWith", { name: homeItem(id)?.name, n: room.spots.indexOf(spot) + 1 })
+                      : t("home.spot", { n: room.spots.indexOf(spot) + 1 })
+                  }
+                  onClick={() => void onSpot(spot)}
+                />
+              )}
+            </>
+          )}
+        >
+          <div className="room-pet" style={{ left: `${pet.x}%`, top: `${pet.y}%` }} data-flip={pet.flip || undefined}>
+            <AnimatePresence>
+              {pet.say && (
+                <motion.span key={pet.say} className="pet-say" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
+                  {pet.say}
+                </motion.span>
+              )}
+            </AnimatePresence>
+            <CompanionArt species={companion.species} stage={companion.stage} mood={pet.mood} accessory={accessoryOf(companion.accessoryAsset)} />
+          </div>
+        </RoomScene>
+        <button
+          type="button"
+          className={`btn ${editing ? "btn-primary" : ""} room-edit`}
+          aria-pressed={editing}
+          onClick={() => {
+            setEditing(!editing);
+            resetPick();
+          }}
+        >
+          <Asset k={editing ? "ui-check" : "ui-paint"} size="sm" decorative /> {editing ? t("home.done") : t("home.decorate")}
+        </button>
+      </div>
+
+      {editing && (
+        <section className="deco-panel">
+          <p className="deco-hint" role="status">
+            {hint}
+          </p>
+
+          {pick?.from === "placed" && (
+            <button
+              type="button"
+              className="btn deco-store"
+              onClick={() => {
+                void store(room.id, pick.spot);
+                playSfx("tap");
+                resetPick();
+              }}
+            >
+              <Asset k="ui-box" size="sm" decorative /> {t("home.storeIt")}
+            </button>
+          )}
+
+          {trial && trialItem && (
+            <div className="trial-bar" role="group" aria-label={trialItem.name}>
+              <button type="button" className="btn btn-primary" disabled={missing > 0} onClick={() => void buy()}>
+                {t("home.buyFor", { name: trialItem.name, price: trialItem.price })}
+              </button>
+              {missing > 0 && (
+                <>
+                  <span className="trial-missing">{t("home.missing", { count: missing })}</span>
+                  <button
+                    type="button"
+                    className="btn"
+                    disabled={goalSaved}
+                    onClick={() => {
+                      void setGoal(trialItem.id);
+                      setGoalSaved(true);
+                      playSfx("ting");
+                    }}
+                  >
+                    <Asset k="ui-piggy" size="sm" decorative /> {goalSaved ? t("home.goalSet") : t("home.saveFor")}
+                  </button>
+                </>
+              )}
+              <button type="button" className="btn" onClick={resetPick}>
+                {t("home.cancel")}
+              </button>
+            </div>
+          )}
+
+          <div className="deco-tabs" role="tablist">
+            {(["store", "shop"] as const).map((k) => (
+              <button
+                key={k}
+                type="button"
+                role="tab"
+                aria-selected={tab === k}
+                className="deco-tab"
+                onClick={() => {
+                  setTab(k);
+                  resetPick();
+                }}
+              >
+                <Asset k={k === "store" ? "ui-box" : "ui-shop"} size="sm" decorative /> {k === "store" ? t("home.tabStore") : t("home.tabShop")}
+              </button>
+            ))}
+          </div>
+
+          <div className="deco-tray" role="tabpanel">
+            {tab === "store" && stock.length === 0 && <p className="deco-empty">{t("home.storeEmpty")}</p>}
+            {tab === "store" &&
+              stock.map(({ item, free }) => (
+                <TrayItem
+                  key={item.id}
+                  asset={item.asset}
+                  label={`${item.name}, ${t("home.owned", { count: free })}`}
+                  badge={`×${free}`}
+                  selected={pick?.from === "store" && pick.id === item.id}
+                  onClick={() => {
+                    setTrial(null);
+                    setPick({ from: "store", id: item.id });
+                  }}
+                />
+              ))}
+            {tab === "shop" &&
+              shop.map((item) => (
+                <TrayItem
+                  key={item.id}
+                  asset={item.asset}
+                  label={`${item.name}, ${t("home.price", { price: item.price })}`}
+                  badge={`🐚 ${item.price}`}
+                  dim={item.price > profile.shells}
+                  goal={profile.home.goal === item.id}
+                  selected={pick?.from === "shop" && pick.id === item.id}
+                  onClick={() => {
+                    setTrial(null);
+                    setPick({ from: "shop", id: item.id });
+                  }}
+                />
+              ))}
+          </div>
+        </section>
+      )}
+    </main>
+  );
+}
+
+function TrayItem(props: { asset: string; label: string; badge: string; selected: boolean; dim?: boolean; goal?: boolean; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      className="tray-item"
+      aria-label={props.label}
+      aria-pressed={props.selected}
+      data-dim={props.dim || undefined}
+      onClick={() => {
+        playSfx("tap");
+        props.onClick();
+      }}
+    >
+      <Asset k={props.asset} size="lg" decorative />
+      <span className="tray-badge">{props.badge}</span>
+      {props.goal && (
+        <span className="tray-goal" aria-hidden>
+          <Asset k="ui-piggy" size="sm" decorative />
+        </span>
+      )}
+    </button>
+  );
+}
+
+/** Thú đi lại trong phòng: thỉnh thoảng tự tới dùng một món; chạm món thì tới ngay. */
+function usePet(room: RoomDef, layout: Record<string, string>, wander: boolean) {
+  const { t } = useTranslation();
+  const floorY = room.id === "garden" ? 74 : 86;
+  const [pet, setPet] = useState<Pet>({ x: 50, y: floorY, mood: "wave", say: null, flip: false });
+  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const layoutRef = useRef(layout);
+  layoutRef.current = layout;
+
+  const clear = () => {
+    timers.current.forEach(clearTimeout);
+    timers.current = [];
+  };
+
+  const goTo = (spot: Spot, itemId: string, arrive?: Mood) => {
+    const it = homeItem(itemId);
+    clear();
+    const side = spot.x < 50 ? 1 : -1;
+    const x = spot.kind === "wall" ? spot.x : spot.x + side * (it?.big ? 16 : 11);
+    const y = spot.kind === "wall" ? floorY : Math.min(96, spot.y + 2);
+    setPet((p) => ({ x, y, mood: "idle", say: null, flip: x < p.x }));
+    const mood: Mood = arrive ?? (it?.action ? ACTION_MOOD[it.action] : "wave");
+    const say = it?.action ? t(`home.act.${it.action}`) : null;
+    timers.current.push(
+      setTimeout(() => setPet((p) => ({ ...p, mood, say, flip: side < 0 })), 900),
+      setTimeout(() => setPet((p) => ({ ...p, say: null })), 3600),
+    );
+  };
+
+  useEffect(() => {
+    if (!wander) return;
+    const tick = () => {
+      const entries = Object.entries(layoutRef.current).filter(([, id]) => homeItem(id)?.action);
+      if (entries.length && Math.random() < 0.75) {
+        const [spotId, id] = entries[Math.floor(Math.random() * entries.length)];
+        const spot = room.spots.find((s) => s.id === spotId);
+        if (spot) goTo(spot, id);
+      } else {
+        clear();
+        const x = 15 + Math.random() * 70;
+        setPet((p) => ({ x, y: floorY, mood: Math.random() < 0.5 ? "idle" : "wave", say: null, flip: x < p.x }));
+      }
+    };
+    const id = setInterval(tick, 7000);
+    return () => {
+      clearInterval(id);
+      clear();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [wander, room.id]);
+
+  return { pet, goTo };
+}

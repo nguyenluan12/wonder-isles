@@ -1,3 +1,4 @@
+import { placedTotal } from "../core/home";
 import { useEffect } from "react";
 import { findRegion, getSubjects } from "../content/registry";
 import type { Region, SpeechLang, SubjectModule, Tier } from "../content/types";
@@ -31,7 +32,7 @@ export function badgeInputOf(profile: Profile, progress: ProfileProgress): Badge
     regions: getSubjects().flatMap((s) => regionsForTier(s, profile.tier)),
     nodes: progress.nodes,
     fog: progress.regions,
-    homeItems: profile.home.placed.length,
+    homeItems: placedTotal(profile.home),
     companionStage: companionStage(totalStars(progress.nodes)),
   };
 }

@@ -20,6 +20,11 @@ const ACCESSORY_SLOT: Record<string, Slot> = {
   "acc-scarf": "neck",
 };
 
+/** Phụ kiện đang đeo → tham số `accessory` của CompanionArt. */
+export function accessoryOf(asset: string | null | undefined): { asset: string; slot: Slot } | null {
+  return asset ? { asset, slot: ACCESSORY_SLOT[asset] ?? "head" } : null;
+}
+
 type Props = {
   species: CompanionSpecies;
   stage: CompanionStage;
@@ -43,7 +48,7 @@ export function Companion({ species, stage, accessoryAsset, message, sleeping, m
     timers.current = [setTimeout(() => setPoke("cheer"), 380), setTimeout(() => setPoke(null), 1500)];
   };
   const effective: Mood = sleeping ? "sleep" : (poke ?? mood);
-  const accessory = accessoryAsset ? { asset: accessoryAsset, slot: ACCESSORY_SLOT[accessoryAsset] ?? "head" } : null;
+  const accessory = accessoryOf(accessoryAsset);
   return (
     <div className={`companion companion-${size}`}>
       <div className="companion-body" role="img" aria-label={SPECIES_NAMES[species]} data-stage={stage} onPointerDown={onPoke}>

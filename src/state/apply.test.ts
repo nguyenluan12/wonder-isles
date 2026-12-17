@@ -29,7 +29,7 @@ const profile: Profile = {
   accessories: [],
   equippedAccessory: null,
   shells: 3,
-  home: { placed: [] },
+  home: { rooms: {}, goal: null, seenIntro: false },
   createdAt: 0,
   ledger: { earned: { start: { amount: 3, reason: "test", at: 0 } }, spent: {} },
 };

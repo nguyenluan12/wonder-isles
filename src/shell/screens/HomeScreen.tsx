@@ -1,30 +1,54 @@
+import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { assetDef } from "../../assets/theme";
-import { HOME_ITEMS, HOME_SLOTS } from "../../core/home";
+import { useNavigate } from "react-router";
+import {
+  houseLevel,
+  levelDef,
+  ROOMS,
+  unlockedRooms,
+  upgradeStatus,
+  visibleLayout,
+  WELCOME_GIFT,
+  homeItem,
+  type HouseLevelDef,
+} from "../../core/home";
+import { totalStars } from "../../core/progression";
+import { playSfx } from "../../platform/sfx";
 import { useGame } from "../../state/GameProvider";
 import { Asset } from "../components/Asset";
 import { Companion } from "../components/Companion";
+import { GoalCard } from "../components/home/GoalCard";
+import { RoomScene } from "../components/home/RoomScene";
 import { Counter, TopBar } from "../components/TopBar";
-import { companionOf, useActive } from "../hooks";
+import { companionOf, useActive, useAutoSpeak } from "../hooks";
 
 export function HomeScreen() {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const { profile, progress } = useActive();
-  const buy = useGame((s) => s.buyHomeItem);
-  const move = useGame((s) => s.moveHomeItem);
-  const [selected, setSelected] = useState<number | null>(null);
+  const upgrade = useGame((s) => s.upgradeHouse);
+  const finishIntro = useGame((s) => s.finishHomeIntro);
+  const [built, setBuilt] = useState<HouseLevelDef | null>(null);
 
-  const bySlot = new Map(profile.home.placed.map((p) => [p.slot, HOME_ITEMS.find((i) => i.id === p.item)]));
-  const full = profile.home.placed.length >= HOME_SLOTS;
+  const level = houseLevel(profile.ledger);
+  const house = levelDef(level);
+  const status = upgradeStatus(level, {
+    stars: totalStars(progress.nodes),
+    regions: Object.keys(progress.regions).length,
+    shells: profile.shells,
+  });
+  const indoor = ROOMS.filter((r) => r.id !== "garden");
+  const garden = ROOMS.find((r) => r.id === "garden")!;
+  const companion = companionOf(profile, progress);
 
-  const tapSlot = (slot: number) => {
-    if (selected === null) {
-      if (bySlot.get(slot)) setSelected(slot);
-      return;
+  const build = async () => {
+    if (!status) return;
+    const next = status.next;
+    if (await upgrade()) {
+      playSfx("star");
+      setBuilt(next);
     }
-    if (selected !== slot) void move(selected, slot);
-    setSelected(null);
   };
 
   return (
@@ -33,44 +57,163 @@ export function HomeScreen() {
         <Counter icon="shell" value={profile.shells} label={t("common.shells")} />
       </TopBar>
 
-      <Companion {...companionOf(profile, progress)} message={t("home.tip")} />
-
-      <div className="yard" role="grid">
-        {Array.from({ length: HOME_SLOTS }, (_, slot) => {
-          const item = bySlot.get(slot);
-          return (
-            <button
-              type="button"
-              key={slot}
-              className={`yard-slot ${selected === slot ? "yard-selected" : ""}`}
-              aria-label={item ? t("home.slotWith", { n: slot + 1, name: item.name }) : t("home.emptySlot", { n: slot + 1 })}
-              onClick={() => tapSlot(slot)}
-            >
-              {item && <Asset k={item.asset} size="xl" />}
-            </button>
-          );
-        })}
-      </div>
-
-      <h2>{t("home.shopTitle")}</h2>
-      <div className="shop-grid">
-        {HOME_ITEMS.map((item) => (
-          <div key={item.id} className="shop-item">
-            <Asset k={item.asset} size="xl" />
-            <span className="shop-name">{item.name}</span>
-            <button
-              type="button"
-              className="btn btn-primary"
-              disabled={full || profile.shells < item.price}
-              title={full ? t("home.full") : undefined}
-              aria-label={`${t("home.buy", { price: item.price })} ${assetDef(item.asset).label}`}
-              onClick={() => void buy(item.id)}
-            >
-              {t("home.buy", { price: item.price })}
-            </button>
+      <section className="home-island" aria-label={t("home.island")}>
+        <div className={`dollhouse lv-${level}`}>
+          <div className="dh-roof">
+            <Asset k={house.asset} size="lg" decorative />
+            <span className="dh-name">{house.name}</span>
           </div>
-        ))}
+          <div className="dh-rooms">
+            {indoor.map((room) => {
+              const open = room.level <= level;
+              const layout = visibleLayout(profile.home, profile.ledger, room.id);
+              return open ? (
+                <button
+                  key={room.id}
+                  type="button"
+                  className="dh-room"
+                  aria-label={`${t("home.enter", { room: room.name })} · ${t("home.items", { count: Object.keys(layout).length })}`}
+                  onClick={() => navigate(`/home/${room.id}`)}
+                >
+                  <RoomScene room={room} layout={layout} mini />
+                  <span className="dh-label">{room.name}</span>
+                </button>
+              ) : (
+                <div key={room.id} className="dh-room dh-locked" aria-label={`${room.name} · ${t("home.lockedRoom", { house: levelDef(room.level).name })}`}>
+                  <Asset k="ui-lock" size="lg" decorative />
+                  <span className="dh-label">{room.name}</span>
+                  <span className="dh-need">{t("home.lockedRoom", { house: levelDef(room.level).name })}</span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+        <button
+          type="button"
+          className="dh-garden"
+          aria-label={`${t("home.enter", { room: garden.name })} · ${t("home.items", { count: Object.keys(visibleLayout(profile.home, profile.ledger, "garden")).length })}`}
+          onClick={() => navigate("/home/garden")}
+        >
+          <RoomScene room={garden} layout={visibleLayout(profile.home, profile.ledger, "garden")} mini />
+          <span className="dh-label">{garden.name}</span>
+        </button>
+        <div className="home-companion">
+          <Companion {...companion} mood="wave" size="sm" message={t("home.tip")} />
+        </div>
+      </section>
+
+      <div className="home-panels">
+        <section className="planner" aria-label={t("home.plannerTitle")}>
+          <h2>
+            <Asset k="ui-hammer" size="sm" decorative /> {t("home.plannerTitle")}
+          </h2>
+          {status ? (
+            <>
+              <p className="planner-next">
+                <Asset k={status.next.asset} size="xl" decorative />
+                <strong>{t("home.plannerNext", { name: status.next.name })}</strong>
+              </p>
+              <Need icon="star" label={t("home.needStars")} have={totalStars(progress.nodes)} need={status.next.stars} />
+              {status.next.regions > 0 && (
+                <Need icon="lighthouse" label={t("home.needRegions")} have={Object.keys(progress.regions).length} need={status.next.regions} />
+              )}
+              <Need icon="shell" label={t("home.needShells")} have={profile.shells} need={status.next.price} />
+              <button type="button" className="btn btn-primary planner-build" disabled={!status.ready} onClick={() => void build()}>
+                {t("home.build", { name: status.next.name })}
+              </button>
+              {!(status.starsOk && status.regionsOk) && <p className="planner-hint">{t("home.buildHint")}</p>}
+            </>
+          ) : (
+            <p className="planner-next">{t("home.plannerMax")}</p>
+          )}
+        </section>
+        <GoalCard />
       </div>
+
+      {!profile.home.seenIntro && <HomeIntro onDone={() => void finishIntro()} />}
+      <AnimatePresence>{built && <BuildCelebration level={built} onClose={() => setBuilt(null)} />}</AnimatePresence>
     </main>
+  );
+}
+
+function Need({ icon, label, have, need }: { icon: string; label: string; have: number; need: number }) {
+  const pct = Math.min(100, Math.round((have / Math.max(need, 1)) * 100));
+  const ok = have >= need;
+  return (
+    <div className={`need ${ok ? "need-ok" : ""}`} role="group" aria-label={`${label}: ${Math.min(have, need)}/${need}`}>
+      <Asset k={icon} size="sm" decorative />
+      <span className="need-label">{label}</span>
+      <span className="need-bar" aria-hidden>
+        <span style={{ width: `${pct}%` }} />
+      </span>
+      <span className="need-num" aria-hidden>
+        {Math.min(have, need)}/{need}
+      </span>
+    </div>
+  );
+}
+
+function HomeIntro({ onDone }: { onDone: () => void }) {
+  const { t } = useTranslation();
+  const { profile, progress } = useActive();
+  const [step, setStep] = useState(0);
+  const lines = [t("home.intro1"), t("home.intro2"), t("home.intro3")];
+  useAutoSpeak(lines[step], "vi-VN", step);
+  const last = step === lines.length - 1;
+  return (
+    <div className="overlay home-intro" role="dialog" aria-modal="true" aria-label={t("home.introTitle")}>
+      <motion.div className="intro-card" initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}>
+        <Companion {...companionOf(profile, progress)} mood={last ? "cheer" : step === 0 ? "wow" : "talk"} message={lines[step]} />
+        {last && (
+          <motion.div className="intro-gift" initial={{ scale: 0, rotate: -20 }} animate={{ scale: 1, rotate: 0 }}>
+            <Asset k={homeItem(WELCOME_GIFT)!.asset} size="xxl" />
+          </motion.div>
+        )}
+        <button
+          type="button"
+          className="btn btn-primary"
+          onClick={() => {
+            playSfx("tap");
+            if (last) onDone();
+            else setStep(step + 1);
+          }}
+        >
+          {last ? t("home.getGift") : t("home.next")}
+        </button>
+      </motion.div>
+    </div>
+  );
+}
+
+function BuildCelebration({ level, onClose }: { level: HouseLevelDef; onClose: () => void }) {
+  const { t } = useTranslation();
+  const rooms = unlockedRooms(level.level)
+    .filter((r) => r.level === level.level)
+    .map((r) => r.name)
+    .join(", ");
+  return (
+    <motion.div className="overlay build-celebration" role="dialog" aria-modal="true" aria-label={t("home.built", { name: level.name })} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+      <div className="build-card">
+        <div className="build-stage" aria-hidden>
+          <motion.span className="build-dust" initial={{ scale: 0.4, opacity: 1 }} animate={{ scale: 2.2, opacity: 0 }} transition={{ duration: 1.2 }} />
+          <motion.span
+            className="build-hammer"
+            initial={{ rotate: -40, opacity: 1 }}
+            animate={{ rotate: [-40, 20, -40, 20, -40], opacity: [1, 1, 1, 1, 0] }}
+            transition={{ duration: 1.2 }}
+          >
+            <Asset k="ui-hammer" size="xl" decorative />
+          </motion.span>
+          <motion.span initial={{ scale: 0, y: 30 }} animate={{ scale: 1, y: 0 }} transition={{ delay: 1.1, type: "spring", bounce: 0.55 }}>
+            <Asset k={level.asset} size="xxl" decorative />
+          </motion.span>
+        </div>
+        <h2>{t("home.built", { name: level.name })}</h2>
+        {rooms && <p>{t("home.unlocked", { rooms })}</p>}
+        <button type="button" className="btn btn-primary" onClick={onClose}>
+          {t("home.great")}
+        </button>
+      </div>
+    </motion.div>
   );
 }
