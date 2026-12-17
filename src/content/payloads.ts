@@ -1,0 +1,78 @@
+import { z } from "zod";
+import { SpeechLangSchema, VisualSchema } from "./schema";
+import type { MiniGameType } from "./types";
+
+const hasTextOrAsset = (c: { text?: string; asset?: string }) =>
+  c.text !== undefined || c.asset !== undefined;
+
+export const ChoiceSchema = z
+  .object({
+    id: z.string().min(1),
+    text: z.string().min(1).optional(),
+    asset: z.string().min(1).optional(),
+    /** Số lần lặp hình (vd. 5 chấm) — giúp trẻ chưa đọc số. */
+    count: z.number().int().min(1).max(20).optional(),
+    /** Gắn khi trẻ chọn phương án sai này. */
+    errorTag: z.string().min(1).optional(),
+  })
+  .refine(hasTextOrAsset, "choice needs text or asset");
+
+export const CardSchema = z
+  .object({
+    text: z.string().min(1).optional(),
+    asset: z.string().min(1).optional(),
+  })
+  .refine(hasTextOrAsset, "card needs text or asset");
+
+const answerIdMatches = (p: { choices: { id: string }[]; answerId: string }) =>
+  p.choices.some((c) => c.id === p.answerId);
+
+export const MultipleChoicePayloadSchema = z
+  .object({
+    visuals: z.array(VisualSchema).optional(),
+    choices: z.array(ChoiceSchema).min(2).max(6),
+    answerId: z.string().min(1),
+  })
+  .refine(answerIdMatches, "answerId must match a choice");
+
+export const NumberInputPayloadSchema = z.object({
+  visuals: z.array(VisualSchema).optional(),
+  expression: z.string().min(1).optional(),
+  answer: z.number().int(),
+  errorTags: z.array(z.object({ value: z.number().int(), tag: z.string().min(1) })).optional(),
+});
+
+export const DragMatchPayloadSchema = z.object({
+  pairs: z.array(z.object({ left: CardSchema, right: CardSchema })).min(2).max(6),
+});
+
+export const OrderSequencePayloadSchema = z.object({
+  /** Thứ tự đúng; giao diện tự xáo trộn. */
+  tokens: z.array(z.string().min(1)).min(2).max(8),
+  lang: SpeechLangSchema.optional(),
+});
+
+export const ListenChoosePayloadSchema = z
+  .object({
+    say: z.string().min(1),
+    lang: SpeechLangSchema,
+    choices: z.array(ChoiceSchema).min(2).max(6),
+    answerId: z.string().min(1),
+  })
+  .refine(answerIdMatches, "answerId must match a choice");
+
+export const FloatSinkPayloadSchema = z.object({
+  object: z.object({ asset: z.string().min(1), name: z.string().min(1) }),
+  floats: z.boolean(),
+  /** Gắn khi trẻ đoán sai, vd. "physics.heavy-always-sinks". */
+  misconceptionTag: z.string().min(1).optional(),
+});
+
+export const PAYLOAD_SCHEMAS: Record<MiniGameType, z.ZodType> = {
+  "multiple-choice": MultipleChoicePayloadSchema,
+  "number-input": NumberInputPayloadSchema,
+  "drag-match": DragMatchPayloadSchema,
+  "order-sequence": OrderSequencePayloadSchema,
+  "listen-choose": ListenChoosePayloadSchema,
+  "float-sink-lab": FloatSinkPayloadSchema,
+};

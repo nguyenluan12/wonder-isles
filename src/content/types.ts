@@ -1,0 +1,79 @@
+import type { z } from "zod";
+import type {
+  DifficultySchema,
+  IslandSchema,
+  ItemSchema,
+  LessonSchema,
+  LessonStepSchema,
+  MiniGameTypeSchema,
+  NodeDefSchema,
+  NodeKindSchema,
+  RegionSchema,
+  SkillSchema,
+  SpeechLangSchema,
+  TierSchema,
+  VisualSchema,
+} from "./schema";
+import type {
+  CardSchema,
+  ChoiceSchema,
+  DragMatchPayloadSchema,
+  FloatSinkPayloadSchema,
+  ListenChoosePayloadSchema,
+  MultipleChoicePayloadSchema,
+  NumberInputPayloadSchema,
+  OrderSequencePayloadSchema,
+} from "./payloads";
+
+export type Tier = z.infer<typeof TierSchema>;
+export const TIERS: readonly Tier[] = ["mam", "choi", "tan"];
+export type Difficulty = z.infer<typeof DifficultySchema>;
+export type SpeechLang = z.infer<typeof SpeechLangSchema>;
+export type MiniGameType = z.infer<typeof MiniGameTypeSchema>;
+export type Visual = z.infer<typeof VisualSchema>;
+export type Item = z.infer<typeof ItemSchema>;
+export type Skill = z.infer<typeof SkillSchema>;
+export type NodeKind = z.infer<typeof NodeKindSchema>;
+export type NodeDef = z.infer<typeof NodeDefSchema>;
+export type Region = z.infer<typeof RegionSchema>;
+export type IslandDef = z.infer<typeof IslandSchema>;
+export type LessonStep = z.infer<typeof LessonStepSchema>;
+export type Lesson = z.infer<typeof LessonSchema>;
+
+export type Choice = z.infer<typeof ChoiceSchema>;
+export type Card = z.infer<typeof CardSchema>;
+export type MultipleChoicePayload = z.infer<typeof MultipleChoicePayloadSchema>;
+export type NumberInputPayload = z.infer<typeof NumberInputPayloadSchema>;
+export type DragMatchPayload = z.infer<typeof DragMatchPayloadSchema>;
+export type OrderSequencePayload = z.infer<typeof OrderSequencePayloadSchema>;
+export type ListenChoosePayload = z.infer<typeof ListenChoosePayloadSchema>;
+export type FloatSinkPayload = z.infer<typeof FloatSinkPayloadSchema>;
+
+export type GenerateRequest = {
+  skillId: string;
+  tier: Tier;
+  difficulty: Difficulty;
+  count: number;
+  seed: number;
+};
+
+export type SubjectModule = {
+  id: string;
+  island: IslandDef;
+  regions: Region[];
+  skills: Skill[];
+  lessons: Lesson[];
+  /** Ngân hàng câu hỏi biên soạn sẵn. */
+  items?: Item[];
+  /** Bộ sinh câu hỏi theo tham số. */
+  generate?: (req: GenerateRequest) => Item[];
+};
+
+/** Yêu cầu một câu hỏi cho lượt chơi đang diễn ra. */
+export type ItemRequest = {
+  skillId: string;
+  difficulty: Difficulty;
+  excludeIds: ReadonlySet<string>;
+};
+
+export type ItemSource = (req: ItemRequest) => Item | null;
