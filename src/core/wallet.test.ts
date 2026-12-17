@@ -26,6 +26,13 @@ describe("wallet ledger", () => {
     expect(spend(earn(EMPTY_LEDGER, "e", 4, "x", 0), "b", "acc:no", 10, 1)).toEqual({ ok: false, error: "not-enough-shells" });
   });
 
+  it("keeps the larger amount when two devices recorded the same earning differently", () => {
+    const a: Ledger = { earned: { legacy: { amount: 100, reason: "legacy", at: 0 } }, spent: {} };
+    const b: Ledger = { earned: { legacy: { amount: 50, reason: "legacy", at: 0 } }, spent: {} };
+    expect(balance(mergeLedger(a, b))).toBe(100);
+    expect(balance(mergeLedger(b, a))).toBe(100);
+  });
+
   const ledgerArb: fc.Arbitrary<Ledger> = fc.record({
     earned: fc.dictionary(fc.constantFrom("a", "b", "c", "d"), fc.record({ amount: fc.integer({ min: 1, max: 20 }), reason: fc.constant("x"), at: fc.nat(9) })),
     spent: fc.dictionary(fc.constantFrom("p", "q"), fc.record({ item: fc.constantFrom("home:a", "acc:b"), price: fc.integer({ min: 0, max: 5 }), at: fc.nat(9) })),

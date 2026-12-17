@@ -40,16 +40,19 @@ function pick<T>(x: T, y: T): T {
   return JSON.stringify(x) >= JSON.stringify(y) ? x : y;
 }
 
-function union<T>(a: Record<string, T>, b: Record<string, T>): Record<string, T> {
+function union<T>(a: Record<string, T>, b: Record<string, T>, choose: (x: T, y: T) => T = pick): Record<string, T> {
   const out: Record<string, T> = {};
   for (const k of [...new Set([...Object.keys(a), ...Object.keys(b)])].sort()) {
-    out[k] = k in a && k in b ? pick(a[k], b[k]) : (a[k] ?? b[k]);
+    out[k] = k in a && k in b ? choose(a[k], b[k]) : (a[k] ?? b[k]);
   }
   return out;
 }
 
+/** Cùng id thu khác số (vd. "legacy" chuyển trên hai máy lệch nhau): lấy khoản lớn hơn — không làm bé mất vỏ. */
+const pickEarning = (x: Earning, y: Earning): Earning => (x.amount !== y.amount ? (x.amount > y.amount ? x : y) : pick(x, y));
+
 export function mergeLedger(a: Ledger, b: Ledger): Ledger {
-  return { earned: union(a.earned, b.earned), spent: union(a.spent, b.spent) };
+  return { earned: union(a.earned, b.earned, pickEarning), spent: union(a.spent, b.spent) };
 }
 
 /** Tổng thu theo nguồn (cho báo cáo phụ huynh). */
