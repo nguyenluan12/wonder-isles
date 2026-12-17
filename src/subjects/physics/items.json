@@ -6900,5 +6900,4232 @@
         }
       ]
     }
+  },
+  {
+    "id": "ph2.mam.101",
+    "skillId": "phys.magnets",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào bị nam châm hút? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật làm bằng sắt, thép thường bị nam châm hút.",
+      "Gỗ, nhựa, giấy, vải, đá, lông vũ không bị hút. Vàng cũng không!",
+      "Bị hút: kẹp giấy, con ốc sắt."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "hut",
+          "label": "Bị hút",
+          "asset": "magnet"
+        },
+        {
+          "id": "khong",
+          "label": "Không bị hút",
+          "asset": "no-magnet"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "paperclip"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "nail"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "feather"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph2.mam.102",
+    "skillId": "phys.magnets",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào bị nam châm hút? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật làm bằng sắt, thép thường bị nam châm hút.",
+      "Gỗ, nhựa, giấy, vải, đá, lông vũ không bị hút. Vàng cũng không!",
+      "Bị hút: mỏ neo."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "hut",
+          "label": "Bị hút",
+          "asset": "magnet"
+        },
+        {
+          "id": "khong",
+          "label": "Không bị hút",
+          "asset": "no-magnet"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "anchor"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "leaf"
+          },
+          "bin": "khong"
+        },
+        {
+          "card": {
+            "asset": "apple"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph2.mam.103",
+    "skillId": "phys.magnets",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào bị nam châm hút? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật làm bằng sắt, thép thường bị nam châm hút.",
+      "Gỗ, nhựa, giấy, vải, đá, lông vũ không bị hút. Vàng cũng không!",
+      "Bị hút: hộp sắt, kim băng."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "hut",
+          "label": "Bị hút",
+          "asset": "magnet"
+        },
+        {
+          "id": "khong",
+          "label": "Không bị hút",
+          "asset": "no-magnet"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "can"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "safety-pin"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "pencil"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph2.mam.104",
+    "skillId": "phys.magnets",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào bị nam châm hút? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật làm bằng sắt, thép thường bị nam châm hút.",
+      "Gỗ, nhựa, giấy, vải, đá, lông vũ không bị hút. Vàng cũng không!",
+      "Bị hút: đinh ghim, lưỡi kéo."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "hut",
+          "label": "Bị hút",
+          "asset": "magnet"
+        },
+        {
+          "id": "khong",
+          "label": "Không bị hút",
+          "asset": "no-magnet"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "pin"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "scissors"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "teddy"
+          },
+          "bin": "khong"
+        },
+        {
+          "card": {
+            "asset": "sock"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph2.mam.105",
+    "skillId": "phys.magnets",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào bị nam châm hút? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật làm bằng sắt, thép thường bị nam châm hút.",
+      "Gỗ, nhựa, giấy, vải, đá, lông vũ không bị hút. Vàng cũng không!",
+      "Bị hút: con ốc sắt, hộp sắt."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "hut",
+          "label": "Bị hút",
+          "asset": "magnet"
+        },
+        {
+          "id": "khong",
+          "label": "Không bị hút",
+          "asset": "no-magnet"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "nail"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "can"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "book"
+          },
+          "bin": "khong"
+        },
+        {
+          "card": {
+            "asset": "ball"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph2.mam.106",
+    "skillId": "phys.magnets",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào bị nam châm hút? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật làm bằng sắt, thép thường bị nam châm hút.",
+      "Gỗ, nhựa, giấy, vải, đá, lông vũ không bị hút. Vàng cũng không!",
+      "Bị hút: kẹp giấy."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "hut",
+          "label": "Bị hút",
+          "asset": "magnet"
+        },
+        {
+          "id": "khong",
+          "label": "Không bị hút",
+          "asset": "no-magnet"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "paperclip"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "stone"
+          },
+          "bin": "khong"
+        },
+        {
+          "card": {
+            "asset": "bottle"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph2.mam.107",
+    "skillId": "phys.magnets",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào bị nam châm hút? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật làm bằng sắt, thép thường bị nam châm hút.",
+      "Gỗ, nhựa, giấy, vải, đá, lông vũ không bị hút. Vàng cũng không!",
+      "Bị hút: mỏ neo, đinh ghim."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "hut",
+          "label": "Bị hút",
+          "asset": "magnet"
+        },
+        {
+          "id": "khong",
+          "label": "Không bị hút",
+          "asset": "no-magnet"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "anchor"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "pin"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "feather"
+          },
+          "bin": "khong"
+        },
+        {
+          "card": {
+            "asset": "sponge"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph2.mam.108",
+    "skillId": "phys.magnets",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào bị nam châm hút? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật làm bằng sắt, thép thường bị nam châm hút.",
+      "Gỗ, nhựa, giấy, vải, đá, lông vũ không bị hút. Vàng cũng không!",
+      "Bị hút: kim băng, con ốc sắt, hộp sắt."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "hut",
+          "label": "Bị hút",
+          "asset": "magnet"
+        },
+        {
+          "id": "khong",
+          "label": "Không bị hút",
+          "asset": "no-magnet"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "safety-pin"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "nail"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "can"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "leaf"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph2.mam.109",
+    "skillId": "phys.magnets",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Nam châm hút vật nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Tìm vật làm bằng sắt nhé!",
+      "Lá, quả, vải, giấy, nhựa không bị hút.",
+      "Con ốc sắt bị nam châm hút."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "magnet",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "apple",
+          "asset": "apple"
+        },
+        {
+          "id": "nail",
+          "asset": "nail"
+        },
+        {
+          "id": "feather",
+          "asset": "feather"
+        }
+      ],
+      "answerId": "nail"
+    }
+  },
+  {
+    "id": "ph2.mam.110",
+    "skillId": "phys.magnets",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Nam châm hút vật nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Tìm vật làm bằng sắt nhé!",
+      "Lá, quả, vải, giấy, nhựa không bị hút.",
+      "Kẹp giấy bị nam châm hút."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "magnet",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "teddy",
+          "asset": "teddy"
+        },
+        {
+          "id": "paperclip",
+          "asset": "paperclip"
+        },
+        {
+          "id": "leaf",
+          "asset": "leaf"
+        }
+      ],
+      "answerId": "paperclip"
+    }
+  },
+  {
+    "id": "ph2.mam.111",
+    "skillId": "phys.magnets",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Nam châm hút vật nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Tìm vật làm bằng sắt nhé!",
+      "Lá, quả, vải, giấy, nhựa không bị hút.",
+      "Hộp sắt bị nam châm hút."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "magnet",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "ball",
+          "asset": "ball"
+        },
+        {
+          "id": "book",
+          "asset": "book"
+        },
+        {
+          "id": "can",
+          "asset": "can"
+        }
+      ],
+      "answerId": "can"
+    }
+  },
+  {
+    "id": "ph2.mam.112",
+    "skillId": "phys.magnets",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Nam châm hút vật nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Tìm vật làm bằng sắt nhé!",
+      "Lá, quả, vải, giấy, nhựa không bị hút.",
+      "Mỏ neo bị nam châm hút."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "magnet",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "pencil",
+          "asset": "pencil"
+        },
+        {
+          "id": "anchor",
+          "asset": "anchor"
+        },
+        {
+          "id": "sock",
+          "asset": "sock"
+        }
+      ],
+      "answerId": "anchor"
+    }
+  },
+  {
+    "id": "ph2.mam.113",
+    "skillId": "phys.magnets",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Vật nào KHÔNG bị nam châm hút?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Tìm vật KHÔNG làm bằng sắt nhé!",
+      "Đồ sắt, thép thì bị hút. Vải, giấy, nhựa thì không.",
+      "Gấu bông không bị hút."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "magnet",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "paperclip",
+          "asset": "paperclip"
+        },
+        {
+          "id": "teddy",
+          "asset": "teddy"
+        },
+        {
+          "id": "nail",
+          "asset": "nail"
+        }
+      ],
+      "answerId": "teddy"
+    }
+  },
+  {
+    "id": "ph2.mam.114",
+    "skillId": "phys.magnets",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Vật nào KHÔNG bị nam châm hút?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Tìm vật KHÔNG làm bằng sắt nhé!",
+      "Đồ sắt, thép thì bị hút. Vải, giấy, nhựa thì không.",
+      "Chiếc lá không bị hút."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "magnet",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "pin",
+          "asset": "pin"
+        },
+        {
+          "id": "can",
+          "asset": "can"
+        },
+        {
+          "id": "leaf",
+          "asset": "leaf"
+        }
+      ],
+      "answerId": "leaf"
+    }
+  },
+  {
+    "id": "ph2.mam.115",
+    "skillId": "phys.magnets",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Vật nào KHÔNG bị nam châm hút?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Tìm vật KHÔNG làm bằng sắt nhé!",
+      "Đồ sắt, thép thì bị hút. Vải, giấy, nhựa thì không.",
+      "Quả bóng không bị hút."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "magnet",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "ball",
+          "asset": "ball"
+        },
+        {
+          "id": "safety-pin",
+          "asset": "safety-pin"
+        },
+        {
+          "id": "anchor",
+          "asset": "anchor"
+        }
+      ],
+      "answerId": "ball"
+    }
+  },
+  {
+    "id": "ph2.mam.116",
+    "skillId": "phys.magnets",
+    "tier": "mam",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Vật nào KHÔNG bị nam châm hút?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Tìm vật KHÔNG làm bằng sắt nhé!",
+      "Đồ sắt, thép thì bị hút. Vải, giấy, nhựa thì không.",
+      "Quyển sách không bị hút."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "magnet",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "nail",
+          "asset": "nail"
+        },
+        {
+          "id": "scissors",
+          "asset": "scissors"
+        },
+        {
+          "id": "book",
+          "asset": "book"
+        }
+      ],
+      "answerId": "book"
+    }
+  },
+  {
+    "id": "ph2.choi.117",
+    "skillId": "phys.magnets",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào bị nam châm hút? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật làm bằng sắt, thép thường bị nam châm hút.",
+      "Gỗ, nhựa, giấy, vải, đá, lông vũ không bị hút. Vàng cũng không!",
+      "Bị hút: kẹp giấy, mỏ neo."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "hut",
+          "label": "Bị hút",
+          "asset": "magnet"
+        },
+        {
+          "id": "khong",
+          "label": "Không bị hút",
+          "asset": "no-magnet"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "paperclip",
+            "text": "Kẹp giấy"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "anchor",
+            "text": "Mỏ neo"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "log",
+            "text": "Khúc gỗ"
+          },
+          "bin": "khong"
+        },
+        {
+          "card": {
+            "asset": "sock",
+            "text": "Chiếc tất"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph2.choi.118",
+    "skillId": "phys.magnets",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào bị nam châm hút? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật làm bằng sắt, thép thường bị nam châm hút.",
+      "Gỗ, nhựa, giấy, vải, đá, lông vũ không bị hút. Vàng cũng không!",
+      "Bị hút: con ốc sắt, kim băng."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "hut",
+          "label": "Bị hút",
+          "asset": "magnet"
+        },
+        {
+          "id": "khong",
+          "label": "Không bị hút",
+          "asset": "no-magnet"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "nail",
+            "text": "Con ốc sắt"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "safety-pin",
+            "text": "Kim băng"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "sponge",
+            "text": "Miếng bọt biển"
+          },
+          "bin": "khong"
+        },
+        {
+          "card": {
+            "asset": "pencil",
+            "text": "Bút chì"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph2.choi.119",
+    "skillId": "phys.magnets",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào bị nam châm hút? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật làm bằng sắt, thép thường bị nam châm hút.",
+      "Gỗ, nhựa, giấy, vải, đá, lông vũ không bị hút. Vàng cũng không!",
+      "Bị hút: hộp sắt, lưỡi kéo."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "hut",
+          "label": "Bị hút",
+          "asset": "magnet"
+        },
+        {
+          "id": "khong",
+          "label": "Không bị hút",
+          "asset": "no-magnet"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "can",
+            "text": "Hộp sắt"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "scissors",
+            "text": "Lưỡi kéo"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "feather",
+            "text": "Lông vũ"
+          },
+          "bin": "khong"
+        },
+        {
+          "card": {
+            "asset": "book",
+            "text": "Quyển sách"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph2.choi.120",
+    "skillId": "phys.magnets",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào bị nam châm hút? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật làm bằng sắt, thép thường bị nam châm hút.",
+      "Gỗ, nhựa, giấy, vải, đá, lông vũ không bị hút. Vàng cũng không!",
+      "Bị hút: đinh ghim, con ốc sắt."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "hut",
+          "label": "Bị hút",
+          "asset": "magnet"
+        },
+        {
+          "id": "khong",
+          "label": "Không bị hút",
+          "asset": "no-magnet"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "pin",
+            "text": "Đinh ghim"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "nail",
+            "text": "Con ốc sắt"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "stone",
+            "text": "Hòn đá"
+          },
+          "bin": "khong"
+        },
+        {
+          "card": {
+            "asset": "teddy",
+            "text": "Gấu bông"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph2.choi.121",
+    "skillId": "phys.magnets",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào bị nam châm hút? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật làm bằng sắt, thép thường bị nam châm hút.",
+      "Gỗ, nhựa, giấy, vải, đá, lông vũ không bị hút. Vàng cũng không!",
+      "Bị hút: mỏ neo, hộp sắt, kẹp giấy."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "hut",
+          "label": "Bị hút",
+          "asset": "magnet"
+        },
+        {
+          "id": "khong",
+          "label": "Không bị hút",
+          "asset": "no-magnet"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "anchor",
+            "text": "Mỏ neo"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "can",
+            "text": "Hộp sắt"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "paperclip",
+            "text": "Kẹp giấy"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "ball",
+            "text": "Quả bóng"
+          },
+          "bin": "khong"
+        },
+        {
+          "card": {
+            "asset": "leaf",
+            "text": "Chiếc lá"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph2.choi.122",
+    "skillId": "phys.magnets",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào bị nam châm hút? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật làm bằng sắt, thép thường bị nam châm hút.",
+      "Gỗ, nhựa, giấy, vải, đá, lông vũ không bị hút. Vàng cũng không!",
+      "Bị hút: lưỡi kéo, kim băng."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "hut",
+          "label": "Bị hút",
+          "asset": "magnet"
+        },
+        {
+          "id": "khong",
+          "label": "Không bị hút",
+          "asset": "no-magnet"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "scissors",
+            "text": "Lưỡi kéo"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "safety-pin",
+            "text": "Kim băng"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "ring",
+            "text": "Nhẫn vàng"
+          },
+          "bin": "khong",
+          "errorTag": "physics.all-metals-magnetic"
+        },
+        {
+          "card": {
+            "asset": "bottle",
+            "text": "Chai nhựa"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph2.choi.123",
+    "skillId": "phys.magnets",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Hai đầu của thanh nam châm gọi là gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Một đầu là cực Bắc, đầu kia là cực Nam.",
+      "Hai cực."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "magnet",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai1",
+          "text": "Hai mặt"
+        },
+        {
+          "id": "sai0",
+          "text": "Hai cạnh"
+        },
+        {
+          "id": "dung",
+          "text": "Hai cực"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph2.choi.124",
+    "skillId": "phys.magnets",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Chỗ nào của nam châm hút mạnh nhất?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Thử rắc kẹp giấy: chúng bám nhiều nhất ở hai đầu.",
+      "Ở hai đầu (hai cực)."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "magnet",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai0",
+          "text": "Ở chính giữa"
+        },
+        {
+          "id": "sai1",
+          "text": "Chỗ nào cũng như nhau"
+        },
+        {
+          "id": "dung",
+          "text": "Ở hai đầu (hai cực)"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph2.choi.125",
+    "skillId": "phys.magnets",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Nam châm hút kẹp giấy qua một tờ giấy mỏng được không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Lực hút của nam châm đi xuyên qua giấy mỏng, nước, vải mỏng.",
+      "Được, lực hút đi qua tờ giấy."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "paperclip",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai0",
+          "text": "Không, giấy chặn lực hút"
+        },
+        {
+          "id": "sai1",
+          "text": "Chỉ khi tờ giấy bị ướt"
+        },
+        {
+          "id": "dung",
+          "text": "Được, lực hút đi qua tờ giấy"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph2.choi.126",
+    "skillId": "phys.magnets",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Nam châm dán tủ lạnh dính được là vì sao?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Nam châm hút sắt và thép.",
+      "Vì cửa tủ lạnh có thép."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "magnet",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "dung",
+          "text": "Vì cửa tủ lạnh có thép"
+        },
+        {
+          "id": "sai0",
+          "text": "Vì nam châm có keo"
+        },
+        {
+          "id": "sai1",
+          "text": "Vì tủ lạnh rất lạnh"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph2.choi.127",
+    "skillId": "phys.magnets",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Nam châm có hút chiếc nhẫn vàng không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Không phải kim loại nào cũng bị hút. Chủ yếu là sắt, thép.",
+      "Không, vì vàng không bị nam châm hút."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "ring",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai0",
+          "text": "Có, vì nhẫn bằng kim loại",
+          "errorTag": "physics.all-metals-magnetic"
+        },
+        {
+          "id": "sai1",
+          "text": "Có, vì nhẫn rất nhỏ"
+        },
+        {
+          "id": "dung",
+          "text": "Không, vì vàng không bị nam châm hút"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph2.choi.128",
+    "skillId": "phys.magnets",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Chưa chạm vào, nam châm có kéo được kẹp giấy không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Nam châm hút được cả khi chưa chạm vào.",
+      "Được, nếu đưa đủ gần."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "paperclip",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai0",
+          "text": "Không bao giờ"
+        },
+        {
+          "id": "sai1",
+          "text": "Chỉ khi trời nắng"
+        },
+        {
+          "id": "dung",
+          "text": "Được, nếu đưa đủ gần"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph2.choi.129",
+    "skillId": "phys.magnets",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Hai thanh nam châm đặt gần nhau thì sao?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Còn tùy hai đầu nào quay vào nhau.",
+      "Có thể hút nhau hoặc đẩy nhau."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "magnet",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "dung",
+          "text": "Có thể hút nhau hoặc đẩy nhau"
+        },
+        {
+          "id": "sai1",
+          "text": "Không bao giờ đẩy nhau"
+        },
+        {
+          "id": "sai0",
+          "text": "Luôn luôn hút nhau"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph2.choi.130",
+    "skillId": "phys.magnets",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Nam châm có hút được đinh sắt nằm trong cốc nước không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Lực hút của nam châm đi qua được nước.",
+      "Có, lực hút đi qua nước."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "nail",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai0",
+          "text": "Không, nước chặn hết"
+        },
+        {
+          "id": "sai1",
+          "text": "Chỉ hút được khi nước nóng"
+        },
+        {
+          "id": "dung",
+          "text": "Có, lực hút đi qua nước"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph2.choi.131",
+    "skillId": "phys.magnets",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Đinh ghim rơi đầy trên thảm. Cách nhặt nhanh nhất là gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Đinh ghim làm bằng thép.",
+      "Dùng nam châm hút lên."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "pin",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "dung",
+          "text": "Dùng nam châm hút lên"
+        },
+        {
+          "id": "sai0",
+          "text": "Dùng chổi lông quét"
+        },
+        {
+          "id": "sai1",
+          "text": "Thổi thật mạnh"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph2.choi.132",
+    "skillId": "phys.magnets",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Đồ vật nào làm bằng sắt?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đồ sắt thì cứng và nặng.",
+      "Khúc gỗ và chiếc tất không phải sắt.",
+      "Con ốc sắt làm bằng sắt."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "log",
+          "asset": "log"
+        },
+        {
+          "id": "nail",
+          "asset": "nail"
+        },
+        {
+          "id": "sock",
+          "asset": "sock"
+        }
+      ],
+      "answerId": "nail"
+    }
+  },
+  {
+    "id": "ph2.tan.143",
+    "skillId": "phys.magnets",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào bị nam châm hút? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật làm bằng sắt, thép thường bị nam châm hút.",
+      "Gỗ, nhựa, giấy, vải, đá, lông vũ không bị hút. Vàng cũng không!",
+      "Bị hút: mỏ neo, đinh ghim, lưỡi kéo."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "hut",
+          "label": "Bị hút",
+          "asset": "magnet"
+        },
+        {
+          "id": "khong",
+          "label": "Không bị hút",
+          "asset": "no-magnet"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "anchor",
+            "text": "Mỏ neo"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "pin",
+            "text": "Đinh ghim"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "scissors",
+            "text": "Lưỡi kéo"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "ring",
+            "text": "Nhẫn vàng"
+          },
+          "bin": "khong",
+          "errorTag": "physics.all-metals-magnetic"
+        },
+        {
+          "card": {
+            "asset": "log",
+            "text": "Khúc gỗ"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph2.tan.144",
+    "skillId": "phys.magnets",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào bị nam châm hút? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật làm bằng sắt, thép thường bị nam châm hút.",
+      "Gỗ, nhựa, giấy, vải, đá, lông vũ không bị hút. Vàng cũng không!",
+      "Bị hút: con ốc sắt, hộp sắt."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "hut",
+          "label": "Bị hút",
+          "asset": "magnet"
+        },
+        {
+          "id": "khong",
+          "label": "Không bị hút",
+          "asset": "no-magnet"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "nail",
+            "text": "Con ốc sắt"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "can",
+            "text": "Hộp sắt"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "ring",
+            "text": "Nhẫn vàng"
+          },
+          "bin": "khong",
+          "errorTag": "physics.all-metals-magnetic"
+        },
+        {
+          "card": {
+            "asset": "stone",
+            "text": "Hòn đá"
+          },
+          "bin": "khong"
+        },
+        {
+          "card": {
+            "asset": "bottle",
+            "text": "Chai nhựa"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph2.tan.145",
+    "skillId": "phys.magnets",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào bị nam châm hút? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật làm bằng sắt, thép thường bị nam châm hút.",
+      "Gỗ, nhựa, giấy, vải, đá, lông vũ không bị hút. Vàng cũng không!",
+      "Bị hút: kim băng, kẹp giấy, hộp sắt."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "hut",
+          "label": "Bị hút",
+          "asset": "magnet"
+        },
+        {
+          "id": "khong",
+          "label": "Không bị hút",
+          "asset": "no-magnet"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "safety-pin",
+            "text": "Kim băng"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "paperclip",
+            "text": "Kẹp giấy"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "can",
+            "text": "Hộp sắt"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "ring",
+            "text": "Nhẫn vàng"
+          },
+          "bin": "khong",
+          "errorTag": "physics.all-metals-magnetic"
+        },
+        {
+          "card": {
+            "asset": "sponge",
+            "text": "Miếng bọt biển"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph2.tan.146",
+    "skillId": "phys.magnets",
+    "tier": "tan",
+    "difficulty": 5,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào bị nam châm hút? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật làm bằng sắt, thép thường bị nam châm hút.",
+      "Gỗ, nhựa, giấy, vải, đá, lông vũ không bị hút. Vàng cũng không!",
+      "Bị hút: lưỡi kéo, mỏ neo, con ốc sắt."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "hut",
+          "label": "Bị hút",
+          "asset": "magnet"
+        },
+        {
+          "id": "khong",
+          "label": "Không bị hút",
+          "asset": "no-magnet"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "scissors",
+            "text": "Lưỡi kéo"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "anchor",
+            "text": "Mỏ neo"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "nail",
+            "text": "Con ốc sắt"
+          },
+          "bin": "hut"
+        },
+        {
+          "card": {
+            "asset": "ring",
+            "text": "Nhẫn vàng"
+          },
+          "bin": "khong",
+          "errorTag": "physics.all-metals-magnetic"
+        },
+        {
+          "card": {
+            "asset": "feather",
+            "text": "Lông vũ"
+          },
+          "bin": "khong"
+        },
+        {
+          "card": {
+            "asset": "book",
+            "text": "Quyển sách"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph2.tan.147",
+    "skillId": "phys.magnets",
+    "tier": "tan",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Đặt cực Bắc của nam châm này gần cực Bắc của nam châm kia. Chúng sẽ thế nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Hai cực cùng tên thì đẩy nhau.",
+      "Đẩy nhau."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "magnet",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai0",
+          "text": "Hút nhau"
+        },
+        {
+          "id": "sai1",
+          "text": "Dính chặt vào nhau"
+        },
+        {
+          "id": "dung",
+          "text": "Đẩy nhau"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph2.tan.148",
+    "skillId": "phys.magnets",
+    "tier": "tan",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Hai cực Nam đặt gần nhau thì sao?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Cùng tên thì đẩy, khác tên thì hút.",
+      "Đẩy nhau."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "magnet",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai1",
+          "text": "Không có gì xảy ra"
+        },
+        {
+          "id": "dung",
+          "text": "Đẩy nhau"
+        },
+        {
+          "id": "sai0",
+          "text": "Hút nhau"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph2.tan.149",
+    "skillId": "phys.magnets",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Kim la bàn là một nam châm nhỏ. Nó luôn chỉ về đâu?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "La bàn giúp người đi biển tìm hướng.",
+      "Hướng Bắc – Nam."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "compass",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai0",
+          "text": "Về phía Mặt Trời"
+        },
+        {
+          "id": "dung",
+          "text": "Hướng Bắc – Nam"
+        },
+        {
+          "id": "sai1",
+          "text": "Về phía em đang đứng"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph2.tan.150",
+    "skillId": "phys.magnets",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Vì sao kim la bàn chỉ hướng Bắc – Nam?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Trái Đất cũng có cực Bắc và cực Nam từ.",
+      "Vì Trái Đất giống một thanh nam châm khổng lồ."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "compass",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai0",
+          "text": "Vì gió thổi kim quay"
+        },
+        {
+          "id": "dung",
+          "text": "Vì Trái Đất giống một thanh nam châm khổng lồ"
+        },
+        {
+          "id": "sai1",
+          "text": "Vì một đầu kim nặng hơn"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph2.tan.151",
+    "skillId": "phys.magnets",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Đưa nam châm ra xa kẹp giấy dần dần, lực hút thế nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Càng gần thì hút càng mạnh.",
+      "Yếu đi."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "paperclip",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai0",
+          "text": "Mạnh lên"
+        },
+        {
+          "id": "dung",
+          "text": "Yếu đi"
+        },
+        {
+          "id": "sai1",
+          "text": "Không thay đổi"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph2.tan.152",
+    "skillId": "phys.magnets",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Vật nào sau đây KHÔNG bị nam châm hút?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Nhôm, đồng, vàng là kim loại nhưng không bị hút.",
+      "Lon nhôm."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "magnet",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "dung",
+          "text": "Lon nhôm"
+        },
+        {
+          "id": "sai1",
+          "text": "Kẹp giấy bằng thép"
+        },
+        {
+          "id": "sai0",
+          "text": "Đinh sắt"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph2.tan.153",
+    "skillId": "phys.magnets",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Bẻ đôi một thanh nam châm, em được gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Mỗi mẩu nam châm luôn có đủ cực Bắc và cực Nam.",
+      "Hai nam châm nhỏ, mỗi cái đều có hai cực."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "magnet",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "dung",
+          "text": "Hai nam châm nhỏ, mỗi cái đều có hai cực"
+        },
+        {
+          "id": "sai1",
+          "text": "Hai mẩu sắt không còn hút được"
+        },
+        {
+          "id": "sai0",
+          "text": "Một cực Bắc riêng và một cực Nam riêng"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph2.tan.154",
+    "skillId": "phys.magnets",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Một đầu nam châm ĐẨY cực Bắc của nam châm khác. Đầu đó là cực gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Chỉ hai cực cùng tên mới đẩy nhau.",
+      "Cực Bắc."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "magnet",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "dung",
+          "text": "Cực Bắc"
+        },
+        {
+          "id": "sai0",
+          "text": "Cực Nam"
+        },
+        {
+          "id": "sai1",
+          "text": "Không biết được"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph2.tan.155",
+    "skillId": "phys.magnets",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Làm sao tách đinh sắt lẫn trong đống cát?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Cát không bị hút, đinh sắt thì bị hút.",
+      "Dùng nam châm hút đinh ra."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "nail",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "dung",
+          "text": "Dùng nam châm hút đinh ra"
+        },
+        {
+          "id": "sai1",
+          "text": "Thổi thật mạnh"
+        },
+        {
+          "id": "sai0",
+          "text": "Đổ nước vào cát"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph2.tan.156",
+    "skillId": "phys.magnets",
+    "tier": "tan",
+    "difficulty": 5,
+    "minigame": "multiple-choice",
+    "prompt": "Làm sao biết một thanh kim loại có phải nam châm không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Nam châm thật thì hút được đồ sắt.",
+      "Đưa lại gần kẹp giấy xem có hút không."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "paperclip",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai0",
+          "text": "Nhìn xem nó có màu đỏ không"
+        },
+        {
+          "id": "sai1",
+          "text": "Cân xem nó nặng hay nhẹ"
+        },
+        {
+          "id": "dung",
+          "text": "Đưa lại gần kẹp giấy xem có hút không"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph2.tan.157",
+    "skillId": "phys.magnets",
+    "tier": "tan",
+    "difficulty": 5,
+    "minigame": "multiple-choice",
+    "prompt": "Ở bãi phế liệu, người ta dùng nam châm điện rất to để làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Nam châm hút được đồ sắt dù rất nặng.",
+      "Nhấc những đồ sắt nặng."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "magnet",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai0",
+          "text": "Làm nóng đồ cũ"
+        },
+        {
+          "id": "dung",
+          "text": "Nhấc những đồ sắt nặng"
+        },
+        {
+          "id": "sai1",
+          "text": "Chiếu sáng bãi"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph2.tan.158",
+    "skillId": "phys.magnets",
+    "tier": "tan",
+    "difficulty": 5,
+    "minigame": "multiple-choice",
+    "prompt": "Vì sao không nên để nam châm mạnh gần la bàn?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Kim la bàn cũng là nam châm nên bị hút hoặc đẩy.",
+      "Vì nam châm làm kim la bàn chỉ sai hướng."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "compass",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai1",
+          "text": "Vì nam châm sẽ hết hút"
+        },
+        {
+          "id": "sai0",
+          "text": "Vì la bàn sẽ bị vỡ"
+        },
+        {
+          "id": "dung",
+          "text": "Vì nam châm làm kim la bàn chỉ sai hướng"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph3.mam.101",
+    "skillId": "phys.light",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào tự phát ra ánh sáng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật tự phát sáng thì sáng cả trong phòng tối.",
+      "Mặt Trăng và cái gương chỉ hắt lại ánh sáng, không tự phát sáng.",
+      "Tự phát sáng: cây nến."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "sang",
+          "label": "Tự phát sáng",
+          "asset": "bulb"
+        },
+        {
+          "id": "khong",
+          "label": "Không tự phát sáng",
+          "asset": "moon"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "candle"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "book"
+          },
+          "bin": "khong"
+        },
+        {
+          "card": {
+            "asset": "apple"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph3.mam.102",
+    "skillId": "phys.light",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào tự phát ra ánh sáng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật tự phát sáng thì sáng cả trong phòng tối.",
+      "Mặt Trăng và cái gương chỉ hắt lại ánh sáng, không tự phát sáng.",
+      "Tự phát sáng: đống lửa, mặt trời."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "sang",
+          "label": "Tự phát sáng",
+          "asset": "bulb"
+        },
+        {
+          "id": "khong",
+          "label": "Không tự phát sáng",
+          "asset": "moon"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "fire"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "sun"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "ball"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph3.mam.103",
+    "skillId": "phys.light",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào tự phát ra ánh sáng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật tự phát sáng thì sáng cả trong phòng tối.",
+      "Mặt Trăng và cái gương chỉ hắt lại ánh sáng, không tự phát sáng.",
+      "Tự phát sáng: ngôi sao."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "sang",
+          "label": "Tự phát sáng",
+          "asset": "bulb"
+        },
+        {
+          "id": "khong",
+          "label": "Không tự phát sáng",
+          "asset": "moon"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "star"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "stone"
+          },
+          "bin": "khong"
+        },
+        {
+          "card": {
+            "asset": "leaf"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph3.mam.104",
+    "skillId": "phys.light",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào tự phát ra ánh sáng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật tự phát sáng thì sáng cả trong phòng tối.",
+      "Mặt Trăng và cái gương chỉ hắt lại ánh sáng, không tự phát sáng.",
+      "Tự phát sáng: đèn pin, cây nến."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "sang",
+          "label": "Tự phát sáng",
+          "asset": "bulb"
+        },
+        {
+          "id": "khong",
+          "label": "Không tự phát sáng",
+          "asset": "moon"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "flashlight"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "candle"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "moon"
+          },
+          "bin": "khong",
+          "errorTag": "physics.moon-glows"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph3.mam.105",
+    "skillId": "phys.light",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào tự phát ra ánh sáng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật tự phát sáng thì sáng cả trong phòng tối.",
+      "Mặt Trăng và cái gương chỉ hắt lại ánh sáng, không tự phát sáng.",
+      "Tự phát sáng: mặt trời."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "sang",
+          "label": "Tự phát sáng",
+          "asset": "bulb"
+        },
+        {
+          "id": "khong",
+          "label": "Không tự phát sáng",
+          "asset": "moon"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "sun"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "mirror"
+          },
+          "bin": "khong"
+        },
+        {
+          "card": {
+            "asset": "teddy"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph3.mam.106",
+    "skillId": "phys.light",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào tự phát ra ánh sáng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật tự phát sáng thì sáng cả trong phòng tối.",
+      "Mặt Trăng và cái gương chỉ hắt lại ánh sáng, không tự phát sáng.",
+      "Tự phát sáng: đống lửa, đèn pin."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "sang",
+          "label": "Tự phát sáng",
+          "asset": "bulb"
+        },
+        {
+          "id": "khong",
+          "label": "Không tự phát sáng",
+          "asset": "moon"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "fire"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "flashlight"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "moon"
+          },
+          "bin": "khong",
+          "errorTag": "physics.moon-glows"
+        },
+        {
+          "card": {
+            "asset": "book"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph3.mam.107",
+    "skillId": "phys.light",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào tự phát ra ánh sáng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật tự phát sáng thì sáng cả trong phòng tối.",
+      "Mặt Trăng và cái gương chỉ hắt lại ánh sáng, không tự phát sáng.",
+      "Tự phát sáng: ngôi sao, cây nến."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "sang",
+          "label": "Tự phát sáng",
+          "asset": "bulb"
+        },
+        {
+          "id": "khong",
+          "label": "Không tự phát sáng",
+          "asset": "moon"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "star"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "candle"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "apple"
+          },
+          "bin": "khong"
+        },
+        {
+          "card": {
+            "asset": "mirror"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph3.mam.108",
+    "skillId": "phys.light",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào tự phát ra ánh sáng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật tự phát sáng thì sáng cả trong phòng tối.",
+      "Mặt Trăng và cái gương chỉ hắt lại ánh sáng, không tự phát sáng.",
+      "Tự phát sáng: mặt trời, đống lửa, đèn pin."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "sang",
+          "label": "Tự phát sáng",
+          "asset": "bulb"
+        },
+        {
+          "id": "khong",
+          "label": "Không tự phát sáng",
+          "asset": "moon"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "sun"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "fire"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "flashlight"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "moon"
+          },
+          "bin": "khong",
+          "errorTag": "physics.moon-glows"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph3.mam.109",
+    "skillId": "phys.light",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Vật nào phát ra ánh sáng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhìn kỹ từng hình nhé!",
+      "Nghĩ xem vật nào làm được việc đó.",
+      "Ngọn nến đang cháy thì sáng."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "candle",
+          "asset": "candle"
+        },
+        {
+          "id": "book",
+          "asset": "book"
+        },
+        {
+          "id": "ball",
+          "asset": "ball"
+        }
+      ],
+      "answerId": "candle"
+    }
+  },
+  {
+    "id": "ph3.mam.110",
+    "skillId": "phys.light",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Ban ngày, cái gì chiếu sáng khắp nơi?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhìn kỹ từng hình nhé!",
+      "Nghĩ xem vật nào làm được việc đó.",
+      "Đó là Mặt Trời."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "sun",
+          "asset": "sun"
+        },
+        {
+          "id": "star",
+          "asset": "star"
+        },
+        {
+          "id": "moon",
+          "asset": "moon"
+        }
+      ],
+      "answerId": "sun"
+    }
+  },
+  {
+    "id": "ph3.mam.111",
+    "skillId": "phys.light",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Trời tối, em cần gì để đọc sách?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhìn kỹ từng hình nhé!",
+      "Nghĩ xem vật nào làm được việc đó.",
+      "Đó là bóng đèn."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "teddy",
+          "asset": "teddy"
+        },
+        {
+          "id": "bulb",
+          "asset": "bulb"
+        },
+        {
+          "id": "apple",
+          "asset": "apple"
+        }
+      ],
+      "answerId": "bulb"
+    }
+  },
+  {
+    "id": "ph3.mam.112",
+    "skillId": "phys.light",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Vật nào giúp em soi thấy khuôn mặt mình?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhìn kỹ từng hình nhé!",
+      "Nghĩ xem vật nào làm được việc đó.",
+      "Đó là cái gương."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "log",
+          "asset": "log"
+        },
+        {
+          "id": "stone",
+          "asset": "stone"
+        },
+        {
+          "id": "mirror",
+          "asset": "mirror"
+        }
+      ],
+      "answerId": "mirror"
+    }
+  },
+  {
+    "id": "ph3.mam.113",
+    "skillId": "phys.light",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Đi cắm trại buổi tối, em mang theo gì để soi đường?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhìn kỹ từng hình nhé!",
+      "Nghĩ xem vật nào làm được việc đó.",
+      "Đó là đèn pin."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "leaf",
+          "asset": "leaf"
+        },
+        {
+          "id": "ball",
+          "asset": "ball"
+        },
+        {
+          "id": "flashlight",
+          "asset": "flashlight"
+        }
+      ],
+      "answerId": "flashlight"
+    }
+  },
+  {
+    "id": "ph3.mam.114",
+    "skillId": "phys.light",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Không được nhìn thẳng vào vật nào vì sẽ hại mắt?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhìn kỹ từng hình nhé!",
+      "Nghĩ xem vật nào làm được việc đó.",
+      "Ánh nắng Mặt Trời rất mạnh."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "apple",
+          "asset": "apple"
+        },
+        {
+          "id": "book",
+          "asset": "book"
+        },
+        {
+          "id": "sun",
+          "asset": "sun"
+        }
+      ],
+      "answerId": "sun"
+    }
+  },
+  {
+    "id": "ph3.mam.115",
+    "skillId": "phys.light",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Che nắng cho mắt khi đi chơi, em đeo gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhìn kỹ từng hình nhé!",
+      "Nghĩ xem vật nào làm được việc đó.",
+      "Đó là kính râm."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "sock",
+          "asset": "sock"
+        },
+        {
+          "id": "sunglasses",
+          "asset": "sunglasses"
+        },
+        {
+          "id": "ring",
+          "asset": "ring"
+        }
+      ],
+      "answerId": "sunglasses"
+    }
+  },
+  {
+    "id": "ph3.mam.116",
+    "skillId": "phys.light",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Vật nào chắn ánh sáng tạo ra cái bóng to nhất?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhìn kỹ từng hình nhé!",
+      "Nghĩ xem vật nào làm được việc đó.",
+      "Vật càng to thì bóng càng to."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "feather",
+          "asset": "feather"
+        },
+        {
+          "id": "teddy",
+          "asset": "teddy"
+        },
+        {
+          "id": "paperclip",
+          "asset": "paperclip"
+        }
+      ],
+      "answerId": "teddy"
+    }
+  },
+  {
+    "id": "ph3.choi.117",
+    "skillId": "phys.light",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào cho ánh sáng đi qua, vật nào chắn ánh sáng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Thử nghĩ: nhìn xuyên qua vật này được không?",
+      "Kính và nước trong cho ánh sáng đi qua; gỗ, đá, sách thì chắn lại.",
+      "Cho ánh sáng đi qua: tấm kính cửa sổ, mắt kính."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "qua",
+          "label": "Cho ánh sáng đi qua",
+          "asset": "window"
+        },
+        {
+          "id": "chan",
+          "label": "Chắn ánh sáng",
+          "asset": "door"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "window",
+            "text": "Tấm kính cửa sổ"
+          },
+          "bin": "qua"
+        },
+        {
+          "card": {
+            "asset": "glasses",
+            "text": "Mắt kính"
+          },
+          "bin": "qua"
+        },
+        {
+          "card": {
+            "asset": "log",
+            "text": "Khúc gỗ"
+          },
+          "bin": "chan"
+        },
+        {
+          "card": {
+            "asset": "book",
+            "text": "Quyển sách"
+          },
+          "bin": "chan"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph3.choi.118",
+    "skillId": "phys.light",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào cho ánh sáng đi qua, vật nào chắn ánh sáng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Thử nghĩ: nhìn xuyên qua vật này được không?",
+      "Kính và nước trong cho ánh sáng đi qua; gỗ, đá, sách thì chắn lại.",
+      "Cho ánh sáng đi qua: nước trong."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "qua",
+          "label": "Cho ánh sáng đi qua",
+          "asset": "window"
+        },
+        {
+          "id": "chan",
+          "label": "Chắn ánh sáng",
+          "asset": "door"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "water-drop",
+            "text": "Nước trong"
+          },
+          "bin": "qua"
+        },
+        {
+          "card": {
+            "asset": "stone",
+            "text": "Hòn đá"
+          },
+          "bin": "chan"
+        },
+        {
+          "card": {
+            "asset": "door",
+            "text": "Cánh cửa gỗ"
+          },
+          "bin": "chan"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph3.choi.119",
+    "skillId": "phys.light",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào cho ánh sáng đi qua, vật nào chắn ánh sáng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Thử nghĩ: nhìn xuyên qua vật này được không?",
+      "Kính và nước trong cho ánh sáng đi qua; gỗ, đá, sách thì chắn lại.",
+      "Cho ánh sáng đi qua: mắt kính, nước trong."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "qua",
+          "label": "Cho ánh sáng đi qua",
+          "asset": "window"
+        },
+        {
+          "id": "chan",
+          "label": "Chắn ánh sáng",
+          "asset": "door"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "glasses",
+            "text": "Mắt kính"
+          },
+          "bin": "qua"
+        },
+        {
+          "card": {
+            "asset": "water-drop",
+            "text": "Nước trong"
+          },
+          "bin": "qua"
+        },
+        {
+          "card": {
+            "asset": "teddy",
+            "text": "Gấu bông"
+          },
+          "bin": "chan"
+        },
+        {
+          "card": {
+            "asset": "ball",
+            "text": "Quả bóng"
+          },
+          "bin": "chan"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph3.choi.120",
+    "skillId": "phys.light",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào cho ánh sáng đi qua, vật nào chắn ánh sáng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Thử nghĩ: nhìn xuyên qua vật này được không?",
+      "Kính và nước trong cho ánh sáng đi qua; gỗ, đá, sách thì chắn lại.",
+      "Cho ánh sáng đi qua: tấm kính cửa sổ."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "qua",
+          "label": "Cho ánh sáng đi qua",
+          "asset": "window"
+        },
+        {
+          "id": "chan",
+          "label": "Chắn ánh sáng",
+          "asset": "door"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "window",
+            "text": "Tấm kính cửa sổ"
+          },
+          "bin": "qua"
+        },
+        {
+          "card": {
+            "asset": "log",
+            "text": "Khúc gỗ"
+          },
+          "bin": "chan"
+        },
+        {
+          "card": {
+            "asset": "sock",
+            "text": "Chiếc tất"
+          },
+          "bin": "chan"
+        },
+        {
+          "card": {
+            "asset": "book",
+            "text": "Quyển sách"
+          },
+          "bin": "chan"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph3.choi.121",
+    "skillId": "phys.light",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào tự phát ra ánh sáng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật tự phát sáng thì sáng cả trong phòng tối.",
+      "Mặt Trăng và cái gương chỉ hắt lại ánh sáng, không tự phát sáng.",
+      "Tự phát sáng: bóng đèn đang bật, cây nến."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "sang",
+          "label": "Tự phát sáng",
+          "asset": "bulb"
+        },
+        {
+          "id": "khong",
+          "label": "Không tự phát sáng",
+          "asset": "moon"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "bulb",
+            "text": "Bóng đèn đang bật"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "candle",
+            "text": "Cây nến"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "moon",
+            "text": "Mặt Trăng"
+          },
+          "bin": "khong",
+          "errorTag": "physics.moon-glows"
+        },
+        {
+          "card": {
+            "asset": "mirror",
+            "text": "Cái gương"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph3.choi.122",
+    "skillId": "phys.light",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào tự phát ra ánh sáng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật tự phát sáng thì sáng cả trong phòng tối.",
+      "Mặt Trăng và cái gương chỉ hắt lại ánh sáng, không tự phát sáng.",
+      "Tự phát sáng: mặt trời, ngôi sao, đống lửa."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "sang",
+          "label": "Tự phát sáng",
+          "asset": "bulb"
+        },
+        {
+          "id": "khong",
+          "label": "Không tự phát sáng",
+          "asset": "moon"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "sun",
+            "text": "Mặt Trời"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "star",
+            "text": "Ngôi sao"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "fire",
+            "text": "Đống lửa"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "moon",
+            "text": "Mặt Trăng"
+          },
+          "bin": "khong",
+          "errorTag": "physics.moon-glows"
+        },
+        {
+          "card": {
+            "asset": "book",
+            "text": "Quyển sách"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph3.choi.123",
+    "skillId": "phys.light",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Ban đêm Mặt Trăng sáng là vì sao?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Mặt Trăng giống một tấm gương khổng lồ.",
+      "Vì Mặt Trăng hắt lại ánh sáng Mặt Trời."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "moon",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "dung",
+          "text": "Vì Mặt Trăng hắt lại ánh sáng Mặt Trời"
+        },
+        {
+          "id": "sai0",
+          "text": "Vì Mặt Trăng tự phát sáng",
+          "errorTag": "physics.moon-glows"
+        },
+        {
+          "id": "sai1",
+          "text": "Vì Mặt Trăng có bóng đèn"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph3.choi.124",
+    "skillId": "phys.light",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Cái gương làm gì với ánh sáng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Chiếu đèn pin vào gương, ánh sáng dội ra chỗ khác.",
+      "Hắt ánh sáng trở lại."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "mirror",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "dung",
+          "text": "Hắt ánh sáng trở lại"
+        },
+        {
+          "id": "sai1",
+          "text": "Tự tạo ra ánh sáng"
+        },
+        {
+          "id": "sai0",
+          "text": "Nuốt mất ánh sáng"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph3.choi.125",
+    "skillId": "phys.light",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Cái bóng có hình dạng thế nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Bóng con thỏ thì có hai cái tai dài.",
+      "Giống hình của vật chắn ánh sáng."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "flashlight",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "dung",
+          "text": "Giống hình của vật chắn ánh sáng"
+        },
+        {
+          "id": "sai0",
+          "text": "Lúc nào cũng hình tròn"
+        },
+        {
+          "id": "sai1",
+          "text": "Lúc nào cũng hình vuông"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph3.choi.126",
+    "skillId": "phys.light",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Trong phòng tối om, không có chút ánh sáng nào, em có nhìn thấy quả bóng không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Mắt cần ánh sáng mới nhìn thấy được.",
+      "Không, vì không có ánh sáng."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "eye",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "dung",
+          "text": "Không, vì không có ánh sáng"
+        },
+        {
+          "id": "sai0",
+          "text": "Có, nếu mở mắt thật to"
+        },
+        {
+          "id": "sai1",
+          "text": "Có, vì quả bóng màu đỏ"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph3.choi.127",
+    "skillId": "phys.light",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Cầu vồng thường xuất hiện khi nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Ánh nắng chiếu qua những giọt mưa.",
+      "Khi vừa có nắng vừa có mưa nhỏ."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "rainbow",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai0",
+          "text": "Khi trời tối"
+        },
+        {
+          "id": "sai1",
+          "text": "Khi có gió to"
+        },
+        {
+          "id": "dung",
+          "text": "Khi vừa có nắng vừa có mưa nhỏ"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph3.choi.128",
+    "skillId": "phys.light",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Đeo kính râm để làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Kính râm chắn bớt ánh sáng.",
+      "Để bớt ánh nắng chói vào mắt."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "sunglasses",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "dung",
+          "text": "Để bớt ánh nắng chói vào mắt"
+        },
+        {
+          "id": "sai1",
+          "text": "Để mắt phát sáng"
+        },
+        {
+          "id": "sai0",
+          "text": "Để nhìn được trong bóng tối"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph3.choi.129",
+    "skillId": "phys.light",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Đưa bàn tay lại GẦN đèn pin hơn, bóng tay trên tường thế nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Tay càng gần đèn thì che càng nhiều ánh sáng.",
+      "To hơn."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "flashlight",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai0",
+          "text": "Nhỏ hơn"
+        },
+        {
+          "id": "dung",
+          "text": "To hơn"
+        },
+        {
+          "id": "sai1",
+          "text": "Biến mất"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph3.choi.130",
+    "skillId": "phys.light",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Ánh sáng đi theo đường nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Tia nắng qua khe cửa là những vệt thẳng.",
+      "Đường thẳng."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "sun",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai1",
+          "text": "Đường zíc zắc"
+        },
+        {
+          "id": "sai0",
+          "text": "Đường cong"
+        },
+        {
+          "id": "dung",
+          "text": "Đường thẳng"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph3.choi.131",
+    "skillId": "phys.light",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Vì sao ta có cái bóng khi đứng ngoài nắng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Bóng là chỗ ánh sáng bị chắn lại.",
+      "Vì cơ thể ta chắn ánh nắng."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "sun",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "dung",
+          "text": "Vì cơ thể ta chắn ánh nắng"
+        },
+        {
+          "id": "sai0",
+          "text": "Vì Mặt Trời vẽ ra bóng"
+        },
+        {
+          "id": "sai1",
+          "text": "Vì mặt đất tối màu"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph3.choi.132",
+    "skillId": "phys.light",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Muốn trồng cây trong nhà, nên đặt chậu cây ở đâu?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Cây xanh cần ánh sáng để lớn lên.",
+      "Gần cửa sổ có ánh nắng."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "plant",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "dung",
+          "text": "Gần cửa sổ có ánh nắng"
+        },
+        {
+          "id": "sai1",
+          "text": "Dưới gầm giường"
+        },
+        {
+          "id": "sai0",
+          "text": "Trong tủ quần áo đóng kín"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph3.tan.143",
+    "skillId": "phys.light",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào cho ánh sáng đi qua, vật nào chắn ánh sáng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Thử nghĩ: nhìn xuyên qua vật này được không?",
+      "Kính và nước trong cho ánh sáng đi qua; gỗ, đá, sách thì chắn lại.",
+      "Cho ánh sáng đi qua: mắt kính, tấm kính cửa sổ, nước trong."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "qua",
+          "label": "Cho ánh sáng đi qua",
+          "asset": "window"
+        },
+        {
+          "id": "chan",
+          "label": "Chắn ánh sáng",
+          "asset": "door"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "glasses",
+            "text": "Mắt kính"
+          },
+          "bin": "qua"
+        },
+        {
+          "card": {
+            "asset": "window",
+            "text": "Tấm kính cửa sổ"
+          },
+          "bin": "qua"
+        },
+        {
+          "card": {
+            "asset": "water-drop",
+            "text": "Nước trong"
+          },
+          "bin": "qua"
+        },
+        {
+          "card": {
+            "asset": "log",
+            "text": "Khúc gỗ"
+          },
+          "bin": "chan"
+        },
+        {
+          "card": {
+            "asset": "door",
+            "text": "Cánh cửa gỗ"
+          },
+          "bin": "chan"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph3.tan.144",
+    "skillId": "phys.light",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào cho ánh sáng đi qua, vật nào chắn ánh sáng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Thử nghĩ: nhìn xuyên qua vật này được không?",
+      "Kính và nước trong cho ánh sáng đi qua; gỗ, đá, sách thì chắn lại.",
+      "Cho ánh sáng đi qua: nước trong, mắt kính."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "qua",
+          "label": "Cho ánh sáng đi qua",
+          "asset": "window"
+        },
+        {
+          "id": "chan",
+          "label": "Chắn ánh sáng",
+          "asset": "door"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "water-drop",
+            "text": "Nước trong"
+          },
+          "bin": "qua"
+        },
+        {
+          "card": {
+            "asset": "glasses",
+            "text": "Mắt kính"
+          },
+          "bin": "qua"
+        },
+        {
+          "card": {
+            "asset": "stone",
+            "text": "Hòn đá"
+          },
+          "bin": "chan"
+        },
+        {
+          "card": {
+            "asset": "book",
+            "text": "Quyển sách"
+          },
+          "bin": "chan"
+        },
+        {
+          "card": {
+            "asset": "teddy",
+            "text": "Gấu bông"
+          },
+          "bin": "chan"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph3.tan.145",
+    "skillId": "phys.light",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào tự phát ra ánh sáng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật tự phát sáng thì sáng cả trong phòng tối.",
+      "Mặt Trăng và cái gương chỉ hắt lại ánh sáng, không tự phát sáng.",
+      "Tự phát sáng: mặt trời, ngôi sao, bóng đèn đang bật."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "sang",
+          "label": "Tự phát sáng",
+          "asset": "bulb"
+        },
+        {
+          "id": "khong",
+          "label": "Không tự phát sáng",
+          "asset": "moon"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "sun",
+            "text": "Mặt Trời"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "star",
+            "text": "Ngôi sao"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "bulb",
+            "text": "Bóng đèn đang bật"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "moon",
+            "text": "Mặt Trăng"
+          },
+          "bin": "khong",
+          "errorTag": "physics.moon-glows"
+        },
+        {
+          "card": {
+            "asset": "mirror",
+            "text": "Cái gương"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph3.tan.146",
+    "skillId": "phys.light",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào tự phát ra ánh sáng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật tự phát sáng thì sáng cả trong phòng tối.",
+      "Mặt Trăng và cái gương chỉ hắt lại ánh sáng, không tự phát sáng.",
+      "Tự phát sáng: đống lửa, cây nến, đèn pin."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "sang",
+          "label": "Tự phát sáng",
+          "asset": "bulb"
+        },
+        {
+          "id": "khong",
+          "label": "Không tự phát sáng",
+          "asset": "moon"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "fire",
+            "text": "Đống lửa"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "candle",
+            "text": "Cây nến"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "flashlight",
+            "text": "Đèn pin"
+          },
+          "bin": "sang"
+        },
+        {
+          "card": {
+            "asset": "moon",
+            "text": "Mặt Trăng"
+          },
+          "bin": "khong",
+          "errorTag": "physics.moon-glows"
+        },
+        {
+          "card": {
+            "asset": "mirror",
+            "text": "Cái gương"
+          },
+          "bin": "khong"
+        },
+        {
+          "card": {
+            "asset": "glasses",
+            "text": "Mắt kính"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph3.tan.147",
+    "skillId": "phys.light",
+    "tier": "tan",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Buổi trưa, khi Mặt Trời ở trên đỉnh đầu, bóng của em thế nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Mặt Trời càng cao thì bóng càng ngắn.",
+      "Ngắn nhất trong ngày."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "sun",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "dung",
+          "text": "Ngắn nhất trong ngày"
+        },
+        {
+          "id": "sai0",
+          "text": "Dài nhất trong ngày"
+        },
+        {
+          "id": "sai1",
+          "text": "Lúc nào cũng dài như nhau"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph3.tan.148",
+    "skillId": "phys.light",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Buổi sáng, Mặt Trời mọc ở phía Đông. Bóng cây đổ về phía nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Bóng luôn đổ về phía ngược với nguồn sáng.",
+      "Phía Tây."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "sun",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai1",
+          "text": "Ngay dưới gốc cây"
+        },
+        {
+          "id": "sai0",
+          "text": "Phía Đông"
+        },
+        {
+          "id": "dung",
+          "text": "Phía Tây"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph3.tan.149",
+    "skillId": "phys.light",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Vì sao không được nhìn thẳng vào Mặt Trời?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Ánh nắng mạnh có thể làm tổn thương mắt.",
+      "Vì ánh sáng quá mạnh, làm hại mắt."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "sun",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai1",
+          "text": "Vì sẽ bị lạnh"
+        },
+        {
+          "id": "dung",
+          "text": "Vì ánh sáng quá mạnh, làm hại mắt"
+        },
+        {
+          "id": "sai0",
+          "text": "Vì Mặt Trời ở rất xa"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph3.tan.150",
+    "skillId": "phys.light",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Vì sao ta thấy tia chớp trước rồi mới nghe tiếng sấm?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Tia chớp và tiếng sấm xảy ra cùng lúc.",
+      "Vì ánh sáng đi nhanh hơn âm thanh."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "lightning",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai0",
+          "text": "Vì tai nghe chậm hơn mắt"
+        },
+        {
+          "id": "dung",
+          "text": "Vì ánh sáng đi nhanh hơn âm thanh"
+        },
+        {
+          "id": "sai1",
+          "text": "Vì sấm xảy ra sau tia chớp"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph3.tan.151",
+    "skillId": "phys.light",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Cây bút chì cắm trong cốc nước trông như bị gãy. Vì sao?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Lấy bút ra, bút vẫn thẳng.",
+      "Vì ánh sáng đổi hướng khi đi từ nước ra không khí."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "pencil",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai1",
+          "text": "Vì nước làm bút mềm ra"
+        },
+        {
+          "id": "dung",
+          "text": "Vì ánh sáng đổi hướng khi đi từ nước ra không khí"
+        },
+        {
+          "id": "sai0",
+          "text": "Vì bút chì bị cong thật"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph3.tan.152",
+    "skillId": "phys.light",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Tấm kính mờ ở phòng tắm thì thế nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Kính mờ vẫn sáng nhưng nhìn không rõ.",
+      "Cho một phần ánh sáng đi qua nhưng không nhìn rõ."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "window",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai1",
+          "text": "Cho ánh sáng qua và nhìn rõ hết"
+        },
+        {
+          "id": "sai0",
+          "text": "Chắn hết ánh sáng"
+        },
+        {
+          "id": "dung",
+          "text": "Cho một phần ánh sáng đi qua nhưng không nhìn rõ"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph3.tan.153",
+    "skillId": "phys.light",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Vì sao mặc áo đen đứng ngoài nắng thấy nóng hơn áo trắng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Màu trắng hắt lại nhiều ánh sáng.",
+      "Vì màu đen hấp thụ nhiều ánh sáng hơn."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "sun",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai0",
+          "text": "Vì áo đen dày hơn"
+        },
+        {
+          "id": "sai1",
+          "text": "Vì áo trắng tự làm mát"
+        },
+        {
+          "id": "dung",
+          "text": "Vì màu đen hấp thụ nhiều ánh sáng hơn"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph3.tan.154",
+    "skillId": "phys.light",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Ánh sáng trắng của Mặt Trời gồm những màu nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Cầu vồng là ánh nắng tách ra thành nhiều màu.",
+      "Nhiều màu như cầu vồng."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "rainbow",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "dung",
+          "text": "Nhiều màu như cầu vồng"
+        },
+        {
+          "id": "sai1",
+          "text": "Chỉ có màu trắng"
+        },
+        {
+          "id": "sai0",
+          "text": "Chỉ có màu vàng"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph3.tan.155",
+    "skillId": "phys.light",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Kính lúp giúp ta làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Nhà khoa học dùng kính lúp xem con kiến.",
+      "Nhìn vật nhỏ thấy to hơn."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "magnifier",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai1",
+          "text": "Tự tạo ra ánh sáng"
+        },
+        {
+          "id": "dung",
+          "text": "Nhìn vật nhỏ thấy to hơn"
+        },
+        {
+          "id": "sai0",
+          "text": "Nhìn xuyên qua tường"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph3.tan.156",
+    "skillId": "phys.light",
+    "tier": "tan",
+    "difficulty": 5,
+    "minigame": "multiple-choice",
+    "prompt": "Gương chiếu hậu trên xe máy giúp người lái làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Gương hắt ánh sáng từ phía sau tới mắt người lái.",
+      "Nhìn thấy phía sau lưng."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "mirror",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai1",
+          "text": "Chắn gió bụi"
+        },
+        {
+          "id": "sai0",
+          "text": "Soi đường ban đêm"
+        },
+        {
+          "id": "dung",
+          "text": "Nhìn thấy phía sau lưng"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph3.tan.157",
+    "skillId": "phys.light",
+    "tier": "tan",
+    "difficulty": 5,
+    "minigame": "multiple-choice",
+    "prompt": "Cây xanh cần ánh sáng Mặt Trời để làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Lá cây dùng ánh nắng để làm thức ăn.",
+      "Để tự làm ra thức ăn và lớn lên."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "plant",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "dung",
+          "text": "Để tự làm ra thức ăn và lớn lên"
+        },
+        {
+          "id": "sai1",
+          "text": "Để đổi sang màu đỏ"
+        },
+        {
+          "id": "sai0",
+          "text": "Để ngủ ngon"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph3.tan.158",
+    "skillId": "phys.light",
+    "tier": "tan",
+    "difficulty": 5,
+    "minigame": "multiple-choice",
+    "prompt": "Ở xa, ta vẫn nhìn thấy ngọn hải đăng ban đêm vì sao?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Ánh sáng đi được rất xa theo đường thẳng.",
+      "Vì ánh sáng của đèn đi thẳng tới mắt ta."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "lighthouse",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai1",
+          "text": "Vì nước biển phát sáng"
+        },
+        {
+          "id": "sai0",
+          "text": "Vì hải đăng rất cao"
+        },
+        {
+          "id": "dung",
+          "text": "Vì ánh sáng của đèn đi thẳng tới mắt ta"
+        }
+      ],
+      "answerId": "dung"
+    }
   }
 ]
