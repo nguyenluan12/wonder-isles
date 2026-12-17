@@ -774,3 +774,9 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .col-item { opacity: 0.35; filter: grayscale(0.8); }
 .col-item.has { opacity: 1; filter: none; }
 .col-note { margin: 8px 0 0; font-size: 0.85rem; color: #64748b; }
+/* Câu đố trong hộp Hộ Vệ ghé thăm: thu gọn để thẻ và thùng cùng nằm trong màn hình điện thoại. */
+.visit-card .card, .visit-card .choice { min-width: 0; min-height: 64px; padding: 6px 10px; }
+.visit-card .card-text { font-size: 1rem; }
+.visit-card .sort-pool { gap: 8px; min-height: 0; }
+.visit-card .sort-pool .card { flex: 1 1 40%; }
+.visit-card .sort-bins { gap: 10px; }

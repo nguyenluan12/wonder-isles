@@ -282,7 +282,8 @@
     "themeSay": "Đẹp quá đi!",
     "collections": "Bộ sưu tập",
     "collectionCount": "Đã có {{have}}/{{total}} món",
-    "collectionNote": "Đặt {{count}} món cùng bộ trong phòng để phòng bừng sáng!"
+    "collectionNote": "Đặt {{count}} món cùng bộ trong phòng để phòng bừng sáng!",
+    "goalReadyHome": "Đủ vỏ mua {{name}} rồi! Vào phòng, bấm Trang trí để mua nhé!"
   },
   "island": {
     "unlockHint": "Hạ Hộ Vệ của vùng trước để mở vùng tiếp theo nhé!"

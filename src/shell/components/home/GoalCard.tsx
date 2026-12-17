@@ -27,7 +27,7 @@ export function GoalCard({ compact = false }: { compact?: boolean }) {
 
   const missing = Math.max(0, goal.price - profile.shells);
   const pct = Math.min(100, Math.round((profile.shells / goal.price) * 100));
-  const text = missing > 0 ? t("home.goalNeed", { count: missing, name: goal.name }) : t("home.goalReady", { name: goal.name });
+  const text = missing > 0 ? t("home.goalNeed", { count: missing, name: goal.name }) : t(compact ? "home.goalReady" : "home.goalReadyHome", { name: goal.name });
   const body = (
     <>
       <span className="goal-pig" aria-hidden>
