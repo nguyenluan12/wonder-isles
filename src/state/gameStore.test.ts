@@ -165,6 +165,17 @@ describe("gameStore", () => {
     expect(report?.week[0]).toEqual({ date: "2026-12-11", seconds: 0 });
   });
 
+  it("counts time on the home island separately, inside the same daily total", async () => {
+    const store = make();
+    await store.getState().createProfile({ name: "Na", age: 5, species: "rong-lua" });
+    await store.getState().addPlaytime(120);
+    await store.getState().addPlaytime(60, "home");
+    expect(store.getState().playedToday).toBe(180);
+    const report = await store.getState().getReport("p1");
+    expect(report?.week[6]).toEqual({ date: "2026-12-17", seconds: 180 });
+    expect(report?.homeWeek).toBe(60);
+  });
+
   it("builds Đảo Của Em once enough custom questions are saved", async () => {
     const store = make();
     const qs = [1, 2, 3, 4, 5, 6].map((n) => ({ id: `q${n}`, prompt: `Câu ${n}?`, answers: ["Đúng", "Sai"] }));

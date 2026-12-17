@@ -25,7 +25,7 @@ import { totalStars } from "../core/progression";
 import { rewardVisit } from "../core/visits";
 import { harvest, ripeFruits } from "../core/tree";
 import { ownsVehicle, vehicleDef, vehicleStatus } from "../core/vehicles";
-import { dateKey, isOverLimit, lastNDays } from "../core/playtime";
+import { dateKey, homeTimeKey, isOverLimit, lastNDays } from "../core/playtime";
 import type { SessionSummary } from "../core/session";
 import { buyAccessory, type BuyError } from "../core/shop";
 import { tierForAge } from "../core/tier";
@@ -48,6 +48,8 @@ export type ProfileReport = {
   playedToday: number;
   /** 7 ngày gần nhất (cũ → mới), ngày không chơi có 0 giây. */
   week: { date: string; seconds: number }[];
+  /** Số giây ở khu nhà trong 7 ngày đó (đã nằm trong `week`). */
+  homeWeek: number;
 };
 
 export type GameState = {
@@ -110,7 +112,8 @@ export type GameState = {
   /** Xong cảnh mở đầu: tặng món quà chào mừng (một lần). */
   finishHomeIntro(): Promise<void>;
   saveSettings(profileId: string, settings: ProfileSettings): Promise<void>;
-  addPlaytime(seconds: number): Promise<void>;
+  /** `area: "home"` = đang ở khu nhà: cộng cả vào tổng ngày lẫn bộ đếm riêng của khu nhà. */
+  addPlaytime(seconds: number, area?: "home"): Promise<void>;
   getReport(profileId: string): Promise<ProfileReport | null>;
   deleteProfile(id: string): Promise<void>;
 };
@@ -411,10 +414,12 @@ export function createGameStore(repo: ProgressRepo, opts: Options): GameStore {
         if (get().profile?.id === profileId) set({ settings });
       },
 
-      async addPlaytime(seconds) {
+      async addPlaytime(seconds, area) {
         const profile = get().profile;
         if (!profile) return;
-        await repo.addPlaytime(profile.id, dateKey(now()), seconds);
+        const date = dateKey(now());
+        await repo.addPlaytime(profile.id, date, seconds);
+        if (area === "home") await repo.addPlaytime(profile.id, homeTimeKey(date), seconds);
         set((s) => ({ playedToday: s.playedToday + seconds }));
       },
 
@@ -427,8 +432,10 @@ export function createGameStore(repo: ProgressRepo, opts: Options): GameStore {
           repo.listPlaytime(profileId),
         ]);
         const byDate = new Map(history.map((h) => [h.date, h.seconds]));
-        const week = lastNDays(now(), 7).map((date) => ({ date, seconds: byDate.get(date) ?? 0 }));
-        return { profile, progress, settings, playedToday: week[week.length - 1].seconds, week };
+        const days = lastNDays(now(), 7);
+        const week = days.map((date) => ({ date, seconds: byDate.get(date) ?? 0 }));
+        const homeWeek = days.reduce((sum, date) => sum + (byDate.get(homeTimeKey(date)) ?? 0), 0);
+        return { profile, progress, settings, playedToday: week[week.length - 1].seconds, week, homeWeek };
       },
 
       async deleteProfile(id) {

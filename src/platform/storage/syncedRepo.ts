@@ -199,7 +199,9 @@ export class SyncedRepo implements ProgressRepo {
     const known = this.readSet(KNOWN);
     const profiles = new Map((await this.local.listProfiles()).map((p) => [p.id, p]));
     for (const key of keys) {
-      const [kind, id, date] = key.split(":");
+      // Ngày có thể chứa ":" (vd. "2026-12-18:home" — bộ đếm khu nhà), nên lấy hết phần còn lại.
+      const [kind, id, ...rest] = key.split(":");
+      const date = rest.join(":");
       if (kind === "delete") {
         await remote.deleteProfile(id);
         known.delete(id);

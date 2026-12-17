@@ -76,7 +76,8 @@ function Report({ profileId }: { profileId: string }) {
   }, [profileId, getReport]);
 
   if (!report) return null;
-  const { profile, progress, settings, week } = report;
+  const { profile, progress, settings, week, homeWeek } = report;
+  const weekTotal = week.reduce((sum, d) => sum + d.seconds, 0);
   const regions = getSubjects().flatMap((s) => s.regions.filter((r) => skillsForTier(s, r, profile.tier).length > 0));
   const conquered = regions.filter((r) => isRegionConquered(r, progress.nodes)).length;
   const errors = Object.entries(progress.errorTags)
@@ -92,6 +93,11 @@ function Report({ profileId }: { profileId: string }) {
 
       <h3>{t("parent.week")}</h3>
       <WeekChart week={week} limitMinutes={settings.dailyLimitMinutes} />
+      {weekTotal > 0 && (
+        <p className="parent-note">
+          {t("parent.homeTime", { home: Math.round(homeWeek / 60), learn: Math.round((weekTotal - homeWeek) / 60) })}
+        </p>
+      )}
 
       <label className="limit">
         {t("parent.tierLabel")}{" "}

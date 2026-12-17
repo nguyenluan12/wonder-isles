@@ -35,7 +35,7 @@ function PlaytimeTracker() {
   useEffect(() => {
     if (!profileId) return;
     const id = setInterval(() => {
-      if (document.visibilityState === "visible") void addPlaytime(PLAYTIME_TICK_SECONDS);
+      if (document.visibilityState === "visible") void addPlaytime(PLAYTIME_TICK_SECONDS, window.location.hash.startsWith("#/home") ? "home" : undefined);
     }, PLAYTIME_TICK_SECONDS * 1000);
     return () => clearInterval(id);
   }, [profileId, addPlaytime]);

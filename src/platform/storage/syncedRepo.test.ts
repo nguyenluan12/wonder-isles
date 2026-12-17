@@ -90,6 +90,15 @@ describe("SyncedRepo between two devices", () => {
     expect(await a.listPlaytime("p1")).toEqual([{ date: "2026-12-17", seconds: 90 }]);
   });
 
+  it("syncs the home-island time counter, whose date key contains a colon", async () => {
+    await a.saveProfile(profile("p1"));
+    await a.addPlaytime("p1", "2026-12-17:home", 45);
+    await a.sync(remote);
+    await b.sync(remote);
+    expect(await b.getPlaytime("p1", "2026-12-17:home")).toBe(45);
+    expect(await b.getPlaytime("p1", "2026-12-17")).toBe(0);
+  });
+
   it("propagates a deleted profile to the other device", async () => {
     await a.saveProfile(profile("p1"));
     await a.sync(remote);

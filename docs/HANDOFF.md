@@ -39,6 +39,10 @@ Spec + mục 10 "Trạng thái triển khai": `docs/superpowers/specs/2026-12-18
 - [x] **Bộ sưu tập** `THEMES` + `roomTheme` (≥3 món cùng chủ đề trong một phòng → biểu ngữ + lấp lánh, thú nhảy; không thưởng vỏ). 9 chủ đề gồm "Phòng Truyền Thống" (huy hiệu).
 - [x] **Thẻ "Bộ sưu tập"** dưới khung phòng (`themeProgress(room, layout)` trong `core/home.ts`): 3 chủ đề hợp phòng, đã có x/3, hình món mờ/rõ. Biểu ngữ chủ đề nằm góc trái trên (nút Trang trí ở góc phải). Xe đỗ trên bản đồ ở (90%, 88%).
 - [x] **Góc phụ huynh**: "Phần thưởng & khu nhà" (cấp nhà, số món, vỏ theo nguồn: học/quả/Hộ Vệ/tính toán), công tắc `ProfileSettings.shopMath` (mặc định bật), "Bạn bè sẽ thấy gì (xem trước)" dùng `core/snapshot.ts` (`homeSnapshot`, `nicknameFor` — không tên thật/tiến trình/sổ cái).
+- [x] **Thời gian ở khu nhà:**
+  - `PlaytimeTracker` (`App.tsx`) gọi `addPlaytime(s, "home")` khi hash bắt đầu bằng `#/home`. Thời gian này cộng vào tổng ngày và cộng thêm vào dòng riêng `"<ngày>:home"` (`homeTimeKey`, cùng bảng playtime, không đổi schema).
+  - `getReport().homeWeek` trả tổng 7 ngày. Góc phụ huynh hiện "x phút học, y phút trang trí".
+  - `syncedRepo.push` tách khóa bằng `rest.join(":")` vì ngày có thể chứa dấu ":".
 - [x] **Màn kết quả**: `HomeNews` — heo đất còn thiếu bao nhiêu + "Cây Tri Thức có quả chín".
 - [x] Bé Mầm: tự đọc to gợi ý trang trí và lời chào ở Đảo Nhà. Món đồ "nảy" khi xuất hiện.
 - [x] E2E `e2e/smoke.spec.ts` test thứ 2: cảnh mở đầu → đặt đèn lồng vào Vườn → tải lại vẫn còn (chạy cả phone/tablet/desktop).
@@ -94,7 +98,6 @@ Toán: Rừng Cộng Trừ, Bãi Hình Khối (Mầm/Chồi), Núi Nhân Chia (C
   - Vẽ SVG riêng cho đồ nội thất và nhà. Hiện đang dùng Fluent Emoji; muốn đổi thì vẽ vào `custom-art.ts` cùng khóa `hi-*`.
   - Thêm nội dung: 12–20 món mỗi phòng.
   - Sân chơi và ao cá riêng.
-  - Đồng hồ "thời gian ở khu nhà" cho phụ huynh. Hiện playtime chưa tách theo màn.
   - Giai đoạn 4 bạn bè: làm theo `docs/next/ban-be.md`, cần tài khoản Supabase thử.
 0. **Tiếp đợt hoạt hình/Duolingo:** vẽ Hộ Vệ thành nhân vật SVG riêng (hiện là Fluent Emoji; đã có lời thoại), thú phản ứng ở màn đảo/bản đồ.
 1. **Chạy test tích hợp Supabase** khi chủ dự án đã tạo tài khoản phụ huynh thử (hướng dẫn ở `docs/next/supabase-sync.md`). Nếu đăng ký báo lỗi email/redirect thì nhắc chủ dự án chỉnh Site URL.

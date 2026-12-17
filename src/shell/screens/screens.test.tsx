@@ -391,7 +391,11 @@ describe("home", () => {
 
 describe("parent corner", () => {
   it("asks a grown-up question before showing reports", async () => {
-    await renderApp("#/parent", withChild());
+    await renderApp("#/parent", async (s) => {
+      await withChild()(s);
+      await s.getState().addPlaytime(120);
+      await s.getState().addPlaytime(60, "home");
+    });
     await screen.findByText(/Để vào, hãy tính/);
     const input = screen.getByLabelText(/Để vào, hãy tính/);
     fireEvent.change(input, { target: { value: "1" } });
@@ -406,6 +410,7 @@ describe("parent corner", () => {
     expect(screen.getByRole("heading", { name: "Phần thưởng & khu nhà" })).toBeInTheDocument();
     expect(screen.getByText(/Nhà: Lều nhỏ/)).toBeInTheDocument();
     expect(screen.getByText(/Biệt danh: Rồng Lửa /)).toBeInTheDocument();
+    expect(screen.getByText(/Trong 7 ngày: khoảng 2 phút học .*, 1 phút trang trí khu nhà/)).toBeInTheDocument();
     const shopMath = screen.getByRole("checkbox", { name: /mua xong còn bao nhiêu vỏ/ });
     expect(shopMath).toBeChecked();
     fireEvent.click(shopMath);
