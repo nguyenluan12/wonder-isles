@@ -5494,5 +5494,1411 @@
         }
       ]
     }
+  },
+  {
+    "id": "ph4.mam.001",
+    "skillId": "phys.float-sink",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "float-sink-lab",
+    "prompt": "Bút chì sẽ nổi hay chìm?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Bút chì làm bằng gỗ.",
+      "Bút chì nổi. Chạm vào nút Nổi nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "pencil",
+        "name": "Bút chì"
+      },
+      "floats": true
+    }
+  },
+  {
+    "id": "ph4.mam.002",
+    "skillId": "phys.float-sink",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "float-sink-lab",
+    "prompt": "Con ốc sắt sẽ nổi hay chìm?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Sắt nặng hơn nước cùng kích thước.",
+      "Con ốc sắt chìm. Chạm vào nút Chìm nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "nail",
+        "name": "Con ốc sắt"
+      },
+      "floats": false,
+      "misconceptionTag": "physics.small-always-floats"
+    }
+  },
+  {
+    "id": "ph4.mam.003",
+    "skillId": "phys.float-sink",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "float-sink-lab",
+    "prompt": "Cây nến sẽ nổi hay chìm?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Sáp nến nhẹ hơn nước.",
+      "Cây nến nổi. Chạm vào nút Nổi nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "candle",
+        "name": "Cây nến"
+      },
+      "floats": true
+    }
+  },
+  {
+    "id": "ph4.mam.004",
+    "skillId": "phys.float-sink",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "float-sink-lab",
+    "prompt": "Cái kẹp giấy sẽ nổi hay chìm?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Kẹp giấy làm bằng kim loại.",
+      "Cái kẹp giấy chìm. Chạm vào nút Chìm nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "paperclip",
+        "name": "Cái kẹp giấy"
+      },
+      "floats": false,
+      "misconceptionTag": "physics.small-always-floats"
+    }
+  },
+  {
+    "id": "ph4.mam.005",
+    "skillId": "phys.float-sink",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "float-sink-lab",
+    "prompt": "Quả táo sẽ nổi hay chìm?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Trong quả táo có nhiều không khí.",
+      "Quả táo nổi. Chạm vào nút Nổi nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "apple",
+        "name": "Quả táo"
+      },
+      "floats": true
+    }
+  },
+  {
+    "id": "ph4.mam.006",
+    "skillId": "phys.float-sink",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "float-sink-lab",
+    "prompt": "Viên bi thủy tinh sẽ nổi hay chìm?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Thủy tinh đặc nặng hơn nước.",
+      "Viên bi thủy tinh chìm. Chạm vào nút Chìm nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "marble",
+        "name": "Viên bi thủy tinh"
+      },
+      "floats": false,
+      "misconceptionTag": "physics.small-always-floats"
+    }
+  },
+  {
+    "id": "ph4.mam.007",
+    "skillId": "phys.float-sink",
+    "tier": "mam",
+    "difficulty": 4,
+    "minigame": "float-sink-lab",
+    "prompt": "Thuyền buồm sẽ nổi hay chìm?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Thuyền có lòng rỗng chứa không khí.",
+      "Thuyền buồm nổi. Chạm vào nút Nổi nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "boat",
+        "name": "Thuyền buồm"
+      },
+      "floats": true
+    }
+  },
+  {
+    "id": "ph4.mam.008",
+    "skillId": "phys.float-sink",
+    "tier": "mam",
+    "difficulty": 4,
+    "minigame": "float-sink-lab",
+    "prompt": "Củ khoai tây sẽ nổi hay chìm?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Khoai tây đặc, nặng hơn nước cùng kích thước.",
+      "Củ khoai tây chìm. Chạm vào nút Chìm nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "potato",
+        "name": "Củ khoai tây"
+      },
+      "floats": false
+    }
+  },
+  {
+    "id": "ph4.mam.009",
+    "skillId": "phys.float-sink",
+    "tier": "mam",
+    "difficulty": 5,
+    "minigame": "float-sink-lab",
+    "prompt": "Chiếc nhẫn sẽ nổi hay chìm?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Nhẫn làm bằng kim loại.",
+      "Chiếc nhẫn chìm. Chạm vào nút Chìm nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "ring",
+        "name": "Chiếc nhẫn"
+      },
+      "floats": false,
+      "misconceptionTag": "physics.small-always-floats"
+    }
+  },
+  {
+    "id": "ph4.mam.010",
+    "skillId": "phys.float-sink",
+    "tier": "mam",
+    "difficulty": 5,
+    "minigame": "float-sink-lab",
+    "prompt": "Cái kéo sẽ nổi hay chìm?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Kéo làm bằng kim loại.",
+      "Cái kéo chìm. Chạm vào nút Chìm nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "scissors",
+        "name": "Cái kéo"
+      },
+      "floats": false
+    }
+  },
+  {
+    "id": "ph4.mam.011",
+    "skillId": "phys.float-sink",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào nổi, vật nào chìm? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem vật làm bằng gì và có chứa không khí không.",
+      "Vật nặng chưa chắc đã chìm, vật nhỏ chưa chắc đã nổi.",
+      "Nổi: viên đá lạnh, miếng bọt biển."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "noi",
+          "label": "Nổi",
+          "asset": "float"
+        },
+        {
+          "id": "chim",
+          "label": "Chìm",
+          "asset": "sink"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "nail"
+          },
+          "bin": "chim",
+          "errorTag": "physics.small-always-floats"
+        },
+        {
+          "card": {
+            "asset": "sponge"
+          },
+          "bin": "noi"
+        },
+        {
+          "card": {
+            "asset": "ice"
+          },
+          "bin": "noi",
+          "errorTag": "physics.ice-sinks"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph4.mam.012",
+    "skillId": "phys.float-sink",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào nổi, vật nào chìm? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem vật làm bằng gì và có chứa không khí không.",
+      "Vật nặng chưa chắc đã chìm, vật nhỏ chưa chắc đã nổi.",
+      "Nổi: con tàu, quả dừa."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "noi",
+          "label": "Nổi",
+          "asset": "float"
+        },
+        {
+          "id": "chim",
+          "label": "Chìm",
+          "asset": "sink"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "ship"
+          },
+          "bin": "noi",
+          "errorTag": "physics.heavy-always-sinks"
+        },
+        {
+          "card": {
+            "asset": "coconut"
+          },
+          "bin": "noi",
+          "errorTag": "physics.heavy-always-sinks"
+        },
+        {
+          "card": {
+            "asset": "spoon"
+          },
+          "bin": "chim"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph4.mam.013",
+    "skillId": "phys.float-sink",
+    "tier": "mam",
+    "difficulty": 4,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào nổi, vật nào chìm? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem vật làm bằng gì và có chứa không khí không.",
+      "Vật nặng chưa chắc đã chìm, vật nhỏ chưa chắc đã nổi.",
+      "Nổi: viên đá lạnh, quả dừa."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "noi",
+          "label": "Nổi",
+          "asset": "float"
+        },
+        {
+          "id": "chim",
+          "label": "Chìm",
+          "asset": "sink"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "coconut"
+          },
+          "bin": "noi",
+          "errorTag": "physics.heavy-always-sinks"
+        },
+        {
+          "card": {
+            "asset": "ring"
+          },
+          "bin": "chim",
+          "errorTag": "physics.small-always-floats"
+        },
+        {
+          "card": {
+            "asset": "ice"
+          },
+          "bin": "noi",
+          "errorTag": "physics.ice-sinks"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph4.mam.014",
+    "skillId": "phys.float-sink",
+    "tier": "mam",
+    "difficulty": 5,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào nổi, vật nào chìm? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem vật làm bằng gì và có chứa không khí không.",
+      "Vật nặng chưa chắc đã chìm, vật nhỏ chưa chắc đã nổi.",
+      "Nổi: cây nến, khúc gỗ."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "noi",
+          "label": "Nổi",
+          "asset": "float"
+        },
+        {
+          "id": "chim",
+          "label": "Chìm",
+          "asset": "sink"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "log"
+          },
+          "bin": "noi",
+          "errorTag": "physics.heavy-always-sinks"
+        },
+        {
+          "card": {
+            "asset": "marble"
+          },
+          "bin": "chim",
+          "errorTag": "physics.small-always-floats"
+        },
+        {
+          "card": {
+            "asset": "candle"
+          },
+          "bin": "noi"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph4.choi.015",
+    "skillId": "phys.float-sink",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "float-sink-lab",
+    "prompt": "Hòn đá sẽ nổi hay chìm?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Đá đặc và chắc, không có chỗ rỗng.",
+      "Hòn đá chìm. Chạm vào nút Chìm nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "stone",
+        "name": "Hòn đá"
+      },
+      "floats": false
+    }
+  },
+  {
+    "id": "ph4.choi.016",
+    "skillId": "phys.float-sink",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "float-sink-lab",
+    "prompt": "Chiếc lá sẽ nổi hay chìm?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Lá rất mỏng và nhẹ.",
+      "Chiếc lá nổi. Chạm vào nút Nổi nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "leaf",
+        "name": "Chiếc lá"
+      },
+      "floats": true
+    }
+  },
+  {
+    "id": "ph4.choi.017",
+    "skillId": "phys.float-sink",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "float-sink-lab",
+    "prompt": "Vịt cao su sẽ nổi hay chìm?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Bên trong vịt cao su có không khí.",
+      "Vịt cao su nổi. Chạm vào nút Nổi nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "duck",
+        "name": "Vịt cao su"
+      },
+      "floats": true
+    }
+  },
+  {
+    "id": "ph4.choi.018",
+    "skillId": "phys.float-sink",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "float-sink-lab",
+    "prompt": "Mỏ neo sẽ nổi hay chìm?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Mỏ neo làm bằng sắt đặc để giữ tàu.",
+      "Mỏ neo chìm. Chạm vào nút Chìm nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "anchor",
+        "name": "Mỏ neo"
+      },
+      "floats": false
+    }
+  },
+  {
+    "id": "ph4.choi.019",
+    "skillId": "phys.float-sink",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "float-sink-lab",
+    "prompt": "Miếng bọt biển sẽ nổi hay chìm?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Bọt biển có rất nhiều lỗ chứa không khí.",
+      "Miếng bọt biển nổi. Chạm vào nút Nổi nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "sponge",
+        "name": "Miếng bọt biển"
+      },
+      "floats": true
+    }
+  },
+  {
+    "id": "ph4.choi.020",
+    "skillId": "phys.float-sink",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "float-sink-lab",
+    "prompt": "Đồng xu sẽ nổi hay chìm?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Đồng xu nhỏ nhưng làm bằng kim loại đặc.",
+      "Đồng xu chìm. Chạm vào nút Chìm nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "coin",
+        "name": "Đồng xu"
+      },
+      "floats": false,
+      "misconceptionTag": "physics.small-always-floats"
+    }
+  },
+  {
+    "id": "ph4.choi.021",
+    "skillId": "phys.float-sink",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "float-sink-lab",
+    "prompt": "Viên đá lạnh sẽ nổi hay chìm?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Nước đá nhẹ hơn nước lỏng một chút.",
+      "Viên đá lạnh nổi. Chạm vào nút Nổi nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "ice",
+        "name": "Viên đá lạnh"
+      },
+      "floats": true,
+      "misconceptionTag": "physics.ice-sinks"
+    }
+  },
+  {
+    "id": "ph4.choi.022",
+    "skillId": "phys.float-sink",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "float-sink-lab",
+    "prompt": "Quả dừa sẽ nổi hay chìm?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Quả dừa có lớp xơ xốp chứa không khí.",
+      "Quả dừa nổi. Chạm vào nút Nổi nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "coconut",
+        "name": "Quả dừa"
+      },
+      "floats": true,
+      "misconceptionTag": "physics.heavy-always-sinks"
+    }
+  },
+  {
+    "id": "ph4.choi.023",
+    "skillId": "phys.float-sink",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào nổi, vật nào chìm? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem vật làm bằng gì và có chứa không khí không.",
+      "Vật nặng chưa chắc đã chìm, vật nhỏ chưa chắc đã nổi.",
+      "Nổi: quả dừa, miếng bọt biển."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "noi",
+          "label": "Nổi",
+          "asset": "float"
+        },
+        {
+          "id": "chim",
+          "label": "Chìm",
+          "asset": "sink"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "sponge",
+            "text": "Miếng bọt biển"
+          },
+          "bin": "noi"
+        },
+        {
+          "card": {
+            "asset": "key",
+            "text": "Chiếc chìa khóa"
+          },
+          "bin": "chim",
+          "errorTag": "physics.small-always-floats"
+        },
+        {
+          "card": {
+            "asset": "spoon",
+            "text": "Chiếc thìa kim loại"
+          },
+          "bin": "chim"
+        },
+        {
+          "card": {
+            "asset": "coconut",
+            "text": "Quả dừa"
+          },
+          "bin": "noi",
+          "errorTag": "physics.heavy-always-sinks"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph4.choi.024",
+    "skillId": "phys.float-sink",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào nổi, vật nào chìm? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem vật làm bằng gì và có chứa không khí không.",
+      "Vật nặng chưa chắc đã chìm, vật nhỏ chưa chắc đã nổi.",
+      "Nổi: viên đá lạnh, chai nhựa rỗng."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "noi",
+          "label": "Nổi",
+          "asset": "float"
+        },
+        {
+          "id": "chim",
+          "label": "Chìm",
+          "asset": "sink"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "nail",
+            "text": "Con ốc sắt"
+          },
+          "bin": "chim",
+          "errorTag": "physics.small-always-floats"
+        },
+        {
+          "card": {
+            "asset": "bottle",
+            "text": "Chai nhựa rỗng"
+          },
+          "bin": "noi"
+        },
+        {
+          "card": {
+            "asset": "scissors",
+            "text": "Cái kéo"
+          },
+          "bin": "chim"
+        },
+        {
+          "card": {
+            "asset": "ice",
+            "text": "Viên đá lạnh"
+          },
+          "bin": "noi",
+          "errorTag": "physics.ice-sinks"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph4.choi.025",
+    "skillId": "phys.float-sink",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào nổi, vật nào chìm? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem vật làm bằng gì và có chứa không khí không.",
+      "Vật nặng chưa chắc đã chìm, vật nhỏ chưa chắc đã nổi.",
+      "Nổi: quả dừa, chiếc lông vũ."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "noi",
+          "label": "Nổi",
+          "asset": "float"
+        },
+        {
+          "id": "chim",
+          "label": "Chìm",
+          "asset": "sink"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "feather",
+            "text": "Chiếc lông vũ"
+          },
+          "bin": "noi"
+        },
+        {
+          "card": {
+            "asset": "key",
+            "text": "Chiếc chìa khóa"
+          },
+          "bin": "chim",
+          "errorTag": "physics.small-always-floats"
+        },
+        {
+          "card": {
+            "asset": "anchor",
+            "text": "Mỏ neo"
+          },
+          "bin": "chim"
+        },
+        {
+          "card": {
+            "asset": "coconut",
+            "text": "Quả dừa"
+          },
+          "bin": "noi",
+          "errorTag": "physics.heavy-always-sinks"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph4.choi.026",
+    "skillId": "phys.float-sink",
+    "tier": "choi",
+    "difficulty": 5,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào nổi, vật nào chìm? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem vật làm bằng gì và có chứa không khí không.",
+      "Vật nặng chưa chắc đã chìm, vật nhỏ chưa chắc đã nổi.",
+      "Nổi: vịt cao su, quả dừa."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "noi",
+          "label": "Nổi",
+          "asset": "float"
+        },
+        {
+          "id": "chim",
+          "label": "Chìm",
+          "asset": "sink"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "stone",
+            "text": "Hòn đá"
+          },
+          "bin": "chim"
+        },
+        {
+          "card": {
+            "asset": "duck",
+            "text": "Vịt cao su"
+          },
+          "bin": "noi"
+        },
+        {
+          "card": {
+            "asset": "coconut",
+            "text": "Quả dừa"
+          },
+          "bin": "noi",
+          "errorTag": "physics.heavy-always-sinks"
+        },
+        {
+          "card": {
+            "asset": "key",
+            "text": "Chiếc chìa khóa"
+          },
+          "bin": "chim",
+          "errorTag": "physics.small-always-floats"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph4.tan.027",
+    "skillId": "phys.float-sink",
+    "tier": "tan",
+    "difficulty": 1,
+    "minigame": "float-sink-lab",
+    "prompt": "Khúc gỗ sẽ nổi hay chìm?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Gỗ nhẹ hơn nước, dù khúc gỗ rất to.",
+      "Khúc gỗ nổi. Chạm vào nút Nổi nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "log",
+        "name": "Khúc gỗ"
+      },
+      "floats": true,
+      "misconceptionTag": "physics.heavy-always-sinks"
+    }
+  },
+  {
+    "id": "ph4.tan.028",
+    "skillId": "phys.float-sink",
+    "tier": "tan",
+    "difficulty": 1,
+    "minigame": "float-sink-lab",
+    "prompt": "Chiếc chìa khóa sẽ nổi hay chìm?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Chìa khóa làm bằng kim loại đặc.",
+      "Chiếc chìa khóa chìm. Chạm vào nút Chìm nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "key",
+        "name": "Chiếc chìa khóa"
+      },
+      "floats": false,
+      "misconceptionTag": "physics.small-always-floats"
+    }
+  },
+  {
+    "id": "ph4.tan.029",
+    "skillId": "phys.float-sink",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "float-sink-lab",
+    "prompt": "Cây nến sẽ nổi hay chìm?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Sáp nến nhẹ hơn nước.",
+      "Cây nến nổi. Chạm vào nút Nổi nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "candle",
+        "name": "Cây nến"
+      },
+      "floats": true
+    }
+  },
+  {
+    "id": "ph4.tan.030",
+    "skillId": "phys.float-sink",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "float-sink-lab",
+    "prompt": "Viên bi thủy tinh sẽ nổi hay chìm?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Thủy tinh đặc nặng hơn nước.",
+      "Viên bi thủy tinh chìm. Chạm vào nút Chìm nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "marble",
+        "name": "Viên bi thủy tinh"
+      },
+      "floats": false,
+      "misconceptionTag": "physics.small-always-floats"
+    }
+  },
+  {
+    "id": "ph4.tan.031",
+    "skillId": "phys.float-sink",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "float-sink-lab",
+    "prompt": "Thuyền buồm sẽ nổi hay chìm?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Thuyền có lòng rỗng chứa không khí.",
+      "Thuyền buồm nổi. Chạm vào nút Nổi nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "boat",
+        "name": "Thuyền buồm"
+      },
+      "floats": true
+    }
+  },
+  {
+    "id": "ph4.tan.032",
+    "skillId": "phys.float-sink",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "float-sink-lab",
+    "prompt": "Củ khoai tây sẽ nổi hay chìm?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Khoai tây đặc, nặng hơn nước cùng kích thước.",
+      "Củ khoai tây chìm. Chạm vào nút Chìm nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "potato",
+        "name": "Củ khoai tây"
+      },
+      "floats": false
+    }
+  },
+  {
+    "id": "ph4.tan.033",
+    "skillId": "phys.float-sink",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "float-sink-lab",
+    "prompt": "Cái kẹp giấy sẽ nổi hay chìm?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Kẹp giấy làm bằng kim loại.",
+      "Cái kẹp giấy chìm. Chạm vào nút Chìm nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "paperclip",
+        "name": "Cái kẹp giấy"
+      },
+      "floats": false,
+      "misconceptionTag": "physics.small-always-floats"
+    }
+  },
+  {
+    "id": "ph4.tan.034",
+    "skillId": "phys.float-sink",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "float-sink-lab",
+    "prompt": "Miếng bọt biển sẽ nổi hay chìm?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Bọt biển có rất nhiều lỗ chứa không khí.",
+      "Miếng bọt biển nổi. Chạm vào nút Nổi nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "sponge",
+        "name": "Miếng bọt biển"
+      },
+      "floats": true
+    }
+  },
+  {
+    "id": "ph4.tan.035",
+    "skillId": "phys.float-sink",
+    "tier": "tan",
+    "difficulty": 1,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào nổi, vật nào chìm? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem vật làm bằng gì và có chứa không khí không.",
+      "Vật nặng chưa chắc đã chìm, vật nhỏ chưa chắc đã nổi.",
+      "Nổi: con tàu, khúc gỗ, quả táo."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "noi",
+          "label": "Nổi",
+          "asset": "float"
+        },
+        {
+          "id": "chim",
+          "label": "Chìm",
+          "asset": "sink"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "key",
+            "text": "Chiếc chìa khóa"
+          },
+          "bin": "chim",
+          "errorTag": "physics.small-always-floats"
+        },
+        {
+          "card": {
+            "asset": "apple",
+            "text": "Quả táo"
+          },
+          "bin": "noi"
+        },
+        {
+          "card": {
+            "asset": "log",
+            "text": "Khúc gỗ"
+          },
+          "bin": "noi",
+          "errorTag": "physics.heavy-always-sinks"
+        },
+        {
+          "card": {
+            "asset": "ship",
+            "text": "Con tàu"
+          },
+          "bin": "noi",
+          "errorTag": "physics.heavy-always-sinks"
+        },
+        {
+          "card": {
+            "asset": "ring",
+            "text": "Chiếc nhẫn"
+          },
+          "bin": "chim",
+          "errorTag": "physics.small-always-floats"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph4.tan.036",
+    "skillId": "phys.float-sink",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào nổi, vật nào chìm? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem vật làm bằng gì và có chứa không khí không.",
+      "Vật nặng chưa chắc đã chìm, vật nhỏ chưa chắc đã nổi.",
+      "Nổi: vịt cao su, chiếc lá, cây nến."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "noi",
+          "label": "Nổi",
+          "asset": "float"
+        },
+        {
+          "id": "chim",
+          "label": "Chìm",
+          "asset": "sink"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "candle",
+            "text": "Cây nến"
+          },
+          "bin": "noi"
+        },
+        {
+          "card": {
+            "asset": "paperclip",
+            "text": "Cái kẹp giấy"
+          },
+          "bin": "chim",
+          "errorTag": "physics.small-always-floats"
+        },
+        {
+          "card": {
+            "asset": "leaf",
+            "text": "Chiếc lá"
+          },
+          "bin": "noi"
+        },
+        {
+          "card": {
+            "asset": "coin",
+            "text": "Đồng xu"
+          },
+          "bin": "chim",
+          "errorTag": "physics.small-always-floats"
+        },
+        {
+          "card": {
+            "asset": "duck",
+            "text": "Vịt cao su"
+          },
+          "bin": "noi"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph4.tan.037",
+    "skillId": "phys.float-sink",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào nổi, vật nào chìm? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem vật làm bằng gì và có chứa không khí không.",
+      "Vật nặng chưa chắc đã chìm, vật nhỏ chưa chắc đã nổi.",
+      "Nổi: khúc gỗ, chiếc lá, vịt cao su."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "noi",
+          "label": "Nổi",
+          "asset": "float"
+        },
+        {
+          "id": "chim",
+          "label": "Chìm",
+          "asset": "sink"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "log",
+            "text": "Khúc gỗ"
+          },
+          "bin": "noi",
+          "errorTag": "physics.heavy-always-sinks"
+        },
+        {
+          "card": {
+            "asset": "leaf",
+            "text": "Chiếc lá"
+          },
+          "bin": "noi"
+        },
+        {
+          "card": {
+            "asset": "duck",
+            "text": "Vịt cao su"
+          },
+          "bin": "noi"
+        },
+        {
+          "card": {
+            "asset": "marble",
+            "text": "Viên bi thủy tinh"
+          },
+          "bin": "chim",
+          "errorTag": "physics.small-always-floats"
+        },
+        {
+          "card": {
+            "asset": "coin",
+            "text": "Đồng xu"
+          },
+          "bin": "chim",
+          "errorTag": "physics.small-always-floats"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph4.tan.038",
+    "skillId": "phys.float-sink",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào nổi, vật nào chìm? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem vật làm bằng gì và có chứa không khí không.",
+      "Vật nặng chưa chắc đã chìm, vật nhỏ chưa chắc đã nổi.",
+      "Nổi: bút chì, khúc gỗ, thuyền buồm."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "noi",
+          "label": "Nổi",
+          "asset": "float"
+        },
+        {
+          "id": "chim",
+          "label": "Chìm",
+          "asset": "sink"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "potato",
+            "text": "Củ khoai tây"
+          },
+          "bin": "chim"
+        },
+        {
+          "card": {
+            "asset": "marble",
+            "text": "Viên bi thủy tinh"
+          },
+          "bin": "chim",
+          "errorTag": "physics.small-always-floats"
+        },
+        {
+          "card": {
+            "asset": "pencil",
+            "text": "Bút chì"
+          },
+          "bin": "noi"
+        },
+        {
+          "card": {
+            "asset": "log",
+            "text": "Khúc gỗ"
+          },
+          "bin": "noi",
+          "errorTag": "physics.heavy-always-sinks"
+        },
+        {
+          "card": {
+            "asset": "boat",
+            "text": "Thuyền buồm"
+          },
+          "bin": "noi"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph4.tan.039",
+    "skillId": "phys.float-sink",
+    "tier": "tan",
+    "difficulty": 5,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào nổi, vật nào chìm? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem vật làm bằng gì và có chứa không khí không.",
+      "Vật nặng chưa chắc đã chìm, vật nhỏ chưa chắc đã nổi.",
+      "Nổi: quả dừa, khúc gỗ, quả táo."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "noi",
+          "label": "Nổi",
+          "asset": "float"
+        },
+        {
+          "id": "chim",
+          "label": "Chìm",
+          "asset": "sink"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "coin",
+            "text": "Đồng xu"
+          },
+          "bin": "chim",
+          "errorTag": "physics.small-always-floats"
+        },
+        {
+          "card": {
+            "asset": "coconut",
+            "text": "Quả dừa"
+          },
+          "bin": "noi",
+          "errorTag": "physics.heavy-always-sinks"
+        },
+        {
+          "card": {
+            "asset": "apple",
+            "text": "Quả táo"
+          },
+          "bin": "noi"
+        },
+        {
+          "card": {
+            "asset": "potato",
+            "text": "Củ khoai tây"
+          },
+          "bin": "chim"
+        },
+        {
+          "card": {
+            "asset": "log",
+            "text": "Khúc gỗ"
+          },
+          "bin": "noi",
+          "errorTag": "physics.heavy-always-sinks"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph4.tan.040",
+    "skillId": "phys.float-sink",
+    "tier": "tan",
+    "difficulty": 1,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào nổi, vật nào chìm? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem vật làm bằng gì và có chứa không khí không.",
+      "Vật nặng chưa chắc đã chìm, vật nhỏ chưa chắc đã nổi.",
+      "Nổi: con tàu, bút chì, viên đá lạnh."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "noi",
+          "label": "Nổi",
+          "asset": "float"
+        },
+        {
+          "id": "chim",
+          "label": "Chìm",
+          "asset": "sink"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "ship",
+            "text": "Con tàu"
+          },
+          "bin": "noi",
+          "errorTag": "physics.heavy-always-sinks"
+        },
+        {
+          "card": {
+            "asset": "ice",
+            "text": "Viên đá lạnh"
+          },
+          "bin": "noi",
+          "errorTag": "physics.ice-sinks"
+        },
+        {
+          "card": {
+            "asset": "ring",
+            "text": "Chiếc nhẫn"
+          },
+          "bin": "chim",
+          "errorTag": "physics.small-always-floats"
+        },
+        {
+          "card": {
+            "asset": "coin",
+            "text": "Đồng xu"
+          },
+          "bin": "chim",
+          "errorTag": "physics.small-always-floats"
+        },
+        {
+          "card": {
+            "asset": "pencil",
+            "text": "Bút chì"
+          },
+          "bin": "noi"
+        }
+      ]
+    }
   }
 ]
