@@ -369,6 +369,16 @@ describe("home", () => {
     expect(await screen.findByText("Hôm nay chơi đủ rồi!")).toBeInTheDocument();
   });
 
+  it("shows the room's collections and how many items each still needs", async () => {
+    await renderApp("#/home/living", async (s) => {
+      await withChild()(s);
+      await s.getState().finishHomeIntro();
+    });
+    const card = await screen.findByRole("region", { name: "Bộ sưu tập" });
+    expect(within(card).getByText("Phòng Âm Nhạc")).toBeInTheDocument();
+    expect(within(card).getAllByLabelText("Đã có 0/3 món").length).toBeGreaterThan(0);
+  });
+
   it("shows the savings goal on the map", async () => {
     await renderApp("#/map", async (s) => {
       await withChild()(s);

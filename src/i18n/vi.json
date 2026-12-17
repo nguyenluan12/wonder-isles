@@ -279,7 +279,10 @@
     "vehicleNeedLevel": "Cần {{house}}",
     "vehicleNeedRegions": "Cần chinh phục {{count}} vùng",
     "themeDone": "Hoàn thành bộ sưu tập: {{name}}! Phòng bừng sáng rồi!",
-    "themeSay": "Đẹp quá đi!"
+    "themeSay": "Đẹp quá đi!",
+    "collections": "Bộ sưu tập",
+    "collectionCount": "Đã có {{have}}/{{total}} món",
+    "collectionNote": "Đặt {{count}} món cùng bộ trong phòng để phòng bừng sáng!"
   },
   "island": {
     "unlockHint": "Hạ Hộ Vệ của vùng trước để mở vùng tiếp theo nhé!"

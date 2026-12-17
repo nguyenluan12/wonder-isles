@@ -18,6 +18,8 @@ import {
   type CompanionAction,
   type RoomDef,
   type Spot,
+  themeProgress,
+  THEME_SIZE,
 } from "../../core/home";
 import { checkoutQuestion, type CheckoutQuestion } from "../../core/checkout";
 import { playSfx } from "../../platform/sfx";
@@ -270,6 +272,8 @@ function Room({ room }: { room: RoomDef }) {
           <Asset k={editing ? "ui-check" : "ui-paint"} size="sm" decorative /> {editing ? t("home.done") : t("home.decorate")}
         </button>
       </div>
+
+      {!editing && <CollectionCard roomId={room.id} layout={layout} />}
 
       {editing && (
         <section className="deco-panel">
@@ -565,5 +569,36 @@ function PaintBar({ id, shells, onBuy, onCancel }: { id: string; shells: number;
         {t("home.cancel")}
       </button>
     </div>
+  );
+}
+
+/** Thẻ "Bộ sưu tập": gom đủ 3 món cùng chủ đề để phòng bừng sáng (chỉ để vui, không thưởng vỏ). */
+function CollectionCard({ roomId, layout }: { roomId: RoomDef["id"]; layout: Record<string, string> }) {
+  const { t } = useTranslation();
+  const list = themeProgress(roomId, layout).slice(0, 3);
+  if (list.length === 0) return null;
+  const placed = new Set(Object.values(layout));
+  return (
+    <section className="collection-card" aria-label={t("home.collections")}>
+      <h2>{t("home.collections")}</h2>
+      <ul>
+        {list.map(({ theme, items, have, done }) => (
+          <li key={theme.id} className={done ? "is-done" : undefined}>
+            <span className="col-name">{theme.name}</span>
+            <span className="col-count" aria-label={t("home.collectionCount", { have, total: THEME_SIZE })}>
+              {done ? <Asset k="ui-check" size="sm" decorative /> : `${have}/${THEME_SIZE}`}
+            </span>
+            <span className="col-items" aria-hidden>
+              {items.slice(0, 5).map((id) => (
+                <span key={id} className={placed.has(id) ? "col-item has" : "col-item"}>
+                  <Asset k={homeItem(id)!.asset} size="sm" decorative />
+                </span>
+              ))}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p className="col-note">{t("home.collectionNote", { count: THEME_SIZE })}</p>
+    </section>
   );
 }

@@ -37,6 +37,7 @@ Spec + mục 10 "Trạng thái triển khai": `docs/superpowers/specs/2026-12-18
 - [x] **Sơn tường/sàn** `PAINTS` trong `core/home.ts` (12 mẫu, 2 mẫu mặc định miễn phí), mua một lần (`paint:<id>`), áp cho từng phòng trong nhà (`RoomLayout.wall/floor`, gộp cùng bố trí phòng); tab "Sơn" trong khay trang trí, xem thử trước khi mua.
 - [x] **Xe cộ** `core/vehicles.ts` (7 xe 60→800 vỏ; xe lớn cần cấp nhà / số vùng), `GarageCard` trên màn Đảo Nhà, `HomeState.vehicle` = xe đang chọn; bản đồ hiện xe, chạm đảo → xe chạy tới (0,75 s, bỏ qua khi giảm chuyển động) rồi mới vào.
 - [x] **Bộ sưu tập** `THEMES` + `roomTheme` (≥3 món cùng chủ đề trong một phòng → biểu ngữ + lấp lánh, thú nhảy; không thưởng vỏ). 9 chủ đề gồm "Phòng Truyền Thống" (huy hiệu).
+- [x] **Thẻ "Bộ sưu tập"** dưới khung phòng (`themeProgress(room, layout)` trong `core/home.ts`): 3 chủ đề hợp phòng, đã có x/3, hình món mờ/rõ. Biểu ngữ chủ đề nằm góc trái trên (nút Trang trí ở góc phải). Xe đỗ trên bản đồ ở (90%, 88%).
 - [x] **Góc phụ huynh**: "Phần thưởng & khu nhà" (cấp nhà, số món, vỏ theo nguồn: học/quả/Hộ Vệ/tính toán), công tắc `ProfileSettings.shopMath` (mặc định bật), "Bạn bè sẽ thấy gì (xem trước)" dùng `core/snapshot.ts` (`homeSnapshot`, `nicknameFor` — không tên thật/tiến trình/sổ cái).
 - [x] **Màn kết quả**: `HomeNews` — heo đất còn thiếu bao nhiêu + "Cây Tri Thức có quả chín".
 - [x] Bé Mầm: tự đọc to gợi ý trang trí và lời chào ở Đảo Nhà. Món đồ "nảy" khi xuất hiện.

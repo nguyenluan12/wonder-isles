@@ -2,6 +2,7 @@ import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import {
   roomTheme,
+  themeProgress,
   THEMES,
   ownsPaint,
   paintRoom,
@@ -180,6 +181,15 @@ describe("themed collections", () => {
     expect(roomTheme({ f1: "dan-piano", f2: "dan-guitar" })).toBeNull();
     expect(roomTheme({ f1: "dan-piano", f2: "dan-guitar", f3: "tivi" })?.id).toBe("am-nhac");
     expect(roomTheme({ f1: "dan-piano", f2: "dan-guitar", f3: "tivi", y1: "hoa", y2: "nam", y3: "hoa-tulip", y4: "cay-xanh" })?.id).toBe("vuon-hoa");
+  });
+
+  it("shows a room's collection progress: started themes first, only items that fit the room", () => {
+    const list = themeProgress("living", { f1: "dan-piano", f2: "tivi", w1: "tranh" });
+    expect(list[0]).toMatchObject({ theme: { id: "am-nhac" }, have: 2, done: false });
+    expect(list[0].items).toContain("dan-guitar");
+    for (const p of list) for (const id of p.items) expect(homeItem(id)!.rooms).toContain("living");
+    expect(list.some((p) => p.theme.id === "gio-tam")).toBe(false);
+    expect(themeProgress("living", { f1: "dan-piano", f2: "tivi", f3: "dan-guitar" })[0]).toMatchObject({ have: 3, done: true });
   });
 
   it("only uses real catalogue items", () => {

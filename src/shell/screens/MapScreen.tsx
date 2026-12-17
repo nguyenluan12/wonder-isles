@@ -147,7 +147,7 @@ export function MapScreen() {
             className="map-vehicle"
             aria-hidden
             initial={false}
-            animate={travel ? { left: `${travel.x}%`, top: `${travel.y}%`, scale: 1.25 } : { left: "70%", top: "86%", scale: 1 }}
+            animate={travel ? { left: `${travel.x}%`, top: `${travel.y}%`, scale: 1.25 } : { left: "90%", top: "88%", scale: 1 }}
             transition={{ duration: travel ? 0.75 : 0, ease: "easeInOut" }}
             onAnimationComplete={() => travel && navigate(travel.to)}
           >

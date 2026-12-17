@@ -729,7 +729,7 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .garage-name { font-weight: 800; }
 .garage-need { font-size: 0.85rem; font-weight: 700; color: var(--ink-soft); }
 .map-vehicle { position: absolute; z-index: 3; translate: -50% -50%; pointer-events: none; filter: drop-shadow(0 4px 0 #0003); }
-.theme-banner { position: absolute; left: 50%; top: 3%; translate: -50% 0; z-index: 450; margin: 0; padding: 0.6cqw 2.4cqw; border-radius: 999px; background: linear-gradient(#fde68a, #f59e0b); color: #7c2d12; font-weight: 900; font-size: clamp(0.85rem, 2.6cqw, 1.3rem); box-shadow: 0 0.6cqw 0 #b45309; white-space: nowrap; }
+.theme-banner { position: absolute; left: 3%; top: 3%; max-width: 58%; overflow: hidden; text-overflow: ellipsis; z-index: 450; margin: 0; padding: 0.6cqw 2.4cqw; border-radius: 999px; background: linear-gradient(#fde68a, #f59e0b); color: #7c2d12; font-weight: 900; font-size: clamp(0.85rem, 2.6cqw, 1.3rem); box-shadow: 0 0.6cqw 0 #b45309; white-space: nowrap; }
 .theme-sparkles { position: absolute; inset: 0; pointer-events: none; z-index: 120; }
 .theme-sparkles span { position: absolute; width: 2.2cqw; height: 2.2cqw; background: #fde047; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: twinkle 2.4s ease-in-out infinite; opacity: 0; }
 @keyframes twinkle { 0%, 100% { opacity: 0; transform: scale(0.4) rotate(0deg); } 50% { opacity: 1; transform: scale(1) rotate(45deg); } }
@@ -762,3 +762,15 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .story-light { position: absolute; right: 14px; bottom: 10px; z-index: 1; filter: drop-shadow(0 0 10px #fde047); }
 .story-line { min-height: 96px; display: flex; align-items: center; justify-content: center; }
 .story-guardian-say { font-size: 1.05rem; max-width: 380px; }
+/* Thẻ bộ sưu tập dưới khung phòng */
+.collection-card { margin: 14px auto 0; max-width: 900px; box-sizing: border-box; width: 100%; background: var(--card); border-radius: 20px; padding: 12px 14px; box-shadow: 0 5px 0 #0001; }
+.collection-card h2 { margin: 0 0 6px; font-size: 1.1rem; }
+.collection-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.collection-card li { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "name count" "items items"; gap: 2px 8px; padding: 8px 10px; border-radius: 14px; background: #f8fafc; border: 2px solid #e2e8f0; }
+.collection-card li.is-done { background: #fef9c3; border-color: #fbbf24; }
+.col-name { grid-area: name; font-weight: 800; }
+.col-count { grid-area: count; font-weight: 900; color: #b45309; }
+.col-items { grid-area: items; display: flex; gap: 6px; }
+.col-item { opacity: 0.35; filter: grayscale(0.8); }
+.col-item.has { opacity: 1; filter: none; }
+.col-note { margin: 8px 0 0; font-size: 0.85rem; color: #64748b; }

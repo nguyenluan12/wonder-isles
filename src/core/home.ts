@@ -218,6 +218,20 @@ export const THEMES: readonly ThemeDef[] = [
   { id: "thanh-tich", name: "Phòng Truyền Thống", items: BADGES.map((b) => `huy-hieu-${b.id}`) },
 ];
 
+export type ThemeProgress = { theme: ThemeDef; items: string[]; have: number; done: boolean };
+
+/** Tiến độ các bộ sưu tập có thể làm trong một phòng (chủ đề đã bắt đầu lên trước, nhiều món hơn lên trước). */
+export function themeProgress(room: RoomId, layout: Record<string, string>): ThemeProgress[] {
+  const placed = Object.values(layout);
+  return THEMES.map((theme) => {
+    const items = theme.items.filter((id) => homeItem(id)?.rooms.includes(room));
+    const have = Math.min(THEME_SIZE, placed.filter((id) => items.includes(id)).length);
+    return { theme, items, have, done: have >= THEME_SIZE };
+  })
+    .filter((p) => p.items.length >= THEME_SIZE || p.have > 0)
+    .sort((a, b) => b.have - a.have);
+}
+
 /** Chủ đề đang "bừng sáng" của một phòng (nhiều chủ đề đủ thì lấy chủ đề có nhiều món nhất). */
 export function roomTheme(layout: Record<string, string>): ThemeDef | null {
   let best: ThemeDef | null = null;
