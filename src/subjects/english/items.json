@@ -9563,5 +9563,395 @@
       ],
       "lang": "en-US"
     }
+  },
+  {
+    "id": "en.mam.101",
+    "skillId": "en.numbers",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe số đếm và chạm vào số chấm đúng!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đếm số chấm trong mỗi ô.",
+      "'six' là số 6. Chạm vào ô có 6 chấm nhé!"
+    ],
+    "payload": {
+      "say": "six",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "n6",
+          "asset": "dot",
+          "count": 6,
+          "text": "6"
+        },
+        {
+          "id": "n8",
+          "asset": "dot",
+          "count": 8,
+          "text": "8"
+        },
+        {
+          "id": "n7",
+          "asset": "dot",
+          "count": 7,
+          "text": "7"
+        }
+      ],
+      "answerId": "n6"
+    }
+  },
+  {
+    "id": "en.mam.102",
+    "skillId": "en.numbers",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe số đếm và chạm vào số chấm đúng!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đếm số chấm trong mỗi ô.",
+      "'seven' là số 7. Chạm vào ô có 7 chấm nhé!"
+    ],
+    "payload": {
+      "say": "seven",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "n9",
+          "asset": "dot",
+          "count": 9,
+          "text": "9"
+        },
+        {
+          "id": "n10",
+          "asset": "dot",
+          "count": 10,
+          "text": "10"
+        },
+        {
+          "id": "n7",
+          "asset": "dot",
+          "count": 7,
+          "text": "7"
+        }
+      ],
+      "answerId": "n7"
+    }
+  },
+  {
+    "id": "en.mam.103",
+    "skillId": "en.numbers",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "listen-choose",
+    "prompt": "Nghe số đếm và chạm vào số chấm đúng!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đếm số chấm trong mỗi ô.",
+      "'eight' là số 8. Chạm vào ô có 8 chấm nhé!"
+    ],
+    "payload": {
+      "say": "eight",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "n10",
+          "asset": "dot",
+          "count": 10,
+          "text": "10"
+        },
+        {
+          "id": "n8",
+          "asset": "dot",
+          "count": 8,
+          "text": "8"
+        },
+        {
+          "id": "n9",
+          "asset": "dot",
+          "count": 9,
+          "text": "9"
+        }
+      ],
+      "answerId": "n8"
+    }
+  },
+  {
+    "id": "en.mam.104",
+    "skillId": "en.numbers",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "listen-choose",
+    "prompt": "Nghe số đếm và chạm vào số chấm đúng!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đếm số chấm trong mỗi ô.",
+      "'nine' là số 9. Chạm vào ô có 9 chấm nhé!"
+    ],
+    "payload": {
+      "say": "nine",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "n7",
+          "asset": "dot",
+          "count": 7,
+          "text": "7"
+        },
+        {
+          "id": "n9",
+          "asset": "dot",
+          "count": 9,
+          "text": "9"
+        },
+        {
+          "id": "n6",
+          "asset": "dot",
+          "count": 6,
+          "text": "6"
+        }
+      ],
+      "answerId": "n9"
+    }
+  },
+  {
+    "id": "en.mam.105",
+    "skillId": "en.numbers",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "listen-choose",
+    "prompt": "Nghe số đếm và chạm vào số chấm đúng!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đếm số chấm trong mỗi ô.",
+      "'ten' là số 10. Chạm vào ô có 10 chấm nhé!"
+    ],
+    "payload": {
+      "say": "ten",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "n10",
+          "asset": "dot",
+          "count": 10,
+          "text": "10"
+        },
+        {
+          "id": "n7",
+          "asset": "dot",
+          "count": 7,
+          "text": "7"
+        },
+        {
+          "id": "n9",
+          "asset": "dot",
+          "count": 9,
+          "text": "9"
+        }
+      ],
+      "answerId": "n10"
+    }
+  },
+  {
+    "id": "en.mam.106",
+    "skillId": "en.numbers",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe số đếm và chạm vào số chấm đúng!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đếm số chấm trong mỗi ô.",
+      "'one' là số 1. Chạm vào ô có 1 chấm nhé!"
+    ],
+    "payload": {
+      "say": "one",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "n3",
+          "asset": "dot",
+          "count": 3,
+          "text": "3"
+        },
+        {
+          "id": "n1",
+          "asset": "dot",
+          "count": 1,
+          "text": "1"
+        },
+        {
+          "id": "n2",
+          "asset": "dot",
+          "count": 2,
+          "text": "2"
+        }
+      ],
+      "answerId": "n1"
+    }
+  },
+  {
+    "id": "en.mam.107",
+    "skillId": "en.numbers",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe số đếm và chạm vào số chấm đúng!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đếm số chấm trong mỗi ô.",
+      "'two' là số 2. Chạm vào ô có 2 chấm nhé!"
+    ],
+    "payload": {
+      "say": "two",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "n4",
+          "asset": "dot",
+          "count": 4,
+          "text": "4"
+        },
+        {
+          "id": "n1",
+          "asset": "dot",
+          "count": 1,
+          "text": "1"
+        },
+        {
+          "id": "n2",
+          "asset": "dot",
+          "count": 2,
+          "text": "2"
+        }
+      ],
+      "answerId": "n2"
+    }
+  },
+  {
+    "id": "en.mam.108",
+    "skillId": "en.numbers",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "listen-choose",
+    "prompt": "Nghe số đếm và chạm vào số chấm đúng!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đếm số chấm trong mỗi ô.",
+      "'three' là số 3. Chạm vào ô có 3 chấm nhé!"
+    ],
+    "payload": {
+      "say": "three",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "n2",
+          "asset": "dot",
+          "count": 2,
+          "text": "2"
+        },
+        {
+          "id": "n3",
+          "asset": "dot",
+          "count": 3,
+          "text": "3"
+        },
+        {
+          "id": "n1",
+          "asset": "dot",
+          "count": 1,
+          "text": "1"
+        }
+      ],
+      "answerId": "n3"
+    }
+  },
+  {
+    "id": "en.mam.109",
+    "skillId": "en.numbers",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "listen-choose",
+    "prompt": "Nghe số đếm và chạm vào số chấm đúng!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đếm số chấm trong mỗi ô.",
+      "'four' là số 4. Chạm vào ô có 4 chấm nhé!"
+    ],
+    "payload": {
+      "say": "four",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "n3",
+          "asset": "dot",
+          "count": 3,
+          "text": "3"
+        },
+        {
+          "id": "n4",
+          "asset": "dot",
+          "count": 4,
+          "text": "4"
+        },
+        {
+          "id": "n6",
+          "asset": "dot",
+          "count": 6,
+          "text": "6"
+        }
+      ],
+      "answerId": "n4"
+    }
+  },
+  {
+    "id": "en.mam.110",
+    "skillId": "en.numbers",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "listen-choose",
+    "prompt": "Nghe số đếm và chạm vào số chấm đúng!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đếm số chấm trong mỗi ô.",
+      "'five' là số 5. Chạm vào ô có 5 chấm nhé!"
+    ],
+    "payload": {
+      "say": "five",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "n5",
+          "asset": "dot",
+          "count": 5,
+          "text": "5"
+        },
+        {
+          "id": "n6",
+          "asset": "dot",
+          "count": 6,
+          "text": "6"
+        },
+        {
+          "id": "n4",
+          "asset": "dot",
+          "count": 4,
+          "text": "4"
+        }
+      ],
+      "answerId": "n5"
+    }
   }
 ]

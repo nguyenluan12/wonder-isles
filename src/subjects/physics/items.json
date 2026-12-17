@@ -11127,5 +11127,520 @@
       ],
       "answerId": "dung"
     }
+  },
+  {
+    "id": "ph.tan.101",
+    "skillId": "phys.materials",
+    "tier": "tan",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Vì sao xoong nồi thường làm bằng kim loại?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Kim loại để trên bếp nóng lên rất nhanh.",
+      "Vì kim loại truyền nhiệt tốt, nấu nhanh chín."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "pan",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai0",
+          "text": "Vì kim loại rất nhẹ"
+        },
+        {
+          "id": "sai1",
+          "text": "Vì kim loại có nhiều màu"
+        },
+        {
+          "id": "dung",
+          "text": "Vì kim loại truyền nhiệt tốt, nấu nhanh chín"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph.tan.102",
+    "skillId": "phys.materials",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Vì sao cán chảo thường làm bằng nhựa hoặc gỗ?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Gỗ và nhựa không nóng lên nhanh như kim loại.",
+      "Vì nhựa, gỗ ít truyền nhiệt nên cầm không bị bỏng."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "pan",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "dung",
+          "text": "Vì nhựa, gỗ ít truyền nhiệt nên cầm không bị bỏng"
+        },
+        {
+          "id": "sai1",
+          "text": "Vì nhựa, gỗ nặng hơn sắt"
+        },
+        {
+          "id": "sai0",
+          "text": "Vì nhựa, gỗ đẹp hơn"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph.tan.103",
+    "skillId": "phys.materials",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Vì sao cửa sổ thường lắp kính?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Nhìn xuyên qua kính được.",
+      "Vì kính trong suốt, cho ánh sáng đi qua."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "window",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai1",
+          "text": "Vì kính không bao giờ vỡ"
+        },
+        {
+          "id": "dung",
+          "text": "Vì kính trong suốt, cho ánh sáng đi qua"
+        },
+        {
+          "id": "sai0",
+          "text": "Vì kính mềm, dễ uốn"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph.tan.104",
+    "skillId": "phys.materials",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Áo mưa làm bằng vật liệu gì để nước không thấm qua?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Vải bông và giấy đều thấm nước.",
+      "Ni lông hoặc nhựa."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "umbrella",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "dung",
+          "text": "Ni lông hoặc nhựa"
+        },
+        {
+          "id": "sai0",
+          "text": "Vải bông"
+        },
+        {
+          "id": "sai1",
+          "text": "Giấy"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph.tan.105",
+    "skillId": "phys.materials",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Dây chun buộc tóc làm bằng gì mà kéo dãn được?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Vật liệu này co giãn, buông tay thì co lại.",
+      "Cao su."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "sai1",
+          "text": "Đá"
+        },
+        {
+          "id": "dung",
+          "text": "Cao su"
+        },
+        {
+          "id": "sai0",
+          "text": "Thủy tinh"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph.tan.106",
+    "skillId": "phys.materials",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Dây điện: lõi bên trong bằng đồng, vỏ ngoài bọc nhựa. Vì sao?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Nhựa không cho dòng điện đi qua.",
+      "Đồng dẫn điện, nhựa cách điện để không bị giật."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "bulb",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "dung",
+          "text": "Đồng dẫn điện, nhựa cách điện để không bị giật"
+        },
+        {
+          "id": "sai0",
+          "text": "Đồng cho đẹp, nhựa cho nặng"
+        },
+        {
+          "id": "sai1",
+          "text": "Cả hai đều để dẫn điện"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph.tan.107",
+    "skillId": "phys.materials",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Vì sao người ta xây nhà bằng gạch và xi măng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Nhà cần chắc chắn, đứng vững nhiều năm.",
+      "Vì chúng cứng và bền, chịu được mưa nắng."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "house-3",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai0",
+          "text": "Vì chúng nhẹ như giấy"
+        },
+        {
+          "id": "sai1",
+          "text": "Vì chúng trong suốt"
+        },
+        {
+          "id": "dung",
+          "text": "Vì chúng cứng và bền, chịu được mưa nắng"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph.tan.108",
+    "skillId": "phys.materials",
+    "tier": "tan",
+    "difficulty": 5,
+    "minigame": "multiple-choice",
+    "prompt": "Chai nhựa và lon nhôm đã dùng xong thì nên làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Nhựa và nhôm có thể làm thành đồ mới.",
+      "Bỏ riêng để tái chế thành đồ mới."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "bottle",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai0",
+          "text": "Vứt xuống sông"
+        },
+        {
+          "id": "dung",
+          "text": "Bỏ riêng để tái chế thành đồ mới"
+        },
+        {
+          "id": "sai1",
+          "text": "Đốt đi cho nhanh"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph.tan.121",
+    "skillId": "phys.density",
+    "tier": "tan",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Đổ dầu ăn vào cốc nước, dầu sẽ thế nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Dầu nhẹ hơn nước cùng một lượng.",
+      "Nổi lên trên mặt nước."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "water-drop",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai1",
+          "text": "Biến mất"
+        },
+        {
+          "id": "dung",
+          "text": "Nổi lên trên mặt nước"
+        },
+        {
+          "id": "sai0",
+          "text": "Chìm xuống đáy"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph.tan.122",
+    "skillId": "phys.density",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Vì sao viên đá lạnh nổi trong cốc nước?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Nước khi đông thành đá thì nở ra, nhẹ hơn.",
+      "Vì nước đá nhẹ hơn nước cùng thể tích."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "water-drop",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "dung",
+          "text": "Vì nước đá nhẹ hơn nước cùng thể tích"
+        },
+        {
+          "id": "sai1",
+          "text": "Vì viên đá nhỏ",
+          "errorTag": "physics.small-always-floats"
+        },
+        {
+          "id": "sai0",
+          "text": "Vì nước đá rất lạnh"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph.tan.123",
+    "skillId": "phys.density",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Nhỏ mật ong vào cốc nước, mật ong sẽ thế nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Mật ong nặng hơn nước cùng một lượng.",
+      "Chìm xuống đáy cốc."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "water-drop",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai0",
+          "text": "Nổi lên trên"
+        },
+        {
+          "id": "sai1",
+          "text": "Bay lên"
+        },
+        {
+          "id": "dung",
+          "text": "Chìm xuống đáy cốc"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph.tan.124",
+    "skillId": "phys.density",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Viên đất nặn vo tròn thì chìm. Nặn thành hình chiếc thuyền thì sao?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Hình thuyền đẩy được nhiều nước hơn.",
+      "Có thể nổi."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "boat",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai0",
+          "text": "Vẫn chắc chắn chìm"
+        },
+        {
+          "id": "dung",
+          "text": "Có thể nổi"
+        },
+        {
+          "id": "sai1",
+          "text": "Tan ngay trong nước"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph.tan.125",
+    "skillId": "phys.density",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Vì sao bơi ở biển thấy dễ nổi hơn bơi ở hồ?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Nhớ quả trứng nổi trong nước muối.",
+      "Vì nước biển mặn, đỡ người tốt hơn."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "water",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai0",
+          "text": "Vì biển có sóng"
+        },
+        {
+          "id": "sai1",
+          "text": "Vì nước biển lạnh hơn"
+        },
+        {
+          "id": "dung",
+          "text": "Vì nước biển mặn, đỡ người tốt hơn"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "ph.tan.126",
+    "skillId": "phys.density",
+    "tier": "tan",
+    "difficulty": 5,
+    "minigame": "multiple-choice",
+    "prompt": "Một khúc gỗ to nổi, một viên sỏi nhỏ chìm. Điều đó cho thấy gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Gỗ nhẹ hơn nước, sỏi nặng hơn nước cùng thể tích.",
+      "Nổi hay chìm không chỉ do to hay nhỏ, mà do chất làm nên vật."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "log",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai1",
+          "text": "Vật nhỏ luôn nổi",
+          "errorTag": "physics.small-always-floats"
+        },
+        {
+          "id": "sai0",
+          "text": "Vật to luôn nổi",
+          "errorTag": "physics.big-always-floats"
+        },
+        {
+          "id": "dung",
+          "text": "Nổi hay chìm không chỉ do to hay nhỏ, mà do chất làm nên vật"
+        }
+      ],
+      "answerId": "dung"
+    }
   }
 ]
