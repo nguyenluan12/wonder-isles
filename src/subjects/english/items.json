@@ -6088,5 +6088,3480 @@
       ],
       "answerId": "purple"
     }
+  },
+  {
+    "id": "en2.mam.101",
+    "skillId": "en.animals",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào con vật đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là tên một con vật.",
+      "'duck' là con vịt."
+    ],
+    "payload": {
+      "say": "duck",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "pig",
+          "asset": "pig"
+        },
+        {
+          "id": "turtle",
+          "asset": "turtle"
+        },
+        {
+          "id": "duckling",
+          "asset": "duckling"
+        }
+      ],
+      "answerId": "duckling"
+    }
+  },
+  {
+    "id": "en2.mam.102",
+    "skillId": "en.animals",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào con vật đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là tên một con vật.",
+      "'chicken' là con gà."
+    ],
+    "payload": {
+      "say": "chicken",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "rabbit",
+          "asset": "rabbit"
+        },
+        {
+          "id": "chicken",
+          "asset": "chicken"
+        },
+        {
+          "id": "elephant",
+          "asset": "elephant"
+        }
+      ],
+      "answerId": "chicken"
+    }
+  },
+  {
+    "id": "en2.mam.103",
+    "skillId": "en.animals",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào con vật đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là tên một con vật.",
+      "'sheep' là con cừu."
+    ],
+    "payload": {
+      "say": "sheep",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "turtle",
+          "asset": "turtle"
+        },
+        {
+          "id": "sheep",
+          "asset": "sheep"
+        },
+        {
+          "id": "bee",
+          "asset": "bee"
+        }
+      ],
+      "answerId": "sheep"
+    }
+  },
+  {
+    "id": "en2.mam.104",
+    "skillId": "en.animals",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào con vật đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là tên một con vật.",
+      "'bear' là con gấu."
+    ],
+    "payload": {
+      "say": "bear",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "giraffe",
+          "asset": "giraffe"
+        },
+        {
+          "id": "octopus",
+          "asset": "octopus"
+        },
+        {
+          "id": "bear",
+          "asset": "bear"
+        }
+      ],
+      "answerId": "bear"
+    }
+  },
+  {
+    "id": "en2.mam.105",
+    "skillId": "en.animals",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào con vật đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là tên một con vật.",
+      "'tiger' là con hổ."
+    ],
+    "payload": {
+      "say": "tiger",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "bird",
+          "asset": "bird"
+        },
+        {
+          "id": "monkey",
+          "asset": "monkey"
+        },
+        {
+          "id": "tiger",
+          "asset": "tiger"
+        }
+      ],
+      "answerId": "tiger"
+    }
+  },
+  {
+    "id": "en2.mam.106",
+    "skillId": "en.animals",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào con vật đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là tên một con vật.",
+      "'giraffe' là hươu cao cổ."
+    ],
+    "payload": {
+      "say": "giraffe",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "giraffe",
+          "asset": "giraffe"
+        },
+        {
+          "id": "bear",
+          "asset": "bear"
+        },
+        {
+          "id": "monkey",
+          "asset": "monkey"
+        }
+      ],
+      "answerId": "giraffe"
+    }
+  },
+  {
+    "id": "en2.mam.107",
+    "skillId": "en.animals",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào con vật đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là tên một con vật.",
+      "'zebra' là ngựa vằn."
+    ],
+    "payload": {
+      "say": "zebra",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "zebra",
+          "asset": "zebra"
+        },
+        {
+          "id": "lion",
+          "asset": "lion"
+        },
+        {
+          "id": "duckling",
+          "asset": "duckling"
+        }
+      ],
+      "answerId": "zebra"
+    }
+  },
+  {
+    "id": "en2.mam.108",
+    "skillId": "en.animals",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào con vật đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là tên một con vật.",
+      "'snake' là con rắn."
+    ],
+    "payload": {
+      "say": "snake",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "owl",
+          "asset": "owl"
+        },
+        {
+          "id": "dolphin",
+          "asset": "dolphin"
+        },
+        {
+          "id": "snake",
+          "asset": "snake"
+        }
+      ],
+      "answerId": "snake"
+    }
+  },
+  {
+    "id": "en2.mam.109",
+    "skillId": "en.animals",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào con vật đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là tên một con vật.",
+      "'turtle' là con rùa."
+    ],
+    "payload": {
+      "say": "turtle",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "turtle",
+          "asset": "turtle"
+        },
+        {
+          "id": "octopus",
+          "asset": "octopus"
+        },
+        {
+          "id": "butterfly",
+          "asset": "butterfly"
+        }
+      ],
+      "answerId": "turtle"
+    }
+  },
+  {
+    "id": "en2.mam.110",
+    "skillId": "en.animals",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào con vật đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là tên một con vật.",
+      "'butterfly' là con bướm."
+    ],
+    "payload": {
+      "say": "butterfly",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "monkey",
+          "asset": "monkey"
+        },
+        {
+          "id": "butterfly",
+          "asset": "butterfly"
+        },
+        {
+          "id": "pig",
+          "asset": "pig"
+        }
+      ],
+      "answerId": "butterfly"
+    }
+  },
+  {
+    "id": "en2.mam.111",
+    "skillId": "en.animals",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào con vật đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là tên một con vật.",
+      "'bee' là con ong."
+    ],
+    "payload": {
+      "say": "bee",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "crab",
+          "asset": "crab"
+        },
+        {
+          "id": "bird",
+          "asset": "bird"
+        },
+        {
+          "id": "bee",
+          "asset": "bee"
+        }
+      ],
+      "answerId": "bee"
+    }
+  },
+  {
+    "id": "en2.mam.112",
+    "skillId": "en.animals",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào con vật đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là tên một con vật.",
+      "'mouse' là con chuột."
+    ],
+    "payload": {
+      "say": "mouse",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "mouse",
+          "asset": "mouse"
+        },
+        {
+          "id": "dolphin",
+          "asset": "dolphin"
+        },
+        {
+          "id": "whale",
+          "asset": "whale"
+        }
+      ],
+      "answerId": "mouse"
+    }
+  },
+  {
+    "id": "en2.mam.113",
+    "skillId": "en.animals",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "sort-bins",
+    "prompt": "Mỗi con vật sống ở đâu? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem con vật này đi, bơi hay bay.",
+      "Trên cạn: con vật đi bộ trên cạn. Bay trên trời: con vật bay trên trời.",
+      "Bay trên trời: con bướm, con ong."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "land",
+          "label": "Trên cạn",
+          "asset": "land"
+        },
+        {
+          "id": "sky",
+          "label": "Bay trên trời",
+          "asset": "sky"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "sheep"
+          },
+          "bin": "land"
+        },
+        {
+          "card": {
+            "asset": "goat"
+          },
+          "bin": "land"
+        },
+        {
+          "card": {
+            "asset": "butterfly"
+          },
+          "bin": "sky"
+        },
+        {
+          "card": {
+            "asset": "bee"
+          },
+          "bin": "sky"
+        }
+      ]
+    }
+  },
+  {
+    "id": "en2.mam.114",
+    "skillId": "en.animals",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "sort-bins",
+    "prompt": "Mỗi con vật sống ở đâu? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem con vật này đi, bơi hay bay.",
+      "Dưới nước: con vật bơi dưới nước. Bay trên trời: con vật bay trên trời.",
+      "Bay trên trời: con cú."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "water",
+          "label": "Dưới nước",
+          "asset": "water"
+        },
+        {
+          "id": "sky",
+          "label": "Bay trên trời",
+          "asset": "sky"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "dolphin"
+          },
+          "bin": "water"
+        },
+        {
+          "card": {
+            "asset": "shark"
+          },
+          "bin": "water"
+        },
+        {
+          "card": {
+            "asset": "owl"
+          },
+          "bin": "sky"
+        }
+      ]
+    }
+  },
+  {
+    "id": "en2.mam.115",
+    "skillId": "en.animals",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Mỗi con vật sống ở đâu? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem con vật này đi, bơi hay bay.",
+      "Trên cạn: con vật đi bộ trên cạn. Dưới nước: con vật bơi dưới nước.",
+      "Dưới nước: cá heo."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "land",
+          "label": "Trên cạn",
+          "asset": "land"
+        },
+        {
+          "id": "water",
+          "label": "Dưới nước",
+          "asset": "water"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "tiger"
+          },
+          "bin": "land"
+        },
+        {
+          "card": {
+            "asset": "bear"
+          },
+          "bin": "land"
+        },
+        {
+          "card": {
+            "asset": "dolphin"
+          },
+          "bin": "water"
+        }
+      ]
+    }
+  },
+  {
+    "id": "en2.mam.116",
+    "skillId": "en.animals",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Mỗi con vật sống ở đâu? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem con vật này đi, bơi hay bay.",
+      "Trên cạn: con vật đi bộ trên cạn. Bay trên trời: con vật bay trên trời.",
+      "Bay trên trời: con chim, con ong."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "land",
+          "label": "Trên cạn",
+          "asset": "land"
+        },
+        {
+          "id": "sky",
+          "label": "Bay trên trời",
+          "asset": "sky"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "zebra"
+          },
+          "bin": "land"
+        },
+        {
+          "card": {
+            "asset": "mouse"
+          },
+          "bin": "land"
+        },
+        {
+          "card": {
+            "asset": "bird"
+          },
+          "bin": "sky"
+        },
+        {
+          "card": {
+            "asset": "bee"
+          },
+          "bin": "sky"
+        }
+      ]
+    }
+  },
+  {
+    "id": "en2.choi.115",
+    "skillId": "en.animals",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "drag-match",
+    "prompt": "Ghép mỗi từ tiếng Anh với con vật đúng!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc từng từ thật chậm nhé.",
+      "Chạm vào một từ, rồi chạm vào con vật của nó.",
+      "duck = con vịt · chicken = con gà · sheep = con cừu"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "duck"
+          },
+          "right": {
+            "asset": "duckling"
+          }
+        },
+        {
+          "left": {
+            "text": "chicken"
+          },
+          "right": {
+            "asset": "chicken"
+          }
+        },
+        {
+          "left": {
+            "text": "sheep"
+          },
+          "right": {
+            "asset": "sheep"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "en2.choi.116",
+    "skillId": "en.animals",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "drag-match",
+    "prompt": "Ghép mỗi từ tiếng Anh với con vật đúng!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc từng từ thật chậm nhé.",
+      "Chạm vào một từ, rồi chạm vào con vật của nó.",
+      "bear = con gấu · tiger = con hổ · giraffe = hươu cao cổ"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "bear"
+          },
+          "right": {
+            "asset": "bear"
+          }
+        },
+        {
+          "left": {
+            "text": "tiger"
+          },
+          "right": {
+            "asset": "tiger"
+          }
+        },
+        {
+          "left": {
+            "text": "giraffe"
+          },
+          "right": {
+            "asset": "giraffe"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "en2.choi.117",
+    "skillId": "en.animals",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "drag-match",
+    "prompt": "Ghép mỗi từ tiếng Anh với con vật đúng!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc từng từ thật chậm nhé.",
+      "Chạm vào một từ, rồi chạm vào con vật của nó.",
+      "zebra = ngựa vằn · snake = con rắn · turtle = con rùa"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "zebra"
+          },
+          "right": {
+            "asset": "zebra"
+          }
+        },
+        {
+          "left": {
+            "text": "snake"
+          },
+          "right": {
+            "asset": "snake"
+          }
+        },
+        {
+          "left": {
+            "text": "turtle"
+          },
+          "right": {
+            "asset": "turtle"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "en2.choi.118",
+    "skillId": "en.animals",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "drag-match",
+    "prompt": "Ghép mỗi từ tiếng Anh với con vật đúng!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc từng từ thật chậm nhé.",
+      "Chạm vào một từ, rồi chạm vào con vật của nó.",
+      "butterfly = con bướm · bee = con ong · owl = con cú"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "butterfly"
+          },
+          "right": {
+            "asset": "butterfly"
+          }
+        },
+        {
+          "left": {
+            "text": "bee"
+          },
+          "right": {
+            "asset": "bee"
+          }
+        },
+        {
+          "left": {
+            "text": "owl"
+          },
+          "right": {
+            "asset": "owl"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "en2.choi.119",
+    "skillId": "en.animals",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Hình nào là 'penguin'?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại từ tiếng Anh nhé.",
+      "Đây là tên một con vật.",
+      "'penguin' là chim cánh cụt."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "chicken",
+          "asset": "chicken"
+        },
+        {
+          "id": "penguin",
+          "asset": "penguin"
+        },
+        {
+          "id": "shark",
+          "asset": "shark"
+        }
+      ],
+      "answerId": "penguin"
+    }
+  },
+  {
+    "id": "en2.choi.120",
+    "skillId": "en.animals",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Hình nào là 'dolphin'?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại từ tiếng Anh nhé.",
+      "Đây là tên một con vật.",
+      "'dolphin' là cá heo."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "dolphin",
+          "asset": "dolphin"
+        },
+        {
+          "id": "owl",
+          "asset": "owl"
+        },
+        {
+          "id": "sheep",
+          "asset": "sheep"
+        }
+      ],
+      "answerId": "dolphin"
+    }
+  },
+  {
+    "id": "en2.choi.121",
+    "skillId": "en.animals",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Hình nào là 'shark'?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại từ tiếng Anh nhé.",
+      "Đây là tên một con vật.",
+      "'shark' là cá mập."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "lion",
+          "asset": "lion"
+        },
+        {
+          "id": "shark",
+          "asset": "shark"
+        },
+        {
+          "id": "mouse",
+          "asset": "mouse"
+        }
+      ],
+      "answerId": "shark"
+    }
+  },
+  {
+    "id": "en2.choi.122",
+    "skillId": "en.animals",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Hình nào là 'goat'?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại từ tiếng Anh nhé.",
+      "Đây là tên một con vật.",
+      "'goat' là con dê."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "sheep",
+          "asset": "sheep"
+        },
+        {
+          "id": "goat",
+          "asset": "goat"
+        },
+        {
+          "id": "chicken",
+          "asset": "chicken"
+        }
+      ],
+      "answerId": "goat"
+    }
+  },
+  {
+    "id": "en2.choi.123",
+    "skillId": "en.animals",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Hình nào là 'frog'?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại từ tiếng Anh nhé.",
+      "Đây là tên một con vật.",
+      "'frog' là con ếch."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "butterfly",
+          "asset": "butterfly"
+        },
+        {
+          "id": "sheep",
+          "asset": "sheep"
+        },
+        {
+          "id": "frog",
+          "asset": "frog"
+        }
+      ],
+      "answerId": "frog"
+    }
+  },
+  {
+    "id": "en2.choi.124",
+    "skillId": "en.animals",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Hình nào là 'mouse'?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại từ tiếng Anh nhé.",
+      "Đây là tên một con vật.",
+      "'mouse' là con chuột."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "mouse",
+          "asset": "mouse"
+        },
+        {
+          "id": "turtle",
+          "asset": "turtle"
+        },
+        {
+          "id": "penguin",
+          "asset": "penguin"
+        }
+      ],
+      "answerId": "mouse"
+    }
+  },
+  {
+    "id": "en2.choi.125",
+    "skillId": "en.animals",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Hình nào là 'giraffe'?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại từ tiếng Anh nhé.",
+      "Đây là tên một con vật.",
+      "'giraffe' là hươu cao cổ."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "owl",
+          "asset": "owl"
+        },
+        {
+          "id": "giraffe",
+          "asset": "giraffe"
+        },
+        {
+          "id": "zebra",
+          "asset": "zebra"
+        }
+      ],
+      "answerId": "giraffe"
+    }
+  },
+  {
+    "id": "en2.choi.126",
+    "skillId": "en.animals",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Hình nào là 'tiger'?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại từ tiếng Anh nhé.",
+      "Đây là tên một con vật.",
+      "'tiger' là con hổ."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "butterfly",
+          "asset": "butterfly"
+        },
+        {
+          "id": "tiger",
+          "asset": "tiger"
+        },
+        {
+          "id": "sheep",
+          "asset": "sheep"
+        }
+      ],
+      "answerId": "tiger"
+    }
+  },
+  {
+    "id": "en2.choi.127",
+    "skillId": "en.animals",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Mỗi con vật sống ở đâu? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem con vật này đi, bơi hay bay.",
+      "Trên cạn: con vật đi bộ trên cạn. Dưới nước: con vật bơi dưới nước.",
+      "Dưới nước: cá heo, cá mập."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "land",
+          "label": "Trên cạn",
+          "asset": "land"
+        },
+        {
+          "id": "water",
+          "label": "Dưới nước",
+          "asset": "water"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "sheep",
+            "text": "sheep"
+          },
+          "bin": "land"
+        },
+        {
+          "card": {
+            "asset": "goat",
+            "text": "goat"
+          },
+          "bin": "land"
+        },
+        {
+          "card": {
+            "asset": "dolphin",
+            "text": "dolphin"
+          },
+          "bin": "water"
+        },
+        {
+          "card": {
+            "asset": "shark",
+            "text": "shark"
+          },
+          "bin": "water"
+        }
+      ]
+    }
+  },
+  {
+    "id": "en2.choi.128",
+    "skillId": "en.animals",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Mỗi con vật sống ở đâu? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem con vật này đi, bơi hay bay.",
+      "Trên cạn: con vật đi bộ trên cạn. Bay trên trời: con vật bay trên trời.",
+      "Bay trên trời: con cú, con ong."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "land",
+          "label": "Trên cạn",
+          "asset": "land"
+        },
+        {
+          "id": "sky",
+          "label": "Bay trên trời",
+          "asset": "sky"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "zebra",
+            "text": "zebra"
+          },
+          "bin": "land"
+        },
+        {
+          "card": {
+            "asset": "giraffe",
+            "text": "giraffe"
+          },
+          "bin": "land"
+        },
+        {
+          "card": {
+            "asset": "owl",
+            "text": "owl"
+          },
+          "bin": "sky"
+        },
+        {
+          "card": {
+            "asset": "bee",
+            "text": "bee"
+          },
+          "bin": "sky"
+        }
+      ]
+    }
+  },
+  {
+    "id": "en2.choi.129",
+    "skillId": "en.animals",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "sort-bins",
+    "prompt": "Mỗi con vật sống ở đâu? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem con vật này đi, bơi hay bay.",
+      "Dưới nước: con vật bơi dưới nước. Bay trên trời: con vật bay trên trời.",
+      "Bay trên trời: con bướm, con chim."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "water",
+          "label": "Dưới nước",
+          "asset": "water"
+        },
+        {
+          "id": "sky",
+          "label": "Bay trên trời",
+          "asset": "sky"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "whale",
+            "text": "whale"
+          },
+          "bin": "water"
+        },
+        {
+          "card": {
+            "asset": "crab",
+            "text": "crab"
+          },
+          "bin": "water"
+        },
+        {
+          "card": {
+            "asset": "butterfly",
+            "text": "butterfly"
+          },
+          "bin": "sky"
+        },
+        {
+          "card": {
+            "asset": "bird",
+            "text": "bird"
+          },
+          "bin": "sky"
+        }
+      ]
+    }
+  },
+  {
+    "id": "en2.choi.130",
+    "skillId": "en.animals",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "sort-bins",
+    "prompt": "Mỗi con vật sống ở đâu? Xếp vào đúng nhóm nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem con vật này đi, bơi hay bay.",
+      "Trên cạn: con vật đi bộ trên cạn. Dưới nước: con vật bơi dưới nước.",
+      "Dưới nước: bạch tuộc, con cá."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "land",
+          "label": "Trên cạn",
+          "asset": "land"
+        },
+        {
+          "id": "water",
+          "label": "Dưới nước",
+          "asset": "water"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "bear",
+            "text": "bear"
+          },
+          "bin": "land"
+        },
+        {
+          "card": {
+            "asset": "chicken",
+            "text": "chicken"
+          },
+          "bin": "land"
+        },
+        {
+          "card": {
+            "asset": "mouse",
+            "text": "mouse"
+          },
+          "bin": "land"
+        },
+        {
+          "card": {
+            "asset": "octopus",
+            "text": "octopus"
+          },
+          "bin": "water"
+        },
+        {
+          "card": {
+            "asset": "fish",
+            "text": "fish"
+          },
+          "bin": "water"
+        }
+      ]
+    }
+  },
+  {
+    "id": "en2.tan.144",
+    "skillId": "en.animals",
+    "tier": "tan",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Which animal has a long neck?",
+    "promptLang": "en-US",
+    "hints": [
+      "Đọc kỹ câu hỏi tiếng Anh nhé.",
+      "Gợi ý: con vật đó có cái cổ rất dài.",
+      "The answer is 'giraffe'."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "pig",
+          "asset": "pig",
+          "text": "pig"
+        },
+        {
+          "id": "giraffe",
+          "asset": "giraffe",
+          "text": "giraffe"
+        },
+        {
+          "id": "rabbit",
+          "asset": "rabbit",
+          "text": "rabbit"
+        }
+      ],
+      "answerId": "giraffe"
+    }
+  },
+  {
+    "id": "en2.tan.145",
+    "skillId": "en.animals",
+    "tier": "tan",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Which animal makes honey?",
+    "promptLang": "en-US",
+    "hints": [
+      "Đọc kỹ câu hỏi tiếng Anh nhé.",
+      "Gợi ý: con vật nhỏ, biết bay, làm ra mật.",
+      "The answer is 'bee'."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "frog",
+          "asset": "frog",
+          "text": "frog"
+        },
+        {
+          "id": "cow",
+          "asset": "cow",
+          "text": "cow"
+        },
+        {
+          "id": "bee",
+          "asset": "bee",
+          "text": "bee"
+        }
+      ],
+      "answerId": "bee"
+    }
+  },
+  {
+    "id": "en2.tan.146",
+    "skillId": "en.animals",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Which animal says 'baa'?",
+    "promptLang": "en-US",
+    "hints": [
+      "Đọc kỹ câu hỏi tiếng Anh nhé.",
+      "Gợi ý: con vật có bộ lông xoăn trắng.",
+      "The answer is 'sheep'."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "sheep",
+          "asset": "sheep",
+          "text": "sheep"
+        },
+        {
+          "id": "duckling",
+          "asset": "duckling",
+          "text": "duck"
+        },
+        {
+          "id": "dog",
+          "asset": "dog",
+          "text": "dog"
+        }
+      ],
+      "answerId": "sheep"
+    }
+  },
+  {
+    "id": "en2.tan.147",
+    "skillId": "en.animals",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Which animal has black and white stripes?",
+    "promptLang": "en-US",
+    "hints": [
+      "Đọc kỹ câu hỏi tiếng Anh nhé.",
+      "Gợi ý: con vật giống con ngựa, có sọc.",
+      "The answer is 'zebra'."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "lion",
+          "asset": "lion",
+          "text": "lion"
+        },
+        {
+          "id": "zebra",
+          "asset": "zebra",
+          "text": "zebra"
+        },
+        {
+          "id": "pig",
+          "asset": "pig",
+          "text": "pig"
+        }
+      ],
+      "answerId": "zebra"
+    }
+  },
+  {
+    "id": "en2.tan.148",
+    "skillId": "en.animals",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Which animal flies at night and says 'hoo hoo'?",
+    "promptLang": "en-US",
+    "hints": [
+      "Đọc kỹ câu hỏi tiếng Anh nhé.",
+      "Gợi ý: con chim mắt to, thức ban đêm.",
+      "The answer is 'owl'."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "owl",
+          "asset": "owl",
+          "text": "owl"
+        },
+        {
+          "id": "chicken",
+          "asset": "chicken",
+          "text": "chicken"
+        },
+        {
+          "id": "cow",
+          "asset": "cow",
+          "text": "cow"
+        }
+      ],
+      "answerId": "owl"
+    }
+  },
+  {
+    "id": "en2.tan.149",
+    "skillId": "en.animals",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Which animal can jump and says 'ribbit'?",
+    "promptLang": "en-US",
+    "hints": [
+      "Đọc kỹ câu hỏi tiếng Anh nhé.",
+      "Gợi ý: con vật màu xanh, sống gần ao.",
+      "The answer is 'frog'."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "snake",
+          "asset": "snake",
+          "text": "snake"
+        },
+        {
+          "id": "turtle",
+          "asset": "turtle",
+          "text": "turtle"
+        },
+        {
+          "id": "frog",
+          "asset": "frog",
+          "text": "frog"
+        }
+      ],
+      "answerId": "frog"
+    }
+  },
+  {
+    "id": "en2.tan.150",
+    "skillId": "en.animals",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Which animal has no legs?",
+    "promptLang": "en-US",
+    "hints": [
+      "Đọc kỹ câu hỏi tiếng Anh nhé.",
+      "Gợi ý: con vật dài, bò trườn trên đất.",
+      "The answer is 'snake'."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "chicken",
+          "asset": "chicken",
+          "text": "chicken"
+        },
+        {
+          "id": "horse",
+          "asset": "horse",
+          "text": "horse"
+        },
+        {
+          "id": "snake",
+          "asset": "snake",
+          "text": "snake"
+        }
+      ],
+      "answerId": "snake"
+    }
+  },
+  {
+    "id": "en2.tan.151",
+    "skillId": "en.animals",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Which animal carries its house on its back?",
+    "promptLang": "en-US",
+    "hints": [
+      "Đọc kỹ câu hỏi tiếng Anh nhé.",
+      "Gợi ý: con vật đi rất chậm, có mai cứng.",
+      "The answer is 'turtle'."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "turtle",
+          "asset": "turtle",
+          "text": "turtle"
+        },
+        {
+          "id": "tiger",
+          "asset": "tiger",
+          "text": "tiger"
+        },
+        {
+          "id": "rabbit",
+          "asset": "rabbit",
+          "text": "rabbit"
+        }
+      ],
+      "answerId": "turtle"
+    }
+  },
+  {
+    "id": "en2.tan.152",
+    "skillId": "en.animals",
+    "tier": "tan",
+    "difficulty": 5,
+    "minigame": "multiple-choice",
+    "prompt": "Which bird cannot fly but swims very well?",
+    "promptLang": "en-US",
+    "hints": [
+      "Đọc kỹ câu hỏi tiếng Anh nhé.",
+      "Gợi ý: con chim sống ở xứ lạnh.",
+      "The answer is 'penguin'."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "owl",
+          "asset": "owl",
+          "text": "owl"
+        },
+        {
+          "id": "bird",
+          "asset": "bird",
+          "text": "bird"
+        },
+        {
+          "id": "penguin",
+          "asset": "penguin",
+          "text": "penguin"
+        }
+      ],
+      "answerId": "penguin"
+    }
+  },
+  {
+    "id": "en2.tan.153",
+    "skillId": "en.animals",
+    "tier": "tan",
+    "difficulty": 5,
+    "minigame": "multiple-choice",
+    "prompt": "Which animal is very small and says 'squeak'?",
+    "promptLang": "en-US",
+    "hints": [
+      "Đọc kỹ câu hỏi tiếng Anh nhé.",
+      "Gợi ý: con vật bé xíu, đuôi dài.",
+      "The answer is 'mouse'."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "mouse",
+          "asset": "mouse",
+          "text": "mouse"
+        },
+        {
+          "id": "elephant",
+          "asset": "elephant",
+          "text": "elephant"
+        },
+        {
+          "id": "bear",
+          "asset": "bear",
+          "text": "bear"
+        }
+      ],
+      "answerId": "mouse"
+    }
+  },
+  {
+    "id": "en2.tan.154",
+    "skillId": "en.animals",
+    "tier": "tan",
+    "difficulty": 1,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu: \"Con ếch biết nhảy\"",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu thường bắt đầu bằng con vật (The cat, Fish...) hoặc 'I'.",
+      "Từ đầu tiên là 'The'.",
+      "Câu đúng: The frog can jump."
+    ],
+    "payload": {
+      "tokens": [
+        "The",
+        "frog",
+        "can",
+        "jump"
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en2.tan.155",
+    "skillId": "en.animals",
+    "tier": "tan",
+    "difficulty": 1,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu: \"Con gấu rất to\"",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu thường bắt đầu bằng con vật (The cat, Fish...) hoặc 'I'.",
+      "Từ đầu tiên là 'The'.",
+      "Câu đúng: The bear is big."
+    ],
+    "payload": {
+      "tokens": [
+        "The",
+        "bear",
+        "is",
+        "big"
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en2.tan.156",
+    "skillId": "en.animals",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu: \"Tôi thích cá heo\"",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu thường bắt đầu bằng con vật (The cat, Fish...) hoặc 'I'.",
+      "Từ đầu tiên là 'I'.",
+      "Câu đúng: I like dolphins."
+    ],
+    "payload": {
+      "tokens": [
+        "I",
+        "like",
+        "dolphins"
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en2.tan.157",
+    "skillId": "en.animals",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu: \"Con ong biết bay\"",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu thường bắt đầu bằng con vật (The cat, Fish...) hoặc 'I'.",
+      "Từ đầu tiên là 'A'.",
+      "Câu đúng: A bee can fly."
+    ],
+    "payload": {
+      "tokens": [
+        "A",
+        "bee",
+        "can",
+        "fly"
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en2.tan.158",
+    "skillId": "en.animals",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu: \"Hươu cao cổ rất cao\"",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu thường bắt đầu bằng con vật (The cat, Fish...) hoặc 'I'.",
+      "Từ đầu tiên là 'The'.",
+      "Câu đúng: The giraffe is very tall."
+    ],
+    "payload": {
+      "tokens": [
+        "The",
+        "giraffe",
+        "is",
+        "very",
+        "tall"
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en2.tan.159",
+    "skillId": "en.animals",
+    "tier": "tan",
+    "difficulty": 5,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu: \"Con hổ chạy rất nhanh\"",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu thường bắt đầu bằng con vật (The cat, Fish...) hoặc 'I'.",
+      "Từ đầu tiên là 'The'.",
+      "Câu đúng: The tiger runs very fast."
+    ],
+    "payload": {
+      "tokens": [
+        "The",
+        "tiger",
+        "runs",
+        "very",
+        "fast"
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en3.mam.101",
+    "skillId": "en.house",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào đồ vật đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là một đồ vật trong nhà.",
+      "'TV' là cái ti vi."
+    ],
+    "payload": {
+      "say": "TV",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "tv",
+          "asset": "tv"
+        },
+        {
+          "id": "bag",
+          "asset": "bag"
+        },
+        {
+          "id": "pan",
+          "asset": "pan"
+        }
+      ],
+      "answerId": "tv"
+    }
+  },
+  {
+    "id": "en3.mam.102",
+    "skillId": "en.house",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào đồ vật đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là một đồ vật trong nhà.",
+      "'bowl' là cái bát."
+    ],
+    "payload": {
+      "say": "bowl",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "window",
+          "asset": "window"
+        },
+        {
+          "id": "bag",
+          "asset": "bag"
+        },
+        {
+          "id": "bowl",
+          "asset": "bowl"
+        }
+      ],
+      "answerId": "bowl"
+    }
+  },
+  {
+    "id": "en3.mam.103",
+    "skillId": "en.house",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào đồ vật đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là một đồ vật trong nhà.",
+      "'fork' là cái nĩa."
+    ],
+    "payload": {
+      "say": "fork",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "fork",
+          "asset": "fork"
+        },
+        {
+          "id": "cup",
+          "asset": "cup"
+        },
+        {
+          "id": "toothbrush",
+          "asset": "toothbrush"
+        }
+      ],
+      "answerId": "fork"
+    }
+  },
+  {
+    "id": "en3.mam.104",
+    "skillId": "en.house",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào đồ vật đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là một đồ vật trong nhà.",
+      "'shower' là vòi sen."
+    ],
+    "payload": {
+      "say": "shower",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "shower",
+          "asset": "shower"
+        },
+        {
+          "id": "broom",
+          "asset": "broom"
+        },
+        {
+          "id": "key",
+          "asset": "key"
+        }
+      ],
+      "answerId": "shower"
+    }
+  },
+  {
+    "id": "en3.mam.105",
+    "skillId": "en.house",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào đồ vật đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là một đồ vật trong nhà.",
+      "'toilet' là bồn cầu."
+    ],
+    "payload": {
+      "say": "toilet",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "plate",
+          "asset": "plate"
+        },
+        {
+          "id": "chair",
+          "asset": "chair"
+        },
+        {
+          "id": "toilet",
+          "asset": "toilet"
+        }
+      ],
+      "answerId": "toilet"
+    }
+  },
+  {
+    "id": "en3.mam.106",
+    "skillId": "en.house",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào đồ vật đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là một đồ vật trong nhà.",
+      "'broom' là cái chổi."
+    ],
+    "payload": {
+      "say": "broom",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "obj-clock",
+          "asset": "obj-clock"
+        },
+        {
+          "id": "key",
+          "asset": "key"
+        },
+        {
+          "id": "broom",
+          "asset": "broom"
+        }
+      ],
+      "answerId": "broom"
+    }
+  },
+  {
+    "id": "en3.mam.107",
+    "skillId": "en.house",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào đồ vật đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là một đồ vật trong nhà.",
+      "'bag' là cái cặp."
+    ],
+    "payload": {
+      "say": "bag",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "broom",
+          "asset": "broom"
+        },
+        {
+          "id": "cup",
+          "asset": "cup"
+        },
+        {
+          "id": "bag",
+          "asset": "bag"
+        }
+      ],
+      "answerId": "bag"
+    }
+  },
+  {
+    "id": "en3.mam.108",
+    "skillId": "en.house",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào đồ vật đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là một đồ vật trong nhà.",
+      "'basket' là cái giỏ."
+    ],
+    "payload": {
+      "say": "basket",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "basket",
+          "asset": "basket"
+        },
+        {
+          "id": "obj-clock",
+          "asset": "obj-clock"
+        },
+        {
+          "id": "toilet",
+          "asset": "toilet"
+        }
+      ],
+      "answerId": "basket"
+    }
+  },
+  {
+    "id": "en3.mam.109",
+    "skillId": "en.house",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào đồ vật đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là một đồ vật trong nhà.",
+      "'umbrella' là cái ô."
+    ],
+    "payload": {
+      "say": "umbrella",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "umbrella",
+          "asset": "umbrella"
+        },
+        {
+          "id": "toilet",
+          "asset": "toilet"
+        },
+        {
+          "id": "window",
+          "asset": "window"
+        }
+      ],
+      "answerId": "umbrella"
+    }
+  },
+  {
+    "id": "en3.mam.110",
+    "skillId": "en.house",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào đồ vật đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là một đồ vật trong nhà.",
+      "'mirror' là cái gương."
+    ],
+    "payload": {
+      "say": "mirror",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "fork",
+          "asset": "fork"
+        },
+        {
+          "id": "mirror",
+          "asset": "mirror"
+        },
+        {
+          "id": "bed",
+          "asset": "bed"
+        }
+      ],
+      "answerId": "mirror"
+    }
+  },
+  {
+    "id": "en3.mam.111",
+    "skillId": "en.house",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào đồ vật đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là một đồ vật trong nhà.",
+      "'key' là chìa khóa."
+    ],
+    "payload": {
+      "say": "key",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "key",
+          "asset": "key"
+        },
+        {
+          "id": "fork",
+          "asset": "fork"
+        },
+        {
+          "id": "bag",
+          "asset": "bag"
+        }
+      ],
+      "answerId": "key"
+    }
+  },
+  {
+    "id": "en3.mam.112",
+    "skillId": "en.house",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào đồ vật đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là một đồ vật trong nhà.",
+      "'sofa' là ghế sofa."
+    ],
+    "payload": {
+      "say": "sofa",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "toothbrush",
+          "asset": "toothbrush"
+        },
+        {
+          "id": "sofa",
+          "asset": "sofa"
+        },
+        {
+          "id": "book",
+          "asset": "book"
+        }
+      ],
+      "answerId": "sofa"
+    }
+  },
+  {
+    "id": "en3.mam.113",
+    "skillId": "en.house",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "sort-bins",
+    "prompt": "Mỗi đồ vật thường ở phòng nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem em dùng đồ vật này ở đâu.",
+      "Đồ ăn uống ở bếp, đồ vệ sinh ở phòng tắm, ti vi và ghế sofa ở phòng khách.",
+      "cái bát: Nhà bếp · cái nĩa: Nhà bếp · vòi sen: Phòng tắm"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "kitchen",
+          "label": "Nhà bếp",
+          "asset": "pan"
+        },
+        {
+          "id": "bathroom",
+          "label": "Phòng tắm",
+          "asset": "bath"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "bowl"
+          },
+          "bin": "kitchen"
+        },
+        {
+          "card": {
+            "asset": "fork"
+          },
+          "bin": "kitchen"
+        },
+        {
+          "card": {
+            "asset": "shower"
+          },
+          "bin": "bathroom"
+        }
+      ]
+    }
+  },
+  {
+    "id": "en3.mam.114",
+    "skillId": "en.house",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "sort-bins",
+    "prompt": "Mỗi đồ vật thường ở phòng nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem em dùng đồ vật này ở đâu.",
+      "Đồ ăn uống ở bếp, đồ vệ sinh ở phòng tắm, ti vi và ghế sofa ở phòng khách.",
+      "cái ti vi: Phòng khách · ghế sofa: Phòng khách · bồn cầu: Phòng tắm · xà phòng: Phòng tắm"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "living",
+          "label": "Phòng khách",
+          "asset": "sofa"
+        },
+        {
+          "id": "bathroom",
+          "label": "Phòng tắm",
+          "asset": "bath"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "tv"
+          },
+          "bin": "living"
+        },
+        {
+          "card": {
+            "asset": "sofa"
+          },
+          "bin": "living"
+        },
+        {
+          "card": {
+            "asset": "toilet"
+          },
+          "bin": "bathroom"
+        },
+        {
+          "card": {
+            "asset": "soap"
+          },
+          "bin": "bathroom"
+        }
+      ]
+    }
+  },
+  {
+    "id": "en3.mam.115",
+    "skillId": "en.house",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Mỗi đồ vật thường ở phòng nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem em dùng đồ vật này ở đâu.",
+      "Đồ ăn uống ở bếp, đồ vệ sinh ở phòng tắm, ti vi và ghế sofa ở phòng khách.",
+      "cái bát: Nhà bếp · cái chảo: Nhà bếp · cái ti vi: Phòng khách"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "kitchen",
+          "label": "Nhà bếp",
+          "asset": "pan"
+        },
+        {
+          "id": "living",
+          "label": "Phòng khách",
+          "asset": "sofa"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "bowl"
+          },
+          "bin": "kitchen"
+        },
+        {
+          "card": {
+            "asset": "pan"
+          },
+          "bin": "kitchen"
+        },
+        {
+          "card": {
+            "asset": "tv"
+          },
+          "bin": "living"
+        }
+      ]
+    }
+  },
+  {
+    "id": "en3.mam.116",
+    "skillId": "en.house",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Mỗi đồ vật thường ở phòng nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem em dùng đồ vật này ở đâu.",
+      "Đồ ăn uống ở bếp, đồ vệ sinh ở phòng tắm, ti vi và ghế sofa ở phòng khách.",
+      "vòi sen: Phòng tắm · bàn chải đánh răng: Phòng tắm · cái nĩa: Nhà bếp · cái đĩa: Nhà bếp"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "bathroom",
+          "label": "Phòng tắm",
+          "asset": "bath"
+        },
+        {
+          "id": "kitchen",
+          "label": "Nhà bếp",
+          "asset": "pan"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "shower"
+          },
+          "bin": "bathroom"
+        },
+        {
+          "card": {
+            "asset": "toothbrush"
+          },
+          "bin": "bathroom"
+        },
+        {
+          "card": {
+            "asset": "fork"
+          },
+          "bin": "kitchen"
+        },
+        {
+          "card": {
+            "asset": "plate"
+          },
+          "bin": "kitchen"
+        }
+      ]
+    }
+  },
+  {
+    "id": "en3.choi.115",
+    "skillId": "en.house",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "drag-match",
+    "prompt": "Ghép mỗi từ tiếng Anh với đồ vật đúng!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc từng từ thật chậm nhé.",
+      "Chạm vào một từ, rồi chạm vào đồ vật của nó.",
+      "TV = cái ti vi · bowl = cái bát · fork = cái nĩa"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "TV"
+          },
+          "right": {
+            "asset": "tv"
+          }
+        },
+        {
+          "left": {
+            "text": "bowl"
+          },
+          "right": {
+            "asset": "bowl"
+          }
+        },
+        {
+          "left": {
+            "text": "fork"
+          },
+          "right": {
+            "asset": "fork"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "en3.choi.116",
+    "skillId": "en.house",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "drag-match",
+    "prompt": "Ghép mỗi từ tiếng Anh với đồ vật đúng!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc từng từ thật chậm nhé.",
+      "Chạm vào một từ, rồi chạm vào đồ vật của nó.",
+      "shower = vòi sen · toilet = bồn cầu · broom = cái chổi"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "shower"
+          },
+          "right": {
+            "asset": "shower"
+          }
+        },
+        {
+          "left": {
+            "text": "toilet"
+          },
+          "right": {
+            "asset": "toilet"
+          }
+        },
+        {
+          "left": {
+            "text": "broom"
+          },
+          "right": {
+            "asset": "broom"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "en3.choi.117",
+    "skillId": "en.house",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "drag-match",
+    "prompt": "Ghép mỗi từ tiếng Anh với đồ vật đúng!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc từng từ thật chậm nhé.",
+      "Chạm vào một từ, rồi chạm vào đồ vật của nó.",
+      "bag = cái cặp · basket = cái giỏ · umbrella = cái ô"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "bag"
+          },
+          "right": {
+            "asset": "bag"
+          }
+        },
+        {
+          "left": {
+            "text": "basket"
+          },
+          "right": {
+            "asset": "basket"
+          }
+        },
+        {
+          "left": {
+            "text": "umbrella"
+          },
+          "right": {
+            "asset": "umbrella"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "en3.choi.118",
+    "skillId": "en.house",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "drag-match",
+    "prompt": "Ghép mỗi từ tiếng Anh với đồ vật đúng!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc từng từ thật chậm nhé.",
+      "Chạm vào một từ, rồi chạm vào đồ vật của nó.",
+      "mirror = cái gương · key = chìa khóa · sofa = ghế sofa"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "mirror"
+          },
+          "right": {
+            "asset": "mirror"
+          }
+        },
+        {
+          "left": {
+            "text": "key"
+          },
+          "right": {
+            "asset": "key"
+          }
+        },
+        {
+          "left": {
+            "text": "sofa"
+          },
+          "right": {
+            "asset": "sofa"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "en3.choi.119",
+    "skillId": "en.house",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Hình nào là 'umbrella'?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại từ tiếng Anh nhé.",
+      "Đây là một đồ vật trong nhà.",
+      "'umbrella' là cái ô."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "umbrella",
+          "asset": "umbrella"
+        },
+        {
+          "id": "window",
+          "asset": "window"
+        },
+        {
+          "id": "bed",
+          "asset": "bed"
+        }
+      ],
+      "answerId": "umbrella"
+    }
+  },
+  {
+    "id": "en3.choi.120",
+    "skillId": "en.house",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Hình nào là 'broom'?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại từ tiếng Anh nhé.",
+      "Đây là một đồ vật trong nhà.",
+      "'broom' là cái chổi."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "bowl",
+          "asset": "bowl"
+        },
+        {
+          "id": "key",
+          "asset": "key"
+        },
+        {
+          "id": "broom",
+          "asset": "broom"
+        }
+      ],
+      "answerId": "broom"
+    }
+  },
+  {
+    "id": "en3.choi.121",
+    "skillId": "en.house",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Hình nào là 'basket'?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại từ tiếng Anh nhé.",
+      "Đây là một đồ vật trong nhà.",
+      "'basket' là cái giỏ."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "broom",
+          "asset": "broom"
+        },
+        {
+          "id": "basket",
+          "asset": "basket"
+        },
+        {
+          "id": "toothbrush",
+          "asset": "toothbrush"
+        }
+      ],
+      "answerId": "basket"
+    }
+  },
+  {
+    "id": "en3.choi.122",
+    "skillId": "en.house",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Hình nào là 'key'?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại từ tiếng Anh nhé.",
+      "Đây là một đồ vật trong nhà.",
+      "'key' là chìa khóa."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "cup",
+          "asset": "cup"
+        },
+        {
+          "id": "chair",
+          "asset": "chair"
+        },
+        {
+          "id": "key",
+          "asset": "key"
+        }
+      ],
+      "answerId": "key"
+    }
+  },
+  {
+    "id": "en3.choi.123",
+    "skillId": "en.house",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Hình nào là 'mirror'?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại từ tiếng Anh nhé.",
+      "Đây là một đồ vật trong nhà.",
+      "'mirror' là cái gương."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "soap",
+          "asset": "soap"
+        },
+        {
+          "id": "mirror",
+          "asset": "mirror"
+        },
+        {
+          "id": "toilet",
+          "asset": "toilet"
+        }
+      ],
+      "answerId": "mirror"
+    }
+  },
+  {
+    "id": "en3.choi.124",
+    "skillId": "en.house",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Hình nào là 'bowl'?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại từ tiếng Anh nhé.",
+      "Đây là một đồ vật trong nhà.",
+      "'bowl' là cái bát."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "chair",
+          "asset": "chair"
+        },
+        {
+          "id": "bowl",
+          "asset": "bowl"
+        },
+        {
+          "id": "book",
+          "asset": "book"
+        }
+      ],
+      "answerId": "bowl"
+    }
+  },
+  {
+    "id": "en3.choi.125",
+    "skillId": "en.house",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Hình nào là 'shower'?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại từ tiếng Anh nhé.",
+      "Đây là một đồ vật trong nhà.",
+      "'shower' là vòi sen."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "bulb",
+          "asset": "bulb"
+        },
+        {
+          "id": "shower",
+          "asset": "shower"
+        },
+        {
+          "id": "plate",
+          "asset": "plate"
+        }
+      ],
+      "answerId": "shower"
+    }
+  },
+  {
+    "id": "en3.choi.126",
+    "skillId": "en.house",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Hình nào là 'bag'?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại từ tiếng Anh nhé.",
+      "Đây là một đồ vật trong nhà.",
+      "'bag' là cái cặp."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "mirror",
+          "asset": "mirror"
+        },
+        {
+          "id": "bag",
+          "asset": "bag"
+        },
+        {
+          "id": "obj-clock",
+          "asset": "obj-clock"
+        }
+      ],
+      "answerId": "bag"
+    }
+  },
+  {
+    "id": "en3.choi.127",
+    "skillId": "en.house",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Mỗi đồ vật thường ở phòng nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem em dùng đồ vật này ở đâu.",
+      "Đồ ăn uống ở bếp, đồ vệ sinh ở phòng tắm, ti vi và ghế sofa ở phòng khách.",
+      "cái bát: Nhà bếp · cái nĩa: Nhà bếp · vòi sen: Phòng tắm · bồn cầu: Phòng tắm"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "kitchen",
+          "label": "Nhà bếp",
+          "asset": "pan"
+        },
+        {
+          "id": "bathroom",
+          "label": "Phòng tắm",
+          "asset": "bath"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "bowl",
+            "text": "bowl"
+          },
+          "bin": "kitchen"
+        },
+        {
+          "card": {
+            "asset": "fork",
+            "text": "fork"
+          },
+          "bin": "kitchen"
+        },
+        {
+          "card": {
+            "asset": "shower",
+            "text": "shower"
+          },
+          "bin": "bathroom"
+        },
+        {
+          "card": {
+            "asset": "toilet",
+            "text": "toilet"
+          },
+          "bin": "bathroom"
+        }
+      ]
+    }
+  },
+  {
+    "id": "en3.choi.128",
+    "skillId": "en.house",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Mỗi đồ vật thường ở phòng nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem em dùng đồ vật này ở đâu.",
+      "Đồ ăn uống ở bếp, đồ vệ sinh ở phòng tắm, ti vi và ghế sofa ở phòng khách.",
+      "cái ti vi: Phòng khách · ghế sofa: Phòng khách · cái chảo: Nhà bếp · cái thìa: Nhà bếp"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "living",
+          "label": "Phòng khách",
+          "asset": "sofa"
+        },
+        {
+          "id": "kitchen",
+          "label": "Nhà bếp",
+          "asset": "pan"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "tv",
+            "text": "TV"
+          },
+          "bin": "living"
+        },
+        {
+          "card": {
+            "asset": "sofa",
+            "text": "sofa"
+          },
+          "bin": "living"
+        },
+        {
+          "card": {
+            "asset": "pan",
+            "text": "pan"
+          },
+          "bin": "kitchen"
+        },
+        {
+          "card": {
+            "asset": "spoon",
+            "text": "spoon"
+          },
+          "bin": "kitchen"
+        }
+      ]
+    }
+  },
+  {
+    "id": "en3.choi.129",
+    "skillId": "en.house",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "sort-bins",
+    "prompt": "Mỗi đồ vật thường ở phòng nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem em dùng đồ vật này ở đâu.",
+      "Đồ ăn uống ở bếp, đồ vệ sinh ở phòng tắm, ti vi và ghế sofa ở phòng khách.",
+      "cái giường: Phòng ngủ · cái đèn: Phòng ngủ · xà phòng: Phòng tắm · vòi sen: Phòng tắm"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "bedroom",
+          "label": "Phòng ngủ",
+          "asset": "bed"
+        },
+        {
+          "id": "bathroom",
+          "label": "Phòng tắm",
+          "asset": "bath"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "bed",
+            "text": "bed"
+          },
+          "bin": "bedroom"
+        },
+        {
+          "card": {
+            "asset": "bulb",
+            "text": "lamp"
+          },
+          "bin": "bedroom"
+        },
+        {
+          "card": {
+            "asset": "soap",
+            "text": "soap"
+          },
+          "bin": "bathroom"
+        },
+        {
+          "card": {
+            "asset": "shower",
+            "text": "shower"
+          },
+          "bin": "bathroom"
+        }
+      ]
+    }
+  },
+  {
+    "id": "en3.choi.130",
+    "skillId": "en.house",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "sort-bins",
+    "prompt": "Mỗi đồ vật thường ở phòng nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem em dùng đồ vật này ở đâu.",
+      "Đồ ăn uống ở bếp, đồ vệ sinh ở phòng tắm, ti vi và ghế sofa ở phòng khách.",
+      "cái ti vi: Phòng khách · ghế sofa: Phòng khách · cái ghế: Phòng khách · bồn cầu: Phòng tắm · bàn chải đánh răng: Phòng tắm"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "living",
+          "label": "Phòng khách",
+          "asset": "sofa"
+        },
+        {
+          "id": "bathroom",
+          "label": "Phòng tắm",
+          "asset": "bath"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "tv",
+            "text": "TV"
+          },
+          "bin": "living"
+        },
+        {
+          "card": {
+            "asset": "sofa",
+            "text": "sofa"
+          },
+          "bin": "living"
+        },
+        {
+          "card": {
+            "asset": "chair",
+            "text": "chair"
+          },
+          "bin": "living"
+        },
+        {
+          "card": {
+            "asset": "toilet",
+            "text": "toilet"
+          },
+          "bin": "bathroom"
+        },
+        {
+          "card": {
+            "asset": "toothbrush",
+            "text": "toothbrush"
+          },
+          "bin": "bathroom"
+        }
+      ]
+    }
+  },
+  {
+    "id": "en3.tan.144",
+    "skillId": "en.house",
+    "tier": "tan",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "What do you watch cartoons on?",
+    "promptLang": "en-US",
+    "hints": [
+      "Đọc kỹ câu hỏi tiếng Anh nhé.",
+      "Gợi ý: đó là cái ti vi.",
+      "The answer is 'TV'."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "bowl",
+          "asset": "bowl",
+          "text": "bowl"
+        },
+        {
+          "id": "tv",
+          "asset": "tv",
+          "text": "TV"
+        },
+        {
+          "id": "soap",
+          "asset": "soap",
+          "text": "soap"
+        }
+      ],
+      "answerId": "tv"
+    }
+  },
+  {
+    "id": "en3.tan.145",
+    "skillId": "en.house",
+    "tier": "tan",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "What do you eat soup from?",
+    "promptLang": "en-US",
+    "hints": [
+      "Đọc kỹ câu hỏi tiếng Anh nhé.",
+      "Gợi ý: đó là cái bát.",
+      "The answer is 'bowl'."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "broom",
+          "asset": "broom",
+          "text": "broom"
+        },
+        {
+          "id": "key",
+          "asset": "key",
+          "text": "key"
+        },
+        {
+          "id": "bowl",
+          "asset": "bowl",
+          "text": "bowl"
+        }
+      ],
+      "answerId": "bowl"
+    }
+  },
+  {
+    "id": "en3.tan.146",
+    "skillId": "en.house",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "What do you use when it rains?",
+    "promptLang": "en-US",
+    "hints": [
+      "Đọc kỹ câu hỏi tiếng Anh nhé.",
+      "Gợi ý: đó là cái ô.",
+      "The answer is 'umbrella'."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "fork",
+          "asset": "fork",
+          "text": "fork"
+        },
+        {
+          "id": "umbrella",
+          "asset": "umbrella",
+          "text": "umbrella"
+        },
+        {
+          "id": "mirror",
+          "asset": "mirror",
+          "text": "mirror"
+        }
+      ],
+      "answerId": "umbrella"
+    }
+  },
+  {
+    "id": "en3.tan.147",
+    "skillId": "en.house",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "What do you clean the floor with?",
+    "promptLang": "en-US",
+    "hints": [
+      "Đọc kỹ câu hỏi tiếng Anh nhé.",
+      "Gợi ý: đó là cái chổi.",
+      "The answer is 'broom'."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "broom",
+          "asset": "broom",
+          "text": "broom"
+        },
+        {
+          "id": "bag",
+          "asset": "bag",
+          "text": "bag"
+        },
+        {
+          "id": "cup",
+          "asset": "cup",
+          "text": "cup"
+        }
+      ],
+      "answerId": "broom"
+    }
+  },
+  {
+    "id": "en3.tan.148",
+    "skillId": "en.house",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "What do you open the door with?",
+    "promptLang": "en-US",
+    "hints": [
+      "Đọc kỹ câu hỏi tiếng Anh nhé.",
+      "Gợi ý: đó là chìa khóa.",
+      "The answer is 'key'."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "spoon",
+          "asset": "spoon",
+          "text": "spoon"
+        },
+        {
+          "id": "basket",
+          "asset": "basket",
+          "text": "basket"
+        },
+        {
+          "id": "key",
+          "asset": "key",
+          "text": "key"
+        }
+      ],
+      "answerId": "key"
+    }
+  },
+  {
+    "id": "en3.tan.149",
+    "skillId": "en.house",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "What do you look into to see your face?",
+    "promptLang": "en-US",
+    "hints": [
+      "Đọc kỹ câu hỏi tiếng Anh nhé.",
+      "Gợi ý: đó là cái gương.",
+      "The answer is 'mirror'."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "mirror",
+          "asset": "mirror",
+          "text": "mirror"
+        },
+        {
+          "id": "window",
+          "asset": "window",
+          "text": "window"
+        },
+        {
+          "id": "plate",
+          "asset": "plate",
+          "text": "plate"
+        }
+      ],
+      "answerId": "mirror"
+    }
+  },
+  {
+    "id": "en3.tan.150",
+    "skillId": "en.house",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "What do you carry your books to school in?",
+    "promptLang": "en-US",
+    "hints": [
+      "Đọc kỹ câu hỏi tiếng Anh nhé.",
+      "Gợi ý: đó là cái cặp.",
+      "The answer is 'bag'."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "bag",
+          "asset": "bag",
+          "text": "bag"
+        },
+        {
+          "id": "toilet",
+          "asset": "toilet",
+          "text": "toilet"
+        },
+        {
+          "id": "pan",
+          "asset": "pan",
+          "text": "pan"
+        }
+      ],
+      "answerId": "bag"
+    }
+  },
+  {
+    "id": "en3.tan.151",
+    "skillId": "en.house",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "What do you eat spaghetti with?",
+    "promptLang": "en-US",
+    "hints": [
+      "Đọc kỹ câu hỏi tiếng Anh nhé.",
+      "Gợi ý: đó là cái nĩa.",
+      "The answer is 'fork'."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "fork",
+          "asset": "fork",
+          "text": "fork"
+        },
+        {
+          "id": "umbrella",
+          "asset": "umbrella",
+          "text": "umbrella"
+        },
+        {
+          "id": "broom",
+          "asset": "broom",
+          "text": "broom"
+        }
+      ],
+      "answerId": "fork"
+    }
+  },
+  {
+    "id": "en3.tan.152",
+    "skillId": "en.house",
+    "tier": "tan",
+    "difficulty": 5,
+    "minigame": "multiple-choice",
+    "prompt": "Where do you wash your body every evening?",
+    "promptLang": "en-US",
+    "hints": [
+      "Đọc kỹ câu hỏi tiếng Anh nhé.",
+      "Gợi ý: đó là vòi sen.",
+      "The answer is 'shower'."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "sofa",
+          "asset": "sofa",
+          "text": "sofa"
+        },
+        {
+          "id": "bed",
+          "asset": "bed",
+          "text": "bed"
+        },
+        {
+          "id": "shower",
+          "asset": "shower",
+          "text": "shower"
+        }
+      ],
+      "answerId": "shower"
+    }
+  },
+  {
+    "id": "en3.tan.153",
+    "skillId": "en.house",
+    "tier": "tan",
+    "difficulty": 5,
+    "minigame": "multiple-choice",
+    "prompt": "What do you put fruit and bread in?",
+    "promptLang": "en-US",
+    "hints": [
+      "Đọc kỹ câu hỏi tiếng Anh nhé.",
+      "Gợi ý: đó là cái giỏ.",
+      "The answer is 'basket'."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "toilet",
+          "asset": "toilet",
+          "text": "toilet"
+        },
+        {
+          "id": "key",
+          "asset": "key",
+          "text": "key"
+        },
+        {
+          "id": "basket",
+          "asset": "basket",
+          "text": "basket"
+        }
+      ],
+      "answerId": "basket"
+    }
+  },
+  {
+    "id": "en3.tan.154",
+    "skillId": "en.house",
+    "tier": "tan",
+    "difficulty": 1,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu: \"Tôi xem ti vi\"",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu thường bắt đầu bằng 'This', 'The', 'I', 'There' hoặc 'Mom'.",
+      "Từ đầu tiên là 'I'.",
+      "Câu đúng: I watch TV."
+    ],
+    "payload": {
+      "tokens": [
+        "I",
+        "watch",
+        "TV"
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en3.tan.155",
+    "skillId": "en.house",
+    "tier": "tan",
+    "difficulty": 1,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu: \"Đây là cái ô của tôi\"",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu thường bắt đầu bằng 'This', 'The', 'I', 'There' hoặc 'Mom'.",
+      "Từ đầu tiên là 'This'.",
+      "Câu đúng: This is my umbrella."
+    ],
+    "payload": {
+      "tokens": [
+        "This",
+        "is",
+        "my",
+        "umbrella"
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en3.tan.156",
+    "skillId": "en.house",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu: \"Cái bát ở trên bàn\"",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu thường bắt đầu bằng 'This', 'The', 'I', 'There' hoặc 'Mom'.",
+      "Từ đầu tiên là 'The'.",
+      "Câu đúng: The bowl is on the table."
+    ],
+    "payload": {
+      "tokens": [
+        "The",
+        "bowl",
+        "is",
+        "on",
+        "the",
+        "table"
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en3.tan.157",
+    "skillId": "en.house",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu: \"Mẹ quét nhà bằng chổi\"",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu thường bắt đầu bằng 'This', 'The', 'I', 'There' hoặc 'Mom'.",
+      "Từ đầu tiên là 'Mom'.",
+      "Câu đúng: Mom cleans with a broom."
+    ],
+    "payload": {
+      "tokens": [
+        "Mom",
+        "cleans",
+        "with",
+        "a",
+        "broom"
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en3.tan.158",
+    "skillId": "en.house",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu: \"Tôi để chìa khóa trong cặp\"",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu thường bắt đầu bằng 'This', 'The', 'I', 'There' hoặc 'Mom'.",
+      "Từ đầu tiên là 'I'.",
+      "Câu đúng: I put the key in my bag."
+    ],
+    "payload": {
+      "tokens": [
+        "I",
+        "put",
+        "the",
+        "key",
+        "in",
+        "my",
+        "bag"
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en3.tan.159",
+    "skillId": "en.house",
+    "tier": "tan",
+    "difficulty": 5,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu: \"Có một cái gương trong phòng tắm\"",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu thường bắt đầu bằng 'This', 'The', 'I', 'There' hoặc 'Mom'.",
+      "Từ đầu tiên là 'There'.",
+      "Câu đúng: There is a mirror in the bathroom."
+    ],
+    "payload": {
+      "tokens": [
+        "There",
+        "is",
+        "a",
+        "mirror",
+        "in",
+        "the",
+        "bathroom"
+      ],
+      "lang": "en-US"
+    }
   }
 ]
