@@ -13,7 +13,7 @@ export type RoomId = "living" | "garden" | "playground" | "pond" | "bedroom" | "
 export type SpotKind = "wall" | "floor" | "yard";
 export type Level = 1 | 2 | 3 | 4 | 5;
 /** Hành động thú làm với món đồ (để ngôi nhà "sống"). */
-export type CompanionAction = "sit" | "sleep" | "eat" | "play" | "read" | "watch" | "smell" | "dress";
+export type CompanionAction = "sit" | "sleep" | "eat" | "play" | "read" | "watch" | "smell" | "dress" | "water";
 
 /** x, y: % trong khung cảnh phòng; y là chân món đồ (đồ đứng trên điểm này). */
 export type Spot = { id: string; kind: SpotKind; x: number; y: number };
@@ -142,7 +142,7 @@ export const HOME_ITEMS: readonly HomeItem[] = [
   item("tivi", "Tivi", 50, "floor", ["living"], { action: "watch" }),
   item("dan-piano", "Đàn piano", 80, "floor", ["living"], { action: "play", big: true }),
   item("dan-guitar", "Đàn guitar", 35, "floor", ["living", "bedroom"], { action: "play" }),
-  item("chau-cay", "Chậu cây xanh", 12, "floor", ALL_IN, { action: "smell" }),
+  item("chau-cay", "Chậu cây xanh", 12, "floor", ALL_IN, { action: "water" }),
   item("binh-hoa", "Bình hoa", 10, "floor", ALL_IN, { action: "smell" }),
   item("ca-canh", "Bể cá", 15, "floor", ["living", "bedroom"], { action: "watch" }),
   item("tranh", "Tranh treo tường", 12, "wall", ALL_IN),
@@ -191,7 +191,7 @@ export const HOME_ITEMS: readonly HomeItem[] = [
   // Vườn (giữ id đồ của khu nhà cũ)
   item("hoa", "Hoa hướng dương", 8, "yard", ["garden"], { action: "smell" }),
   item("den-long", "Đèn lồng", 10, "yard", ["garden"]),
-  item("cay-dua", "Cây dừa", 12, "yard", ["garden"], { big: true }),
+  item("cay-dua", "Cây dừa", 12, "yard", ["garden"], { action: "water", big: true }),
   item("ruong-bau", "Rương báu", 18, "yard", ["garden"]),
   item("leu", "Lều cắm trại", 20, "yard", ["garden", "playground"], { action: "sleep", big: true }),
   item("ngua-go", "Ngựa gỗ", 25, "yard", ["garden", "playground"], { action: "play" }),
@@ -199,7 +199,7 @@ export const HOME_ITEMS: readonly HomeItem[] = [
   item("lau-dai", "Lâu đài cát", 35, "yard", ["garden", "playground"], { action: "play" }),
   item("hoa-tulip", "Hoa tulip", 6, "yard", ["garden"], { action: "smell" }),
   item("nam", "Cây nấm", 5, "yard", ["garden"]),
-  item("cay-xanh", "Cây cổ thụ", 20, "yard", ["garden"], { big: true }),
+  item("cay-xanh", "Cây cổ thụ", 20, "yard", ["garden"], { action: "water", big: true }),
   item("dieu", "Con diều", 15, "yard", ["garden", "playground"], { action: "play" }),
   item("to-chim", "Tổ chim", 10, "yard", ["garden"], { action: "watch" }),
   item("cau-truot", "Cầu trượt", 70, "yard", ["garden", "playground"], { action: "play", big: true }),

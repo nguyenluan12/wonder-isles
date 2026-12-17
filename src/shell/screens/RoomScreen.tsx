@@ -55,6 +55,7 @@ const ACTION_MOOD: Record<CompanionAction, Mood> = {
   watch: "wow",
   smell: "cheer",
   dress: "wave",
+  water: "cheer",
 };
 
 export function RoomScreen() {
