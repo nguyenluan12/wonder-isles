@@ -287,3 +287,27 @@ Mỗi giai đoạn: viết test trước cho `core/`, `npm run verify` xanh, xem
 | Mất đồ khi đồng bộ | Sổ cái + gộp theo id (mục 6), có test giao hoán/lũy đẳng như `merge.test.ts` |
 | Trẻ Mầm thao tác khó | Điểm đặt có sẵn, chạm-chạm (không kéo), ít chữ, có giọng đọc |
 | Nhiều người chơi gây hại | Đi theo bậc, phụ huynh duyệt, không chat/không trao đổi, biệt danh ghép sẵn (mục 7) |
+
+---
+
+## 10. Trạng thái triển khai (cập nhật 2026-12-18)
+
+Đã làm (nhánh `feat/ngoi-nha`, đã gộp `master`). Chi tiết kỹ thuật và vị trí mã nằm ở `docs/HANDOFF.md`.
+- **Nền:** sổ cái vỏ sò gộp nhiều máy không mất; bỏ cày vỏ khi chơi lại; tuần tra +3.
+- **Giai đoạn 1:**
+  - 5 cấp nhà (điều kiện sao/vùng + vỏ); 5 phòng: phòng khách, vườn, phòng ngủ, bếp, phòng học.
+  - 45 món bán + đồ thành tích; chế độ trang trí theo điểm đặt, thử trước khi mua; kho đồ.
+  - Heo đất trên bản đồ và màn kết quả; thú đi lại, dùng đồ; cảnh mở đầu tặng đèn lồng; Đảo Nhà trên bản đồ.
+- **Giai đoạn 2:**
+  - Đồ thành tích (huy hiệu treo tường); Hộ Vệ ghé thăm đố bài (+1, ≤3/ngày).
+  - Cây Tri Thức (quả theo lượt học +2, hoa theo kỹ năng); "Tính giúp thú".
+  - Sơn tường/sàn; bộ sưu tập chủ đề (3 món).
+- **Giai đoạn 3:** Ga-ra 7 xe; xe chở thú tới đảo trên bản đồ.
+- **Góc phụ huynh:** báo cáo vỏ sò theo nguồn, công tắc "Tính giúp thú".
+
+Khác với bản kịch bản ở trên (đã quyết khi làm):
+- **Ga-ra là một thẻ trên màn Đảo Nhà, không phải khu riêng.** Xe đạp và thuyền mua được ngay để có mục tiêu sớm. Giá 60→800 (xem `core/vehicles.ts`).
+- **Chưa có phòng tắm, phòng của thú, gác mái, sân chơi, ao cá.** Cấp 5 hiện chỉ đổi dáng nhà (lâu đài).
+- **Món của bộ sưu tập là danh sách theo chủ đề (`THEMES`), không phải trường trên từng món.** Hoàn thành bộ không có huy hiệu riêng.
+- **Hộ Vệ đố bài không cộng vào mastery** (giữ nguyên luật mastery đã khóa bằng test).
+- **Chưa có bậc nhiều người chơi (mục 7).**

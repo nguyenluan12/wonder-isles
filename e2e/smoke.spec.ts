@@ -46,3 +46,31 @@ test("a 4-year-old hatches a companion, finishes Khám phá and earns stars in p
   await page.getByRole("button", { name: /Bé Na/ }).click();
   await expect(page.getByLabel(/Vỏ sò: \d+/)).not.toHaveText("🐚 0");
 });
+
+test("the child opens the home island, gets the welcome gift and places it in the garden", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /Thêm nhà thám hiểm/ }).click();
+  await page.getByRole("textbox", { name: "Nhập tên" }).fill("Bin");
+  await page.getByRole("button", { name: /Tiếp/ }).click();
+  await page.getByRole("button", { name: "7 tuổi" }).click();
+  await page.getByRole("button", { name: "Cú Mèo" }).click();
+  await page.getByRole("button", { name: /Bắt đầu phiêu lưu/ }).click();
+  await page.getByRole("button", { name: /Bỏ qua/ }).click();
+
+  await page.getByRole("button", { name: /Đảo Nhà Của Em/ }).click();
+  await page.getByRole("button", { name: "Tiếp" }).click();
+  await page.getByRole("button", { name: "Tiếp" }).click();
+  await page.getByRole("button", { name: "Nhận quà" }).click();
+
+  await page.getByRole("button", { name: /Vào Vườn/ }).click();
+  await page.getByRole("button", { name: /Trang trí/ }).click();
+  await page.getByRole("button", { name: "Đèn lồng, Có 1 trong kho" }).click();
+  await page.getByRole("button", { name: "Chỗ đặt 3" }).click();
+  await expect(page.getByRole("button", { name: "Đèn lồng (chỗ 3)" })).toBeVisible();
+
+  // Còn nguyên sau khi tải lại (IndexedDB).
+  await page.reload();
+  await page.getByRole("button", { name: /Bin/ }).click();
+  await page.getByRole("button", { name: /Đảo Nhà Của Em/ }).click();
+  await expect(page.getByRole("button", { name: /Vào Vườn · 1 món/ })).toBeVisible();
+});
