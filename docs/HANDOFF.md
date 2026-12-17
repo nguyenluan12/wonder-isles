@@ -3,8 +3,15 @@
 > Cập nhật file này **sau mỗi tính năng hoàn thành** (ngắn gọn). Phiên Claude mới: đọc `CLAUDE.md` rồi file này là đủ để làm tiếp.
 
 ## Nhánh git
-- `master`: chỉ có commit khởi tạo (chưa merge gì — chủ dự án chưa quyết định).
-- `feat/nen-mong` → `feat/demo-choi-duoc` → `feat/moc-b` (xếp chồng). **Làm tiếp trên `feat/moc-b`** (hoặc nhánh mới tách từ nó). Không merge vào master khi chưa được hỏi.
+Chủ dự án cho Claude tự quyết git. Quy ước: `master` là nhánh chính (đã gộp mốc A+B); mỗi đợt việc làm trên nhánh `feat/...` rồi fast-forward/merge vào `master` khi `npm run verify` xanh.
+
+## Đồ họa (đợt nâng cấp 2026-12-17, nhánh `feat/do-hoa`)
+- Mọi hình là SVG: `npm run art` sinh `src/assets/art.generated.ts` từ Fluent Emoji Flat (MIT) theo emoji của từng khóa trong `assets/theme.ts`; hình vẽ tay ưu tiên hơn ở `assets/custom-art.ts` (hải đăng, hình khối). Component `Asset` chèn SVG; giao diện **không dùng emoji trực tiếp** — thêm khóa `ui-*` vào theme rồi chạy `npm run art`.
+- Thú đồng hành: `shell/components/CompanionArt.tsx` (SVG 3 loài × 3 giai đoạn, `mood`: idle/cheer/sad/think/talk/sleep, chớp mắt, thở) + `Companion.tsx` (phụ kiện theo vị trí head/eyes/neck, zzz, lấp lánh, bóng thoại động).
+- Bản đồ: `IslandArt.tsx` (đảo minh họa, hải đăng quét sáng khi chinh phục, sương mù trôi), `SeaBackground.tsx` (sóng, mây, thuyền, cá heo — CSS animation).
+- Hiệu ứng: `Burst.tsx` (pháo giấy bung/mưa), `CountUp.tsx`, `play/Guardian.tsx` (lơ lửng, trúng đòn chớp sáng + "−1", gục), chuyển cảnh vào màn (`AnimatedRoutes` trong `App.tsx`), hover nổi nút.
+- Xem nhanh: `npm run dev` → `#/dev/gallery` (chỉ có ở dev).
+- Mọi hoạt ảnh tôn trọng `prefers-reduced-motion` (`useReducedMotion` / media query).
 
 ## Đã xong
 - **Mốc A (demo chơi được):** 3 đảo (Toán sinh câu hỏi; Anh 58 câu; Lý 50 câu), 9 bài Khám phá, 6 mini-game, Hộ Vệ, sương mù/tuần tra, tiệm phụ kiện, góc phụ huynh (cổng phép nhân, thành thạo, lỗi hay gặp, giới hạn phút/ngày), IndexedDB, E2E Playwright.
