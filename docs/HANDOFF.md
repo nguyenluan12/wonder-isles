@@ -36,7 +36,7 @@
 Toán: Rừng Cộng Trừ, Bãi Hình Khối (Mầm/Chồi), Núi Nhân Chia (Chồi/Tán), tất cả do bộ sinh câu hỏi tạo. Anh: Chợ Cảng (`en.*`), Vườn Thú (`en2.*`), Nhà Của Em (`en3.*`). Lý: Hồ Chìm Nổi (`ph.*`), Thung Lũng Nam Châm (`ph2.*`), Xưởng Ánh Sáng (`ph3.*`). Cộng thêm Đảo Của Em tự soạn. Mỗi vùng Anh/Lý có khoảng 14–20 câu mỗi dải.
 
 ## Việc tiếp theo không cần máy chủ (theo thứ tự)
-1. Tăng ngân hàng câu Anh/Lý lên ~30 câu/dải/vùng để ít lặp (sửa trực tiếp `subjects/*/items.json`, rồi `npm run validate:content`).
+1. Tăng ngân hàng câu Anh/Lý lên ~30 câu/dải/vùng để ít lặp (sửa trực tiếp `subjects/*/items.json`, rồi `npm run validate:content`). **Chợ Cảng đã đạt ~30** (thêm id `en4.*`). Còn: Vườn Thú, Nhà Của Em, cả 3 vùng Lý.
 2. Màn tổng kết tiến độ cho trẻ: đã chinh phục bao nhiêu vùng, xem trên bản đồ.
 3. Thay emoji bằng đồ họa thật: chỉ cần sửa `assets/theme.ts` (cho phép trả về URL ảnh và cập nhật component `Asset`).
 

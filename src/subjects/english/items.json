@@ -5124,5 +5124,969 @@
       ],
       "lang": "en-US"
     }
+  },
+  {
+    "id": "en4.mam.001",
+    "skillId": "en.vocab",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là một món ăn, đồ uống ở chợ.",
+      "'bread' là bánh mì."
+    ],
+    "payload": {
+      "say": "bread",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "fish",
+          "asset": "fish"
+        },
+        {
+          "id": "milk",
+          "asset": "milk"
+        },
+        {
+          "id": "bread",
+          "asset": "bread"
+        }
+      ],
+      "answerId": "bread"
+    }
+  },
+  {
+    "id": "en4.mam.002",
+    "skillId": "en.vocab",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là một món ăn, đồ uống ở chợ.",
+      "'milk' là sữa."
+    ],
+    "payload": {
+      "say": "milk",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "cake",
+          "asset": "cake"
+        },
+        {
+          "id": "bread",
+          "asset": "bread"
+        },
+        {
+          "id": "milk",
+          "asset": "milk"
+        }
+      ],
+      "answerId": "milk"
+    }
+  },
+  {
+    "id": "en4.mam.003",
+    "skillId": "en.vocab",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là một món ăn, đồ uống ở chợ.",
+      "'cake' là bánh ngọt."
+    ],
+    "payload": {
+      "say": "cake",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "egg",
+          "asset": "egg"
+        },
+        {
+          "id": "cake",
+          "asset": "cake"
+        },
+        {
+          "id": "milk",
+          "asset": "milk"
+        }
+      ],
+      "answerId": "cake"
+    }
+  },
+  {
+    "id": "en4.mam.004",
+    "skillId": "en.vocab",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là một món ăn, đồ uống ở chợ.",
+      "'ice cream' là kem."
+    ],
+    "payload": {
+      "say": "ice cream",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "milk",
+          "asset": "milk"
+        },
+        {
+          "id": "ice-cream",
+          "asset": "ice-cream"
+        },
+        {
+          "id": "bread",
+          "asset": "bread"
+        }
+      ],
+      "answerId": "ice-cream"
+    }
+  },
+  {
+    "id": "en4.mam.005",
+    "skillId": "en.vocab",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là một món ăn, đồ uống ở chợ.",
+      "'fish' là con cá."
+    ],
+    "payload": {
+      "say": "fish",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "fish",
+          "asset": "fish"
+        },
+        {
+          "id": "milk",
+          "asset": "milk"
+        },
+        {
+          "id": "egg",
+          "asset": "egg"
+        }
+      ],
+      "answerId": "fish"
+    }
+  },
+  {
+    "id": "en4.mam.006",
+    "skillId": "en.vocab",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là một món ăn, đồ uống ở chợ.",
+      "'egg' là quả trứng."
+    ],
+    "payload": {
+      "say": "egg",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "fish",
+          "asset": "fish"
+        },
+        {
+          "id": "ice-cream",
+          "asset": "ice-cream"
+        },
+        {
+          "id": "egg",
+          "asset": "egg"
+        }
+      ],
+      "answerId": "egg"
+    }
+  },
+  {
+    "id": "en4.mam.007",
+    "skillId": "en.vocab",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào màu đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là tên một màu.",
+      "'orange' là màu cam."
+    ],
+    "payload": {
+      "say": "orange",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "color-orange",
+          "asset": "color-orange"
+        },
+        {
+          "id": "white",
+          "asset": "white"
+        },
+        {
+          "id": "purple",
+          "asset": "purple"
+        }
+      ],
+      "answerId": "color-orange"
+    }
+  },
+  {
+    "id": "en4.mam.008",
+    "skillId": "en.vocab",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào màu đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là tên một màu.",
+      "'purple' là màu tím."
+    ],
+    "payload": {
+      "say": "purple",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "purple",
+          "asset": "purple"
+        },
+        {
+          "id": "color-orange",
+          "asset": "color-orange"
+        },
+        {
+          "id": "brown",
+          "asset": "brown"
+        }
+      ],
+      "answerId": "purple"
+    }
+  },
+  {
+    "id": "en4.mam.009",
+    "skillId": "en.vocab",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào màu đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là tên một màu.",
+      "'brown' là màu nâu."
+    ],
+    "payload": {
+      "say": "brown",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "black",
+          "asset": "black"
+        },
+        {
+          "id": "white",
+          "asset": "white"
+        },
+        {
+          "id": "brown",
+          "asset": "brown"
+        }
+      ],
+      "answerId": "brown"
+    }
+  },
+  {
+    "id": "en4.mam.010",
+    "skillId": "en.vocab",
+    "tier": "mam",
+    "difficulty": 4,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào màu đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là tên một màu.",
+      "'black' là màu đen."
+    ],
+    "payload": {
+      "say": "black",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "purple",
+          "asset": "purple"
+        },
+        {
+          "id": "black",
+          "asset": "black"
+        },
+        {
+          "id": "white",
+          "asset": "white"
+        }
+      ],
+      "answerId": "black"
+    }
+  },
+  {
+    "id": "en4.mam.011",
+    "skillId": "en.vocab",
+    "tier": "mam",
+    "difficulty": 4,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào màu đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là tên một màu.",
+      "'white' là màu trắng."
+    ],
+    "payload": {
+      "say": "white",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "black",
+          "asset": "black"
+        },
+        {
+          "id": "white",
+          "asset": "white"
+        },
+        {
+          "id": "color-orange",
+          "asset": "color-orange"
+        }
+      ],
+      "answerId": "white"
+    }
+  },
+  {
+    "id": "en4.choi.012",
+    "skillId": "en.vocab",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "drag-match",
+    "prompt": "Ghép mỗi từ tiếng Anh với hình đúng!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc từng từ thật chậm nhé.",
+      "Chạm vào một từ, rồi chạm vào hình của nó.",
+      "bread = bánh mì · milk = sữa · cake = bánh ngọt"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "bread"
+          },
+          "right": {
+            "asset": "bread"
+          }
+        },
+        {
+          "left": {
+            "text": "milk"
+          },
+          "right": {
+            "asset": "milk"
+          }
+        },
+        {
+          "left": {
+            "text": "cake"
+          },
+          "right": {
+            "asset": "cake"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "en4.choi.013",
+    "skillId": "en.vocab",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "drag-match",
+    "prompt": "Ghép mỗi từ tiếng Anh với hình đúng!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc từng từ thật chậm nhé.",
+      "Chạm vào một từ, rồi chạm vào hình của nó.",
+      "ice cream = kem · fish = con cá · egg = quả trứng"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "ice cream"
+          },
+          "right": {
+            "asset": "ice-cream"
+          }
+        },
+        {
+          "left": {
+            "text": "fish"
+          },
+          "right": {
+            "asset": "fish"
+          }
+        },
+        {
+          "left": {
+            "text": "egg"
+          },
+          "right": {
+            "asset": "egg"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "en4.choi.014",
+    "skillId": "en.vocab",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Hình nào là 'bread'?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại từ tiếng Anh nhé.",
+      "Đây là đồ ăn hoặc đồ uống.",
+      "'bread' là bánh mì."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "egg",
+          "asset": "egg"
+        },
+        {
+          "id": "bread",
+          "asset": "bread"
+        },
+        {
+          "id": "cake",
+          "asset": "cake"
+        }
+      ],
+      "answerId": "bread"
+    }
+  },
+  {
+    "id": "en4.choi.015",
+    "skillId": "en.vocab",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Hình nào là 'milk'?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại từ tiếng Anh nhé.",
+      "Đây là đồ ăn hoặc đồ uống.",
+      "'milk' là sữa."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "bread",
+          "asset": "bread"
+        },
+        {
+          "id": "milk",
+          "asset": "milk"
+        },
+        {
+          "id": "fish",
+          "asset": "fish"
+        }
+      ],
+      "answerId": "milk"
+    }
+  },
+  {
+    "id": "en4.choi.016",
+    "skillId": "en.vocab",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Hình nào là 'cake'?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại từ tiếng Anh nhé.",
+      "Đây là đồ ăn hoặc đồ uống.",
+      "'cake' là bánh ngọt."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "cake",
+          "asset": "cake"
+        },
+        {
+          "id": "milk",
+          "asset": "milk"
+        },
+        {
+          "id": "fish",
+          "asset": "fish"
+        }
+      ],
+      "answerId": "cake"
+    }
+  },
+  {
+    "id": "en4.choi.017",
+    "skillId": "en.vocab",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Hình nào là 'ice cream'?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại từ tiếng Anh nhé.",
+      "Đây là đồ ăn hoặc đồ uống.",
+      "'ice cream' là kem."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "milk",
+          "asset": "milk"
+        },
+        {
+          "id": "ice-cream",
+          "asset": "ice-cream"
+        },
+        {
+          "id": "cake",
+          "asset": "cake"
+        }
+      ],
+      "answerId": "ice-cream"
+    }
+  },
+  {
+    "id": "en4.choi.018",
+    "skillId": "en.numbers",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe số tiếng Anh và chọn số đúng!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Số có đuôi 'teen' là từ 13 đến 19.",
+      "'seven' là số 7."
+    ],
+    "payload": {
+      "say": "seven",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "n7",
+          "text": "7"
+        },
+        {
+          "id": "n2",
+          "text": "2"
+        },
+        {
+          "id": "n17",
+          "text": "17"
+        }
+      ],
+      "answerId": "n7"
+    }
+  },
+  {
+    "id": "en4.choi.019",
+    "skillId": "en.numbers",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe số tiếng Anh và chọn số đúng!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Số có đuôi 'teen' là từ 13 đến 19.",
+      "'nine' là số 9."
+    ],
+    "payload": {
+      "say": "nine",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "n9",
+          "text": "9"
+        },
+        {
+          "id": "n11",
+          "text": "11"
+        },
+        {
+          "id": "n12",
+          "text": "12"
+        }
+      ],
+      "answerId": "n9"
+    }
+  },
+  {
+    "id": "en4.choi.020",
+    "skillId": "en.numbers",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "listen-choose",
+    "prompt": "Nghe số tiếng Anh và chọn số đúng!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Số có đuôi 'teen' là từ 13 đến 19.",
+      "'fourteen' là số 14."
+    ],
+    "payload": {
+      "say": "fourteen",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "n17",
+          "text": "17"
+        },
+        {
+          "id": "n11",
+          "text": "11"
+        },
+        {
+          "id": "n14",
+          "text": "14"
+        }
+      ],
+      "answerId": "n14"
+    }
+  },
+  {
+    "id": "en4.choi.021",
+    "skillId": "en.numbers",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "listen-choose",
+    "prompt": "Nghe số tiếng Anh và chọn số đúng!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Số có đuôi 'teen' là từ 13 đến 19.",
+      "'sixteen' là số 16."
+    ],
+    "payload": {
+      "say": "sixteen",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "n16",
+          "text": "16"
+        },
+        {
+          "id": "n10",
+          "text": "10"
+        },
+        {
+          "id": "n6",
+          "text": "6"
+        }
+      ],
+      "answerId": "n16"
+    }
+  },
+  {
+    "id": "en4.tan.022",
+    "skillId": "en.sentences",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu: \"Cho tôi một ít sữa được không\"",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu hỏi thường bắt đầu bằng Can, How, Do; câu kể bằng I, This, The.",
+      "Từ đầu tiên là 'Can'.",
+      "Câu đúng: Can I have some milk."
+    ],
+    "payload": {
+      "tokens": [
+        "Can",
+        "I",
+        "have",
+        "some",
+        "milk"
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en4.tan.023",
+    "skillId": "en.sentences",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu: \"Tôi muốn hai quả trứng\"",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu hỏi thường bắt đầu bằng Can, How, Do; câu kể bằng I, This, The.",
+      "Từ đầu tiên là 'I'.",
+      "Câu đúng: I would like two eggs."
+    ],
+    "payload": {
+      "tokens": [
+        "I",
+        "would",
+        "like",
+        "two",
+        "eggs"
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en4.tan.024",
+    "skillId": "en.sentences",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu: \"Cái bánh này rất ngọt\"",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu hỏi thường bắt đầu bằng Can, How, Do; câu kể bằng I, This, The.",
+      "Từ đầu tiên là 'This'.",
+      "Câu đúng: This cake is very sweet."
+    ],
+    "payload": {
+      "tokens": [
+        "This",
+        "cake",
+        "is",
+        "very",
+        "sweet"
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en4.tan.025",
+    "skillId": "en.sentences",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu: \"Bánh mì giá bao nhiêu\"",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu hỏi thường bắt đầu bằng Can, How, Do; câu kể bằng I, This, The.",
+      "Từ đầu tiên là 'How'.",
+      "Câu đúng: How much is the bread."
+    ],
+    "payload": {
+      "tokens": [
+        "How",
+        "much",
+        "is",
+        "the",
+        "bread"
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en4.tan.026",
+    "skillId": "en.sentences",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu: \"Tôi thích kem va-ni\"",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu hỏi thường bắt đầu bằng Can, How, Do; câu kể bằng I, This, The.",
+      "Từ đầu tiên là 'I'.",
+      "Câu đúng: I like vanilla ice cream."
+    ],
+    "payload": {
+      "tokens": [
+        "I",
+        "like",
+        "vanilla",
+        "ice",
+        "cream"
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en4.tan.027",
+    "skillId": "en.sentences",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu: \"Cá rất tươi\"",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu hỏi thường bắt đầu bằng Can, How, Do; câu kể bằng I, This, The.",
+      "Từ đầu tiên là 'The'.",
+      "Câu đúng: The fish is very fresh."
+    ],
+    "payload": {
+      "tokens": [
+        "The",
+        "fish",
+        "is",
+        "very",
+        "fresh"
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en4.tan.028",
+    "skillId": "en.sentences",
+    "tier": "tan",
+    "difficulty": 5,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu: \"Bạn có cam không\"",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu hỏi thường bắt đầu bằng Can, How, Do; câu kể bằng I, This, The.",
+      "Từ đầu tiên là 'Do'.",
+      "Câu đúng: Do you have any oranges."
+    ],
+    "payload": {
+      "tokens": [
+        "Do",
+        "you",
+        "have",
+        "any",
+        "oranges"
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en4.tan.029",
+    "skillId": "en.vocab",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "What color is milk?",
+    "promptLang": "en-US",
+    "hints": [
+      "Nghĩ đến màu của đồ vật ngoài đời nhé.",
+      "Chọn tên màu bằng tiếng Anh.",
+      "The answer is 'white'."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "black",
+          "text": "black"
+        },
+        {
+          "id": "red",
+          "text": "red"
+        },
+        {
+          "id": "white",
+          "text": "white"
+        }
+      ],
+      "answerId": "white"
+    }
+  },
+  {
+    "id": "en4.tan.030",
+    "skillId": "en.vocab",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "What color is chocolate cake?",
+    "promptLang": "en-US",
+    "hints": [
+      "Nghĩ đến màu của đồ vật ngoài đời nhé.",
+      "Chọn tên màu bằng tiếng Anh.",
+      "The answer is 'brown'."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "green",
+          "text": "green"
+        },
+        {
+          "id": "white",
+          "text": "white"
+        },
+        {
+          "id": "brown",
+          "text": "brown"
+        }
+      ],
+      "answerId": "brown"
+    }
+  },
+  {
+    "id": "en4.tan.031",
+    "skillId": "en.vocab",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "What color are grapes?",
+    "promptLang": "en-US",
+    "hints": [
+      "Nghĩ đến màu của đồ vật ngoài đời nhé.",
+      "Chọn tên màu bằng tiếng Anh.",
+      "The answer is 'purple'."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "purple",
+          "text": "purple"
+        },
+        {
+          "id": "yellow",
+          "text": "yellow"
+        },
+        {
+          "id": "blue",
+          "text": "blue"
+        }
+      ],
+      "answerId": "purple"
+    }
   }
 ]
