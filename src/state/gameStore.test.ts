@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { findRegion } from "../content/registry";
+import { HOME_ITEMS } from "../core/home";
 import { ACCESSORIES } from "../core/shop";
 import type { SessionSummary } from "../core/session";
 import { MemoryRepo } from "../platform/storage/memoryRepo";
@@ -91,6 +92,16 @@ describe("gameStore", () => {
     expect(await store.getState().buyAccessory(ACCESSORIES[0].id)).toBeNull();
     await store.getState().equipAccessory(ACCESSORIES[0].id);
     expect(store.getState().profile).toMatchObject({ shells: 1, equippedAccessory: ACCESSORIES[0].id });
+  });
+
+  it("buys and rearranges home decorations", async () => {
+    const store = make();
+    await store.getState().createProfile({ name: "Na", age: 5, species: "rong-lua" });
+    await store.getState().finishSession("rung-cong-tru", "rung-cong-tru.practice-1", practice);
+    expect(await store.getState().buyHomeItem(HOME_ITEMS[0].id)).toBeNull();
+    await store.getState().moveHomeItem(0, 7);
+    expect(store.getState().profile?.home.placed).toEqual([{ item: HOME_ITEMS[0].id, slot: 7 }]);
+    expect((await repo.listProfiles())[0].home.placed[0].slot).toBe(7);
   });
 
   it("tracks playtime and goes to sleep at the daily limit", async () => {

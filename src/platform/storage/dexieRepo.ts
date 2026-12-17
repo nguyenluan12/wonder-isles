@@ -2,6 +2,7 @@ import Dexie, { type Table } from "dexie";
 import {
   DEFAULT_SETTINGS,
   emptyProgress,
+  normalizeProfile,
   type Profile,
   type ProfileProgress,
   type ProfileSettings,
@@ -44,7 +45,7 @@ export class DexieRepo implements ProgressRepo {
 
   async listProfiles() {
     const all = await this.db.profiles.toArray();
-    return all.sort((a, b) => a.createdAt - b.createdAt);
+    return all.sort((a, b) => a.createdAt - b.createdAt).map(normalizeProfile);
   }
 
   async saveProfile(p: Profile) {

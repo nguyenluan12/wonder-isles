@@ -218,3 +218,8 @@ h1, h2, h3 { margin: 0.3em 0; line-height: 1.2; }
 
 .placement { max-width: 720px; }
 .progress-text { margin: 0; color: var(--ink-soft); font-weight: 700; }
+
+.home-screen { background: linear-gradient(#bbf7d0, #fef3c7); }
+.yard { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; width: 100%; max-width: 560px; margin: 0 auto; padding: 14px; border-radius: var(--radius); background: #86efac; box-shadow: inset 0 0 0 6px #4ade80; }
+.yard-slot { aspect-ratio: 1; border: 3px dashed #16a34a55; border-radius: 18px; background: #dcfce7; display: flex; align-items: center; justify-content: center; }
+.yard-selected { border: 4px solid var(--glow); background: #fef9c3; animation: pulse 1s ease-in-out infinite; }

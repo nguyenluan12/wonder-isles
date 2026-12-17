@@ -21,6 +21,9 @@ export function MapScreen() {
       <TopBar>
         <Counter icon="⭐" value={totalStars(progress.nodes)} label={t("common.stars")} />
         <Counter icon="🐚" value={profile.shells} label={t("common.shells")} />
+        <button type="button" className="icon-btn" aria-label={t("map.home")} onClick={() => navigate("/home")}>
+          🏠
+        </button>
         <button type="button" className="icon-btn" aria-label={t("map.shop")} onClick={() => navigate("/shop")}>
           🛍️
         </button>

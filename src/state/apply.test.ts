@@ -29,6 +29,7 @@ const profile: Profile = {
   accessories: [],
   equippedAccessory: null,
   shells: 3,
+  home: { placed: [] },
   createdAt: 0,
 };
 

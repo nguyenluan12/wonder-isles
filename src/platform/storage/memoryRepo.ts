@@ -1,6 +1,7 @@
 import {
   DEFAULT_SETTINGS,
   emptyProgress,
+  normalizeProfile,
   type Profile,
   type ProfileProgress,
   type ProfileSettings,
@@ -18,7 +19,7 @@ export class MemoryRepo implements ProgressRepo {
   private settings = new Map<string, ProfileSettings>();
 
   async listProfiles() {
-    return [...this.profiles.values()].sort((a, b) => a.createdAt - b.createdAt).map(clone);
+    return [...this.profiles.values()].sort((a, b) => a.createdAt - b.createdAt).map((p) => normalizeProfile(clone(p)));
   }
 
   async saveProfile(p: Profile) {

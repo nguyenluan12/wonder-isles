@@ -1,6 +1,7 @@
 import type { Tier } from "../../content/types";
 import type { CompanionSpecies } from "../../core/companion";
 import type { FogState } from "../../core/fog";
+import { EMPTY_HOME, type HomeState } from "../../core/home";
 import type { NodeResults } from "../../core/progression";
 import type { SkillProgress } from "../../core/skill";
 
@@ -13,8 +14,15 @@ export type Profile = {
   accessories: string[];
   equippedAccessory: string | null;
   shells: number;
+  /** Đồ trang trí trong khu nhà. */
+  home: HomeState;
   createdAt: number;
 };
+
+/** Bổ sung trường mới cho hồ sơ lưu từ phiên bản cũ. */
+export function normalizeProfile(p: Partial<Profile> & Pick<Profile, "id">): Profile {
+  return { accessories: [], equippedAccessory: null, shells: 0, home: EMPTY_HOME, ...p } as Profile;
+}
 
 export type ProfileProgress = {
   profileId: string;

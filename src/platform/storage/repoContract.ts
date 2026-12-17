@@ -10,6 +10,7 @@ const profile = (id: string, createdAt: number): Profile => ({
   accessories: [],
   equippedAccessory: null,
   shells: 0,
+  home: { placed: [] },
   createdAt,
 });
 
@@ -32,6 +33,12 @@ export function runRepoContract(name: string, makeRepo: () => ProgressRepo) {
       const list = await repo.listProfiles();
       expect(list.map((p) => p.id)).toEqual(["a", "b"]);
       expect(list[1].shells).toBe(10);
+    });
+
+    it("fills in fields missing from profiles saved by older versions", async () => {
+      const { home: _home, ...old } = profile("old", 1);
+      await repo.saveProfile(old as Profile);
+      expect((await repo.listProfiles())[0].home).toEqual({ placed: [] });
     });
 
     it("returns empty progress for a new profile", async () => {

@@ -25,6 +25,16 @@ export const THEME: Record<string, AssetDef> = {
   "acc-hat": { emoji: "🎩", label: "mũ ảo thuật" },
   "acc-star": { emoji: "⭐", label: "ngôi sao" },
   "acc-crown": { emoji: "👑", label: "vương miện" },
+  // Khu nhà
+  "home-flower": { emoji: "🌻", label: "hoa hướng dương" },
+  "home-lantern": { emoji: "🏮", label: "đèn lồng" },
+  "home-palm": { emoji: "🌴", label: "cây dừa" },
+  "home-fish": { emoji: "🐠", label: "bể cá" },
+  "home-chest": { emoji: "🧰", label: "rương báu" },
+  "home-tent": { emoji: "⛺", label: "lều cắm trại" },
+  "home-carousel": { emoji: "🎠", label: "ngựa gỗ" },
+  "home-rainbow": { emoji: "🌈", label: "cầu vồng" },
+  "home-castle": { emoji: "🏰", label: "lâu đài cát" },
   // Trái cây & đồ ăn
   banana: { emoji: "🍌", label: "quả chuối" },
   orange: { emoji: "🍊", label: "quả cam" },

@@ -2,6 +2,7 @@ import { createStore, type StoreApi } from "zustand";
 import { findRegion } from "../content/registry";
 import type { Tier } from "../content/types";
 import type { CompanionSpecies } from "../core/companion";
+import { buyHomeItem, EMPTY_HOME, moveHomeItem, type HomeBuyError } from "../core/home";
 import { dateKey, isOverLimit } from "../core/playtime";
 import type { SessionSummary } from "../core/session";
 import { buyAccessory, type BuyError } from "../core/shop";
@@ -37,6 +38,8 @@ export type GameState = {
   finishSession(regionId: string, nodeId: string | null, summary: SessionSummary): Promise<void>;
   buyAccessory(id: string): Promise<BuyError | null>;
   equipAccessory(id: string | null): Promise<void>;
+  buyHomeItem(id: string): Promise<HomeBuyError | null>;
+  moveHomeItem(from: number, to: number): Promise<void>;
   saveSettings(profileId: string, settings: ProfileSettings): Promise<void>;
   addPlaytime(seconds: number): Promise<void>;
   getReport(profileId: string): Promise<ProfileReport | null>;
@@ -93,6 +96,7 @@ export function createGameStore(repo: ProgressRepo, opts: Options): GameStore {
           accessories: [],
           equippedAccessory: null,
           shells: 0,
+          home: EMPTY_HOME,
           createdAt: now(),
         };
         await repo.saveProfile(profile);
@@ -153,6 +157,19 @@ export function createGameStore(repo: ProgressRepo, opts: Options): GameStore {
         const { profile, progress } = active();
         if (id !== null && !profile.accessories.includes(id)) return;
         await commit({ ...profile, equippedAccessory: id }, progress);
+      },
+
+      async buyHomeItem(id) {
+        const { profile, progress } = active();
+        const r = buyHomeItem(profile, id);
+        if (!r.ok) return r.error;
+        await commit(r.value, progress);
+        return null;
+      },
+
+      async moveHomeItem(from, to) {
+        const { profile, progress } = active();
+        await commit({ ...profile, home: moveHomeItem(profile.home, from, to) }, progress);
       },
 
       async saveSettings(profileId, settings) {

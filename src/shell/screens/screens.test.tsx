@@ -92,6 +92,22 @@ describe("practice session", () => {
   });
 });
 
+describe("home", () => {
+  it("buys a decoration into the yard and moves it", async () => {
+    await renderApp("#/home", async (store) => {
+      await withChild()(store);
+      await store.getState().completeLesson("rung-cong-tru.lesson");
+      await store.getState().completeLesson("cho-cang.lesson");
+    });
+    fireEvent.click(await screen.findByRole("button", { name: /Mua · 🐚 8 hoa hướng dương/ }));
+    const slot1 = await screen.findByRole("button", { name: "Ô 1: Hoa hướng dương" });
+    fireEvent.click(slot1);
+    fireEvent.click(screen.getByRole("button", { name: "Ô trống 6" }));
+    expect(await screen.findByRole("button", { name: "Ô 6: Hoa hướng dương" })).toBeInTheDocument();
+    expect(screen.getByLabelText("Vỏ sò: 2")).toBeInTheDocument();
+  });
+});
+
 describe("parent corner", () => {
   it("asks a grown-up question before showing reports", async () => {
     await renderApp("#/parent", withChild());

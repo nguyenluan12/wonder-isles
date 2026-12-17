@@ -12,7 +12,7 @@
 ## Mốc B — đang làm (tick khi xong)
 - [x] Phụ huynh đổi dải tuổi của trẻ trong góc phụ huynh (`setTier` trong store)
 - [x] Kiểm tra hành trang sau khi nở trứng (`core/placement.ts`, `shell/play/PlacementQuiz.tsx`; 5 câu Toán ở độ khó 3; có nút Bỏ qua)
-- [ ] Khu nhà: mua & đặt đồ trang trí bằng vỏ sò
+- [x] Khu nhà `/home`: 9 món trang trí, lưới 12 ô, chạm để dời chỗ (`core/home.ts`, `Profile.home`, `normalizeProfile` cho dữ liệu cũ)
 - [ ] Nhiều vùng mỗi đảo + vùng mới "Núi Nhân Chia" (nhân/chia, dải Chồi/Tán)
 - [ ] PWA (cài như app, chơi offline) + tách bundle (lazy routes)
 - [ ] Tài khoản phụ huynh + đồng bộ Supabase — **cần chủ dự án cung cấp project Supabase**; thiết kế: cài `SupabaseRepo implements ProgressRepo` trong `platform/storage`, không đổi interface.

@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { HashRouter, Navigate, Outlet, Route, Routes } from "react-router";
 import { CreateProfileScreen } from "./shell/screens/CreateProfileScreen";
+import { HomeScreen } from "./shell/screens/HomeScreen";
 import { MapScreen } from "./shell/screens/MapScreen";
 import { ParentScreen } from "./shell/screens/ParentScreen";
 import { PlayScreen } from "./shell/screens/PlayScreen";
@@ -48,6 +49,7 @@ export function App() {
           <Route path="/play/:regionId/:nodeId" element={<PlayScreen />} />
           <Route path="/patrol/:regionId" element={<PlayScreen patrol />} />
           <Route path="/shop" element={<ShopScreen />} />
+          <Route path="/home" element={<HomeScreen />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
