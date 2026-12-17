@@ -1,6 +1,9 @@
 import { AnimatePresence, motion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { playSfx } from "../../platform/sfx";
 import type { CompanionSpecies, CompanionStage } from "../../core/companion";
 import { Asset } from "./Asset";
+import type { Slot } from "./character/parts";
 import { CompanionArt, type Mood } from "./CompanionArt";
 
 export type { Mood };
@@ -12,7 +15,7 @@ export const SPECIES_NAMES: Record<CompanionSpecies, string> = {
 };
 
 /** Vị trí đeo phụ kiện trên nhân vật. */
-const ACCESSORY_SLOT: Record<string, "head" | "eyes" | "neck"> = {
+const ACCESSORY_SLOT: Record<string, Slot> = {
   "acc-sunglasses": "eyes",
   "acc-scarf": "neck",
 };
@@ -28,16 +31,23 @@ type Props = {
 };
 
 export function Companion({ species, stage, accessoryAsset, message, sleeping, mood = "idle", size = "md" }: Props) {
-  const effective: Mood = sleeping ? "sleep" : mood;
+  // Chạm vào thú: giật mình rồi cười khúc khích (chỉ khi đang thức).
+  const [poke, setPoke] = useState<Mood | null>(null);
+  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
+  useEffect(() => () => timers.current.forEach(clearTimeout), []);
+  const onPoke = () => {
+    if (sleeping) return;
+    playSfx("giggle");
+    timers.current.forEach(clearTimeout);
+    setPoke("wow");
+    timers.current = [setTimeout(() => setPoke("cheer"), 380), setTimeout(() => setPoke(null), 1500)];
+  };
+  const effective: Mood = sleeping ? "sleep" : (poke ?? mood);
+  const accessory = accessoryAsset ? { asset: accessoryAsset, slot: ACCESSORY_SLOT[accessoryAsset] ?? "head" } : null;
   return (
     <div className={`companion companion-${size}`}>
-      <div className="companion-body" role="img" aria-label={SPECIES_NAMES[species]} data-stage={stage}>
-        <CompanionArt species={species} stage={stage} mood={effective} />
-        {accessoryAsset && (
-          <span className={`companion-accessory acc-${ACCESSORY_SLOT[accessoryAsset] ?? "head"}`} data-accessory={accessoryAsset}>
-            <Asset k={accessoryAsset} size="md" decorative />
-          </span>
-        )}
+      <div className="companion-body" role="img" aria-label={SPECIES_NAMES[species]} data-stage={stage} onPointerDown={onPoke}>
+        <CompanionArt species={species} stage={stage} mood={effective} accessory={accessory} />
         {stage === 3 && !sleeping && (
           <motion.span
             className="companion-sparkle"

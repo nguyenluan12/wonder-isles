@@ -87,10 +87,10 @@ export function ResultScreen({ title, stars, lines, shells = 0, evolved = false,
           <span className="evolution-sparkles" aria-hidden>
             <Asset k="ui-sparkles" size="lg" decorative /><Asset k="sky-star" size="lg" decorative /><Asset k="ui-sparkles" size="lg" decorative />
           </span>
-          <Companion {...companionOf(profile, progress)} size="lg" mood="cheer" />
+          <Companion {...companionOf(profile, progress)} size="lg" mood="dance" />
         </motion.div>
       ) : (
-        <Companion {...companionOf(profile, progress)} size="lg" mood={stars === 1 ? "idle" : "cheer"} />
+        <Companion {...companionOf(profile, progress)} size="lg" mood={stars === 3 ? "dance" : stars === 1 ? "idle" : "cheer"} />
       )}
       <button type="button" className="btn btn-primary" onClick={onContinue}>
         {t("common.continue")} ▶

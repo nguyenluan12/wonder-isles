@@ -1,5 +1,5 @@
 /** Hiệu ứng âm thanh tổng hợp bằng Web Audio — không cần file âm thanh, chạy offline. */
-export type Sfx = "correct" | "wrong" | "hit" | "star" | "hatch" | "tap" | "ting" | "coin";
+export type Sfx = "correct" | "wrong" | "hit" | "star" | "hatch" | "tap" | "ting" | "coin" | "giggle";
 
 // [tần số Hz, bắt đầu (giây), độ dài (giây)]
 const NOTES: Record<Sfx, [number, number, number][]> = {
@@ -11,6 +11,7 @@ const NOTES: Record<Sfx, [number, number, number][]> = {
   tap: [[700, 0, 0.05]],
   ting: [[1568, 0, 0.35]],
   coin: [[988, 0, 0.06], [1319, 0.05, 0.14]],
+  giggle: [[880, 0, 0.06], [1175, 0.07, 0.06], [988, 0.14, 0.06], [1319, 0.21, 0.1]],
 };
 
 const MUTE_KEY = "qdtt-muted";

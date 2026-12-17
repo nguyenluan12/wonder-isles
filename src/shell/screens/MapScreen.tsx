@@ -113,7 +113,7 @@ export function MapScreen() {
       </div>
 
       <div className="map-companion">
-        <Companion {...companion} sleeping={sleeping} message={sleeping ? t("sleep.title") : suggestionText} />
+        <Companion {...companion} sleeping={sleeping} mood="wave" message={sleeping ? t("sleep.title") : suggestionText} />
         {!sleeping && suggestion.kind !== "done" && (
           <button
             type="button"

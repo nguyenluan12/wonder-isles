@@ -1,0 +1,165 @@
+/*
+ * Chuyển động nhân vật (CSS keyframes theo data-mood / data-fidget trên <svg class="char">).
+ * Mọi phần quay quanh khung của chính nó (fill-box). --raise: góc giơ tay tối đa theo loài.
+ * prefers-reduced-motion đã tắt mọi animation ở styles.css.
+ */
+.char { overflow: visible; --raise: 120deg; }
+.char[data-species="cu-meo"] { --raise: 70deg; }
+.char[data-species="rua-bien"] { --raise: 45deg; }
+/* Chỉ phần có class char-* mới xoay quanh khung riêng; nhóm có thuộc tính transform (phóng cánh, bóng sáng) giữ hệ tọa độ gốc. */
+.char [class*="char-"], .char .companion-accessory { transform-box: fill-box; }
+
+.char-body { transform-origin: 50% 100%; transition: transform 0.35s ease; }
+.char-head { transform-origin: 50% 85%; transition: transform 0.35s ease; }
+.char-arm-l { transform-origin: 88% 8%; transition: transform 0.3s ease; }
+.char-arm-r { transform-origin: 12% 8%; transition: transform 0.3s ease; }
+.char[data-species="rua-bien"] .char-arm-l { transform-origin: 95% 30%; }
+.char[data-species="rua-bien"] .char-arm-r { transform-origin: 5% 30%; }
+.char-wing-l { transform-origin: 95% 75%; animation: char-flutter-l 3s ease-in-out infinite; }
+.char-wing-r { transform-origin: 5% 75%; animation: char-flutter-r 3s ease-in-out infinite; }
+.char-ear-l { transform-origin: 85% 95%; transition: transform 0.3s ease; }
+.char-ear-r { transform-origin: 15% 95%; transition: transform 0.3s ease; }
+.char-tail { transform-origin: 0% 70%; animation: char-wag 1.8s ease-in-out infinite; }
+.char-shadow { transform-box: fill-box; transform-origin: 50% 50%; }
+.char-eye { transform-origin: 50% 50%; animation: char-blink 4.8s infinite; }
+.char-pupil { transform: translate(var(--lx, 0px), var(--ly, 0px)); transition: transform 0.3s ease-out; }
+.char-mouth-talk { transform-origin: 50% 15%; animation: char-talk 0.28s ease-in-out infinite alternate; }
+.char-beak[data-open] .char-beak-low { transform: translateY(4px); }
+.char-beak-talk .char-beak-low { animation: char-beak-talk 0.28s ease-in-out infinite alternate; }
+.char-beak-talk .char-beak-inside { transform-origin: 50% 0%; animation: char-talk 0.28s ease-in-out infinite alternate; }
+.char-flame { transform-origin: 50% 100%; animation: char-flame 0.45s ease-in-out infinite alternate; }
+.char-tear { animation: char-tear 1.8s ease-in infinite; }
+.char-think-dots circle { animation: char-dot 1.5s ease-in-out infinite; }
+.char-think-dots circle:nth-child(2) { animation-delay: 0.25s; }
+.char-think-dots circle:nth-child(3) { animation-delay: 0.5s; }
+
+/* idle / talk / wave: thở, đầu lắc lư, tay đung đưa */
+.char[data-mood="idle"] .char-body,
+.char[data-mood="talk"] .char-body,
+.char[data-mood="wave"] .char-body,
+.char[data-mood="think"] .char-body { animation: char-breathe 2.8s ease-in-out infinite; }
+.char[data-mood="idle"] .char-head { animation: char-head-bob 2.8s ease-in-out infinite; }
+.char[data-mood="idle"] .char-arm-l { animation: char-sway-l 2.8s ease-in-out infinite; }
+.char[data-mood="idle"] .char-arm-r { animation: char-sway-r 2.8s ease-in-out infinite; }
+
+/* cheer: nhún bật có co-giãn (squash & stretch), giơ hai tay, vỗ cánh */
+.char[data-mood="cheer"] .char-body { animation: char-hop 1.1s cubic-bezier(0.3, 0.6, 0.4, 1) infinite; }
+.char[data-mood="cheer"] .char-shadow { animation: char-shadow-hop 1.1s cubic-bezier(0.3, 0.6, 0.4, 1) infinite; }
+.char[data-mood="cheer"] .char-arm-l,
+.char[data-mood="dance"] .char-arm-l { animation: char-arm-up-l 0.55s ease-in-out infinite alternate; }
+.char[data-mood="cheer"] .char-arm-r { animation: char-arm-up-r 0.55s ease-in-out infinite alternate; }
+.char[data-mood="cheer"] .char-wing-l,
+.char[data-mood="dance"] .char-wing-l { animation: char-flap-l 0.28s ease-in-out infinite alternate; }
+.char[data-mood="cheer"] .char-wing-r,
+.char[data-mood="dance"] .char-wing-r { animation: char-flap-r 0.28s ease-in-out infinite alternate; }
+.char[data-mood="cheer"] .char-tail,
+.char[data-mood="dance"] .char-tail { animation-duration: 0.5s; }
+.char[data-mood="cheer"] .char-ear-l { transform: rotate(-12deg); }
+.char[data-mood="cheer"] .char-ear-r { transform: rotate(12deg); }
+
+/* dance: lắc lư trái phải, tay thay phiên */
+.char[data-mood="dance"] .char-body { animation: char-dance 1s ease-in-out infinite; }
+.char[data-mood="dance"] .char-head { animation: char-dance-head 1s ease-in-out infinite; }
+.char[data-mood="dance"] .char-arm-r { animation: char-arm-up-r 0.55s ease-in-out -0.27s infinite alternate; }
+.char[data-mood="dance"] .char-shadow { animation: char-shadow-dance 1s ease-in-out infinite; }
+
+/* sad: rũ xuống, nhìn xuống, giọt nước mắt */
+.char[data-mood="sad"] .char-body { transform: translateY(2px) scale(1.03, 0.95); }
+.char[data-mood="sad"] .char-head { transform: rotate(-6deg) translateY(3px); }
+.char[data-mood="sad"] .char-arm-l { transform: rotate(-8deg); }
+.char[data-mood="sad"] .char-arm-r { transform: rotate(8deg); }
+.char[data-mood="sad"] .char-ear-l { transform: rotate(-22deg); }
+.char[data-mood="sad"] .char-ear-r { transform: rotate(22deg); }
+.char[data-mood="sad"] .char-pupil { transform: translate(0, 2.2px); }
+.char[data-mood="sad"] .char-tail,
+.char[data-mood="sleep"] .char-tail { animation: none; transform: rotate(12deg); }
+
+/* think: nghiêng đầu, tay lên cằm, mắt nhìn lên */
+.char[data-mood="think"] .char-head { animation: char-ponder 2.4s ease-in-out infinite; }
+.char[data-mood="think"] .char-arm-r { transform: rotate(calc(var(--raise) * -0.72)); }
+.char[data-mood="think"] .char-pupil { transform: translate(1.8px, -2.6px); }
+
+/* talk: gật gù, tay khoa nhẹ */
+.char[data-mood="talk"] .char-head { animation: char-nod 0.56s ease-in-out infinite alternate; }
+.char[data-mood="talk"] .char-arm-l { animation: char-gesture-l 1.4s ease-in-out infinite; }
+
+/* sleep: thở sâu, gục đầu */
+.char[data-mood="sleep"] .char-body { animation: char-breathe-deep 3.6s ease-in-out infinite; }
+.char[data-mood="sleep"] .char-head { transform: rotate(-9deg) translateY(4px); }
+.char[data-mood="sleep"] .char-eye { animation: none; }
+
+/* wow: giật mình bật lên, tay xòe, tai dựng */
+.char[data-mood="wow"] .char-body { animation: char-startle 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+.char[data-mood="wow"] .char-arm-l { transform: rotate(calc(var(--raise) * 0.55)); }
+.char[data-mood="wow"] .char-arm-r { transform: rotate(calc(var(--raise) * -0.55)); }
+.char[data-mood="wow"] .char-ear-l { transform: rotate(-16deg); }
+.char[data-mood="wow"] .char-ear-r { transform: rotate(16deg); }
+.char[data-mood="wow"] .char-eye { animation: none; }
+
+/* wave: vẫy tay chào */
+.char[data-mood="wave"] .char-arm-r { animation: char-wave 0.38s ease-in-out infinite alternate; }
+.char[data-mood="wave"] .char-head { animation: char-tilt 1.6s ease-in-out infinite; }
+
+/* Cử động vặt khi đứng yên (useCharacterLife đặt data-fidget trong ~1.3 giây). */
+.char[data-fidget="hop"] .char-body { animation: char-hop-small 0.9s ease-out; }
+.char[data-fidget="hop"] .char-shadow { animation: char-shadow-hop 0.9s ease-out; }
+.char[data-fidget="wiggle"] .char-head { animation: char-wiggle 1s ease-in-out; }
+.char[data-fidget="wiggle"] .char-ear-l { animation: char-ear-flick-l 0.3s ease-in-out 4 alternate; }
+.char[data-fidget="wiggle"] .char-ear-r { animation: char-ear-flick-r 0.3s ease-in-out 4 alternate; }
+.char[data-fidget="stretch"] .char-body { animation: char-stretch-body 1.2s ease-in-out; }
+.char[data-fidget="stretch"] .char-arm-l { animation: char-stretch-l 1.2s ease-in-out; }
+.char[data-fidget="stretch"] .char-arm-r { animation: char-stretch-r 1.2s ease-in-out; }
+.char[data-fidget="look"] .char-head { animation: char-look 1.2s ease-in-out; }
+
+@keyframes char-blink { 0%, 91%, 97%, 100% { transform: scaleY(1); } 94% { transform: scaleY(0.08); } }
+@keyframes char-breathe { 50% { transform: scale(1.015, 1.03); } }
+@keyframes char-breathe-deep { 50% { transform: scale(1.03, 0.96); } }
+@keyframes char-head-bob { 50% { transform: translateY(1.2px) rotate(-1.5deg); } }
+@keyframes char-sway-l { 50% { transform: rotate(7deg); } }
+@keyframes char-sway-r { 50% { transform: rotate(-7deg); } }
+@keyframes char-wag { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(9deg); } }
+@keyframes char-flutter-l { 50% { transform: rotate(-9deg); } }
+@keyframes char-flutter-r { 50% { transform: rotate(9deg); } }
+@keyframes char-flap-l { from { transform: rotate(10deg); } to { transform: rotate(-24deg); } }
+@keyframes char-flap-r { from { transform: rotate(-10deg); } to { transform: rotate(24deg); } }
+@keyframes char-hop {
+  0% { transform: translateY(0) scale(1, 1); }
+  18% { transform: translateY(0) scale(1.12, 0.86); }
+  42% { transform: translateY(-20px) scale(0.92, 1.1); }
+  60% { transform: translateY(-23px) scale(1, 1); }
+  82% { transform: translateY(0) scale(1.1, 0.9); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+@keyframes char-shadow-hop { 0%, 82%, 100% { transform: scale(1); opacity: 1; } 18% { transform: scale(1.12); } 55% { transform: scale(0.6); opacity: 0.5; } }
+@keyframes char-arm-up-l { from { transform: rotate(calc(var(--raise) * 0.6)); } to { transform: rotate(calc(var(--raise) * 0.95)); } }
+@keyframes char-arm-up-r { from { transform: rotate(calc(var(--raise) * -0.6)); } to { transform: rotate(calc(var(--raise) * -0.95)); } }
+@keyframes char-dance {
+  0%, 100% { transform: translate(0, 0) rotate(0) scale(1, 1); }
+  25% { transform: translate(-4px, -8px) rotate(-8deg); }
+  50% { transform: translate(0, 0) scale(1.08, 0.92); }
+  75% { transform: translate(4px, -8px) rotate(8deg); }
+}
+@keyframes char-dance-head { 25% { transform: rotate(8deg); } 75% { transform: rotate(-8deg); } }
+@keyframes char-shadow-dance { 25%, 75% { transform: scale(0.8); } }
+@keyframes char-ponder { 0%, 100% { transform: rotate(7deg); } 50% { transform: rotate(10deg) translateY(-1px); } }
+@keyframes char-nod { from { transform: rotate(-2deg); } to { transform: rotate(2deg) translateY(1.4px); } }
+@keyframes char-gesture-l { 0%, 100% { transform: rotate(0); } 40% { transform: rotate(calc(var(--raise) * 0.45)); } 60% { transform: rotate(calc(var(--raise) * 0.35)); } }
+@keyframes char-startle { 0% { transform: translateY(0) scale(1); } 30% { transform: translateY(-10px) scale(0.94, 1.1); } 60% { transform: translateY(0) scale(1.06, 0.94); } 100% { transform: translateY(0) scale(1.02); } }
+@keyframes char-wave { from { transform: rotate(calc(var(--raise) * -0.55)); } to { transform: rotate(calc(var(--raise) * -0.92)); } }
+@keyframes char-tilt { 50% { transform: rotate(5deg); } }
+@keyframes char-hop-small { 0%, 100% { transform: none; } 20% { transform: scale(1.08, 0.9); } 50% { transform: translateY(-10px) scale(0.95, 1.06); } 80% { transform: scale(1.05, 0.95); } }
+@keyframes char-wiggle { 25% { transform: rotate(-7deg); } 50% { transform: rotate(6deg); } 75% { transform: rotate(-3deg); } }
+@keyframes char-ear-flick-l { to { transform: rotate(-18deg); } }
+@keyframes char-ear-flick-r { to { transform: rotate(18deg); } }
+@keyframes char-stretch-body { 50% { transform: scale(0.96, 1.07); } }
+@keyframes char-stretch-l { 50% { transform: rotate(var(--raise)); } }
+@keyframes char-stretch-r { 50% { transform: rotate(calc(var(--raise) * -1)); } }
+@keyframes char-look { 30% { transform: rotate(-8deg); } 70% { transform: rotate(8deg); } }
+@keyframes char-talk { from { transform: scaleY(0.35); } to { transform: scaleY(1.05); } }
+@keyframes char-beak-talk { from { transform: translateY(0); } to { transform: translateY(5px); } }
+@keyframes char-flame { from { transform: scale(1, 1) skewX(0); } to { transform: scale(0.9, 1.15) skewX(-6deg); } }
+@keyframes char-tear { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(16px); opacity: 0; } }
+@keyframes char-dot { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+/* Phụ kiện trong SVG */
+.char .companion-accessory { pointer-events: none; }

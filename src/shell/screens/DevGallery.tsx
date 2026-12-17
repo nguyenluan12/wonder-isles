@@ -1,8 +1,7 @@
 import { THEME } from "../../assets/theme";
 import { Asset } from "../components/Asset";
-import { Companion, type Mood } from "../components/Companion";
-
-const MOODS: Mood[] = ["idle", "cheer", "sad", "think", "talk", "sleep"];
+import { Companion } from "../components/Companion";
+import { MOODS } from "../components/CompanionArt";
 
 /** Chỉ có khi `npm run dev` (route `#/dev/gallery`): xem nhanh mọi nhân vật, biểu cảm và hình. */
 export function DevGallery() {
@@ -14,13 +13,13 @@ export function DevGallery() {
           <h2>{species}</h2>
           <div className="dev-row">
             {([1, 2, 3] as const).map((stage) => (
-              <Companion key={stage} species={species} stage={stage} size="lg" accessoryAsset={stage === 3 ? "acc-crown" : null} />
+              <Companion key={stage} species={species} stage={stage} size="lg" accessoryAsset={stage === 3 ? "acc-crown" : stage === 2 ? "acc-sunglasses" : "acc-scarf"} />
             ))}
           </div>
           <div className="dev-row">
             {MOODS.map((mood) => (
               <figure key={mood}>
-                <Companion species={species} stage={2} mood={mood} />
+                <Companion species={species} stage={2} mood={mood} size="lg" />
                 <figcaption>{mood}</figcaption>
               </figure>
             ))}

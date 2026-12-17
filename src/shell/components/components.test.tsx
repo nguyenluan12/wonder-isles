@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { assetEmoji } from "../../assets/theme";
 import { canSpeak } from "../../platform/audio";
@@ -49,7 +49,21 @@ describe("Companion", () => {
     expect(container.querySelector("svg")).toHaveAttribute("data-mood", "sleep");
   });
 
-  it.each(["idle", "cheer", "sad", "think", "talk"] as const)("renders the %s mood for every species", (mood) => {
+  it("draws the accessory inside the character so it moves with the head", () => {
+    const { container } = render(<Companion species="cu-meo" stage={2} accessoryAsset="acc-crown" />);
+    const acc = container.querySelector('[data-accessory="acc-crown"]');
+    expect(acc?.closest(".char-head")).not.toBeNull();
+    expect(acc?.querySelector("svg")).not.toBeNull();
+  });
+
+  it("startles then giggles when poked", async () => {
+    const { container } = render(<Companion species="rua-bien" stage={1} />);
+    fireEvent.pointerDown(screen.getByRole("img", { name: "Rùa Biển" }));
+    expect(container.querySelector("svg.char")).toHaveAttribute("data-mood", "wow");
+    await waitFor(() => expect(container.querySelector("svg.char")).toHaveAttribute("data-mood", "cheer"));
+  });
+
+  it.each(["idle", "cheer", "dance", "sad", "think", "talk", "wow", "wave"] as const)("renders the %s mood for every species", (mood) => {
     for (const species of ["rong-lua", "cu-meo", "rua-bien"] as const) {
       for (const stage of [1, 2, 3] as const) {
         const { container, unmount } = render(<Companion species={species} stage={stage} mood={mood} />);
