@@ -37,7 +37,7 @@
 
 ## Ghi chú kỹ thuật dễ vấp
 - Màn hình (trừ ProfilesScreen) được lazy-load → trong test dùng `findBy…` cho phần tử đầu tiên của màn mới.
-- Luôn nối lệnh bằng `&&` (test → commit) để không commit khi test đỏ.
+- Luôn nối lệnh bằng `&&` (test → commit) để không commit khi test đỏ. **Đừng** chèn `| grep` trước `&&` — grep làm mất mã lỗi (đã từng commit khi E2E đỏ).
 - Kiểm tra offline: `npm run build && npx vite preview --port 5299`, rồi script Playwright dùng `context.setOffline(true)` (không có test tự động cho phần này).
 - Thêm vùng: khai báo trong `regions` của môn; registry test yêu cầu bài Khám phá cho mỗi dải mà vùng phục vụ (dải lấy từ `skill.tiers`).
 - Tên truy cập của nút lựa chọn gồm cả nhãn emoji (vd. "chấm chấm 2") → trong test dùng regex `/2$/`.
