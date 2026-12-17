@@ -107,7 +107,15 @@ export function SessionPlayer({ subject, region, kind, nodeId, onExit }: Props) 
       ...(stageAfter > before.current.stage ? [t("result.evolved", { species: SPECIES_NAMES[profile.companionSpecies] })] : []),
       ...badgeLines(before.current.badges, earnedBadges(badgeInputOf(profile, progress)), t),
     ];
-    return <ResultScreen title={title} stars={kind === "patrol" ? null : summary.stars} lines={lines} onContinue={onExit} />;
+    return (
+      <ResultScreen
+        title={title}
+        stars={kind === "patrol" ? null : summary.stars}
+        lines={lines}
+        evolved={stageAfter > before.current.stage}
+        onContinue={onExit}
+      />
+    );
   }
 
   if (!item) return null;

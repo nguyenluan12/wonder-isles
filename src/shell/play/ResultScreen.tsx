@@ -6,12 +6,12 @@ import type { Stars } from "../../core/rewards";
 import { Companion } from "../components/Companion";
 import { companionOf, useActive } from "../hooks";
 
-type Props = { title: string; stars: Stars | null; lines: string[]; onContinue(): void };
+type Props = { title: string; stars: Stars | null; lines: string[]; evolved?: boolean; onContinue(): void };
 
-export function ResultScreen({ title, stars, lines, onContinue }: Props) {
+export function ResultScreen({ title, stars, lines, evolved = false, onContinue }: Props) {
   const { t } = useTranslation();
   useEffect(() => {
-    playSfx(stars ? "star" : "correct");
+    playSfx(evolved ? "hatch" : stars ? "star" : "correct");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const { profile, progress } = useActive();
@@ -38,7 +38,22 @@ export function ResultScreen({ title, stars, lines, onContinue }: Props) {
           <li key={l}>{l}</li>
         ))}
       </ul>
-      <Companion {...companionOf(profile, progress)} size="lg" />
+      {evolved ? (
+        <motion.div
+          className="evolution"
+          data-testid="evolution"
+          initial={{ scale: 0.3, rotate: -30, opacity: 0 }}
+          animate={{ scale: [0.3, 1.3, 1], rotate: [-30, 10, 0], opacity: 1 }}
+          transition={{ duration: 1.2, delay: 0.6 }}
+        >
+          <span className="evolution-sparkles" aria-hidden>
+            ✨🌟✨
+          </span>
+          <Companion {...companionOf(profile, progress)} size="lg" />
+        </motion.div>
+      ) : (
+        <Companion {...companionOf(profile, progress)} size="lg" />
+      )}
       <button type="button" className="btn btn-primary" onClick={onContinue}>
         {t("common.continue")} ▶
       </button>

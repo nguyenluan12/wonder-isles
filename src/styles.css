@@ -271,3 +271,9 @@ h1, h2, h3 { margin: 0.3em 0; line-height: 1.2; }
 .badge span { font-size: 0.95rem; color: var(--ink-soft); }
 .badge-earned { outline: 4px solid #facc15; }
 .badge-locked .asset { filter: grayscale(1); opacity: 0.35; }
+
+.evolution { display: flex; flex-direction: column; align-items: center; padding: 16px 28px; border-radius: 50%; background: radial-gradient(circle, #fef08a, transparent 70%); }
+.evolution-sparkles { font-size: 2.4rem; letter-spacing: 8px; }
+
+/* Điều khiển bằng bàn phím: viền rõ ràng, không ảnh hưởng chạm. */
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 4px solid #2563eb; outline-offset: 3px; }
