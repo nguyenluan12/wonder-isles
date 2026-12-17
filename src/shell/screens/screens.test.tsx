@@ -190,11 +190,13 @@ describe("question studio", () => {
       fireEvent.change(screen.getByLabelText("Câu hỏi"), { target: { value: `Thủ đô Việt Nam ${i}?` } });
       fireEvent.change(screen.getByLabelText(/Đáp án đúng/), { target: { value: "Hà Nội" } });
       fireEvent.change(screen.getByLabelText(/Đáp án sai 1/), { target: { value: "Huế" } });
+      if (i === 1) fireEvent.click(screen.getByRole("button", { name: "con mèo" }));
       fireEvent.click(screen.getByRole("button", { name: "Thêm câu hỏi" }));
       await screen.findByText(`Thủ đô Việt Nam ${i}?`);
     }
     expect(await screen.findByText(/Đảo Của Em đang mở với 6 câu hỏi/)).toBeInTheDocument();
-    expect(store.getState().customQuestions[0].answers).toEqual(["Hà Nội", "Huế"]);
+    expect(store.getState().customQuestions[0]).toMatchObject({ answers: ["Hà Nội", "Huế"], image: "cat" });
+    expect(store.getState().customQuestions[1].image).toBeUndefined();
     fireEvent.click(screen.getByRole("button", { name: "Xóa câu: Thủ đô Việt Nam 1?" }));
     expect(await screen.findByText(/Đã có 5 câu/)).toBeInTheDocument();
 

@@ -3,7 +3,7 @@ import { hashString, mulberry32, shuffle } from "../lib/random";
 import { TIERS, type Item, type MultipleChoicePayload, type SubjectModule } from "./types";
 
 /** Câu hỏi phụ huynh/giáo viên tự soạn. `answers[0]` là đáp án đúng. */
-export type CustomQuestion = { id: string; prompt: string; answers: string[] };
+export type CustomQuestion = { id: string; prompt: string; answers: string[]; /** Khóa tài nguyên trong theme pack. */ image?: string };
 
 export const CUSTOM_MIN = 6;
 export const CUSTOM_REGION_ID = "bo-cau-hoi";
@@ -15,7 +15,7 @@ function toItem(q: CustomQuestion, tier: (typeof TIERS)[number]): Item | null {
     mulberry32(hashString(q.id)),
     answers.map((text, i) => ({ id: `a${i}`, text })),
   );
-  const payload: MultipleChoicePayload = { choices, answerId: "a0" };
+  const payload: MultipleChoicePayload = { ...(q.image ? { visuals: [{ asset: q.image, count: 1 }] } : {}), choices, answerId: "a0" };
   return {
     id: `custom:${tier}:${q.id}`,
     skillId: "custom.quiz",
@@ -68,6 +68,7 @@ const QuestionFileSchema = z.object({
         id: z.string().min(1),
         prompt: z.string().trim().min(1).max(160),
         answers: z.array(z.string().max(60)).min(2).max(4),
+        image: z.string().min(1).max(40).optional(),
       }),
     )
     .max(500),

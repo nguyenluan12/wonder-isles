@@ -29,6 +29,11 @@ describe("buildCustomSubject", () => {
     }
   });
 
+  it("shows the chosen picture above the question", () => {
+    const s = buildCustomSubject([1, 2, 3, 4, 5, 6].map((n) => ({ ...q(n), image: "cat" })))!;
+    expect((s.items![0].payload as MultipleChoicePayload).visuals).toEqual([{ asset: "cat", count: 1 }]);
+  });
+
   it("drops blank answers", () => {
     const s = buildCustomSubject([1, 2, 3, 4, 5, 6].map((n) => ({ ...q(n), answers: [`Đúng ${n}`, " ", `Sai ${n}`, ""] })))!;
     expect((s.items![0].payload as MultipleChoicePayload).choices).toHaveLength(2);
@@ -37,7 +42,7 @@ describe("buildCustomSubject", () => {
 
 describe("question files", () => {
   it("round-trips questions through the export format", () => {
-    const qs = [q(1), q(2)];
+    const qs = [q(1), { ...q(2), image: "cat" }];
     const r = parseQuestionsFile(exportQuestions(qs));
     expect(r).toEqual({ ok: true, value: qs });
   });

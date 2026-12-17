@@ -31,7 +31,7 @@
 
 ## Ý tưởng tiếp theo không cần máy chủ (chọn theo thứ tự)
 1. Thêm nội dung: mỗi vùng Anh/Lý hiện có khoảng 14–20 câu mỗi dải → nâng lên 30 để ít lặp. (~~Bãi Hình Khối~~ đã xong: `subjects/math/shapes.ts`, Mầm/Chồi, nằm giữa Rừng Cộng Trừ và Núi Nhân Chia.)
-2. Xưởng câu hỏi: ~~xuất/nhập file JSON~~ (đã xong: `exportQuestions`/`parseQuestionsFile`/`mergeQuestions`, định dạng `{format:"qdtt-questions",version:1,questions}`). Còn: cho chọn hình từ theme pack cho câu hỏi.
+2. Xưởng câu hỏi: ~~xuất/nhập file JSON~~ (đã xong: `exportQuestions`/`parseQuestionsFile`/`mergeQuestions`, định dạng `{format:"qdtt-questions",version:1,questions}`). ~~Chọn hình minh họa~~ (đã xong: `CustomQuestion.image`, bộ chọn 24 hình trong `QuestionStudio`).
 3. ~~Kiểm thử điện thoại~~ (đã có project `phone` 390×844 trong Playwright; CSS `@media (max-width: 480px)`).
 4. ~~Hoạt cảnh bước `show`~~ (đã xong: `VisualRow animated`, các hình lần lượt xuất hiện).
 5. Tăng ngân hàng câu Anh/Lý lên ~30 câu/dải/vùng (soạn trực tiếp vào `subjects/*/items.json`; id `en.*`, `en2.*`, `ph.*`, `ph2.*`; chạy `npm run validate:content`).
@@ -39,6 +39,7 @@
 
 ## Ghi chú kỹ thuật dễ vấp
 - Màn hình (trừ ProfilesScreen) được lazy-load → trong test dùng `findBy…` cho phần tử đầu tiên của màn mới.
+- Sửa file bằng script thay chuỗi: kiểm tra `assert old in s` — prettier hay ngắt dòng làm chuỗi cũ không còn khớp (đã từng gây lỗi lặng lẽ).
 - Luôn nối lệnh bằng `&&` (test → commit) để không commit khi test đỏ. **Đừng** chèn `| grep` trước `&&` — grep làm mất mã lỗi (đã từng commit khi E2E đỏ).
 - Kiểm tra offline: `npm run build && npx vite preview --port 5299`, rồi script Playwright dùng `context.setOffline(true)` (không có test tự động cho phần này).
 - Thêm vùng: khai báo trong `regions` của môn; registry test yêu cầu bài Khám phá cho mỗi dải mà vùng phục vụ (dải lấy từ `skill.tiers`).

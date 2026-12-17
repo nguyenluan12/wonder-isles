@@ -291,3 +291,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 4px s
 .studio-files { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 12px 0; }
 .file-btn { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
 .file-btn input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.picture-picker { display: flex; flex-wrap: wrap; gap: 6px; border: 2px solid #e2e8f0; border-radius: 12px; padding: 8px; }
+.picture-picker legend { font-weight: 700; padding: 0 4px; }
+.picture { min-width: 44px; min-height: 44px; border: 2px solid transparent; border-radius: 10px; background: #f1f5f9; font-size: 1.4rem; }
+.picture[aria-pressed="true"] { border-color: var(--sea-deep); background: #e0f2fe; }

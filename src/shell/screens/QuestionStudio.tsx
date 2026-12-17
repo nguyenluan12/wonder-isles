@@ -1,9 +1,38 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { CUSTOM_MIN, exportQuestions, mergeQuestions, parseQuestionsFile } from "../../content/custom";
+import { assetDef } from "../../assets/theme";
 import { useGame } from "../../state/GameProvider";
 
-const EMPTY = { prompt: "", correct: "", wrong: ["", "", ""] };
+const EMPTY = { prompt: "", correct: "", wrong: ["", "", ""], image: null as string | null };
+
+/** Hình cho phép chọn trong Xưởng câu hỏi (khóa trong theme pack). */
+const PICTURES = [
+  "apple",
+  "banana",
+  "orange",
+  "watermelon",
+  "cat",
+  "dog",
+  "bird",
+  "fish",
+  "elephant",
+  "monkey",
+  "lion",
+  "rabbit",
+  "sun",
+  "moon",
+  "rainbow",
+  "bulb",
+  "book",
+  "ball",
+  "shape-circle",
+  "shape-square",
+  "shape-triangle",
+  "obj-clock",
+  "bed",
+  "cup",
+];
 
 /** Xưởng câu hỏi: phụ huynh/giáo viên tự soạn câu trắc nghiệm cho "Đảo Của Em". */
 export function QuestionStudio() {
@@ -41,7 +70,12 @@ export function QuestionStudio() {
     if (!canAdd) return;
     await save([
       ...questions,
-      { id: crypto.randomUUID(), prompt: draft.prompt.trim(), answers: [draft.correct.trim(), ...wrong] },
+      {
+        id: crypto.randomUUID(),
+        prompt: draft.prompt.trim(),
+        answers: [draft.correct.trim(), ...wrong],
+        ...(draft.image ? { image: draft.image } : {}),
+      },
     ]);
     setDraft(EMPTY);
   };
@@ -79,6 +113,29 @@ export function QuestionStudio() {
             />
           </label>
         ))}
+        <fieldset className="picture-picker">
+          <legend>{t("studio.picture")}</legend>
+          <button
+            type="button"
+            aria-pressed={draft.image === null}
+            className="picture"
+            onClick={() => setDraft({ ...draft, image: null })}
+          >
+            {t("studio.noPicture")}
+          </button>
+          {PICTURES.map((key) => (
+            <button
+              type="button"
+              key={key}
+              aria-pressed={draft.image === key}
+              aria-label={assetDef(key).label}
+              className="picture"
+              onClick={() => setDraft({ ...draft, image: key })}
+            >
+              {assetDef(key).emoji}
+            </button>
+          ))}
+        </fieldset>
         <button type="submit" className="btn btn-primary" disabled={!canAdd}>
           {t("studio.add")}
         </button>
@@ -99,6 +156,7 @@ export function QuestionStudio() {
         {questions.map((q) => (
           <li key={q.id}>
             <span>
+              {q.image && <span aria-hidden>{assetDef(q.image).emoji} </span>}
               <strong>{q.prompt}</strong> — ✅ {q.answers[0]}
             </span>
             <button

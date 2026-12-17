@@ -86,7 +86,7 @@ export function runRepoContract(name: string, makeRepo: () => ProgressRepo) {
       expect(await repo.getCustomQuestions()).toEqual([]);
       const qs = [
         { id: "b", prompt: "Hai?", answers: ["2", "3"] },
-        { id: "a", prompt: "Một?", answers: ["1", "0"] },
+        { id: "a", prompt: "Một?", answers: ["1", "0"], image: "cat" },
       ];
       await repo.saveCustomQuestions(qs);
       expect(await repo.getCustomQuestions()).toEqual(qs);

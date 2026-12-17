@@ -104,7 +104,7 @@ export class DexieRepo implements ProgressRepo {
 
   async getCustomQuestions() {
     const rows = await this.db.custom.orderBy("order").toArray();
-    return rows.map(({ id, prompt, answers }) => ({ id, prompt, answers }));
+    return rows.map(({ order: _order, ...q }) => q);
   }
 
   async saveCustomQuestions(questions: CustomQuestion[]) {

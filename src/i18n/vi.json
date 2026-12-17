@@ -171,7 +171,9 @@
     "export": "Xuất file",
     "import": "Nhập file",
     "imported": "Đã nhập thêm {{count}} câu.",
-    "importError": "File không đúng định dạng bộ câu hỏi."
+    "importError": "File không đúng định dạng bộ câu hỏi.",
+    "picture": "Hình minh họa (không bắt buộc)",
+    "noPicture": "Không hình"
   },
   "badges": {
     "title": "Bộ sưu tập huy hiệu",
