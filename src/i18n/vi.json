@@ -133,7 +133,10 @@
     "earn_checkout": "Vỏ từ \"Tính giúp thú\"",
     "earn_other": "Khác",
     "rewardsNote": "Vỏ sò chỉ kiếm được bằng cách học (không mua bằng tiền thật, không hộp quà ngẫu nhiên). Nhà lớn và xe lớn cần thêm sao và vùng đã chinh phục.",
-    "shopMath": "Hỏi phép tính \"mua xong còn bao nhiêu vỏ\" khi bé mua đồ (từ 6 tuổi)"
+    "shopMath": "Hỏi phép tính \"mua xong còn bao nhiêu vỏ\" khi bé mua đồ (từ 6 tuổi)",
+    "friendsTitle": "Bạn bè sẽ thấy gì (xem trước)",
+    "friendsNick": "Biệt danh: {{nickname}}",
+    "friendsNote": "Tính năng tham quan nhà bạn bè chưa bật. Khi có, chỉ bạn được phụ huynh hai bên đồng ý mới xem được; chỉ hiện biệt danh và ngôi nhà như trên — không có tên thật, tuổi, kết quả học hay vỏ sò. Không có trò chuyện tự do và không trao đổi đồ."
   },
   "tiers": {
     "mam": "Mầm (4–6 tuổi)",

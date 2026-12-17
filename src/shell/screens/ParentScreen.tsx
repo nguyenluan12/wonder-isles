@@ -12,6 +12,11 @@ import { SyncPanel } from "./SyncPanel";
 import { skillsForTier } from "../hooks";
 import { houseLevel, levelDef } from "../../core/home";
 import { earnedByReason, totalSpent } from "../../core/wallet";
+import { homeSnapshot } from "../../core/snapshot";
+import { companionStage, type CompanionStage } from "../../core/companion";
+import { roomDef } from "../../core/home";
+import { RoomScene } from "../components/home/RoomScene";
+import { Asset } from "../components/Asset";
 import type { Profile } from "../../platform/storage/model";
 
 const LIMITS = [null, 15, 30, 45, 60, 90];
@@ -125,6 +130,7 @@ function Report({ profileId }: { profileId: string }) {
       </label>
 
       <RewardsReport profile={profile} />
+      <FriendPreview profile={profile} stage={companionStage(totalStars(progress.nodes))} />
 
       <label className="limit check">
         <input
@@ -277,6 +283,32 @@ function RewardsReport({ profile }: { profile: Profile }) {
           ))}
       </ul>
       <p className="parent-note">{t("parent.rewardsNote")}</p>
+    </>
+  );
+}
+
+/** Xem trước đúng những gì bạn bè sẽ thấy khi tham quan nhà (chưa chia sẻ gì cả). */
+function FriendPreview({ profile, stage }: { profile: Profile; stage: CompanionStage }) {
+  const { t } = useTranslation();
+  const snap = homeSnapshot(profile, stage);
+  return (
+    <>
+      <h3>{t("parent.friendsTitle")}</h3>
+      <p className="friend-nick">
+        <Asset k={levelDef(snap.level).asset} size="md" decorative /> {t("parent.friendsNick", { nickname: snap.nickname })}
+      </p>
+      <div className="friend-rooms">
+        {Object.entries(snap.rooms).map(([id, r]) => {
+          const room = roomDef(id);
+          return room ? (
+            <figure key={id} className="friend-room">
+              <RoomScene room={room} layout={r.placed} wall={r.wall} floor={r.floor} mini />
+              <figcaption>{room.name}</figcaption>
+            </figure>
+          ) : null;
+        })}
+      </div>
+      <p className="parent-note">{t("parent.friendsNote")}</p>
     </>
   );
 }

@@ -744,3 +744,7 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 @media (prefers-reduced-motion: reduce) { .room-item { animation: none; } }
 .room-item.item-trial { animation: trial-bob 1.2s ease-in-out infinite; }
 .spot-wall .room-item.item-trial { animation: none; }
+.friend-nick { display: flex; align-items: center; gap: 8px; font-weight: 800; }
+.friend-rooms { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.friend-room { margin: 0; border-radius: 14px; overflow: hidden; border: 3px solid #e2e8f0; background: white; }
+.friend-room figcaption { text-align: center; font-weight: 700; padding: 2px 0 4px; }

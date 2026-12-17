@@ -373,6 +373,7 @@ describe("parent corner", () => {
     expect(await screen.findByText("Phép cộng")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Phần thưởng & khu nhà" })).toBeInTheDocument();
     expect(screen.getByText(/Nhà: Lều nhỏ/)).toBeInTheDocument();
+    expect(screen.getByText(/Biệt danh: Rồng Lửa /)).toBeInTheDocument();
     const shopMath = screen.getByRole("checkbox", { name: /mua xong còn bao nhiêu vỏ/ });
     expect(shopMath).toBeChecked();
     fireEvent.click(shopMath);
