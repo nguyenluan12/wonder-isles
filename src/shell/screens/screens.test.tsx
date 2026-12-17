@@ -374,8 +374,10 @@ describe("home", () => {
     fireEvent.click(await screen.findByRole("button", { name: "Tủ quần áo" }));
     expect(await screen.findByText("Mình thay đồ nhé!")).toBeInTheDocument();
     await waitFor(() => expect(window.location.hash).toBe("#/shop"), { timeout: 3000 });
-    fireEvent.click(await screen.findByRole("button", { name: "Quay lại" }));
-    await waitFor(() => expect(window.location.hash).toBe("#/home/bedroom"));
+    // Tiệm được tải lười: chờ tiêu đề tiệm để chắc nút "Quay lại" là của tiệm, không phải của phòng đang rời đi.
+    const shopTitle = await screen.findByRole("heading", { name: "Tiệm phụ kiện" }, { timeout: 3000 });
+    fireEvent.click(within(shopTitle.closest("header")!).getByRole("button", { name: "Quay lại" }));
+    await waitFor(() => expect(window.location.hash).toBe("#/home/bedroom"), { timeout: 3000 });
   });
 
   it("rests when today's play time is used up", async () => {
