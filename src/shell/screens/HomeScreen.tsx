@@ -18,6 +18,8 @@ import { earnedBadges } from "../../core/badges";
 import { totalStars } from "../../core/progression";
 import { playSfx } from "../../platform/sfx";
 import { useGame } from "../../state/GameProvider";
+import { isSleeping } from "../../state/gameStore";
+import { SleepScreen } from "./SleepScreen";
 import { Asset } from "../components/Asset";
 import { Companion } from "../components/Companion";
 import { GoalCard } from "../components/home/GoalCard";
@@ -30,7 +32,14 @@ import { dateKey } from "../../core/playtime";
 import { Counter, TopBar } from "../components/TopBar";
 import { badgeInputOf, companionOf, useActive, useAutoSpeak } from "../hooks";
 
+/** Hết giờ chơi trong ngày thì khu nhà cũng nghỉ (giới hạn của phụ huynh tính cả thời gian ở nhà). */
 export function HomeScreen() {
+  const sleepingNow = useGame(isSleeping);
+  const [blocked] = useState(sleepingNow);
+  return blocked ? <SleepScreen /> : <Home />;
+}
+
+function Home() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { profile, progress } = useActive();

@@ -348,6 +348,15 @@ describe("home", () => {
     expect(await screen.findByText("✨ Phòng Âm Nhạc ✨")).toBeInTheDocument();
   });
 
+  it("rests when today's play time is used up", async () => {
+    await renderApp("#/home", async (s) => {
+      await withChild()(s);
+      await s.getState().saveSettings(s.getState().profile!.id, { dailyLimitMinutes: 1 });
+      await s.getState().addPlaytime(60);
+    });
+    expect(await screen.findByText("Hôm nay chơi đủ rồi!")).toBeInTheDocument();
+  });
+
   it("shows the savings goal on the map", async () => {
     await renderApp("#/map", async (s) => {
       await withChild()(s);
