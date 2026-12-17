@@ -14,7 +14,7 @@ npm run build
 npm run test:e2e       # Playwright (cổng 5199, --bypass-lock vì có thể có dev server khác)
 npm run validate:content  # chỉ test nội dung (src/content)
 ```
-Trước khi commit: `npm run typecheck && npm test` (và `npm run test:e2e` nếu đổi UI luồng chính).
+Trước khi commit: `npm run verify` (typecheck → unit → E2E, dừng ở lỗi đầu tiên). Không lọc output bằng `| grep` trong chuỗi `&&`.
 
 ## Kiến trúc (src/)
 

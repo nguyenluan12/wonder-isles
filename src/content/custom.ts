@@ -1,3 +1,4 @@
+import { z } from "zod";
 import { hashString, mulberry32, shuffle } from "../lib/random";
 import { TIERS, type Item, type MultipleChoicePayload, type SubjectModule } from "./types";
 
@@ -54,4 +55,42 @@ export function buildCustomSubject(questions: CustomQuestion[]): SubjectModule |
     lessons: [],
     items,
   };
+}
+
+const FILE_FORMAT = "qdtt-questions";
+
+const QuestionFileSchema = z.object({
+  format: z.literal(FILE_FORMAT),
+  version: z.literal(1),
+  questions: z
+    .array(
+      z.object({
+        id: z.string().min(1),
+        prompt: z.string().trim().min(1).max(160),
+        answers: z.array(z.string().max(60)).min(2).max(4),
+      }),
+    )
+    .max(500),
+});
+
+/** Nội dung file .json để chia sẻ bộ câu hỏi. */
+export function exportQuestions(questions: CustomQuestion[]): string {
+  return JSON.stringify({ format: FILE_FORMAT, version: 1, questions }, null, 2);
+}
+
+export function parseQuestionsFile(text: string): { ok: true; value: CustomQuestion[] } | { ok: false; error: string } {
+  let data: unknown;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    return { ok: false, error: "not-json" };
+  }
+  const r = QuestionFileSchema.safeParse(data);
+  return r.success ? { ok: true, value: r.data.questions } : { ok: false, error: "invalid-format" };
+}
+
+/** Thêm câu nhập vào cuối, bỏ câu trùng id. */
+export function mergeQuestions(current: CustomQuestion[], incoming: CustomQuestion[]): CustomQuestion[] {
+  const ids = new Set(current.map((q) => q.id));
+  return [...current, ...incoming.filter((q) => !ids.has(q.id))];
 }

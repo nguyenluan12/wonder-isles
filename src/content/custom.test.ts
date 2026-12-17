@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildCustomSubject, CUSTOM_MIN, type CustomQuestion } from "./custom";
+import { buildCustomSubject, CUSTOM_MIN, exportQuestions, mergeQuestions, parseQuestionsFile, type CustomQuestion } from "./custom";
 import type { MultipleChoicePayload } from "./types";
 import { validateItem } from "./validate";
 
@@ -32,5 +32,23 @@ describe("buildCustomSubject", () => {
   it("drops blank answers", () => {
     const s = buildCustomSubject([1, 2, 3, 4, 5, 6].map((n) => ({ ...q(n), answers: [`Đúng ${n}`, " ", `Sai ${n}`, ""] })))!;
     expect((s.items![0].payload as MultipleChoicePayload).choices).toHaveLength(2);
+  });
+});
+
+describe("question files", () => {
+  it("round-trips questions through the export format", () => {
+    const qs = [q(1), q(2)];
+    const r = parseQuestionsFile(exportQuestions(qs));
+    expect(r).toEqual({ ok: true, value: qs });
+  });
+
+  it("rejects files that are not question exports", () => {
+    expect(parseQuestionsFile("not json").ok).toBe(false);
+    expect(parseQuestionsFile(JSON.stringify({ format: "other", questions: [] })).ok).toBe(false);
+    expect(parseQuestionsFile(JSON.stringify({ format: "qdtt-questions", version: 1, questions: [{ id: "x", prompt: "", answers: ["a"] }] })).ok).toBe(false);
+  });
+
+  it("merges imported questions without duplicating ids", () => {
+    expect(mergeQuestions([q(1), q(2)], [q(2), q(3)]).map((x) => x.id)).toEqual(["q1", "q2", "q3"]);
   });
 });

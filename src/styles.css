@@ -288,3 +288,6 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 4px s
   .island-name { font-size: 0.85rem; }
   .decor { font-size: 1.8rem; }
 }
+.studio-files { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 12px 0; }
+.file-btn { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.file-btn input { position: absolute; width: 1px; height: 1px; opacity: 0; }

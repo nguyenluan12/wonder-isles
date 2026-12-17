@@ -31,7 +31,7 @@
 
 ## Ý tưởng tiếp theo không cần máy chủ (chọn theo thứ tự)
 1. Thêm nội dung: mỗi vùng Anh/Lý hiện có khoảng 14–20 câu mỗi dải → nâng lên 30 để ít lặp. (~~Bãi Hình Khối~~ đã xong: `subjects/math/shapes.ts`, Mầm/Chồi, nằm giữa Rừng Cộng Trừ và Núi Nhân Chia.)
-2. Xưởng câu hỏi: cho phép thêm hình (chọn từ theme pack), xuất/nhập bộ câu hỏi bằng file JSON để chia sẻ.
+2. Xưởng câu hỏi: ~~xuất/nhập file JSON~~ (đã xong: `exportQuestions`/`parseQuestionsFile`/`mergeQuestions`, định dạng `{format:"qdtt-questions",version:1,questions}`). Còn: cho chọn hình từ theme pack cho câu hỏi.
 3. ~~Kiểm thử điện thoại~~ (đã có project `phone` 390×844 trong Playwright; CSS `@media (max-width: 480px)`).
 4. Bài Khám phá có hoạt cảnh (motion) cho bước `show`.
 

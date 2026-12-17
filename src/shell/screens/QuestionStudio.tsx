@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { CUSTOM_MIN } from "../../content/custom";
+import { CUSTOM_MIN, exportQuestions, mergeQuestions, parseQuestionsFile } from "../../content/custom";
 import { useGame } from "../../state/GameProvider";
 
 const EMPTY = { prompt: "", correct: "", wrong: ["", "", ""] };
@@ -11,6 +11,28 @@ export function QuestionStudio() {
   const questions = useGame((s) => s.customQuestions);
   const save = useGame((s) => s.saveCustomQuestions);
   const [draft, setDraft] = useState(EMPTY);
+  const [fileMessage, setFileMessage] = useState<string | null>(null);
+
+  const download = () => {
+    const url = URL.createObjectURL(new Blob([exportQuestions(questions)], { type: "application/json" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "bo-cau-hoi.json";
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const upload = async (file: File | undefined) => {
+    if (!file) return;
+    const r = parseQuestionsFile(await file.text());
+    if (!r.ok) {
+      setFileMessage(t("studio.importError"));
+      return;
+    }
+    const merged = mergeQuestions(questions, r.value);
+    await save(merged);
+    setFileMessage(t("studio.imported", { count: merged.length - questions.length }));
+  };
 
   const wrong = draft.wrong.map((w) => w.trim()).filter(Boolean);
   const canAdd = draft.prompt.trim() !== "" && draft.correct.trim() !== "" && wrong.length > 0;
@@ -61,6 +83,17 @@ export function QuestionStudio() {
           {t("studio.add")}
         </button>
       </form>
+
+      <div className="studio-files">
+        <button type="button" className="btn btn-small" disabled={questions.length === 0} onClick={download}>
+          ⬇️ {t("studio.export")}
+        </button>
+        <label className="btn btn-small file-btn">
+          ⬆️ {t("studio.import")}
+          <input type="file" accept=".json,application/json" onChange={(e) => void upload(e.target.files?.[0])} />
+        </label>
+        {fileMessage && <span role="status">{fileMessage}</span>}
+      </div>
 
       <ol className="studio-list">
         {questions.map((q) => (

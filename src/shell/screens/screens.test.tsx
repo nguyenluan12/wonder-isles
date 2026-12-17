@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { App } from "../../App";
 import { MemoryRepo } from "../../platform/storage/memoryRepo";
 import { GameProvider } from "../../state/GameProvider";
+import { exportQuestions } from "../../content/custom";
 import { setCustomSubject } from "../../content/registry";
 import { createGameStore } from "../../state/gameStore";
 
@@ -196,6 +197,11 @@ describe("question studio", () => {
     expect(store.getState().customQuestions[0].answers).toEqual(["Hà Nội", "Huế"]);
     fireEvent.click(screen.getByRole("button", { name: "Xóa câu: Thủ đô Việt Nam 1?" }));
     expect(await screen.findByText(/Đã có 5 câu/)).toBeInTheDocument();
+
+    const file = new File([exportQuestions([{ id: "new", prompt: "Câu nhập?", answers: ["A", "B"] }])], "bo.json", { type: "application/json" });
+    fireEvent.change(screen.getByLabelText(/Nhập file/), { target: { files: [file] } });
+    expect(await screen.findByText("Đã nhập thêm 1 câu.")).toBeInTheDocument();
+    expect(await screen.findByText("Câu nhập?")).toBeInTheDocument();
   });
 });
 
