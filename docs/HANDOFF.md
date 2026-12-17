@@ -15,12 +15,16 @@
 - [x] Khu nhà `/home`: 9 món trang trí, lưới 12 ô, chạm để dời chỗ (`core/home.ts`, `Profile.home`, `normalizeProfile` cho dữ liệu cũ)
 - [x] Nhiều vùng mỗi đảo (`/island/:id`, `isRegionUnlocked`: vùng sau mở khi hạ Hộ Vệ vùng trước; vùng không có kỹ năng cho dải tuổi thì ẩn) + "Núi Nhân Chia" (`subjects/math/muldiv.ts`, Chồi/Tán)
 - [x] PWA: `public/manifest.webmanifest`, `public/icon.svg`, service worker sinh lúc build (`src/pwa/swSource.ts` + plugin trong `vite.config.ts`, precache toàn bộ bundle, `ignoreVary`), đăng ký trong `main.tsx` (chỉ bản build). Đã kiểm tra thủ công: offline vẫn tạo hồ sơ + chơi. Các màn (trừ hồ sơ) lazy-load. `base: "./"`.
+- [x] Hiệu ứng âm thanh tổng hợp (`platform/sfx.ts`, nút 🔊/🔇 trên bản đồ, lưu localStorage)
+- [ ] Plugin mới `sort-bins` (phân loại vào nhóm) + vùng mới cho Lý ("Thung Lũng Nam Châm") và Anh ("Vườn Thú")
 - [ ] Tài khoản phụ huynh + đồng bộ Supabase — **cần chủ dự án cung cấp project Supabase**; thiết kế: cài `SupabaseRepo implements ProgressRepo` trong `platform/storage`, không đổi interface.
 
 ## Mốc C (sau)
 Giáo viên/lớp học, CMS biên soạn có AI hỗ trợ, đóng gói Capacitor, AI trong game có rào chắn, đa ngôn ngữ UI.
 
 ## Ghi chú kỹ thuật dễ vấp
+- Màn hình (trừ ProfilesScreen) được lazy-load → trong test dùng `findBy…` cho phần tử đầu tiên của màn mới.
+- Luôn nối lệnh bằng `&&` (test → commit) để không commit khi test đỏ.
 - Kiểm tra offline: `npm run build && npx vite preview --port 5299`, rồi script Playwright dùng `context.setOffline(true)` (không có test tự động cho phần này).
 - Thêm vùng: khai báo trong `regions` của môn; registry test yêu cầu bài Khám phá cho mỗi dải mà vùng phục vụ (dải lấy từ `skill.tiers`).
 - Tên truy cập của nút lựa chọn gồm cả nhãn emoji (vd. "chấm chấm 2") → trong test dùng regex `/2$/`.

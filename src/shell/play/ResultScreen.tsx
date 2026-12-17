@@ -1,4 +1,6 @@
 import { motion } from "motion/react";
+import { useEffect } from "react";
+import { playSfx } from "../../platform/sfx";
 import { useTranslation } from "react-i18next";
 import type { Stars } from "../../core/rewards";
 import { Companion } from "../components/Companion";
@@ -8,6 +10,10 @@ type Props = { title: string; stars: Stars | null; lines: string[]; onContinue()
 
 export function ResultScreen({ title, stars, lines, onContinue }: Props) {
   const { t } = useTranslation();
+  useEffect(() => {
+    playSfx(stars ? "star" : "correct");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const { profile, progress } = useActive();
   return (
     <main className="screen screen-center result-screen">

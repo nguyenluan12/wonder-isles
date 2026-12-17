@@ -5,6 +5,7 @@ import { useNavigate } from "react-router";
 import type { Tier } from "../../content/types";
 import { COMPANION_SPECIES, type CompanionSpecies } from "../../core/companion";
 import { PLACEMENT_LENGTH } from "../../core/placement";
+import { playSfx } from "../../platform/sfx";
 import { tierForAge } from "../../core/tier";
 import { generateMath } from "../../subjects/math/generator";
 import { PlacementQuiz } from "../play/PlacementQuiz";
@@ -31,7 +32,10 @@ export function CreateProfileScreen() {
 
   useEffect(() => {
     if (step !== "hatch") return;
-    const id = setTimeout(() => setHatched(true), HATCH_MS);
+    const id = setTimeout(() => {
+      setHatched(true);
+      playSfx("hatch");
+    }, HATCH_MS);
     return () => clearTimeout(id);
   }, [step]);
 

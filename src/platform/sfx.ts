@@ -1,0 +1,65 @@
+/** Hiệu ứng âm thanh tổng hợp bằng Web Audio — không cần file âm thanh, chạy offline. */
+export type Sfx = "correct" | "wrong" | "hit" | "star" | "hatch" | "tap";
+
+// [tần số Hz, bắt đầu (giây), độ dài (giây)]
+const NOTES: Record<Sfx, [number, number, number][]> = {
+  correct: [[660, 0, 0.12], [880, 0.1, 0.18]],
+  wrong: [[300, 0, 0.18], [240, 0.14, 0.22]],
+  hit: [[520, 0, 0.08], [780, 0.06, 0.12]],
+  star: [[523, 0, 0.14], [659, 0.12, 0.14], [784, 0.24, 0.14], [1047, 0.36, 0.3]],
+  hatch: [[392, 0, 0.1], [523, 0.1, 0.1], [659, 0.2, 0.1], [784, 0.3, 0.35]],
+  tap: [[700, 0, 0.05]],
+};
+
+const MUTE_KEY = "qdtt-muted";
+let ctx: AudioContext | null = null;
+let muted = readMuted();
+
+function readMuted(): boolean {
+  try {
+    return localStorage.getItem(MUTE_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+export function isMuted(): boolean {
+  return muted;
+}
+
+export function setMuted(value: boolean): void {
+  muted = value;
+  try {
+    localStorage.setItem(MUTE_KEY, value ? "1" : "0");
+  } catch {
+    // Không lưu được thì chỉ tắt trong phiên này.
+  }
+}
+
+function audio(): AudioContext | null {
+  if (ctx) return ctx;
+  const Ctor = (globalThis as { AudioContext?: typeof AudioContext }).AudioContext;
+  if (!Ctor) return null;
+  ctx = new Ctor();
+  return ctx;
+}
+
+export function playSfx(name: Sfx): void {
+  if (muted) return;
+  const ac = audio();
+  if (!ac) return;
+  if (ac.state === "suspended") void ac.resume();
+  for (const [freq, at, dur] of NOTES[name]) {
+    const t = ac.currentTime + at;
+    const osc = ac.createOscillator();
+    const gain = ac.createGain();
+    osc.type = name === "wrong" ? "triangle" : "sine";
+    osc.frequency.setValueAtTime(freq, t);
+    gain.gain.setValueAtTime(0.18, t);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    osc.connect(gain);
+    gain.connect(ac.destination);
+    osc.start(t);
+    osc.stop(t + dur + 0.02);
+  }
+}

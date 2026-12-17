@@ -34,7 +34,9 @@
     "switch": "Đổi người chơi",
     "foggy": "Sương mù!",
     "lit": "Hải Đăng đã sáng",
-    "home": "Khu nhà"
+    "home": "Khu nhà",
+    "soundOn": "Bật âm thanh",
+    "soundOff": "Tắt âm thanh"
   },
   "region": {
     "patrolTitle": "Sương mù đang phủ {{region}}!",

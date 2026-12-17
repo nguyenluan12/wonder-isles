@@ -1,6 +1,8 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
 import { totalStars } from "../../core/progression";
+import { isMuted, setMuted } from "../../platform/sfx";
 import { useGame } from "../../state/GameProvider";
 import { isSleeping } from "../../state/gameStore";
 import { Asset } from "../components/Asset";
@@ -15,12 +17,24 @@ export function MapScreen() {
   const sleeping = useGame(isSleeping);
   const signOut = useGame((s) => s.signOut);
   const companion = companionOf(profile, progress);
+  const [muted, setMutedState] = useState(isMuted);
 
   return (
     <main className="screen sea map-screen">
       <TopBar>
         <Counter icon="⭐" value={totalStars(progress.nodes)} label={t("common.stars")} />
         <Counter icon="🐚" value={profile.shells} label={t("common.shells")} />
+        <button
+          type="button"
+          className="icon-btn"
+          aria-label={muted ? t("map.soundOn") : t("map.soundOff")}
+          onClick={() => {
+            setMuted(!muted);
+            setMutedState(!muted);
+          }}
+        >
+          {muted ? "🔇" : "🔊"}
+        </button>
         <button type="button" className="icon-btn" aria-label={t("map.home")} onClick={() => navigate("/home")}>
           🏠
         </button>

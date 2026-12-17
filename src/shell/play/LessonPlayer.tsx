@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import type { Region, SubjectModule } from "../../content/types";
 import { SHELLS_PER_NODE } from "../../core/rewards";
 import { getPlugin } from "../../minigames/registry";
+import { playSfx } from "../../platform/sfx";
 import type { AnswerResult, HintLevel } from "../../minigames/types";
 import { useGame } from "../../state/GameProvider";
 import { Companion } from "../components/Companion";
@@ -87,6 +88,7 @@ export function LessonPlayer({ subject, region, nodeId, onExit }: Props) {
   }
 
   const onAnswer = (r: AnswerResult) => {
+    playSfx(r.correct ? "correct" : "wrong");
     if (r.correct) setCelebrating(true);
     else setHint((h) => Math.min(3, h + 1) as HintLevel);
   };

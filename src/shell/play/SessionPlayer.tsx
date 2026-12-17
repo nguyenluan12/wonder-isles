@@ -11,10 +11,12 @@ import {
   skip,
   summarize,
   type AnswerResult,
+  type SessionEvent,
   type SessionKind,
   type SessionSummary,
 } from "../../core/session";
 import { getPlugin } from "../../minigames/registry";
+import { playSfx, type Sfx } from "../../platform/sfx";
 import { useGame } from "../../state/GameProvider";
 import { Companion, SPECIES_NAMES } from "../components/Companion";
 import { SpeakButton } from "../components/SpeakButton";
@@ -27,6 +29,7 @@ type Props = { subject: SubjectModule; region: Region; kind: SessionKind; nodeId
 
 const FEEDBACK_MS = 900;
 const CHEERS = ["play.correct1", "play.correct2", "play.correct3"];
+const SFX_FOR: Record<SessionEvent, Sfx> = { correct: "correct", "boss-hit": "hit", wrong: "wrong", "boss-shield": "wrong" };
 
 export function SessionPlayer({ subject, region, kind, nodeId, onExit }: Props) {
   const { t } = useTranslation();
@@ -51,6 +54,10 @@ export function SessionPlayer({ subject, region, kind, nodeId, onExit }: Props) 
     setFeedback(t("play.skipped"));
     setSession((s) => skip(s, source));
   }, [source, t]);
+
+  useEffect(() => {
+    if (session.lastEvent) playSfx(SFX_FOR[session.lastEvent]);
+  }, [session]);
 
   useEffect(() => {
     if (session.lastEvent === "correct" || session.lastEvent === "boss-hit") {
