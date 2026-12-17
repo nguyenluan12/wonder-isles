@@ -15,6 +15,7 @@ import {
   type ProfileSettings,
   type ProgressRepo,
 } from "../platform/storage/model";
+import { UNCONFIGURED, type SyncService, type SyncStatus } from "../platform/remote/syncService";
 import { applyLessonComplete, applySessionSummary } from "./apply";
 
 export type ProfileReport = {
@@ -36,9 +37,18 @@ export type GameState = {
   playedToday: number;
   /** Bộ câu hỏi tự soạn (Đảo Của Em). */
   customQuestions: CustomQuestion[];
+  /** Trạng thái tài khoản phụ huynh + đồng bộ. */
+  sync: SyncStatus;
 
   loadProfiles(): Promise<void>;
   loadCustomQuestions(): Promise<void>;
+  /** Nạp lại mọi thứ từ kho (sau khi dữ liệu máy chủ được gộp vào). */
+  reloadFromRepo(): Promise<void>;
+  attachSync(service: SyncService): void;
+  signInParent(email: string, password: string): Promise<void>;
+  signUpParent(email: string, password: string): Promise<"signed-in" | "check-email">;
+  signOutParent(): Promise<void>;
+  syncNow(): Promise<void>;
   saveCustomQuestions(questions: CustomQuestion[]): Promise<void>;
   /** `tier` bỏ trống thì lấy theo tuổi. */
   createProfile(input: { name: string; age: number; species: CompanionSpecies; tier?: Tier }): Promise<Profile>;
@@ -70,6 +80,8 @@ export function createGameStore(repo: ProgressRepo, opts: Options): GameStore {
   const now = opts.now ?? Date.now;
   const newId = opts.newId ?? (() => crypto.randomUUID());
 
+  let syncService: SyncService = UNCONFIGURED;
+
   return createStore<GameState>()((set, get) => {
     const active = () => {
       const { profile, progress } = get();
@@ -94,10 +106,30 @@ export function createGameStore(repo: ProgressRepo, opts: Options): GameStore {
       settings: DEFAULT_SETTINGS,
       playedToday: 0,
       customQuestions: [],
+      sync: UNCONFIGURED.status(),
 
       async loadProfiles() {
         set({ profiles: await repo.listProfiles() });
       },
+
+      async reloadFromRepo() {
+        await Promise.all([get().loadProfiles(), get().loadCustomQuestions()]);
+        const current = get().profile;
+        if (!current) return;
+        if (get().profiles.some((p) => p.id === current.id)) await get().selectProfile(current.id);
+        else get().signOut();
+      },
+
+      attachSync(service) {
+        syncService = service;
+        set({ sync: service.status() });
+        service.subscribe((sync) => set({ sync }));
+      },
+
+      signInParent: (email, password) => syncService.signIn(email, password),
+      signUpParent: (email, password) => syncService.signUp(email, password),
+      signOutParent: () => syncService.signOut(),
+      syncNow: () => syncService.syncNow(),
 
       async loadCustomQuestions() {
         const customQuestions = await repo.getCustomQuestions();

@@ -20,8 +20,9 @@ export default defineConfig({
   // Đường dẫn tương đối: chạy được ở thư mục con và trong Capacitor sau này.
   base: "./",
   plugins: [react(), serviceWorker()],
-  // Gói chính gồm cả nội dung câu hỏi (~190 kB gzip) — chấp nhận được cho app chơi offline.
-  build: { chunkSizeWarningLimit: 800 },
+  // Gói chính gồm nội dung câu hỏi + ~200 kB hình SVG (~310 kB gzip) — chấp nhận được cho app chơi offline.
+  // Supabase được tách riêng và chỉ tải khi có cấu hình đồng bộ.
+  build: { chunkSizeWarningLimit: 1200 },
   test: {
     environment: "jsdom",
     include: ["src/**/*.test.{ts,tsx}"],

@@ -8,6 +8,7 @@ import type { ProfileReport } from "../../state/gameStore";
 import { TopBar } from "../components/TopBar";
 import { WeekChart } from "../components/WeekChart";
 import { QuestionStudio } from "./QuestionStudio";
+import { SyncPanel } from "./SyncPanel";
 import { skillsForTier } from "../hooks";
 
 const LIMITS = [null, 15, 30, 45, 60, 90];
@@ -181,7 +182,8 @@ export function ParentScreen() {
   const profiles = useGame((s) => s.profiles);
   const [unlocked, setUnlocked] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
-  const [studio, setStudio] = useState(false);
+  const [tab, setTab] = useState<"report" | "studio" | "sync">("report");
+  const studio = tab === "studio";
   const current = selected && profiles.some((p) => p.id === selected) ? selected : (profiles[0]?.id ?? null);
 
   return (
@@ -196,22 +198,25 @@ export function ParentScreen() {
               <button
                 type="button"
                 role="tab"
-                aria-selected={!studio && p.id === current}
+                aria-selected={tab === "report" && p.id === current}
                 key={p.id}
                 className="tab"
                 onClick={() => {
-                  setStudio(false);
+                  setTab("report");
                   setSelected(p.id);
                 }}
               >
                 {p.name}
               </button>
             ))}
-            <button type="button" role="tab" aria-selected={studio} className="tab" onClick={() => setStudio(true)}>
+            <button type="button" role="tab" aria-selected={studio} className="tab" onClick={() => setTab("studio")}>
               {t("studio.tab")}
             </button>
+            <button type="button" role="tab" aria-selected={tab === "sync"} className="tab" onClick={() => setTab("sync")}>
+              {t("sync.tab")}
+            </button>
           </div>
-          {studio ? <QuestionStudio /> : current ? <Report key={current} profileId={current} /> : <p>{t("parent.noProfiles")}</p>}
+          {tab === "sync" ? <SyncPanel /> : studio ? <QuestionStudio /> : current ? <Report key={current} profileId={current} /> : <p>{t("parent.noProfiles")}</p>}
         </>
       )}
     </main>

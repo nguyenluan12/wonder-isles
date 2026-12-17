@@ -16,6 +16,7 @@
     "art": "node scripts/build-art.ts"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.1",
     "dexie": "^4.4.7",
     "i18next": "^27.2.13",
     "motion": "^15.0.3",

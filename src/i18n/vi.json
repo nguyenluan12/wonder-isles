@@ -180,5 +180,25 @@
     "count": "Đã có {{count}}/{{total}} huy hiệu",
     "new": "🏅 Huy hiệu mới: {{name}}!",
     "locked": "Chưa có"
+  },
+  "sync": {
+    "tab": "☁️ Đồng bộ",
+    "notConfigured": "Bản này chưa bật đồng bộ (thiếu cấu hình máy chủ). Tiến trình vẫn được lưu trên máy.",
+    "intro": "Đăng nhập tài khoản phụ huynh để sao lưu tiến trình và dùng chung trên nhiều thiết bị. Dữ liệu trên máy này sẽ được tải lên.",
+    "email": "Email phụ huynh",
+    "password": "Mật khẩu (ít nhất 6 ký tự)",
+    "signIn": "Đăng nhập",
+    "signUp": "Tạo tài khoản",
+    "checkEmail": "Đã tạo tài khoản! Hãy mở email để xác nhận, rồi quay lại đăng nhập.",
+    "failed": "Không thành công: {{reason}}",
+    "signedInAs": "Đã đăng nhập: {{email}}",
+    "syncing": "Đang đồng bộ…",
+    "offline": "Mất mạng — sẽ đồng bộ khi có mạng trở lại.",
+    "error": "Lỗi đồng bộ: {{reason}}",
+    "syncedAt": "Đã đồng bộ lúc {{time}}",
+    "idle": "Sẵn sàng đồng bộ",
+    "pending": "{{count}} thay đổi đang chờ",
+    "now": "Đồng bộ ngay",
+    "signOut": "Đăng xuất"
   }
 }

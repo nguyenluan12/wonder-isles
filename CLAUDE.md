@@ -25,7 +25,7 @@ Trước khi commit: `npm run verify` (typecheck → unit → E2E, dừng ở l�
 | `subjects/<môn>/` | `index.ts` export `SubjectModule`; Toán = bộ sinh (`generator.ts`), Anh/Lý = `items.json` + `lessons.json` | content, lib |
 | `minigames/<type>/` | Plugin React theo `MiniGamePlugin` (`types.ts`), đăng ký ở `registry.ts`. Chỉ hiển thị + chấm 1 câu | content, assets, platform/audio, lib, shell/components |
 | `state/` | `gameStore.ts` (Zustand, tạo bằng `createGameStore(repo, opts)`), `apply.ts` (áp kết quả — thuần), `GameProvider.tsx` (`useGame`) | mọi thứ trừ shell |
-| `platform/` | `storage/` (`ProgressRepo`: Dexie + MemoryRepo, `openRepo`), `audio.ts` (Web Speech) | content, core (kiểu), lib |
+| `platform/` | `storage/` (`ProgressRepo`: Dexie + MemoryRepo + `SyncedRepo`, `openRepo`), `remote/` (Supabase: `syncService`, `supabaseRemote`, `memoryRemote` cho test), `audio.ts`, `sfx.ts` | content, core (kiểu), lib, state/merge |
 | `shell/` | Màn hình (`screens/`), người chơi bài (`play/`), thành phần chung (`components/`), `hooks.ts` | mọi thứ |
 | `assets/theme.ts` | Theme pack: khóa tài nguyên → emoji tạm | — |
 | `i18n/vi.json` | Mọi chuỗi UI. Khóa chứa `.` thì thay bằng `_` (vd. errorTags) | — |
@@ -33,6 +33,9 @@ Trước khi commit: `npm run verify` (typecheck → unit → E2E, dừng ở l�
 Router: HashRouter (`src/App.tsx`, các màn lazy-load). Luồng: `/` hồ sơ → `/new` (tên → tuổi → trứng → nở → kiểm tra hành trang) → `/map` → `/island/:id` (nếu đảo có >1 vùng cho dải tuổi) → `/region/:id` → `/play/:regionId/:nodeId` | `/patrol/:regionId`; `/shop`, `/home`, `/parent`.
 
 Mini-game hiện có (7): multiple-choice, number-input, drag-match (chạm-để-ghép), order-sequence, listen-choose, float-sink-lab, sort-bins.
+
+## Bí mật / cấu hình
+`.env.local` (không commit) chứa `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`. Không ghi mật khẩu database vào repo, tài liệu hay bộ nhớ. Schema: `supabase/migrations/`.
 
 ## Luật chơi (giá trị chuẩn — đừng đổi tùy tiện, có test khóa)
 Mastery `round(0.8m + 0.2·(đúng?100:0))` chỉ lần thử đầu · độ khó 1–5: +1 sau 3 đúng liên tiếp, −1 sau 2 sai · gợi ý 3 bậc (bậc 2 bỏ 1 phương án sai, bậc 3 làm nổi bật đáp án `data-hint="true"`) · luyện tập 6 câu (≥90% 3★, ≥70% 2★) · Hộ Vệ 6 máu, tối đa 14 câu (≤7 câu 3★, ≤10 2★) · tuần tra 5 câu, interval ×2 nếu ≥80% (tối đa 30 ngày), về 1 ngày nếu <50% · vỏ sò +1/câu đúng lần đầu, +5/nút · thú tiến hóa ở 9★ và 24★ · tuổi→dải: ≤5 mam, 6–7 choi, ≥8 tan.

@@ -32,7 +32,7 @@ Chủ dự án cho Claude tự quyết git. Quy ước: `master` là nhánh chí
 - [x] Kiểm thử điện thoại (Playwright project `phone`), hoạt cảnh bước `show` (`VisualRow animated`), README
 - [x] Bộ sưu tập huy hiệu `/badges` (11 huy hiệu, gồm 3 "Bậc Thầy" theo đảo; chỉ tính vùng dành cho dải tuổi của trẻ tính lại từ tiến trình — `core/badges.ts`, không lưu riêng; màn kết quả báo "Huy hiệu mới")
 - [x] Màn ăn mừng khi thú tiến hóa (`ResultScreen evolved`), viền focus cho bàn phím
-- [ ] Tài khoản phụ huynh + đồng bộ Supabase — **chờ chủ dự án cung cấp project Supabase**. Thiết kế chi tiết, làm được ngay: `docs/next/supabase-sync.md`.
+- [x] Tài khoản phụ huynh + đồng bộ Supabase (email + mật khẩu, offline trước, gộp không mất thành tích). Chi tiết, cấu hình và cách chạy test tích hợp: `docs/next/supabase-sync.md`. **Còn: chạy test tích hợp với một tài khoản thử** (cần chủ dự án tạo).
 
 ## Mốc C (sau)
 - Đóng gói Capacitor: các bước ở `docs/next/capacitor.md`.
