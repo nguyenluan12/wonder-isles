@@ -43,7 +43,10 @@ Spec + mục 10 "Trạng thái triển khai": `docs/superpowers/specs/2026-12-18
 - [x] **Sân chơi** (`playground`, cấp 2, điểm đặt YARD, thẻ riêng dưới Vườn trên màn nhà):
   - `isOutdoor(room)` thay mọi chỗ so cứng `"garden"`: khu ngoài trời không có tab Sơn và `paintRoom` trả null.
   - 8 món mới. Xích đu và bập bênh là SVG vẽ tay trong `custom-art.ts`. Thêm chủ đề "Sân Chơi Sôi Động".
-  - Chưa có ao cá / bến thuyền (spec 3.3).
+- [x] **Ao cá** (`pond`, cấp 1, mở khi chinh phục Hồ Chìm Nổi):
+  - `RoomDef.region` cùng `roomOpen(room, level, conquered)` và `unlockedRooms(level, conquered = [])`. `conquered` lấy từ `Object.keys(progress.regions)`.
+  - Chặn ở `RoomScreen`, `buyHomeItem` và thẻ trên màn nhà ("Mở khi chinh phục …"). `homeSnapshot` nhận thêm `conquered`.
+  - 6 món mới. Hải đăng mini dùng lại hình hải đăng vẽ tay. Thêm chủ đề "Ao Sen Yên Bình".
 - [x] **Ngủ trên giường:** `SleepScreen` có giường (`ownedCount(ledger, "giuong") > 0`) thì vẽ thú nằm trên giường + câu `sleep.inBed` (spec 3.8).
 - [x] **Thời gian ở khu nhà:**
   - `PlaytimeTracker` (`App.tsx`) gọi `addPlaytime(s, "home")` khi hash bắt đầu bằng `#/home`. Thời gian này cộng vào tổng ngày và cộng thêm vào dòng riêng `"<ngày>:home"` (`homeTimeKey`, cùng bảng playtime, không đổi schema).
@@ -119,7 +122,7 @@ Toán: Rừng Cộng Trừ, Bãi Hình Khối (Mầm/Chồi), Núi Nhân Chia (C
 
    ĐÃ làm: `build-art.ts` ghi mỗi SVG một lần (bảng `SVG` + `KEY`), phần art gzip 121 → 96 KB. zod cần ở runtime (plugin kiểm payload) nên giữ.
    Hướng làm tiếp: tách art thành chunk riêng (nạp bằng `await import` trước khi render trong `main.tsx`, hoặc tách theo nhóm khóa `hi-*` cho màn nhà); nạp ngân hàng câu theo môn khi vào đảo (`registry` cần API bất đồng bộ).
-2. **Ao cá & bến thuyền (spec 3.3).** Khu này mở khi chinh phục vùng đầu Đảo Năng Lượng. Cần thêm điều kiện mở theo vùng cho `RoomDef` (hiện chỉ theo `level`), và sửa các chỗ gọi `room.level <= level` / `unlockedRooms`.
+2. ~~Ao cá~~ ĐÃ làm.
 3. **Ảnh SVG riêng** cho Hộ Vệ và đồ nội thất. Mẫu vẽ tay nằm trong `custom-art.ts` (tủ quần áo, xích đu, bập bênh).
 4. **Giai đoạn 4 bạn bè:** theo `docs/next/ban-be.md`, cần tài khoản Supabase thử.
 

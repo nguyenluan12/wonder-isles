@@ -20,6 +20,7 @@ import {
   type Spot,
   themeProgress,
   isOutdoor,
+  roomOpen,
   THEME_SIZE,
 } from "../../core/home";
 import { checkoutQuestion, type CheckoutQuestion } from "../../core/checkout";
@@ -56,12 +57,12 @@ const ACTION_MOOD: Record<CompanionAction, Mood> = {
 
 export function RoomScreen() {
   const { roomId = "" } = useParams();
-  const { profile } = useActive();
+  const { profile, progress } = useActive();
   const room = roomDef(roomId);
   const sleepingNow = useGame(isSleeping);
   const [blocked] = useState(sleepingNow);
   if (blocked) return <SleepScreen />;
-  if (!room || room.level > houseLevel(profile.ledger)) return <Navigate to="/home" replace />;
+  if (!room || !roomOpen(room, houseLevel(profile.ledger), Object.keys(progress.regions))) return <Navigate to="/home" replace />;
   return <Room room={room} />;
 }
 

@@ -276,7 +276,7 @@ export function createGameStore(repo: ProgressRepo, opts: Options): GameStore {
         const { profile, progress } = active();
         const it = homeItem(id);
         const level = houseLevel(profile.ledger);
-        if (!it || !isForSale(it) || !unlockedRooms(level).some((r) => it.rooms.includes(r.id))) return "unknown";
+        if (!it || !isForSale(it) || !unlockedRooms(level, Object.keys(progress.regions)).some((r) => it.rooms.includes(r.id))) return "unknown";
         const paid = spend(profile.ledger, `buy:${newId()}`, `home:${id}`, it.price, now());
         if (!paid.ok) return paid.error;
         const home = profile.home.goal === id ? { ...profile.home, goal: null } : profile.home;

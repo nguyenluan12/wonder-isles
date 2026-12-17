@@ -386,6 +386,7 @@ describe("home", () => {
       await s.getState().finishHomeIntro();
     });
     expect(await screen.findByLabelText("Sân chơi · Mở khi có Nhà gỗ")).toBeInTheDocument();
+    expect(screen.getByLabelText("Ao cá · Mở khi chinh phục Hồ Chìm Nổi")).toBeInTheDocument();
   });
 
   it("rests when today's play time is used up", async () => {

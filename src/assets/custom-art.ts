@@ -37,3 +37,6 @@ export const CUSTOM_ART: Record<string, string> = {
   "shape-square": svg(`<rect x="5" y="5" width="22" height="22" rx="2" fill="#f97316" stroke="#c2410c" stroke-width="2"/>`),
   "shape-triangle": svg(`<path d="M16 4 29 27H3z" fill="#ef4444" stroke="#b91c1c" stroke-width="2" stroke-linejoin="round"/>`),
 };
+
+// Hải đăng mini ở Ao cá dùng chung hình hải đăng vẽ tay.
+CUSTOM_ART["hi-hai-dang"] = CUSTOM_ART.lighthouse;

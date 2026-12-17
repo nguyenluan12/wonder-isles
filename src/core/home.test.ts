@@ -23,6 +23,8 @@ import {
   storeItem,
   unlockedRooms,
   isOutdoor,
+  roomOpen,
+  roomDef,
   upgradeStatus,
   visibleLayout,
   type HomeState,
@@ -64,6 +66,11 @@ describe("house levels", () => {
     expect(unlockedRooms(1).map((r) => r.id)).toEqual(["living", "garden"]);
     expect(unlockedRooms(2).map((r) => r.id)).toContain("bedroom");
     expect(unlockedRooms(2).map((r) => r.id)).toContain("playground");
+    // Ao cá mở khi chinh phục Hồ Chìm Nổi (không phụ thuộc cấp nhà)
+    expect(unlockedRooms(1).map((r) => r.id)).not.toContain("pond");
+    expect(unlockedRooms(1, ["ho-chim-noi"]).map((r) => r.id)).toContain("pond");
+    expect(roomOpen(roomDef("pond")!, 5, ["rung-cong-tru"])).toBe(false);
+    expect(isOutdoor("pond")).toBe(true);
     expect(isOutdoor("playground") && isOutdoor("garden") && !isOutdoor("living")).toBe(true);
     // Khu ngoài trời không sơn được
     expect(paintRoom({ rooms: {}, goal: null, seenIntro: true }, { earned: {}, spent: {} }, 5, "playground", "tuong-kem", 1)).toBeNull();

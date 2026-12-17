@@ -136,7 +136,7 @@ function Report({ profileId }: { profileId: string }) {
       </label>
 
       <RewardsReport profile={profile} />
-      <FriendPreview profile={profile} stage={companionStage(totalStars(progress.nodes))} />
+      <FriendPreview profile={profile} stage={companionStage(totalStars(progress.nodes))} conquered={Object.keys(progress.regions)} />
 
       <label className="limit check">
         <input
@@ -294,9 +294,9 @@ function RewardsReport({ profile }: { profile: Profile }) {
 }
 
 /** Xem trước đúng những gì bạn bè sẽ thấy khi tham quan nhà (chưa chia sẻ gì cả). */
-function FriendPreview({ profile, stage }: { profile: Profile; stage: CompanionStage }) {
+function FriendPreview({ profile, stage, conquered }: { profile: Profile; stage: CompanionStage; conquered: string[] }) {
   const { t } = useTranslation();
-  const snap = homeSnapshot(profile, stage);
+  const snap = homeSnapshot(profile, stage, conquered);
   return (
     <>
       <h3>{t("parent.friendsTitle")}</h3>

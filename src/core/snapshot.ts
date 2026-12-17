@@ -36,10 +36,10 @@ export function nicknameFor(profileId: string, species: CompanionSpecies): strin
   return `${SPECIES[species]} ${COLORS[h % COLORS.length]} ${TRAITS[(h >>> 8) % TRAITS.length]}`;
 }
 
-export function homeSnapshot(profile: HomeOwner, stage: CompanionStage): HomeSnapshot {
+export function homeSnapshot(profile: HomeOwner, stage: CompanionStage, conquered: readonly string[] = []): HomeSnapshot {
   const level = houseLevel(profile.ledger);
   const rooms: HomeSnapshot["rooms"] = {};
-  for (const room of unlockedRooms(level)) {
+  for (const room of unlockedRooms(level, conquered)) {
     const layout = profile.home.rooms[room.id];
     const placed = visibleLayout(profile.home, profile.ledger, room.id);
     if (!layout && Object.keys(placed).length === 0) continue;

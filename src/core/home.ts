@@ -9,7 +9,7 @@
 import { BADGES } from "./badges";
 import { countOwned, type Ledger, type Purchase } from "./wallet";
 
-export type RoomId = "living" | "garden" | "playground" | "bedroom" | "kitchen" | "bath" | "study" | "pet" | "attic";
+export type RoomId = "living" | "garden" | "playground" | "pond" | "bedroom" | "kitchen" | "bath" | "study" | "pet" | "attic";
 export type SpotKind = "wall" | "floor" | "yard";
 export type Level = 1 | 2 | 3 | 4 | 5;
 /** Hành động thú làm với món đồ (để ngôi nhà "sống"). */
@@ -17,7 +17,8 @@ export type CompanionAction = "sit" | "sleep" | "eat" | "play" | "read" | "watch
 
 /** x, y: % trong khung cảnh phòng; y là chân món đồ (đồ đứng trên điểm này). */
 export type Spot = { id: string; kind: SpotKind; x: number; y: number };
-export type RoomDef = { id: RoomId; name: string; asset: string; level: Level; spots: readonly Spot[] };
+/** `region`: phòng chỉ mở khi đã chinh phục vùng này (ngoài điều kiện cấp nhà). */
+export type RoomDef = { id: RoomId; name: string; asset: string; level: Level; spots: readonly Spot[]; region?: string };
 export type HouseLevelDef = { level: Level; name: string; asset: string; price: number; stars: number; regions: number };
 export type HomeItem = {
   id: string;
@@ -114,6 +115,7 @@ export const ROOMS: readonly RoomDef[] = [
   { id: "living", name: "Phòng khách", asset: "room-living", level: 1, spots: INDOOR },
   { id: "garden", name: "Vườn", asset: "room-garden", level: 1, spots: YARD },
   { id: "playground", name: "Sân chơi", asset: "room-playground", level: 2, spots: YARD },
+  { id: "pond", name: "Ao cá", asset: "room-pond", level: 1, spots: YARD, region: "ho-chim-noi" },
   { id: "bedroom", name: "Phòng ngủ", asset: "room-bedroom", level: 2, spots: INDOOR },
   { id: "kitchen", name: "Bếp", asset: "room-kitchen", level: 3, spots: INDOOR },
   { id: "bath", name: "Phòng tắm", asset: "room-bath", level: 3, spots: INDOOR },
@@ -204,7 +206,14 @@ export const HOME_ITEMS: readonly HomeItem[] = [
   // Sân chơi (nhà cấp 2)
   item("xich-du", "Xích đu", 45, "yard", ["playground", "garden"], { action: "play", big: true }),
   item("bap-benh", "Bập bênh", 40, "yard", ["playground"], { action: "play", big: true }),
-  item("phao-boi", "Phao bơi", 12, "yard", ["playground"], { action: "play" }),
+  item("phao-boi", "Phao bơi", 12, "yard", ["playground", "pond"], { action: "play" }),
+  // Ao cá (mở khi chinh phục Hồ Chìm Nổi)
+  item("ca-vang", "Cá vàng", 8, "yard", ["pond"], { action: "watch" }),
+  item("hoa-sen", "Hoa sen", 10, "yard", ["pond"], { action: "smell" }),
+  item("ech-xanh", "Chú ếch", 12, "yard", ["pond"], { action: "watch" }),
+  item("can-cau", "Cần câu", 15, "yard", ["pond"], { action: "play" }),
+  item("thuyen-buom", "Thuyền buồm", 30, "yard", ["pond"], { action: "play", big: true }),
+  item("hai-dang", "Hải đăng mini", 60, "yard", ["pond"], { action: "watch", big: true }),
   item("bong-ro", "Quả bóng rổ", 10, "yard", ["playground"], { action: "play" }),
   item("dia-nem", "Đĩa ném", 8, "yard", ["playground"], { action: "play" }),
   item("van-truot", "Ván trượt", 20, "yard", ["playground"], { action: "play" }),
@@ -217,7 +226,7 @@ export const HOME_ITEMS: readonly HomeItem[] = [
 
 /** Khu ngoài trời (Vườn, Sân chơi): chỉ có điểm đặt kiểu sân, không sơn tường/sàn. */
 export function isOutdoor(room: RoomId): boolean {
-  return room === "garden" || room === "playground";
+  return room === "garden" || room === "playground" || room === "pond";
 }
 
 /** Bộ sưu tập: đặt đủ THEME_SIZE món cùng chủ đề trong một phòng → phòng "bừng sáng" (không thưởng vỏ). */
@@ -232,6 +241,7 @@ export const THEMES: readonly ThemeDef[] = [
   { id: "bien-xanh", name: "Bờ Biển Xanh", items: ["cay-dua", "ruong-bau", "lau-dai", "ca-canh", "cau-vong"] },
   { id: "gio-tam", name: "Giờ Tắm Vui Vẻ", items: ["bon-tam", "vit-cao-su", "xa-phong", "ban-chai", "voi-sen"] },
   { id: "san-choi", name: "Sân Chơi Sôi Động", items: ["xich-du", "bap-benh", "cau-truot", "ngua-quay", "van-truot", "xe-truot", "phao-boi"] },
+  { id: "ao-sen", name: "Ao Sen Yên Bình", items: ["hoa-sen", "ca-vang", "ech-xanh", "thuyen-buom", "can-cau", "hai-dang"] },
   { id: "tham-hiem", name: "Góc Nhà Thám Hiểm", items: ["vali", "ban-do", "may-anh", "kinh-thien-van", "dong-ho-cat", "qua-dia-cau"] },
   { id: "thanh-tich", name: "Phòng Truyền Thống", items: BADGES.map((b) => `huy-hieu-${b.id}`) },
 ];
@@ -302,8 +312,13 @@ export function houseLevel(ledger: Ledger): Level {
   return Math.min(level, 5) as Level;
 }
 
-export function unlockedRooms(level: number): RoomDef[] {
-  return ROOMS.filter((r) => r.level <= level);
+export function roomOpen(room: RoomDef, level: number, conquered: readonly string[] = []): boolean {
+  return room.level <= level && (!room.region || conquered.includes(room.region));
+}
+
+/** Phòng đã mở. `conquered` = id các vùng đã chinh phục (mặc định rỗng: phòng cần vùng sẽ đóng). */
+export function unlockedRooms(level: number, conquered: readonly string[] = []): RoomDef[] {
+  return ROOMS.filter((r) => roomOpen(r, level, conquered));
 }
 
 export type UpgradeStatus = {

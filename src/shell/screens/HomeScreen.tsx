@@ -8,6 +8,7 @@ import {
   ROOMS,
   isOutdoor,
   roomDef,
+  roomOpen,
   unlockedRooms,
   upgradeStatus,
   visibleLayout,
@@ -32,7 +33,7 @@ import { GarageCard } from "../components/home/GarageCard";
 import { visitorFor } from "../../core/visits";
 import { dateKey } from "../../core/playtime";
 import { Counter, TopBar } from "../components/TopBar";
-import { badgeInputOf, companionOf, useActive, useAutoSpeak } from "../hooks";
+import { badgeInputOf, companionOf, findRegion, useActive, useAutoSpeak } from "../hooks";
 
 /** Hết giờ chơi trong ngày thì khu nhà cũng nghỉ (giới hạn của phụ huynh tính cả thời gian ở nhà). */
 export function HomeScreen() {
@@ -78,6 +79,8 @@ function Home() {
   const indoor = ROOMS.filter((r) => !isOutdoor(r.id));
   const garden = roomDef("garden")!;
   const playground = roomDef("playground")!;
+  const pond = roomDef("pond")!;
+  const conquered = Object.keys(progress.regions);
   const companion = companionOf(profile, progress);
   useAutoSpeak(profile.tier === "mam" && seenIntro ? t("home.tip") : null, "vi-VN", seenIntro);
   const visitor = visitorFor(Object.keys(progress.regions), dateKey(Date.now()));
@@ -140,23 +143,32 @@ function Home() {
         </button>
         {visitor && <GuardianVisit regionId={visitor} tier={profile.tier} />}
         </div>
-        {playground.level <= level ? (
-          <button
-            type="button"
-            className="dh-garden dh-playground"
-            aria-label={`${t("home.enter", { room: playground.name })} · ${t("home.items", { count: Object.keys(visibleLayout(profile.home, profile.ledger, "playground")).length })}`}
-            onClick={() => navigate("/home/playground")}
-          >
-            <RoomScene room={playground} layout={visibleLayout(profile.home, profile.ledger, "playground")} mini />
-            <span className="dh-label">{playground.name}</span>
-          </button>
-        ) : (
-          <div className="dh-garden dh-playground dh-locked" aria-label={`${playground.name} · ${t("home.lockedRoom", { house: levelDef(playground.level).name })}`}>
-            <Asset k="ui-lock" size="lg" decorative />
-            <span className="dh-label">{playground.name}</span>
-            <span className="dh-need">{t("home.lockedRoom", { house: levelDef(playground.level).name })}</span>
-          </div>
-        )}
+        {[playground, pond].map((area) => {
+          const layout = visibleLayout(profile.home, profile.ledger, area.id);
+          if (roomOpen(area, level, conquered))
+            return (
+              <button
+                key={area.id}
+                type="button"
+                className={`dh-garden dh-extra dh-${area.id}`}
+                aria-label={`${t("home.enter", { room: area.name })} · ${t("home.items", { count: Object.keys(layout).length })}`}
+                onClick={() => navigate(`/home/${area.id}`)}
+              >
+                <RoomScene room={area} layout={layout} mini />
+                <span className="dh-label">{area.name}</span>
+              </button>
+            );
+          const need = area.region
+            ? t("home.lockedRegion", { region: findRegion(area.region)?.region.name ?? area.region })
+            : t("home.lockedRoom", { house: levelDef(area.level).name });
+          return (
+            <div key={area.id} className={`dh-garden dh-extra dh-${area.id} dh-locked`} aria-label={`${area.name} · ${need}`}>
+              <Asset k="ui-lock" size="lg" decorative />
+              <span className="dh-label">{area.name}</span>
+              <span className="dh-need">{need}</span>
+            </div>
+          );
+        })}
         <div className="home-companion">
           <Companion {...companion} mood="wave" size="sm" message={t("home.tip")} />
         </div>

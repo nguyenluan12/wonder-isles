@@ -28,7 +28,7 @@ for (const [w, h, tag] of [[1000, 760, "wide"], [390, 800, "phone"]]) {
     p.ledger = { earned: { gift: { amount: 900, reason: "test", at: 1 }, "session:a": { amount: 6, reason: "session", at: 2 }, "session:b": { amount: 6, reason: "session", at: 3 } }, spent: {
       h2: { item: "house:2", price: 150, at: 2 }, h3: { item: "house:3", price: 300, at: 3 },
       a: { item: "home:sofa", price: 0, at: 4 }, b: { item: "home:tivi", price: 0, at: 4 }, c: { item: "home:chau-cay", price: 0, at: 4 },
-      d: { item: "home:tranh", price: 0, at: 4 }, e: { item: "home:dong-ho", price: 0, at: 4 }, f: { item: "home:giuong", price: 0, at: 4 }, f9: { item: "home:tu-quan-ao", price: 0, at: 4 }, p1: { item: "home:xich-du", price: 0, at: 4 }, p2: { item: "home:bap-benh", price: 0, at: 4 }, p3: { item: "home:phao-boi", price: 0, at: 4 }, p4: { item: "home:ngua-quay", price: 0, at: 4 },
+      d: { item: "home:tranh", price: 0, at: 4 }, e: { item: "home:dong-ho", price: 0, at: 4 }, f: { item: "home:giuong", price: 0, at: 4 }, f9: { item: "home:tu-quan-ao", price: 0, at: 4 }, p1: { item: "home:xich-du", price: 0, at: 4 }, p2: { item: "home:bap-benh", price: 0, at: 4 }, p3: { item: "home:phao-boi", price: 0, at: 4 }, p4: { item: "home:ngua-quay", price: 0, at: 4 }, q1: { item: "home:hoa-sen", price: 0, at: 4 }, q2: { item: "home:thuyen-buom", price: 0, at: 4 }, q3: { item: "home:hai-dang", price: 0, at: 4 }, q4: { item: "home:ech-xanh", price: 0, at: 4 },
       g: { item: "home:gau-bong", price: 0, at: 4 }, h: { item: "home:cay-xanh", price: 0, at: 4 }, i: { item: "home:hoa", price: 0, at: 4 },
       j: { item: "home:ngua-go", price: 0, at: 4 }, k: { item: "home:cau-truot", price: 0, at: 4 }, l: { item: "home:banh-kem", price: 0, at: 4 }, m: { item: "home:cua-so", price: 0, at: 4 }, v: { item: "vehicle:o-to", price: 0, at: 4 }, v2: { item: "vehicle:xe-dap", price: 0, at: 4 }, n1: { item: "home:dan-guitar", price: 0, at: 4 }, n2: { item: "home:dan-piano", price: 0, at: 4 } } };
     p.home = { goal: "cau-vong", seenIntro: true, vehicle: "o-to", rooms: {
@@ -36,7 +36,8 @@ for (const [w, h, tag] of [[1000, 760, "wide"], [390, 800, "phone"]]) {
       bedroom: { at: 5, placed: { f1: "giuong", f3: "gau-bong", f5: "tu-quan-ao" } },
       kitchen: { at: 5, placed: { f5: "banh-kem" } },
       garden: { at: 5, placed: { y1: "cay-xanh", y3: "hoa", y7: "ngua-go", y5: "cau-truot" } },
-      playground: { at: 5, placed: { y2: "xich-du", y4: "bap-benh", y6: "phao-boi", y8: "ngua-quay" } } } };
+      playground: { at: 5, placed: { y2: "xich-du", y4: "bap-benh", y6: "phao-boi", y8: "ngua-quay" } },
+      pond: { at: 5, placed: { y1: "hai-dang", y5: "thuyen-buom", y6: "hoa-sen", y8: "ech-xanh" } } } };
     ps.put(p);
     const pr = tx.objectStore("progress");
     const prog = await new Promise((r) => { const q = pr.get(p.id); q.onsuccess = () => r(q.result); });
@@ -81,6 +82,9 @@ for (const [w, h, tag] of [[1000, 760, "wide"], [390, 800, "phone"]]) {
   await page.goto(URL + "#/home/playground");
   await page.waitForTimeout(700);
   await page.screenshot({ path: `${D}/h-playground-${tag}.png` });
+  await page.goto(URL + "#/home/pond");
+  await page.waitForTimeout(700);
+  await page.screenshot({ path: `${D}/h-pond-${tag}.png` });
   await page.goto(URL + "#/home/bedroom");
   await page.getByRole("button", { name: /Trang trí/ }).click();
   await page.getByRole("tab", { name: /Sơn/ }).click();
