@@ -8,6 +8,9 @@ import type { AnswerResult, HintLevel } from "../../minigames/types";
 import { useGame } from "../../state/GameProvider";
 import { Companion } from "../components/Companion";
 import { SpeakButton } from "../components/SpeakButton";
+import { FeedbackSheet } from "./FeedbackSheet";
+import { ProgressBar } from "./ProgressBar";
+import { PromptBubble } from "./PromptBubble";
 import { VisualRow } from "../components/VisualRow";
 import { earnedBadges } from "../../core/badges";
 import { badgeInputOf, companionOf, useActive, useAutoSpeak } from "../hooks";
@@ -101,7 +104,6 @@ export function LessonPlayer({ subject, region, nodeId, onExit }: Props) {
   };
 
   const plugin = step.type === "try" ? getPlugin(step.item.minigame) : null;
-  const message = celebrating ? t("play.correct2") : hintText;
 
   return (
     <main className="screen play-screen lesson" style={{ ["--island" as string]: subject.island.color }}>
@@ -110,11 +112,7 @@ export function LessonPlayer({ subject, region, nodeId, onExit }: Props) {
         <button type="button" className="icon-btn" aria-label={t("common.exit")} onClick={onExit}>
           <Asset k="ui-close" size="md" decorative />
         </button>
-        <div className="progress">
-          {lesson.steps.map((_, i) => (
-            <span key={i} className={`progress-dot ${i < index ? "done" : i === index ? "current" : ""}`} />
-          ))}
-        </div>
+        <ProgressBar value={index} total={total} combo={0} label={t("play.progress", { current: index + 1, total })} />
       </header>
 
       <div className="play-body">
@@ -129,17 +127,20 @@ export function LessonPlayer({ subject, region, nodeId, onExit }: Props) {
 
         {step.type === "show" && (
           <div className="lesson-show">
+            {step.caption && <PromptBubble companion={companion} mood="idle" text={step.caption} big={profile.tier === "mam"} />}
             <VisualRow key={index} visuals={step.visuals} animated />
-            {step.caption && <p className="caption">{step.caption}</p>}
           </div>
         )}
 
         {step.type === "try" && plugin && (
           <>
-            <div className="prompt">
-              <p>{step.item.prompt}</p>
-              <SpeakButton text={step.item.prompt} lang={step.item.promptLang} />
-            </div>
+            <PromptBubble
+              companion={companion}
+              mood={celebrating ? "cheer" : hintText ? "think" : "idle"}
+              text={step.item.prompt}
+              lang={step.item.promptLang}
+              big={profile.tier === "mam"}
+            />
             <PluginBoundary key={step.item.id} onError={next}>
               <plugin.Component item={step.item} tier={profile.tier} hintLevel={hint} onAnswer={onAnswer} />
             </PluginBoundary>
@@ -147,11 +148,11 @@ export function LessonPlayer({ subject, region, nodeId, onExit }: Props) {
         )}
       </div>
 
-      {step.type !== "say" && (
-        <div className="play-companion">
-          <Companion {...companion} message={message} mood={celebrating ? "cheer" : hintText ? "think" : "idle"} />
-        </div>
-      )}
+      <FeedbackSheet
+        kind={celebrating ? "correct" : hintText ? "hint" : null}
+        title={celebrating ? t("play.correct2") : t("play.tryAgain")}
+        text={celebrating ? null : hintText}
+      />
 
       {step.type !== "try" && (
         <button type="button" className="btn btn-primary btn-next" onClick={next}>

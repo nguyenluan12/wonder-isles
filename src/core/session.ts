@@ -29,6 +29,8 @@ export type SessionState = {
   errorTags: string[];
   done: boolean;
   lastEvent: SessionEvent | null;
+  /** Số câu đúng ngay lần đầu liên tiếp trong lượt này (chỉ để cổ vũ, không ảnh hưởng điểm). */
+  combo: number;
 };
 
 export type SessionSummary = {
@@ -98,6 +100,7 @@ export function createSession(
     errorTags: [],
     done: false,
     lastEvent: null,
+    combo: 0,
   };
   return draw(initial, source);
 }
@@ -124,6 +127,7 @@ export function answer(state: SessionState, result: AnswerResult, source: ItemSo
       attemptedCurrent: true,
       hintLevel: Math.min(3, state.hintLevel + 1) as HintLevel,
       lastEvent: state.kind === "challenge" ? "boss-shield" : "wrong",
+      combo: 0,
     };
   }
 
@@ -140,6 +144,7 @@ export function answer(state: SessionState, result: AnswerResult, source: ItemSo
     attemptedCurrent: false,
     hintLevel: 0,
     lastEvent: hitsBoss ? "boss-hit" : "correct",
+    combo: firstTry ? state.combo + 1 : state.combo,
   };
 
   const bossDown = state.kind === "challenge" && bossHp === 0;

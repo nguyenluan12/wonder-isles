@@ -75,6 +75,17 @@ describe("practice session", () => {
     expect(s.current?.difficulty).toBe(2);
   });
 
+  it("counts a combo of first-try correct answers and breaks it on a mistake", () => {
+    let s = play(start(), [ok, ok, ok]);
+    expect(s.combo).toBe(3);
+    s = play(s, [no]);
+    expect(s.combo).toBe(0);
+    s = play(s, [ok]); // đúng sau khi sai: không tính vào chuỗi
+    expect(s.combo).toBe(0);
+    s = play(s, [ok]);
+    expect(s.combo).toBe(1);
+  });
+
   it("collects error tags", () => {
     const s = play(start(), [{ correct: false, errorTag: "add.forgot-carry" }, ok]);
     expect(summarize(s).errorTags).toEqual(["add.forgot-carry"]);

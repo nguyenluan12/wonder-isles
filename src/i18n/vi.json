@@ -62,7 +62,9 @@
     "hit": "Trúng rồi!",
     "lessonMissing": "Bài học đang được chuẩn bị.",
     "progress": "Câu {{current}}/{{total}}",
-    "guardianHp": "Máu Hộ Vệ: {{hp}}"
+    "guardianHp": "Máu Hộ Vệ: {{hp}}",
+    "combo": "{{count}} câu đúng liên tiếp!",
+    "tryAgain": "Thử lại nhé!"
   },
   "result": {
     "practice": "Hoàn thành!",

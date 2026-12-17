@@ -18,8 +18,7 @@ import {
 import { getPlugin } from "../../minigames/registry";
 import { playSfx, type Sfx } from "../../platform/sfx";
 import { useGame } from "../../state/GameProvider";
-import { Companion, SPECIES_NAMES } from "../components/Companion";
-import { SpeakButton } from "../components/SpeakButton";
+import { SPECIES_NAMES } from "../components/Companion";
 import { earnedBadges } from "../../core/badges";
 import { badgeInputOf, companionOf, skillsForTier, useActive, useAutoSpeak } from "../hooks";
 import { badgeLines } from "./badgeLines";
@@ -29,6 +28,12 @@ import { Guardian } from "./Guardian";
 import { PluginBoundary } from "./PluginBoundary";
 import { ResultScreen } from "./ResultScreen";
 import { Asset } from "../components/Asset";
+import { FeedbackSheet } from "./FeedbackSheet";
+import { ProgressBar } from "./ProgressBar";
+import { PromptBubble } from "./PromptBubble";
+
+/** Từ mốc này, câu đúng được ăn mừng kiểu "chuỗi đúng liên tiếp". */
+const COMBO_FROM = 3;
 
 type Props = { subject: SubjectModule; region: Region; kind: SessionKind; nodeId: string | null; onExit(): void };
 
@@ -74,6 +79,7 @@ export function SessionPlayer({ subject, region, kind, nodeId, onExit }: Props) 
 
   useEffect(() => {
     if (session.lastEvent === "correct" || session.lastEvent === "boss-hit") {
+      if (session.combo >= COMBO_FROM) playSfx("ting");
       setFeedback(t(CHEERS[session.itemsUsed % CHEERS.length]));
       const id = setTimeout(() => setFeedback(null), FEEDBACK_MS);
       return () => clearTimeout(id);
@@ -130,6 +136,8 @@ export function SessionPlayer({ subject, region, kind, nodeId, onExit }: Props) 
 
   if (!item) return null;
   const plugin = getPlugin(item.minigame);
+  const combo = session.combo >= COMBO_FROM;
+  const mood = feedback ? (combo ? "dance" : "cheer") : sadUntil ? "sad" : hintText ? "think" : "idle";
   const length = kind === "practice" ? SESSION_RULES.practiceLength : SESSION_RULES.patrolLength;
 
   return (
@@ -140,14 +148,12 @@ export function SessionPlayer({ subject, region, kind, nodeId, onExit }: Props) 
           <Asset k="ui-close" size="md" decorative />
         </button>
         {kind !== "challenge" && (
-          <div className="progress" aria-label={t("play.progress", { current: session.itemsUsed, total: length })}>
-            {Array.from({ length }, (_, i) => (
-              <span
-                key={i}
-                className={`progress-dot ${i < session.itemsUsed - 1 ? "done" : i === session.itemsUsed - 1 ? "current" : ""}`}
-              />
-            ))}
-          </div>
+          <ProgressBar
+            value={session.itemsUsed - 1}
+            total={length}
+            combo={session.combo}
+            label={t("play.progress", { current: session.itemsUsed, total: length })}
+          />
         )}
       </header>
 
@@ -163,23 +169,18 @@ export function SessionPlayer({ subject, region, kind, nodeId, onExit }: Props) 
           />
         )}
 
-        <div className="prompt">
-          <p className={tier === "mam" ? "prompt-big" : ""}>{item.prompt}</p>
-          <SpeakButton text={item.prompt} lang={item.promptLang} />
-        </div>
+        <PromptBubble companion={companionOf(profile, progress)} mood={mood} text={item.prompt} lang={item.promptLang} big={tier === "mam"} />
 
         <PluginBoundary key={`${item.id}-${session.itemsUsed}`} onError={onPluginError}>
           <plugin.Component item={item} tier={tier} hintLevel={session.hintLevel} onAnswer={onAnswer} />
         </PluginBoundary>
       </div>
 
-      <div className="play-companion">
-        <Companion
-          {...companionOf(profile, progress)}
-          message={hintText ?? feedback}
-          mood={feedback ? "cheer" : sadUntil ? "sad" : hintText ? "think" : "idle"}
-        />
-      </div>
+      <FeedbackSheet
+        kind={feedback ? (combo ? "combo" : "correct") : hintText ? "hint" : null}
+        title={feedback ? (combo ? t("play.combo", { count: session.combo }) : feedback) : t("play.tryAgain")}
+        text={feedback ? null : hintText}
+      />
     </main>
   );
 }

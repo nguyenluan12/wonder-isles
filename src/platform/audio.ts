@@ -24,11 +24,37 @@ export function canSpeak(lang: SpeechLang): boolean {
   return findVoice(s, lang) !== undefined;
 }
 
+let speaking = false;
+let current: SpeechSynthesisUtterance | null = null;
+const speakingListeners = new Set<() => void>();
+function setSpeaking(value: boolean) {
+  if (speaking === value) return;
+  speaking = value;
+  for (const l of speakingListeners) l();
+}
+
+/** Đang có giọng đọc phát ra không (thú đồng hành mấp máy miệng theo). */
+export function isSpeaking(): boolean {
+  return speaking;
+}
+
+/** Nghe khi giọng đọc bắt đầu/dừng. Trả về hàm hủy (dùng được với useSyncExternalStore). */
+export function onSpeakingChange(listener: () => void): () => void {
+  speakingListeners.add(listener);
+  return () => speakingListeners.delete(listener);
+}
+
 export function speak(text: string, lang: SpeechLang): void {
   const s = synth();
   if (!s) return;
   s.cancel();
+  setSpeaking(false);
   const u = new SpeechSynthesisUtterance(text);
+  current = u;
+  // cancel() có thể bắn onend của câu cũ muộn — chỉ nghe câu đang đọc.
+  u.onstart = () => current === u && setSpeaking(true);
+  u.onend = () => current === u && setSpeaking(false);
+  u.onerror = () => current === u && setSpeaking(false);
   u.lang = lang;
   u.rate = 0.9;
   const voice = findVoice(s, lang);
@@ -38,4 +64,5 @@ export function speak(text: string, lang: SpeechLang): void {
 
 export function stopSpeaking(): void {
   synth()?.cancel();
+  setSpeaking(false);
 }
