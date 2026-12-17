@@ -40,7 +40,8 @@
     "suggestPatrol": "Chào {{name}}! Sương mù đang phủ {{region}}. Mình đi tuần tra nhé?",
     "suggestNode": "Chào {{name}}! Mình đi {{node}} ở {{region}} nhé?",
     "suggestDone": "Chào {{name}}! Bạn đã thắp sáng mọi Hải Đăng. Giỏi quá!",
-    "go": "Đi thôi!"
+    "go": "Đi thôi!",
+    "badges": "Huy hiệu"
   },
   "region": {
     "patrolTitle": "Sương mù đang phủ {{region}}!",
@@ -165,5 +166,11 @@
     "wrong": "Đáp án sai {{n}}",
     "add": "Thêm câu hỏi",
     "remove": "Xóa câu: {{prompt}}"
+  },
+  "badges": {
+    "title": "Bộ sưu tập huy hiệu",
+    "count": "Đã có {{count}}/{{total}} huy hiệu",
+    "new": "🏅 Huy hiệu mới: {{name}}!",
+    "locked": "Chưa có"
   }
 }

@@ -103,6 +103,7 @@ describe("lesson", () => {
     expect(await screen.findByText("Khám phá xong!", {}, { timeout: 3000 })).toBeInTheDocument();
     expect(store.getState().profile?.shells).toBe(5);
     expect(store.getState().progress?.errorTags).toEqual({});
+    expect(screen.getByText("🏅 Huy hiệu mới: Nhà Thám Hiểm!")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /Tiếp tục/ }));
     expect(await screen.findByRole("button", { name: "Luyện tập 1" })).toBeEnabled();
   });
@@ -125,6 +126,18 @@ describe("practice session", () => {
       await store.getState().addPlaytime(15 * 60);
     });
     expect(await screen.findByText(/Hôm nay chơi đủ rồi!/)).toBeInTheDocument();
+  });
+});
+
+describe("badges", () => {
+  it("shows earned and locked badges", async () => {
+    await renderApp("#/badges", async (store) => {
+      await withChild()(store);
+      await store.getState().completeLesson("rung-cong-tru.lesson");
+    });
+    expect(await screen.findByText("Đã có 1/8 huy hiệu")).toBeInTheDocument();
+    expect(screen.getByLabelText("Nhà Thám Hiểm")).toBeInTheDocument();
+    expect(screen.getByLabelText("Siêu Sao — Chưa có")).toBeInTheDocument();
   });
 });
 

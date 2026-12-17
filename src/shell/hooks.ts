@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { findRegion, getSubjects } from "../content/registry";
 import type { Region, SpeechLang, SubjectModule, Tier } from "../content/types";
+import type { BadgeInput } from "../core/badges";
 import { companionStage } from "../core/companion";
 import { isFoggy } from "../core/fog";
 import { isRegionConquered, totalStars } from "../core/progression";
@@ -22,6 +23,16 @@ export function companionOf(profile: Profile, progress: ProfileProgress) {
     species: profile.companionSpecies,
     stage: companionStage(totalStars(progress.nodes)),
     accessoryAsset: ACCESSORIES.find((a) => a.id === profile.equippedAccessory)?.asset ?? null,
+  };
+}
+
+export function badgeInputOf(profile: Profile, progress: ProfileProgress): BadgeInput {
+  return {
+    regions: getSubjects().flatMap((s) => s.regions),
+    nodes: progress.nodes,
+    fog: progress.regions,
+    homeItems: profile.home.placed.length,
+    companionStage: companionStage(totalStars(progress.nodes)),
   };
 }
 

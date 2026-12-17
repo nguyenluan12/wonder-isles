@@ -20,7 +20,9 @@ import { playSfx, type Sfx } from "../../platform/sfx";
 import { useGame } from "../../state/GameProvider";
 import { Companion, SPECIES_NAMES } from "../components/Companion";
 import { SpeakButton } from "../components/SpeakButton";
-import { companionOf, skillsForTier, useActive, useAutoSpeak } from "../hooks";
+import { earnedBadges } from "../../core/badges";
+import { badgeInputOf, companionOf, skillsForTier, useActive, useAutoSpeak } from "../hooks";
+import { badgeLines } from "./badgeLines";
 import { Guardian } from "./Guardian";
 import { PluginBoundary } from "./PluginBoundary";
 import { ResultScreen } from "./ResultScreen";
@@ -46,6 +48,7 @@ export function SessionPlayer({ subject, region, kind, nodeId, onExit }: Props) 
   const before = useRef({
     stage: companionStage(totalStars(progress.nodes)),
     conquered: progress.regions[region.id] !== undefined,
+    badges: earnedBadges(badgeInputOf(profile, progress)),
   });
   const finishing = useRef(false);
 
@@ -102,6 +105,7 @@ export function SessionPlayer({ subject, region, kind, nodeId, onExit }: Props) 
       t("result.shellsEarned", { count: summary.shells }),
       ...(kind === "challenge" && !before.current.conquered ? [t("result.lighthouse")] : []),
       ...(stageAfter > before.current.stage ? [t("result.evolved", { species: SPECIES_NAMES[profile.companionSpecies] })] : []),
+      ...badgeLines(before.current.badges, earnedBadges(badgeInputOf(profile, progress)), t),
     ];
     return <ResultScreen title={title} stars={kind === "patrol" ? null : summary.stars} lines={lines} onContinue={onExit} />;
   }

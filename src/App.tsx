@@ -5,6 +5,7 @@ import { ProfilesScreen } from "./shell/screens/ProfilesScreen";
 import { useGame } from "./state/GameProvider";
 
 // Màn hồ sơ tải ngay; các màn khác tải khi cần để mở app nhanh hơn.
+const BadgesScreen = lazy(() => import("./shell/screens/BadgesScreen").then((m) => ({ default: m.BadgesScreen })));
 const CreateProfileScreen = lazy(() =>
   import("./shell/screens/CreateProfileScreen").then((m) => ({ default: m.CreateProfileScreen })),
 );
@@ -57,6 +58,7 @@ export function App() {
             <Route path="/patrol/:regionId" element={<PlayScreen patrol />} />
             <Route path="/shop" element={<ShopScreen />} />
             <Route path="/home" element={<HomeScreen />} />
+          <Route path="/badges" element={<BadgesScreen />} />
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

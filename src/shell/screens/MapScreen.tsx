@@ -43,6 +43,9 @@ export function MapScreen() {
         >
           {muted ? "🔇" : "🔊"}
         </button>
+        <button type="button" className="icon-btn" aria-label={t("map.badges")} onClick={() => navigate("/badges")}>
+          🏅
+        </button>
         <button type="button" className="icon-btn" aria-label={t("map.home")} onClick={() => navigate("/home")}>
           🏠
         </button>

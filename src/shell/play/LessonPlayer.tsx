@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { Region, SubjectModule } from "../../content/types";
 import { SHELLS_PER_NODE } from "../../core/rewards";
@@ -9,7 +9,9 @@ import { useGame } from "../../state/GameProvider";
 import { Companion } from "../components/Companion";
 import { SpeakButton } from "../components/SpeakButton";
 import { VisualRow } from "../components/VisualRow";
-import { companionOf, useActive, useAutoSpeak } from "../hooks";
+import { earnedBadges } from "../../core/badges";
+import { badgeInputOf, companionOf, useActive, useAutoSpeak } from "../hooks";
+import { badgeLines } from "./badgeLines";
 import { PluginBoundary } from "./PluginBoundary";
 import { ResultScreen } from "./ResultScreen";
 
@@ -26,6 +28,7 @@ export function LessonPlayer({ subject, region, nodeId, onExit }: Props) {
   const [hint, setHint] = useState<HintLevel>(0);
   const [celebrating, setCelebrating] = useState(false);
   const [done, setDone] = useState(false);
+  const badgesBefore = useRef(earnedBadges(badgeInputOf(profile, progress)));
 
   const step = lesson?.steps[index];
   const total = lesson?.steps.length ?? 0;
@@ -69,7 +72,10 @@ export function LessonPlayer({ subject, region, nodeId, onExit }: Props) {
       <ResultScreen
         title={t("result.lesson")}
         stars={null}
-        lines={[t("result.shellsEarned", { count: SHELLS_PER_NODE })]}
+        lines={[
+          t("result.shellsEarned", { count: SHELLS_PER_NODE }),
+          ...badgeLines(badgesBefore.current, earnedBadges(badgeInputOf(profile, progress)), t),
+        ]}
         onContinue={onExit}
       />
     );

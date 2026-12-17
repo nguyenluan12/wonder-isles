@@ -124,6 +124,15 @@ export const THEME: Record<string, AssetDef> = {
   water: { emoji: "🌊", label: "nước" },
   float: { emoji: "🛟", label: "nổi" },
   sink: { emoji: "⚓", label: "chìm" },
+  // Huy hiệu
+  "badge-explorer": { emoji: "🧭", label: "huy hiệu nhà thám hiểm" },
+  "badge-star": { emoji: "🌟", label: "huy hiệu ba ngôi sao" },
+  "badge-lighthouse": { emoji: "🗼", label: "huy hiệu người thắp đèn" },
+  "badge-islands": { emoji: "🏝️", label: "huy hiệu chinh phục ba đảo" },
+  "badge-super": { emoji: "💫", label: "huy hiệu siêu sao" },
+  "badge-guard": { emoji: "🔦", label: "huy hiệu người gác đèn" },
+  "badge-home": { emoji: "🏡", label: "huy hiệu nhà đẹp" },
+  "badge-dragon": { emoji: "🐉", label: "huy hiệu bạn đồng hành trưởng thành" },
   // Giao diện
   star: { emoji: "⭐", label: "sao" },
   shell: { emoji: "🐚", label: "vỏ sò" },

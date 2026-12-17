@@ -32,7 +32,7 @@ export function PlacementQuiz({ items, ageTier, onDone }: Props) {
         <p>{item.prompt}</p>
         <SpeakButton text={item.prompt} lang={item.promptLang} />
       </div>
-      <plugin.Component key={item.id} item={item} tier={item.tier} hintLevel={0} onAnswer={onAnswer} />
+      <plugin.Component key={`${index}-${item.id}`} item={item} tier={item.tier} hintLevel={0} onAnswer={onAnswer} />
       <button type="button" className="link-btn" onClick={() => onDone(ageTier)}>
         {t("placement.skip")}
       </button>
