@@ -14,6 +14,7 @@ import { badgeInputOf, companionOf, useActive, useAutoSpeak } from "../hooks";
 import { badgeLines } from "./badgeLines";
 import { PluginBoundary } from "./PluginBoundary";
 import { ResultScreen } from "./ResultScreen";
+import { Asset } from "../components/Asset";
 
 type Props = { subject: SubjectModule; region: Region; nodeId: string; onExit(): void };
 
@@ -106,7 +107,7 @@ export function LessonPlayer({ subject, region, nodeId, onExit }: Props) {
     <main className="screen play-screen lesson">
       <header className="play-header">
         <button type="button" className="icon-btn" aria-label={t("common.exit")} onClick={onExit}>
-          ✖️
+          <Asset k="ui-close" size="md" decorative />
         </button>
         <div className="progress">
           {lesson.steps.map((_, i) => (

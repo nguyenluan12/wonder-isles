@@ -30,8 +30,8 @@ export function MapScreen() {
   return (
     <main className="screen sea map-screen">
       <TopBar>
-        <Counter icon="⭐" value={totalStars(progress.nodes)} label={t("common.stars")} />
-        <Counter icon="🐚" value={profile.shells} label={t("common.shells")} />
+        <Counter icon="star" value={totalStars(progress.nodes)} label={t("common.stars")} />
+        <Counter icon="shell" value={profile.shells} label={t("common.shells")} />
         <button
           type="button"
           className="icon-btn"
@@ -41,16 +41,16 @@ export function MapScreen() {
             setMutedState(!muted);
           }}
         >
-          {muted ? "🔇" : "🔊"}
+          <Asset k={muted ? "ui-mute" : "speaker"} size="md" decorative />
         </button>
         <button type="button" className="icon-btn" aria-label={t("map.badges")} onClick={() => navigate("/badges")}>
-          🏅
+          <Asset k="ui-badges" size="md" decorative />
         </button>
         <button type="button" className="icon-btn" aria-label={t("map.home")} onClick={() => navigate("/home")}>
-          🏠
+          <Asset k="ui-home" size="md" decorative />
         </button>
         <button type="button" className="icon-btn" aria-label={t("map.shop")} onClick={() => navigate("/shop")}>
-          🛍️
+          <Asset k="ui-shop" size="md" decorative />
         </button>
         <button
           type="button"
@@ -61,17 +61,17 @@ export function MapScreen() {
             navigate("/");
           }}
         >
-          👥
+          <Asset k="ui-switch" size="md" decorative />
         </button>
       </TopBar>
 
       <div className="map">
-        <span className="decor" aria-hidden style={{ left: "12%", top: "8%" }}>☁️</span>
-        <span className="decor" aria-hidden style={{ left: "78%", top: "62%" }}>☁️</span>
-        <span className="decor decor-wave" aria-hidden style={{ left: "30%", top: "30%" }}>🌊</span>
-        <span className="decor decor-wave" aria-hidden style={{ left: "82%", top: "88%" }}>🌊</span>
-        <span className="decor decor-boat" aria-hidden style={{ left: "40%", top: "50%" }}>⛵</span>
-        <span className="decor" aria-hidden style={{ left: "10%", top: "88%" }}>🐬</span>
+        <span className="decor" aria-hidden style={{ left: "12%", top: "8%" }}><Asset k="ui-cloud" size="lg" decorative /></span>
+        <span className="decor" aria-hidden style={{ left: "78%", top: "62%" }}><Asset k="ui-cloud" size="lg" decorative /></span>
+        <span className="decor decor-wave" aria-hidden style={{ left: "30%", top: "30%" }}><Asset k="water" size="lg" decorative /></span>
+        <span className="decor decor-wave" aria-hidden style={{ left: "82%", top: "88%" }}><Asset k="water" size="lg" decorative /></span>
+        <span className="decor decor-boat" aria-hidden style={{ left: "40%", top: "50%" }}><Asset k="boat" size="lg" decorative /></span>
+        <span className="decor" aria-hidden style={{ left: "10%", top: "88%" }}><Asset k="ui-dolphin" size="lg" decorative /></span>
         {getSubjects().map((subject) => {
           const regions = regionsForTier(subject, profile.tier);
           if (regions.length === 0) return null;
@@ -87,8 +87,8 @@ export function MapScreen() {
             >
               <Asset k={subject.island.icon} size="xl" />
               <span className="island-name">{subject.island.name}</span>
-              {status.conquered && !status.foggy && <span className="island-badge" title={t("map.lit")}>🗼</span>}
-              {status.foggy && <span className="island-badge" title={t("map.foggy")}>🌫️</span>}
+              {status.conquered && !status.foggy && <span className="island-badge" title={t("map.lit")}><Asset k="lighthouse" size="lg" decorative /></span>}
+              {status.foggy && <span className="island-badge" title={t("map.foggy")}><Asset k="fog" size="lg" decorative /></span>}
             </button>
           );
         })}

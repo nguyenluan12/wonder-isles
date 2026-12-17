@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import type { Stars } from "../../core/rewards";
 import { Companion } from "../components/Companion";
 import { companionOf, useActive } from "../hooks";
+import { Asset } from "../components/Asset";
 
 type Props = { title: string; stars: Stars | null; lines: string[]; evolved?: boolean; onContinue(): void };
 
@@ -28,7 +29,7 @@ export function ResultScreen({ title, stars, lines, evolved = false, onContinue 
               animate={{ scale: 1, rotate: 0 }}
               transition={{ delay: 0.25 * i, type: "spring" }}
             >
-              ★
+              <Asset k="star" size="xxl" decorative />
             </motion.span>
           ))}
         </div>
@@ -47,7 +48,7 @@ export function ResultScreen({ title, stars, lines, evolved = false, onContinue 
           transition={{ duration: 1.2, delay: 0.6 }}
         >
           <span className="evolution-sparkles" aria-hidden>
-            ✨🌟✨
+            <Asset k="ui-sparkles" size="lg" decorative /><Asset k="sky-star" size="lg" decorative /><Asset k="ui-sparkles" size="lg" decorative />
           </span>
           <Companion {...companionOf(profile, progress)} size="lg" />
         </motion.div>

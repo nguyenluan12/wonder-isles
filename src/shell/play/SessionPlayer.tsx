@@ -26,6 +26,7 @@ import { badgeLines } from "./badgeLines";
 import { Guardian } from "./Guardian";
 import { PluginBoundary } from "./PluginBoundary";
 import { ResultScreen } from "./ResultScreen";
+import { Asset } from "../components/Asset";
 
 type Props = { subject: SubjectModule; region: Region; kind: SessionKind; nodeId: string | null; onExit(): void };
 
@@ -126,7 +127,7 @@ export function SessionPlayer({ subject, region, kind, nodeId, onExit }: Props) 
     <main className="screen play-screen">
       <header className="play-header">
         <button type="button" className="icon-btn" aria-label={t("common.exit")} onClick={onExit}>
-          ✖️
+          <Asset k="ui-close" size="md" decorative />
         </button>
         {kind !== "challenge" && (
           <div className="progress" aria-label={t("play.progress", { current: session.itemsUsed, total: length })}>

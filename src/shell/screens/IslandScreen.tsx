@@ -33,10 +33,10 @@ export function IslandScreen() {
                 aria-label={unlocked ? region.name : `${region.name} — ${t("region.locked")}`}
                 onClick={() => navigate(`/region/${region.id}`)}
               >
-                <span className="region-card-icon">{unlocked ? <Asset k={`guardian-${region.id}`} size="xl" /> : "🔒"}</span>
+                <span className="region-card-icon">{unlocked ? <Asset k={`guardian-${region.id}`} size="xl" /> : <Asset k="lock" size="xl" decorative />}</span>
                 <span className="region-card-name">{region.name}</span>
                 <span className="region-card-status">
-                  {status.foggy ? "🌫️" : status.conquered ? "🗼" : ""} ⭐ {stars}
+                  {status.foggy ? <Asset k="fog" size="sm" decorative /> : status.conquered ? <Asset k="lighthouse" size="sm" decorative /> : null} <Asset k="star" size="sm" decorative /> {stars}
                 </span>
               </button>
             </li>

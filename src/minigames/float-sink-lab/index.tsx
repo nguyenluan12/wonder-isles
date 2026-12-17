@@ -37,8 +37,8 @@ function FloatSinkLab({ item, hintLevel, onAnswer }: MiniGameProps<FloatSinkPayl
 
   const top = dropped ? (floats ? POSITION.surface : POSITION.bottom) : POSITION.above;
   const options = [
-    { value: true, label: t("minigame.floats"), icon: "🛟" },
-    { value: false, label: t("minigame.sinks"), icon: "⚓" },
+    { value: true, label: t("minigame.floats"), icon: "float" },
+    { value: false, label: t("minigame.sinks"), icon: "sink" },
   ];
 
   return (
@@ -67,7 +67,7 @@ function FloatSinkLab({ item, hintLevel, onAnswer }: MiniGameProps<FloatSinkPayl
               disabled={busy || wrongGuess === o.value}
               onClick={() => guess(o.value)}
             >
-              <span className="asset asset-lg">{o.icon}</span>
+              <Asset k={o.icon} size="lg" decorative />
               <span className="card-text">{o.label}</span>
             </button>
           );

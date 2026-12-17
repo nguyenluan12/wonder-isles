@@ -14,11 +14,12 @@ export function Guardian({ regionId, hp, maxHp, lastEvent, tick }: { regionId: s
         transition={{ duration: 0.45 }}
       >
         <Asset k={`guardian-${regionId}`} size="xl" />
-        {lastEvent === "boss-shield" && <span className="guardian-shield">🛡️</span>}
+        {lastEvent === "boss-shield" && <span className="guardian-shield"><Asset k="ui-shield" size="lg" decorative /></span>}
       </motion.div>
       <div className="hp" aria-label={t("play.guardianHp", { hp })}>
-        {"❤️".repeat(hp)}
-        {"🤍".repeat(maxHp - hp)}
+        {Array.from({ length: maxHp }, (_, i) => (
+          <Asset key={i} k={i < hp ? "shape-heart" : "ui-heart-empty"} size="sm" decorative />
+        ))}
       </div>
     </div>
   );

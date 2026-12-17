@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
 import { useGame } from "../../state/GameProvider";
 import { companionEmoji } from "../components/Companion";
+import { Asset } from "../components/Asset";
 
 export function ProfilesScreen() {
   const { t } = useTranslation();
@@ -16,7 +17,7 @@ export function ProfilesScreen() {
 
   return (
     <main className="screen screen-center sea">
-      <h1 className="game-title">🏝️ {t("app.title")}</h1>
+      <h1 className="game-title"><Asset k="ui-island" size="xl" decorative /> {t("app.title")}</h1>
       <p className="tagline">{t("app.tagline")}</p>
       {profiles.length > 0 && <h2>{t("profiles.whoIsPlaying")}</h2>}
       <div className="profile-grid">
@@ -27,12 +28,12 @@ export function ProfilesScreen() {
           </button>
         ))}
         <button type="button" className="profile-card profile-add" onClick={() => navigate("/new")}>
-          <span className="profile-avatar">➕</span>
+          <span className="profile-avatar"><Asset k="ui-plus" size="xl" decorative /></span>
           <span className="profile-name">{t("profiles.add")}</span>
         </button>
       </div>
       <button type="button" className="link-btn" onClick={() => navigate("/parent")}>
-        👪 {t("profiles.parent")}
+        <Asset k="ui-family" size="sm" decorative /> {t("profiles.parent")}
       </button>
     </main>
   );

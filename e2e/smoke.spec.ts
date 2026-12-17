@@ -38,7 +38,7 @@ test("a 4-year-old hatches a companion, finishes Khám phá and earns stars in p
   await page.getByRole("button", { name: /Tiếp tục/ }).click();
 
   const stars = page.getByRole("button", { name: "Luyện tập 1" }).locator(".node-stars");
-  await expect(stars).toContainText("★");
+  await expect(stars).toHaveAttribute("aria-label", /^[123] Sao$/);
   await expect(page.getByRole("button", { name: "Luyện tập 2" })).toBeEnabled();
 
   // Tiến trình còn sau khi tải lại trang (IndexedDB).

@@ -13,6 +13,7 @@ import { useGame } from "../../state/GameProvider";
 import { Companion, SPECIES_NAMES } from "../components/Companion";
 import { TopBar } from "../components/TopBar";
 import { useAutoSpeak } from "../hooks";
+import { Asset } from "../components/Asset";
 
 const AGES = [4, 5, 6, 7, 8, 9, 10, 11];
 const EGG_COLORS: Record<CompanionSpecies, string> = { "rong-lua": "#fb7185", "cu-meo": "#fbbf24", "rua-bien": "#34d399" };
@@ -122,7 +123,7 @@ export function CreateProfileScreen() {
                     setStep("hatch");
                   }}
                 >
-                  🥚
+                  <Asset k="egg" size="xxl" decorative />
                 </button>
               ))}
             </div>
@@ -139,7 +140,7 @@ export function CreateProfileScreen() {
                   animate={{ rotate: [0, -12, 12, -12, 12, 0] }}
                   transition={{ duration: 0.8, repeat: Infinity }}
                 >
-                  🥚
+                  <Asset k="egg" size="xxl" decorative />
                 </motion.div>
                 <h2>{t("create.hatching")}</h2>
               </>
@@ -149,7 +150,7 @@ export function CreateProfileScreen() {
                   <Companion species={species} stage={1} size="lg" message={greeting} />
                 </motion.div>
                 <button type="button" className="btn btn-primary" onClick={() => setStep("placement")}>
-                  {t("create.start")} 🚀
+                  {t("create.start")} <Asset k="ui-rocket" size="md" decorative />
                 </button>
               </>
             )}

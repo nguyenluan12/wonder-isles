@@ -5,7 +5,7 @@ import { Asset } from "../components/Asset";
 import { TopBar } from "../components/TopBar";
 import { findRegion, regionStatus, regionsForTier, useActive } from "../hooks";
 
-const NODE_ICON = { lesson: "📖", practice: "🎯" } as const;
+const NODE_ICON = { lesson: "ui-lesson", practice: "ui-practice" } as const;
 
 export function RegionScreen() {
   const { t } = useTranslation();
@@ -26,7 +26,7 @@ export function RegionScreen() {
 
       {status.foggy && (
         <div className="fog-banner">
-          <span className="asset asset-lg">🌫️</span>
+          <Asset k="fog" size="lg" decorative />
           <div>
             <strong>{t("region.patrolTitle", { region: region.name })}</strong>
             <p>{t("region.patrolText")}</p>
@@ -36,7 +36,7 @@ export function RegionScreen() {
           </button>
         </div>
       )}
-      {status.conquered && !status.foggy && <p className="lit-banner">🗼 {t("region.lit")}</p>}
+      {status.conquered && !status.foggy && <p className="lit-banner"><Asset k="lighthouse" size="md" decorative /> {t("region.lit")}</p>}
 
       <ol className="node-path">
         {region.nodes.map((node) => {
@@ -52,12 +52,14 @@ export function RegionScreen() {
                 onClick={() => navigate(`/play/${region.id}/${node.id}`)}
               >
                 <span className="node-icon">
-                  {!unlocked ? "🔒" : node.kind === "challenge" ? <Asset k={`guardian-${region.id}`} size="lg" /> : NODE_ICON[node.kind]}
+                  {!unlocked ? <Asset k="lock" size="lg" decorative /> : node.kind === "challenge" ? <Asset k={`guardian-${region.id}`} size="lg" /> : <Asset k={NODE_ICON[node.kind]} size="lg" decorative />}
                 </span>
                 <span className="node-title">{node.title}</span>
                 {node.kind !== "lesson" && (
                   <span className="node-stars" aria-label={`${result?.stars ?? 0} ${t("common.stars")}`}>
-                    {[1, 2, 3].map((i) => (i <= (result?.stars ?? 0) ? "★" : "☆")).join("")}
+                    {[1, 2, 3].map((i) => (
+                      <Asset key={i} k="star" size="sm" decorative className={i <= (result?.stars ?? 0) ? "" : "star-empty"} />
+                    ))}
                   </span>
                 )}
               </button>

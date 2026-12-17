@@ -30,7 +30,7 @@ export function HomeScreen() {
   return (
     <main className="screen home-screen">
       <TopBar back="/map" title={t("home.title", { name: profile.name })}>
-        <Counter icon="🐚" value={profile.shells} label={t("common.shells")} />
+        <Counter icon="shell" value={profile.shells} label={t("common.shells")} />
       </TopBar>
 
       <Companion {...companionOf(profile, progress)} message={t("home.tip")} />

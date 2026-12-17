@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { CUSTOM_MIN, exportQuestions, mergeQuestions, parseQuestionsFile } from "../../content/custom";
 import { assetDef } from "../../assets/theme";
 import { useGame } from "../../state/GameProvider";
+import { Asset } from "../components/Asset";
 
 const EMPTY = { prompt: "", correct: "", wrong: ["", "", ""], image: null as string | null };
 
@@ -100,12 +101,12 @@ export function QuestionStudio() {
           <input value={draft.prompt} maxLength={160} onChange={(e) => setDraft({ ...draft, prompt: e.target.value })} />
         </label>
         <label>
-          ✅ {t("studio.correct")}
+          <Asset k="ui-check" size="sm" decorative /> {t("studio.correct")}
           <input value={draft.correct} maxLength={60} onChange={(e) => setDraft({ ...draft, correct: e.target.value })} />
         </label>
         {draft.wrong.map((w, i) => (
           <label key={i}>
-            ❌ {t("studio.wrong", { n: i + 1 })}
+            <Asset k="ui-cross" size="sm" decorative /> {t("studio.wrong", { n: i + 1 })}
             <input
               value={w}
               maxLength={60}
@@ -132,7 +133,7 @@ export function QuestionStudio() {
               className="picture"
               onClick={() => setDraft({ ...draft, image: key })}
             >
-              {assetDef(key).emoji}
+              <Asset k={key} size="sm" decorative />
             </button>
           ))}
         </fieldset>
@@ -143,10 +144,10 @@ export function QuestionStudio() {
 
       <div className="studio-files">
         <button type="button" className="btn btn-small" disabled={questions.length === 0} onClick={download}>
-          ⬇️ {t("studio.export")}
+          <Asset k="ui-download" size="sm" decorative /> {t("studio.export")}
         </button>
         <label className="btn btn-small file-btn">
-          ⬆️ {t("studio.import")}
+          <Asset k="ui-upload" size="sm" decorative /> {t("studio.import")}
           <input type="file" accept=".json,application/json" onChange={(e) => void upload(e.target.files?.[0])} />
         </label>
         {fileMessage && <span role="status">{fileMessage}</span>}
@@ -156,8 +157,8 @@ export function QuestionStudio() {
         {questions.map((q) => (
           <li key={q.id}>
             <span>
-              {q.image && <span aria-hidden>{assetDef(q.image).emoji} </span>}
-              <strong>{q.prompt}</strong> — ✅ {q.answers[0]}
+              {q.image && <Asset k={q.image} size="sm" decorative />} 
+              <strong>{q.prompt}</strong> — <Asset k="ui-check" size="sm" decorative /> {q.answers[0]}
             </span>
             <button
               type="button"
@@ -165,7 +166,7 @@ export function QuestionStudio() {
               aria-label={t("studio.remove", { prompt: q.prompt })}
               onClick={() => void save(questions.filter((x) => x.id !== q.id))}
             >
-              🗑️
+              <Asset k="ui-trash" size="md" decorative />
             </button>
           </li>
         ))}

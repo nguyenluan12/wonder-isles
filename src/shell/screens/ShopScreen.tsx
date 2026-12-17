@@ -15,7 +15,7 @@ export function ShopScreen() {
   return (
     <main className="screen shop-screen">
       <TopBar back="/map" title={t("shop.title")}>
-        <Counter icon="🐚" value={profile.shells} label={t("common.shells")} />
+        <Counter icon="shell" value={profile.shells} label={t("common.shells")} />
       </TopBar>
       <div className="screen-center">
         <Companion {...companionOf(profile, progress)} size="lg" />
@@ -40,7 +40,7 @@ export function ShopScreen() {
                   title={profile.shells < a.price ? t("shop.notEnough") : undefined}
                   onClick={() => void buy(a.id)}
                 >
-                  {t("shop.buy")} · 🐚 {a.price}
+                  {t("shop.buy")} · <Asset k="shell" size="sm" decorative /> {a.price}
                 </button>
               )}
             </div>

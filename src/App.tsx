@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { HashRouter, Navigate, Outlet, Route, Routes } from "react-router";
 import { ProfilesScreen } from "./shell/screens/ProfilesScreen";
 import { useGame } from "./state/GameProvider";
+import { Asset } from "./shell/components/Asset";
 
 // Màn hồ sơ tải ngay; các màn khác tải khi cần để mở app nhanh hơn.
 const BadgesScreen = lazy(() => import("./shell/screens/BadgesScreen").then((m) => ({ default: m.BadgesScreen })));
@@ -45,7 +46,7 @@ export function App() {
     <HashRouter>
       <PlaytimeTracker />
       {!persistent && <div className="banner">{t("app.notSaved")}</div>}
-      <Suspense fallback={<div className="screen screen-center sea loading">🏝️</div>}>
+      <Suspense fallback={<div className="screen screen-center sea loading"><Asset k="ui-island" size="xxl" decorative /></div>}>
         <Routes>
           <Route path="/" element={<ProfilesScreen />} />
           <Route path="/new" element={<CreateProfileScreen />} />

@@ -5,6 +5,7 @@ import type { ListenChoosePayload } from "../../content/types";
 import { canSpeak, speak } from "../../platform/audio";
 import { ChoiceGrid } from "../shared/ChoiceGrid";
 import type { MiniGamePlugin, MiniGameProps } from "../types";
+import { Asset } from "../../shell/components/Asset";
 
 function ListenChoose({ item, hintLevel, onAnswer }: MiniGameProps<ListenChoosePayload>) {
   const { t } = useTranslation();
@@ -19,7 +20,7 @@ function ListenChoose({ item, hintLevel, onAnswer }: MiniGameProps<ListenChooseP
     <div className="minigame">
       {speakable ? (
         <button type="button" className="listen-btn" onClick={() => speak(say, lang)}>
-          🔊 {t("minigame.listenAgain")}
+          <Asset k="speaker" size="md" decorative /> {t("minigame.listenAgain")}
         </button>
       ) : (
         <div className="listen-fallback" data-testid="listen-fallback">

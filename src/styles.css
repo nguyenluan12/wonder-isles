@@ -49,7 +49,9 @@ h1, h2, h3 { margin: 0.3em 0; line-height: 1.2; }
 .error-text { color: var(--bad); font-weight: 700; }
 
 /* ---------- Hình ---------- */
-.asset { display: inline-block; line-height: 1; }
+.asset { display: inline-flex; line-height: 1; vertical-align: middle; }
+.asset svg { width: 1em; height: 1em; display: block; }
+.asset-xxl { font-size: 6rem; }
 .asset-sm { font-size: 1.4rem; }
 .asset-md { font-size: 2.2rem; }
 .asset-lg { font-size: 3rem; }
@@ -295,3 +297,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 4px s
 .picture-picker legend { font-weight: 700; padding: 0 4px; }
 .picture { min-width: 44px; min-height: 44px; border: 2px solid transparent; border-radius: 10px; background: #f1f5f9; font-size: 1.4rem; }
 .picture[aria-pressed="true"] { border-color: var(--sea-deep); background: #e0f2fe; }
+.star-empty, .star-off .asset { filter: grayscale(1); opacity: 0.3; }
+.counter { display: inline-flex; align-items: center; gap: 6px; }
+.icon-btn { display: inline-flex; align-items: center; justify-content: center; }
+.btn, .link-btn, .listen-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
