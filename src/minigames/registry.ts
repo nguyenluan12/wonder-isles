@@ -1,0 +1,22 @@
+import type { MiniGameType } from "../content/types";
+import { dragMatchPlugin } from "./drag-match";
+import { floatSinkLabPlugin } from "./float-sink-lab";
+import { listenChoosePlugin } from "./listen-choose";
+import { multipleChoicePlugin } from "./multiple-choice";
+import { numberInputPlugin } from "./number-input";
+import { orderSequencePlugin } from "./order-sequence";
+import type { MiniGamePlugin } from "./types";
+
+/** Thêm kiểu chơi mới: tạo thư mục plugin và thêm một dòng ở đây. */
+const PLUGINS = {
+  "multiple-choice": multipleChoicePlugin,
+  "number-input": numberInputPlugin,
+  "drag-match": dragMatchPlugin,
+  "order-sequence": orderSequencePlugin,
+  "listen-choose": listenChoosePlugin,
+  "float-sink-lab": floatSinkLabPlugin,
+} satisfies { [K in MiniGameType]: MiniGamePlugin<never> | MiniGamePlugin<any> };
+
+export function getPlugin(type: MiniGameType): MiniGamePlugin<unknown> {
+  return PLUGINS[type] as unknown as MiniGamePlugin<unknown>;
+}

@@ -28,3 +28,13 @@ export function shuffle<T>(rng: Rng, arr: readonly T[]): T[] {
   }
   return out;
 }
+
+/** Băm chuỗi thành seed ổn định (FNV-1a), vd. để xáo trộn cố định theo id câu hỏi. */
+export function hashString(s: string): number {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
+  }
+  return h >>> 0;
+}

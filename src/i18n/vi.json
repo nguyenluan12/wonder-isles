@@ -1,1 +1,12 @@
-{}
+{
+  "common": {
+    "readAloud": "Đọc to"
+  },
+  "minigame": {
+    "listenAgain": "Nghe lại",
+    "floats": "Nổi",
+    "sinks": "Chìm",
+    "resultFloats": "{{name}} nổi!",
+    "resultSinks": "{{name}} chìm!"
+  }
+}

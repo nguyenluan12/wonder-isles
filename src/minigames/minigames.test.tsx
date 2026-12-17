@@ -1,0 +1,217 @@
+import { act, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import type { Item, MiniGameType } from "../content/types";
+import { REVEAL_MS } from "./float-sink-lab";
+import { getPlugin } from "./registry";
+import type { HintLevel } from "./types";
+
+function makeItem(minigame: MiniGameType, payload: unknown): Item {
+  return { id: `it-${minigame}`, skillId: "s", tier: "choi", difficulty: 1, minigame, payload, prompt: "?", hints: ["a", "b", "c"] };
+}
+
+function renderPlugin(item: Item, hintLevel: HintLevel = 0) {
+  const onAnswer = vi.fn();
+  const { Component } = getPlugin(item.minigame);
+  const utils = render(<Component item={item} tier="choi" hintLevel={hintLevel} onAnswer={onAnswer} />);
+  return { onAnswer, ...utils };
+}
+
+afterEach(() => vi.useRealTimers());
+
+describe("registry", () => {
+  it("has a plugin for every minigame type whose schema accepts its payloads", () => {
+    for (const type of ["multiple-choice", "number-input", "drag-match", "order-sequence", "listen-choose", "float-sink-lab"] as const) {
+      expect(getPlugin(type).type).toBe(type);
+    }
+  });
+});
+
+const mcPayload = {
+  visuals: [{ asset: "apple", count: 2 }],
+  choices: [
+    { id: "c1", text: "1", errorTag: "count.only-one-group" },
+    { id: "c2", text: "2" },
+    { id: "c3", text: "3" },
+  ],
+  answerId: "c2",
+};
+
+describe("multiple-choice", () => {
+  it("reports a correct answer", () => {
+    const { onAnswer } = renderPlugin(makeItem("multiple-choice", mcPayload));
+    fireEvent.click(screen.getByRole("button", { name: /2/ }));
+    expect(onAnswer).toHaveBeenCalledWith({ correct: true });
+  });
+
+  it("reports a wrong answer with its error tag and disables that choice", () => {
+    const { onAnswer } = renderPlugin(makeItem("multiple-choice", mcPayload));
+    const wrong = screen.getByRole("button", { name: /1/ });
+    fireEvent.click(wrong);
+    expect(onAnswer).toHaveBeenCalledWith({ correct: false, errorTag: "count.only-one-group" });
+    expect(wrong).toBeDisabled();
+  });
+
+  it("removes one wrong choice at hint level 2", () => {
+    renderPlugin(makeItem("multiple-choice", mcPayload), 2);
+    expect(screen.getAllByRole("button")).toHaveLength(2);
+  });
+
+  it("highlights the correct choice at hint level 3", () => {
+    renderPlugin(makeItem("multiple-choice", mcPayload), 3);
+    expect(screen.getByRole("button", { name: /2/ })).toHaveAttribute("data-hint", "true");
+  });
+});
+
+describe("number-input", () => {
+  const payload = { expression: "28 + 15 = ?", answer: 43, errorTags: [{ value: 33, tag: "add.forgot-carry" }] };
+  const press = (keys: string) => {
+    for (const k of keys) fireEvent.click(screen.getByRole("button", { name: k }));
+    fireEvent.click(screen.getByRole("button", { name: "OK" }));
+  };
+
+  it("reports a correct answer typed on the keypad", () => {
+    const { onAnswer } = renderPlugin(makeItem("number-input", payload));
+    press("43");
+    expect(onAnswer).toHaveBeenCalledWith({ correct: true });
+  });
+
+  it("tags a known mistake", () => {
+    const { onAnswer } = renderPlugin(makeItem("number-input", payload));
+    press("33");
+    expect(onAnswer).toHaveBeenCalledWith({ correct: false, errorTag: "add.forgot-carry" });
+  });
+
+  it("reports an untagged mistake and clears the entry", () => {
+    const { onAnswer } = renderPlugin(makeItem("number-input", payload));
+    press("40");
+    expect(onAnswer).toHaveBeenCalledWith({ correct: false });
+    expect(screen.getByTestId("number-entry")).toHaveTextContent("");
+  });
+
+  it("accepts the physical keyboard", () => {
+    const { onAnswer } = renderPlugin(makeItem("number-input", payload));
+    fireEvent.keyDown(window, { key: "4" });
+    fireEvent.keyDown(window, { key: "3" });
+    fireEvent.keyDown(window, { key: "Enter" });
+    expect(onAnswer).toHaveBeenCalledWith({ correct: true });
+  });
+
+  it("shows the answer at hint level 3", () => {
+    renderPlugin(makeItem("number-input", payload), 3);
+    expect(screen.getByTestId("number-hint")).toHaveTextContent("43");
+  });
+});
+
+describe("drag-match", () => {
+  const payload = {
+    pairs: [
+      { left: { text: "apple" }, right: { asset: "apple" } },
+      { left: { text: "banana" }, right: { asset: "banana" } },
+    ],
+  };
+  const left = (name: string) => screen.getByRole("button", { name });
+  const right = (label: string) => screen.getByRole("button", { name: new RegExp(label) });
+
+  it("reports correct once every pair is matched", () => {
+    const { onAnswer } = renderPlugin(makeItem("drag-match", payload));
+    fireEvent.click(left("apple"));
+    fireEvent.click(right("quả táo"));
+    expect(onAnswer).not.toHaveBeenCalled();
+    fireEvent.click(left("banana"));
+    fireEvent.click(right("quả chuối"));
+    expect(onAnswer).toHaveBeenCalledWith({ correct: true });
+  });
+
+  it("reports a wrong pairing", () => {
+    const { onAnswer } = renderPlugin(makeItem("drag-match", payload));
+    fireEvent.click(left("apple"));
+    fireEvent.click(right("quả chuối"));
+    expect(onAnswer).toHaveBeenCalledWith({ correct: false, errorTag: "match.wrong" });
+  });
+
+  it("highlights a matching pair at hint level 3", () => {
+    renderPlugin(makeItem("drag-match", payload), 3);
+    expect(left("apple")).toHaveAttribute("data-hint", "true");
+    expect(right("quả táo")).toHaveAttribute("data-hint", "true");
+  });
+});
+
+describe("order-sequence", () => {
+  const payload = { tokens: ["I", "like", "apples"] };
+  const tapPool = (word: string) => fireEvent.click(screen.getByTestId("order-pool").querySelector(`[data-token="${word}"]`)!);
+
+  it("reports correct when tokens are placed in order", () => {
+    const { onAnswer } = renderPlugin(makeItem("order-sequence", payload));
+    ["I", "like", "apples"].forEach(tapPool);
+    expect(onAnswer).toHaveBeenCalledWith({ correct: true });
+  });
+
+  it("reports a wrong order and resets the placement", () => {
+    const { onAnswer } = renderPlugin(makeItem("order-sequence", payload));
+    ["like", "I", "apples"].forEach(tapPool);
+    expect(onAnswer).toHaveBeenCalledWith({ correct: false, errorTag: "order.wrong" });
+    expect(screen.getByTestId("order-answer").querySelectorAll("button")).toHaveLength(0);
+  });
+
+  it("lets a placed token be taken back", () => {
+    renderPlugin(makeItem("order-sequence", payload));
+    tapPool("like");
+    fireEvent.click(screen.getByTestId("order-answer").querySelector('[data-token="like"]')!);
+    expect(screen.getByTestId("order-answer").querySelectorAll("button")).toHaveLength(0);
+  });
+
+  it("highlights the next correct token at hint level 3", () => {
+    renderPlugin(makeItem("order-sequence", payload), 3);
+    expect(screen.getByTestId("order-pool").querySelector('[data-token="I"]')).toHaveAttribute("data-hint", "true");
+  });
+});
+
+describe("listen-choose", () => {
+  const payload = {
+    say: "banana",
+    lang: "en-US",
+    choices: [
+      { id: "a", asset: "apple" },
+      { id: "b", asset: "banana" },
+    ],
+    answerId: "b",
+  };
+
+  it("shows the word as text when speech is unavailable", () => {
+    renderPlugin(makeItem("listen-choose", payload));
+    expect(screen.getByTestId("listen-fallback")).toHaveTextContent("banana");
+  });
+
+  it("reports the chosen answer", () => {
+    const { onAnswer } = renderPlugin(makeItem("listen-choose", payload));
+    fireEvent.click(screen.getByRole("button", { name: /quả chuối/ }));
+    expect(onAnswer).toHaveBeenCalledWith({ correct: true });
+  });
+});
+
+describe("float-sink-lab", () => {
+  const payload = { object: { asset: "ship", name: "Con tàu" }, floats: true, misconceptionTag: "physics.heavy-always-sinks" };
+
+  it("reveals the result and then reports a correct prediction", () => {
+    vi.useFakeTimers();
+    const { onAnswer } = renderPlugin(makeItem("float-sink-lab", payload));
+    fireEvent.click(screen.getByRole("button", { name: /Nổi/ }));
+    expect(onAnswer).not.toHaveBeenCalled();
+    act(() => vi.advanceTimersByTime(REVEAL_MS));
+    expect(onAnswer).toHaveBeenCalledWith({ correct: true });
+    expect(screen.getByRole("status")).toHaveTextContent("Con tàu nổi!");
+  });
+
+  it("reports the misconception on a wrong prediction", () => {
+    vi.useFakeTimers();
+    const { onAnswer } = renderPlugin(makeItem("float-sink-lab", payload));
+    fireEvent.click(screen.getByRole("button", { name: /Chìm/ }));
+    act(() => vi.advanceTimersByTime(REVEAL_MS));
+    expect(onAnswer).toHaveBeenCalledWith({ correct: false, errorTag: "physics.heavy-always-sinks" });
+  });
+
+  it("highlights the right button at hint level 3", () => {
+    renderPlugin(makeItem("float-sink-lab", payload), 3);
+    expect(screen.getByRole("button", { name: /Nổi/ })).toHaveAttribute("data-hint", "true");
+  });
+});

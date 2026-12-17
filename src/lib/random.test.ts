@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mulberry32, pick, randInt, shuffle } from "./random";
+import { hashString, mulberry32, pick, randInt, shuffle } from "./random";
 
 describe("mulberry32", () => {
   it("is deterministic for the same seed", () => {
@@ -49,5 +49,12 @@ describe("shuffle", () => {
     const out = shuffle(mulberry32(5), input);
     expect(input).toEqual([1, 2, 3, 4, 5]);
     expect([...out].sort()).toEqual([1, 2, 3, 4, 5]);
+  });
+});
+
+describe("hashString", () => {
+  it("is stable and distinguishes strings", () => {
+    expect(hashString("abc")).toBe(hashString("abc"));
+    expect(hashString("abc")).not.toBe(hashString("abd"));
   });
 });
