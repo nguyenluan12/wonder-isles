@@ -1,4 +1,5 @@
 import { ART } from "../../assets/art.generated";
+import { CUSTOM_ART } from "../../assets/custom-art";
 import { assetDef } from "../../assets/theme";
 
 type Size = "sm" | "md" | "lg" | "xl" | "xxl";
@@ -9,7 +10,7 @@ type Size = "sm" | "md" | "lg" | "xl" | "xxl";
  */
 export function Asset({ k, size = "md", className = "", decorative = false }: { k: string; size?: Size; className?: string; decorative?: boolean }) {
   const def = assetDef(k);
-  const svg = ART[k];
+  const svg = CUSTOM_ART[k] ?? ART[k];
   const a11y = decorative ? { "aria-hidden": true as const } : { role: "img", "aria-label": def.label };
   const cls = `asset asset-${size} ${def.faded ? "asset-faded" : ""} ${className}`;
   return svg ? <span {...a11y} className={cls} dangerouslySetInnerHTML={{ __html: svg }} /> : <span {...a11y} className={cls}>{def.emoji}</span>;

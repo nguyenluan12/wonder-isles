@@ -31,6 +31,7 @@ import { Asset } from "../components/Asset";
 type Props = { subject: SubjectModule; region: Region; kind: SessionKind; nodeId: string | null; onExit(): void };
 
 const FEEDBACK_MS = 900;
+const SAD_MS = 900;
 const CHEERS = ["play.correct1", "play.correct2", "play.correct3"];
 const SFX_FOR: Record<SessionEvent, Sfx> = { correct: "correct", "boss-hit": "hit", wrong: "wrong", "boss-shield": "wrong" };
 
@@ -45,6 +46,7 @@ export function SessionPlayer({ subject, region, kind, nodeId, onExit }: Props) 
     createSession({ kind, skillIds: skillsForTier(subject, region, tier), skills: progress.skills }, source),
   );
   const [feedback, setFeedback] = useState<string | null>(null);
+  const [sadUntil, setSadUntil] = useState(0);
   const [summary, setSummary] = useState<SessionSummary | null>(null);
   const before = useRef({
     stage: companionStage(totalStars(progress.nodes)),
@@ -61,6 +63,11 @@ export function SessionPlayer({ subject, region, kind, nodeId, onExit }: Props) 
 
   useEffect(() => {
     if (session.lastEvent) playSfx(SFX_FOR[session.lastEvent]);
+    if (session.lastEvent === "wrong" || session.lastEvent === "boss-shield") {
+      setSadUntil(Date.now() + SAD_MS);
+      const id = setTimeout(() => setSadUntil(0), SAD_MS);
+      return () => clearTimeout(id);
+    }
   }, [session]);
 
   useEffect(() => {
@@ -163,7 +170,11 @@ export function SessionPlayer({ subject, region, kind, nodeId, onExit }: Props) 
       </div>
 
       <div className="play-companion">
-        <Companion {...companionOf(profile, progress)} message={hintText ?? feedback} />
+        <Companion
+          {...companionOf(profile, progress)}
+          message={hintText ?? feedback}
+          mood={feedback ? "cheer" : sadUntil ? "sad" : hintText ? "think" : "idle"}
+        />
       </div>
     </main>
   );

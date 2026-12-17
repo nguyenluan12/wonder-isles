@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
 import { useGame } from "../../state/GameProvider";
-import { companionEmoji } from "../components/Companion";
+import { CompanionArt } from "../components/CompanionArt";
 import { Asset } from "../components/Asset";
 
 export function ProfilesScreen() {
@@ -23,7 +23,9 @@ export function ProfilesScreen() {
       <div className="profile-grid">
         {profiles.map((p) => (
           <button type="button" key={p.id} className="profile-card" onClick={() => open(p.id)}>
-            <span className="profile-avatar">{companionEmoji(p.companionSpecies, 1)}</span>
+            <span className="profile-avatar">
+              <CompanionArt species={p.companionSpecies} stage={1} />
+            </span>
             <span className="profile-name">{p.name}</span>
           </button>
         ))}

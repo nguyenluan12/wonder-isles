@@ -6,6 +6,7 @@ import { useGame } from "./state/GameProvider";
 import { Asset } from "./shell/components/Asset";
 
 // Màn hồ sơ tải ngay; các màn khác tải khi cần để mở app nhanh hơn.
+const DevGallery = lazy(() => import("./shell/screens/DevGallery").then((m) => ({ default: m.DevGallery })));
 const BadgesScreen = lazy(() => import("./shell/screens/BadgesScreen").then((m) => ({ default: m.BadgesScreen })));
 const CreateProfileScreen = lazy(() =>
   import("./shell/screens/CreateProfileScreen").then((m) => ({ default: m.CreateProfileScreen })),
@@ -61,7 +62,8 @@ export function App() {
             <Route path="/home" element={<HomeScreen />} />
           <Route path="/badges" element={<BadgesScreen />} />
           </Route>
-          <Route path="*" element={<Navigate to="/" replace />} />
+          {import.meta.env.DEV && <Route path="/dev/gallery" element={<DevGallery />} />}
+        <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>
     </HashRouter>

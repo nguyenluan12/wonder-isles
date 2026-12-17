@@ -1,0 +1,40 @@
+import { THEME } from "../../assets/theme";
+import { Asset } from "../components/Asset";
+import { Companion, type Mood } from "../components/Companion";
+
+const MOODS: Mood[] = ["idle", "cheer", "sad", "think", "talk", "sleep"];
+
+/** Chỉ có khi `npm run dev` (route `#/dev/gallery`): xem nhanh mọi nhân vật, biểu cảm và hình. */
+export function DevGallery() {
+  return (
+    <main className="screen dev-gallery">
+      <h1>Thư viện đồ họa (dev)</h1>
+      {(["rong-lua", "cu-meo", "rua-bien"] as const).map((species) => (
+        <section key={species}>
+          <h2>{species}</h2>
+          <div className="dev-row">
+            {([1, 2, 3] as const).map((stage) => (
+              <Companion key={stage} species={species} stage={stage} size="lg" accessoryAsset={stage === 3 ? "acc-crown" : null} />
+            ))}
+          </div>
+          <div className="dev-row">
+            {MOODS.map((mood) => (
+              <figure key={mood}>
+                <Companion species={species} stage={2} mood={mood} />
+                <figcaption>{mood}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      ))}
+      <h2>Hình ({Object.keys(THEME).length})</h2>
+      <div className="dev-row">
+        {Object.keys(THEME).map((k) => (
+          <figure key={k} title={k}>
+            <Asset k={k} size="lg" />
+          </figure>
+        ))}
+      </div>
+    </main>
+  );
+}

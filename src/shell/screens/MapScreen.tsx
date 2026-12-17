@@ -1,3 +1,4 @@
+import { motion } from "motion/react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
@@ -6,6 +7,8 @@ import { isMuted, setMuted } from "../../platform/sfx";
 import { useGame } from "../../state/GameProvider";
 import { isSleeping } from "../../state/gameStore";
 import { Asset } from "../components/Asset";
+import { IslandArt } from "../components/IslandArt";
+import { SeaBackground } from "../components/SeaBackground";
 import { Companion } from "../components/Companion";
 import { Counter, TopBar } from "../components/TopBar";
 import { suggestNext } from "../suggest";
@@ -66,30 +69,32 @@ export function MapScreen() {
       </TopBar>
 
       <div className="map">
-        <span className="decor" aria-hidden style={{ left: "12%", top: "8%" }}><Asset k="ui-cloud" size="lg" decorative /></span>
-        <span className="decor" aria-hidden style={{ left: "78%", top: "62%" }}><Asset k="ui-cloud" size="lg" decorative /></span>
-        <span className="decor decor-wave" aria-hidden style={{ left: "30%", top: "30%" }}><Asset k="water" size="lg" decorative /></span>
-        <span className="decor decor-wave" aria-hidden style={{ left: "82%", top: "88%" }}><Asset k="water" size="lg" decorative /></span>
-        <span className="decor decor-boat" aria-hidden style={{ left: "40%", top: "50%" }}><Asset k="boat" size="lg" decorative /></span>
-        <span className="decor" aria-hidden style={{ left: "10%", top: "88%" }}><Asset k="ui-dolphin" size="lg" decorative /></span>
-        {getSubjects().map((subject) => {
+        <SeaBackground />
+        {getSubjects().map((subject, index) => {
           const regions = regionsForTier(subject, profile.tier);
           if (regions.length === 0) return null;
           const statuses = regions.map((r) => regionStatus(r, progress));
           const status = { conquered: statuses.every((x) => x.conquered), foggy: statuses.some((x) => x.foggy) };
           return (
-            <button
+            <motion.button
               type="button"
               key={subject.id}
-              className={`island ${status.foggy ? "island-foggy" : ""}`}
-              style={{ left: `${subject.island.mapPosition.x}%`, top: `${subject.island.mapPosition.y}%`, background: subject.island.color }}
+              className="island"
+              style={{ left: `${subject.island.mapPosition.x}%`, top: `${subject.island.mapPosition.y}%` }}
+              initial={{ scale: 0.6, opacity: 0, y: 20 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              transition={{ type: "spring", stiffness: 180, damping: 14, delay: 0.08 * index }}
+              whileHover={{ y: -6 }}
+              whileTap={{ scale: 0.94 }}
               onClick={() => navigate(islandPath(subject, profile.tier))}
             >
-              <Asset k={subject.island.icon} size="xl" />
-              <span className="island-name">{subject.island.name}</span>
-              {status.conquered && !status.foggy && <span className="island-badge" title={t("map.lit")}><Asset k="lighthouse" size="lg" decorative /></span>}
-              {status.foggy && <span className="island-badge" title={t("map.foggy")}><Asset k="fog" size="lg" decorative /></span>}
-            </button>
+              <IslandArt color={subject.island.color} icon={subject.island.icon} conquered={status.conquered} foggy={status.foggy} />
+              <span className="island-name">
+                {status.foggy ? <Asset k="fog" size="sm" decorative /> : status.conquered ? <Asset k="lighthouse" size="sm" decorative /> : null}
+                {subject.island.name}
+                {(status.foggy || status.conquered) && <span className="sr-only">{status.foggy ? t("map.foggy") : t("map.lit")}</span>}
+              </span>
+            </motion.button>
           );
         })}
       </div>

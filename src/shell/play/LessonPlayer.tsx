@@ -117,7 +117,7 @@ export function LessonPlayer({ subject, region, nodeId, onExit }: Props) {
       </header>
 
       <div className="play-body">
-        {step.type === "say" && <Companion {...companion} size="lg" message={step.lang === "en-US" ? null : step.text} />}
+        {step.type === "say" && <Companion {...companion} size="lg" mood="talk" message={step.lang === "en-US" ? null : step.text} />}
 
         {step.type === "say" && step.lang === "en-US" && (
           <div className="lesson-word">
@@ -147,7 +147,7 @@ export function LessonPlayer({ subject, region, nodeId, onExit }: Props) {
 
       {step.type !== "say" && (
         <div className="play-companion">
-          <Companion {...companion} message={message} />
+          <Companion {...companion} message={message} mood={celebrating ? "cheer" : hintText ? "think" : "idle"} />
         </div>
       )}
 

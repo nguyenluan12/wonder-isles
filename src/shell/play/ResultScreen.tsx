@@ -50,10 +50,10 @@ export function ResultScreen({ title, stars, lines, evolved = false, onContinue 
           <span className="evolution-sparkles" aria-hidden>
             <Asset k="ui-sparkles" size="lg" decorative /><Asset k="sky-star" size="lg" decorative /><Asset k="ui-sparkles" size="lg" decorative />
           </span>
-          <Companion {...companionOf(profile, progress)} size="lg" />
+          <Companion {...companionOf(profile, progress)} size="lg" mood="cheer" />
         </motion.div>
       ) : (
-        <Companion {...companionOf(profile, progress)} size="lg" />
+        <Companion {...companionOf(profile, progress)} size="lg" mood={stars === 1 ? "idle" : "cheer"} />
       )}
       <button type="button" className="btn btn-primary" onClick={onContinue}>
         {t("common.continue")} ▶

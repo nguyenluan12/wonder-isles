@@ -35,10 +35,27 @@ describe("VisualRow", () => {
 });
 
 describe("Companion", () => {
-  it("shows the stage form, accessory and message", () => {
-    render(<Companion species="rong-lua" stage={3} accessoryAsset="acc-crown" message="Giỏi lắm!" />);
-    expect(screen.getByRole("img", { name: "Rồng Lửa" })).toHaveTextContent("🐉");
-    expect(screen.getByText("👑")).toBeInTheDocument();
+  it("draws the species at its stage with the accessory and message", () => {
+    const { container } = render(<Companion species="rong-lua" stage={3} accessoryAsset="acc-crown" message="Giỏi lắm!" />);
+    expect(screen.getByRole("img", { name: "Rồng Lửa" })).toHaveAttribute("data-stage", "3");
+    expect(container.querySelector('svg[data-species="rong-lua"][data-stage="3"]')).not.toBeNull();
+    expect(container.querySelector('[data-accessory="acc-crown"]')).toHaveClass("acc-head");
     expect(screen.getByRole("status")).toHaveTextContent("Giỏi lắm!");
+  });
+
+  it("puts sunglasses on the eyes and sleeps when asked", () => {
+    const { container } = render(<Companion species="cu-meo" stage={1} accessoryAsset="acc-sunglasses" sleeping />);
+    expect(container.querySelector('[data-accessory="acc-sunglasses"]')).toHaveClass("acc-eyes");
+    expect(container.querySelector("svg")).toHaveAttribute("data-mood", "sleep");
+  });
+
+  it.each(["idle", "cheer", "sad", "think", "talk"] as const)("renders the %s mood for every species", (mood) => {
+    for (const species of ["rong-lua", "cu-meo", "rua-bien"] as const) {
+      for (const stage of [1, 2, 3] as const) {
+        const { container, unmount } = render(<Companion species={species} stage={stage} mood={mood} />);
+        expect(container.querySelector("svg")).toHaveAttribute("data-mood", mood);
+        unmount();
+      }
+    }
   });
 });

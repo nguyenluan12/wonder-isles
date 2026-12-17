@@ -1,7 +1,7 @@
 import react from "@vitejs/plugin-react";
 import type { Plugin } from "vite";
 import { defineConfig } from "vitest/config";
-import { buildServiceWorker, cacheVersion } from "./src/pwa/swSource";
+import { buildServiceWorker, cacheVersion } from "./src/pwa/swSource.ts";
 
 /** Sinh sw.js với danh sách file của bản build để chơi offline. */
 function serviceWorker(): Plugin {
