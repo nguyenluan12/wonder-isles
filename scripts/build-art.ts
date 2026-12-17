@@ -38,8 +38,19 @@ for (const [key, def] of Object.entries(THEME)) {
   else missing.push(`${key} (${def.emoji})`);
 }
 
+// Nhiều khóa dùng chung một emoji → mỗi SVG chỉ ghi một lần (gzip không nén được bản lặp cách xa nhau quá 32 KB).
+const svgs: string[] = [];
+const index = new Map<string, number>();
+const keys: Record<string, number> = {};
+for (const [key, svg] of Object.entries(out)) {
+  if (!index.has(svg)) index.set(svg, svgs.push(svg) - 1);
+  keys[key] = index.get(svg)!;
+}
 writeFileSync(
   new URL("../src/assets/art.generated.ts", import.meta.url),
-  `// Sinh bởi scripts/build-art.ts — đừng sửa tay. Hình: Fluent Emoji Flat (MIT) © Microsoft.\nexport const ART: Record<string, string> = ${JSON.stringify(out, null, 0).replace(/","/g, '",\n  "')};\n`,
+  `// Sinh bởi scripts/build-art.ts — đừng sửa tay. Hình: Fluent Emoji Flat (MIT) © Microsoft.\n` +
+    `const SVG: string[] = [\n  ${svgs.map((v) => JSON.stringify(v)).join(",\n  ")},\n];\n` +
+    `const KEY: Record<string, number> = ${JSON.stringify(keys)};\n` +
+    `export const ART: Record<string, string> = Object.fromEntries(Object.entries(KEY).map(([k, i]) => [k, SVG[i]]));\n`,
 );
 console.log(`art: ${Object.keys(out).length} SVG, missing ${missing.length}: ${missing.join(", ")}`);

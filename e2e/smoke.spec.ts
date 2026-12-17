@@ -1,5 +1,34 @@
 import { expect, test, type Page } from "@playwright/test";
 
+/**
+ * Giọng đọc giả: E2E không phụ thuộc giọng hệ thống. Trên macOS, Chromium headless có thể treo
+ * khoảng 15 giây ở speechSynthesis.cancel() khi đang đọc bằng giọng hệ thống, làm mỗi lần đổi câu bị chậm.
+ */
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    const fake = {
+      speaking: false,
+      pending: false,
+      paused: false,
+      onvoiceschanged: null,
+      getVoices: () => [],
+      speak(u: SpeechSynthesisUtterance) {
+        setTimeout(() => {
+          u.onstart?.(new Event("start") as SpeechSynthesisEvent);
+          setTimeout(() => u.onend?.(new Event("end") as SpeechSynthesisEvent), 50);
+        }, 0);
+      },
+      cancel() {},
+      pause() {},
+      resume() {},
+      addEventListener() {},
+      removeEventListener() {},
+      dispatchEvent: () => true,
+    };
+    Object.defineProperty(window, "speechSynthesis", { value: fake, configurable: true });
+  });
+});
+
 /** Chạm lựa chọn còn bật đầu tiên cho đến khi `done` xuất hiện (lựa chọn sai sẽ bị khóa). */
 async function answerUntil(page: Page, done: () => Promise<boolean>, maxTaps = 80) {
   for (let i = 0; i < maxTaps; i++) {

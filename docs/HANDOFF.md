@@ -117,12 +117,14 @@ Toán: Rừng Cộng Trừ, Bãi Hình Khối (Mầm/Chồi), Núi Nhân Chia (C
    - `english/items.json`: 226 KB thô / 18 KB gzip.
    - `physics/items.json`: 274 KB thô / 20 KB gzip.
 
-   Hướng làm: tách art thành chunk riêng (nạp bằng `await import` trước khi render trong `main.tsx`, hoặc tách theo nhóm khóa `hi-*` cho màn nhà); nạp ngân hàng câu theo môn khi vào đảo (`registry` cần API bất đồng bộ).
+   ĐÃ làm: `build-art.ts` ghi mỗi SVG một lần (bảng `SVG` + `KEY`), phần art gzip 121 → 96 KB. zod cần ở runtime (plugin kiểm payload) nên giữ.
+   Hướng làm tiếp: tách art thành chunk riêng (nạp bằng `await import` trước khi render trong `main.tsx`, hoặc tách theo nhóm khóa `hi-*` cho màn nhà); nạp ngân hàng câu theo môn khi vào đảo (`registry` cần API bất đồng bộ).
 2. **Ao cá & bến thuyền (spec 3.3).** Khu này mở khi chinh phục vùng đầu Đảo Năng Lượng. Cần thêm điều kiện mở theo vùng cho `RoomDef` (hiện chỉ theo `level`), và sửa các chỗ gọi `room.level <= level` / `unlockedRooms`.
 3. **Ảnh SVG riêng** cho Hộ Vệ và đồ nội thất. Mẫu vẽ tay nằm trong `custom-art.ts` (tủ quần áo, xích đu, bập bênh).
 4. **Giai đoạn 4 bạn bè:** theo `docs/next/ban-be.md`, cần tài khoản Supabase thử.
 
 ## Ghi chú kỹ thuật dễ vấp
+- **E2E dùng giọng đọc giả** (`test.beforeEach` + `addInitScript` trong `e2e/smoke.spec.ts`). Trên macOS, Chromium headless có thể treo khoảng 15 giây ở `speechSynthesis.cancel()` khi đang đọc bằng giọng hệ thống, làm test hết giờ. Nên thử trên iPad/Safari thật xem việc đổi câu nhanh có bị khựng không.
 - Màn hình (trừ ProfilesScreen) được lazy-load → trong test dùng `findBy…` cho phần tử đầu tiên của màn mới.
 - Sửa file bằng script thay chuỗi: kiểm tra `assert old in s` — prettier hay ngắt dòng làm chuỗi cũ không còn khớp (đã từng gây lỗi lặng lẽ).
 - **Dùng `npm run verify > log 2>&1 && git commit …`**. Không dùng `;`, vì `;` vẫn commit khi verify đỏ (đã xảy ra ở aca2734; sửa ở commit sau).
