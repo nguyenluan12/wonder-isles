@@ -122,6 +122,11 @@ Toán: Rừng Cộng Trừ, Bãi Hình Khối (Mầm/Chồi), Núi Nhân Chia (C
    - Đã bù: `en.numbers` mam lên 15 câu (số 1–10), `phys.materials` tan lên 10, `phys.density` tan lên 14. `en.vocab` tan lên 22 (đã sửa lỗi "a grapes"/"a orange"). Cách làm nhanh: viết script Python tạm ở scratchpad nối thêm vào `items.json` (đừng định dạng lại câu cũ), id mới không trùng, rồi chạy `npm run validate:content`.
 3. **Mốc C:** đóng gói Capacitor (`docs/next/capacitor.md`); giáo viên/lớp học (phác thảo ở cuối `docs/next/supabase-sync.md`).
 
+## Nội dung bổ sung gần nhất (2026-12-18)
+- `phys.materials` dải choi: thêm `ph.choi.101-108` (đồng xu, đinh, gương, ô kính, núi, nĩa, cùng 2 câu ghép).
+- `en.numbers` dải choi: thêm `en.choi.101-106` (nghe số, phân biệt số "teen" như 13/3, 17/7, 18/8).
+- Kỹ năng còn mỏng (theo kỹ năng × dải): `phys.materials` tan (10), `en.numbers` mam (15), `phys.density` tan (14), `en.sentences` tan (18). Đếm bằng cách gom `items.json` theo `(skillId, tier)`.
+
 ## Việc kế tiếp đề xuất (đo ngày 2026-12-18)
 1. **Giảm gói chính.** Ban đầu `dist/assets/index-*.js` nặng 1,4 MB (394 KB gzip), sau khi bỏ trùng SVG còn 367 KB. Các phần lớn:
    - `art.generated.ts`: 373 KB thô / 121 KB gzip.
