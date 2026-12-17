@@ -30,6 +30,9 @@ export function KnowledgeTree() {
   const r = CANOPY[stage - 1];
   const cy = GROUND - TRUNK[stage - 1] - r * 0.6;
   const fruitSpots = [3, 7, 10].map((i) => onCanopy(i, r, cy));
+  // Khung nhìn ôm sát ngọn cây (cây nhỏ không để trống phía trên).
+  const top = Math.max(0, Math.floor(stage === 1 ? GROUND - 80 : cy - r - 14));
+  const height = 220 - top;
 
   return (
     <section className="tree-card" aria-label={t("home.treeTitle")}>
@@ -37,7 +40,7 @@ export function KnowledgeTree() {
         <Asset k="deco-tree" size="sm" decorative /> {t("home.treeTitle")}
       </h2>
       <div className="tree-stage" data-stage={stage}>
-        <svg viewBox="0 0 200 220" role="img" aria-label={t("home.treeLabel", { blooms, fruits: fruits.length })}>
+        <svg viewBox={`0 ${top} 200 ${height}`} role="img" aria-label={t("home.treeLabel", { blooms, fruits: fruits.length })}>
           <defs>
             <radialGradient id="kt-leaf" cx="40%" cy="35%" r="70%">
               <stop offset="0" stopColor="#86efac" />
@@ -82,7 +85,7 @@ export function KnowledgeTree() {
                 key={id}
                 type="button"
                 className="kt-fruit"
-                style={{ left: `${(fruitSpots[i].x / 200) * 100}%`, top: `${(fruitSpots[i].y / 220) * 100}%` }}
+                style={{ left: `${(fruitSpots[i].x / 200) * 100}%`, top: `${((fruitSpots[i].y - top) / height) * 100}%` }}
                 aria-label={t("home.pickFruit", { count: FRUIT_SHELLS })}
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
