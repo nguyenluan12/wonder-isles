@@ -18,7 +18,7 @@ export function ShopScreen() {
         <Counter icon="shell" value={profile.shells} label={t("common.shells")} />
       </TopBar>
       <div className="screen-center">
-        <Companion {...companionOf(profile, progress)} size="lg" />
+        <Companion key={profile.equippedAccessory ?? "none"} {...companionOf(profile, progress)} size="lg" mood={profile.equippedAccessory ? "cheer" : "idle"} />
       </div>
       <div className="shop-grid">
         {ACCESSORIES.map((a) => {

@@ -394,3 +394,24 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 4px s
 .screen.sea > *:not(.sea-bg) { position: relative; z-index: 1; }
 .game-title { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 14px; }
 .title-word { display: inline-block; }
+
+/* Huy hiệu đã đạt: vệt sáng lướt qua */
+.badge-earned { position: relative; overflow: hidden; }
+.badge-earned::after { content: ""; position: absolute; inset: -50%; background: linear-gradient(115deg, transparent 40%, #ffffffb0 50%, transparent 60%); animation: badge-shine 3.5s ease-in-out infinite; }
+@keyframes badge-shine { 0% { transform: translateX(-60%); } 60%, 100% { transform: translateX(60%); } }
+
+/* Khu nhà: sân cỏ có hàng rào gỗ */
+.yard {
+  position: relative;
+  padding-top: 46px;
+  background:
+    repeating-linear-gradient(90deg, #d6a16a 0 10px, #b7834f 10px 12px, transparent 12px 34px) top / 100% 34px no-repeat,
+    linear-gradient(#b7834f, #b7834f) 0 8px / 100% 5px no-repeat,
+    linear-gradient(#b7834f, #b7834f) 0 22px / 100% 5px no-repeat,
+    radial-gradient(circle at 20% 70%, #bbf7d0 0 6px, transparent 7px) 0 0 / 60px 60px,
+    linear-gradient(#86efac, #4ade80);
+  box-shadow: inset 0 -10px 0 #22c55e33, 0 8px 0 #16a34a33;
+}
+.yard-slot { background: #dcfce7cc; transition: transform 0.15s, background 0.15s; }
+.yard-slot:hover { transform: translateY(-3px); background: #f0fdf4; }
+.yard-slot .asset { filter: drop-shadow(0 4px 0 rgb(0 0 0 / 0.12)); }

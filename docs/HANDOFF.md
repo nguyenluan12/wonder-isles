@@ -14,6 +14,7 @@ Chủ dự án cho Claude tự quyết git. Quy ước: `master` là nhánh chí
 - Màn vùng: lối đi uốn lượn SVG (`RegionScreen`, `nodePoint`), nút tròn "hòn đá", nút hiện tại phát vầng sáng + thú đứng cạnh.
 - Đáp án: đúng → xanh + dấu tick bật ra; sai → rung + chớp đỏ (`minigames/shared/ChoiceGrid.tsx`).
 - Nền màn chơi theo đảo: `PlayBackdrop.tsx` (ký hiệu môn học trôi, màu theo `--island`). Màn chào: tiêu đề nảy từng chữ + `SeaBackground`.
+- Màn chờ khi tải (CSS trong `index.html`), huy hiệu có vệt sáng, thú vui mừng khi đeo phụ kiện, khu nhà là sân cỏ có hàng rào (CSS `.yard`).
 - **Lưu ý test E2E:** đừng dùng animation `transform` lặp vô hạn trên phần tử cần bấm — Playwright chờ phần tử "đứng yên" mãi. Dùng `box-shadow`/màu cho hiệu ứng lặp.
 - Xem nhanh: `npm run dev` → `#/dev/gallery` (chỉ có ở dev).
 - Mọi hoạt ảnh tôn trọng `prefers-reduced-motion` (`useReducedMotion` / media query).
@@ -47,10 +48,15 @@ Chủ dự án cho Claude tự quyết git. Quy ước: `master` là nhánh chí
 ## Nội dung hiện có
 Toán: Rừng Cộng Trừ, Bãi Hình Khối (Mầm/Chồi), Núi Nhân Chia (Chồi/Tán), tất cả do bộ sinh câu hỏi tạo. Anh: Chợ Cảng (`en.*`), Vườn Thú (`en2.*`), Nhà Của Em (`en3.*`). Lý: Hồ Chìm Nổi (`ph.*`), Thung Lũng Nam Châm (`ph2.*`), Xưởng Ánh Sáng (`ph3.*`). Cộng thêm Đảo Của Em tự soạn. Mỗi vùng Anh/Lý có khoảng 14–20 câu mỗi dải.
 
-## Việc tiếp theo không cần máy chủ (theo thứ tự)
-1. Tăng ngân hàng câu Anh/Lý lên ~30 câu/dải/vùng để ít lặp (sửa trực tiếp `subjects/*/items.json`, rồi `npm run validate:content`). **Đã đạt ~30:** Chợ Cảng (thêm id `en4.*`), Hồ Chìm Nổi (thêm `ph4.*`). Còn: Vườn Thú, Nhà Của Em, Thung Lũng Nam Châm, Xưởng Ánh Sáng.
-2. Màn tổng kết tiến độ cho trẻ: đã chinh phục bao nhiêu vùng, xem trên bản đồ.
-3. Thay emoji bằng đồ họa thật: chỉ cần sửa `assets/theme.ts` (cho phép trả về URL ảnh và cập nhật component `Asset`).
+## Việc tiếp theo (theo thứ tự)
+1. **Chạy test tích hợp Supabase** khi chủ dự án đã tạo tài khoản phụ huynh thử (hướng dẫn ở `docs/next/supabase-sync.md`). Nếu đăng ký báo lỗi email/redirect thì nhắc chủ dự án chỉnh Site URL.
+2. **Đồ họa còn lại:**
+   - Tiệm phụ kiện: đặt món đồ trên bệ, có hiệu ứng "thử đồ".
+   - Màn kết quả: mỗi sao bật ra kèm một tiếng "ting".
+   - Hiệu ứng vỏ sò bay về bộ đếm.
+   - Nhạc nền nhẹ tự sinh bằng WebAudio (mặc định tắt).
+3. **Nội dung:** đưa Vườn Thú, Nhà Của Em, Thung Lũng Nam Châm, Xưởng Ánh Sáng lên ~30 câu mỗi dải (Chợ Cảng và Hồ Chìm Nổi đã đạt).
+4. **Mốc C:** đóng gói Capacitor (`docs/next/capacitor.md`); giáo viên/lớp học (phác thảo ở cuối `docs/next/supabase-sync.md`).
 
 ## Ghi chú kỹ thuật dễ vấp
 - Màn hình (trừ ProfilesScreen) được lazy-load → trong test dùng `findBy…` cho phần tử đầu tiên của màn mới.

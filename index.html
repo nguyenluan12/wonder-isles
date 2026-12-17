@@ -12,6 +12,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet" />
     <title>Quần Đảo Tri Thức</title>
+    <style>
+      /* Màn chờ trước khi app tải xong (biến mất khi React vẽ vào #root). */
+      body { margin: 0; background: #7dd3fc; }
+      #root:empty { min-height: 100dvh; display: grid; place-items: center; background: radial-gradient(circle at 30% 20%, #bae6fd, #7dd3fc 45%, #38bdf8); }
+      #root:empty::before { content: ""; width: 72px; height: 72px; border-radius: 50%; border: 8px solid #ffffff80; border-top-color: #fff; animation: qdtt-spin 0.9s linear infinite; }
+      @keyframes qdtt-spin { to { transform: rotate(360deg); } }
+    </style>
   </head>
   <body>
     <div id="root"></div>
