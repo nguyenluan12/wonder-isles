@@ -92,6 +92,11 @@ h1, h2, h3 { margin: 0.3em 0; line-height: 1.2; }
 .island-name { font-weight: 800; font-size: 1.05rem; text-shadow: 0 2px 0 #0004; }
 .island-badge { position: absolute; top: -10px; right: -6px; font-size: 2rem; }
 .island-foggy { filter: grayscale(0.7) brightness(0.9); }
+.decor { position: absolute; font-size: 2.6rem; opacity: 0.75; pointer-events: none; }
+.decor-wave { animation: bob 3s ease-in-out infinite; }
+.decor-boat { animation: drift 14s ease-in-out infinite alternate; }
+@keyframes bob { 50% { transform: translateY(-8px); } }
+@keyframes drift { to { transform: translateX(120px) rotate(4deg); } }
 .map-companion { position: sticky; bottom: 0; padding: 8px 0 16px; }
 
 /* ---------- Vùng ---------- */
@@ -121,7 +126,10 @@ h1, h2, h3 { margin: 0.3em 0; line-height: 1.2; }
 .prompt p { margin: 0; font-size: 1.4rem; font-weight: 700; }
 .prompt .prompt-big { font-size: 1.7rem; }
 .speak-btn { width: 52px; height: 52px; flex: none; border: none; border-radius: 50%; background: var(--card); font-size: 1.5rem; box-shadow: 0 4px 0 #0002; }
+.play-body { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; width: 100%; }
 .play-companion { margin-top: auto; }
+.lesson-show .visual-group { max-width: 360px; }
+.lesson-show .asset-md { font-size: 3.6rem; }
 .lesson-show { display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .caption { font-size: 1.5rem; font-weight: 800; margin: 0; text-align: center; }
 .lesson-word { display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 2.4rem; font-weight: 800; color: var(--sea-deep); }
@@ -135,6 +143,7 @@ h1, h2, h3 { margin: 0.3em 0; line-height: 1.2; }
 .choice-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
 .choice, .card { min-width: 120px; min-height: 96px; padding: 10px 16px; border: 4px solid transparent; border-radius: var(--radius); background: var(--card); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; box-shadow: 0 6px 0 #0002; }
 .choice:active:not(:disabled), .card:active:not(:disabled) { transform: translateY(3px); }
+.choice:disabled, .card:disabled { opacity: 0.4; }
 .choice-wrong { opacity: 0.35; text-decoration: line-through; }
 .card-assets { display: flex; flex-wrap: wrap; justify-content: center; max-width: 150px; gap: 2px; }
 .card-text { font-size: 1.5rem; font-weight: 800; }

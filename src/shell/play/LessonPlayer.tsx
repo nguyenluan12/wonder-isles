@@ -51,14 +51,27 @@ export function LessonPlayer({ subject, region, nodeId, onExit }: Props) {
   }, [celebrating]);
 
   const spoken =
-    step?.type === "say" ? step.text : step?.type === "show" ? step.caption : step?.type === "try" && profile.tier === "mam" && step.item.minigame !== "listen-choose" ? step.item.prompt : null;
+    step?.type === "say"
+      ? step.text
+      : step?.type === "show"
+        ? step.caption
+        : step?.type === "try" && profile.tier === "mam" && step.item.minigame !== "listen-choose"
+          ? step.item.prompt
+          : null;
   const spokenLang = step?.type === "say" && step.lang ? step.lang : "vi-VN";
   useAutoSpeak(spoken, spokenLang, index);
   const hintText = step?.type === "try" && hint > 0 ? step.item.hints[hint - 1] : null;
   useAutoSpeak(hintText, "vi-VN", `${index}-${hint}`);
 
   if (done) {
-    return <ResultScreen title={t("result.lesson")} stars={null} lines={[t("result.shellsEarned", { count: SHELLS_PER_NODE })]} onContinue={onExit} />;
+    return (
+      <ResultScreen
+        title={t("result.lesson")}
+        stars={null}
+        lines={[t("result.shellsEarned", { count: SHELLS_PER_NODE })]}
+        onContinue={onExit}
+      />
+    );
   }
 
   const companion = companionOf(profile, progress);
@@ -79,7 +92,7 @@ export function LessonPlayer({ subject, region, nodeId, onExit }: Props) {
   };
 
   const plugin = step.type === "try" ? getPlugin(step.item.minigame) : null;
-  const message = step.type === "say" ? step.text : celebrating ? t("play.correct2") : hintText;
+  const message = celebrating ? t("play.correct2") : hintText;
 
   return (
     <main className="screen play-screen lesson">
@@ -94,34 +107,40 @@ export function LessonPlayer({ subject, region, nodeId, onExit }: Props) {
         </div>
       </header>
 
-      {step.type === "say" && step.lang === "en-US" && (
-        <div className="lesson-word">
-          {step.text} <SpeakButton text={step.text} lang="en-US" />
-        </div>
-      )}
+      <div className="play-body">
+        {step.type === "say" && <Companion {...companion} size="lg" message={step.lang === "en-US" ? null : step.text} />}
 
-      {step.type === "show" && (
-        <div className="lesson-show">
-          <VisualRow visuals={step.visuals} />
-          {step.caption && <p className="caption">{step.caption}</p>}
-        </div>
-      )}
-
-      {step.type === "try" && plugin && (
-        <>
-          <div className="prompt">
-            <p>{step.item.prompt}</p>
-            <SpeakButton text={step.item.prompt} lang={step.item.promptLang} />
+        {step.type === "say" && step.lang === "en-US" && (
+          <div className="lesson-word">
+            {step.text} <SpeakButton text={step.text} lang="en-US" />
           </div>
-          <PluginBoundary key={step.item.id} onError={next}>
-            <plugin.Component item={step.item} tier={profile.tier} hintLevel={hint} onAnswer={onAnswer} />
-          </PluginBoundary>
-        </>
-      )}
+        )}
 
-      <div className="play-companion">
-        <Companion {...companion} size={step.type === "say" ? "lg" : "md"} message={step.type === "say" && step.lang === "en-US" ? null : message} />
+        {step.type === "show" && (
+          <div className="lesson-show">
+            <VisualRow visuals={step.visuals} />
+            {step.caption && <p className="caption">{step.caption}</p>}
+          </div>
+        )}
+
+        {step.type === "try" && plugin && (
+          <>
+            <div className="prompt">
+              <p>{step.item.prompt}</p>
+              <SpeakButton text={step.item.prompt} lang={step.item.promptLang} />
+            </div>
+            <PluginBoundary key={step.item.id} onError={next}>
+              <plugin.Component item={step.item} tier={profile.tier} hintLevel={hint} onAnswer={onAnswer} />
+            </PluginBoundary>
+          </>
+        )}
       </div>
+
+      {step.type !== "say" && (
+        <div className="play-companion">
+          <Companion {...companion} message={message} />
+        </div>
+      )}
 
       {step.type !== "try" && (
         <button type="button" className="btn btn-primary btn-next" onClick={next}>

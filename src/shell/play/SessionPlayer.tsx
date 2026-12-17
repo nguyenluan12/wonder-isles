@@ -40,7 +40,10 @@ export function SessionPlayer({ subject, region, kind, nodeId, onExit }: Props) 
   );
   const [feedback, setFeedback] = useState<string | null>(null);
   const [summary, setSummary] = useState<SessionSummary | null>(null);
-  const before = useRef({ stage: companionStage(totalStars(progress.nodes)), conquered: progress.regions[region.id] !== undefined });
+  const before = useRef({
+    stage: companionStage(totalStars(progress.nodes)),
+    conquered: progress.regions[region.id] !== undefined,
+  });
   const finishing = useRef(false);
 
   const onAnswer = useCallback((r: AnswerResult) => setSession((s) => answer(s, r, source)), [source]);
@@ -109,24 +112,35 @@ export function SessionPlayer({ subject, region, kind, nodeId, onExit }: Props) 
         {kind !== "challenge" && (
           <div className="progress" aria-label={t("play.progress", { current: session.itemsUsed, total: length })}>
             {Array.from({ length }, (_, i) => (
-              <span key={i} className={`progress-dot ${i < session.itemsUsed - 1 ? "done" : i === session.itemsUsed - 1 ? "current" : ""}`} />
+              <span
+                key={i}
+                className={`progress-dot ${i < session.itemsUsed - 1 ? "done" : i === session.itemsUsed - 1 ? "current" : ""}`}
+              />
             ))}
           </div>
         )}
       </header>
 
-      {kind === "challenge" && (
-        <Guardian regionId={region.id} hp={session.bossHp ?? 0} maxHp={SESSION_RULES.bossHp} lastEvent={session.lastEvent} tick={session.firstTryTotal + session.itemsUsed} />
-      )}
+      <div className="play-body">
+        {kind === "challenge" && (
+          <Guardian
+            regionId={region.id}
+            hp={session.bossHp ?? 0}
+            maxHp={SESSION_RULES.bossHp}
+            lastEvent={session.lastEvent}
+            tick={session.firstTryTotal + session.itemsUsed}
+          />
+        )}
 
-      <div className="prompt">
-        <p className={tier === "mam" ? "prompt-big" : ""}>{item.prompt}</p>
-        <SpeakButton text={item.prompt} lang={item.promptLang} />
+        <div className="prompt">
+          <p className={tier === "mam" ? "prompt-big" : ""}>{item.prompt}</p>
+          <SpeakButton text={item.prompt} lang={item.promptLang} />
+        </div>
+
+        <PluginBoundary key={`${item.id}-${session.itemsUsed}`} onError={onPluginError}>
+          <plugin.Component item={item} tier={tier} hintLevel={session.hintLevel} onAnswer={onAnswer} />
+        </PluginBoundary>
       </div>
-
-      <PluginBoundary key={`${item.id}-${session.itemsUsed}`} onError={onPluginError}>
-        <plugin.Component item={item} tier={tier} hintLevel={session.hintLevel} onAnswer={onAnswer} />
-      </PluginBoundary>
 
       <div className="play-companion">
         <Companion {...companionOf(profile, progress)} message={hintText ?? feedback} />

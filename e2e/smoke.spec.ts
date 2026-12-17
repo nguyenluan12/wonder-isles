@@ -1,0 +1,46 @@
+import { expect, test, type Page } from "@playwright/test";
+
+/** Chạm lựa chọn còn bật đầu tiên cho đến khi `done` xuất hiện (lựa chọn sai sẽ bị khóa). */
+async function answerUntil(page: Page, done: () => Promise<boolean>, maxTaps = 80) {
+  for (let i = 0; i < maxTaps; i++) {
+    if (await done()) return;
+    const choice = page.locator("[data-choice]:not([disabled])").first();
+    if (await choice.isVisible().catch(() => false)) await choice.click({ timeout: 2000 }).catch(() => {});
+    await page.waitForTimeout(150);
+  }
+  throw new Error("Did not reach the expected screen");
+}
+
+test("a 4-year-old hatches a companion, finishes Khám phá and earns stars in practice", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /Thêm nhà thám hiểm/ }).click();
+  await page.getByRole("textbox", { name: "Nhập tên" }).fill("Bé Na");
+  await page.getByRole("button", { name: /Tiếp/ }).click();
+  await page.getByRole("button", { name: "4 tuổi" }).click();
+  await page.getByRole("button", { name: "Rồng Lửa" }).click();
+  await page.getByRole("button", { name: /Bắt đầu phiêu lưu/ }).click();
+
+  await page.getByRole("button", { name: /Đảo Số Học/ }).click();
+  await page.getByRole("button", { name: "Khám phá" }).click();
+
+  const next = page.getByRole("button", { name: /^Tiếp ▶/ });
+  await expect(next).toBeVisible();
+  while (await next.isVisible()) await next.click();
+  const lessonDone = page.getByRole("heading", { name: "Khám phá xong!" });
+  await answerUntil(page, () => lessonDone.isVisible());
+  await page.getByRole("button", { name: /Tiếp tục/ }).click();
+
+  await page.getByRole("button", { name: "Luyện tập 1" }).click();
+  const practiceDone = page.getByRole("heading", { name: "Hoàn thành!" });
+  await answerUntil(page, () => practiceDone.isVisible());
+  await page.getByRole("button", { name: /Tiếp tục/ }).click();
+
+  const stars = page.getByRole("button", { name: "Luyện tập 1" }).locator(".node-stars");
+  await expect(stars).toContainText("★");
+  await expect(page.getByRole("button", { name: "Luyện tập 2" })).toBeEnabled();
+
+  // Tiến trình còn sau khi tải lại trang (IndexedDB).
+  await page.reload();
+  await page.getByRole("button", { name: /Bé Na/ }).click();
+  await expect(page.getByLabel(/Vỏ sò: \d+/)).not.toHaveText("🐚 0");
+});

@@ -38,6 +38,12 @@ export function MapScreen() {
       </TopBar>
 
       <div className="map">
+        <span className="decor" aria-hidden style={{ left: "12%", top: "8%" }}>☁️</span>
+        <span className="decor" aria-hidden style={{ left: "78%", top: "62%" }}>☁️</span>
+        <span className="decor decor-wave" aria-hidden style={{ left: "30%", top: "30%" }}>🌊</span>
+        <span className="decor decor-wave" aria-hidden style={{ left: "82%", top: "88%" }}>🌊</span>
+        <span className="decor decor-boat" aria-hidden style={{ left: "40%", top: "50%" }}>⛵</span>
+        <span className="decor" aria-hidden style={{ left: "10%", top: "88%" }}>🐬</span>
         {SUBJECTS.map((subject) => {
           const region = subject.regions[0];
           const status = regionStatus(region, progress);
