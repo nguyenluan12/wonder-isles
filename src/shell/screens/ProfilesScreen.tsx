@@ -1,6 +1,8 @@
+import { motion } from "motion/react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
 import { useGame } from "../../state/GameProvider";
+import { SeaBackground } from "../components/SeaBackground";
 import { CompanionArt } from "../components/CompanionArt";
 import { Asset } from "../components/Asset";
 
@@ -17,17 +19,43 @@ export function ProfilesScreen() {
 
   return (
     <main className="screen screen-center sea">
-      <h1 className="game-title"><Asset k="ui-island" size="xl" decorative /> {t("app.title")}</h1>
+      <SeaBackground />
+      <h1 className="game-title" aria-label={t("app.title")}>
+        <Asset k="ui-island" size="xl" decorative />
+        {t("app.title")
+          .split(" ")
+          .map((word, i) => (
+            <motion.span
+              key={i}
+              className="title-word"
+              aria-hidden
+              initial={{ y: -60, opacity: 0, rotate: -10 }}
+              animate={{ y: 0, opacity: 1, rotate: 0 }}
+              transition={{ type: "spring", stiffness: 260, damping: 12, delay: 0.1 + i * 0.12 }}
+            >
+              {word}
+            </motion.span>
+          ))}
+      </h1>
       <p className="tagline">{t("app.tagline")}</p>
       {profiles.length > 0 && <h2>{t("profiles.whoIsPlaying")}</h2>}
       <div className="profile-grid">
         {profiles.map((p) => (
-          <button type="button" key={p.id} className="profile-card" onClick={() => open(p.id)}>
+          <motion.button
+            type="button"
+            key={p.id}
+            className="profile-card"
+            initial={{ y: 30, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ type: "spring", delay: 0.5 }}
+            whileTap={{ scale: 0.95 }}
+            onClick={() => open(p.id)}
+          >
             <span className="profile-avatar">
               <CompanionArt species={p.companionSpecies} stage={1} />
             </span>
             <span className="profile-name">{p.name}</span>
-          </button>
+          </motion.button>
         ))}
         <button type="button" className="profile-card profile-add" onClick={() => navigate("/new")}>
           <span className="profile-avatar"><Asset k="ui-plus" size="xl" decorative /></span>

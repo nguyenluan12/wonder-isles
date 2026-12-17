@@ -13,6 +13,7 @@ Chủ dự án cho Claude tự quyết git. Quy ước: `master` là nhánh chí
 - Nở trứng: `EggArt.tsx` (lắc → nứt theo đường zíc zắc → bật nắp), chuỗi pha trong `CreateProfileScreen` (`HATCH_MS`).
 - Màn vùng: lối đi uốn lượn SVG (`RegionScreen`, `nodePoint`), nút tròn "hòn đá", nút hiện tại phát vầng sáng + thú đứng cạnh.
 - Đáp án: đúng → xanh + dấu tick bật ra; sai → rung + chớp đỏ (`minigames/shared/ChoiceGrid.tsx`).
+- Nền màn chơi theo đảo: `PlayBackdrop.tsx` (ký hiệu môn học trôi, màu theo `--island`). Màn chào: tiêu đề nảy từng chữ + `SeaBackground`.
 - **Lưu ý test E2E:** đừng dùng animation `transform` lặp vô hạn trên phần tử cần bấm — Playwright chờ phần tử "đứng yên" mãi. Dùng `box-shadow`/màu cho hiệu ứng lặp.
 - Xem nhanh: `npm run dev` → `#/dev/gallery` (chỉ có ở dev).
 - Mọi hoạt ảnh tôn trọng `prefers-reduced-motion` (`useReducedMotion` / media query).

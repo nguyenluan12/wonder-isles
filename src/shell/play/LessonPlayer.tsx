@@ -13,6 +13,7 @@ import { earnedBadges } from "../../core/badges";
 import { badgeInputOf, companionOf, useActive, useAutoSpeak } from "../hooks";
 import { badgeLines } from "./badgeLines";
 import { Burst } from "../components/Burst";
+import { PlayBackdrop } from "../components/PlayBackdrop";
 import { PluginBoundary } from "./PluginBoundary";
 import { ResultScreen } from "./ResultScreen";
 import { Asset } from "../components/Asset";
@@ -103,7 +104,8 @@ export function LessonPlayer({ subject, region, nodeId, onExit }: Props) {
   const message = celebrating ? t("play.correct2") : hintText;
 
   return (
-    <main className="screen play-screen lesson">
+    <main className="screen play-screen lesson" style={{ ["--island" as string]: subject.island.color }}>
+      <PlayBackdrop subjectId={subject.id} />
       <header className="play-header">
         <button type="button" className="icon-btn" aria-label={t("common.exit")} onClick={onExit}>
           <Asset k="ui-close" size="md" decorative />

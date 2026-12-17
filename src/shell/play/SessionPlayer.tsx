@@ -24,6 +24,7 @@ import { earnedBadges } from "../../core/badges";
 import { badgeInputOf, companionOf, skillsForTier, useActive, useAutoSpeak } from "../hooks";
 import { badgeLines } from "./badgeLines";
 import { Burst } from "../components/Burst";
+import { PlayBackdrop } from "../components/PlayBackdrop";
 import { Guardian } from "./Guardian";
 import { PluginBoundary } from "./PluginBoundary";
 import { ResultScreen } from "./ResultScreen";
@@ -132,7 +133,8 @@ export function SessionPlayer({ subject, region, kind, nodeId, onExit }: Props) 
   const length = kind === "practice" ? SESSION_RULES.practiceLength : SESSION_RULES.patrolLength;
 
   return (
-    <main className="screen play-screen">
+    <main className="screen play-screen" style={{ ["--island" as string]: subject.island.color }}>
+      <PlayBackdrop subjectId={subject.id} />
       <header className="play-header">
         <button type="button" className="icon-btn" aria-label={t("common.exit")} onClick={onExit}>
           <Asset k="ui-close" size="md" decorative />
