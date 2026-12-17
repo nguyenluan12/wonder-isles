@@ -22,8 +22,9 @@ Chủ dự án cho Claude tự quyết git. Quy ước: `master` là nhánh chí
 - Xem nhanh: `npm run dev` → `#/dev/gallery` (chỉ có ở dev).
 - Mọi hoạt ảnh tôn trọng `prefers-reduced-motion` (`useReducedMotion` / media query).
 
-## ĐANG LÀM: Giai đoạn 1 "Ngôi Nhà Trên Đảo" (nhánh `feat/ngoi-nha`)
-Spec: `docs/superpowers/specs/2026-12-18-ngoi-nha-tren-dao.md`. Tiến độ (tick khi xong):
+## Ngôi Nhà Trên Đảo (2026-12-18, nhánh `feat/ngoi-nha`, ĐÃ gộp `master`)
+Spec + mục 10 "Trạng thái triển khai": `docs/superpowers/specs/2026-12-18-ngoi-nha-tren-dao.md`. Bạn bè (chưa làm phía máy chủ): `docs/next/ban-be.md`.
+**Bất biến quan trọng:** mọi thay đổi vỏ sò/sở hữu đi qua sổ cái (`earn`/`spend`), id khoản phải **cố định** khi việc đó chỉ được xảy ra một lần (quà, thành tích, nâng cấp nhà, xe, sơn, phụ kiện, quả, câu đố Hộ Vệ theo ngày) để gộp nhiều máy không nhân đôi; món mua nhiều lần (đồ nhà) dùng `buy:<uuid>`. Gộp khoản thu trùng id khác số → lấy số lớn hơn.
 - [x] **Sổ cái vỏ sò** `core/wallet.ts` (`Ledger` earned/spent theo id, `balance`, `earn`, `spend`, `countOwned`, `mergeLedger`). `Profile.ledger` là nguồn sự thật, `Profile.shells` = số dư (luôn cập nhật qua `withLedger` trong `model.ts`). Hồ sơ cũ: `normalizeProfile` chuyển số vỏ cũ thành khoản thu id `legacy`. Đồng bộ: `mergeProfile` (`state/merge.ts`) hợp sổ cái + phụ kiện; `syncedRepo.pull` luôn gộp hồ sơ (không còn ghi đè).
 - [x] **Hết cày vỏ**: `rewards.ts` `lessonReward` (chỉ lần đầu), `sessionReward` (thưởng chặng chỉ lần đầu/thêm sao; tuần tra +`PATROL_BONUS`=3). `completeLesson`/`finishSession` trả về số vỏ thật sự nhận → màn kết quả hiện đúng số đó. (`SessionSummary.shells` giờ chỉ là số tối đa, không dùng để cộng.)
 - [x] **Mô hình nhà v2** `core/home.ts` (thuần, test `home.test.ts`): `ROOMS` (living, garden cấp 1; bedroom 2; kitchen, bath 3; study, pet 4; attic 5) với `spots` (wall/floor/yard, tọa độ %), `HOUSE_LEVELS` 1–5 (giá 150/300/500/800 + sao 12/30/50/75 + vùng 0/2/4/6), `HOME_ITEMS` 58 món bán (`asset: hi-<id>`, `kind`, `rooms`, `action` cho thú, `big`). Sở hữu = khoản chi `home:<id>` trong sổ cái; cấp nhà = khoản chi `house:<n>`; kho = mua − đặt (`inventory`). `placeItem/moveItem/storeItem`, `visibleLayout` (ẩn món đặt vượt số đã mua), `mergeHome` (từng phòng: `at` mới hơn thắng), `migrateHome` (12 ô cũ → Vườn + khoản chi giá 0 `legacy:home:<slot>`; chạy trong `normalizeProfile`).
@@ -35,7 +36,11 @@ Spec: `docs/superpowers/specs/2026-12-18-ngoi-nha-tren-dao.md`. Tiến độ (ti
 - [x] **Tính giúp thú** `core/checkout.ts`: khi bấm Mua (đồ nhà) trẻ choi (≤100 vỏ) / tan (≤1000) được hỏi "mua xong còn bao nhiêu" 3 lựa chọn; đúng +1 vỏ (`rewardCheckout`), sai/bỏ qua vẫn mua. Chưa có công tắc ở góc phụ huynh (có nút "Bỏ qua, mua luôn").
 - [x] **Sơn tường/sàn** `PAINTS` trong `core/home.ts` (12 mẫu, 2 mẫu mặc định miễn phí), mua một lần (`paint:<id>`), áp cho từng phòng trong nhà (`RoomLayout.wall/floor`, gộp cùng bố trí phòng); tab "Sơn" trong khay trang trí, xem thử trước khi mua.
 - [x] **Xe cộ** `core/vehicles.ts` (7 xe 60→800 vỏ; xe lớn cần cấp nhà / số vùng), `GarageCard` trên màn Đảo Nhà, `HomeState.vehicle` = xe đang chọn; bản đồ hiện xe, chạm đảo → xe chạy tới (0,75 s, bỏ qua khi giảm chuyển động) rồi mới vào.
-- [ ] Tiếp theo: bộ sưu tập chủ đề (3 món cùng chủ đề trong một phòng → phòng "bừng sáng") → công tắc "Tính giúp thú" + thời gian ở khu nhà trong góc phụ huynh → vẽ SVG riêng cho đồ nội thất đẹp hơn → Giai đoạn 4 bạn bè (cần tài khoản phụ huynh, xem spec mục 7).
+- [x] **Bộ sưu tập** `THEMES` + `roomTheme` (≥3 món cùng chủ đề trong một phòng → biểu ngữ + lấp lánh, thú nhảy; không thưởng vỏ). 9 chủ đề gồm "Phòng Truyền Thống" (huy hiệu).
+- [x] **Góc phụ huynh**: "Phần thưởng & khu nhà" (cấp nhà, số món, vỏ theo nguồn: học/quả/Hộ Vệ/tính toán), công tắc `ProfileSettings.shopMath` (mặc định bật), "Bạn bè sẽ thấy gì (xem trước)" dùng `core/snapshot.ts` (`homeSnapshot`, `nicknameFor` — không tên thật/tiến trình/sổ cái).
+- [x] **Màn kết quả**: `HomeNews` — heo đất còn thiếu bao nhiêu + "Cây Tri Thức có quả chín".
+- [x] Bé Mầm: tự đọc to gợi ý trang trí và lời chào ở Đảo Nhà. Món đồ "nảy" khi xuất hiện.
+- [x] E2E `e2e/smoke.spec.ts` test thứ 2: cảnh mở đầu → đặt đèn lồng vào Vườn → tải lại vẫn còn (chạy cả phone/tablet/desktop).
 - Ghi chú: hình đồ là Fluent Emoji (`npm run art` sau khi thêm khóa `hi-*`); muốn đẹp hơn thì vẽ SVG riêng vào `custom-art.ts` cùng khóa. Ảnh chụp kiểm tra: `node scripts/shot-home.mjs <thư-mục> [url]` (cần dev server; bơm sẵn vỏ/sao/đồ vào IndexedDB).
 
 ## Hoạt hình + học theo Duolingo (2026-12-18, nhánh `feat/hoat-hinh`)
@@ -76,7 +81,12 @@ Spec: `docs/superpowers/specs/2026-12-18-hoat-hinh-duolingo.md` (bảng lấy/kh
 Toán: Rừng Cộng Trừ, Bãi Hình Khối (Mầm/Chồi), Núi Nhân Chia (Chồi/Tán), tất cả do bộ sinh câu hỏi tạo. Anh: Chợ Cảng (`en.*`), Vườn Thú (`en2.*`), Nhà Của Em (`en3.*`). Lý: Hồ Chìm Nổi (`ph.*`), Thung Lũng Nam Châm (`ph2.*`), Xưởng Ánh Sáng (`ph3.*`). Cộng thêm Đảo Của Em tự soạn. Mỗi vùng Anh/Lý có khoảng 14–20 câu mỗi dải.
 
 ## Việc tiếp theo (theo thứ tự)
-- **Kịch bản "Ngôi Nhà Trên Đảo"** (phần thưởng/mua sắm/khu nhà nhiều phòng, xe, vườn, sau này nhiều người chơi): `docs/superpowers/specs/2026-12-18-ngoi-nha-tren-dao.md` — đã đánh giá hiện trạng và chia 5 giai đoạn. Chờ chủ dự án duyệt rồi làm Giai đoạn 1 (sổ cái vỏ sò + sửa chơi-lại-để-cày là phần nền, làm trước).
+- **Ngôi Nhà — việc còn lại** (xem mục "Ngôi Nhà Trên Đảo" ở trên + spec mục 10):
+  - Vẽ SVG riêng cho đồ nội thất và nhà. Hiện đang dùng Fluent Emoji; muốn đổi thì vẽ vào `custom-art.ts` cùng khóa `hi-*`.
+  - Thêm nội dung: 12–20 món mỗi phòng.
+  - Sân chơi và ao cá riêng.
+  - Đồng hồ "thời gian ở khu nhà" cho phụ huynh. Hiện playtime chưa tách theo màn.
+  - Giai đoạn 4 bạn bè: làm theo `docs/next/ban-be.md`, cần tài khoản Supabase thử.
 0. **Tiếp đợt hoạt hình/Duolingo:** vẽ Hộ Vệ thành nhân vật SVG có hoạt ảnh (đang là emoji), "Ôn lại câu sai" cuối bài luyện tập (cần sửa `core/session` — luật đang khóa bằng test, làm cẩn thận), thú phản ứng ở màn đảo/bản đồ (chạy tới đảo), hoạt cảnh kể chuyện ngắn mở đầu mỗi vùng.
 1. **Chạy test tích hợp Supabase** khi chủ dự án đã tạo tài khoản phụ huynh thử (hướng dẫn ở `docs/next/supabase-sync.md`). Nếu đăng ký báo lỗi email/redirect thì nhắc chủ dự án chỉnh Site URL.
 2. **Nội dung:** đưa Vườn Thú, Nhà Của Em, Thung Lũng Nam Châm, Xưởng Ánh Sáng lên ~30 câu mỗi dải (Chợ Cảng và Hồ Chìm Nổi đã đạt).
