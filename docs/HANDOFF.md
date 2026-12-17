@@ -111,6 +111,17 @@ Toán: Rừng Cộng Trừ, Bãi Hình Khối (Mầm/Chồi), Núi Nhân Chia (C
    - Đã bù: `en.numbers` mam lên 15 câu (số 1–10), `phys.materials` tan lên 10, `phys.density` tan lên 14. `en.vocab` tan lên 22 (đã sửa lỗi "a grapes"/"a orange"). Cách làm nhanh: viết script Python tạm ở scratchpad nối thêm vào `items.json` (đừng định dạng lại câu cũ), id mới không trùng, rồi chạy `npm run validate:content`.
 3. **Mốc C:** đóng gói Capacitor (`docs/next/capacitor.md`); giáo viên/lớp học (phác thảo ở cuối `docs/next/supabase-sync.md`).
 
+## Việc kế tiếp đề xuất (đo ngày 2026-12-18)
+1. **Giảm gói chính.** `dist/assets/index-*.js` nặng 1,4 MB (394 KB gzip). Các phần lớn:
+   - `art.generated.ts`: 373 KB thô / 121 KB gzip.
+   - `english/items.json`: 226 KB thô / 18 KB gzip.
+   - `physics/items.json`: 274 KB thô / 20 KB gzip.
+
+   Hướng làm: tách art thành chunk riêng (nạp bằng `await import` trước khi render trong `main.tsx`, hoặc tách theo nhóm khóa `hi-*` cho màn nhà); nạp ngân hàng câu theo môn khi vào đảo (`registry` cần API bất đồng bộ).
+2. **Ao cá & bến thuyền (spec 3.3).** Khu này mở khi chinh phục vùng đầu Đảo Năng Lượng. Cần thêm điều kiện mở theo vùng cho `RoomDef` (hiện chỉ theo `level`), và sửa các chỗ gọi `room.level <= level` / `unlockedRooms`.
+3. **Ảnh SVG riêng** cho Hộ Vệ và đồ nội thất. Mẫu vẽ tay nằm trong `custom-art.ts` (tủ quần áo, xích đu, bập bênh).
+4. **Giai đoạn 4 bạn bè:** theo `docs/next/ban-be.md`, cần tài khoản Supabase thử.
+
 ## Ghi chú kỹ thuật dễ vấp
 - Màn hình (trừ ProfilesScreen) được lazy-load → trong test dùng `findBy…` cho phần tử đầu tiên của màn mới.
 - Sửa file bằng script thay chuỗi: kiểm tra `assert old in s` — prettier hay ngắt dòng làm chuỗi cũ không còn khớp (đã từng gây lỗi lặng lẽ).
