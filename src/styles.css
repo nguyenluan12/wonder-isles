@@ -737,3 +737,10 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 @media (prefers-reduced-motion: reduce) { .theme-sparkles span { animation: none; opacity: 0.8; } }
 .home-news { display: flex; flex-direction: column; gap: 6px; background: #fff8; border-radius: 18px; padding: 8px 14px; }
 .news-line { margin: 0; display: flex; align-items: center; gap: 8px; font-weight: 800; text-align: left; }
+/* Món đồ nảy ra khi xuất hiện (dùng `scale` riêng để không đè phép dịch `transform`). */
+.room-item { animation: item-pop 0.4s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+.room-mini .room-item { animation: none; }
+@keyframes item-pop { from { scale: 0.2; } to { scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .room-item { animation: none; } }
+.room-item.item-trial { animation: trial-bob 1.2s ease-in-out infinite; }
+.spot-wall .room-item.item-trial { animation: none; }
