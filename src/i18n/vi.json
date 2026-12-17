@@ -115,7 +115,9 @@
     "physics_small-always-floats": "Nghĩ rằng vật nhỏ thì luôn nổi",
     "physics_ice-sinks": "Nghĩ rằng đá lạnh sẽ chìm",
     "physics_big-always-floats": "Nghĩ rằng vật to thì luôn nổi",
-    "physics_same-size-same-weight": "Nghĩ rằng cùng kích thước thì cùng nặng"
+    "physics_same-size-same-weight": "Nghĩ rằng cùng kích thước thì cùng nặng",
+    "mul_added-instead": "Cộng thay vì nhân",
+    "div_subtracted-instead": "Trừ thay vì chia"
   },
   "minigame": {
     "listenAgain": "Nghe lại",
@@ -137,5 +139,8 @@
     "full": "Khu nhà đã đầy",
     "emptySlot": "Ô trống {{n}}",
     "slotWith": "Ô {{n}}: {{name}}"
+  },
+  "island": {
+    "unlockHint": "Hạ Hộ Vệ của vùng trước để mở vùng tiếp theo nhé!"
   }
 }

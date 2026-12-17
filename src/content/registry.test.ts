@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { findRegion, SUBJECTS } from "./registry";
 import { IslandSchema, RegionSchema, SkillSchema } from "./schema";
 import { SESSION_RULES } from "../core/session";
-import { TIERS, type Difficulty, type SubjectModule } from "./types";
+import { TIERS, type Difficulty, type Region, type SubjectModule } from "./types";
 import { validateItem, validateLesson } from "./validate";
 
 const DIFFICULTIES: Difficulty[] = [1, 2, 3, 4, 5];
@@ -50,9 +50,16 @@ describe.each(SUBJECTS.map((s) => [s.id, s] as [string, SubjectModule]))("subjec
     }
   });
 
-  it("has exactly one Khám phá lesson per region and tier", () => {
+  const regionTiers = (region: Region) =>
+    TIERS.filter((tier) => subject.skills.some((s) => region.skills.includes(s.id) && s.tiers.includes(tier)));
+
+  it("offers every region to at least one tier", () => {
+    for (const region of subject.regions) expect(regionTiers(region).length, region.id).toBeGreaterThan(0);
+  });
+
+  it("has exactly one Khám phá lesson per region and tier it offers", () => {
     for (const region of subject.regions) {
-      for (const tier of TIERS) {
+      for (const tier of regionTiers(region)) {
         const lessons = subject.lessons.filter((l) => l.regionId === region.id && l.tier === tier);
         expect(lessons, `${region.id}/${tier}`).toHaveLength(1);
       }
@@ -62,7 +69,7 @@ describe.each(SUBJECTS.map((s) => [s.id, s] as [string, SubjectModule]))("subjec
   it("has enough bank items for a full challenge in every region and tier", () => {
     if (subject.generate) return;
     for (const region of subject.regions) {
-      for (const tier of TIERS) {
+      for (const tier of regionTiers(region)) {
         const count = (subject.items ?? []).filter((i) => i.tier === tier && region.skills.includes(i.skillId)).length;
         expect(count, `${region.id}/${tier}`).toBeGreaterThanOrEqual(SESSION_RULES.challengeMaxItems);
       }

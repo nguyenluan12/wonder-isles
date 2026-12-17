@@ -14,6 +14,8 @@ export const mathSubject: SubjectModule = {
   skills: [
     { id: "math.add", name: "Phép cộng", gdptRef: "GDPT 2018 – Toán tiểu học: phép cộng", tiers: ["mam", "choi", "tan"] },
     { id: "math.sub", name: "Phép trừ", gdptRef: "GDPT 2018 – Toán tiểu học: phép trừ", tiers: ["mam", "choi", "tan"] },
+    { id: "math.mul", name: "Phép nhân", gdptRef: "GDPT 2018 – Toán 2–4: bảng nhân, nhân với số có một chữ số", tiers: ["choi", "tan"] },
+    { id: "math.div", name: "Phép chia", gdptRef: "GDPT 2018 – Toán 2–4: bảng chia, chia cho số có một chữ số", tiers: ["choi", "tan"] },
   ],
   regions: [
     {
@@ -27,6 +29,19 @@ export const mathSubject: SubjectModule = {
         { id: "rung-cong-tru.practice-2", kind: "practice", title: "Luyện tập 2" },
         { id: "rung-cong-tru.practice-3", kind: "practice", title: "Luyện tập 3" },
         { id: "rung-cong-tru.challenge", kind: "challenge", title: "Hộ Vệ Rừng" },
+      ],
+    },
+    {
+      id: "nui-nhan-chia",
+      islandId: "so-hoc",
+      name: "Núi Nhân Chia",
+      skills: ["math.mul", "math.div"],
+      nodes: [
+        { id: "nui-nhan-chia.lesson", kind: "lesson", title: "Khám phá" },
+        { id: "nui-nhan-chia.practice-1", kind: "practice", title: "Luyện tập 1" },
+        { id: "nui-nhan-chia.practice-2", kind: "practice", title: "Luyện tập 2" },
+        { id: "nui-nhan-chia.practice-3", kind: "practice", title: "Luyện tập 3" },
+        { id: "nui-nhan-chia.challenge", kind: "challenge", title: "Hộ Vệ Núi" },
       ],
     },
   ],

@@ -18,6 +18,7 @@ export const THEME: Record<string, AssetDef> = {
   "guardian-rung-cong-tru": { emoji: "🐻", label: "Gấu Hộ Vệ" },
   "guardian-cho-cang": { emoji: "🦜", label: "Vẹt Hộ Vệ" },
   "guardian-ho-chim-noi": { emoji: "🐊", label: "Cá Sấu Hộ Vệ" },
+  "guardian-nui-nhan-chia": { emoji: "🦅", label: "Đại Bàng Hộ Vệ" },
   // Phụ kiện
   "acc-bow": { emoji: "🎀", label: "nơ" },
   "acc-sunglasses": { emoji: "🕶️", label: "kính râm" },

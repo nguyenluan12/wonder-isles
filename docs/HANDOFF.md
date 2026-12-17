@@ -13,7 +13,7 @@
 - [x] Phụ huynh đổi dải tuổi của trẻ trong góc phụ huynh (`setTier` trong store)
 - [x] Kiểm tra hành trang sau khi nở trứng (`core/placement.ts`, `shell/play/PlacementQuiz.tsx`; 5 câu Toán ở độ khó 3; có nút Bỏ qua)
 - [x] Khu nhà `/home`: 9 món trang trí, lưới 12 ô, chạm để dời chỗ (`core/home.ts`, `Profile.home`, `normalizeProfile` cho dữ liệu cũ)
-- [ ] Nhiều vùng mỗi đảo + vùng mới "Núi Nhân Chia" (nhân/chia, dải Chồi/Tán)
+- [x] Nhiều vùng mỗi đảo (`/island/:id`, `isRegionUnlocked`: vùng sau mở khi hạ Hộ Vệ vùng trước; vùng không có kỹ năng cho dải tuổi thì ẩn) + "Núi Nhân Chia" (`subjects/math/muldiv.ts`, Chồi/Tán)
 - [ ] PWA (cài như app, chơi offline) + tách bundle (lazy routes)
 - [ ] Tài khoản phụ huynh + đồng bộ Supabase — **cần chủ dự án cung cấp project Supabase**; thiết kế: cài `SupabaseRepo implements ProgressRepo` trong `platform/storage`, không đổi interface.
 
@@ -21,6 +21,7 @@
 Giáo viên/lớp học, CMS biên soạn có AI hỗ trợ, đóng gói Capacitor, AI trong game có rào chắn, đa ngôn ngữ UI.
 
 ## Ghi chú kỹ thuật dễ vấp
+- Thêm vùng: khai báo trong `regions` của môn; registry test yêu cầu bài Khám phá cho mỗi dải mà vùng phục vụ (dải lấy từ `skill.tiers`).
 - Tên truy cập của nút lựa chọn gồm cả nhãn emoji (vd. "chấm chấm 2") → trong test dùng regex `/2$/`.
 - `useAutoSpeak` chỉ đọc khi `key` đổi. Thiết bị không có giọng → `canSpeak` false → nút loa ẩn.
 - Playwright: cần `await expect(x).toBeVisible()` trước vòng lặp `isVisible()`.

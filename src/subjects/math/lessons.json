@@ -267,5 +267,199 @@
         }
       }
     ]
+  },
+  {
+    "id": "lesson.nui-nhan-chia.choi",
+    "regionId": "nui-nhan-chia",
+    "tier": "choi",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Chào mừng đến Núi Nhân Chia! Ở đây mình học đếm theo nhóm."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "apple",
+            "count": 2
+          },
+          {
+            "asset": "apple",
+            "count": 2
+          },
+          {
+            "asset": "apple",
+            "count": 2
+          }
+        ],
+        "caption": "3 nhóm, mỗi nhóm 2 quả: 2 + 2 + 2 = 6"
+      },
+      {
+        "type": "say",
+        "text": "Cộng nhiều lần một số giống nhau, mình viết gọn là phép nhân: 2 × 3 = 6."
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.nui-nhan-chia.choi.1",
+          "skillId": "math.mul",
+          "tier": "choi",
+          "difficulty": 1,
+          "minigame": "number-input",
+          "prompt": "Tính 2 × 4",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Phép nhân là cộng nhiều lần một số.",
+            "2 × 4 nghĩa là 2 + 2 + 2 + 2.",
+            "2 × 4 = 8"
+          ],
+          "payload": {
+            "visuals": [
+              {
+                "asset": "apple",
+                "count": 2
+              },
+              {
+                "asset": "apple",
+                "count": 2
+              },
+              {
+                "asset": "apple",
+                "count": 2
+              },
+              {
+                "asset": "apple",
+                "count": 2
+              }
+            ],
+            "expression": "2 × 4 = ?",
+            "answer": 8,
+            "errorTags": [
+              {
+                "value": 6,
+                "tag": "mul.added-instead"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "apple",
+            "count": 6
+          }
+        ],
+        "caption": "Chia đều 6 quả cho 2 bạn, mỗi bạn được 3 quả: 6 : 2 = 3"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.nui-nhan-chia.choi.2",
+          "skillId": "math.div",
+          "tier": "choi",
+          "difficulty": 1,
+          "minigame": "number-input",
+          "prompt": "Tính 10 : 2",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Phép chia là chia đều thành các phần bằng nhau.",
+            "Nghĩ xem: 2 × mấy = 10?",
+            "10 : 2 = 5"
+          ],
+          "payload": {
+            "visuals": [
+              {
+                "asset": "apple",
+                "count": 10
+              }
+            ],
+            "expression": "10 : 2 = ?",
+            "answer": 5,
+            "errorTags": [
+              {
+                "value": 8,
+                "tag": "div.subtracted-instead"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "lesson.nui-nhan-chia.tan",
+    "regionId": "nui-nhan-chia",
+    "tier": "tan",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Nhân số lớn với số có một chữ số: nhân từ phải sang trái, nhớ sang hàng bên trái."
+      },
+      {
+        "type": "say",
+        "text": "Ví dụ 34 × 6: 4 × 6 = 24, viết 4 nhớ 2. 3 × 6 = 18, thêm 2 là 20. Kết quả 204."
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.nui-nhan-chia.tan.1",
+          "skillId": "math.mul",
+          "tier": "tan",
+          "difficulty": 3,
+          "minigame": "number-input",
+          "prompt": "Tính 23 × 4",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Nhân hàng đơn vị trước nhé!",
+            "3 × 4 = 12, viết 2 nhớ 1. 2 × 4 = 8, thêm 1 là 9.",
+            "23 × 4 = 92"
+          ],
+          "payload": {
+            "expression": "23 × 4 = ?",
+            "answer": 92,
+            "errorTags": [
+              {
+                "value": 27,
+                "tag": "mul.added-instead"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "type": "say",
+        "text": "Phép chia ngược với phép nhân: 92 : 4 = 23 vì 23 × 4 = 92."
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.nui-nhan-chia.tan.2",
+          "skillId": "math.div",
+          "tier": "tan",
+          "difficulty": 1,
+          "minigame": "number-input",
+          "prompt": "Tính 56 : 7",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Nhớ lại bảng nhân 7.",
+            "Nghĩ xem: 7 × mấy = 56?",
+            "56 : 7 = 8"
+          ],
+          "payload": {
+            "expression": "56 : 7 = ?",
+            "answer": 8,
+            "errorTags": [
+              {
+                "value": 49,
+                "tag": "div.subtracted-instead"
+              }
+            ]
+          }
+        }
+      }
+    ]
   }
 ]

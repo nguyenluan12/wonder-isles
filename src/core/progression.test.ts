@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Region } from "../content/types";
-import { isNodeUnlocked, isRegionConquered, mergeNodeResult, totalStars } from "./progression";
+import { isNodeUnlocked, isRegionConquered, isRegionUnlocked, mergeNodeResult, totalStars } from "./progression";
 
 const region: Region = {
   id: "r",
@@ -48,5 +48,19 @@ describe("totalStars", () => {
     expect(
       totalStars({ a: { completed: true, stars: 3 }, b: { completed: true, stars: 2 } }),
     ).toBe(5);
+  });
+});
+
+describe("isRegionUnlocked", () => {
+  const second: Region = { ...region, id: "r2", nodes: [{ id: "r2.lesson", kind: "lesson", title: "Khám phá" }] };
+
+  it("always unlocks the first region and unlocks the next once the previous is conquered", () => {
+    expect(isRegionUnlocked([region, second], "r", {})).toBe(true);
+    expect(isRegionUnlocked([region, second], "r2", {})).toBe(false);
+    expect(isRegionUnlocked([region, second], "r2", { "r.challenge": { completed: true, stars: 1 } })).toBe(true);
+  });
+
+  it("returns false for regions not in the list", () => {
+    expect(isRegionUnlocked([region], "r2", {})).toBe(false);
   });
 });

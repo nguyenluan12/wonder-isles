@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Navigate, useNavigate, useParams } from "react-router";
-import { isNodeUnlocked } from "../../core/progression";
+import { isNodeUnlocked, isRegionUnlocked } from "../../core/progression";
 import { useGame } from "../../state/GameProvider";
 import { isSleeping } from "../../state/gameStore";
-import { findRegion, useActive } from "../hooks";
+import { findRegion, regionsForTier, useActive } from "../hooks";
 import { LessonPlayer } from "../play/LessonPlayer";
 import { SessionPlayer } from "../play/SessionPlayer";
 import { SleepScreen } from "./SleepScreen";
@@ -12,7 +12,7 @@ import { SleepScreen } from "./SleepScreen";
 export function PlayScreen({ patrol = false }: { patrol?: boolean }) {
   const navigate = useNavigate();
   const { regionId = "", nodeId = "" } = useParams();
-  const { progress } = useActive();
+  const { profile, progress } = useActive();
   // Chỉ chặn khi bắt đầu; lượt đang dở được chơi nốt dù vừa hết giờ.
   const sleepingNow = useGame(isSleeping);
   const [blocked] = useState(sleepingNow);
@@ -20,6 +20,7 @@ export function PlayScreen({ patrol = false }: { patrol?: boolean }) {
   const found = findRegion(regionId);
   if (!found) return <Navigate to="/map" replace />;
   const { subject, region } = found;
+  if (!isRegionUnlocked(regionsForTier(subject, profile.tier), region.id, progress.nodes)) return <Navigate to="/map" replace />;
   const back = `/region/${region.id}`;
   const onExit = () => navigate(back);
 

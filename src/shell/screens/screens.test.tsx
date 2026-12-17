@@ -54,6 +54,29 @@ describe("region screen", () => {
   });
 });
 
+describe("islands with several regions", () => {
+  it("lists the regions and locks the next one until the guardian falls", async () => {
+    await renderApp("#/island/so-hoc", withChild(7));
+    expect(await screen.findByRole("button", { name: "Rừng Cộng Trừ" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: /Núi Nhân Chia — Chưa mở/ })).toBeDisabled();
+  });
+
+  it("opens the next region once the first is conquered", async () => {
+    await renderApp("#/island/so-hoc", async (store) => {
+      await withChild(7)(store);
+      await store.getState().finishSession("rung-cong-tru", "rung-cong-tru.challenge", {
+        kind: "challenge", firstTryCorrect: 6, firstTryTotal: 6, ratio: 1, itemsUsed: 6, stars: 3, shells: 11, errorTags: [], skills: {},
+      });
+    });
+    expect(await screen.findByRole("button", { name: "Núi Nhân Chia" })).toBeEnabled();
+  });
+
+  it("hides regions a Mầm child cannot do and blocks direct links to them", async () => {
+    await renderApp("#/region/nui-nhan-chia", withChild(4));
+    expect(await screen.findByText("Đảo Số Học")).toBeInTheDocument();
+  });
+});
+
 describe("lesson", () => {
   it("plays the Mầm math lesson to the end and unlocks practice", async () => {
     const store = await renderApp("#/play/rung-cong-tru/rung-cong-tru.lesson", withChild(4));

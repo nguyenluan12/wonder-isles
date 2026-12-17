@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { HashRouter, Navigate, Outlet, Route, Routes } from "react-router";
 import { CreateProfileScreen } from "./shell/screens/CreateProfileScreen";
 import { HomeScreen } from "./shell/screens/HomeScreen";
+import { IslandScreen } from "./shell/screens/IslandScreen";
 import { MapScreen } from "./shell/screens/MapScreen";
 import { ParentScreen } from "./shell/screens/ParentScreen";
 import { PlayScreen } from "./shell/screens/PlayScreen";
@@ -45,6 +46,7 @@ export function App() {
         <Route path="/parent" element={<ParentScreen />} />
         <Route element={<RequireProfile />}>
           <Route path="/map" element={<MapScreen />} />
+          <Route path="/island/:islandId" element={<IslandScreen />} />
           <Route path="/region/:regionId" element={<RegionScreen />} />
           <Route path="/play/:regionId/:nodeId" element={<PlayScreen />} />
           <Route path="/patrol/:regionId" element={<PlayScreen patrol />} />

@@ -9,6 +9,7 @@ import type {
 } from "../../content/types";
 import { mulberry32, randInt, shuffle, type Rng } from "../../lib/random";
 import { addWithoutCarry, hasBorrow, hasCarry, subtractSmallerFromLarger } from "./arithmetic";
+import { generateMulDiv } from "./muldiv";
 
 export type MathOp = "+" | "-";
 export type Problem = { op: MathOp; a: number; b: number; answer: number; word: boolean };
@@ -156,6 +157,7 @@ export function problemToItem(skillId: string, tier: Tier, difficulty: Difficult
 }
 
 export function generateMath(req: GenerateRequest): Item[] {
+  if (req.skillId === "math.mul" || req.skillId === "math.div") return generateMulDiv(req);
   const op = MATH_SKILL_OPS[req.skillId];
   if (!op) throw new Error(`Unknown math skill: ${req.skillId}`);
   const rng = mulberry32(req.seed);

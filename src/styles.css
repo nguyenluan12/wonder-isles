@@ -223,3 +223,11 @@ h1, h2, h3 { margin: 0.3em 0; line-height: 1.2; }
 .yard { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; width: 100%; max-width: 560px; margin: 0 auto; padding: 14px; border-radius: var(--radius); background: #86efac; box-shadow: inset 0 0 0 6px #4ade80; }
 .yard-slot { aspect-ratio: 1; border: 3px dashed #16a34a55; border-radius: 18px; background: #dcfce7; display: flex; align-items: center; justify-content: center; }
 .yard-selected { border: 4px solid var(--glow); background: #fef9c3; animation: pulse 1s ease-in-out infinite; }
+
+.island-screen { background: linear-gradient(color-mix(in srgb, var(--island) 35%, white), var(--sand)); }
+.region-list { list-style: none; padding: 0; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; width: 100%; max-width: 520px; }
+.region-card { width: 100%; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; padding: 16px 20px; border: none; border-radius: var(--radius); background: var(--card); font-size: 1.3rem; font-weight: 800; box-shadow: 0 6px 0 color-mix(in srgb, var(--island) 70%, black); text-align: left; }
+.region-card:disabled { opacity: 0.55; box-shadow: 0 6px 0 #0002; }
+.region-card-icon { font-size: 3rem; }
+.region-card-status { font-size: 1.1rem; }
+.hint-text { text-align: center; font-weight: 700; color: var(--ink-soft); }

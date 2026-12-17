@@ -38,6 +38,16 @@ export function skillsForTier(subject: SubjectModule, region: Region, tier: Tier
   return region.skills.filter((id) => ok.has(id));
 }
 
+/** Các vùng của đảo có kỹ năng dành cho dải tuổi (theo thứ tự khai báo). */
+export function regionsForTier(subject: SubjectModule, tier: Tier): Region[] {
+  return subject.regions.filter((r) => skillsForTier(subject, r, tier).length > 0);
+}
+
+export function islandPath(subject: SubjectModule, tier: Tier): string {
+  const regions = regionsForTier(subject, tier);
+  return regions.length === 1 ? `/region/${regions[0].id}` : `/island/${subject.island.id}`;
+}
+
 export { findRegion, SUBJECTS };
 
 /** Tự đọc to khi `key` đổi (nếu thiết bị có giọng đọc). */

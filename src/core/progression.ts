@@ -23,3 +23,10 @@ export function mergeNodeResult(prev: NodeResult | undefined, stars: Stars): Nod
 export function totalStars(nodes: NodeResults): number {
   return Object.values(nodes).reduce((sum, n) => sum + n.stars, 0);
 }
+
+/** `regions`: các vùng của một đảo dành cho dải tuổi, theo thứ tự. Vùng sau mở khi vùng trước đã chinh phục. */
+export function isRegionUnlocked(regions: Region[], regionId: string, nodes: NodeResults): boolean {
+  const idx = regions.findIndex((r) => r.id === regionId);
+  if (idx < 0) return false;
+  return idx === 0 || isRegionConquered(regions[idx - 1], nodes);
+}

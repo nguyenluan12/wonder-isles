@@ -1,9 +1,9 @@
 import { useTranslation } from "react-i18next";
 import { Navigate, useNavigate, useParams } from "react-router";
-import { isNodeUnlocked } from "../../core/progression";
+import { isNodeUnlocked, isRegionUnlocked } from "../../core/progression";
 import { Asset } from "../components/Asset";
 import { TopBar } from "../components/TopBar";
-import { findRegion, regionStatus, useActive } from "../hooks";
+import { findRegion, regionStatus, regionsForTier, useActive } from "../hooks";
 
 const NODE_ICON = { lesson: "📖", practice: "🎯" } as const;
 
@@ -11,15 +11,18 @@ export function RegionScreen() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { regionId = "" } = useParams();
-  const { progress } = useActive();
+  const { profile, progress } = useActive();
   const found = findRegion(regionId);
   if (!found) return <Navigate to="/map" replace />;
   const { subject, region } = found;
+  const islandRegions = regionsForTier(subject, profile.tier);
+  if (!isRegionUnlocked(islandRegions, region.id, progress.nodes)) return <Navigate to="/map" replace />;
+  const back = islandRegions.length > 1 ? `/island/${subject.island.id}` : "/map";
   const status = regionStatus(region, progress);
 
   return (
     <main className="screen region-screen" style={{ ["--island" as string]: subject.island.color }}>
-      <TopBar back="/map" title={region.name} />
+      <TopBar back={back} title={region.name} />
 
       {status.foggy && (
         <div className="fog-banner">

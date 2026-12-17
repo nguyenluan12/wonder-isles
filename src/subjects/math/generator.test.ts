@@ -110,6 +110,6 @@ describe("generateMath", () => {
   });
 
   it("throws for unknown skills", () => {
-    expect(() => generateMath({ skillId: "math.div", tier: "tan", difficulty: 1, count: 1, seed: 1 })).toThrow();
+    expect(() => generateMath({ skillId: "math.pow", tier: "tan", difficulty: 1, count: 1, seed: 1 })).toThrow();
   });
 });

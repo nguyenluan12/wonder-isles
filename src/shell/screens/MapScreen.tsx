@@ -6,7 +6,7 @@ import { isSleeping } from "../../state/gameStore";
 import { Asset } from "../components/Asset";
 import { Companion } from "../components/Companion";
 import { Counter, TopBar } from "../components/TopBar";
-import { companionOf, regionStatus, SUBJECTS, useActive } from "../hooks";
+import { companionOf, islandPath, regionStatus, regionsForTier, SUBJECTS, useActive } from "../hooks";
 
 export function MapScreen() {
   const { t } = useTranslation();
@@ -48,15 +48,17 @@ export function MapScreen() {
         <span className="decor decor-boat" aria-hidden style={{ left: "40%", top: "50%" }}>⛵</span>
         <span className="decor" aria-hidden style={{ left: "10%", top: "88%" }}>🐬</span>
         {SUBJECTS.map((subject) => {
-          const region = subject.regions[0];
-          const status = regionStatus(region, progress);
+          const regions = regionsForTier(subject, profile.tier);
+          if (regions.length === 0) return null;
+          const statuses = regions.map((r) => regionStatus(r, progress));
+          const status = { conquered: statuses.every((x) => x.conquered), foggy: statuses.some((x) => x.foggy) };
           return (
             <button
               type="button"
               key={subject.id}
               className={`island ${status.foggy ? "island-foggy" : ""}`}
               style={{ left: `${subject.island.mapPosition.x}%`, top: `${subject.island.mapPosition.y}%`, background: subject.island.color }}
-              onClick={() => navigate(`/region/${region.id}`)}
+              onClick={() => navigate(islandPath(subject, profile.tier))}
             >
               <Asset k={subject.island.icon} size="xl" />
               <span className="island-name">{subject.island.name}</span>
