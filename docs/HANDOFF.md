@@ -18,6 +18,7 @@
 - [x] Hiệu ứng âm thanh tổng hợp (`platform/sfx.ts`, nút 🔊/🔇 trên bản đồ, lưu localStorage)
 - [x] Plugin `sort-bins` (chạm đồ vật → chạm nhóm) + vùng "Thung Lũng Nam Châm" (`phys.magnets`, id câu `ph2.*`) và "Vườn Thú" (`en.animals`, id `en2.*`). Hiện có 6 vùng: mỗi đảo 2 vùng.
 - [x] Báo cáo 7 ngày cho phụ huynh (`WeekChart`, `repo.listPlaytime`, `lastNDays`; chạm cột để xem số phút) + số vùng đã chinh phục
+- [x] Gợi ý việc tiếp theo trên bản đồ (`shell/suggest.ts`: tuần tra vùng có sương → nút chưa xong đầu tiên) + nút "Đi thôi!"
 - [ ] Tài khoản phụ huynh + đồng bộ Supabase — **cần chủ dự án cung cấp project Supabase**; thiết kế: cài `SupabaseRepo implements ProgressRepo` trong `platform/storage`, không đổi interface.
 
 ## Mốc C (sau)

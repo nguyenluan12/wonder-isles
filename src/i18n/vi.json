@@ -36,7 +36,11 @@
     "lit": "Hải Đăng đã sáng",
     "home": "Khu nhà",
     "soundOn": "Bật âm thanh",
-    "soundOff": "Tắt âm thanh"
+    "soundOff": "Tắt âm thanh",
+    "suggestPatrol": "Chào {{name}}! Sương mù đang phủ {{region}}. Mình đi tuần tra nhé?",
+    "suggestNode": "Chào {{name}}! Mình đi {{node}} ở {{region}} nhé?",
+    "suggestDone": "Chào {{name}}! Bạn đã thắp sáng mọi Hải Đăng. Giỏi quá!",
+    "go": "Đi thôi!"
   },
   "region": {
     "patrolTitle": "Sương mù đang phủ {{region}}!",

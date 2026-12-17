@@ -45,6 +45,15 @@ describe("create profile flow", () => {
   });
 });
 
+describe("map suggestion", () => {
+  it("suggests the first lesson and goes there", async () => {
+    await renderApp("#/map", withChild(4));
+    expect(await screen.findByText(/Mình đi Khám phá ở Rừng Cộng Trừ nhé\?/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Đi thôi/ }));
+    expect(await screen.findByRole("button", { name: /^Tiếp/ })).toBeInTheDocument();
+  });
+});
+
 describe("region screen", () => {
   it("unlocks only the Khám phá node at first", async () => {
     await renderApp("#/region/rung-cong-tru", withChild());

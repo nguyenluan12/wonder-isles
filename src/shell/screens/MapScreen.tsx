@@ -8,6 +8,7 @@ import { isSleeping } from "../../state/gameStore";
 import { Asset } from "../components/Asset";
 import { Companion } from "../components/Companion";
 import { Counter, TopBar } from "../components/TopBar";
+import { suggestNext } from "../suggest";
 import { companionOf, islandPath, regionStatus, regionsForTier, SUBJECTS, useActive } from "../hooks";
 
 export function MapScreen() {
@@ -18,6 +19,13 @@ export function MapScreen() {
   const signOut = useGame((s) => s.signOut);
   const companion = companionOf(profile, progress);
   const [muted, setMutedState] = useState(isMuted);
+  const suggestion = suggestNext(SUBJECTS, profile.tier, progress, Date.now());
+  const suggestionText =
+    suggestion.kind === "patrol"
+      ? t("map.suggestPatrol", { name: profile.name, region: suggestion.regionName })
+      : suggestion.kind === "node"
+        ? t("map.suggestNode", { name: profile.name, node: suggestion.nodeTitle, region: suggestion.regionName })
+        : t("map.suggestDone", { name: profile.name });
 
   return (
     <main className="screen sea map-screen">
@@ -84,7 +92,18 @@ export function MapScreen() {
       </div>
 
       <div className="map-companion">
-        <Companion {...companion} sleeping={sleeping} message={sleeping ? t("sleep.title") : t("map.hello", { name: profile.name })} />
+        <Companion {...companion} sleeping={sleeping} message={sleeping ? t("sleep.title") : suggestionText} />
+        {!sleeping && suggestion.kind !== "done" && (
+          <button
+            type="button"
+            className="btn btn-primary map-go"
+            onClick={() =>
+              navigate(suggestion.kind === "patrol" ? `/patrol/${suggestion.regionId}` : `/play/${suggestion.regionId}/${suggestion.nodeId}`)
+            }
+          >
+            {t("map.go")} ▶
+          </button>
+        )}
       </div>
     </main>
   );

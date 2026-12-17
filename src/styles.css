@@ -252,3 +252,5 @@ h1, h2, h3 { margin: 0.3em 0; line-height: 1.2; }
 .week-axis { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; color: var(--ink-soft); font-size: 0.9rem; padding-top: 4px; }
 .week-limit { position: absolute; left: 0; right: 0; border-top: 2px dashed #94a3b8; pointer-events: none; }
 .week-limit span { position: absolute; left: 0; top: -1.5em; padding: 0 4px; font-size: 0.8rem; color: var(--ink-soft); background: #f8fafcd0; border-radius: 4px; }
+.map-companion { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+.map-go { min-height: 56px; }
