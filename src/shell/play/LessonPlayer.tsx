@@ -126,7 +126,7 @@ export function LessonPlayer({ subject, region, nodeId, onExit }: Props) {
 
         {step.type === "show" && (
           <div className="lesson-show">
-            <VisualRow visuals={step.visuals} />
+            <VisualRow key={index} visuals={step.visuals} animated />
             {step.caption && <p className="caption">{step.caption}</p>}
           </div>
         )}

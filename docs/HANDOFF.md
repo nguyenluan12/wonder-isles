@@ -33,7 +33,9 @@
 1. Thêm nội dung: mỗi vùng Anh/Lý hiện có khoảng 14–20 câu mỗi dải → nâng lên 30 để ít lặp. (~~Bãi Hình Khối~~ đã xong: `subjects/math/shapes.ts`, Mầm/Chồi, nằm giữa Rừng Cộng Trừ và Núi Nhân Chia.)
 2. Xưởng câu hỏi: ~~xuất/nhập file JSON~~ (đã xong: `exportQuestions`/`parseQuestionsFile`/`mergeQuestions`, định dạng `{format:"qdtt-questions",version:1,questions}`). Còn: cho chọn hình từ theme pack cho câu hỏi.
 3. ~~Kiểm thử điện thoại~~ (đã có project `phone` 390×844 trong Playwright; CSS `@media (max-width: 480px)`).
-4. Bài Khám phá có hoạt cảnh (motion) cho bước `show`.
+4. ~~Hoạt cảnh bước `show`~~ (đã xong: `VisualRow animated`, các hình lần lượt xuất hiện).
+5. Tăng ngân hàng câu Anh/Lý lên ~30 câu/dải/vùng (soạn trực tiếp vào `subjects/*/items.json`; id `en.*`, `en2.*`, `ph.*`, `ph2.*`; chạy `npm run validate:content`).
+6. Thêm vùng thứ 3 cho Anh ("Nhà Của Em" — đồ vật trong nhà) và Lý ("Xưởng Ánh Sáng" — ánh sáng & bóng).
 
 ## Ghi chú kỹ thuật dễ vấp
 - Màn hình (trừ ProfilesScreen) được lazy-load → trong test dùng `findBy…` cho phần tử đầu tiên của màn mới.
