@@ -137,7 +137,7 @@ describe("badges", () => {
       await withChild()(store);
       await store.getState().completeLesson("rung-cong-tru.lesson");
     });
-    expect(await screen.findByText("Đã có 1/8 huy hiệu")).toBeInTheDocument();
+    expect(await screen.findByText("Đã có 1/11 huy hiệu")).toBeInTheDocument();
     expect(screen.getByLabelText("Nhà Thám Hiểm")).toBeInTheDocument();
     expect(screen.getByLabelText("Siêu Sao — Chưa có")).toBeInTheDocument();
   });

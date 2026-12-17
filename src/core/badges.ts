@@ -5,6 +5,7 @@ import { isRegionConquered } from "./progression";
 
 /** Dữ liệu đủ để tính huy hiệu (huy hiệu được tính lại từ tiến trình, không lưu riêng). */
 export type BadgeInput = {
+  /** Các vùng dành cho dải tuổi của trẻ. */
   regions: Region[];
   nodes: NodeResults;
   fog: Record<string, FogState>;
@@ -73,6 +74,20 @@ export const BADGES: readonly Badge[] = [
     description: "Thú đồng hành tiến hóa lần cuối",
     earned: (i) => i.companionStage === 3,
   },
+  ...[
+    { islandId: "so-hoc", id: "bac-thay-so-hoc", asset: "badge-math", name: "Bậc Thầy Số Học" },
+    { islandId: "ngon-tu", id: "bac-thay-ngon-tu", asset: "badge-english", name: "Bậc Thầy Ngôn Từ" },
+    { islandId: "nang-luong", id: "bac-thay-nang-luong", asset: "badge-physics", name: "Bậc Thầy Năng Lượng" },
+  ].map(
+    ({ islandId, ...b }): Badge => ({
+      ...b,
+      description: "Thắp sáng mọi Hải Đăng trên đảo",
+      earned: (i) => {
+        const own = i.regions.filter((r) => r.islandId === islandId);
+        return own.length > 0 && own.every((r) => isRegionConquered(r, i.nodes));
+      },
+    }),
+  ),
 ];
 
 export function earnedBadges(input: BadgeInput): string[] {

@@ -149,6 +149,9 @@ export const THEME: Record<string, AssetDef> = {
   "badge-super": { emoji: "💫", label: "huy hiệu siêu sao" },
   "badge-guard": { emoji: "🔦", label: "huy hiệu người gác đèn" },
   "badge-home": { emoji: "🏡", label: "huy hiệu nhà đẹp" },
+  "badge-math": { emoji: "🧮", label: "huy hiệu bậc thầy số học" },
+  "badge-english": { emoji: "📚", label: "huy hiệu bậc thầy ngôn từ" },
+  "badge-physics": { emoji: "🔬", label: "huy hiệu bậc thầy năng lượng" },
   "badge-dragon": { emoji: "🐉", label: "huy hiệu bạn đồng hành trưởng thành" },
   // Ánh sáng
   sun: { emoji: "☀️", label: "mặt trời" },

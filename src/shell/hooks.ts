@@ -28,7 +28,7 @@ export function companionOf(profile: Profile, progress: ProfileProgress) {
 
 export function badgeInputOf(profile: Profile, progress: ProfileProgress): BadgeInput {
   return {
-    regions: getSubjects().flatMap((s) => s.regions),
+    regions: getSubjects().flatMap((s) => regionsForTier(s, profile.tier)),
     nodes: progress.nodes,
     fog: progress.regions,
     homeItems: profile.home.placed.length,

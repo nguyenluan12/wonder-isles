@@ -19,9 +19,16 @@ const base: BadgeInput = { regions, nodes: {}, fog: {}, homeItems: 0, companionS
 const done = (stars: 0 | 1 | 2 | 3) => ({ completed: true, stars });
 
 describe("badges", () => {
-  it("has a catalogue of 8 badges with unique ids", () => {
-    expect(BADGES).toHaveLength(8);
-    expect(new Set(BADGES.map((b) => b.id)).size).toBe(8);
+  it("has a catalogue of 11 badges with unique ids", () => {
+    expect(BADGES).toHaveLength(11);
+    expect(new Set(BADGES.map((b) => b.id)).size).toBe(11);
+  });
+
+  it("awards an island master badge when every region of that island is conquered", () => {
+    const math = [region("m1", "so-hoc"), region("m2", "so-hoc")];
+    const input: BadgeInput = { ...base, regions: math, nodes: { "m1.challenge": done(1) } };
+    expect(earnedBadges(input)).not.toContain("bac-thay-so-hoc");
+    expect(earnedBadges({ ...input, nodes: { ...input.nodes, "m2.challenge": done(1) } })).toContain("bac-thay-so-hoc");
   });
 
   it("earns nothing at the start", () => {

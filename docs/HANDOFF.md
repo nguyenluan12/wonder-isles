@@ -23,7 +23,7 @@
 - [x] Bãi Hình Khối (`subjects/math/shapes.ts`), Nhà Của Em, Xưởng Ánh Sáng → mỗi đảo 3 vùng
 - [x] Xưởng câu hỏi: xuất/nhập JSON (`{format:"qdtt-questions",version:1,questions}`), hình minh họa (`CustomQuestion.image`)
 - [x] Kiểm thử điện thoại (Playwright project `phone`), hoạt cảnh bước `show` (`VisualRow animated`), README
-- [x] Bộ sưu tập huy hiệu `/badges` (8 huy hiệu tính lại từ tiến trình — `core/badges.ts`, không lưu riêng; màn kết quả báo "Huy hiệu mới")
+- [x] Bộ sưu tập huy hiệu `/badges` (11 huy hiệu, gồm 3 "Bậc Thầy" theo đảo; chỉ tính vùng dành cho dải tuổi của trẻ tính lại từ tiến trình — `core/badges.ts`, không lưu riêng; màn kết quả báo "Huy hiệu mới")
 - [x] Màn ăn mừng khi thú tiến hóa (`ResultScreen evolved`), viền focus cho bàn phím
 - [ ] Tài khoản phụ huynh + đồng bộ Supabase — **chờ chủ dự án cung cấp project Supabase**. Thiết kế chi tiết, làm được ngay: `docs/next/supabase-sync.md`.
 
@@ -38,8 +38,7 @@ Toán: Rừng Cộng Trừ, Bãi Hình Khối (Mầm/Chồi), Núi Nhân Chia (C
 ## Việc tiếp theo không cần máy chủ (theo thứ tự)
 1. Tăng ngân hàng câu Anh/Lý lên ~30 câu/dải/vùng để ít lặp (sửa trực tiếp `subjects/*/items.json`, rồi `npm run validate:content`).
 2. Màn tổng kết tiến độ cho trẻ: đã chinh phục bao nhiêu vùng, xem trên bản đồ.
-3. Huy hiệu theo môn (ví dụ "Nhà Toán Học" khi chinh phục cả 3 vùng Toán), thêm vào `core/badges.ts` (test kiểm tra số lượng = 8, nhớ sửa).
-4. Thay emoji bằng đồ họa thật: chỉ cần sửa `assets/theme.ts` (cho phép trả về URL ảnh và cập nhật component `Asset`).
+3. Thay emoji bằng đồ họa thật: chỉ cần sửa `assets/theme.ts` (cho phép trả về URL ảnh và cập nhật component `Asset`).
 
 ## Ghi chú kỹ thuật dễ vấp
 - Màn hình (trừ ProfilesScreen) được lazy-load → trong test dùng `findBy…` cho phần tử đầu tiên của màn mới.
