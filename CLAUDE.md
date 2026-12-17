@@ -1,0 +1,48 @@
+# Quần Đảo Tri Thức — hướng dẫn cho Claude
+
+Game giáo dục cho trẻ 4–11 tuổi (web, ưu tiên cảm ứng). Mỗi môn là một hòn đảo; trẻ cùng thú đồng hành chinh phục các vùng. Người dùng (chủ dự án) nói tiếng Việt, thích Claude **tự quyết theo khuyến nghị tốt nhất rồi làm luôn**, không hỏi nhiều.
+
+**Đọc trước khi làm:** `docs/HANDOFF.md` (trạng thái hiện tại + việc tiếp theo). Chỉ đọc spec/plan trong `docs/superpowers/` khi cần chi tiết lịch sử.
+
+## Lệnh
+
+```bash
+npm run dev            # http://localhost:5173 (người dùng hay tự chạy sẵn — đừng tắt)
+npm test               # Vitest (jsdom) — toàn bộ unit/component test
+npm run typecheck      # tsc --noEmit (TypeScript 7)
+npm run build
+npm run test:e2e       # Playwright (cổng 5199, --bypass-lock vì có thể có dev server khác)
+npm run validate:content  # chỉ test nội dung (src/content)
+```
+Trước khi commit: `npm run typecheck && npm test` (và `npm run test:e2e` nếu đổi UI luồng chính).
+
+## Kiến trúc (src/)
+
+| Thư mục | Vai trò | Được import |
+|---|---|---|
+| `content/` | Hợp đồng dữ liệu: schema Zod (`schema.ts`, `payloads.ts`), kiểu (`types.ts`), `validate.ts`, `itemSource.ts`, `registry.ts` (danh sách môn) | content, lib, subjects (registry) |
+| `core/` | Logic thuần, không React/IO: `skill` (mastery/độ khó), `session` (máy trạng thái lượt chơi), `rewards`, `fog` (ôn tập ngắt quãng), `progression`, `shop`, `companion`, `tier`, `playtime` | content (kiểu), lib |
+| `subjects/<môn>/` | `index.ts` export `SubjectModule`; Toán = bộ sinh (`generator.ts`), Anh/Lý = `items.json` + `lessons.json` | content, lib |
+| `minigames/<type>/` | Plugin React theo `MiniGamePlugin` (`types.ts`), đăng ký ở `registry.ts`. Chỉ hiển thị + chấm 1 câu | content, assets, platform/audio, lib, shell/components |
+| `state/` | `gameStore.ts` (Zustand, tạo bằng `createGameStore(repo, opts)`), `apply.ts` (áp kết quả — thuần), `GameProvider.tsx` (`useGame`) | mọi thứ trừ shell |
+| `platform/` | `storage/` (`ProgressRepo`: Dexie + MemoryRepo, `openRepo`), `audio.ts` (Web Speech) | content, core (kiểu), lib |
+| `shell/` | Màn hình (`screens/`), người chơi bài (`play/`), thành phần chung (`components/`), `hooks.ts` | mọi thứ |
+| `assets/theme.ts` | Theme pack: khóa tài nguyên → emoji tạm | — |
+| `i18n/vi.json` | Mọi chuỗi UI. Khóa chứa `.` thì thay bằng `_` (vd. errorTags) | — |
+
+Router: HashRouter (`src/App.tsx`). Luồng: `/` hồ sơ → `/new` → `/map` → `/region/:id` → `/play/:regionId/:nodeId` | `/patrol/:regionId`; `/shop`, `/parent`.
+
+## Luật chơi (giá trị chuẩn — đừng đổi tùy tiện, có test khóa)
+Mastery `round(0.8m + 0.2·(đúng?100:0))` chỉ lần thử đầu · độ khó 1–5: +1 sau 3 đúng liên tiếp, −1 sau 2 sai · gợi ý 3 bậc (bậc 2 bỏ 1 phương án sai, bậc 3 làm nổi bật đáp án `data-hint="true"`) · luyện tập 6 câu (≥90% 3★, ≥70% 2★) · Hộ Vệ 6 máu, tối đa 14 câu (≤7 câu 3★, ≤10 2★) · tuần tra 5 câu, interval ×2 nếu ≥80% (tối đa 30 ngày), về 1 ngày nếu <50% · vỏ sò +1/câu đúng lần đầu, +5/nút · thú tiến hóa ở 9★ và 24★ · tuổi→dải: ≤5 mam, 6–7 choi, ≥8 tan.
+
+## Cách mở rộng
+- **Môn mới:** `src/subjects/<mon>/index.ts` (+ JSON) → thêm vào `SUBJECTS` trong `content/registry.ts`. `registry.test.ts` tự kiểm: schema, mỗi vùng×dải có 1 bài Khám phá, ≥14 câu/vùng/dải nếu dùng ngân hàng.
+- **Kiểu chơi mới:** schema payload ở `content/payloads.ts` + `MiniGameTypeSchema` trong `schema.ts`, plugin ở `minigames/<type>/index.tsx`, đăng ký `minigames/registry.ts`, test trong `minigames/minigames.test.tsx`.
+- **Tài nguyên mới:** thêm khóa vào `assets/theme.ts`.
+- Nội dung JSON từng được sinh bằng script Python tạm; giờ JSON là bản gốc — sửa trực tiếp.
+
+## Quy ước
+- TDD: viết test trước. Test UI dùng Testing Library + `MemoryRepo`; `src/test/setup.ts` có cleanup + fake-indexeddb + i18n.
+- Commit nhỏ theo task, message tiếng Anh dạng `feat(scope): ...`, kết thúc bằng dòng `Co-Authored-By` theo hướng dẫn hệ thống.
+- Không màn hình lỗi cho trẻ: plugin lỗi → `skip`. Không cơ chế gây nghiện (hộp quà ngẫu nhiên, chuỗi ngày).
+- Thư viện là bản rất mới (React 19, react-router 8, motion 15, i18next 27, zod 4, fast-check 5 — `import * as fc`, Vite 8, TS 7). Kiểm tra API thật trong `node_modules` khi nghi ngờ.

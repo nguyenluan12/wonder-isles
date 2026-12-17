@@ -1,0 +1,27 @@
+# HANDOFF — trạng thái & việc tiếp theo
+
+> Cập nhật file này **sau mỗi tính năng hoàn thành** (ngắn gọn). Phiên Claude mới: đọc `CLAUDE.md` rồi file này là đủ để làm tiếp.
+
+## Nhánh git
+- `master`: chỉ có commit khởi tạo (chưa merge gì — chủ dự án chưa quyết định).
+- `feat/nen-mong` → `feat/demo-choi-duoc` → `feat/moc-b` (xếp chồng). **Làm tiếp trên `feat/moc-b`** (hoặc nhánh mới tách từ nó). Không merge vào master khi chưa được hỏi.
+
+## Đã xong
+- **Mốc A (demo chơi được):** 3 đảo (Toán sinh câu hỏi; Anh 58 câu; Lý 50 câu), 9 bài Khám phá, 6 mini-game, Hộ Vệ, sương mù/tuần tra, tiệm phụ kiện, góc phụ huynh (cổng phép nhân, thành thạo, lỗi hay gặp, giới hạn phút/ngày), IndexedDB, E2E Playwright.
+
+## Mốc B — đang làm (tick khi xong)
+- [ ] Phụ huynh đổi dải tuổi của trẻ trong góc phụ huynh
+- [ ] Kiểm tra hành trang (xếp trình độ) sau khi nở trứng
+- [ ] Khu nhà: mua & đặt đồ trang trí bằng vỏ sò
+- [ ] Nhiều vùng mỗi đảo + vùng mới "Núi Nhân Chia" (nhân/chia, dải Chồi/Tán)
+- [ ] PWA (cài như app, chơi offline) + tách bundle (lazy routes)
+- [ ] Tài khoản phụ huynh + đồng bộ Supabase — **cần chủ dự án cung cấp project Supabase**; thiết kế: cài `SupabaseRepo implements ProgressRepo` trong `platform/storage`, không đổi interface.
+
+## Mốc C (sau)
+Giáo viên/lớp học, CMS biên soạn có AI hỗ trợ, đóng gói Capacitor, AI trong game có rào chắn, đa ngôn ngữ UI.
+
+## Ghi chú kỹ thuật dễ vấp
+- Tên truy cập của nút lựa chọn gồm cả nhãn emoji (vd. "chấm chấm 2") → trong test dùng regex `/2$/`.
+- `useAutoSpeak` chỉ đọc khi `key` đổi. Thiết bị không có giọng → `canSpeak` false → nút loa ẩn.
+- Playwright: cần `await expect(x).toBeVisible()` trước vòng lặp `isVisible()`.
+- `ProfileProgress` có thể thiếu trường mới ở dữ liệu cũ → repo gộp với `emptyProgress()` khi đọc. Làm tương tự với `Profile` khi thêm trường.
