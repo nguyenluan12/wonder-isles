@@ -10,6 +10,9 @@ import { WeekChart } from "../components/WeekChart";
 import { QuestionStudio } from "./QuestionStudio";
 import { SyncPanel } from "./SyncPanel";
 import { skillsForTier } from "../hooks";
+import { houseLevel, levelDef } from "../../core/home";
+import { earnedByReason, totalSpent } from "../../core/wallet";
+import type { Profile } from "../../platform/storage/model";
 
 const LIMITS = [null, 15, 30, 45, 60, 90];
 
@@ -108,7 +111,7 @@ function Report({ profileId }: { profileId: string }) {
         <select
           value={settings.dailyLimitMinutes ?? ""}
           onChange={async (e) => {
-            const next = { dailyLimitMinutes: e.target.value === "" ? null : Number(e.target.value) };
+            const next = { ...settings, dailyLimitMinutes: e.target.value === "" ? null : Number(e.target.value) };
             await saveSettings(profile.id, next);
             setReport({ ...report, settings: next });
           }}
@@ -119,6 +122,21 @@ function Report({ profileId }: { profileId: string }) {
             </option>
           ))}
         </select>
+      </label>
+
+      <RewardsReport profile={profile} />
+
+      <label className="limit check">
+        <input
+          type="checkbox"
+          checked={settings.shopMath !== false}
+          onChange={async (e) => {
+            const next = { ...settings, shopMath: e.target.checked };
+            await saveSettings(profile.id, next);
+            setReport({ ...report, settings: next });
+          }}
+        />{" "}
+        {t("parent.shopMath")}
       </label>
 
       <h3>{t("parent.skills")}</h3>
@@ -220,5 +238,45 @@ export function ParentScreen() {
         </>
       )}
     </main>
+  );
+}
+
+const REASON_GROUP: Record<string, string> = {
+  session: "learn",
+  lesson: "learn",
+  patrol: "learn",
+  legacy: "learn",
+  fruit: "fruit",
+  visit: "visit",
+  checkout: "checkout",
+};
+
+/** Phần thưởng: vỏ sò kiếm từ đâu, đã tiêu bao nhiêu, nhà và đồ đã có. */
+function RewardsReport({ profile }: { profile: Profile }) {
+  const { t } = useTranslation();
+  const groups: Record<string, number> = {};
+  for (const [reason, n] of Object.entries(earnedByReason(profile.ledger))) {
+    const g = REASON_GROUP[reason] ?? "other";
+    groups[g] = (groups[g] ?? 0) + n;
+  }
+  const items = Object.values(profile.ledger.spent).filter((s) => s.item.startsWith("home:") && s.price > 0).length;
+  return (
+    <>
+      <h3>{t("parent.rewards")}</h3>
+      <p>
+        {t("parent.house", { name: levelDef(houseLevel(profile.ledger)).name })} · {t("parent.itemsBought", { count: items })} ·{" "}
+        {t("parent.shellsNow", { count: profile.shells })} · {t("parent.shellsSpent", { count: totalSpent(profile.ledger) })}
+      </p>
+      <ul className="rewards-breakdown">
+        {["learn", "fruit", "visit", "checkout", "other"]
+          .filter((g) => groups[g])
+          .map((g) => (
+            <li key={g}>
+              {t(`parent.earn_${g}`)}: <strong>{groups[g]}</strong>
+            </li>
+          ))}
+      </ul>
+      <p className="parent-note">{t("parent.rewardsNote")}</p>
+    </>
   );
 }

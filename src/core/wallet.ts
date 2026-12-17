@@ -51,3 +51,16 @@ function union<T>(a: Record<string, T>, b: Record<string, T>): Record<string, T>
 export function mergeLedger(a: Ledger, b: Ledger): Ledger {
   return { earned: union(a.earned, b.earned), spent: union(a.spent, b.spent) };
 }
+
+/** Tổng thu theo nguồn (cho báo cáo phụ huynh). */
+export function earnedByReason(l: Ledger): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const e of Object.values(l.earned)) out[e.reason] = (out[e.reason] ?? 0) + e.amount;
+  return out;
+}
+
+export function totalSpent(l: Ledger): number {
+  let n = 0;
+  for (const s of Object.values(l.spent)) n += s.price;
+  return n;
+}

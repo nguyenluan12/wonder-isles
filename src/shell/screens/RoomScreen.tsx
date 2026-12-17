@@ -64,6 +64,7 @@ function Room({ room }: { room: RoomDef }) {
   const store = useGame((s) => s.storeHomeItem);
   const setGoal = useGame((s) => s.setHomeGoal);
   const rewardCheckout = useGame((s) => s.rewardCheckout);
+  const settings = useGame((s) => s.settings);
   const paint = useGame((s) => s.paintHomeRoom);
   const roomLayout = profile.home.rooms[room.id];
   const buyPaint = async (id: string) => {
@@ -162,7 +163,7 @@ function Room({ room }: { room: RoomDef }) {
 
   const startBuy = () => {
     if (!trialItem) return;
-    const q = checkoutQuestion(profile.tier, profile.shells, trialItem.price, Date.now());
+    const q = settings.shopMath === false ? null : checkoutQuestion(profile.tier, profile.shells, trialItem.price, Date.now());
     if (q) setQuiz(q);
     else void buy();
   };

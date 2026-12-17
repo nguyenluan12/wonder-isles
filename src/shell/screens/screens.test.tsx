@@ -371,6 +371,12 @@ describe("parent corner", () => {
     fireEvent.click(screen.getByRole("button", { name: "Vào" }));
     expect(await screen.findByRole("tab", { name: "Na" })).toBeInTheDocument();
     expect(await screen.findByText("Phép cộng")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Phần thưởng & khu nhà" })).toBeInTheDocument();
+    expect(screen.getByText(/Nhà: Lều nhỏ/)).toBeInTheDocument();
+    const shopMath = screen.getByRole("checkbox", { name: /mua xong còn bao nhiêu vỏ/ });
+    expect(shopMath).toBeChecked();
+    fireEvent.click(shopMath);
+    await waitFor(() => expect(screen.getByRole("checkbox", { name: /mua xong còn bao nhiêu vỏ/ })).not.toBeChecked());
     fireEvent.change(screen.getByLabelText(/Dải học/), { target: { value: "tan" } });
     expect(await screen.findByText("Câu giao tiếp khi mua bán")).toBeInTheDocument();
   });

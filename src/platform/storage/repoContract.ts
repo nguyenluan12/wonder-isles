@@ -81,6 +81,8 @@ export function runRepoContract(name: string, makeRepo: () => ProgressRepo) {
       expect(await repo.getSettings("a")).toEqual({ dailyLimitMinutes: null });
       await repo.saveSettings("a", { dailyLimitMinutes: 30 });
       expect(await repo.getSettings("a")).toEqual({ dailyLimitMinutes: 30 });
+      await repo.saveSettings("a", { dailyLimitMinutes: 30, shopMath: false });
+      expect(await repo.getSettings("a")).toEqual({ dailyLimitMinutes: 30, shopMath: false });
     });
 
     it("stores custom questions in order", async () => {

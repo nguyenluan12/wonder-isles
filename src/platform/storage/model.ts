@@ -51,7 +51,11 @@ export type ProfileProgress = {
   errorTags: Record<string, number>;
 };
 
-export type ProfileSettings = { dailyLimitMinutes: number | null };
+export type ProfileSettings = {
+  dailyLimitMinutes: number | null;
+  /** "Tính giúp thú" khi mua đồ (mặc định bật; false = tắt). */
+  shopMath?: boolean;
+};
 
 export const DEFAULT_SETTINGS: ProfileSettings = { dailyLimitMinutes: null };
 

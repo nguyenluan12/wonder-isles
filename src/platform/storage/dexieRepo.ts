@@ -95,7 +95,9 @@ export class DexieRepo implements ProgressRepo {
 
   async getSettings(profileId: string) {
     const row = await this.db.settings.get(profileId);
-    return row ? { dailyLimitMinutes: row.dailyLimitMinutes } : { ...DEFAULT_SETTINGS };
+    if (!row) return { ...DEFAULT_SETTINGS };
+    const { profileId: _id, ...settings } = row;
+    return { ...DEFAULT_SETTINGS, ...settings };
   }
 
   async saveSettings(profileId: string, s: ProfileSettings) {

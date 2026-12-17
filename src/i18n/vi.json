@@ -120,7 +120,19 @@
     "dayValue": "{{day}}: {{count}} phút",
     "limitLine": "Giới hạn {{count}} phút",
     "conquered": "Vùng đã chinh phục: {{done}}/{{total}}",
-    "week": "Thời gian chơi 7 ngày"
+    "week": "Thời gian chơi 7 ngày",
+    "rewards": "Phần thưởng & khu nhà",
+    "house": "Nhà: {{name}}",
+    "itemsBought": "{{count}} món đồ đã mua",
+    "shellsNow": "Đang có {{count}} vỏ sò",
+    "shellsSpent": "đã tiêu {{count}}",
+    "earn_learn": "Vỏ từ học bài",
+    "earn_fruit": "Vỏ từ hái quả Cây Tri Thức (mỗi lượt học một quả)",
+    "earn_visit": "Vỏ từ câu đố của Hộ Vệ",
+    "earn_checkout": "Vỏ từ \"Tính giúp thú\"",
+    "earn_other": "Khác",
+    "rewardsNote": "Vỏ sò chỉ kiếm được bằng cách học (không mua bằng tiền thật, không hộp quà ngẫu nhiên). Nhà lớn và xe lớn cần thêm sao và vùng đã chinh phục.",
+    "shopMath": "Hỏi phép tính \"mua xong còn bao nhiêu vỏ\" khi bé mua đồ (từ 6 tuổi)"
   },
   "tiers": {
     "mam": "Mầm (4–6 tuổi)",
