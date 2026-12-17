@@ -1,0 +1,1437 @@
+[
+  {
+    "id": "ph.mam.001",
+    "skillId": "phys.float-sink",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "float-sink-lab",
+    "prompt": "Hòn đá sẽ nổi hay chìm?",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Đá đặc và chắc, không có chỗ rỗng.",
+      "Hòn đá chìm. Chạm vào nút Chìm nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "stone",
+        "name": "Hòn đá"
+      },
+      "floats": false
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.mam.002",
+    "skillId": "phys.float-sink",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "float-sink-lab",
+    "prompt": "Chiếc lá sẽ nổi hay chìm?",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Lá rất mỏng và nhẹ.",
+      "Chiếc lá nổi. Chạm vào nút Nổi nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "leaf",
+        "name": "Chiếc lá"
+      },
+      "floats": true
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.mam.003",
+    "skillId": "phys.float-sink",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "float-sink-lab",
+    "prompt": "Vịt cao su sẽ nổi hay chìm?",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Bên trong vịt cao su có không khí.",
+      "Vịt cao su nổi. Chạm vào nút Nổi nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "duck",
+        "name": "Vịt cao su"
+      },
+      "floats": true
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.mam.004",
+    "skillId": "phys.float-sink",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "float-sink-lab",
+    "prompt": "Mỏ neo sẽ nổi hay chìm?",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Mỏ neo làm bằng sắt đặc để giữ tàu.",
+      "Mỏ neo chìm. Chạm vào nút Chìm nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "anchor",
+        "name": "Mỏ neo"
+      },
+      "floats": false
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.mam.005",
+    "skillId": "phys.float-sink",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "float-sink-lab",
+    "prompt": "Quả bóng sẽ nổi hay chìm?",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Quả bóng chứa đầy không khí.",
+      "Quả bóng nổi. Chạm vào nút Nổi nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "ball",
+        "name": "Quả bóng"
+      },
+      "floats": true
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.mam.006",
+    "skillId": "phys.float-sink",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "float-sink-lab",
+    "prompt": "Chiếc lông vũ sẽ nổi hay chìm?",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Lông vũ rất nhẹ và xốp.",
+      "Chiếc lông vũ nổi. Chạm vào nút Nổi nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "feather",
+        "name": "Chiếc lông vũ"
+      },
+      "floats": true
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.mam.007",
+    "skillId": "phys.float-sink",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "float-sink-lab",
+    "prompt": "Chiếc thìa kim loại sẽ nổi hay chìm?",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Thìa làm bằng kim loại đặc.",
+      "Chiếc thìa kim loại chìm. Chạm vào nút Chìm nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "spoon",
+        "name": "Chiếc thìa kim loại"
+      },
+      "floats": false
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.mam.008",
+    "skillId": "phys.float-sink",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "float-sink-lab",
+    "prompt": "Chai nhựa rỗng sẽ nổi hay chìm?",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Chai rỗng chứa đầy không khí.",
+      "Chai nhựa rỗng nổi. Chạm vào nút Nổi nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "bottle",
+        "name": "Chai nhựa rỗng"
+      },
+      "floats": true
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.mam.009",
+    "skillId": "phys.float-sink",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "float-sink-lab",
+    "prompt": "Chiếc chìa khóa sẽ nổi hay chìm?",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Chìa khóa làm bằng kim loại đặc.",
+      "Chiếc chìa khóa chìm. Chạm vào nút Chìm nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "key",
+        "name": "Chiếc chìa khóa"
+      },
+      "floats": false,
+      "misconceptionTag": "physics.small-always-floats"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.mam.010",
+    "skillId": "phys.float-sink",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "float-sink-lab",
+    "prompt": "Miếng bọt biển sẽ nổi hay chìm?",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Bọt biển có rất nhiều lỗ chứa không khí.",
+      "Miếng bọt biển nổi. Chạm vào nút Nổi nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "sponge",
+        "name": "Miếng bọt biển"
+      },
+      "floats": true
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.mam.011",
+    "skillId": "phys.float-sink",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "float-sink-lab",
+    "prompt": "Đồng xu sẽ nổi hay chìm?",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Đồng xu nhỏ nhưng làm bằng kim loại đặc.",
+      "Đồng xu chìm. Chạm vào nút Chìm nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "coin",
+        "name": "Đồng xu"
+      },
+      "floats": false,
+      "misconceptionTag": "physics.small-always-floats"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.mam.012",
+    "skillId": "phys.float-sink",
+    "tier": "mam",
+    "difficulty": 4,
+    "minigame": "float-sink-lab",
+    "prompt": "Khúc gỗ sẽ nổi hay chìm?",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Gỗ nhẹ hơn nước, dù khúc gỗ rất to.",
+      "Khúc gỗ nổi. Chạm vào nút Nổi nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "log",
+        "name": "Khúc gỗ"
+      },
+      "floats": true,
+      "misconceptionTag": "physics.heavy-always-sinks"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.mam.013",
+    "skillId": "phys.float-sink",
+    "tier": "mam",
+    "difficulty": 4,
+    "minigame": "float-sink-lab",
+    "prompt": "Viên đá lạnh sẽ nổi hay chìm?",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Nước đá nhẹ hơn nước lỏng một chút.",
+      "Viên đá lạnh nổi. Chạm vào nút Nổi nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "ice",
+        "name": "Viên đá lạnh"
+      },
+      "floats": true,
+      "misconceptionTag": "physics.ice-sinks"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.mam.014",
+    "skillId": "phys.float-sink",
+    "tier": "mam",
+    "difficulty": 5,
+    "minigame": "float-sink-lab",
+    "prompt": "Con tàu sẽ nổi hay chìm?",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Tàu có nhiều khoảng rỗng chứa không khí.",
+      "Con tàu nổi. Chạm vào nút Nổi nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "ship",
+        "name": "Con tàu"
+      },
+      "floats": true,
+      "misconceptionTag": "physics.heavy-always-sinks"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.mam.015",
+    "skillId": "phys.float-sink",
+    "tier": "mam",
+    "difficulty": 5,
+    "minigame": "float-sink-lab",
+    "prompt": "Quả dừa sẽ nổi hay chìm?",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Quả dừa có lớp xơ xốp chứa không khí.",
+      "Quả dừa nổi. Chạm vào nút Nổi nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "coconut",
+        "name": "Quả dừa"
+      },
+      "floats": true,
+      "misconceptionTag": "physics.heavy-always-sinks"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.mam.016",
+    "skillId": "phys.float-sink",
+    "tier": "mam",
+    "difficulty": 5,
+    "minigame": "float-sink-lab",
+    "prompt": "Quả trứng sẽ nổi hay chìm?",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Trứng tươi nặng hơn nước cùng kích thước.",
+      "Quả trứng chìm. Chạm vào nút Chìm nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "egg",
+        "name": "Quả trứng"
+      },
+      "floats": false
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.choi.017",
+    "skillId": "phys.float-sink",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "float-sink-lab",
+    "prompt": "Bút chì sẽ nổi hay chìm?",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Bút chì làm bằng gỗ.",
+      "Bút chì nổi. Chạm vào nút Nổi nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "pencil",
+        "name": "Bút chì"
+      },
+      "floats": true
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.choi.018",
+    "skillId": "phys.float-sink",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "float-sink-lab",
+    "prompt": "Con ốc sắt sẽ nổi hay chìm?",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Sắt nặng hơn nước cùng kích thước.",
+      "Con ốc sắt chìm. Chạm vào nút Chìm nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "nail",
+        "name": "Con ốc sắt"
+      },
+      "floats": false,
+      "misconceptionTag": "physics.small-always-floats"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.choi.019",
+    "skillId": "phys.float-sink",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "float-sink-lab",
+    "prompt": "Cây nến sẽ nổi hay chìm?",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Sáp nến nhẹ hơn nước.",
+      "Cây nến nổi. Chạm vào nút Nổi nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "candle",
+        "name": "Cây nến"
+      },
+      "floats": true
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.choi.020",
+    "skillId": "phys.float-sink",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "float-sink-lab",
+    "prompt": "Cái kẹp giấy sẽ nổi hay chìm?",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Kẹp giấy làm bằng kim loại.",
+      "Cái kẹp giấy chìm. Chạm vào nút Chìm nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "paperclip",
+        "name": "Cái kẹp giấy"
+      },
+      "floats": false,
+      "misconceptionTag": "physics.small-always-floats"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.choi.021",
+    "skillId": "phys.float-sink",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "float-sink-lab",
+    "prompt": "Quả táo sẽ nổi hay chìm?",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Trong quả táo có nhiều không khí.",
+      "Quả táo nổi. Chạm vào nút Nổi nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "apple",
+        "name": "Quả táo"
+      },
+      "floats": true
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.choi.022",
+    "skillId": "phys.float-sink",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "float-sink-lab",
+    "prompt": "Viên bi thủy tinh sẽ nổi hay chìm?",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Thủy tinh đặc nặng hơn nước.",
+      "Viên bi thủy tinh chìm. Chạm vào nút Chìm nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "marble",
+        "name": "Viên bi thủy tinh"
+      },
+      "floats": false,
+      "misconceptionTag": "physics.small-always-floats"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.choi.023",
+    "skillId": "phys.float-sink",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "float-sink-lab",
+    "prompt": "Thuyền buồm sẽ nổi hay chìm?",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Thuyền có lòng rỗng chứa không khí.",
+      "Thuyền buồm nổi. Chạm vào nút Nổi nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "boat",
+        "name": "Thuyền buồm"
+      },
+      "floats": true
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.choi.024",
+    "skillId": "phys.float-sink",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "float-sink-lab",
+    "prompt": "Củ khoai tây sẽ nổi hay chìm?",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Khoai tây đặc, nặng hơn nước cùng kích thước.",
+      "Củ khoai tây chìm. Chạm vào nút Chìm nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "potato",
+        "name": "Củ khoai tây"
+      },
+      "floats": false
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.tan.025",
+    "skillId": "phys.float-sink",
+    "tier": "tan",
+    "difficulty": 1,
+    "minigame": "float-sink-lab",
+    "prompt": "Chiếc nhẫn sẽ nổi hay chìm?",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Nhẫn làm bằng kim loại.",
+      "Chiếc nhẫn chìm. Chạm vào nút Chìm nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "ring",
+        "name": "Chiếc nhẫn"
+      },
+      "floats": false,
+      "misconceptionTag": "physics.small-always-floats"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.tan.026",
+    "skillId": "phys.float-sink",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "float-sink-lab",
+    "prompt": "Con tàu sẽ nổi hay chìm?",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Tàu có nhiều khoảng rỗng chứa không khí.",
+      "Con tàu nổi. Chạm vào nút Nổi nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "ship",
+        "name": "Con tàu"
+      },
+      "floats": true,
+      "misconceptionTag": "physics.heavy-always-sinks"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.tan.027",
+    "skillId": "phys.float-sink",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "float-sink-lab",
+    "prompt": "Viên đá lạnh sẽ nổi hay chìm?",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Nước đá nhẹ hơn nước lỏng một chút.",
+      "Viên đá lạnh nổi. Chạm vào nút Nổi nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "ice",
+        "name": "Viên đá lạnh"
+      },
+      "floats": true,
+      "misconceptionTag": "physics.ice-sinks"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.tan.028",
+    "skillId": "phys.float-sink",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "float-sink-lab",
+    "prompt": "Quả trứng sẽ nổi hay chìm?",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Trứng tươi nặng hơn nước cùng kích thước.",
+      "Quả trứng chìm. Chạm vào nút Chìm nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "egg",
+        "name": "Quả trứng"
+      },
+      "floats": false
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.tan.029",
+    "skillId": "phys.float-sink",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "float-sink-lab",
+    "prompt": "Quả dừa sẽ nổi hay chìm?",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Quả dừa có lớp xơ xốp chứa không khí.",
+      "Quả dừa nổi. Chạm vào nút Nổi nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "coconut",
+        "name": "Quả dừa"
+      },
+      "floats": true,
+      "misconceptionTag": "physics.heavy-always-sinks"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.tan.030",
+    "skillId": "phys.float-sink",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "float-sink-lab",
+    "prompt": "Cái kéo sẽ nổi hay chìm?",
+    "hints": [
+      "Vật này làm bằng gì nhỉ?",
+      "Kéo làm bằng kim loại.",
+      "Cái kéo chìm. Chạm vào nút Chìm nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "scissors",
+        "name": "Cái kéo"
+      },
+      "floats": false
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.choi.031",
+    "skillId": "phys.materials",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Chiếc thìa thường làm bằng gì?",
+    "hints": [
+      "Hãy nghĩ: vật này cứng hay mềm, nặng hay nhẹ?",
+      "Sờ vào thấy lạnh và cứng thường là kim loại; nhẹ và có vân thường là gỗ.",
+      "Chiếc thìa thường làm bằng kim loại."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "spoon",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "mat-plastic",
+          "asset": "mat-plastic",
+          "text": "Nhựa"
+        },
+        {
+          "id": "mat-stone",
+          "asset": "mat-stone",
+          "text": "Đá"
+        },
+        {
+          "id": "mat-metal",
+          "asset": "mat-metal",
+          "text": "Kim loại"
+        }
+      ],
+      "answerId": "mat-metal"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.choi.032",
+    "skillId": "phys.materials",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Bút chì thường làm bằng gì?",
+    "hints": [
+      "Hãy nghĩ: vật này cứng hay mềm, nặng hay nhẹ?",
+      "Sờ vào thấy lạnh và cứng thường là kim loại; nhẹ và có vân thường là gỗ.",
+      "Bút chì thường làm bằng gỗ."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "pencil",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "mat-metal",
+          "asset": "mat-metal",
+          "text": "Kim loại"
+        },
+        {
+          "id": "mat-stone",
+          "asset": "mat-stone",
+          "text": "Đá"
+        },
+        {
+          "id": "mat-wood",
+          "asset": "mat-wood",
+          "text": "Gỗ"
+        }
+      ],
+      "answerId": "mat-wood"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.choi.033",
+    "skillId": "phys.materials",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Chai nước thường làm bằng gì?",
+    "hints": [
+      "Hãy nghĩ: vật này cứng hay mềm, nặng hay nhẹ?",
+      "Sờ vào thấy lạnh và cứng thường là kim loại; nhẹ và có vân thường là gỗ.",
+      "Chai nước thường làm bằng nhựa."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "bottle",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "mat-metal",
+          "asset": "mat-metal",
+          "text": "Kim loại"
+        },
+        {
+          "id": "mat-glass",
+          "asset": "mat-glass",
+          "text": "Thủy tinh"
+        },
+        {
+          "id": "mat-plastic",
+          "asset": "mat-plastic",
+          "text": "Nhựa"
+        }
+      ],
+      "answerId": "mat-plastic"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.choi.034",
+    "skillId": "phys.materials",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Viên bi thường làm bằng gì?",
+    "hints": [
+      "Hãy nghĩ: vật này cứng hay mềm, nặng hay nhẹ?",
+      "Sờ vào thấy lạnh và cứng thường là kim loại; nhẹ và có vân thường là gỗ.",
+      "Viên bi thường làm bằng thủy tinh."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "marble",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "mat-glass",
+          "asset": "mat-glass",
+          "text": "Thủy tinh"
+        },
+        {
+          "id": "mat-stone",
+          "asset": "mat-stone",
+          "text": "Đá"
+        },
+        {
+          "id": "mat-plastic",
+          "asset": "mat-plastic",
+          "text": "Nhựa"
+        }
+      ],
+      "answerId": "mat-glass"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.choi.035",
+    "skillId": "phys.materials",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Chìa khóa thường làm bằng gì?",
+    "hints": [
+      "Hãy nghĩ: vật này cứng hay mềm, nặng hay nhẹ?",
+      "Sờ vào thấy lạnh và cứng thường là kim loại; nhẹ và có vân thường là gỗ.",
+      "Chìa khóa thường làm bằng kim loại."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "key",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "mat-metal",
+          "asset": "mat-metal",
+          "text": "Kim loại"
+        },
+        {
+          "id": "mat-wood",
+          "asset": "mat-wood",
+          "text": "Gỗ"
+        },
+        {
+          "id": "mat-glass",
+          "asset": "mat-glass",
+          "text": "Thủy tinh"
+        }
+      ],
+      "answerId": "mat-metal"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.choi.036",
+    "skillId": "phys.materials",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Khúc gỗ thường làm bằng gì?",
+    "hints": [
+      "Hãy nghĩ: vật này cứng hay mềm, nặng hay nhẹ?",
+      "Sờ vào thấy lạnh và cứng thường là kim loại; nhẹ và có vân thường là gỗ.",
+      "Khúc gỗ thường làm bằng gỗ."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "log",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "mat-plastic",
+          "asset": "mat-plastic",
+          "text": "Nhựa"
+        },
+        {
+          "id": "mat-wood",
+          "asset": "mat-wood",
+          "text": "Gỗ"
+        },
+        {
+          "id": "mat-metal",
+          "asset": "mat-metal",
+          "text": "Kim loại"
+        }
+      ],
+      "answerId": "mat-wood"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.choi.037",
+    "skillId": "phys.materials",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Vịt đồ chơi thường làm bằng gì?",
+    "hints": [
+      "Hãy nghĩ: vật này cứng hay mềm, nặng hay nhẹ?",
+      "Sờ vào thấy lạnh và cứng thường là kim loại; nhẹ và có vân thường là gỗ.",
+      "Vịt đồ chơi thường làm bằng nhựa."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "duck",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "mat-plastic",
+          "asset": "mat-plastic",
+          "text": "Nhựa"
+        },
+        {
+          "id": "mat-glass",
+          "asset": "mat-glass",
+          "text": "Thủy tinh"
+        },
+        {
+          "id": "mat-stone",
+          "asset": "mat-stone",
+          "text": "Đá"
+        }
+      ],
+      "answerId": "mat-plastic"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.choi.038",
+    "skillId": "phys.materials",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Mỏ neo thường làm bằng gì?",
+    "hints": [
+      "Hãy nghĩ: vật này cứng hay mềm, nặng hay nhẹ?",
+      "Sờ vào thấy lạnh và cứng thường là kim loại; nhẹ và có vân thường là gỗ.",
+      "Mỏ neo thường làm bằng kim loại."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "anchor",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "mat-plastic",
+          "asset": "mat-plastic",
+          "text": "Nhựa"
+        },
+        {
+          "id": "mat-metal",
+          "asset": "mat-metal",
+          "text": "Kim loại"
+        },
+        {
+          "id": "mat-glass",
+          "asset": "mat-glass",
+          "text": "Thủy tinh"
+        }
+      ],
+      "answerId": "mat-metal"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.choi.039",
+    "skillId": "phys.materials",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "drag-match",
+    "prompt": "Ghép mỗi đồ vật với vật liệu làm ra nó!",
+    "hints": [
+      "Nhìn kỹ từng đồ vật nhé.",
+      "Chạm vào một đồ vật, rồi chạm vào vật liệu của nó.",
+      "chiếc thìa kim loại = kim loại · bút chì = gỗ · chai nhựa rỗng = nhựa"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "asset": "spoon"
+          },
+          "right": {
+            "asset": "mat-metal",
+            "text": "Kim loại"
+          }
+        },
+        {
+          "left": {
+            "asset": "pencil"
+          },
+          "right": {
+            "asset": "mat-wood",
+            "text": "Gỗ"
+          }
+        },
+        {
+          "left": {
+            "asset": "bottle"
+          },
+          "right": {
+            "asset": "mat-plastic",
+            "text": "Nhựa"
+          }
+        }
+      ]
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.choi.040",
+    "skillId": "phys.materials",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "drag-match",
+    "prompt": "Ghép mỗi đồ vật với vật liệu làm ra nó!",
+    "hints": [
+      "Nhìn kỹ từng đồ vật nhé.",
+      "Chạm vào một đồ vật, rồi chạm vào vật liệu của nó.",
+      "viên bi thủy tinh = thủy tinh · hòn đá = đá · chiếc chìa khóa = kim loại"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "asset": "marble"
+          },
+          "right": {
+            "asset": "mat-glass",
+            "text": "Thủy tinh"
+          }
+        },
+        {
+          "left": {
+            "asset": "stone"
+          },
+          "right": {
+            "asset": "mat-stone",
+            "text": "Đá"
+          }
+        },
+        {
+          "left": {
+            "asset": "key"
+          },
+          "right": {
+            "asset": "mat-metal",
+            "text": "Kim loại"
+          }
+        }
+      ]
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.tan.041",
+    "skillId": "phys.materials",
+    "tier": "tan",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Cái kéo thường làm bằng gì?",
+    "hints": [
+      "Hãy nghĩ: vật này cứng hay mềm, nặng hay nhẹ?",
+      "Vật cần sắc bén thường làm bằng kim loại.",
+      "Cái kéo thường làm bằng kim loại."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "scissors",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "mat-stone",
+          "asset": "mat-stone",
+          "text": "Đá"
+        },
+        {
+          "id": "mat-wood",
+          "asset": "mat-wood",
+          "text": "Gỗ"
+        },
+        {
+          "id": "mat-metal",
+          "asset": "mat-metal",
+          "text": "Kim loại"
+        }
+      ],
+      "answerId": "mat-metal"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.tan.042",
+    "skillId": "phys.materials",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Thuyền gỗ thường làm bằng gì?",
+    "hints": [
+      "Hãy nghĩ: vật này cứng hay mềm, nặng hay nhẹ?",
+      "Vật cần sắc bén thường làm bằng kim loại.",
+      "Thuyền gỗ thường làm bằng gỗ."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "boat",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "mat-metal",
+          "asset": "mat-metal",
+          "text": "Kim loại"
+        },
+        {
+          "id": "mat-wood",
+          "asset": "mat-wood",
+          "text": "Gỗ"
+        },
+        {
+          "id": "mat-glass",
+          "asset": "mat-glass",
+          "text": "Thủy tinh"
+        }
+      ],
+      "answerId": "mat-wood"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.tan.043",
+    "skillId": "phys.density",
+    "tier": "tan",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Vì sao con tàu rất nặng vẫn nổi?",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Bên trong tàu có gì?",
+      "Tàu rỗng, chứa nhiều không khí nên nhẹ hơn lượng nước nó chiếm chỗ."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "ship",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai1",
+          "text": "Vì vật nặng luôn nổi",
+          "errorTag": "physics.heavy-always-sinks"
+        },
+        {
+          "id": "dung",
+          "text": "Vì tàu có nhiều khoảng rỗng chứa không khí"
+        },
+        {
+          "id": "sai0",
+          "text": "Vì tàu chạy rất nhanh"
+        }
+      ],
+      "answerId": "dung"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.tan.044",
+    "skillId": "phys.density",
+    "tier": "tan",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Viên bi thủy tinh rất nhỏ. Vì sao nó vẫn chìm?",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "So sánh viên bi với một lượng nước to bằng nó.",
+      "Bi thủy tinh nặng hơn lượng nước cùng kích thước nên chìm."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "marble",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai1",
+          "text": "Vì nước quá lạnh"
+        },
+        {
+          "id": "dung",
+          "text": "Vì thủy tinh đặc nặng hơn nước cùng kích thước"
+        },
+        {
+          "id": "sai0",
+          "text": "Vì vật nhỏ luôn chìm"
+        }
+      ],
+      "answerId": "dung"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.tan.045",
+    "skillId": "phys.density",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Một vật sẽ nổi khi nào?",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Hãy so vật với nước, không chỉ nhìn kích thước.",
+      "Nhẹ hơn lượng nước cùng thể tích thì nổi."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "boat",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai0",
+          "text": "Khi nó to",
+          "errorTag": "physics.big-always-floats"
+        },
+        {
+          "id": "sai1",
+          "text": "Khi nó có màu sáng"
+        },
+        {
+          "id": "dung",
+          "text": "Khi nó nhẹ hơn lượng nước có cùng thể tích với nó"
+        }
+      ],
+      "answerId": "dung"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.tan.046",
+    "skillId": "phys.density",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Khúc gỗ to và chiếc đinh sắt nhỏ, vật nào nổi?",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Gỗ và sắt, chất nào nhẹ hơn nước?",
+      "Gỗ nhẹ hơn nước nên khúc gỗ nổi; sắt nặng hơn nên đinh chìm."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "log",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai0",
+          "text": "Chiếc đinh sắt nhỏ",
+          "errorTag": "physics.small-always-floats"
+        },
+        {
+          "id": "dung",
+          "text": "Khúc gỗ to"
+        },
+        {
+          "id": "sai1",
+          "text": "Cả hai đều chìm",
+          "errorTag": "physics.heavy-always-sinks"
+        }
+      ],
+      "answerId": "dung"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.tan.047",
+    "skillId": "phys.density",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Bóp dẹp một quả bóng nhựa rỗng cho hết không khí. Điều gì dễ xảy ra?",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Không khí bên trong giúp vật nổi.",
+      "Bớt không khí thì vật khó nổi hơn."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "ball",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai0",
+          "text": "Nó nổi cao hơn"
+        },
+        {
+          "id": "sai1",
+          "text": "Không có gì thay đổi"
+        },
+        {
+          "id": "dung",
+          "text": "Nó khó nổi hơn trước"
+        }
+      ],
+      "answerId": "dung"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.tan.048",
+    "skillId": "phys.density",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Vì sao áo phao giúp người nổi trên nước?",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Bên trong áo phao có gì?",
+      "Áo phao nhẹ, chứa không khí/xốp nên giúp người nổi."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "float",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "dung",
+          "text": "Vì áo phao chứa nhiều không khí hoặc chất xốp nhẹ"
+        },
+        {
+          "id": "sai1",
+          "text": "Vì áo phao có màu cam"
+        },
+        {
+          "id": "sai0",
+          "text": "Vì áo phao rất nặng",
+          "errorTag": "physics.heavy-always-sinks"
+        }
+      ],
+      "answerId": "dung"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.tan.049",
+    "skillId": "phys.density",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Thả một quả trứng tươi vào nước muối rất mặn, trứng có thể nổi. Vì sao?",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Muối hòa vào làm nước thay đổi thế nào?",
+      "Nước muối nặng hơn nên đẩy trứng nổi lên."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "egg",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "dung",
+          "text": "Vì nước muối nặng hơn nước thường cùng thể tích"
+        },
+        {
+          "id": "sai1",
+          "text": "Vì trứng bị chín"
+        },
+        {
+          "id": "sai0",
+          "text": "Vì muối làm trứng nhẹ đi"
+        }
+      ],
+      "answerId": "dung"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.tan.050",
+    "skillId": "phys.density",
+    "tier": "tan",
+    "difficulty": 5,
+    "minigame": "multiple-choice",
+    "prompt": "Hai khối cùng kích thước: một khối gỗ, một khối sắt. Khối nào nặng hơn?",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Cùng kích thước chưa chắc cùng nặng.",
+      "Sắt đặc hơn gỗ nên khối sắt nặng hơn."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "nail",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "sai1",
+          "text": "Nặng bằng nhau vì cùng kích thước",
+          "errorTag": "physics.same-size-same-weight"
+        },
+        {
+          "id": "sai0",
+          "text": "Khối gỗ"
+        },
+        {
+          "id": "dung",
+          "text": "Khối sắt"
+        }
+      ],
+      "answerId": "dung"
+    },
+    "promptLang": "vi-VN"
+  }
+]

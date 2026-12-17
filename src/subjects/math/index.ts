@@ -1,5 +1,6 @@
-import type { SubjectModule } from "../../content/types";
+import type { Lesson, SubjectModule } from "../../content/types";
 import { generateMath } from "./generator";
+import lessons from "./lessons.json";
 
 export const mathSubject: SubjectModule = {
   id: "math",
@@ -29,6 +30,6 @@ export const mathSubject: SubjectModule = {
       ],
     },
   ],
-  lessons: [],
+  lessons: lessons as unknown as Lesson[],
   generate: generateMath,
 };

@@ -1,0 +1,223 @@
+[
+  {
+    "id": "lesson.cho-cang.mam",
+    "regionId": "cho-cang",
+    "tier": "mam",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Chào mừng đến Chợ Cảng! Người ở đây nói tiếng Anh đó."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "apple",
+            "count": 1
+          }
+        ],
+        "caption": "apple — quả táo"
+      },
+      {
+        "type": "say",
+        "text": "apple",
+        "lang": "en-US"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "banana",
+            "count": 1
+          }
+        ],
+        "caption": "banana — quả chuối"
+      },
+      {
+        "type": "say",
+        "text": "banana",
+        "lang": "en-US"
+      },
+      {
+        "type": "say",
+        "text": "Giờ bạn thử nghe và chọn nhé!"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.cho-cang.mam.1",
+          "skillId": "en.vocab",
+          "tier": "mam",
+          "difficulty": 1,
+          "minigame": "listen-choose",
+          "prompt": "Nghe và chạm vào hình đúng nhé!",
+          "hints": [
+            "Nghe lại thật kỹ nhé!",
+            "Đây là một loại quả màu đỏ.",
+            "'apple' là quả táo."
+          ],
+          "payload": {
+            "say": "apple",
+            "lang": "en-US",
+            "choices": [
+              {
+                "id": "banana",
+                "asset": "banana"
+              },
+              {
+                "id": "apple",
+                "asset": "apple"
+              }
+            ],
+            "answerId": "apple"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "lesson.cho-cang.choi",
+    "regionId": "cho-cang",
+    "tier": "choi",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Ở chợ, mình cần biết đếm bằng tiếng Anh!"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "dot",
+            "count": 1
+          }
+        ],
+        "caption": "one — một"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "dot",
+            "count": 2
+          }
+        ],
+        "caption": "two — hai"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "dot",
+            "count": 3
+          }
+        ],
+        "caption": "three — ba"
+      },
+      {
+        "type": "say",
+        "text": "one, two, three",
+        "lang": "en-US"
+      },
+      {
+        "type": "say",
+        "text": "Các số từ 13 đến 19 có đuôi 'teen', ví dụ thirteen, fourteen. Còn 12 là twelve, 20 là twenty."
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.cho-cang.choi.1",
+          "skillId": "en.numbers",
+          "tier": "choi",
+          "difficulty": 1,
+          "minigame": "drag-match",
+          "prompt": "Ghép chữ số với tên tiếng Anh!",
+          "hints": [
+            "Đọc từng từ thật chậm nhé.",
+            "Chạm vào một chữ số, rồi chạm vào tên của nó.",
+            "1 = one · 2 = two · 3 = three"
+          ],
+          "payload": {
+            "pairs": [
+              {
+                "left": {
+                  "text": "1"
+                },
+                "right": {
+                  "text": "one"
+                }
+              },
+              {
+                "left": {
+                  "text": "2"
+                },
+                "right": {
+                  "text": "two"
+                }
+              },
+              {
+                "left": {
+                  "text": "3"
+                },
+                "right": {
+                  "text": "three"
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "lesson.cho-cang.tan",
+    "regionId": "cho-cang",
+    "tier": "tan",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Muốn mua đồ ở chợ, bạn có thể nói: I would like ..., please."
+      },
+      {
+        "type": "say",
+        "text": "I would like a banana, please.",
+        "lang": "en-US"
+      },
+      {
+        "type": "say",
+        "text": "Muốn hỏi giá, hãy nói: How much is it?"
+      },
+      {
+        "type": "say",
+        "text": "How much is it?",
+        "lang": "en-US"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.cho-cang.tan.1",
+          "skillId": "en.sentences",
+          "tier": "tan",
+          "difficulty": 1,
+          "minigame": "order-sequence",
+          "prompt": "Sắp xếp thành câu: \"Tôi muốn một quả chuối\"",
+          "hints": [
+            "Câu bắt đầu bằng 'I'.",
+            "Sau 'I' là 'would like'.",
+            "Câu đúng: I would like a banana."
+          ],
+          "payload": {
+            "tokens": [
+              "I",
+              "would",
+              "like",
+              "a",
+              "banana"
+            ],
+            "lang": "en-US"
+          }
+        }
+      }
+    ]
+  }
+]

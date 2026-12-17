@@ -1,0 +1,1936 @@
+[
+  {
+    "id": "en.mam.001",
+    "skillId": "en.vocab",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là một loại quả.",
+      "'apple' là quả táo. Chạm vào quả táo nhé!"
+    ],
+    "payload": {
+      "say": "apple",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "banana",
+          "asset": "banana"
+        },
+        {
+          "id": "apple",
+          "asset": "apple"
+        },
+        {
+          "id": "grapes",
+          "asset": "grapes"
+        }
+      ],
+      "answerId": "apple"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.mam.002",
+    "skillId": "en.vocab",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là một loại quả.",
+      "'banana' là quả chuối. Chạm vào quả chuối nhé!"
+    ],
+    "payload": {
+      "say": "banana",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "banana",
+          "asset": "banana"
+        },
+        {
+          "id": "orange",
+          "asset": "orange"
+        },
+        {
+          "id": "strawberry",
+          "asset": "strawberry"
+        }
+      ],
+      "answerId": "banana"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.mam.003",
+    "skillId": "en.vocab",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là một loại quả.",
+      "'orange' là quả cam. Chạm vào quả cam nhé!"
+    ],
+    "payload": {
+      "say": "orange",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "orange",
+          "asset": "orange"
+        },
+        {
+          "id": "pineapple",
+          "asset": "pineapple"
+        },
+        {
+          "id": "strawberry",
+          "asset": "strawberry"
+        }
+      ],
+      "answerId": "orange"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.mam.004",
+    "skillId": "en.vocab",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là một loại quả.",
+      "'grapes' là chùm nho. Chạm vào chùm nho nhé!"
+    ],
+    "payload": {
+      "say": "grapes",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "strawberry",
+          "asset": "strawberry"
+        },
+        {
+          "id": "grapes",
+          "asset": "grapes"
+        },
+        {
+          "id": "pineapple",
+          "asset": "pineapple"
+        }
+      ],
+      "answerId": "grapes"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.mam.005",
+    "skillId": "en.vocab",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là một loại quả.",
+      "'watermelon' là quả dưa hấu. Chạm vào quả dưa hấu nhé!"
+    ],
+    "payload": {
+      "say": "watermelon",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "apple",
+          "asset": "apple"
+        },
+        {
+          "id": "strawberry",
+          "asset": "strawberry"
+        },
+        {
+          "id": "watermelon",
+          "asset": "watermelon"
+        }
+      ],
+      "answerId": "watermelon"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.mam.006",
+    "skillId": "en.vocab",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là một loại quả.",
+      "'strawberry' là quả dâu tây. Chạm vào quả dâu tây nhé!"
+    ],
+    "payload": {
+      "say": "strawberry",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "apple",
+          "asset": "apple"
+        },
+        {
+          "id": "strawberry",
+          "asset": "strawberry"
+        },
+        {
+          "id": "orange",
+          "asset": "orange"
+        }
+      ],
+      "answerId": "strawberry"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.mam.007",
+    "skillId": "en.vocab",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là một loại quả.",
+      "'mango' là quả xoài. Chạm vào quả xoài nhé!"
+    ],
+    "payload": {
+      "say": "mango",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "mango",
+          "asset": "mango"
+        },
+        {
+          "id": "strawberry",
+          "asset": "strawberry"
+        },
+        {
+          "id": "pineapple",
+          "asset": "pineapple"
+        }
+      ],
+      "answerId": "mango"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.mam.008",
+    "skillId": "en.vocab",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là một loại quả.",
+      "'pineapple' là quả dứa. Chạm vào quả dứa nhé!"
+    ],
+    "payload": {
+      "say": "pineapple",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "pineapple",
+          "asset": "pineapple"
+        },
+        {
+          "id": "grapes",
+          "asset": "grapes"
+        },
+        {
+          "id": "banana",
+          "asset": "banana"
+        }
+      ],
+      "answerId": "pineapple"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.mam.009",
+    "skillId": "en.vocab",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào màu đúng nhé!",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là tên một màu.",
+      "'red' là màu đỏ. Chạm vào màu đỏ nhé!"
+    ],
+    "payload": {
+      "say": "red",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "yellow",
+          "asset": "yellow"
+        },
+        {
+          "id": "red",
+          "asset": "red"
+        },
+        {
+          "id": "green",
+          "asset": "green"
+        }
+      ],
+      "answerId": "red"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.mam.010",
+    "skillId": "en.vocab",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào màu đúng nhé!",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là tên một màu.",
+      "'blue' là màu xanh dương. Chạm vào màu xanh dương nhé!"
+    ],
+    "payload": {
+      "say": "blue",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "yellow",
+          "asset": "yellow"
+        },
+        {
+          "id": "green",
+          "asset": "green"
+        },
+        {
+          "id": "blue",
+          "asset": "blue"
+        }
+      ],
+      "answerId": "blue"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.mam.011",
+    "skillId": "en.vocab",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào màu đúng nhé!",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là tên một màu.",
+      "'yellow' là màu vàng. Chạm vào màu vàng nhé!"
+    ],
+    "payload": {
+      "say": "yellow",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "green",
+          "asset": "green"
+        },
+        {
+          "id": "blue",
+          "asset": "blue"
+        },
+        {
+          "id": "yellow",
+          "asset": "yellow"
+        }
+      ],
+      "answerId": "yellow"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.mam.012",
+    "skillId": "en.vocab",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào màu đúng nhé!",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đây là tên một màu.",
+      "'green' là màu xanh lá. Chạm vào màu xanh lá nhé!"
+    ],
+    "payload": {
+      "say": "green",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "green",
+          "asset": "green"
+        },
+        {
+          "id": "blue",
+          "asset": "blue"
+        },
+        {
+          "id": "red",
+          "asset": "red"
+        }
+      ],
+      "answerId": "green"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.mam.013",
+    "skillId": "en.numbers",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe số đếm và chạm vào số chấm đúng!",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đếm số chấm trong mỗi ô.",
+      "'one' là số 1. Chạm vào ô có 1 chấm nhé!"
+    ],
+    "payload": {
+      "say": "one",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "n1",
+          "asset": "dot",
+          "count": 1,
+          "text": "1"
+        },
+        {
+          "id": "n2",
+          "asset": "dot",
+          "count": 2,
+          "text": "2"
+        },
+        {
+          "id": "n5",
+          "asset": "dot",
+          "count": 5,
+          "text": "5"
+        }
+      ],
+      "answerId": "n1"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.mam.014",
+    "skillId": "en.numbers",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe số đếm và chạm vào số chấm đúng!",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đếm số chấm trong mỗi ô.",
+      "'two' là số 2. Chạm vào ô có 2 chấm nhé!"
+    ],
+    "payload": {
+      "say": "two",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "n2",
+          "asset": "dot",
+          "count": 2,
+          "text": "2"
+        },
+        {
+          "id": "n1",
+          "asset": "dot",
+          "count": 1,
+          "text": "1"
+        },
+        {
+          "id": "n3",
+          "asset": "dot",
+          "count": 3,
+          "text": "3"
+        }
+      ],
+      "answerId": "n2"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.mam.015",
+    "skillId": "en.numbers",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe số đếm và chạm vào số chấm đúng!",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đếm số chấm trong mỗi ô.",
+      "'three' là số 3. Chạm vào ô có 3 chấm nhé!"
+    ],
+    "payload": {
+      "say": "three",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "n3",
+          "asset": "dot",
+          "count": 3,
+          "text": "3"
+        },
+        {
+          "id": "n4",
+          "asset": "dot",
+          "count": 4,
+          "text": "4"
+        },
+        {
+          "id": "n5",
+          "asset": "dot",
+          "count": 5,
+          "text": "5"
+        }
+      ],
+      "answerId": "n3"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.mam.016",
+    "skillId": "en.numbers",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe số đếm và chạm vào số chấm đúng!",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đếm số chấm trong mỗi ô.",
+      "'four' là số 4. Chạm vào ô có 4 chấm nhé!"
+    ],
+    "payload": {
+      "say": "four",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "n5",
+          "asset": "dot",
+          "count": 5,
+          "text": "5"
+        },
+        {
+          "id": "n4",
+          "asset": "dot",
+          "count": 4,
+          "text": "4"
+        },
+        {
+          "id": "n3",
+          "asset": "dot",
+          "count": 3,
+          "text": "3"
+        }
+      ],
+      "answerId": "n4"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.mam.017",
+    "skillId": "en.numbers",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe số đếm và chạm vào số chấm đúng!",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đếm số chấm trong mỗi ô.",
+      "'five' là số 5. Chạm vào ô có 5 chấm nhé!"
+    ],
+    "payload": {
+      "say": "five",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "n2",
+          "asset": "dot",
+          "count": 2,
+          "text": "2"
+        },
+        {
+          "id": "n1",
+          "asset": "dot",
+          "count": 1,
+          "text": "1"
+        },
+        {
+          "id": "n5",
+          "asset": "dot",
+          "count": 5,
+          "text": "5"
+        }
+      ],
+      "answerId": "n5"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.choi.018",
+    "skillId": "en.vocab",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "drag-match",
+    "prompt": "Ghép mỗi từ tiếng Anh với hình đúng!",
+    "hints": [
+      "Đọc từng từ thật chậm nhé.",
+      "Chạm vào một từ, rồi chạm vào hình của nó.",
+      "apple = quả táo · banana = quả chuối · orange = quả cam"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "apple"
+          },
+          "right": {
+            "asset": "apple"
+          }
+        },
+        {
+          "left": {
+            "text": "banana"
+          },
+          "right": {
+            "asset": "banana"
+          }
+        },
+        {
+          "left": {
+            "text": "orange"
+          },
+          "right": {
+            "asset": "orange"
+          }
+        }
+      ]
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.choi.019",
+    "skillId": "en.vocab",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "drag-match",
+    "prompt": "Ghép mỗi từ tiếng Anh với hình đúng!",
+    "hints": [
+      "Đọc từng từ thật chậm nhé.",
+      "Chạm vào một từ, rồi chạm vào hình của nó.",
+      "grapes = chùm nho · watermelon = quả dưa hấu · strawberry = quả dâu tây"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "grapes"
+          },
+          "right": {
+            "asset": "grapes"
+          }
+        },
+        {
+          "left": {
+            "text": "watermelon"
+          },
+          "right": {
+            "asset": "watermelon"
+          }
+        },
+        {
+          "left": {
+            "text": "strawberry"
+          },
+          "right": {
+            "asset": "strawberry"
+          }
+        }
+      ]
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.choi.020",
+    "skillId": "en.vocab",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "drag-match",
+    "prompt": "Ghép mỗi từ tiếng Anh với hình đúng!",
+    "hints": [
+      "Đọc từng từ thật chậm nhé.",
+      "Chạm vào một từ, rồi chạm vào hình của nó.",
+      "mango = quả xoài · pineapple = quả dứa · lemon = quả chanh"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "mango"
+          },
+          "right": {
+            "asset": "mango"
+          }
+        },
+        {
+          "left": {
+            "text": "pineapple"
+          },
+          "right": {
+            "asset": "pineapple"
+          }
+        },
+        {
+          "left": {
+            "text": "lemon"
+          },
+          "right": {
+            "asset": "lemon"
+          }
+        }
+      ]
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.choi.021",
+    "skillId": "en.vocab",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "drag-match",
+    "prompt": "Ghép mỗi từ tiếng Anh với hình đúng!",
+    "hints": [
+      "Đọc từng từ thật chậm nhé.",
+      "Chạm vào một từ, rồi chạm vào hình của nó.",
+      "cherry = quả anh đào · pear = quả lê · coconut = quả dừa"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "cherry"
+          },
+          "right": {
+            "asset": "cherry"
+          }
+        },
+        {
+          "left": {
+            "text": "pear"
+          },
+          "right": {
+            "asset": "pear"
+          }
+        },
+        {
+          "left": {
+            "text": "coconut"
+          },
+          "right": {
+            "asset": "coconut"
+          }
+        }
+      ]
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.choi.022",
+    "skillId": "en.vocab",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Hình nào là 'orange'?",
+    "hints": [
+      "Đọc lại từ tiếng Anh nhé.",
+      "Đây là một loại quả.",
+      "'orange' là quả cam."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "pineapple",
+          "asset": "pineapple"
+        },
+        {
+          "id": "orange",
+          "asset": "orange"
+        },
+        {
+          "id": "pear",
+          "asset": "pear"
+        }
+      ],
+      "answerId": "orange"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.choi.023",
+    "skillId": "en.vocab",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Hình nào là 'grapes'?",
+    "hints": [
+      "Đọc lại từ tiếng Anh nhé.",
+      "Đây là một loại quả.",
+      "'grapes' là chùm nho."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "watermelon",
+          "asset": "watermelon"
+        },
+        {
+          "id": "lemon",
+          "asset": "lemon"
+        },
+        {
+          "id": "grapes",
+          "asset": "grapes"
+        }
+      ],
+      "answerId": "grapes"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.choi.024",
+    "skillId": "en.vocab",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Hình nào là 'watermelon'?",
+    "hints": [
+      "Đọc lại từ tiếng Anh nhé.",
+      "Đây là một loại quả.",
+      "'watermelon' là quả dưa hấu."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "watermelon",
+          "asset": "watermelon"
+        },
+        {
+          "id": "coconut",
+          "asset": "coconut"
+        },
+        {
+          "id": "lemon",
+          "asset": "lemon"
+        }
+      ],
+      "answerId": "watermelon"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.choi.025",
+    "skillId": "en.vocab",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Hình nào là 'strawberry'?",
+    "hints": [
+      "Đọc lại từ tiếng Anh nhé.",
+      "Đây là một loại quả.",
+      "'strawberry' là quả dâu tây."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "strawberry",
+          "asset": "strawberry"
+        },
+        {
+          "id": "cherry",
+          "asset": "cherry"
+        },
+        {
+          "id": "pineapple",
+          "asset": "pineapple"
+        }
+      ],
+      "answerId": "strawberry"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.choi.026",
+    "skillId": "en.vocab",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Hình nào là 'mango'?",
+    "hints": [
+      "Đọc lại từ tiếng Anh nhé.",
+      "Đây là một loại quả.",
+      "'mango' là quả xoài."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "mango",
+          "asset": "mango"
+        },
+        {
+          "id": "cherry",
+          "asset": "cherry"
+        },
+        {
+          "id": "coconut",
+          "asset": "coconut"
+        }
+      ],
+      "answerId": "mango"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.choi.027",
+    "skillId": "en.vocab",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Hình nào là 'pineapple'?",
+    "hints": [
+      "Đọc lại từ tiếng Anh nhé.",
+      "Đây là một loại quả.",
+      "'pineapple' là quả dứa."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "coconut",
+          "asset": "coconut"
+        },
+        {
+          "id": "mango",
+          "asset": "mango"
+        },
+        {
+          "id": "pineapple",
+          "asset": "pineapple"
+        }
+      ],
+      "answerId": "pineapple"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.choi.028",
+    "skillId": "en.vocab",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Màu 'orange' là màu nào?",
+    "hints": [
+      "Đọc lại từ tiếng Anh nhé.",
+      "Đây là tên một màu.",
+      "'orange' là màu cam."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "purple",
+          "asset": "purple"
+        },
+        {
+          "id": "red",
+          "asset": "red"
+        },
+        {
+          "id": "color-orange",
+          "asset": "color-orange"
+        }
+      ],
+      "answerId": "color-orange"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.choi.029",
+    "skillId": "en.vocab",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Màu 'purple' là màu nào?",
+    "hints": [
+      "Đọc lại từ tiếng Anh nhé.",
+      "Đây là tên một màu.",
+      "'purple' là màu tím."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "purple",
+          "asset": "purple"
+        },
+        {
+          "id": "white",
+          "asset": "white"
+        },
+        {
+          "id": "black",
+          "asset": "black"
+        }
+      ],
+      "answerId": "purple"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.choi.030",
+    "skillId": "en.vocab",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Màu 'brown' là màu nào?",
+    "hints": [
+      "Đọc lại từ tiếng Anh nhé.",
+      "Đây là tên một màu.",
+      "'brown' là màu nâu."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "brown",
+          "asset": "brown"
+        },
+        {
+          "id": "blue",
+          "asset": "blue"
+        },
+        {
+          "id": "purple",
+          "asset": "purple"
+        }
+      ],
+      "answerId": "brown"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.choi.031",
+    "skillId": "en.numbers",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe số tiếng Anh và chọn số đúng!",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Số có đuôi 'teen' là từ 13 đến 19; 'twelve' là 12, 'twenty' là 20.",
+      "'six' là số 6."
+    ],
+    "payload": {
+      "say": "six",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "n6",
+          "text": "6"
+        },
+        {
+          "id": "n18",
+          "text": "18"
+        },
+        {
+          "id": "n16",
+          "text": "16"
+        }
+      ],
+      "answerId": "n6"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.choi.032",
+    "skillId": "en.numbers",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe số tiếng Anh và chọn số đúng!",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Số có đuôi 'teen' là từ 13 đến 19; 'twelve' là 12, 'twenty' là 20.",
+      "'eight' là số 8."
+    ],
+    "payload": {
+      "say": "eight",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "n8",
+          "text": "8"
+        },
+        {
+          "id": "n2",
+          "text": "2"
+        },
+        {
+          "id": "n19",
+          "text": "19"
+        }
+      ],
+      "answerId": "n8"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.choi.033",
+    "skillId": "en.numbers",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe số tiếng Anh và chọn số đúng!",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Số có đuôi 'teen' là từ 13 đến 19; 'twelve' là 12, 'twenty' là 20.",
+      "'eleven' là số 11."
+    ],
+    "payload": {
+      "say": "eleven",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "n16",
+          "text": "16"
+        },
+        {
+          "id": "n7",
+          "text": "7"
+        },
+        {
+          "id": "n11",
+          "text": "11"
+        }
+      ],
+      "answerId": "n11"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.choi.034",
+    "skillId": "en.numbers",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe số tiếng Anh và chọn số đúng!",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Số có đuôi 'teen' là từ 13 đến 19; 'twelve' là 12, 'twenty' là 20.",
+      "'twelve' là số 12."
+    ],
+    "payload": {
+      "say": "twelve",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "n12",
+          "text": "12"
+        },
+        {
+          "id": "n18",
+          "text": "18"
+        },
+        {
+          "id": "n20",
+          "text": "20",
+          "errorTag": "en.twelve-twenty"
+        }
+      ],
+      "answerId": "n12"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.choi.035",
+    "skillId": "en.numbers",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "listen-choose",
+    "prompt": "Nghe số tiếng Anh và chọn số đúng!",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Số có đuôi 'teen' là từ 13 đến 19; 'twelve' là 12, 'twenty' là 20.",
+      "'fifteen' là số 15."
+    ],
+    "payload": {
+      "say": "fifteen",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "n15",
+          "text": "15"
+        },
+        {
+          "id": "n6",
+          "text": "6"
+        },
+        {
+          "id": "n5",
+          "text": "5"
+        }
+      ],
+      "answerId": "n15"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.choi.036",
+    "skillId": "en.numbers",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "listen-choose",
+    "prompt": "Nghe số tiếng Anh và chọn số đúng!",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Số có đuôi 'teen' là từ 13 đến 19; 'twelve' là 12, 'twenty' là 20.",
+      "'twenty' là số 20."
+    ],
+    "payload": {
+      "say": "twenty",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "n20",
+          "text": "20"
+        },
+        {
+          "id": "n12",
+          "text": "12",
+          "errorTag": "en.twelve-twenty"
+        },
+        {
+          "id": "n3",
+          "text": "3"
+        }
+      ],
+      "answerId": "n20"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.choi.037",
+    "skillId": "en.numbers",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "drag-match",
+    "prompt": "Ghép chữ số với tên tiếng Anh!",
+    "hints": [
+      "Đọc từng từ thật chậm nhé.",
+      "Chạm vào một chữ số, rồi chạm vào tên của nó.",
+      "1 = one · 2 = two · 3 = three · 4 = four"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "1"
+          },
+          "right": {
+            "text": "one"
+          }
+        },
+        {
+          "left": {
+            "text": "2"
+          },
+          "right": {
+            "text": "two"
+          }
+        },
+        {
+          "left": {
+            "text": "3"
+          },
+          "right": {
+            "text": "three"
+          }
+        },
+        {
+          "left": {
+            "text": "4"
+          },
+          "right": {
+            "text": "four"
+          }
+        }
+      ]
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.choi.038",
+    "skillId": "en.numbers",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "drag-match",
+    "prompt": "Ghép chữ số với tên tiếng Anh!",
+    "hints": [
+      "Đọc từng từ thật chậm nhé.",
+      "Chạm vào một chữ số, rồi chạm vào tên của nó.",
+      "13 = thirteen · 14 = fourteen · 17 = seventeen · 19 = nineteen"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "13"
+          },
+          "right": {
+            "text": "thirteen"
+          }
+        },
+        {
+          "left": {
+            "text": "14"
+          },
+          "right": {
+            "text": "fourteen"
+          }
+        },
+        {
+          "left": {
+            "text": "17"
+          },
+          "right": {
+            "text": "seventeen"
+          }
+        },
+        {
+          "left": {
+            "text": "19"
+          },
+          "right": {
+            "text": "nineteen"
+          }
+        }
+      ]
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.tan.039",
+    "skillId": "en.vocab",
+    "tier": "tan",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "What color is a banana?",
+    "hints": [
+      "Hãy nghĩ đến màu của quả này ngoài đời nhé.",
+      "'banana' là quả chuối.",
+      "A banana is yellow."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "banana",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "white",
+          "text": "white"
+        },
+        {
+          "id": "green",
+          "text": "green"
+        },
+        {
+          "id": "yellow",
+          "text": "yellow"
+        }
+      ],
+      "answerId": "yellow"
+    },
+    "promptLang": "en-US"
+  },
+  {
+    "id": "en.tan.040",
+    "skillId": "en.vocab",
+    "tier": "tan",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "What color is a strawberry?",
+    "hints": [
+      "Hãy nghĩ đến màu của quả này ngoài đời nhé.",
+      "'strawberry' là quả dâu tây.",
+      "A strawberry is red."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "strawberry",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "yellow",
+          "text": "yellow"
+        },
+        {
+          "id": "red",
+          "text": "red"
+        },
+        {
+          "id": "black",
+          "text": "black"
+        }
+      ],
+      "answerId": "red"
+    },
+    "promptLang": "en-US"
+  },
+  {
+    "id": "en.tan.041",
+    "skillId": "en.vocab",
+    "tier": "tan",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "What color is a grapes?",
+    "hints": [
+      "Hãy nghĩ đến màu của quả này ngoài đời nhé.",
+      "'grapes' là chùm nho.",
+      "A grapes is purple."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "grapes",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "red",
+          "text": "red"
+        },
+        {
+          "id": "purple",
+          "text": "purple"
+        },
+        {
+          "id": "blue",
+          "text": "blue"
+        }
+      ],
+      "answerId": "purple"
+    },
+    "promptLang": "en-US"
+  },
+  {
+    "id": "en.tan.042",
+    "skillId": "en.vocab",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "What color is a watermelon?",
+    "hints": [
+      "Hãy nghĩ đến màu của quả này ngoài đời nhé.",
+      "'watermelon' là quả dưa hấu.",
+      "A watermelon is green."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "watermelon",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "orange",
+          "text": "orange"
+        },
+        {
+          "id": "blue",
+          "text": "blue"
+        },
+        {
+          "id": "green",
+          "text": "green"
+        }
+      ],
+      "answerId": "green"
+    },
+    "promptLang": "en-US"
+  },
+  {
+    "id": "en.tan.043",
+    "skillId": "en.vocab",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "What color is a coconut?",
+    "hints": [
+      "Hãy nghĩ đến màu của quả này ngoài đời nhé.",
+      "'coconut' là quả dừa.",
+      "A coconut is brown."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "coconut",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "brown",
+          "text": "brown"
+        },
+        {
+          "id": "orange",
+          "text": "orange"
+        },
+        {
+          "id": "purple",
+          "text": "purple"
+        }
+      ],
+      "answerId": "brown"
+    },
+    "promptLang": "en-US"
+  },
+  {
+    "id": "en.tan.044",
+    "skillId": "en.vocab",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "What color is a orange?",
+    "hints": [
+      "Hãy nghĩ đến màu của quả này ngoài đời nhé.",
+      "'orange' là quả cam.",
+      "A orange is orange."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "orange",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "orange",
+          "text": "orange"
+        },
+        {
+          "id": "red",
+          "text": "red"
+        },
+        {
+          "id": "yellow",
+          "text": "yellow"
+        }
+      ],
+      "answerId": "orange"
+    },
+    "promptLang": "en-US"
+  },
+  {
+    "id": "en.tan.045",
+    "skillId": "en.vocab",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Từ nào có nghĩa là 'quả xoài'?",
+    "hints": [
+      "Đọc kỹ từng từ nhé.",
+      "Từ đúng bắt đầu bằng chữ 'm'.",
+      "Quả xoài là 'mango'."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "cherry",
+          "text": "cherry"
+        },
+        {
+          "id": "orange",
+          "text": "orange"
+        },
+        {
+          "id": "mango",
+          "text": "mango"
+        }
+      ],
+      "answerId": "mango"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.tan.046",
+    "skillId": "en.vocab",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Từ nào có nghĩa là 'quả dứa'?",
+    "hints": [
+      "Đọc kỹ từng từ nhé.",
+      "Từ đúng bắt đầu bằng chữ 'p'.",
+      "Quả dứa là 'pineapple'."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "pineapple",
+          "text": "pineapple"
+        },
+        {
+          "id": "pear",
+          "text": "pear"
+        },
+        {
+          "id": "orange",
+          "text": "orange"
+        }
+      ],
+      "answerId": "pineapple"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.tan.047",
+    "skillId": "en.vocab",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Từ nào có nghĩa là 'quả lê'?",
+    "hints": [
+      "Đọc kỹ từng từ nhé.",
+      "Từ đúng bắt đầu bằng chữ 'p'.",
+      "Quả lê là 'pear'."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "banana",
+          "text": "banana"
+        },
+        {
+          "id": "pear",
+          "text": "pear"
+        },
+        {
+          "id": "mango",
+          "text": "mango"
+        }
+      ],
+      "answerId": "pear"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.tan.048",
+    "skillId": "en.sentences",
+    "tier": "tan",
+    "difficulty": 1,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu: \"Tôi muốn một quả táo\"",
+    "hints": [
+      "Câu tiếng Anh thường bắt đầu bằng người làm (I, This...) hoặc từ hỏi (How, Can...).",
+      "Từ đầu tiên là 'I'.",
+      "Câu đúng: I would like an apple."
+    ],
+    "payload": {
+      "tokens": [
+        "I",
+        "would",
+        "like",
+        "an",
+        "apple"
+      ],
+      "lang": "en-US"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.tan.049",
+    "skillId": "en.sentences",
+    "tier": "tan",
+    "difficulty": 1,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu: \"Của bạn đây\"",
+    "hints": [
+      "Câu tiếng Anh thường bắt đầu bằng người làm (I, This...) hoặc từ hỏi (How, Can...).",
+      "Từ đầu tiên là 'Here'.",
+      "Câu đúng: Here you are."
+    ],
+    "payload": {
+      "tokens": [
+        "Here",
+        "you",
+        "are"
+      ],
+      "lang": "en-US"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.tan.050",
+    "skillId": "en.sentences",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu: \"Cảm ơn bạn rất nhiều\"",
+    "hints": [
+      "Câu tiếng Anh thường bắt đầu bằng người làm (I, This...) hoặc từ hỏi (How, Can...).",
+      "Từ đầu tiên là 'Thank'.",
+      "Câu đúng: Thank you very much."
+    ],
+    "payload": {
+      "tokens": [
+        "Thank",
+        "you",
+        "very",
+        "much"
+      ],
+      "lang": "en-US"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.tan.051",
+    "skillId": "en.sentences",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu: \"Tôi thích nho đỏ\"",
+    "hints": [
+      "Câu tiếng Anh thường bắt đầu bằng người làm (I, This...) hoặc từ hỏi (How, Can...).",
+      "Từ đầu tiên là 'I'.",
+      "Câu đúng: I like red grapes."
+    ],
+    "payload": {
+      "tokens": [
+        "I",
+        "like",
+        "red",
+        "grapes"
+      ],
+      "lang": "en-US"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.tan.052",
+    "skillId": "en.sentences",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu: \"Quả chuối này giá bao nhiêu\"",
+    "hints": [
+      "Câu tiếng Anh thường bắt đầu bằng người làm (I, This...) hoặc từ hỏi (How, Can...).",
+      "Từ đầu tiên là 'How'.",
+      "Câu đúng: How much is this banana."
+    ],
+    "payload": {
+      "tokens": [
+        "How",
+        "much",
+        "is",
+        "this",
+        "banana"
+      ],
+      "lang": "en-US"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.tan.053",
+    "skillId": "en.sentences",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu: \"Quả xoài này màu vàng\"",
+    "hints": [
+      "Câu tiếng Anh thường bắt đầu bằng người làm (I, This...) hoặc từ hỏi (How, Can...).",
+      "Từ đầu tiên là 'This'.",
+      "Câu đúng: This mango is yellow."
+    ],
+    "payload": {
+      "tokens": [
+        "This",
+        "mango",
+        "is",
+        "yellow"
+      ],
+      "lang": "en-US"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.tan.054",
+    "skillId": "en.sentences",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu: \"Cho tôi hai quả cam được không\"",
+    "hints": [
+      "Câu tiếng Anh thường bắt đầu bằng người làm (I, This...) hoặc từ hỏi (How, Can...).",
+      "Từ đầu tiên là 'Can'.",
+      "Câu đúng: Can I have two oranges."
+    ],
+    "payload": {
+      "tokens": [
+        "Can",
+        "I",
+        "have",
+        "two",
+        "oranges"
+      ],
+      "lang": "en-US"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.tan.055",
+    "skillId": "en.sentences",
+    "tier": "tan",
+    "difficulty": 5,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu: \"Bạn muốn bao nhiêu quả chanh\"",
+    "hints": [
+      "Câu tiếng Anh thường bắt đầu bằng người làm (I, This...) hoặc từ hỏi (How, Can...).",
+      "Từ đầu tiên là 'How'.",
+      "Câu đúng: How many lemons do you want."
+    ],
+    "payload": {
+      "tokens": [
+        "How",
+        "many",
+        "lemons",
+        "do",
+        "you",
+        "want"
+      ],
+      "lang": "en-US"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.tan.056",
+    "skillId": "en.sentences",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Người bán hỏi: \"How much do you want?\". Câu trả lời nào hợp nhất?",
+    "hints": [
+      "Đọc kỹ lời người bán nhé.",
+      "Câu hỏi là 'bạn muốn bao nhiêu'.",
+      "Two, please. — Cho tôi hai cái."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "o0",
+          "text": "Goodbye!"
+        },
+        {
+          "id": "o1",
+          "text": "I am fine."
+        },
+        {
+          "id": "o2",
+          "text": "Two, please."
+        }
+      ],
+      "answerId": "o2"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.tan.057",
+    "skillId": "en.sentences",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Bạn muốn hỏi giá. Bạn nói gì?",
+    "hints": [
+      "Đọc kỹ lời người bán nhé.",
+      "'How much' dùng để hỏi giá.",
+      "How much is it? — Cái này giá bao nhiêu?"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "o0",
+          "text": "How much is it?"
+        },
+        {
+          "id": "o1",
+          "text": "What color is it?"
+        },
+        {
+          "id": "o2",
+          "text": "Where are you?"
+        }
+      ],
+      "answerId": "o0"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.tan.058",
+    "skillId": "en.sentences",
+    "tier": "tan",
+    "difficulty": 5,
+    "minigame": "multiple-choice",
+    "prompt": "Người bán đưa hàng và nói \"Here you are\". Bạn đáp lại thế nào?",
+    "hints": [
+      "Đọc kỹ lời người bán nhé.",
+      "Khi được đưa đồ, mình nên cảm ơn.",
+      "Thank you! — Cảm ơn!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "o0",
+          "text": "Twelve."
+        },
+        {
+          "id": "o1",
+          "text": "Thank you!"
+        },
+        {
+          "id": "o2",
+          "text": "I like red."
+        }
+      ],
+      "answerId": "o1"
+    },
+    "promptLang": "vi-VN"
+  }
+]

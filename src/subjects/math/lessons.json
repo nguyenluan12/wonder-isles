@@ -1,0 +1,271 @@
+[
+  {
+    "id": "lesson.rung-cong-tru.mam",
+    "regionId": "rung-cong-tru",
+    "tier": "mam",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Chào bạn! Mình cùng đếm táo trong Rừng Cộng Trừ nhé."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "apple",
+            "count": 2
+          }
+        ],
+        "caption": "Hai quả táo"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "apple",
+            "count": 2
+          },
+          {
+            "asset": "apple",
+            "count": 1
+          }
+        ],
+        "caption": "Thêm một quả nữa, đếm tất cả là ba quả!"
+      },
+      {
+        "type": "say",
+        "text": "Gộp lại rồi đếm tất cả, đó là phép cộng!"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "apple",
+            "count": 2
+          },
+          {
+            "asset": "apple-core",
+            "count": 1
+          }
+        ],
+        "caption": "Sóc ăn mất một quả, còn lại hai quả. Đó là phép trừ!"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.rung-cong-tru.mam.1",
+          "skillId": "math.add",
+          "tier": "mam",
+          "difficulty": 1,
+          "minigame": "multiple-choice",
+          "prompt": "Có tất cả bao nhiêu quả táo?",
+          "hints": [
+            "Đếm tất cả các quả táo nhé!",
+            "Đếm nhóm đầu được 2, đếm tiếp thêm 1 nữa.",
+            "2 thêm 1 là 3. Chạm vào số 3 nhé!"
+          ],
+          "payload": {
+            "visuals": [
+              {
+                "asset": "apple",
+                "count": 2
+              },
+              {
+                "asset": "apple",
+                "count": 1
+              }
+            ],
+            "choices": [
+              {
+                "id": "c2",
+                "text": "2",
+                "asset": "dot",
+                "count": 2,
+                "errorTag": "count.only-one-group"
+              },
+              {
+                "id": "c3",
+                "text": "3",
+                "asset": "dot",
+                "count": 3
+              },
+              {
+                "id": "c4",
+                "text": "4",
+                "asset": "dot",
+                "count": 4
+              }
+            ],
+            "answerId": "c3"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "lesson.rung-cong-tru.choi",
+    "regionId": "rung-cong-tru",
+    "tier": "choi",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Hôm nay mình học cộng qua 10!"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "dot",
+            "count": 8
+          },
+          {
+            "asset": "dot",
+            "count": 5
+          }
+        ],
+        "caption": "8 + 5 = ?"
+      },
+      {
+        "type": "say",
+        "text": "Mẹo: lấy 2 chấm từ nhóm 5 để nhóm 8 đủ 10."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "dot",
+            "count": 10
+          },
+          {
+            "asset": "dot",
+            "count": 3
+          }
+        ],
+        "caption": "10 + 3 = 13. Vậy 8 + 5 = 13!"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.rung-cong-tru.choi.1",
+          "skillId": "math.add",
+          "tier": "choi",
+          "difficulty": 2,
+          "minigame": "number-input",
+          "prompt": "Tính 7 + 6",
+          "hints": [
+            "Lấy bớt từ số 6 để 7 đủ 10.",
+            "7 + 3 = 10, còn lại 3.",
+            "7 + 6 = 13"
+          ],
+          "payload": {
+            "expression": "7 + 6 = ?",
+            "answer": 13,
+            "errorTags": [
+              {
+                "value": 3,
+                "tag": "add.forgot-carry"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.rung-cong-tru.choi.2",
+          "skillId": "math.sub",
+          "tier": "choi",
+          "difficulty": 2,
+          "minigame": "number-input",
+          "prompt": "Tính 15 − 7",
+          "hints": [
+            "Bớt 5 trước để về 10.",
+            "15 − 5 = 10, rồi bớt tiếp 2.",
+            "15 − 7 = 8"
+          ],
+          "payload": {
+            "expression": "15 − 7 = ?",
+            "answer": 8,
+            "errorTags": [
+              {
+                "value": 12,
+                "tag": "sub.smaller-from-larger"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "lesson.rung-cong-tru.tan",
+    "regionId": "rung-cong-tru",
+    "tier": "tan",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Với số lớn, mình đặt tính thẳng hàng rồi tính từ phải sang trái."
+      },
+      {
+        "type": "say",
+        "text": "245 + 137: 5 + 7 = 12, viết 2 nhớ 1. 4 + 3 = 7, thêm 1 là 8. 2 + 1 = 3. Kết quả là 382!"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.rung-cong-tru.tan.1",
+          "skillId": "math.add",
+          "tier": "tan",
+          "difficulty": 2,
+          "minigame": "number-input",
+          "prompt": "Tính 245 + 137",
+          "hints": [
+            "Cộng hàng đơn vị trước nhé!",
+            "5 + 7 = 12, viết 2 nhớ 1 sang hàng chục.",
+            "245 + 137 = 382"
+          ],
+          "payload": {
+            "expression": "245 + 137 = ?",
+            "answer": 382,
+            "errorTags": [
+              {
+                "value": 372,
+                "tag": "add.forgot-carry"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "type": "say",
+        "text": "Phép trừ cũng vậy: nếu số trên nhỏ hơn số dưới thì mượn 1 ở hàng bên trái."
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.rung-cong-tru.tan.2",
+          "skillId": "math.sub",
+          "tier": "tan",
+          "difficulty": 2,
+          "minigame": "number-input",
+          "prompt": "Tính 520 − 185",
+          "hints": [
+            "Trừ hàng đơn vị trước nhé!",
+            "0 không trừ được 5, mượn 1 chục: 10 − 5 = 5.",
+            "520 − 185 = 335"
+          ],
+          "payload": {
+            "expression": "520 − 185 = ?",
+            "answer": 335,
+            "errorTags": [
+              {
+                "value": 465,
+                "tag": "sub.smaller-from-larger"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+]

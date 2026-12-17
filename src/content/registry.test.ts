@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { findRegion, SUBJECTS } from "./registry";
 import { IslandSchema, RegionSchema, SkillSchema } from "./schema";
-import type { Difficulty, SubjectModule } from "./types";
+import { SESSION_RULES } from "../core/session";
+import { TIERS, type Difficulty, type SubjectModule } from "./types";
 import { validateItem, validateLesson } from "./validate";
 
 const DIFFICULTIES: Difficulty[] = [1, 2, 3, 4, 5];
@@ -49,6 +50,40 @@ describe.each(SUBJECTS.map((s) => [s.id, s] as [string, SubjectModule]))("subjec
     }
   });
 
+  it("has exactly one Khám phá lesson per region and tier", () => {
+    for (const region of subject.regions) {
+      for (const tier of TIERS) {
+        const lessons = subject.lessons.filter((l) => l.regionId === region.id && l.tier === tier);
+        expect(lessons, `${region.id}/${tier}`).toHaveLength(1);
+      }
+    }
+  });
+
+  it("has enough bank items for a full challenge in every region and tier", () => {
+    if (subject.generate) return;
+    for (const region of subject.regions) {
+      for (const tier of TIERS) {
+        const count = (subject.items ?? []).filter((i) => i.tier === tier && region.skills.includes(i.skillId)).length;
+        expect(count, `${region.id}/${tier}`).toBeGreaterThanOrEqual(SESSION_RULES.challengeMaxItems);
+      }
+    }
+  });
+
+  it("has bank items for every tier each skill declares", () => {
+    if (subject.generate) return;
+    for (const skill of subject.skills) {
+      for (const tier of skill.tiers) {
+        const has = (subject.items ?? []).some((i) => i.skillId === skill.id && i.tier === tier);
+        expect(has, `${skill.id}/${tier}`).toBe(true);
+      }
+    }
+  });
+
+  it("only uses each skill at tiers it declares", () => {
+    const tiersOf = new Map(subject.skills.map((s) => [s.id, s.tiers]));
+    for (const item of subject.items ?? []) expect(tiersOf.get(item.skillId), item.id).toContain(item.tier);
+  });
+
   it("generates valid items for every skill, tier and difficulty", () => {
     if (!subject.generate) return;
     for (const skill of subject.skills) {
@@ -73,6 +108,10 @@ describe("registry", () => {
     expect(new Set(skills).size).toBe(skills.length);
     expect(new Set(regions).size).toBe(regions.length);
     expect(new Set(nodes).size).toBe(nodes.length);
+  });
+
+  it("registers the three sample islands", () => {
+    expect(SUBJECTS.map((s) => s.id)).toEqual(["math", "english", "physics"]);
   });
 
   it("finds a region with its subject", () => {

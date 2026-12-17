@@ -1,0 +1,37 @@
+import type { Item, Lesson, SubjectModule } from "../../content/types";
+import items from "./items.json";
+import lessons from "./lessons.json";
+
+export const physicsSubject: SubjectModule = {
+  id: "physics",
+  island: {
+    id: "nang-luong",
+    name: "Đảo Năng Lượng",
+    icon: "island-physics",
+    color: "#8b5cf6",
+    mapPosition: { x: 52, y: 74 },
+  },
+  skills: [
+    { id: "phys.float-sink", name: "Dự đoán vật chìm hay nổi", gdptRef: "GDPT 2018 – Tự nhiên và Xã hội / Khoa học: tính chất của nước, vật chìm nổi", tiers: ["mam", "choi", "tan"] },
+    { id: "phys.materials", name: "Vật liệu quanh em", gdptRef: "GDPT 2018 – Khoa học: một số vật liệu thông dụng", tiers: ["choi", "tan"] },
+    { id: "phys.density", name: "Vì sao vật nổi hay chìm", gdptRef: "GDPT 2018 – Khoa học: nước và không khí", tiers: ["tan"] },
+  ],
+  regions: [
+    {
+      id: "ho-chim-noi",
+      islandId: "nang-luong",
+      name: "Hồ Chìm Nổi",
+      skills: ["phys.float-sink", "phys.materials", "phys.density"],
+      nodes: [
+        { id: "ho-chim-noi.lesson", kind: "lesson", title: "Khám phá" },
+        { id: "ho-chim-noi.practice-1", kind: "practice", title: "Luyện tập 1" },
+        { id: "ho-chim-noi.practice-2", kind: "practice", title: "Luyện tập 2" },
+        { id: "ho-chim-noi.practice-3", kind: "practice", title: "Luyện tập 3" },
+        { id: "ho-chim-noi.challenge", kind: "challenge", title: "Hộ Vệ Hồ" },
+      ],
+    },
+  ],
+  // JSON được kiểm tra đầy đủ bằng schema trong registry.test.ts.
+  items: items as unknown as Item[],
+  lessons: lessons as unknown as Lesson[],
+};
