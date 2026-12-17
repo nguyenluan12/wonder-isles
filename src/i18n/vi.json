@@ -215,7 +215,15 @@
       "smell": "Thơm quá!"
     },
     "awardsTitle": "Quà thành tích đến nhà!",
-    "awardsText": "Nhờ chăm học, bạn nhận được huy hiệu để treo tường. Bấm Trang trí trong một phòng để treo lên nhé!"
+    "awardsText": "Nhờ chăm học, bạn nhận được huy hiệu để treo tường. Bấm Trang trí trong một phòng để treo lên nhé!",
+    "visitor": "{{name}} ghé chơi! Chạm để nghe câu đố",
+    "visitorSay": "Đố bạn nè!",
+    "visitPaid": "Đúng rồi! Tặng bạn 1 vỏ sò!",
+    "visitCorrect": "Đúng rồi! Giỏi quá! (Hôm nay mình tặng đủ vỏ rồi, mai đố tiếp nhé!)",
+    "visitWrong": "Chưa đúng rồi. Không sao, mình đố câu khác nhé!",
+    "visitNoQuiz": "Hôm nay mình chỉ ghé chơi thôi!",
+    "visitMore": "Đố nữa đi!",
+    "visitBye": "Tạm biệt"
   },
   "island": {
     "unlockHint": "Hạ Hộ Vệ của vùng trước để mở vùng tiếp theo nhé!"

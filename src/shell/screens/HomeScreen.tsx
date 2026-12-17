@@ -22,6 +22,9 @@ import { Asset } from "../components/Asset";
 import { Companion } from "../components/Companion";
 import { GoalCard } from "../components/home/GoalCard";
 import { RoomScene } from "../components/home/RoomScene";
+import { GuardianVisit } from "../components/home/GuardianVisit";
+import { visitorFor } from "../../core/visits";
+import { dateKey } from "../../core/playtime";
 import { Counter, TopBar } from "../components/TopBar";
 import { badgeInputOf, companionOf, useActive, useAutoSpeak } from "../hooks";
 
@@ -62,6 +65,7 @@ export function HomeScreen() {
   const indoor = ROOMS.filter((r) => r.id !== "garden");
   const garden = ROOMS.find((r) => r.id === "garden")!;
   const companion = companionOf(profile, progress);
+  const visitor = visitorFor(Object.keys(progress.regions), dateKey(Date.now()));
 
   const build = async () => {
     if (!status) return;
@@ -109,6 +113,7 @@ export function HomeScreen() {
             })}
           </div>
         </div>
+        <div className="dh-garden-wrap">
         <button
           type="button"
           className="dh-garden"
@@ -118,6 +123,8 @@ export function HomeScreen() {
           <RoomScene room={garden} layout={visibleLayout(profile.home, profile.ledger, "garden")} mini />
           <span className="dh-label">{garden.name}</span>
         </button>
+        {visitor && <GuardianVisit regionId={visitor} tier={profile.tier} />}
+        </div>
         <div className="home-companion">
           <Companion {...companion} mood="wave" size="sm" message={t("home.tip")} />
         </div>

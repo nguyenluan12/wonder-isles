@@ -41,7 +41,7 @@ for (const [w, h, tag] of [[1000, 760, "wide"], [390, 800, "phone"]]) {
     const prog = await new Promise((r) => { const q = pr.get(p.id); q.onsuccess = () => r(q.result); });
     const base = prog ?? { profileId: p.id, nodes: {}, skills: {}, regions: {}, errorTags: {} };
     base.nodes = Object.fromEntries(Array.from({ length: 12 }, (_, i) => [`x${i}`, { completed: true, stars: 3 }]));
-    base.regions = { a: { intervalDays: 1, nextReviewAt: 9e15 }, b: { intervalDays: 1, nextReviewAt: 9e15 }, c: { intervalDays: 1, nextReviewAt: 9e15 } };
+    base.regions = { "rung-cong-tru": { intervalDays: 1, nextReviewAt: 9e15 }, "cho-cang": { intervalDays: 1, nextReviewAt: 9e15 }, "ho-chim-noi": { intervalDays: 1, nextReviewAt: 9e15 } };
     pr.put(base);
     await new Promise((r) => (tx.oncomplete = r));
   });
@@ -52,6 +52,18 @@ for (const [w, h, tag] of [[1000, 760, "wide"], [390, 800, "phone"]]) {
   await page.getByRole("button", { name: "Khu nhà" }).click();
   await page.waitForTimeout(900);
   await page.screenshot({ path: `${D}/h-home-${tag}.png`, fullPage: true });
+  const award = page.getByRole("button", { name: "Tuyệt quá!" });
+  if (await award.isVisible().catch(() => false)) {
+    await page.screenshot({ path: `${D}/h-award-${tag}.png` });
+    await award.click();
+  }
+  const visitor = page.getByRole("button", { name: /ghé chơi/ });
+  if (await visitor.isVisible().catch(() => false)) {
+    await visitor.click();
+    await page.waitForTimeout(700);
+    await page.screenshot({ path: `${D}/h-visit-${tag}.png` });
+    await page.getByRole("button", { name: "Tạm biệt" }).click();
+  }
   await page.getByRole("button", { name: /Vào Phòng khách/ }).click();
   await page.waitForTimeout(2500);
   await page.screenshot({ path: `${D}/h-living-${tag}.png` });

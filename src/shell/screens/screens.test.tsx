@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { App } from "../../App";
 import { MemoryRepo } from "../../platform/storage/memoryRepo";
@@ -246,6 +246,23 @@ describe("home", () => {
     expect(await screen.findByRole("dialog", { name: "Quà thành tích đến nhà!" })).toHaveTextContent("Nhà Thám Hiểm");
     fireEvent.click(screen.getByRole("button", { name: "Tuyệt quá!" }));
     expect(store.getState().profile?.ledger.spent["award:nha-tham-hiem"]).toBeDefined();
+  });
+
+  it("has a conquered guardian visit with a review question", async () => {
+    await renderApp("#/home", async (s) => {
+      await withChild(7)(s);
+      await s.getState().finishHomeIntro();
+      await s.getState().finishSession("rung-cong-tru", "rung-cong-tru.challenge", {
+        kind: "challenge", firstTryCorrect: 6, firstTryTotal: 6, ratio: 1, itemsUsed: 6, stars: 3, shells: 11, errorTags: [], skills: {},
+      });
+    });
+    const award = await screen.findByRole("dialog", { name: "Quà thành tích đến nhà!" });
+    fireEvent.click(within(award).getByRole("button", { name: "Tuyệt quá!" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Gấu Hộ Vệ ghé chơi! Chạm để nghe câu đố" }));
+    const dialog = await screen.findByRole("dialog", { name: "Gấu Hộ Vệ" });
+    expect(within(dialog).getAllByRole("button").length).toBeGreaterThan(1);
+    fireEvent.click(within(dialog).getByRole("button", { name: "Tạm biệt" }));
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "Gấu Hộ Vệ" })).not.toBeInTheDocument());
   });
 
   it("shows the savings goal on the map", async () => {

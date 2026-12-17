@@ -125,6 +125,15 @@ describe("gameStore", () => {
     expect(HOUSE_LEVELS[1].stars).toBeGreaterThan(3);
   });
 
+  it("rewards at most three guardian quiz answers a day", async () => {
+    const store = make();
+    await store.getState().createProfile({ name: "Na", age: 5, species: "rong-lua" });
+    const paid = [];
+    for (let i = 0; i < 4; i++) paid.push(await store.getState().rewardGuardianVisit());
+    expect(paid).toEqual([true, true, true, false]);
+    expect(store.getState().profile?.shells).toBe(3);
+  });
+
   it("clears the savings goal when the goal item is bought", async () => {
     const store = make();
     await store.getState().createProfile({ name: "Na", age: 5, species: "rong-lua" });

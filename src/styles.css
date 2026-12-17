@@ -510,7 +510,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 4px s
 .unit-banner ~ .trail { margin-top: 10px; }
 
 /* ---------- Ngôi Nhà Trên Đảo ---------- */
-.overlay { position: fixed; inset: 0; z-index: 40; display: flex; align-items: center; justify-content: center; padding: 20px; background: #0f172a66; backdrop-filter: blur(3px); }
+.overlay { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 20px; background: #0f172a66; backdrop-filter: blur(3px); }
 .btn-ghost { background: transparent; box-shadow: none; color: var(--ink-soft); font-size: 1rem; min-height: 44px; }
 
 .home-screen { background: radial-gradient(ellipse at 50% 108%, #fde68a 0 30%, transparent 31%), linear-gradient(#7dd3fc 0%, #bae6fd 45%, #a7f3d0 46%, #4ade80 100%); }
@@ -530,7 +530,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 4px s
 .dh-roof .dh-name { margin-top: 34px; }
 .dh-roof .asset { margin-top: 34px; filter: drop-shadow(0 3px 0 #0003); }
 .dh-rooms { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-.dh-room { position: relative; padding: 0; border: 4px solid var(--wall-dark); border-radius: 14px; overflow: hidden; background: #fff8; aspect-ratio: 16 / 10; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: var(--ink); }
+.dh-room { isolation: isolate; position: relative; padding: 0; border: 4px solid var(--wall-dark); border-radius: 14px; overflow: hidden; background: #fff8; aspect-ratio: 16 / 10; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: var(--ink); }
 button.dh-room { cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; }
 button.dh-room:hover, .dh-garden:hover { transform: translateY(-3px); box-shadow: 0 6px 0 #0002; }
 .dh-room .room-scene { position: absolute; inset: 0; }
@@ -584,7 +584,7 @@ button.dh-room:hover, .dh-garden:hover { transform: translateY(-3px); box-shadow
 .build-card h2 { margin: 0; }
 
 /* Khung cảnh phòng: % vị trí + đơn vị theo bề rộng khung (container query) */
-.room-scene { position: relative; container-type: inline-size; aspect-ratio: 16 / 10; width: 100%; overflow: hidden; border-radius: inherit; --wallc: #fed7aa; --walld: #fdba74; --floor: #d6a16a; --floord: #b7834f; }
+.room-scene { isolation: isolate; position: relative; container-type: inline-size; aspect-ratio: 16 / 10; width: 100%; overflow: hidden; border-radius: inherit; --wallc: #fed7aa; --walld: #fdba74; --floor: #d6a16a; --floord: #b7834f; }
 .room-scene .scene-back { position: absolute; inset: 0; background:
     linear-gradient(transparent 58%, #00000014 58% 60%, transparent 60%),
     linear-gradient(var(--floor) 0 0) bottom / 100% 41% no-repeat,
@@ -670,3 +670,13 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .island-home { width: clamp(120px, 22vw, 180px); }
 .award-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
 .award-list li { display: flex; flex-direction: column; align-items: center; gap: 4px; font-weight: 800; max-width: 120px; }
+.dh-garden-wrap { position: relative; width: min(100%, 700px); }
+.dh-garden-wrap .dh-garden { width: 100%; }
+.visitor { position: absolute; right: 22%; bottom: 10%; z-index: 300; border: none; background: none; padding: 0; display: flex; flex-direction: column; align-items: center; cursor: pointer; }
+.visitor-body { display: block; filter: drop-shadow(0 4px 0 #0003); }
+.visitor-say { background: white; border-radius: 999px; padding: 2px 10px; font-weight: 800; font-size: 0.9rem; box-shadow: 0 2px 0 #0002; white-space: nowrap; }
+.visit-card { max-width: 640px; max-height: 92vh; overflow-y: auto; }
+.visit-head { display: flex; align-items: center; gap: 12px; width: 100%; }
+.visit-head .bubble { flex: 1; font-size: 1.2rem; }
+.visit-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+@media (max-width: 560px) { .visitor { right: 18%; } .visitor .asset-xl { font-size: 3rem; } }
