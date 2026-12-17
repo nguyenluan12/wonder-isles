@@ -6,6 +6,7 @@
  * - Bố trí: mỗi phòng là map điểm đặt → món, kèm `at` (bản sửa sau thắng khi gộp, theo từng phòng).
  * - Kho = đã mua − đang đặt (không lưu riêng nên không bao giờ lệch).
  */
+import { BADGES } from "./badges";
 import { countOwned, type Ledger, type Purchase } from "./wallet";
 
 export type RoomId = "living" | "garden" | "bedroom" | "kitchen" | "study";
@@ -28,6 +29,8 @@ export type HomeItem = {
   action?: CompanionAction;
   /** Món to (sofa, giường…) vẽ lớn hơn. */
   big?: boolean;
+  /** Đồ thành tích: không bán, tự đến nhà khi đạt huy hiệu tương ứng. */
+  award?: string;
 };
 
 export type RoomLayout = { placed: Record<string, string>; at: number };
@@ -141,7 +144,29 @@ export const HOME_ITEMS: readonly HomeItem[] = [
   item("to-chim", "Tổ chim", 10, "yard", ["garden"], { action: "watch" }),
   item("cau-truot", "Cầu trượt", 70, "yard", ["garden"], { action: "play", big: true }),
   item("dai-phun-nuoc", "Đài phun nước", 90, "yard", ["garden"], { action: "watch", big: true }),
+  // Đồ thành tích: mỗi huy hiệu đạt được thành một món treo tường (không bán).
+  ...BADGES.map((b): HomeItem => ({ id: `huy-hieu-${b.id}`, asset: b.asset, name: b.name, price: 0, kind: "wall", rooms: ALL_IN, award: b.id })),
 ];
+
+/** Món bán ở cửa hàng (trừ đồ thành tích). */
+export const isForSale = (item: HomeItem): boolean => !item.award;
+
+/**
+ * Trao đồ thành tích cho các huy hiệu đã đạt mà chưa nhận. Id khoản chi cố định theo huy hiệu
+ * nên nhận trên nhiều máy vẫn chỉ tính một lần khi gộp.
+ */
+export function claimAwards(ledger: Ledger, badgeIds: readonly string[], at: number): { ledger: Ledger; granted: HomeItem[] } {
+  const granted: HomeItem[] = [];
+  let spent = ledger.spent;
+  for (const badge of badgeIds) {
+    const it = HOME_ITEMS.find((i) => i.award === badge);
+    const key = `award:${badge}`;
+    if (!it || spent[key]) continue;
+    spent = { ...spent, [key]: { item: `home:${it.id}`, price: 0, at } };
+    granted.push(it);
+  }
+  return { ledger: granted.length ? { ...ledger, spent } : ledger, granted };
+}
 
 /** Món tặng ở cảnh mở đầu (miễn phí, một lần). */
 export const WELCOME_GIFT = "den-long";

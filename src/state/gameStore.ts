@@ -4,8 +4,10 @@ import { findRegion, setCustomSubject } from "../content/registry";
 import type { Tier } from "../content/types";
 import type { CompanionSpecies } from "../core/companion";
 import {
+  claimAwards,
   EMPTY_HOME,
   homeItem,
+  isForSale,
   houseLevel,
   moveItem,
   placeItem,
@@ -13,6 +15,7 @@ import {
   unlockedRooms,
   upgradeStatus,
   WELCOME_GIFT,
+  type HomeItem,
   type RoomId,
 } from "../core/home";
 import { totalStars } from "../core/progression";
@@ -85,6 +88,8 @@ export type GameState = {
   /** Nâng cấp nhà nếu đủ điều kiện học + vỏ. */
   upgradeHouse(): Promise<boolean>;
   setHomeGoal(itemId: string | null): Promise<void>;
+  /** Nhận đồ thành tích cho các huy hiệu đã đạt; trả về các món mới nhận. */
+  claimHomeAwards(badgeIds: readonly string[]): Promise<HomeItem[]>;
   /** Xong cảnh mở đầu: tặng món quà chào mừng (một lần). */
   finishHomeIntro(): Promise<void>;
   saveSettings(profileId: string, settings: ProfileSettings): Promise<void>;
@@ -251,7 +256,7 @@ export function createGameStore(repo: ProgressRepo, opts: Options): GameStore {
         const { profile, progress } = active();
         const it = homeItem(id);
         const level = houseLevel(profile.ledger);
-        if (!it || !unlockedRooms(level).some((r) => it.rooms.includes(r.id))) return "unknown";
+        if (!it || !isForSale(it) || !unlockedRooms(level).some((r) => it.rooms.includes(r.id))) return "unknown";
         const paid = spend(profile.ledger, `buy:${newId()}`, `home:${id}`, it.price, now());
         if (!paid.ok) return paid.error;
         const home = profile.home.goal === id ? { ...profile.home, goal: null } : profile.home;
@@ -266,7 +271,7 @@ export function createGameStore(repo: ProgressRepo, opts: Options): GameStore {
         let home = placeItem(profile.home, ledger, level, room, spot, itemId, now());
         if (!home && buy) {
           const it = homeItem(itemId);
-          if (!it) return "unknown";
+          if (!it || !isForSale(it)) return "unknown";
           const paid = spend(ledger, `buy:${newId()}`, `home:${itemId}`, it.price, now());
           if (!paid.ok) return paid.error;
           ledger = paid.ledger;
@@ -307,6 +312,13 @@ export function createGameStore(repo: ProgressRepo, opts: Options): GameStore {
       async setHomeGoal(itemId) {
         const { profile, progress } = active();
         await commit({ ...profile, home: { ...profile.home, goal: itemId } }, progress);
+      },
+
+      async claimHomeAwards(badgeIds) {
+        const { profile, progress } = active();
+        const r = claimAwards(profile.ledger, badgeIds, now());
+        if (r.granted.length) await commit(withLedger(profile, r.ledger), progress);
+        return r.granted;
       },
 
       async finishHomeIntro() {

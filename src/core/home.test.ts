@@ -1,7 +1,9 @@
 import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import {
+  claimAwards,
   EMPTY_HOME,
+  isForSale,
   HOME_ITEMS,
   HOUSE_LEVELS,
   ROOMS,
@@ -137,3 +139,18 @@ describe("home sync and migration", () => {
     expect(home.seenIntro).toBe(true);
   });
 });
+
+describe("achievement items", () => {
+  it("turns each earned badge into a wall item that is never sold, granted once", () => {
+    const first = claimAwards(EMPTY_LEDGER, ["nha-tham-hiem", "khong-co"], 1);
+    expect(first.granted.map((i) => i.id)).toEqual(["huy-hieu-nha-tham-hiem"]);
+    expect(isForSale(first.granted[0])).toBe(false);
+    expect(first.granted[0].kind).toBe("wall");
+    expect(ownedAward(first.ledger)).toBe(1);
+    const again = claimAwards(first.ledger, ["nha-tham-hiem"], 2);
+    expect(again.granted).toEqual([]);
+    expect(again.ledger).toBe(first.ledger);
+  });
+});
+
+const ownedAward = (l: Ledger) => inventory(l, EMPTY_HOME).filter((i) => i.item.award).length;

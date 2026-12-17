@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "motion/react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
 import {
@@ -11,8 +11,10 @@ import {
   visibleLayout,
   WELCOME_GIFT,
   homeItem,
+  type HomeItem,
   type HouseLevelDef,
 } from "../../core/home";
+import { earnedBadges } from "../../core/badges";
 import { totalStars } from "../../core/progression";
 import { playSfx } from "../../platform/sfx";
 import { useGame } from "../../state/GameProvider";
@@ -21,7 +23,7 @@ import { Companion } from "../components/Companion";
 import { GoalCard } from "../components/home/GoalCard";
 import { RoomScene } from "../components/home/RoomScene";
 import { Counter, TopBar } from "../components/TopBar";
-import { companionOf, useActive, useAutoSpeak } from "../hooks";
+import { badgeInputOf, companionOf, useActive, useAutoSpeak } from "../hooks";
 
 export function HomeScreen() {
   const { t } = useTranslation();
@@ -30,6 +32,25 @@ export function HomeScreen() {
   const upgrade = useGame((s) => s.upgradeHouse);
   const finishIntro = useGame((s) => s.finishHomeIntro);
   const [built, setBuilt] = useState<HouseLevelDef | null>(null);
+  const claim = useGame((s) => s.claimHomeAwards);
+  const [awards, setAwards] = useState<HomeItem[]>([]);
+  const seenIntro = profile.home.seenIntro;
+
+  // Đồ thành tích "đến nhà" khi bé ghé thăm (sau cảnh mở đầu).
+  useEffect(() => {
+    if (!seenIntro) return;
+    let alive = true;
+    void claim(earnedBadges(badgeInputOf(profile, progress))).then((got) => {
+      if (alive && got.length) {
+        playSfx("star");
+        setAwards(got);
+      }
+    });
+    return () => {
+      alive = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [seenIntro]);
 
   const level = houseLevel(profile.ledger);
   const house = levelDef(level);
@@ -132,6 +153,7 @@ export function HomeScreen() {
 
       {!profile.home.seenIntro && <HomeIntro onDone={() => void finishIntro()} />}
       <AnimatePresence>{built && <BuildCelebration level={built} onClose={() => setBuilt(null)} />}</AnimatePresence>
+      <AnimatePresence>{!built && awards.length > 0 && <AwardArrival items={awards} onClose={() => setAwards([])} />}</AnimatePresence>
     </main>
   );
 }
@@ -210,6 +232,30 @@ function BuildCelebration({ level, onClose }: { level: HouseLevelDef; onClose: (
         </div>
         <h2>{t("home.built", { name: level.name })}</h2>
         {rooms && <p>{t("home.unlocked", { rooms })}</p>}
+        <button type="button" className="btn btn-primary" onClick={onClose}>
+          {t("home.great")}
+        </button>
+      </div>
+    </motion.div>
+  );
+}
+
+function AwardArrival({ items, onClose }: { items: HomeItem[]; onClose: () => void }) {
+  const { t } = useTranslation();
+  return (
+    <motion.div className="overlay" role="dialog" aria-modal="true" aria-label={t("home.awardsTitle")} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+      <div className="build-card award-card">
+        <Asset k="ui-gift" size="xl" decorative />
+        <h2>{t("home.awardsTitle")}</h2>
+        <ul className="award-list">
+          {items.map((it, i) => (
+            <motion.li key={it.id} initial={{ scale: 0, rotate: -15 }} animate={{ scale: 1, rotate: 0 }} transition={{ delay: 0.2 + i * 0.15, type: "spring", bounce: 0.5 }}>
+              <Asset k={it.asset} size="xl" decorative />
+              <span>{it.name}</span>
+            </motion.li>
+          ))}
+        </ul>
+        <p>{t("home.awardsText")}</p>
         <button type="button" className="btn btn-primary" onClick={onClose}>
           {t("home.great")}
         </button>

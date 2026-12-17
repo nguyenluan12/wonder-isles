@@ -237,6 +237,17 @@ describe("home", () => {
     expect(screen.getByLabelText("Vỏ sò: 0")).toBeInTheDocument();
   });
 
+  it("delivers achievement items for earned badges when visiting home", async () => {
+    const store = await renderApp("#/home", async (s) => {
+      await withChild()(s);
+      await s.getState().finishHomeIntro();
+      await s.getState().completeLesson("rung-cong-tru.lesson");
+    });
+    expect(await screen.findByRole("dialog", { name: "Quà thành tích đến nhà!" })).toHaveTextContent("Nhà Thám Hiểm");
+    fireEvent.click(screen.getByRole("button", { name: "Tuyệt quá!" }));
+    expect(store.getState().profile?.ledger.spent["award:nha-tham-hiem"]).toBeDefined();
+  });
+
   it("shows the savings goal on the map", async () => {
     await renderApp("#/map", async (s) => {
       await withChild()(s);

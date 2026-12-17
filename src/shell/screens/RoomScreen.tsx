@@ -8,6 +8,7 @@ import {
   homeItem,
   houseLevel,
   inventory,
+  isForSale,
   roomDef,
   visibleLayout,
   type CompanionAction,
@@ -60,7 +61,7 @@ function Room({ room }: { room: RoomDef }) {
 
   const layout = visibleLayout(profile.home, profile.ledger, room.id);
   const stock = inventory(profile.ledger, profile.home).filter((i) => i.item.rooms.includes(room.id));
-  const shop = HOME_ITEMS.filter((i) => i.rooms.includes(room.id)).sort((a, b) => a.price - b.price);
+  const shop = HOME_ITEMS.filter((i) => isForSale(i) && i.rooms.includes(room.id)).sort((a, b) => a.price - b.price);
   const { pet, goTo } = usePet(room, layout, !editing);
   const companion = companionOf(profile, progress);
 
