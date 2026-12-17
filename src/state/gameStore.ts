@@ -1,5 +1,6 @@
 import { createStore, type StoreApi } from "zustand";
-import { findRegion } from "../content/registry";
+import { buildCustomSubject, type CustomQuestion } from "../content/custom";
+import { findRegion, setCustomSubject } from "../content/registry";
 import type { Tier } from "../content/types";
 import type { CompanionSpecies } from "../core/companion";
 import { buyHomeItem, EMPTY_HOME, moveHomeItem, type HomeBuyError } from "../core/home";
@@ -33,8 +34,12 @@ export type GameState = {
   settings: ProfileSettings;
   /** Số giây đã chơi hôm nay của hồ sơ đang chọn. */
   playedToday: number;
+  /** Bộ câu hỏi tự soạn (Đảo Của Em). */
+  customQuestions: CustomQuestion[];
 
   loadProfiles(): Promise<void>;
+  loadCustomQuestions(): Promise<void>;
+  saveCustomQuestions(questions: CustomQuestion[]): Promise<void>;
   /** `tier` bỏ trống thì lấy theo tuổi. */
   createProfile(input: { name: string; age: number; species: CompanionSpecies; tier?: Tier }): Promise<Profile>;
   setTier(profileId: string, tier: Tier): Promise<void>;
@@ -88,9 +93,22 @@ export function createGameStore(repo: ProgressRepo, opts: Options): GameStore {
       progress: null,
       settings: DEFAULT_SETTINGS,
       playedToday: 0,
+      customQuestions: [],
 
       async loadProfiles() {
         set({ profiles: await repo.listProfiles() });
+      },
+
+      async loadCustomQuestions() {
+        const customQuestions = await repo.getCustomQuestions();
+        setCustomSubject(buildCustomSubject(customQuestions));
+        set({ customQuestions });
+      },
+
+      async saveCustomQuestions(customQuestions) {
+        await repo.saveCustomQuestions(customQuestions);
+        setCustomSubject(buildCustomSubject(customQuestions));
+        set({ customQuestions });
       },
 
       async createProfile({ name, age, species, tier }) {

@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { SUBJECTS } from "../../content/registry";
+import { getSubjects } from "../../content/registry";
 import { TIERS, type Tier } from "../../content/types";
 import { isRegionConquered, totalStars } from "../../core/progression";
 import { useGame } from "../../state/GameProvider";
 import type { ProfileReport } from "../../state/gameStore";
 import { TopBar } from "../components/TopBar";
 import { WeekChart } from "../components/WeekChart";
+import { QuestionStudio } from "./QuestionStudio";
 import { skillsForTier } from "../hooks";
 
 const LIMITS = [null, 15, 30, 45, 60, 90];
@@ -34,7 +35,13 @@ export function ParentGate({ onPass }: { onPass(): void }) {
       }}
     >
       <label htmlFor="gate">{t("parent.gateQuestion", { a: q.a, b: q.b })}</label>
-      <input id="gate" className="big-input" inputMode="numeric" value={value} onChange={(e) => setValue(e.target.value.replace(/\D/g, ""))} />
+      <input
+        id="gate"
+        className="big-input"
+        inputMode="numeric"
+        value={value}
+        onChange={(e) => setValue(e.target.value.replace(/\D/g, ""))}
+      />
       {wrong && <p className="error-text">{t("parent.gateWrong")}</p>}
       <button type="submit" className="btn btn-primary">
         {t("parent.enter")}
@@ -61,14 +68,17 @@ function Report({ profileId }: { profileId: string }) {
 
   if (!report) return null;
   const { profile, progress, settings, week } = report;
-  const regions = SUBJECTS.flatMap((s) => s.regions.filter((r) => skillsForTier(s, r, profile.tier).length > 0));
+  const regions = getSubjects().flatMap((s) => s.regions.filter((r) => skillsForTier(s, r, profile.tier).length > 0));
   const conquered = regions.filter((r) => isRegionConquered(r, progress.nodes)).length;
-  const errors = Object.entries(progress.errorTags).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  const errors = Object.entries(progress.errorTags)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 5);
 
   return (
     <section className="report">
       <p>
-        {t("parent.stars", { count: totalStars(progress.nodes) })} · {t("parent.conquered", { done: conquered, total: regions.length })}
+        {t("parent.stars", { count: totalStars(progress.nodes) })} ·{" "}
+        {t("parent.conquered", { done: conquered, total: regions.length })}
       </p>
 
       <h3>{t("parent.week")}</h3>
@@ -111,7 +121,7 @@ function Report({ profileId }: { profileId: string }) {
       </label>
 
       <h3>{t("parent.skills")}</h3>
-      {SUBJECTS.map((subject) => (
+      {getSubjects().map((subject) => (
         <div key={subject.id} className="report-subject">
           <h4 style={{ color: subject.island.color }}>{subject.island.name}</h4>
           {subject.skills
@@ -121,10 +131,19 @@ function Report({ profileId }: { profileId: string }) {
               return (
                 <div key={skill.id} className="skill-row">
                   <span className="skill-name">{skill.name}</span>
-                  <span className="bar" role="meter" aria-valuenow={p?.mastery ?? 0} aria-valuemin={0} aria-valuemax={100} aria-label={skill.name}>
+                  <span
+                    className="bar"
+                    role="meter"
+                    aria-valuenow={p?.mastery ?? 0}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-label={skill.name}
+                  >
                     <span className="bar-fill" style={{ width: `${p?.mastery ?? 0}%`, background: subject.island.color }} />
                   </span>
-                  <span className="skill-meta">{p ? `${p.mastery}% · ${t("parent.difficulty", { level: p.difficulty })}` : t("parent.notStarted")}</span>
+                  <span className="skill-meta">
+                    {p ? `${p.mastery}% · ${t("parent.difficulty", { level: p.difficulty })}` : t("parent.notStarted")}
+                  </span>
                 </div>
               );
             })}
@@ -162,6 +181,7 @@ export function ParentScreen() {
   const profiles = useGame((s) => s.profiles);
   const [unlocked, setUnlocked] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
+  const [studio, setStudio] = useState(false);
   const current = selected && profiles.some((p) => p.id === selected) ? selected : (profiles[0]?.id ?? null);
 
   return (
@@ -169,18 +189,29 @@ export function ParentScreen() {
       <TopBar back="/" title={t("parent.title")} />
       {!unlocked ? (
         <ParentGate onPass={() => setUnlocked(true)} />
-      ) : profiles.length === 0 ? (
-        <p>{t("parent.noProfiles")}</p>
       ) : (
         <>
           <div className="tabs" role="tablist">
             {profiles.map((p) => (
-              <button type="button" role="tab" aria-selected={p.id === current} key={p.id} className="tab" onClick={() => setSelected(p.id)}>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={!studio && p.id === current}
+                key={p.id}
+                className="tab"
+                onClick={() => {
+                  setStudio(false);
+                  setSelected(p.id);
+                }}
+              >
                 {p.name}
               </button>
             ))}
+            <button type="button" role="tab" aria-selected={studio} className="tab" onClick={() => setStudio(true)}>
+              {t("studio.tab")}
+            </button>
           </div>
-          {current && <Report key={current} profileId={current} />}
+          {studio ? <QuestionStudio /> : current ? <Report key={current} profileId={current} /> : <p>{t("parent.noProfiles")}</p>}
         </>
       )}
     </main>

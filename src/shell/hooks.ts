@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { findRegion, SUBJECTS } from "../content/registry";
+import { findRegion, getSubjects } from "../content/registry";
 import type { Region, SpeechLang, SubjectModule, Tier } from "../content/types";
 import { companionStage } from "../core/companion";
 import { isFoggy } from "../core/fog";
@@ -48,7 +48,7 @@ export function islandPath(subject: SubjectModule, tier: Tier): string {
   return regions.length === 1 ? `/region/${regions[0].id}` : `/island/${subject.island.id}`;
 }
 
-export { findRegion, SUBJECTS };
+export { findRegion, getSubjects };
 
 /** Tự đọc to khi `key` đổi (nếu thiết bị có giọng đọc). */
 export function useAutoSpeak(text: string | null | undefined, lang: SpeechLang, key: unknown) {

@@ -155,5 +155,15 @@
   },
   "island": {
     "unlockHint": "Hạ Hộ Vệ của vùng trước để mở vùng tiếp theo nhé!"
+  },
+  "studio": {
+    "tab": "📝 Xưởng câu hỏi",
+    "needMore": "Đã có {{count}} câu. Cần ít nhất {{min}} câu để mở Đảo Của Em trên bản đồ.",
+    "open": "Đảo Của Em đang mở với {{count}} câu hỏi!",
+    "prompt": "Câu hỏi",
+    "correct": "Đáp án đúng",
+    "wrong": "Đáp án sai {{n}}",
+    "add": "Thêm câu hỏi",
+    "remove": "Xóa câu: {{prompt}}"
   }
 }

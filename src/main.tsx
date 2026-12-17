@@ -10,7 +10,7 @@ import "./styles.css";
 async function bootstrap() {
   const { repo, persistent } = await openRepo();
   const store = createGameStore(repo, { persistent });
-  await store.getState().loadProfiles();
+  await Promise.all([store.getState().loadProfiles(), store.getState().loadCustomQuestions()]);
   createRoot(document.getElementById("root")!).render(
     <StrictMode>
       <GameProvider store={store}>

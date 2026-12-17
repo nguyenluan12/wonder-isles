@@ -15,6 +15,8 @@ export const THEME: Record<string, AssetDef> = {
   "island-math": { emoji: "🔢", label: "Đảo Số Học" },
   "island-english": { emoji: "🔤", label: "Đảo Ngôn Từ" },
   "island-physics": { emoji: "⚡", label: "Đảo Năng Lượng" },
+  "island-custom": { emoji: "💖", label: "Đảo Của Em" },
+  "guardian-bo-cau-hoi": { emoji: "🦄", label: "Kỳ Lân Hộ Vệ" },
   "guardian-rung-cong-tru": { emoji: "🐻", label: "Gấu Hộ Vệ" },
   "guardian-cho-cang": { emoji: "🦜", label: "Vẹt Hộ Vệ" },
   "guardian-ho-chim-noi": { emoji: "🐊", label: "Cá Sấu Hộ Vệ" },

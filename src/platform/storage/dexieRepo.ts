@@ -1,4 +1,5 @@
 import Dexie, { type Table } from "dexie";
+import type { CustomQuestion } from "../../content/custom";
 import {
   DEFAULT_SETTINGS,
   emptyProgress,
@@ -11,12 +12,14 @@ import {
 
 type PlaytimeRow = { key: string; profileId: string; date: string; seconds: number };
 type SettingsRow = ProfileSettings & { profileId: string };
+type CustomRow = CustomQuestion & { order: number };
 
 class GameDb extends Dexie {
   declare profiles: Table<Profile, string>;
   declare progress: Table<ProfileProgress, string>;
   declare playtime: Table<PlaytimeRow, string>;
   declare settings: Table<SettingsRow, string>;
+  declare custom: Table<CustomRow, string>;
 
   constructor(name: string) {
     super(name);
@@ -27,6 +30,7 @@ class GameDb extends Dexie {
       playtime: "key, profileId",
       settings: "profileId",
     });
+    this.version(2).stores({ custom: "id, order" });
   }
 }
 
@@ -96,5 +100,17 @@ export class DexieRepo implements ProgressRepo {
 
   async saveSettings(profileId: string, s: ProfileSettings) {
     await this.db.settings.put({ profileId, ...s });
+  }
+
+  async getCustomQuestions() {
+    const rows = await this.db.custom.orderBy("order").toArray();
+    return rows.map(({ id, prompt, answers }) => ({ id, prompt, answers }));
+  }
+
+  async saveCustomQuestions(questions: CustomQuestion[]) {
+    await this.db.transaction("rw", this.db.custom, async () => {
+      await this.db.custom.clear();
+      await this.db.custom.bulkPut(questions.map((q, order) => ({ ...q, order })));
+    });
   }
 }

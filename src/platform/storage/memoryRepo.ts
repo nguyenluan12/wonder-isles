@@ -1,3 +1,4 @@
+import type { CustomQuestion } from "../../content/custom";
 import {
   DEFAULT_SETTINGS,
   emptyProgress,
@@ -17,6 +18,7 @@ export class MemoryRepo implements ProgressRepo {
   private progress = new Map<string, ProfileProgress>();
   private playtime = new Map<string, number>();
   private settings = new Map<string, ProfileSettings>();
+  private custom: CustomQuestion[] = [];
 
   async listProfiles() {
     return [...this.profiles.values()].sort((a, b) => a.createdAt - b.createdAt).map((p) => normalizeProfile(clone(p)));
@@ -66,5 +68,13 @@ export class MemoryRepo implements ProgressRepo {
 
   async saveSettings(profileId: string, s: ProfileSettings) {
     this.settings.set(profileId, clone(s));
+  }
+
+  async getCustomQuestions() {
+    return clone(this.custom);
+  }
+
+  async saveCustomQuestions(questions: CustomQuestion[]) {
+    this.custom = clone(questions);
   }
 }

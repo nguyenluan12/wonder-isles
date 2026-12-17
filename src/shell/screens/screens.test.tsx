@@ -3,7 +3,10 @@ import { describe, expect, it } from "vitest";
 import { App } from "../../App";
 import { MemoryRepo } from "../../platform/storage/memoryRepo";
 import { GameProvider } from "../../state/GameProvider";
+import { setCustomSubject } from "../../content/registry";
 import { createGameStore } from "../../state/gameStore";
+
+const resetCustomIsland = async () => setCustomSubject(null);
 
 async function renderApp(hash: string, setup?: (store: ReturnType<typeof createGameStore>) => Promise<void>, persistent = true) {
   const store = createGameStore(new MemoryRepo(), { persistent });
@@ -157,6 +160,43 @@ describe("parent corner", () => {
     expect(await screen.findByText("Phép cộng")).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText(/Dải học/), { target: { value: "tan" } });
     expect(await screen.findByText("Câu giao tiếp khi mua bán")).toBeInTheDocument();
+  });
+});
+
+describe("question studio", () => {
+  it("lets a parent write questions until Đảo Của Em opens", async () => {
+    const store = await renderApp("#/parent", withChild());
+    await screen.findByText(/Để vào, hãy tính/);
+    const label = screen.getByText(/Để vào, hãy tính/).textContent!.match(/(\d+) × (\d+)/)!;
+    fireEvent.change(screen.getByLabelText(/Để vào, hãy tính/), { target: { value: String(Number(label[1]) * Number(label[2])) } });
+    fireEvent.click(screen.getByRole("button", { name: "Vào" }));
+    fireEvent.click(await screen.findByRole("tab", { name: /Xưởng câu hỏi/ }));
+    for (let i = 1; i <= 6; i++) {
+      fireEvent.change(screen.getByLabelText("Câu hỏi"), { target: { value: `Thủ đô Việt Nam ${i}?` } });
+      fireEvent.change(screen.getByLabelText(/Đáp án đúng/), { target: { value: "Hà Nội" } });
+      fireEvent.change(screen.getByLabelText(/Đáp án sai 1/), { target: { value: "Huế" } });
+      fireEvent.click(screen.getByRole("button", { name: "Thêm câu hỏi" }));
+      await screen.findByText(`Thủ đô Việt Nam ${i}?`);
+    }
+    expect(await screen.findByText(/Đảo Của Em đang mở với 6 câu hỏi/)).toBeInTheDocument();
+    expect(store.getState().customQuestions[0].answers).toEqual(["Hà Nội", "Huế"]);
+    fireEvent.click(screen.getByRole("button", { name: "Xóa câu: Thủ đô Việt Nam 1?" }));
+    expect(await screen.findByText(/Đã có 5 câu/)).toBeInTheDocument();
+  });
+});
+
+describe("Đảo Của Em", () => {
+  it("appears on the map and plays the parent's questions", async () => {
+    await renderApp("#/map", async (store) => {
+      await withChild()(store);
+      await store
+        .getState()
+        .saveCustomQuestions([1, 2, 3, 4, 5, 6].map((n) => ({ id: `q${n}`, prompt: `Câu của mẹ ${n}?`, answers: ["Đúng", "Sai"] })));
+    });
+    fireEvent.click(await screen.findByRole("button", { name: /Đảo Của Em/ }));
+    fireEvent.click(await screen.findByRole("button", { name: "Luyện tập 1" }));
+    expect(await screen.findByText(/Câu của mẹ \d\?/)).toBeInTheDocument();
+    await resetCustomIsland();
   });
 });
 

@@ -254,3 +254,12 @@ h1, h2, h3 { margin: 0.3em 0; line-height: 1.2; }
 .week-limit span { position: absolute; left: 0; top: -1.5em; padding: 0 4px; font-size: 0.8rem; color: var(--ink-soft); background: #f8fafcd0; border-radius: 4px; }
 .map-companion { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
 .map-go { min-height: 56px; }
+
+.studio { max-width: 640px; }
+.studio-status { font-weight: 800; }
+.studio-form { display: grid; gap: 10px; background: white; padding: 16px; border-radius: var(--radius); box-shadow: 0 4px 0 #0001; }
+.studio-form label { display: grid; gap: 4px; font-weight: 700; }
+.studio-form input { font: inherit; padding: 8px 12px; border-radius: 10px; border: 2px solid #cbd5e1; user-select: text; }
+.studio-list { padding-left: 20px; }
+.studio-list li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid #e2e8f0; }
+.btn-small { min-height: 44px; padding: 4px 12px; font-size: 1.1rem; }

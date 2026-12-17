@@ -3,7 +3,7 @@ import { Navigate, useNavigate, useParams } from "react-router";
 import { isRegionUnlocked, totalStars } from "../../core/progression";
 import { Asset } from "../components/Asset";
 import { TopBar } from "../components/TopBar";
-import { regionStatus, regionsForTier, SUBJECTS, useActive } from "../hooks";
+import { regionStatus, regionsForTier, getSubjects, useActive } from "../hooks";
 
 /** Danh sách vùng của một đảo; vùng sau mở khi đã hạ Hộ Vệ vùng trước. */
 export function IslandScreen() {
@@ -11,7 +11,7 @@ export function IslandScreen() {
   const navigate = useNavigate();
   const { islandId = "" } = useParams();
   const { profile, progress } = useActive();
-  const subject = SUBJECTS.find((s) => s.island.id === islandId);
+  const subject = getSubjects().find((s) => s.island.id === islandId);
   if (!subject) return <Navigate to="/map" replace />;
   const regions = regionsForTier(subject, profile.tier);
 

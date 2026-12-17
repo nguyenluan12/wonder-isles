@@ -9,7 +9,7 @@ import { Asset } from "../components/Asset";
 import { Companion } from "../components/Companion";
 import { Counter, TopBar } from "../components/TopBar";
 import { suggestNext } from "../suggest";
-import { companionOf, islandPath, regionStatus, regionsForTier, SUBJECTS, useActive } from "../hooks";
+import { companionOf, islandPath, regionStatus, regionsForTier, getSubjects, useActive } from "../hooks";
 
 export function MapScreen() {
   const { t } = useTranslation();
@@ -19,7 +19,7 @@ export function MapScreen() {
   const signOut = useGame((s) => s.signOut);
   const companion = companionOf(profile, progress);
   const [muted, setMutedState] = useState(isMuted);
-  const suggestion = suggestNext(SUBJECTS, profile.tier, progress, Date.now());
+  const suggestion = suggestNext(getSubjects(), profile.tier, progress, Date.now());
   const suggestionText =
     suggestion.kind === "patrol"
       ? t("map.suggestPatrol", { name: profile.name, region: suggestion.regionName })
@@ -69,7 +69,7 @@ export function MapScreen() {
         <span className="decor decor-wave" aria-hidden style={{ left: "82%", top: "88%" }}>🌊</span>
         <span className="decor decor-boat" aria-hidden style={{ left: "40%", top: "50%" }}>⛵</span>
         <span className="decor" aria-hidden style={{ left: "10%", top: "88%" }}>🐬</span>
-        {SUBJECTS.map((subject) => {
+        {getSubjects().map((subject) => {
           const regions = regionsForTier(subject, profile.tier);
           if (regions.length === 0) return null;
           const statuses = regions.map((r) => regionStatus(r, progress));

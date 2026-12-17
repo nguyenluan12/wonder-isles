@@ -1,3 +1,4 @@
+import type { CustomQuestion } from "../../content/custom";
 import type { Tier } from "../../content/types";
 import type { CompanionSpecies } from "../../core/companion";
 import type { FogState } from "../../core/fog";
@@ -55,4 +56,7 @@ export interface ProgressRepo {
   listPlaytime(profileId: string): Promise<{ date: string; seconds: number }[]>;
   getSettings(profileId: string): Promise<ProfileSettings>;
   saveSettings(profileId: string, s: ProfileSettings): Promise<void>;
+  /** Bộ câu hỏi tự soạn — dùng chung cho cả gia đình/lớp, theo thứ tự tạo. */
+  getCustomQuestions(): Promise<CustomQuestion[]>;
+  saveCustomQuestions(questions: CustomQuestion[]): Promise<void>;
 }

@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { findRegion } from "../content/registry";
+import { findRegion, getSubjects } from "../content/registry";
 import { HOME_ITEMS } from "../core/home";
 import { ACCESSORIES } from "../core/shop";
 import type { SessionSummary } from "../core/session";
@@ -123,6 +123,20 @@ describe("gameStore", () => {
     expect(report?.week).toHaveLength(7);
     expect(report?.week[6]).toEqual({ date: "2026-12-17", seconds: 120 });
     expect(report?.week[0]).toEqual({ date: "2026-12-11", seconds: 0 });
+  });
+
+  it("builds Đảo Của Em once enough custom questions are saved", async () => {
+    const store = make();
+    const qs = [1, 2, 3, 4, 5, 6].map((n) => ({ id: `q${n}`, prompt: `Câu ${n}?`, answers: ["Đúng", "Sai"] }));
+    await store.getState().saveCustomQuestions(qs.slice(0, 5));
+    expect(getSubjects().some((s) => s.id === "custom")).toBe(false);
+    await store.getState().saveCustomQuestions(qs);
+    expect(findRegion("bo-cau-hoi")?.subject.island.name).toBe("Đảo Của Em");
+    const fresh = make();
+    await fresh.getState().loadCustomQuestions();
+    expect(fresh.getState().customQuestions).toHaveLength(6);
+    await fresh.getState().saveCustomQuestions([]);
+    expect(findRegion("bo-cau-hoi")).toBeNull();
   });
 
   it("deletes a profile and signs it out", async () => {

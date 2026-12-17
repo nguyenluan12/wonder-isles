@@ -82,6 +82,18 @@ export function runRepoContract(name: string, makeRepo: () => ProgressRepo) {
       expect(await repo.getSettings("a")).toEqual({ dailyLimitMinutes: 30 });
     });
 
+    it("stores custom questions in order", async () => {
+      expect(await repo.getCustomQuestions()).toEqual([]);
+      const qs = [
+        { id: "b", prompt: "Hai?", answers: ["2", "3"] },
+        { id: "a", prompt: "Một?", answers: ["1", "0"] },
+      ];
+      await repo.saveCustomQuestions(qs);
+      expect(await repo.getCustomQuestions()).toEqual(qs);
+      await repo.saveCustomQuestions([qs[1]]);
+      expect(await repo.getCustomQuestions()).toEqual([qs[1]]);
+    });
+
     it("deletes a profile together with its progress, playtime and settings", async () => {
       await repo.saveProfile(profile("a", 1));
       await repo.saveProfile(profile("b", 2));
