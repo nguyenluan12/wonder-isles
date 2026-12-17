@@ -22,6 +22,15 @@ Chủ dự án cho Claude tự quyết git. Quy ước: `master` là nhánh chí
 - Xem nhanh: `npm run dev` → `#/dev/gallery` (chỉ có ở dev).
 - Mọi hoạt ảnh tôn trọng `prefers-reduced-motion` (`useReducedMotion` / media query).
 
+## ĐANG LÀM: Giai đoạn 1 "Ngôi Nhà Trên Đảo" (nhánh `feat/ngoi-nha`)
+Spec: `docs/superpowers/specs/2026-12-18-ngoi-nha-tren-dao.md`. Tiến độ (tick khi xong):
+- [x] **Sổ cái vỏ sò** `core/wallet.ts` (`Ledger` earned/spent theo id, `balance`, `earn`, `spend`, `countOwned`, `mergeLedger`). `Profile.ledger` là nguồn sự thật, `Profile.shells` = số dư (luôn cập nhật qua `withLedger` trong `model.ts`). Hồ sơ cũ: `normalizeProfile` chuyển số vỏ cũ thành khoản thu id `legacy`. Đồng bộ: `mergeProfile` (`state/merge.ts`) hợp sổ cái + phụ kiện; `syncedRepo.pull` luôn gộp hồ sơ (không còn ghi đè).
+- [x] **Hết cày vỏ**: `rewards.ts` `lessonReward` (chỉ lần đầu), `sessionReward` (thưởng chặng chỉ lần đầu/thêm sao; tuần tra +`PATROL_BONUS`=3). `completeLesson`/`finishSession` trả về số vỏ thật sự nhận → màn kết quả hiện đúng số đó. (`SessionSummary.shells` giờ chỉ là số tối đa, không dùng để cộng.)
+- [ ] Mô hình nhà v2 `core/house/` (cấp nhà, phòng, điểm đặt, danh mục ~40 món, kho đồ, chuyển 12 ô sân cũ vào Vườn)
+- [ ] Store + gộp đồng bộ cho nhà
+- [ ] Giao diện: Đảo nhà → nhà búp bê (mặt cắt các phòng) → phòng + chế độ trang trí, thử trước khi mua; Sổ kế hoạch nâng cấp
+- [ ] Thú sống trong nhà; thanh để dành trên bản đồ; cảnh mở đầu
+
 ## Hoạt hình + học theo Duolingo (2026-12-18, nhánh `feat/hoat-hinh`)
 Spec: `docs/superpowers/specs/2026-12-18-hoat-hinh-duolingo.md` (bảng lấy/không lấy gì từ Duolingo — **không** streak/giải đấu/tim/rương ngẫu nhiên).
 - **Nhân vật v2** `shell/components/character/`: `parts.tsx` (gradient, mắt bóng, lông mày, miệng, nước mắt, phụ kiện vẽ trong SVG), `species.tsx` (Rồng/Cú/Rùa × 3 giai đoạn, `PALETTES`, `ANCHORS` chỗ đeo phụ kiện), `character.css` (chuyển động theo `data-mood`), `useCharacterLife.ts` (con ngươi theo ngón tay, tự ngó quanh, cử động vặt `data-fidget`). 9 biểu cảm: idle, cheer, dance, sad, think, talk, sleep, wow, wave. Chạm thú → wow rồi cheer + tiếng `giggle`. Xem tất cả ở `#/dev/gallery`.
