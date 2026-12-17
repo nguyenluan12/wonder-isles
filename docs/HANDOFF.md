@@ -16,10 +16,13 @@
 - [x] Nhiều vùng mỗi đảo (`/island/:id`, `isRegionUnlocked`: vùng sau mở khi hạ Hộ Vệ vùng trước; vùng không có kỹ năng cho dải tuổi thì ẩn) + "Núi Nhân Chia" (`subjects/math/muldiv.ts`, Chồi/Tán)
 - [x] PWA: `public/manifest.webmanifest`, `public/icon.svg`, service worker sinh lúc build (`src/pwa/swSource.ts` + plugin trong `vite.config.ts`, precache toàn bộ bundle, `ignoreVary`), đăng ký trong `main.tsx` (chỉ bản build). Đã kiểm tra thủ công: offline vẫn tạo hồ sơ + chơi. Các màn (trừ hồ sơ) lazy-load. `base: "./"`.
 - [x] Hiệu ứng âm thanh tổng hợp (`platform/sfx.ts`, nút 🔊/🔇 trên bản đồ, lưu localStorage)
-- [x] Plugin `sort-bins` (chạm đồ vật → chạm nhóm) + vùng "Thung Lũng Nam Châm" (`phys.magnets`, id câu `ph2.*`) và "Vườn Thú" (`en.animals`, id `en2.*`). Hiện có 6 vùng: mỗi đảo 2 vùng.
+- [x] Plugin `sort-bins` (chạm đồ vật → chạm nhóm) + vùng "Thung Lũng Nam Châm" (`phys.magnets`, id câu `ph2.*`) và "Vườn Thú" (`en.animals`, id `en2.*`).
 - [x] Báo cáo 7 ngày cho phụ huynh (`WeekChart`, `repo.listPlaytime`, `lastNDays`; chạm cột để xem số phút) + số vùng đã chinh phục
 - [x] Gợi ý việc tiếp theo trên bản đồ (`shell/suggest.ts`: tuần tra vùng có sương → nút chưa xong đầu tiên) + nút "Đi thôi!"
 - [x] Xưởng câu hỏi (góc phụ huynh → tab "📝 Xưởng câu hỏi"): câu trắc nghiệm tự soạn, đủ 6 câu thì hiện "Đảo Của Em" (`content/custom.ts` → `buildCustomSubject`; `registry.setCustomSubject/getSubjects`; lưu ở bảng Dexie `custom` (schema version 2); store `loadCustomQuestions/saveCustomQuestions`)
+- [x] Bãi Hình Khối (`subjects/math/shapes.ts`), Nhà Của Em, Xưởng Ánh Sáng → mỗi đảo 3 vùng
+- [x] Xưởng câu hỏi: xuất/nhập JSON (`{format:"qdtt-questions",version:1,questions}`), hình minh họa (`CustomQuestion.image`)
+- [x] Kiểm thử điện thoại (Playwright project `phone`), hoạt cảnh bước `show` (`VisualRow animated`), README
 - [x] Bộ sưu tập huy hiệu `/badges` (8 huy hiệu tính lại từ tiến trình — `core/badges.ts`, không lưu riêng; màn kết quả báo "Huy hiệu mới")
 - [x] Màn ăn mừng khi thú tiến hóa (`ResultScreen evolved`), viền focus cho bàn phím
 - [ ] Tài khoản phụ huynh + đồng bộ Supabase — **chờ chủ dự án cung cấp project Supabase**. Thiết kế chi tiết, làm được ngay: `docs/next/supabase-sync.md`.
@@ -29,13 +32,14 @@
 - Giáo viên/lớp học: phác thảo ở cuối `docs/next/supabase-sync.md`.
 - Còn lại: CMS biên soạn có AI hỗ trợ (dựa trên Xưởng câu hỏi), AI trong game có rào chắn, đa ngôn ngữ UI.
 
-## Ý tưởng tiếp theo không cần máy chủ (chọn theo thứ tự)
-1. Thêm nội dung: mỗi vùng Anh/Lý hiện có khoảng 14–20 câu mỗi dải → nâng lên 30 để ít lặp. (~~Bãi Hình Khối~~ đã xong: `subjects/math/shapes.ts`, Mầm/Chồi, nằm giữa Rừng Cộng Trừ và Núi Nhân Chia.)
-2. Xưởng câu hỏi: ~~xuất/nhập file JSON~~ (đã xong: `exportQuestions`/`parseQuestionsFile`/`mergeQuestions`, định dạng `{format:"qdtt-questions",version:1,questions}`). ~~Chọn hình minh họa~~ (đã xong: `CustomQuestion.image`, bộ chọn 24 hình trong `QuestionStudio`).
-3. ~~Kiểm thử điện thoại~~ (đã có project `phone` 390×844 trong Playwright; CSS `@media (max-width: 480px)`).
-4. ~~Hoạt cảnh bước `show`~~ (đã xong: `VisualRow animated`, các hình lần lượt xuất hiện).
-5. Tăng ngân hàng câu Anh/Lý lên ~30 câu/dải/vùng (soạn trực tiếp vào `subjects/*/items.json`; id `en.*`, `en2.*`, `ph.*`, `ph2.*`; chạy `npm run validate:content`).
-6. ~~Vùng thứ 3 cho Anh/Lý~~ (đã xong: "Nhà Của Em" `en.house` id `en3.*`; "Xưởng Ánh Sáng" `phys.light` id `ph3.*`). Hiện có: Toán 3 vùng (Rừng Cộng Trừ, Bãi Hình Khối, Núi Nhân Chia), Anh 3 (Chợ Cảng, Vườn Thú, Nhà Của Em), Lý 3 (Hồ Chìm Nổi, Thung Lũng Nam Châm, Xưởng Ánh Sáng) + Đảo Của Em tự soạn.
+## Nội dung hiện có
+Toán: Rừng Cộng Trừ, Bãi Hình Khối (Mầm/Chồi), Núi Nhân Chia (Chồi/Tán), tất cả do bộ sinh câu hỏi tạo. Anh: Chợ Cảng (`en.*`), Vườn Thú (`en2.*`), Nhà Của Em (`en3.*`). Lý: Hồ Chìm Nổi (`ph.*`), Thung Lũng Nam Châm (`ph2.*`), Xưởng Ánh Sáng (`ph3.*`). Cộng thêm Đảo Của Em tự soạn. Mỗi vùng Anh/Lý có khoảng 14–20 câu mỗi dải.
+
+## Việc tiếp theo không cần máy chủ (theo thứ tự)
+1. Tăng ngân hàng câu Anh/Lý lên ~30 câu/dải/vùng để ít lặp (sửa trực tiếp `subjects/*/items.json`, rồi `npm run validate:content`).
+2. Màn tổng kết tiến độ cho trẻ: đã chinh phục bao nhiêu vùng, xem trên bản đồ.
+3. Huy hiệu theo môn (ví dụ "Nhà Toán Học" khi chinh phục cả 3 vùng Toán), thêm vào `core/badges.ts` (test kiểm tra số lượng = 8, nhớ sửa).
+4. Thay emoji bằng đồ họa thật: chỉ cần sửa `assets/theme.ts` (cho phép trả về URL ảnh và cập nhật component `Asset`).
 
 ## Ghi chú kỹ thuật dễ vấp
 - Màn hình (trừ ProfilesScreen) được lazy-load → trong test dùng `findBy…` cho phần tử đầu tiên của màn mới.
