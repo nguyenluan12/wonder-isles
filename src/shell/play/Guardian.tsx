@@ -10,8 +10,33 @@ export function Guardian({ regionId, hp, maxHp, lastEvent, tick }: Props) {
   const { t } = useTranslation();
   const hit = lastEvent === "boss-hit";
   const defeated = hp === 0;
+  // Hộ Vệ là người gác cổng thân thiện: lời thoại theo tình huống, không chê bai.
+  const say = defeated
+    ? t("play.guardianSay.defeated")
+    : hit
+      ? t(`play.guardianSay.hit${tick % 3}`)
+      : lastEvent === "boss-shield"
+        ? t("play.guardianSay.shield")
+        : hp === maxHp
+          ? t("play.guardianSay.start")
+          : null;
   return (
     <div className="guardian">
+      <AnimatePresence mode="wait">
+        {say && (
+          <motion.p
+            key={say}
+            className="guardian-say"
+            aria-live="polite"
+            initial={{ opacity: 0, y: 6, scale: 0.8 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.8 }}
+            transition={{ type: "spring", stiffness: 400, damping: 22 }}
+          >
+            {say}
+          </motion.p>
+        )}
+      </AnimatePresence>
       <motion.div
         className="guardian-float"
         animate={defeated ? { y: 30, rotate: 90, opacity: 0.4, scale: 0.8 } : { y: [0, -8, 0] }}

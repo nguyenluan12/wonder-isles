@@ -72,7 +72,15 @@
     "reviewTitle": "Ôn lại câu vừa sai",
     "reviewProgress": "Ôn lại {{current}}/{{total}}",
     "reviewRight": "Nhớ rồi! Giỏi quá!",
-    "reviewSkip": "Bỏ qua"
+    "reviewSkip": "Bỏ qua",
+    "guardianSay": {
+      "start": "Trả lời đúng để vượt qua ta nhé!",
+      "hit0": "Ối! Giỏi đấy!",
+      "hit1": "Úi da! Bạn mạnh quá!",
+      "hit2": "Chà, ta phải cẩn thận rồi!",
+      "shield": "Hì hì, ta đỡ được! Thử lại nào!",
+      "defeated": "Ta chịu thua! Mời bạn đi qua!"
+    }
   },
   "result": {
     "practice": "Hoàn thành!",
