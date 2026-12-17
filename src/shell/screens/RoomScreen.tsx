@@ -151,7 +151,7 @@ function Room({ room }: { room: RoomDef }) {
       if (pick.from === "store") {
         await place(room.id, spot.id, pick.id);
         playSfx("tap");
-        goTo(spot, pick.id);
+        goTo(spot, pick.id, "wow");
         resetPick();
       } else if (pick.from === "shop") {
         setTrial({ spot: spot.id, id: pick.id });
@@ -515,6 +515,9 @@ function usePet(room: RoomDef, layout: Record<string, string>, wander: boolean) 
       setTimeout(() => setPet((p) => ({ ...p, mood, say, flip: side < 0 })), 900),
       setTimeout(() => setPet((p) => ({ ...p, say: null })), 3600),
     );
+    // Món mới: ngạc nhiên trước ("wow") rồi dùng thử luôn (spec 3.8).
+    const action = it?.action;
+    if (arrive && action) timers.current.push(setTimeout(() => setPet((p) => ({ ...p, mood: ACTION_MOOD[action] })), 2000));
   };
 
   useEffect(() => {
