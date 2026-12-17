@@ -257,7 +257,7 @@ export function createGameStore(repo: ProgressRepo, opts: Options): GameStore {
         const { profile, progress } = active();
         const r = buyAccessory(profile, id);
         if (!r.ok) return r.error;
-        const paid = spend(profile.ledger, `buy:${newId()}`, `acc:${id}`, profile.shells - r.value.shells, now());
+        const paid = spend(profile.ledger, `acc:${id}`, `acc:${id}`, profile.shells - r.value.shells, now()); // id cố định: mua một lần
         if (!paid.ok) return paid.error;
         await commit(withLedger(r.value, paid.ledger), progress);
         return null;
@@ -339,7 +339,7 @@ export function createGameStore(repo: ProgressRepo, opts: Options): GameStore {
         if (!p) return "unknown";
         if (!ownsPaint(ledger, paintId)) {
           if (!buy) return "unknown";
-          const paid = spend(ledger, `buy:${newId()}`, `paint:${paintId}`, p.price, now());
+          const paid = spend(ledger, `paint:${paintId}`, `paint:${paintId}`, p.price, now()); // id cố định: mua một lần
           if (!paid.ok) return paid.error;
           ledger = paid.ledger;
         }
@@ -356,7 +356,7 @@ export function createGameStore(repo: ProgressRepo, opts: Options): GameStore {
         if (!ownsVehicle(profile.ledger, id)) {
           const st = vehicleStatus(v, { level: houseLevel(profile.ledger), regions: Object.keys(progress.regions).length, shells: profile.shells });
           if (!st.unlocked) return "unknown";
-          const paid = spend(profile.ledger, `buy:${newId()}`, `vehicle:${id}`, v.price, now());
+          const paid = spend(profile.ledger, `vehicle:${id}`, `vehicle:${id}`, v.price, now()); // id cố định: mua một lần
           if (!paid.ok) return paid.error;
           await commit(withLedger({ ...profile, home: { ...profile.home, vehicle: id } }, paid.ledger), progress);
           return null;
