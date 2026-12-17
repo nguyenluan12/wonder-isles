@@ -22,6 +22,14 @@ Chủ dự án cho Claude tự quyết git. Quy ước: `master` là nhánh chí
 - Xem nhanh: `npm run dev` → `#/dev/gallery` (chỉ có ở dev).
 - Mọi hoạt ảnh tôn trọng `prefers-reduced-motion` (`useReducedMotion` / media query).
 
+## Hoạt hình + học theo Duolingo (2026-12-18, nhánh `feat/hoat-hinh`)
+Spec: `docs/superpowers/specs/2026-12-18-hoat-hinh-duolingo.md` (bảng lấy/không lấy gì từ Duolingo — **không** streak/giải đấu/tim/rương ngẫu nhiên).
+- **Nhân vật v2** `shell/components/character/`: `parts.tsx` (gradient, mắt bóng, lông mày, miệng, nước mắt, phụ kiện vẽ trong SVG), `species.tsx` (Rồng/Cú/Rùa × 3 giai đoạn, `PALETTES`, `ANCHORS` chỗ đeo phụ kiện), `character.css` (chuyển động theo `data-mood`), `useCharacterLife.ts` (con ngươi theo ngón tay, tự ngó quanh, cử động vặt `data-fidget`). 9 biểu cảm: idle, cheer, dance, sad, think, talk, sleep, wow, wave. Chạm thú → wow rồi cheer + tiếng `giggle`. Xem tất cả ở `#/dev/gallery`.
+  - Lưu ý CSS: chỉ phần có class `char-*` dùng `transform-box: fill-box`; **đừng** gắn class `char-*` lên phần tử có thuộc tính `transform` (sẽ lệch). Tay vẽ sau đầu để giơ lên không bị che.
+- **Màn chơi**: `play/PromptBubble.tsx` (thú nói câu hỏi; miệng mấp máy khi giọng đọc phát — `audio.ts` `isSpeaking/onSpeakingChange`), `play/ProgressBar.tsx` (thanh dày, rực cam khi combo ≥3), `play/FeedbackSheet.tsx` (khung đáy: đúng/gợi ý/combo). `SessionState.combo` = số câu đúng lần đầu liên tiếp (chỉ để cổ vũ).
+- **Kết quả**: thẻ chỉ số Chính xác / Thời gian / Vỏ sò (`ResultScreen` nhận `accuracy`, `seconds`); 3 sao hoặc tiến hóa → thú nhảy múa.
+- **Lộ trình vùng**: băng tiêu đề (đảo, tên vùng, x/y chặng, Hộ Vệ), nút tròn 3D (vàng khi xong), nhãn "Bắt đầu", thú vẫy tay, cảnh vật `deco-*`; lắc trái phải theo `SWING`.
+
 ## Đã xong
 - **Mốc A (demo chơi được):** 3 đảo (Toán sinh câu hỏi; Anh 58 câu; Lý 50 câu), 9 bài Khám phá, 6 mini-game, Hộ Vệ, sương mù/tuần tra, tiệm phụ kiện, góc phụ huynh (cổng phép nhân, thành thạo, lỗi hay gặp, giới hạn phút/ngày), IndexedDB, E2E Playwright.
 
@@ -52,6 +60,7 @@ Chủ dự án cho Claude tự quyết git. Quy ước: `master` là nhánh chí
 Toán: Rừng Cộng Trừ, Bãi Hình Khối (Mầm/Chồi), Núi Nhân Chia (Chồi/Tán), tất cả do bộ sinh câu hỏi tạo. Anh: Chợ Cảng (`en.*`), Vườn Thú (`en2.*`), Nhà Của Em (`en3.*`). Lý: Hồ Chìm Nổi (`ph.*`), Thung Lũng Nam Châm (`ph2.*`), Xưởng Ánh Sáng (`ph3.*`). Cộng thêm Đảo Của Em tự soạn. Mỗi vùng Anh/Lý có khoảng 14–20 câu mỗi dải.
 
 ## Việc tiếp theo (theo thứ tự)
+0. **Tiếp đợt hoạt hình/Duolingo:** vẽ Hộ Vệ thành nhân vật SVG có hoạt ảnh (đang là emoji), "Ôn lại câu sai" cuối bài luyện tập (cần sửa `core/session` — luật đang khóa bằng test, làm cẩn thận), thú phản ứng ở màn đảo/bản đồ (chạy tới đảo), hoạt cảnh kể chuyện ngắn mở đầu mỗi vùng.
 1. **Chạy test tích hợp Supabase** khi chủ dự án đã tạo tài khoản phụ huynh thử (hướng dẫn ở `docs/next/supabase-sync.md`). Nếu đăng ký báo lỗi email/redirect thì nhắc chủ dự án chỉnh Site URL.
 2. **Nội dung:** đưa Vườn Thú, Nhà Của Em, Thung Lũng Nam Châm, Xưởng Ánh Sáng lên ~30 câu mỗi dải (Chợ Cảng và Hồ Chìm Nổi đã đạt).
 3. **Mốc C:** đóng gói Capacitor (`docs/next/capacitor.md`); giáo viên/lớp học (phác thảo ở cuối `docs/next/supabase-sync.md`).
