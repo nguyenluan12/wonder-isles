@@ -60,6 +60,19 @@ describe("validateItem", () => {
   });
 });
 
+describe("sort-bins payload", () => {
+  const item = (payload: unknown) => ({ ...validMc, minigame: "sort-bins", payload });
+  const bins = [{ id: "a", label: "A" }, { id: "b", label: "B" }];
+
+  it("accepts items that point to known bins", () => {
+    expect(validateItem(item({ bins, items: [{ card: { text: "x" }, bin: "a" }, { card: { asset: "apple" }, bin: "b" }] })).ok).toBe(true);
+  });
+
+  it("rejects items pointing to unknown bins", () => {
+    expect(validateItem(item({ bins, items: [{ card: { text: "x" }, bin: "a" }, { card: { text: "y" }, bin: "z" }] })).ok).toBe(false);
+  });
+});
+
 describe("validateLesson", () => {
   const lesson = {
     id: "l1",

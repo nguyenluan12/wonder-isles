@@ -20,7 +20,7 @@ afterEach(() => vi.useRealTimers());
 
 describe("registry", () => {
   it("has a plugin for every minigame type whose schema accepts its payloads", () => {
-    for (const type of ["multiple-choice", "number-input", "drag-match", "order-sequence", "listen-choose", "float-sink-lab"] as const) {
+    for (const type of ["multiple-choice", "number-input", "drag-match", "order-sequence", "listen-choose", "float-sink-lab", "sort-bins"] as const) {
       expect(getPlugin(type).type).toBe(type);
     }
   });
@@ -213,5 +213,51 @@ describe("float-sink-lab", () => {
   it("highlights the right button at hint level 3", () => {
     renderPlugin(makeItem("float-sink-lab", payload), 3);
     expect(screen.getByRole("button", { name: /Nổi/ })).toHaveAttribute("data-hint", "true");
+  });
+});
+
+describe("sort-bins", () => {
+  const payload = {
+    bins: [
+      { id: "yes", label: "Bị hút", asset: "magnet" },
+      { id: "no", label: "Không bị hút" },
+    ],
+    items: [
+      { card: { text: "đinh" }, bin: "yes" },
+      { card: { text: "nhẫn vàng" }, bin: "no", errorTag: "physics.all-metals-magnetic" },
+    ],
+  };
+  const item = (name: string) => screen.getByTestId("sort-pool").querySelector(`[data-item="${name}"]`) as HTMLElement;
+  const bin = (name: RegExp) => screen.getByRole("button", { name });
+
+  it("reports correct once every item is in its bin", () => {
+    const { onAnswer } = renderPlugin(makeItem("sort-bins", payload));
+    fireEvent.click(item("đinh"));
+    fireEvent.click(bin(/^Bị hút/));
+    expect(onAnswer).not.toHaveBeenCalled();
+    fireEvent.click(item("nhẫn vàng"));
+    fireEvent.click(bin(/Không bị hút/));
+    expect(onAnswer).toHaveBeenCalledWith({ correct: true });
+  });
+
+  it("reports a wrong bin with the item's error tag and keeps the item in the pool", () => {
+    const { onAnswer } = renderPlugin(makeItem("sort-bins", payload));
+    fireEvent.click(item("nhẫn vàng"));
+    fireEvent.click(bin(/^Bị hút/));
+    expect(onAnswer).toHaveBeenCalledWith({ correct: false, errorTag: "physics.all-metals-magnetic" });
+    expect(item("nhẫn vàng")).toBeInTheDocument();
+  });
+
+  it("falls back to a generic error tag", () => {
+    const { onAnswer } = renderPlugin(makeItem("sort-bins", payload));
+    fireEvent.click(item("đinh"));
+    fireEvent.click(bin(/Không bị hút/));
+    expect(onAnswer).toHaveBeenCalledWith({ correct: false, errorTag: "sort.wrong" });
+  });
+
+  it("highlights an item and its bin at hint level 3", () => {
+    renderPlugin(makeItem("sort-bins", payload), 3);
+    expect(item("đinh")).toHaveAttribute("data-hint", "true");
+    expect(bin(/^Bị hút/)).toHaveAttribute("data-hint", "true");
   });
 });

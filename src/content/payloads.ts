@@ -68,6 +68,19 @@ export const FloatSinkPayloadSchema = z.object({
   misconceptionTag: z.string().min(1).optional(),
 });
 
+export const SortBinsPayloadSchema = z
+  .object({
+    bins: z
+      .array(z.object({ id: z.string().min(1), label: z.string().min(1), asset: z.string().min(1).optional() }))
+      .min(2)
+      .max(3),
+    items: z
+      .array(z.object({ card: CardSchema, bin: z.string().min(1), errorTag: z.string().min(1).optional() }))
+      .min(2)
+      .max(8),
+  })
+  .refine((p) => p.items.every((i) => p.bins.some((b) => b.id === i.bin)), "every item must belong to a known bin");
+
 export const PAYLOAD_SCHEMAS: Record<MiniGameType, z.ZodType> = {
   "multiple-choice": MultipleChoicePayloadSchema,
   "number-input": NumberInputPayloadSchema,
@@ -75,4 +88,5 @@ export const PAYLOAD_SCHEMAS: Record<MiniGameType, z.ZodType> = {
   "order-sequence": OrderSequencePayloadSchema,
   "listen-choose": ListenChoosePayloadSchema,
   "float-sink-lab": FloatSinkPayloadSchema,
+  "sort-bins": SortBinsPayloadSchema,
 };

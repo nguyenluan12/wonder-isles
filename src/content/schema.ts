@@ -16,6 +16,7 @@ export const MiniGameTypeSchema = z.enum([
   "order-sequence",
   "listen-choose",
   "float-sink-lab",
+  "sort-bins",
 ]);
 
 /** Một nhóm hình lặp lại, vd. 3 quả táo. */

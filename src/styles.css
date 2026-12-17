@@ -232,3 +232,10 @@ h1, h2, h3 { margin: 0.3em 0; line-height: 1.2; }
 .region-card-status { font-size: 1.1rem; }
 .hint-text { text-align: center; font-weight: 700; color: var(--ink-soft); }
 .loading { font-size: 4rem; }
+
+.sort-pool { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; min-height: 100px; }
+.sort-bins { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; width: 100%; }
+.bin { flex: 1 1 200px; max-width: 300px; min-height: 160px; padding: 12px; border: 4px dashed var(--sea-deep); border-radius: var(--radius); background: #ffffffc0; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.bin-label { font-size: 1.3rem; font-weight: 800; }
+.bin-items { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; font-weight: 700; }
+.bin-item { background: #dcfce7; border-radius: 12px; padding: 2px 8px; }

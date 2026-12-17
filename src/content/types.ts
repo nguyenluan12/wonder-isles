@@ -23,6 +23,7 @@ import type {
   MultipleChoicePayloadSchema,
   NumberInputPayloadSchema,
   OrderSequencePayloadSchema,
+  SortBinsPayloadSchema,
 } from "./payloads";
 
 export type Tier = z.infer<typeof TierSchema>;
@@ -48,6 +49,7 @@ export type DragMatchPayload = z.infer<typeof DragMatchPayloadSchema>;
 export type OrderSequencePayload = z.infer<typeof OrderSequencePayloadSchema>;
 export type ListenChoosePayload = z.infer<typeof ListenChoosePayloadSchema>;
 export type FloatSinkPayload = z.infer<typeof FloatSinkPayloadSchema>;
+export type SortBinsPayload = z.infer<typeof SortBinsPayloadSchema>;
 
 export type GenerateRequest = {
   skillId: string;
