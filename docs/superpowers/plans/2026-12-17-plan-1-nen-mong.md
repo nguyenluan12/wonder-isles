@@ -1820,7 +1820,7 @@ Expected: PASS.
 
 `src/subjects/math/generator.test.ts`:
 ```ts
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { validateItem } from "../../content/validate";
 import type {

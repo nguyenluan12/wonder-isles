@@ -1,0 +1,166 @@
+import type {
+  Choice,
+  Difficulty,
+  GenerateRequest,
+  Item,
+  MultipleChoicePayload,
+  NumberInputPayload,
+  Tier,
+} from "../../content/types";
+import { mulberry32, randInt, shuffle, type Rng } from "../../lib/random";
+import { addWithoutCarry, hasBorrow, hasCarry, subtractSmallerFromLarger } from "./arithmetic";
+
+export type MathOp = "+" | "-";
+export type Problem = { op: MathOp; a: number; b: number; answer: number; word: boolean };
+export type ProblemSpec = {
+  /** Cộng: giới hạn của tổng. Trừ: giới hạn của số bị trừ. */
+  max: number;
+  minOperand: number;
+  /** Với phép trừ, "carry" nghĩa là có mượn. */
+  carry: "none" | "required" | "any";
+  word: boolean;
+};
+
+const spec = (max: number, carry: ProblemSpec["carry"], minOperand = 1, word = false): ProblemSpec => ({
+  max,
+  minOperand,
+  carry,
+  word,
+});
+
+export const PROBLEM_SPECS: Record<Tier, Record<Difficulty, ProblemSpec>> = {
+  mam: { 1: spec(5, "any"), 2: spec(7, "any"), 3: spec(10, "any"), 4: spec(10, "any"), 5: spec(10, "any") },
+  choi: {
+    1: spec(20, "none"),
+    2: spec(20, "required"),
+    3: spec(100, "none"),
+    4: spec(100, "required"),
+    5: spec(100, "any"),
+  },
+  tan: {
+    1: spec(1000, "none", 10),
+    2: spec(1000, "required", 10),
+    3: spec(10000, "required", 10),
+    4: spec(1000, "any", 10, true),
+    5: spec(10000, "any", 10, true),
+  },
+};
+
+export const MATH_SKILL_OPS: Record<string, MathOp> = { "math.add": "+", "math.sub": "-" };
+
+const MAX_ATTEMPTS = 1000;
+
+export function generateProblem(op: MathOp, s: ProblemSpec, rng: Rng): Problem {
+  for (let i = 0; i < MAX_ATTEMPTS; i++) {
+    let a: number;
+    let b: number;
+    if (op === "+") {
+      a = randInt(rng, s.minOperand, s.max - s.minOperand);
+      b = randInt(rng, s.minOperand, s.max - a);
+    } else {
+      a = randInt(rng, s.minOperand + 1, s.max);
+      b = randInt(rng, s.minOperand, a - 1);
+    }
+    const regroups = op === "+" ? hasCarry(a, b) : hasBorrow(a, b);
+    if (s.carry === "required" && !regroups) continue;
+    if (s.carry === "none" && regroups) continue;
+    return { op, a, b, answer: op === "+" ? a + b : a - b, word: s.word };
+  }
+  throw new Error(`Cannot generate ${op} problem for spec ${JSON.stringify(s)}`);
+}
+
+const SIGN: Record<MathOp, string> = { "+": "+", "-": "−" };
+
+function hintsFor(p: Problem, tier: Tier): [string, string, string] {
+  const { a, b, answer } = p;
+  if (tier === "mam") {
+    return p.op === "+"
+      ? ["Đếm tất cả các quả táo nhé!", `Đếm nhóm đầu được ${a}, đếm tiếp thêm ${b} nữa.`, `${a} thêm ${b} là ${answer}. Chạm vào số ${answer} nhé!`]
+      : ["Đếm số táo còn lại nhé!", `Có ${a} quả, sóc ăn ${b} quả. Đừng đếm lõi táo.`, `${a} bớt ${b} còn ${answer}. Chạm vào số ${answer} nhé!`];
+  }
+  return p.op === "+"
+    ? ["Cộng hàng đơn vị trước nhé!", "Nếu một hàng được 10 trở lên thì nhớ 1 sang hàng bên trái.", `${a} + ${b} = ${answer}`]
+    : ["Trừ hàng đơn vị trước nhé!", "Nếu số trên nhỏ hơn số dưới thì mượn 1 ở hàng bên trái.", `${a} − ${b} = ${answer}`];
+}
+
+function wordPrompt(p: Problem): string {
+  return p.op === "+"
+    ? `Thuyền chở ${p.a} quả dừa, cập cảng lấy thêm ${p.b} quả. Trên thuyền có tất cả bao nhiêu quả dừa?`
+    : `Kho có ${p.a} viên pha lê, thợ mỏ lấy đi ${p.b} viên. Kho còn lại bao nhiêu viên pha lê?`;
+}
+
+function pictureChoices(p: Problem, rng: Rng): Choice[] {
+  const candidates = [-2, -1, 1, 2]
+    .map((d) => p.answer + d)
+    .filter((n) => n >= 1 && n <= 10);
+  const distractors = shuffle(rng, candidates).slice(0, 2);
+  const choice = (n: number): Choice => ({
+    id: `c${n}`,
+    text: String(n),
+    asset: "dot",
+    count: n,
+    ...(n !== p.answer && (n === p.a || n === p.b) ? { errorTag: "count.only-one-group" } : {}),
+  });
+  return shuffle(rng, [p.answer, ...distractors]).map(choice);
+}
+
+function numberErrorTags(p: Problem): NumberInputPayload["errorTags"] {
+  const tags =
+    p.op === "+"
+      ? [{ value: addWithoutCarry(p.a, p.b), tag: "add.forgot-carry" }]
+      : [{ value: subtractSmallerFromLarger(p.a, p.b), tag: "sub.smaller-from-larger" }];
+  return tags.filter((t) => t.value !== p.answer);
+}
+
+export function problemToItem(skillId: string, tier: Tier, difficulty: Difficulty, p: Problem, rng: Rng): Item {
+  const common = {
+    id: `${skillId}:${tier}:${p.a}${p.op}${p.b}`,
+    skillId,
+    tier,
+    difficulty,
+    promptLang: "vi-VN" as const,
+    hints: hintsFor(p, tier),
+  };
+
+  if (tier === "mam") {
+    const payload: MultipleChoicePayload = {
+      visuals:
+        p.op === "+"
+          ? [{ asset: "apple", count: p.a }, { asset: "apple", count: p.b }]
+          : [{ asset: "apple", count: p.answer }, { asset: "apple-core", count: p.b }],
+      choices: pictureChoices(p, rng),
+      answerId: `c${p.answer}`,
+    };
+    return {
+      ...common,
+      minigame: "multiple-choice",
+      prompt:
+        p.op === "+"
+          ? "Có tất cả bao nhiêu quả táo?"
+          : `Có ${p.a} quả táo, sóc ăn mất ${p.b} quả. Còn lại mấy quả táo?`,
+      payload,
+    };
+  }
+
+  const payload: NumberInputPayload = {
+    ...(p.word ? {} : { expression: `${p.a} ${SIGN[p.op]} ${p.b} = ?` }),
+    answer: p.answer,
+    errorTags: numberErrorTags(p),
+  };
+  return {
+    ...common,
+    minigame: "number-input",
+    prompt: p.word ? wordPrompt(p) : `Tính ${p.a} ${SIGN[p.op]} ${p.b}`,
+    payload,
+  };
+}
+
+export function generateMath(req: GenerateRequest): Item[] {
+  const op = MATH_SKILL_OPS[req.skillId];
+  if (!op) throw new Error(`Unknown math skill: ${req.skillId}`);
+  const rng = mulberry32(req.seed);
+  const s = PROBLEM_SPECS[req.tier][req.difficulty];
+  return Array.from({ length: req.count }, () =>
+    problemToItem(req.skillId, req.tier, req.difficulty, generateProblem(op, s, rng), rng),
+  );
+}
