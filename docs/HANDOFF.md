@@ -51,6 +51,10 @@ Spec + mục 10 "Trạng thái triển khai": `docs/superpowers/specs/2026-12-18
   - Store có `homeToday`, nạp ở `selectProfile` từ dòng `homeTimeKey`. `isHomeResting(state)` cho biết đã hết giờ ở nhà.
   - `HomeScreen`/`RoomScreen` chụp trạng thái lúc vào màn: hết giờ ngày thì hiện `SleepScreen`, hết giờ nhà thì hiện `HomeRest` (mời ra đảo học). Các đảo học vẫn mở.
 - [x] **Kính thiên văn** (phòng học/gác mái): chạm (ngoài chế độ trang trí) → `components/home/Stargaze.tsx` liệt kê từng đảo và hải đăng đã sáng / còn sương (thay "Đài quan sát" của spec 3.3).
+- [x] **Thú phản ứng với đồ:**
+  - Đặt món mới từ kho: thú chạy tới, ngạc nhiên (`wow`), rồi sau khoảng 2 giây dùng thử theo `action` của món.
+  - Hành động mới `water` (tưới cây) cho chậu cây, cây dừa, cây cổ thụ.
+- [x] **Giảm chuyển động:** `App.tsx` bọc `MotionConfig reducedMotion="user"`. CSS đã có `@media (prefers-reduced-motion)` tắt mọi animation.
 - [x] **Ngủ trên giường:** `SleepScreen` có giường (`ownedCount(ledger, "giuong") > 0`) thì vẽ thú nằm trên giường + câu `sleep.inBed` (spec 3.8).
 - [x] **Thời gian ở khu nhà:**
   - `PlaytimeTracker` (`App.tsx`) gọi `addPlaytime(s, "home")` khi hash bắt đầu bằng `#/home`. Thời gian này cộng vào tổng ngày và cộng thêm vào dòng riêng `"<ngày>:home"` (`homeTimeKey`, cùng bảng playtime, không đổi schema).
@@ -131,6 +135,7 @@ Toán: Rừng Cộng Trừ, Bãi Hình Khối (Mầm/Chồi), Núi Nhân Chia (C
 4. **Giai đoạn 4 bạn bè:** theo `docs/next/ban-be.md`, cần tài khoản Supabase thử.
 
 ## Ghi chú kỹ thuật dễ vấp
+- Script chụp màn hình bằng Playwright: tải lại trang hoặc `goto` sang hash khác sẽ mất hồ sơ đang chọn (về `/`). Hãy chọn lại hồ sơ rồi đi bằng cách bấm giao diện. Script tạm đặt trong `scripts/.tmp-*.mjs` (để tìm được `playwright`), chạy xong thì xóa.
 - **E2E dùng giọng đọc giả** (`test.beforeEach` + `addInitScript` trong `e2e/smoke.spec.ts`). Trên macOS, Chromium headless có thể treo khoảng 15 giây ở `speechSynthesis.cancel()` khi đang đọc bằng giọng hệ thống, làm test hết giờ. Nên thử trên iPad/Safari thật xem việc đổi câu nhanh có bị khựng không.
 - Màn hình (trừ ProfilesScreen) được lazy-load → trong test dùng `findBy…` cho phần tử đầu tiên của màn mới.
 - Sửa file bằng script thay chuỗi: kiểm tra `assert old in s` — prettier hay ngắt dòng làm chuỗi cũ không còn khớp (đã từng gây lỗi lặng lẽ).
