@@ -12,6 +12,7 @@ import { VisualRow } from "../components/VisualRow";
 import { earnedBadges } from "../../core/badges";
 import { badgeInputOf, companionOf, useActive, useAutoSpeak } from "../hooks";
 import { badgeLines } from "./badgeLines";
+import { Burst } from "../components/Burst";
 import { PluginBoundary } from "./PluginBoundary";
 import { ResultScreen } from "./ResultScreen";
 import { Asset } from "../components/Asset";
@@ -73,10 +74,8 @@ export function LessonPlayer({ subject, region, nodeId, onExit }: Props) {
       <ResultScreen
         title={t("result.lesson")}
         stars={null}
-        lines={[
-          t("result.shellsEarned", { count: SHELLS_PER_NODE }),
-          ...badgeLines(badgesBefore.current, earnedBadges(badgeInputOf(profile, progress)), t),
-        ]}
+        lines={badgeLines(badgesBefore.current, earnedBadges(badgeInputOf(profile, progress)), t)}
+        shells={SHELLS_PER_NODE}
         onContinue={onExit}
       />
     );
@@ -117,6 +116,7 @@ export function LessonPlayer({ subject, region, nodeId, onExit }: Props) {
       </header>
 
       <div className="play-body">
+        {celebrating && <Burst trigger={`lesson-${index}`} />}
         {step.type === "say" && <Companion {...companion} size="lg" mood="talk" message={step.lang === "en-US" ? null : step.text} />}
 
         {step.type === "say" && step.lang === "en-US" && (

@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { HashRouter, Navigate, Outlet, Route, Routes } from "react-router";
+import { motion } from "motion/react";
+import { HashRouter, Navigate, Outlet, Route, Routes, useLocation } from "react-router";
 import { ProfilesScreen } from "./shell/screens/ProfilesScreen";
 import { useGame } from "./state/GameProvider";
 import { Asset } from "./shell/components/Asset";
@@ -40,15 +41,25 @@ function PlaytimeTracker() {
   return null;
 }
 
-export function App() {
-  const { t } = useTranslation();
-  const persistent = useGame((s) => s.persistent);
+/** Mỗi màn mới hiện ra mềm mại (chỉ hiệu ứng vào, không chặn điều hướng). */
+function AnimatedRoutes() {
+  const location = useLocation();
   return (
-    <HashRouter>
-      <PlaytimeTracker />
-      {!persistent && <div className="banner">{t("app.notSaved")}</div>}
-      <Suspense fallback={<div className="screen screen-center sea loading"><Asset k="ui-island" size="xxl" decorative /></div>}>
-        <Routes>
+    <motion.div
+      key={location.pathname}
+      className="route-transition"
+      initial={{ opacity: 0, y: 14, scale: 0.99 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{ duration: 0.28, ease: "easeOut" }}
+    >
+      <Suspense
+        fallback={
+          <div className="screen screen-center sea loading">
+            <Asset k="ui-island" size="xxl" decorative />
+          </div>
+        }
+      >
+        <Routes location={location}>
           <Route path="/" element={<ProfilesScreen />} />
           <Route path="/new" element={<CreateProfileScreen />} />
           <Route path="/parent" element={<ParentScreen />} />
@@ -60,12 +71,24 @@ export function App() {
             <Route path="/patrol/:regionId" element={<PlayScreen patrol />} />
             <Route path="/shop" element={<ShopScreen />} />
             <Route path="/home" element={<HomeScreen />} />
-          <Route path="/badges" element={<BadgesScreen />} />
+            <Route path="/badges" element={<BadgesScreen />} />
           </Route>
           {import.meta.env.DEV && <Route path="/dev/gallery" element={<DevGallery />} />}
-        <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>
+    </motion.div>
+  );
+}
+
+export function App() {
+  const { t } = useTranslation();
+  const persistent = useGame((s) => s.persistent);
+  return (
+    <HashRouter>
+      <PlaytimeTracker />
+      {!persistent && <div className="banner">{t("app.notSaved")}</div>}
+      <AnimatedRoutes />
     </HashRouter>
   );
 }

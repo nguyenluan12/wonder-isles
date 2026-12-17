@@ -1,15 +1,17 @@
 import { motion } from "motion/react";
 import { useEffect } from "react";
 import { playSfx } from "../../platform/sfx";
+import { Burst } from "../components/Burst";
+import { CountUp } from "../components/CountUp";
 import { useTranslation } from "react-i18next";
 import type { Stars } from "../../core/rewards";
 import { Companion } from "../components/Companion";
 import { companionOf, useActive } from "../hooks";
 import { Asset } from "../components/Asset";
 
-type Props = { title: string; stars: Stars | null; lines: string[]; evolved?: boolean; onContinue(): void };
+type Props = { title: string; stars: Stars | null; lines: string[]; shells?: number; evolved?: boolean; onContinue(): void };
 
-export function ResultScreen({ title, stars, lines, evolved = false, onContinue }: Props) {
+export function ResultScreen({ title, stars, lines, shells = 0, evolved = false, onContinue }: Props) {
   const { t } = useTranslation();
   useEffect(() => {
     playSfx(evolved ? "hatch" : stars ? "star" : "correct");
@@ -18,6 +20,7 @@ export function ResultScreen({ title, stars, lines, evolved = false, onContinue 
   const { profile, progress } = useActive();
   return (
     <main className="screen screen-center result-screen">
+      {(evolved || (stars ?? 0) >= 2 || stars === null) && <Burst trigger="result" mode="rain" count={evolved ? 60 : 40} spread={260} />}
       <h1>{title}</h1>
       {stars !== null && (
         <div className="result-stars" aria-label={`${stars} ${t("common.stars")}`}>
@@ -33,6 +36,12 @@ export function ResultScreen({ title, stars, lines, evolved = false, onContinue 
             </motion.span>
           ))}
         </div>
+      )}
+      {shells > 0 && (
+        <motion.p className="result-shells" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
+          <Asset k="shell" size="lg" decorative /> +<CountUp to={shells} /> <span>{t("common.shells").toLowerCase()}</span>
+          <span className="sr-only">{t("result.shellsEarned", { count: shells })}</span>
+        </motion.p>
       )}
       <ul className="result-lines">
         {lines.map((l) => (

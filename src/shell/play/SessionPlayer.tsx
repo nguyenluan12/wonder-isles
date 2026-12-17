@@ -23,6 +23,7 @@ import { SpeakButton } from "../components/SpeakButton";
 import { earnedBadges } from "../../core/badges";
 import { badgeInputOf, companionOf, skillsForTier, useActive, useAutoSpeak } from "../hooks";
 import { badgeLines } from "./badgeLines";
+import { Burst } from "../components/Burst";
 import { Guardian } from "./Guardian";
 import { PluginBoundary } from "./PluginBoundary";
 import { ResultScreen } from "./ResultScreen";
@@ -110,7 +111,6 @@ export function SessionPlayer({ subject, region, kind, nodeId, onExit }: Props) 
           : t("result.practice");
     const lines = [
       t("result.firstTry", { correct: summary.firstTryCorrect, total: summary.firstTryTotal }),
-      t("result.shellsEarned", { count: summary.shells }),
       ...(kind === "challenge" && !before.current.conquered ? [t("result.lighthouse")] : []),
       ...(stageAfter > before.current.stage ? [t("result.evolved", { species: SPECIES_NAMES[profile.companionSpecies] })] : []),
       ...badgeLines(before.current.badges, earnedBadges(badgeInputOf(profile, progress)), t),
@@ -120,6 +120,7 @@ export function SessionPlayer({ subject, region, kind, nodeId, onExit }: Props) 
         title={title}
         stars={kind === "patrol" ? null : summary.stars}
         lines={lines}
+        shells={summary.shells}
         evolved={stageAfter > before.current.stage}
         onContinue={onExit}
       />
@@ -149,6 +150,7 @@ export function SessionPlayer({ subject, region, kind, nodeId, onExit }: Props) 
       </header>
 
       <div className="play-body">
+        {feedback && <Burst trigger={session.itemsUsed * 10 + session.firstTryCorrect} count={session.lastEvent === "boss-hit" ? 26 : 16} />}
         {kind === "challenge" && (
           <Guardian
             regionId={region.id}
