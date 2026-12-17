@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { Region, SubjectModule } from "../../content/types";
-import { SHELLS_PER_NODE } from "../../core/rewards";
 import { getPlugin } from "../../minigames/registry";
 import { playSfx } from "../../platform/sfx";
 import type { AnswerResult, HintLevel } from "../../minigames/types";
@@ -36,6 +35,7 @@ export function LessonPlayer({ subject, region, nodeId, onExit }: Props) {
   const [done, setDone] = useState(false);
   const [startedAt] = useState(Date.now);
   const finishedAt = useRef(0);
+  const earned = useRef(0);
   const badgesBefore = useRef(earnedBadges(badgeInputOf(profile, progress)));
 
   const step = lesson?.steps[index];
@@ -43,7 +43,7 @@ export function LessonPlayer({ subject, region, nodeId, onExit }: Props) {
 
   const finish = async () => {
     finishedAt.current = Date.now();
-    await completeLesson(nodeId);
+    earned.current = await completeLesson(nodeId);
     setDone(true);
   };
 
@@ -82,7 +82,7 @@ export function LessonPlayer({ subject, region, nodeId, onExit }: Props) {
         title={t("result.lesson")}
         stars={null}
         lines={badgeLines(badgesBefore.current, earnedBadges(badgeInputOf(profile, progress)), t)}
-        shells={SHELLS_PER_NODE}
+        shells={earned.current}
         seconds={(finishedAt.current - startedAt) / 1000}
         onContinue={onExit}
       />

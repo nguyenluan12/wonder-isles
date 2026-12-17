@@ -12,6 +12,7 @@ const profile = (id: string, createdAt: number): Profile => ({
   shells: 0,
   home: { placed: [] },
   createdAt,
+  ledger: { earned: {}, spent: {} },
 });
 
 /** Mọi cài đặt ProgressRepo phải qua cùng bộ test này. */
@@ -29,7 +30,7 @@ export function runRepoContract(name: string, makeRepo: () => ProgressRepo) {
     it("lists profiles oldest first and updates by id", async () => {
       await repo.saveProfile(profile("b", 2));
       await repo.saveProfile(profile("a", 1));
-      await repo.saveProfile({ ...profile("b", 2), shells: 10 });
+      await repo.saveProfile({ ...profile("b", 2), shells: 10, ledger: { earned: { e: { amount: 10, reason: "x", at: 0 } }, spent: {} } });
       const list = await repo.listProfiles();
       expect(list.map((p) => p.id)).toEqual(["a", "b"]);
       expect(list[1].shells).toBe(10);

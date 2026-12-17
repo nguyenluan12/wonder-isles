@@ -31,6 +31,7 @@ const profile: Profile = {
   shells: 3,
   home: { placed: [] },
   createdAt: 0,
+  ledger: { earned: { start: { amount: 3, reason: "test", at: 0 } }, spent: {} },
 };
 
 const summary = (over: Partial<SessionSummary>): SessionSummary => ({
@@ -51,6 +52,14 @@ describe("applyLessonComplete", () => {
     const r = applyLessonComplete(emptyProgress("p"), profile, "r.lesson");
     expect(r.progress.nodes["r.lesson"]).toEqual({ completed: true, stars: 0 });
     expect(r.profile.shells).toBe(8);
+    expect(r.earned).toBe(5);
+  });
+
+  it("pays nothing when the lesson is replayed", () => {
+    const progress = { ...emptyProgress("p"), nodes: { "r.lesson": { completed: true, stars: 0 as const } } };
+    const r = applyLessonComplete(progress, profile, "r.lesson", { id: "x", at: NOW });
+    expect(r.earned).toBe(0);
+    expect(r.profile.shells).toBe(3);
   });
 
   it("keeps stars already earned", () => {
@@ -74,7 +83,16 @@ describe("applySessionSummary", () => {
     expect(r.progress.skills.s.mastery).toBe(40);
     expect(r.progress.errorTags).toEqual({ "add.forgot-carry": 3, "sub.smaller-from-larger": 1 });
     expect(r.profile.shells).toBe(13);
+    expect(r.earned).toBe(10);
+    expect(r.profile.ledger.earned[`session:r.practice-1:${NOW}`]).toMatchObject({ amount: 10, reason: "session" });
     expect(r.progress.regions).toEqual({});
+  });
+
+  it("pays only per correct answer when a stop is replayed without new stars", () => {
+    const progress = { ...emptyProgress("p"), nodes: { "r.practice-1": { completed: true, stars: 2 as const } } };
+    const r = applySessionSummary(progress, profile, region, "r.practice-1", summary({}), NOW);
+    expect(r.earned).toBe(5);
+    expect(r.profile.shells).toBe(8);
   });
 
   it("conquers the region on the first challenge win", () => {

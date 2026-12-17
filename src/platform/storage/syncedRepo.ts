@@ -1,7 +1,7 @@
 import type { CustomQuestion } from "../../content/custom";
-import { mergeProgress } from "../../state/merge";
+import { mergeProfile, mergeProgress } from "../../state/merge";
 import type { KeyValue, RemoteStore } from "../remote/types";
-import type { Profile, ProfileProgress, ProfileSettings, ProgressRepo } from "./model";
+import { normalizeProfile, type Profile, type ProfileProgress, type ProfileSettings, type ProgressRepo } from "./model";
 
 const DIRTY = "qdtt-sync-dirty";
 const KNOWN = "qdtt-sync-known";
@@ -141,9 +141,19 @@ export class SyncedRepo implements ProgressRepo {
     const remoteIds = new Set(snap.profiles.map((p) => p.id));
     let changed = false;
 
-    for (const rp of snap.profiles) {
-      if (dirty.has(`delete:${rp.id}`) || dirty.has(`profile:${rp.id}`)) continue;
-      await this.local.saveProfile(rp);
+    const localById = new Map((await this.local.listProfiles()).map((p) => [p.id, p]));
+    for (const raw of snap.profiles) {
+      if (dirty.has(`delete:${raw.id}`)) continue;
+      const rp = normalizeProfile(raw);
+      const lp = localById.get(rp.id);
+      // Trường thường: máy còn bẩn thắng (như cũ). Vỏ sò và đồ đã mua: luôn hợp hai bên.
+      const merged = !lp ? rp : dirty.has(`profile:${rp.id}`) ? mergeProfile(lp, rp) : mergeProfile(rp, lp);
+      await this.local.saveProfile(merged);
+      const lostOnRemote =
+        Object.keys(merged.ledger.earned).length !== Object.keys(rp.ledger.earned).length ||
+        Object.keys(merged.ledger.spent).length !== Object.keys(rp.ledger.spent).length ||
+        merged.accessories.length !== rp.accessories.length;
+      if (lostOnRemote) dirty.add(`profile:${rp.id}`);
       changed = true;
     }
     for (const lp of await this.local.listProfiles()) {

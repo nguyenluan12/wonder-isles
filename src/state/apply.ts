@@ -1,16 +1,26 @@
 import type { Region } from "../content/types";
 import { onPatrol, onRegionConquered } from "../core/fog";
 import { mergeNodeResult } from "../core/progression";
-import { SHELLS_PER_NODE } from "../core/rewards";
+import { lessonReward, sessionReward } from "../core/rewards";
+import { earn } from "../core/wallet";
 import type { SessionSummary } from "../core/session";
-import type { Profile, ProfileProgress } from "../platform/storage/model";
+import { withLedger, type Profile, type ProfileProgress } from "../platform/storage/model";
 
-type Applied = { progress: ProfileProgress; profile: Profile };
+/** `earned`: số vỏ thật sự nhận (đã trừ phần chơi lại không được thưởng). */
+type Applied = { progress: ProfileProgress; profile: Profile; earned: number };
 
-export function applyLessonComplete(progress: ProfileProgress, profile: Profile, nodeId: string): Applied {
+export function applyLessonComplete(
+  progress: ProfileProgress,
+  profile: Profile,
+  nodeId: string,
+  event: { id?: string; at?: number } = {},
+): Applied {
+  const at = event.at ?? 0;
+  const earned = lessonReward(progress.nodes[nodeId]);
   return {
     progress: { ...progress, nodes: { ...progress.nodes, [nodeId]: mergeNodeResult(progress.nodes[nodeId], 0) } },
-    profile: { ...profile, shells: profile.shells + SHELLS_PER_NODE },
+    profile: withLedger(profile, earn(profile.ledger, event.id ?? `lesson:${nodeId}:${at}`, earned, "lesson", at)),
+    earned,
   };
 }
 
@@ -22,7 +32,9 @@ export function applySessionSummary(
   nodeId: string | null,
   summary: SessionSummary,
   now: number,
+  eventId?: string,
 ): Applied {
+  const earned = sessionReward(summary, nodeId ? progress.nodes[nodeId] : undefined);
   const errorTags = { ...progress.errorTags };
   for (const tag of summary.errorTags) errorTags[tag] = (errorTags[tag] ?? 0) + 1;
 
@@ -40,6 +52,7 @@ export function applySessionSummary(
 
   return {
     progress: { ...progress, nodes, regions, errorTags, skills: { ...progress.skills, ...summary.skills } },
-    profile: { ...profile, shells: profile.shells + summary.shells },
+    profile: withLedger(profile, earn(profile.ledger, eventId ?? `session:${nodeId ?? region.id}:${now}`, earned, summary.kind === "patrol" ? "patrol" : "session", now)),
+    earned,
   };
 }

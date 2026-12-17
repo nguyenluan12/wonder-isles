@@ -1,7 +1,8 @@
 import type { FogState } from "../core/fog";
 import type { NodeResult } from "../core/progression";
 import type { SkillProgress } from "../core/skill";
-import type { ProfileProgress } from "../platform/storage/model";
+import { mergeLedger } from "../core/wallet";
+import { withLedger, type Profile, type ProfileProgress } from "../platform/storage/model";
 
 function mergeRecords<T>(a: Record<string, T>, b: Record<string, T>, pick: (x: T, y: T) => T): Record<string, T> {
   const out: Record<string, T> = { ...a };
@@ -38,4 +39,13 @@ export function mergeProgress(a: ProfileProgress, b: ProfileProgress): ProfilePr
     regions: mergeRecords(a.regions, b.regions, fog),
     errorTags: mergeRecords(a.errorTags, b.errorTags, Math.max),
   };
+}
+
+/**
+ * Gộp hồ sơ từ hai thiết bị. `primary` là bản "thắng" cho các trường thường (tên, tuổi, phụ kiện đang đeo, bố trí nhà);
+ * sổ cái vỏ sò và đồ đã sở hữu thì hợp lại — không mất vỏ, không mất đồ đã mua.
+ */
+export function mergeProfile(primary: Profile, other: Profile): Profile {
+  const accessories = [...new Set([...primary.accessories, ...other.accessories])];
+  return withLedger({ ...primary, accessories }, mergeLedger(primary.ledger, other.ledger));
 }

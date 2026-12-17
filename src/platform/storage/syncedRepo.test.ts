@@ -18,6 +18,7 @@ const profile = (id: string, name = id): Profile => ({
   shells: 0,
   home: { placed: [] },
   createdAt: 1,
+  ledger: { earned: {}, spent: {} },
 });
 
 describe("SyncedRepo between two devices", () => {
@@ -56,6 +57,24 @@ describe("SyncedRepo between two devices", () => {
     await a.sync(remote);
     for (const repo of [a, b]) expect(Object.keys((await repo.getProgress("p1")).nodes).sort()).toEqual(["x", "y"]);
     expect(Object.keys(remote.progress.get("p1")!.nodes).sort()).toEqual(["x", "y"]);
+  });
+
+  it("keeps shells earned and items bought offline on both devices", async () => {
+    await a.saveProfile(profile("p1"));
+    await a.sync(remote);
+    await b.sync(remote);
+    const pa = (await a.listProfiles())[0];
+    await a.saveProfile({ ...pa, shells: 20, ledger: { earned: { ea: { amount: 30, reason: "x", at: 1 } }, spent: { ba: { item: "acc:no", price: 10, at: 2 } } }, accessories: ["no"] });
+    const pb = (await b.listProfiles())[0];
+    await b.saveProfile({ ...pb, shells: 8, ledger: { earned: { eb: { amount: 8, reason: "x", at: 3 } }, spent: {} } });
+    await a.sync(remote);
+    await b.sync(remote);
+    await a.sync(remote);
+    for (const repo of [a, b]) {
+      const p = (await repo.listProfiles())[0];
+      expect(p.shells).toBe(28);
+      expect(p.accessories).toEqual(["no"]);
+    }
   });
 
   it("adds up playtime from every device", async () => {

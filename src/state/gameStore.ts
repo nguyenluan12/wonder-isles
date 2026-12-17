@@ -10,6 +10,7 @@ import { buyAccessory, type BuyError } from "../core/shop";
 import { tierForAge } from "../core/tier";
 import {
   DEFAULT_SETTINGS,
+  withLedger,
   type Profile,
   type ProfileProgress,
   type ProfileSettings,
@@ -17,6 +18,7 @@ import {
 } from "../platform/storage/model";
 import { UNCONFIGURED, type SyncService, type SyncStatus } from "../platform/remote/syncService";
 import { applyLessonComplete, applySessionSummary } from "./apply";
+import { EMPTY_LEDGER, spend } from "../core/wallet";
 
 export type ProfileReport = {
   profile: Profile;
@@ -55,9 +57,11 @@ export type GameState = {
   setTier(profileId: string, tier: Tier): Promise<void>;
   selectProfile(id: string): Promise<void>;
   signOut(): void;
-  completeLesson(nodeId: string): Promise<void>;
+  /** Trả về số vỏ thật sự nhận. */
+  completeLesson(nodeId: string): Promise<number>;
   /** `nodeId = null` cho lượt tuần tra. */
-  finishSession(regionId: string, nodeId: string | null, summary: SessionSummary): Promise<void>;
+  /** Trả về số vỏ thật sự nhận. */
+  finishSession(regionId: string, nodeId: string | null, summary: SessionSummary): Promise<number>;
   buyAccessory(id: string): Promise<BuyError | null>;
   equipAccessory(id: string | null): Promise<void>;
   buyHomeItem(id: string): Promise<HomeBuyError | null>;
@@ -155,6 +159,7 @@ export function createGameStore(repo: ProgressRepo, opts: Options): GameStore {
           shells: 0,
           home: EMPTY_HOME,
           createdAt: now(),
+          ledger: EMPTY_LEDGER,
         };
         await repo.saveProfile(profile);
         set((s) => ({ profiles: [...s.profiles, profile] }));
@@ -190,23 +195,27 @@ export function createGameStore(repo: ProgressRepo, opts: Options): GameStore {
 
       async completeLesson(nodeId) {
         const { profile, progress } = active();
-        const r = applyLessonComplete(progress, profile, nodeId);
+        const r = applyLessonComplete(progress, profile, nodeId, { id: `lesson:${newId()}`, at: now() });
         await commit(r.profile, r.progress);
+        return r.earned;
       },
 
       async finishSession(regionId, nodeId, summary) {
         const found = findRegion(regionId);
-        if (!found) return;
+        if (!found) return 0;
         const { profile, progress } = active();
-        const r = applySessionSummary(progress, profile, found.region, nodeId, summary, now());
+        const r = applySessionSummary(progress, profile, found.region, nodeId, summary, now(), `session:${newId()}`);
         await commit(r.profile, r.progress);
+        return r.earned;
       },
 
       async buyAccessory(id) {
         const { profile, progress } = active();
         const r = buyAccessory(profile, id);
         if (!r.ok) return r.error;
-        await commit(r.value, progress);
+        const paid = spend(profile.ledger, `buy:${newId()}`, `acc:${id}`, profile.shells - r.value.shells, now());
+        if (!paid.ok) return paid.error;
+        await commit(withLedger(r.value, paid.ledger), progress);
         return null;
       },
 
@@ -220,7 +229,9 @@ export function createGameStore(repo: ProgressRepo, opts: Options): GameStore {
         const { profile, progress } = active();
         const r = buyHomeItem(profile, id);
         if (!r.ok) return r.error;
-        await commit(r.value, progress);
+        const paid = spend(profile.ledger, `buy:${newId()}`, `home:${id}`, profile.shells - r.value.shells, now());
+        if (!paid.ok) return paid.error;
+        await commit(withLedger(r.value, paid.ledger), progress);
         return null;
       },
 

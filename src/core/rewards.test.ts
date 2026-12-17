@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { companionStage } from "./companion";
 import { dateKey, isOverLimit, lastNDays } from "./playtime";
-import { challengeStars, practiceStars, sessionShells } from "./rewards";
+import { challengeStars, lessonReward, PATROL_BONUS, practiceStars, sessionReward, sessionShells, SHELLS_PER_NODE } from "./rewards";
 import { tierForAge } from "./tier";
 
 describe("practiceStars", () => {
@@ -79,5 +79,24 @@ describe("playtime", () => {
   it("is over the limit once seconds reach limit minutes", () => {
     expect(isOverLimit(1799, 30)).toBe(false);
     expect(isOverLimit(1800, 30)).toBe(true);
+  });
+});
+
+describe("rewards without replay farming", () => {
+  it("pays the lesson bonus only the first time", () => {
+    expect(lessonReward(undefined)).toBe(SHELLS_PER_NODE);
+    expect(lessonReward({ completed: true, stars: 0 })).toBe(0);
+  });
+
+  it("pays the stop bonus on the first finish or when more stars are earned", () => {
+    const s = { kind: "practice" as const, firstTryCorrect: 4, itemsUsed: 6, stars: 2 as const };
+    expect(sessionReward(s, undefined)).toBe(4 + SHELLS_PER_NODE);
+    expect(sessionReward(s, { completed: true, stars: 2 })).toBe(4);
+    expect(sessionReward(s, { completed: true, stars: 1 })).toBe(4 + SHELLS_PER_NODE);
+  });
+
+  it("adds a review bonus to a patrol and nothing for an empty session", () => {
+    expect(sessionReward({ kind: "patrol", firstTryCorrect: 3, itemsUsed: 5, stars: 0 }, undefined)).toBe(3 + PATROL_BONUS);
+    expect(sessionReward({ kind: "practice", firstTryCorrect: 0, itemsUsed: 0, stars: 0 }, undefined)).toBe(0);
   });
 });

@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { DexieRepo } from "./dexieRepo";
 import { MemoryRepo } from "./memoryRepo";
+import { normalizeProfile } from "./model";
 import { openRepo } from "./openRepo";
 import { runRepoContract } from "./repoContract";
 
@@ -24,5 +25,13 @@ describe("openRepo", () => {
     const { repo, persistent } = await openRepo("blocked-test");
     expect(persistent).toBe(false);
     expect(repo).toBeInstanceOf(MemoryRepo);
+  });
+});
+
+describe("normalizeProfile", () => {
+  it("moves the old shell count into the ledger so the balance is kept", () => {
+    const p = normalizeProfile({ id: "p", name: "Na", shells: 42, createdAt: 5 });
+    expect(p.ledger.earned.legacy).toEqual({ amount: 42, reason: "legacy", at: 5 });
+    expect(p.shells).toBe(42);
   });
 });

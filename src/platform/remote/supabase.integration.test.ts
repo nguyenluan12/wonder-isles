@@ -44,6 +44,7 @@ const profile = (id: string): Profile => ({
   shells: 7,
   home: { placed: [] },
   createdAt: 1,
+  ledger: { earned: {}, spent: {} },
 });
 
 describe.skipIf(!(url && key && email && password))("Supabase sync (integration)", () => {

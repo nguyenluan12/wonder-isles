@@ -19,3 +19,27 @@ export function challengeStars(itemsUsed: number): 1 | 2 | 3 {
 export function sessionShells(firstTryCorrect: number, completesNode: boolean): number {
   return firstTryCorrect + (completesNode ? SHELLS_PER_NODE : 0);
 }
+
+/** Thưởng ôn tập cho một lượt tuần tra (khuyến khích ôn đúng lúc). */
+export const PATROL_BONUS = 3;
+
+type PrevNode = { completed: boolean; stars: number } | undefined;
+
+/** Thưởng chặng Khám phá: chỉ lần đầu hoàn thành (chơi lại không "cày" được vỏ). */
+export function lessonReward(prev: PrevNode): number {
+  return prev?.completed ? 0 : SHELLS_PER_NODE;
+}
+
+/**
+ * Vỏ thật sự nhận khi kết thúc lượt: +1 mỗi câu đúng lần đầu; thưởng chặng chỉ khi lần đầu hoàn thành
+ * hoặc đạt thêm sao; tuần tra có thưởng ôn tập.
+ */
+export function sessionReward(
+  s: { kind: "practice" | "challenge" | "patrol"; firstTryCorrect: number; itemsUsed: number; stars: number },
+  prev: PrevNode,
+): number {
+  if (s.itemsUsed === 0) return 0;
+  if (s.kind === "patrol") return s.firstTryCorrect + PATROL_BONUS;
+  const bonus = !prev?.completed || s.stars > prev.stars ? SHELLS_PER_NODE : 0;
+  return s.firstTryCorrect + bonus;
+}

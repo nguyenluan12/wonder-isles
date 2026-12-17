@@ -1,3 +1,4 @@
+import { balance, EMPTY_LEDGER, type Ledger } from "../../core/wallet";
 import type { CustomQuestion } from "../../content/custom";
 import type { Tier } from "../../content/types";
 import type { CompanionSpecies } from "../../core/companion";
@@ -18,11 +19,20 @@ export type Profile = {
   /** Đồ trang trí trong khu nhà. */
   home: HomeState;
   createdAt: number;
+  /** Sổ cái vỏ sò — nguồn sự thật; `shells` luôn = balance(ledger) (giữ để đọc nhanh). */
+  ledger: Ledger;
 };
 
-/** Bổ sung trường mới cho hồ sơ lưu từ phiên bản cũ. */
+/** Gắn sổ cái mới và tính lại số dư. */
+export function withLedger<P extends Profile>(profile: P, ledger: Ledger): P {
+  return { ...profile, ledger, shells: balance(ledger) };
+}
+
+/** Bổ sung trường mới cho hồ sơ lưu từ phiên bản cũ. Số vỏ cũ thành khoản thu "legacy" (id cố định để mọi máy chuyển giống nhau). */
 export function normalizeProfile(p: Partial<Profile> & Pick<Profile, "id">): Profile {
-  return { accessories: [], equippedAccessory: null, shells: 0, home: EMPTY_HOME, ...p } as Profile;
+  const base = { accessories: [], equippedAccessory: null, shells: 0, home: EMPTY_HOME, createdAt: 0, ...p } as Profile;
+  const ledger = p.ledger ?? (base.shells > 0 ? { earned: { legacy: { amount: base.shells, reason: "legacy", at: base.createdAt } }, spent: {} } : EMPTY_LEDGER);
+  return withLedger(base, ledger);
 }
 
 export type ProfileProgress = {

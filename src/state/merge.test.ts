@@ -1,7 +1,8 @@
 import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import type { ProfileProgress } from "../platform/storage/model";
-import { mergeProgress } from "./merge";
+import { mergeProfile, mergeProgress } from "./merge";
+import { normalizeProfile } from "../platform/storage/model";
 
 const stars = fc.constantFrom(0 as const, 1 as const, 2 as const, 3 as const);
 const progressArb: fc.Arbitrary<ProfileProgress> = fc.record({
@@ -53,5 +54,17 @@ describe("mergeProgress", () => {
     const a: ProfileProgress = { profileId: "p", nodes: {}, skills: {}, regions: { r: { intervalDays: 2, nextReviewAt: 10 } }, errorTags: { x: 2 } };
     const b: ProfileProgress = { profileId: "p", nodes: {}, skills: {}, regions: { r: { intervalDays: 4, nextReviewAt: 50 } }, errorTags: { x: 5, y: 1 } };
     expect(mergeProgress(a, b)).toMatchObject({ regions: { r: { intervalDays: 4, nextReviewAt: 50 } }, errorTags: { x: 5, y: 1 } });
+  });
+});
+
+describe("mergeProfile", () => {
+  it("keeps earnings and purchases made offline on both devices", () => {
+    const base = normalizeProfile({ id: "p", name: "Na", createdAt: 0 });
+    const a = normalizeProfile({ ...base, accessories: ["no"], ledger: { earned: { e1: { amount: 20, reason: "x", at: 1 } }, spent: { b1: { item: "acc:no", price: 10, at: 2 } } } });
+    const b = normalizeProfile({ ...base, ledger: { earned: { e2: { amount: 7, reason: "x", at: 3 } }, spent: {} } });
+    const m = mergeProfile(a, b);
+    expect(m.shells).toBe(17);
+    expect(m.accessories).toEqual(["no"]);
+    expect(mergeProfile(b, a).shells).toBe(17);
   });
 });

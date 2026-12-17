@@ -55,6 +55,7 @@ export function SessionPlayer({ subject, region, kind, nodeId, onExit }: Props) 
   const [feedback, setFeedback] = useState<string | null>(null);
   const [sadUntil, setSadUntil] = useState(0);
   const [summary, setSummary] = useState<SessionSummary | null>(null);
+  const earnedRef = useRef(0);
   const before = useRef({
     stage: companionStage(totalStars(progress.nodes)),
     conquered: progress.regions[region.id] !== undefined,
@@ -94,7 +95,11 @@ export function SessionPlayer({ subject, region, kind, nodeId, onExit }: Props) 
     finishedAt.current = Date.now();
     const s = summarize(session);
     if (s.itemsUsed === 0) setSummary(s);
-    else void finishSession(region.id, nodeId, s).then(() => setSummary(s));
+    else
+      void finishSession(region.id, nodeId, s).then((earned) => {
+        earnedRef.current = earned;
+        setSummary(s);
+      });
   }, [session, finishSession, region.id, nodeId]);
 
   const item = session.current;
@@ -129,7 +134,7 @@ export function SessionPlayer({ subject, region, kind, nodeId, onExit }: Props) 
         title={title}
         stars={kind === "patrol" ? null : summary.stars}
         lines={lines}
-        shells={summary.shells}
+        shells={earnedRef.current}
         accuracy={summary.firstTryTotal > 0 ? summary.ratio : undefined}
         seconds={(finishedAt.current - startedAt) / 1000}
         evolved={stageAfter > before.current.stage}
