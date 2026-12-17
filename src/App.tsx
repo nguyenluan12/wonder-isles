@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { motion } from "motion/react";
+import { motion, MotionConfig } from "motion/react";
 import { HashRouter, Navigate, Outlet, Route, Routes, useLocation } from "react-router";
 import { ProfilesScreen } from "./shell/screens/ProfilesScreen";
 import { useGame } from "./state/GameProvider";
@@ -87,10 +87,13 @@ export function App() {
   const { t } = useTranslation();
   const persistent = useGame((s) => s.persistent);
   return (
-    <HashRouter>
-      <PlaytimeTracker />
-      {!persistent && <div className="banner">{t("app.notSaved")}</div>}
-      <AnimatedRoutes />
-    </HashRouter>
+    // reducedMotion="user": mọi hoạt ảnh motion tự bỏ chuyển động/biến dạng khi máy bật "giảm chuyển động".
+    <MotionConfig reducedMotion="user">
+      <HashRouter>
+        <PlaytimeTracker />
+        {!persistent && <div className="banner">{t("app.notSaved")}</div>}
+        <AnimatedRoutes />
+      </HashRouter>
+    </MotionConfig>
   );
 }
