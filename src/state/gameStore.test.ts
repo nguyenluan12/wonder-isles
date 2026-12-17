@@ -1,0 +1,106 @@
+import { beforeEach, describe, expect, it } from "vitest";
+import { findRegion } from "../content/registry";
+import { ACCESSORIES } from "../core/shop";
+import type { SessionSummary } from "../core/session";
+import { MemoryRepo } from "../platform/storage/memoryRepo";
+import { createGameStore, isSleeping } from "./gameStore";
+
+const NOW = new Date(2026, 11, 17, 10, 0).getTime();
+
+const practice: SessionSummary = {
+  kind: "practice",
+  firstTryCorrect: 6,
+  firstTryTotal: 6,
+  ratio: 1,
+  itemsUsed: 6,
+  stars: 3,
+  shells: 11,
+  errorTags: [],
+  skills: {},
+};
+
+describe("gameStore", () => {
+  let repo: MemoryRepo;
+  let ids: number;
+  const make = () => createGameStore(repo, { persistent: true, now: () => NOW, newId: () => `p${ids++}` });
+
+  beforeEach(() => {
+    repo = new MemoryRepo();
+    ids = 1;
+  });
+
+  it("creates a profile with the tier for its age and makes it active", async () => {
+    const store = make();
+    const p = await store.getState().createProfile({ name: "Na", age: 5, species: "rong-lua" });
+    expect(p).toMatchObject({ id: "p1", tier: "mam", shells: 0, companionSpecies: "rong-lua" });
+    expect(store.getState().profile?.id).toBe("p1");
+    expect(await repo.listProfiles()).toHaveLength(1);
+  });
+
+  it("loads profiles and selects one with its progress, settings and playtime", async () => {
+    await make().getState().createProfile({ name: "Na", age: 7, species: "cu-meo" });
+    await repo.saveSettings("p1", { dailyLimitMinutes: 30 });
+    await repo.addPlaytime("p1", "2026-12-17", 90);
+    const store = make();
+    await store.getState().loadProfiles();
+    expect(store.getState().profiles.map((p) => p.name)).toEqual(["Na"]);
+    await store.getState().selectProfile("p1");
+    expect(store.getState().settings.dailyLimitMinutes).toBe(30);
+    expect(store.getState().playedToday).toBe(90);
+    expect(store.getState().progress?.profileId).toBe("p1");
+  });
+
+  it("completes a lesson and persists it", async () => {
+    const store = make();
+    await store.getState().createProfile({ name: "Na", age: 5, species: "rong-lua" });
+    await store.getState().completeLesson("rung-cong-tru.lesson");
+    expect(store.getState().profile?.shells).toBe(5);
+    expect((await repo.getProgress("p1")).nodes["rung-cong-tru.lesson"].completed).toBe(true);
+    expect((await repo.listProfiles())[0].shells).toBe(5);
+  });
+
+  it("applies a finished session", async () => {
+    const store = make();
+    await store.getState().createProfile({ name: "Na", age: 5, species: "rong-lua" });
+    await store.getState().finishSession("rung-cong-tru", "rung-cong-tru.practice-1", practice);
+    expect(store.getState().progress?.nodes["rung-cong-tru.practice-1"].stars).toBe(3);
+    expect(store.getState().profile?.shells).toBe(11);
+    expect(findRegion("rung-cong-tru")).not.toBeNull();
+  });
+
+  it("buys and equips accessories", async () => {
+    const store = make();
+    await store.getState().createProfile({ name: "Na", age: 5, species: "rong-lua" });
+    expect(await store.getState().buyAccessory(ACCESSORIES[0].id)).toBe("not-enough-shells");
+    await store.getState().finishSession("rung-cong-tru", "rung-cong-tru.practice-1", practice);
+    expect(await store.getState().buyAccessory(ACCESSORIES[0].id)).toBeNull();
+    await store.getState().equipAccessory(ACCESSORIES[0].id);
+    expect(store.getState().profile).toMatchObject({ shells: 1, equippedAccessory: ACCESSORIES[0].id });
+  });
+
+  it("tracks playtime and goes to sleep at the daily limit", async () => {
+    const store = make();
+    await store.getState().createProfile({ name: "Na", age: 5, species: "rong-lua" });
+    await store.getState().saveSettings("p1", { dailyLimitMinutes: 1 });
+    expect(isSleeping(store.getState())).toBe(false);
+    await store.getState().addPlaytime(60);
+    expect(isSleeping(store.getState())).toBe(true);
+    expect(await repo.getPlaytime("p1", "2026-12-17")).toBe(60);
+  });
+
+  it("reports on any profile for the parent corner", async () => {
+    const store = make();
+    await store.getState().createProfile({ name: "Na", age: 5, species: "rong-lua" });
+    await store.getState().addPlaytime(120);
+    const report = await store.getState().getReport("p1");
+    expect(report).toMatchObject({ playedToday: 120, settings: { dailyLimitMinutes: null } });
+  });
+
+  it("deletes a profile and signs it out", async () => {
+    const store = make();
+    await store.getState().createProfile({ name: "Na", age: 5, species: "rong-lua" });
+    await store.getState().deleteProfile("p1");
+    expect(store.getState().profile).toBeNull();
+    expect(store.getState().profiles).toEqual([]);
+  });
+});

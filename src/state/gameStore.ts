@@ -1,0 +1,174 @@
+import { createStore, type StoreApi } from "zustand";
+import { findRegion } from "../content/registry";
+import type { CompanionSpecies } from "../core/companion";
+import { dateKey, isOverLimit } from "../core/playtime";
+import type { SessionSummary } from "../core/session";
+import { buyAccessory, type BuyError } from "../core/shop";
+import { tierForAge } from "../core/tier";
+import {
+  DEFAULT_SETTINGS,
+  type Profile,
+  type ProfileProgress,
+  type ProfileSettings,
+  type ProgressRepo,
+} from "../platform/storage/model";
+import { applyLessonComplete, applySessionSummary } from "./apply";
+
+export type ProfileReport = { profile: Profile; progress: ProfileProgress; settings: ProfileSettings; playedToday: number };
+
+export type GameState = {
+  persistent: boolean;
+  profiles: Profile[];
+  profile: Profile | null;
+  progress: ProfileProgress | null;
+  settings: ProfileSettings;
+  /** Số giây đã chơi hôm nay của hồ sơ đang chọn. */
+  playedToday: number;
+
+  loadProfiles(): Promise<void>;
+  createProfile(input: { name: string; age: number; species: CompanionSpecies }): Promise<Profile>;
+  selectProfile(id: string): Promise<void>;
+  signOut(): void;
+  completeLesson(nodeId: string): Promise<void>;
+  /** `nodeId = null` cho lượt tuần tra. */
+  finishSession(regionId: string, nodeId: string | null, summary: SessionSummary): Promise<void>;
+  buyAccessory(id: string): Promise<BuyError | null>;
+  equipAccessory(id: string | null): Promise<void>;
+  saveSettings(profileId: string, settings: ProfileSettings): Promise<void>;
+  addPlaytime(seconds: number): Promise<void>;
+  getReport(profileId: string): Promise<ProfileReport | null>;
+  deleteProfile(id: string): Promise<void>;
+};
+
+export type GameStore = StoreApi<GameState>;
+
+type Options = { persistent: boolean; now?: () => number; newId?: () => string };
+
+export function isSleeping(s: Pick<GameState, "playedToday" | "settings">): boolean {
+  return isOverLimit(s.playedToday, s.settings.dailyLimitMinutes);
+}
+
+export function createGameStore(repo: ProgressRepo, opts: Options): GameStore {
+  const now = opts.now ?? Date.now;
+  const newId = opts.newId ?? (() => crypto.randomUUID());
+
+  return createStore<GameState>()((set, get) => {
+    const active = () => {
+      const { profile, progress } = get();
+      if (!profile || !progress) throw new Error("No active profile");
+      return { profile, progress };
+    };
+
+    const commit = async (profile: Profile, progress: ProfileProgress) => {
+      set((s) => ({
+        profile,
+        progress,
+        profiles: s.profiles.map((p) => (p.id === profile.id ? profile : p)),
+      }));
+      await Promise.all([repo.saveProfile(profile), repo.saveProgress(progress)]);
+    };
+
+    return {
+      persistent: opts.persistent,
+      profiles: [],
+      profile: null,
+      progress: null,
+      settings: DEFAULT_SETTINGS,
+      playedToday: 0,
+
+      async loadProfiles() {
+        set({ profiles: await repo.listProfiles() });
+      },
+
+      async createProfile({ name, age, species }) {
+        const profile: Profile = {
+          id: newId(),
+          name: name.trim(),
+          age,
+          tier: tierForAge(age),
+          companionSpecies: species,
+          accessories: [],
+          equippedAccessory: null,
+          shells: 0,
+          createdAt: now(),
+        };
+        await repo.saveProfile(profile);
+        set((s) => ({ profiles: [...s.profiles, profile] }));
+        await get().selectProfile(profile.id);
+        return profile;
+      },
+
+      async selectProfile(id) {
+        const profile = get().profiles.find((p) => p.id === id) ?? (await repo.listProfiles()).find((p) => p.id === id);
+        if (!profile) return;
+        const [progress, settings, playedToday] = await Promise.all([
+          repo.getProgress(id),
+          repo.getSettings(id),
+          repo.getPlaytime(id, dateKey(now())),
+        ]);
+        set({ profile, progress, settings, playedToday });
+      },
+
+      signOut() {
+        set({ profile: null, progress: null, settings: DEFAULT_SETTINGS, playedToday: 0 });
+      },
+
+      async completeLesson(nodeId) {
+        const { profile, progress } = active();
+        const r = applyLessonComplete(progress, profile, nodeId);
+        await commit(r.profile, r.progress);
+      },
+
+      async finishSession(regionId, nodeId, summary) {
+        const found = findRegion(regionId);
+        if (!found) return;
+        const { profile, progress } = active();
+        const r = applySessionSummary(progress, profile, found.region, nodeId, summary, now());
+        await commit(r.profile, r.progress);
+      },
+
+      async buyAccessory(id) {
+        const { profile, progress } = active();
+        const r = buyAccessory(profile, id);
+        if (!r.ok) return r.error;
+        await commit(r.value, progress);
+        return null;
+      },
+
+      async equipAccessory(id) {
+        const { profile, progress } = active();
+        if (id !== null && !profile.accessories.includes(id)) return;
+        await commit({ ...profile, equippedAccessory: id }, progress);
+      },
+
+      async saveSettings(profileId, settings) {
+        await repo.saveSettings(profileId, settings);
+        if (get().profile?.id === profileId) set({ settings });
+      },
+
+      async addPlaytime(seconds) {
+        const profile = get().profile;
+        if (!profile) return;
+        await repo.addPlaytime(profile.id, dateKey(now()), seconds);
+        set((s) => ({ playedToday: s.playedToday + seconds }));
+      },
+
+      async getReport(profileId) {
+        const profile = (await repo.listProfiles()).find((p) => p.id === profileId);
+        if (!profile) return null;
+        const [progress, settings, playedToday] = await Promise.all([
+          repo.getProgress(profileId),
+          repo.getSettings(profileId),
+          repo.getPlaytime(profileId, dateKey(now())),
+        ]);
+        return { profile, progress, settings, playedToday };
+      },
+
+      async deleteProfile(id) {
+        await repo.deleteProfile(id);
+        set((s) => ({ profiles: s.profiles.filter((p) => p.id !== id) }));
+        if (get().profile?.id === id) get().signOut();
+      },
+    };
+  });
+}
