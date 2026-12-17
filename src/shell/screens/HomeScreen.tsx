@@ -23,6 +23,7 @@ import { Companion } from "../components/Companion";
 import { GoalCard } from "../components/home/GoalCard";
 import { RoomScene } from "../components/home/RoomScene";
 import { GuardianVisit } from "../components/home/GuardianVisit";
+import { KnowledgeTree } from "../components/home/KnowledgeTree";
 import { visitorFor } from "../../core/visits";
 import { dateKey } from "../../core/playtime";
 import { Counter, TopBar } from "../components/TopBar";
@@ -155,6 +156,7 @@ export function HomeScreen() {
             <p className="planner-next">{t("home.plannerMax")}</p>
           )}
         </section>
+        <KnowledgeTree />
         <GoalCard />
       </div>
 

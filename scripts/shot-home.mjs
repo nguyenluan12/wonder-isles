@@ -25,7 +25,7 @@ for (const [w, h, tag] of [[1000, 760, "wide"], [390, 800, "phone"]]) {
     const ps = tx.objectStore("profiles");
     const all = await new Promise((r) => { const q = ps.getAll(); q.onsuccess = () => r(q.result); });
     const p = all[0];
-    p.ledger = { earned: { gift: { amount: 900, reason: "test", at: 1 } }, spent: {
+    p.ledger = { earned: { gift: { amount: 900, reason: "test", at: 1 }, "session:a": { amount: 6, reason: "session", at: 2 }, "session:b": { amount: 6, reason: "session", at: 3 } }, spent: {
       h2: { item: "house:2", price: 150, at: 2 }, h3: { item: "house:3", price: 300, at: 3 },
       a: { item: "home:sofa", price: 0, at: 4 }, b: { item: "home:tivi", price: 0, at: 4 }, c: { item: "home:chau-cay", price: 0, at: 4 },
       d: { item: "home:tranh", price: 0, at: 4 }, e: { item: "home:dong-ho", price: 0, at: 4 }, f: { item: "home:giuong", price: 0, at: 4 },
@@ -42,6 +42,7 @@ for (const [w, h, tag] of [[1000, 760, "wide"], [390, 800, "phone"]]) {
     const base = prog ?? { profileId: p.id, nodes: {}, skills: {}, regions: {}, errorTags: {} };
     base.nodes = Object.fromEntries(Array.from({ length: 12 }, (_, i) => [`x${i}`, { completed: true, stars: 3 }]));
     base.regions = { "rung-cong-tru": { intervalDays: 1, nextReviewAt: 9e15 }, "cho-cang": { intervalDays: 1, nextReviewAt: 9e15 }, "ho-chim-noi": { intervalDays: 1, nextReviewAt: 9e15 } };
+    base.skills = Object.fromEntries(["math.add", "math.sub", "en.words", "phys.float", "x5"].map((k, i) => [k, { mastery: 70 + i * 6, difficulty: 3, correctStreak: 0, wrongStreak: 0 }]));
     pr.put(base);
     await new Promise((r) => (tx.oncomplete = r));
   });

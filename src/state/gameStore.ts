@@ -20,6 +20,7 @@ import {
 } from "../core/home";
 import { totalStars } from "../core/progression";
 import { rewardVisit } from "../core/visits";
+import { harvest, ripeFruits } from "../core/tree";
 import { dateKey, isOverLimit, lastNDays } from "../core/playtime";
 import type { SessionSummary } from "../core/session";
 import { buyAccessory, type BuyError } from "../core/shop";
@@ -89,6 +90,8 @@ export type GameState = {
   /** Nâng cấp nhà nếu đủ điều kiện học + vỏ. */
   upgradeHouse(): Promise<boolean>;
   setHomeGoal(itemId: string | null): Promise<void>;
+  /** Hái một quả trên Cây Tri Thức (+2 vỏ, mỗi lượt học một quả). */
+  harvestFruit(sessionId: string): Promise<boolean>;
   /** Trả lời đúng câu đố của Hộ Vệ ghé thăm: +1 vỏ nếu hôm nay chưa đủ 3 lần. */
   rewardGuardianVisit(): Promise<boolean>;
   /** Nhận đồ thành tích cho các huy hiệu đã đạt; trả về các món mới nhận. */
@@ -315,6 +318,13 @@ export function createGameStore(repo: ProgressRepo, opts: Options): GameStore {
       async setHomeGoal(itemId) {
         const { profile, progress } = active();
         await commit({ ...profile, home: { ...profile.home, goal: itemId } }, progress);
+      },
+
+      async harvestFruit(sessionId) {
+        const { profile, progress } = active();
+        if (!ripeFruits(profile.ledger).includes(sessionId)) return false;
+        await commit(withLedger(profile, harvest(profile.ledger, sessionId, now())), progress);
+        return true;
       },
 
       async rewardGuardianVisit() {

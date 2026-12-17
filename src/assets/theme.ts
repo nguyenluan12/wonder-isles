@@ -234,6 +234,7 @@ export const THEME: Record<string, AssetDef> = {
   "room-bedroom": { emoji: "🛏️", label: "phòng ngủ" },
   "room-kitchen": { emoji: "🍳", label: "bếp" },
   "room-study": { emoji: "📚", label: "phòng học" },
+  "kt-apple": { emoji: "🍎", label: "quả táo" },
   "ui-piggy": { emoji: "🐷", label: "heo đất" },
   "ui-paint": { emoji: "🖌️", label: "trang trí" },
   "ui-box": { emoji: "📦", label: "kho đồ" },

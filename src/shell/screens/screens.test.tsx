@@ -265,6 +265,20 @@ describe("home", () => {
     await waitFor(() => expect(screen.queryByRole("dialog", { name: "Gấu Hộ Vệ" })).not.toBeInTheDocument());
   });
 
+  it("grows the knowledge tree with learning and lets the child pick its fruit", async () => {
+    const store = await renderApp("#/home", async (s) => {
+      await withChild(7)(s);
+      await s.getState().finishHomeIntro();
+      await s.getState().finishSession("rung-cong-tru", "rung-cong-tru.practice-1", {
+        kind: "practice", firstTryCorrect: 6, firstTryTotal: 6, ratio: 1, itemsUsed: 6, stars: 3, shells: 11, errorTags: [], skills: {},
+      });
+    });
+    expect(await screen.findByText("Có 1 quả chín! Chạm để hái nhé.")).toBeInTheDocument();
+    const before = store.getState().profile!.shells;
+    fireEvent.click(screen.getByRole("button", { name: "Hái quả (+2 vỏ sò)" }));
+    await waitFor(() => expect(store.getState().profile!.shells).toBe(before + 2));
+  });
+
   it("shows the savings goal on the map", async () => {
     await renderApp("#/map", async (s) => {
       await withChild()(s);

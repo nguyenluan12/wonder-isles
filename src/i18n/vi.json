@@ -223,7 +223,13 @@
     "visitWrong": "Chưa đúng rồi. Không sao, mình đố câu khác nhé!",
     "visitNoQuiz": "Hôm nay mình chỉ ghé chơi thôi!",
     "visitMore": "Đố nữa đi!",
-    "visitBye": "Tạm biệt"
+    "visitBye": "Tạm biệt",
+    "treeTitle": "Cây Tri Thức",
+    "treeLabel": "Cây Tri Thức: {{blooms}} bông hoa, {{fruits}} quả chín",
+    "treeSprout": "Mầm cây đang chờ! Học để có sao, cây sẽ lớn lên nhé.",
+    "treeGrow": "Mỗi lượt học xong, cây ra một quả. Mỗi kỹ năng giỏi, cây nở một bông hoa!",
+    "treeFruits": "Có {{count}} quả chín! Chạm để hái nhé.",
+    "pickFruit": "Hái quả (+{{count}} vỏ sò)"
   },
   "island": {
     "unlockHint": "Hạ Hộ Vệ của vùng trước để mở vùng tiếp theo nhé!"
