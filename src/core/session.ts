@@ -31,7 +31,11 @@ export type SessionState = {
   lastEvent: SessionEvent | null;
   /** Số câu đúng ngay lần đầu liên tiếp trong lượt này (chỉ để cổ vũ, không ảnh hưởng điểm). */
   combo: number;
+  /** Câu sai ở lần thử đầu (chỉ bài luyện tập, tối đa REVIEW_MAX) — ôn lại cuối bài, không tính điểm. */
+  missed: Item[];
 };
+
+export const REVIEW_MAX = 3;
 
 export type SessionSummary = {
   kind: SessionKind;
@@ -101,6 +105,7 @@ export function createSession(
     done: false,
     lastEvent: null,
     combo: 0,
+    missed: [],
   };
   return draw(initial, source);
 }
@@ -118,8 +123,10 @@ export function answer(state: SessionState, result: AnswerResult, source: ItemSo
   const firstTryCorrect = state.firstTryCorrect + (firstTry && result.correct ? 1 : 0);
 
   if (!result.correct) {
+    const remember = firstTry && state.kind === "practice" && state.missed.length < REVIEW_MAX;
     return {
       ...state,
+      missed: remember ? [...state.missed, state.current] : state.missed,
       skills,
       errorTags,
       firstTryTotal,

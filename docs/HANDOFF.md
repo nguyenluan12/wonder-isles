@@ -47,6 +47,7 @@ Spec + mục 10 "Trạng thái triển khai": `docs/superpowers/specs/2026-12-18
 Spec: `docs/superpowers/specs/2026-12-18-hoat-hinh-duolingo.md` (bảng lấy/không lấy gì từ Duolingo — **không** streak/giải đấu/tim/rương ngẫu nhiên).
 - **Nhân vật v2** `shell/components/character/`: `parts.tsx` (gradient, mắt bóng, lông mày, miệng, nước mắt, phụ kiện vẽ trong SVG), `species.tsx` (Rồng/Cú/Rùa × 3 giai đoạn, `PALETTES`, `ANCHORS` chỗ đeo phụ kiện), `character.css` (chuyển động theo `data-mood`), `useCharacterLife.ts` (con ngươi theo ngón tay, tự ngó quanh, cử động vặt `data-fidget`). 9 biểu cảm: idle, cheer, dance, sad, think, talk, sleep, wow, wave. Chạm thú → wow rồi cheer + tiếng `giggle`. Xem tất cả ở `#/dev/gallery`.
   - Lưu ý CSS: chỉ phần có class `char-*` dùng `transform-box: fill-box`; **đừng** gắn class `char-*` lên phần tử có thuộc tính `transform` (sẽ lệch). Tay vẽ sau đầu để giơ lên không bị che.
+- **Ôn lại câu sai** (2026-12-18): `SessionState.missed` giữ tối đa `REVIEW_MAX`=3 câu sai ở lần đầu (chỉ bài luyện tập). Sau khi kết quả đã lưu, `play/ReviewRound.tsx` cho làm lại các câu đó: gợi ý tăng dần đến khi đúng, có nút "Bỏ qua". Vòng này **không** tính sao, mastery hay vỏ, rồi mới hiện màn kết quả.
 - **Màn chơi**: `play/PromptBubble.tsx` (thú nói câu hỏi; miệng mấp máy khi giọng đọc phát — `audio.ts` `isSpeaking/onSpeakingChange`), `play/ProgressBar.tsx` (thanh dày, rực cam khi combo ≥3), `play/FeedbackSheet.tsx` (khung đáy: đúng/gợi ý/combo). `SessionState.combo` = số câu đúng lần đầu liên tiếp (chỉ để cổ vũ).
 - **Kết quả**: thẻ chỉ số Chính xác / Thời gian / Vỏ sò (`ResultScreen` nhận `accuracy`, `seconds`); 3 sao hoặc tiến hóa → thú nhảy múa.
 - **Lộ trình vùng**: băng tiêu đề (đảo, tên vùng, x/y chặng, Hộ Vệ), nút tròn 3D (vàng khi xong), nhãn "Bắt đầu", thú vẫy tay, cảnh vật `deco-*`; lắc trái phải theo `SWING`.
@@ -87,7 +88,7 @@ Toán: Rừng Cộng Trừ, Bãi Hình Khối (Mầm/Chồi), Núi Nhân Chia (C
   - Sân chơi và ao cá riêng.
   - Đồng hồ "thời gian ở khu nhà" cho phụ huynh. Hiện playtime chưa tách theo màn.
   - Giai đoạn 4 bạn bè: làm theo `docs/next/ban-be.md`, cần tài khoản Supabase thử.
-0. **Tiếp đợt hoạt hình/Duolingo:** vẽ Hộ Vệ thành nhân vật SVG có hoạt ảnh (đang là emoji), "Ôn lại câu sai" cuối bài luyện tập (cần sửa `core/session` — luật đang khóa bằng test, làm cẩn thận), thú phản ứng ở màn đảo/bản đồ (chạy tới đảo), hoạt cảnh kể chuyện ngắn mở đầu mỗi vùng.
+0. **Tiếp đợt hoạt hình/Duolingo:** vẽ Hộ Vệ thành nhân vật SVG có hoạt ảnh (đang là emoji), thú phản ứng ở màn đảo/bản đồ (chạy tới đảo), hoạt cảnh kể chuyện ngắn mở đầu mỗi vùng.
 1. **Chạy test tích hợp Supabase** khi chủ dự án đã tạo tài khoản phụ huynh thử (hướng dẫn ở `docs/next/supabase-sync.md`). Nếu đăng ký báo lỗi email/redirect thì nhắc chủ dự án chỉnh Site URL.
 2. **Nội dung:** đưa Vườn Thú, Nhà Của Em, Thung Lũng Nam Châm, Xưởng Ánh Sáng lên ~30 câu mỗi dải (Chợ Cảng và Hồ Chìm Nổi đã đạt).
 3. **Mốc C:** đóng gói Capacitor (`docs/next/capacitor.md`); giáo viên/lớp học (phác thảo ở cuối `docs/next/supabase-sync.md`).

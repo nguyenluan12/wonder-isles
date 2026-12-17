@@ -27,6 +27,7 @@ import { PlayBackdrop } from "../components/PlayBackdrop";
 import { Guardian } from "./Guardian";
 import { PluginBoundary } from "./PluginBoundary";
 import { ResultScreen } from "./ResultScreen";
+import { ReviewRound } from "./ReviewRound";
 import { Asset } from "../components/Asset";
 import { FeedbackSheet } from "./FeedbackSheet";
 import { ProgressBar } from "./ProgressBar";
@@ -56,6 +57,8 @@ export function SessionPlayer({ subject, region, kind, nodeId, onExit }: Props) 
   const [sadUntil, setSadUntil] = useState(0);
   const [summary, setSummary] = useState<SessionSummary | null>(null);
   const earnedRef = useRef(0);
+  const [reviewDone, setReviewDone] = useState(false);
+  const endReview = useCallback(() => setReviewDone(true), []);
   const before = useRef({
     stage: companionStage(totalStars(progress.nodes)),
     conquered: progress.regions[region.id] !== undefined,
@@ -114,6 +117,9 @@ export function SessionPlayer({ subject, region, kind, nodeId, onExit }: Props) 
   if (summary) {
     if (summary.itemsUsed === 0) {
       return <ResultScreen title={t("play.noItems")} stars={null} lines={[]} onContinue={onExit} />;
+    }
+    if (session.missed.length > 0 && !reviewDone) {
+      return <ReviewRound items={session.missed} tier={tier} subjectId={subject.id} color={subject.island.color} onDone={endReview} />;
     }
     const stageAfter = companionStage(totalStars(progress.nodes));
     const title =

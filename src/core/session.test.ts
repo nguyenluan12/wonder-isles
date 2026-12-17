@@ -86,6 +86,19 @@ describe("practice session", () => {
     expect(s.combo).toBe(1);
   });
 
+  it("remembers items missed on the first try for a review at the end (up to 3), without changing the score", () => {
+    const s = play(start(), [no, ok, ok, no, ok, no, ok, no, ok, ok]);
+    expect(s.done).toBe(true);
+    expect(s.missed.map((i) => i.id)).toHaveLength(3);
+    expect(new Set(s.missed.map((i) => i.id)).size).toBe(3);
+    expect(summarize(s)).toMatchObject({ firstTryCorrect: 2, firstTryTotal: 6 });
+  });
+
+  it("does not collect missed items outside practice", () => {
+    const c = createSession({ kind: "challenge", skillIds: ["math.add"], skills }, source);
+    expect(answer(c, no, source).missed).toEqual([]);
+  });
+
   it("collects error tags", () => {
     const s = play(start(), [{ correct: false, errorTag: "add.forgot-carry" }, ok]);
     expect(summarize(s).errorTags).toEqual(["add.forgot-carry"]);

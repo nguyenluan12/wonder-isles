@@ -68,7 +68,11 @@
     "progress": "Câu {{current}}/{{total}}",
     "guardianHp": "Máu Hộ Vệ: {{hp}}",
     "combo": "{{count}} câu đúng liên tiếp!",
-    "tryAgain": "Thử lại nhé!"
+    "tryAgain": "Thử lại nhé!",
+    "reviewTitle": "Ôn lại câu vừa sai",
+    "reviewProgress": "Ôn lại {{current}}/{{total}}",
+    "reviewRight": "Nhớ rồi! Giỏi quá!",
+    "reviewSkip": "Bỏ qua"
   },
   "result": {
     "practice": "Hoàn thành!",
