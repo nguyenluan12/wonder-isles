@@ -188,6 +188,8 @@ function Room({ room }: { room: RoomDef }) {
         : pickedItem
           ? t("home.pickSpot", { name: pickedItem.name })
           : null;
+  // Bé Mầm chưa đọc được: tự đọc to gợi ý khi nó đổi.
+  useAutoSpeak(profile.tier === "mam" ? hint : null, "vi-VN", hint);
 
   return (
     <main className={`screen room-screen room-${room.id} ${editing ? "is-editing" : ""}`}>

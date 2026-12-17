@@ -67,6 +67,7 @@ export function HomeScreen() {
   const indoor = ROOMS.filter((r) => r.id !== "garden");
   const garden = ROOMS.find((r) => r.id === "garden")!;
   const companion = companionOf(profile, progress);
+  useAutoSpeak(profile.tier === "mam" && seenIntro ? t("home.tip") : null, "vi-VN", seenIntro);
   const visitor = visitorFor(Object.keys(progress.regions), dateKey(Date.now()));
 
   const build = async () => {
