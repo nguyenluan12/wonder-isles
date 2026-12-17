@@ -80,7 +80,8 @@ describe("islands with several regions", () => {
         kind: "challenge", firstTryCorrect: 6, firstTryTotal: 6, ratio: 1, itemsUsed: 6, stars: 3, shells: 11, errorTags: [], skills: {},
       });
     });
-    expect(await screen.findByRole("button", { name: "Núi Nhân Chia" })).toBeEnabled();
+    expect(await screen.findByRole("button", { name: "Bãi Hình Khối" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: /Núi Nhân Chia — Chưa mở/ })).toBeDisabled();
   });
 
   it("hides regions a Mầm child cannot do and blocks direct links to them", async () => {

@@ -461,5 +461,178 @@
         }
       }
     ]
+  },
+  {
+    "id": "lesson.bai-hinh-khoi.mam",
+    "regionId": "bai-hinh-khoi",
+    "tier": "mam",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Chào mừng đến Bãi Hình Khối! Mình cùng làm quen các hình nhé."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "shape-circle",
+            "count": 1
+          }
+        ],
+        "caption": "Hình tròn — tròn xoe, không có góc"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "shape-triangle",
+            "count": 1
+          }
+        ],
+        "caption": "Hình tam giác — có 3 cạnh"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "shape-square",
+            "count": 1
+          }
+        ],
+        "caption": "Hình vuông — có 4 cạnh bằng nhau"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.bai-hinh-khoi.mam.1",
+          "skillId": "math.shapes",
+          "tier": "mam",
+          "difficulty": 1,
+          "minigame": "multiple-choice",
+          "prompt": "Chạm vào hình tròn nhé!",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Hình tròn không có góc nào.",
+            "Nó tròn như quả bóng.",
+            "Đây là hình tròn."
+          ],
+          "payload": {
+            "choices": [
+              {
+                "id": "triangle",
+                "asset": "shape-triangle"
+              },
+              {
+                "id": "circle",
+                "asset": "shape-circle"
+              },
+              {
+                "id": "square",
+                "asset": "shape-square"
+              }
+            ],
+            "answerId": "circle"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "lesson.bai-hinh-khoi.choi",
+    "regionId": "bai-hinh-khoi",
+    "tier": "choi",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Quanh em có rất nhiều đồ vật mang hình dạng quen thuộc."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "obj-clock",
+            "count": 1
+          },
+          {
+            "asset": "orange",
+            "count": 1
+          }
+        ],
+        "caption": "Đồng hồ, quả cam: hình tròn"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "obj-pizza",
+            "count": 1
+          },
+          {
+            "asset": "obj-tent",
+            "count": 1
+          }
+        ],
+        "caption": "Miếng pizza, cái lều: hình tam giác"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "obj-gift",
+            "count": 1
+          },
+          {
+            "asset": "obj-picture",
+            "count": 1
+          }
+        ],
+        "caption": "Hộp quà, bức tranh: hình vuông"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.bai-hinh-khoi.choi.1",
+          "skillId": "math.shapes",
+          "tier": "choi",
+          "difficulty": 1,
+          "minigame": "sort-bins",
+          "prompt": "Xếp mỗi đồ vật vào đúng nhóm hình nhé!",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Nhìn đường viền bên ngoài của đồ vật.",
+            "Tròn: không có góc · Tam giác: 3 cạnh.",
+            "Đồng hồ: hình tròn · Pizza: hình tam giác."
+          ],
+          "payload": {
+            "bins": [
+              {
+                "id": "circle",
+                "label": "hình tròn",
+                "asset": "shape-circle"
+              },
+              {
+                "id": "triangle",
+                "label": "hình tam giác",
+                "asset": "shape-triangle"
+              }
+            ],
+            "items": [
+              {
+                "card": {
+                  "asset": "obj-clock"
+                },
+                "bin": "circle"
+              },
+              {
+                "card": {
+                  "asset": "obj-pizza"
+                },
+                "bin": "triangle"
+              }
+            ]
+          }
+        }
+      }
+    ]
   }
 ]

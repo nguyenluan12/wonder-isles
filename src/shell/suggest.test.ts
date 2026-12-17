@@ -22,10 +22,12 @@ describe("suggestNext", () => {
     expect(suggestNext(SUBJECTS, "mam", progress, NOW)).toMatchObject({ kind: "patrol", regionId: "cho-cang" });
   });
 
-  it("moves on to another island once a region is conquered", () => {
-    const progress = { ...emptyProgress("p"), nodes: { "rung-cong-tru.challenge": { completed: true, stars: 1 as const } } };
+  it("moves on to the next region, then the next island", () => {
+    const one = { ...emptyProgress("p"), nodes: { "rung-cong-tru.challenge": { completed: true, stars: 1 as const } } };
+    expect(suggestNext(SUBJECTS, "mam", one, NOW)).toMatchObject({ regionId: "bai-hinh-khoi", nodeId: "bai-hinh-khoi.lesson" });
+    const both = { ...one, nodes: { ...one.nodes, "bai-hinh-khoi.challenge": { completed: true, stars: 1 as const } } };
     // Mầm không có Núi Nhân Chia → sang đảo tiếp theo.
-    expect(suggestNext(SUBJECTS, "mam", progress, NOW)).toMatchObject({ regionId: "cho-cang", nodeId: "cho-cang.lesson" });
+    expect(suggestNext(SUBJECTS, "mam", both, NOW)).toMatchObject({ regionId: "cho-cang", nodeId: "cho-cang.lesson" });
   });
 
   it("says everything is done when all regions are conquered and clear", () => {

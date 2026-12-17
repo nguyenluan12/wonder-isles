@@ -131,7 +131,8 @@
     "mul_added-instead": "Cộng thay vì nhân",
     "div_subtracted-instead": "Trừ thay vì chia",
     "physics_all-metals-magnetic": "Nghĩ rằng mọi kim loại đều bị nam châm hút",
-    "sort_wrong": "Xếp nhầm nhóm"
+    "sort_wrong": "Xếp nhầm nhóm",
+    "shapes_counted-all": "Đếm tất cả các hình thay vì một loại hình"
   },
   "minigame": {
     "listenAgain": "Nghe lại",
