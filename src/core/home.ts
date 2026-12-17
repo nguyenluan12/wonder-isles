@@ -9,7 +9,7 @@
 import { BADGES } from "./badges";
 import { countOwned, type Ledger, type Purchase } from "./wallet";
 
-export type RoomId = "living" | "garden" | "bedroom" | "kitchen" | "study";
+export type RoomId = "living" | "garden" | "bedroom" | "kitchen" | "bath" | "study" | "pet" | "attic";
 export type SpotKind = "wall" | "floor" | "yard";
 export type Level = 1 | 2 | 3 | 4 | 5;
 /** Hành động thú làm với món đồ (để ngôi nhà "sống"). */
@@ -115,10 +115,13 @@ export const ROOMS: readonly RoomDef[] = [
   { id: "garden", name: "Vườn", asset: "room-garden", level: 1, spots: YARD },
   { id: "bedroom", name: "Phòng ngủ", asset: "room-bedroom", level: 2, spots: INDOOR },
   { id: "kitchen", name: "Bếp", asset: "room-kitchen", level: 3, spots: INDOOR },
+  { id: "bath", name: "Phòng tắm", asset: "room-bath", level: 3, spots: INDOOR },
   { id: "study", name: "Phòng học", asset: "room-study", level: 4, spots: INDOOR },
+  { id: "pet", name: "Phòng của thú", asset: "room-pet", level: 4, spots: INDOOR },
+  { id: "attic", name: "Gác mái ngắm sao", asset: "room-attic", level: 5, spots: INDOOR },
 ];
 
-const ALL_IN: readonly RoomId[] = ["living", "bedroom", "kitchen", "study"];
+const ALL_IN: readonly RoomId[] = ["living", "bedroom", "kitchen", "bath", "study", "pet", "attic"];
 
 const item = (
   id: string,
@@ -146,7 +149,7 @@ export const HOME_ITEMS: readonly HomeItem[] = [
   item("giuong", "Giường", 50, "floor", ["bedroom"], { action: "sleep", big: true }),
   item("gau-bong", "Gấu bông", 18, "floor", ["bedroom", "living"], { action: "play" }),
   item("yoyo", "Yo-yo", 8, "floor", ["bedroom"], { action: "play" }),
-  item("guong", "Gương", 20, "wall", ["bedroom"]),
+  item("guong", "Gương", 20, "wall", ["bedroom", "bath"]),
   item("chuong-gio", "Chuông gió", 12, "wall", ["bedroom", "living"]),
   item("cap-sach", "Cặp sách", 10, "floor", ["bedroom", "study"]),
   item("den-ngu", "Đèn ngủ", 14, "floor", ["bedroom"]),
@@ -158,12 +161,28 @@ export const HOME_ITEMS: readonly HomeItem[] = [
   item("hu-mat", "Hũ mật ong", 12, "floor", ["kitchen"], { action: "eat" }),
   item("chao", "Chảo", 10, "wall", ["kitchen"]),
   // Phòng học
-  item("qua-dia-cau", "Quả địa cầu", 30, "floor", ["study"], { action: "read" }),
+  item("qua-dia-cau", "Quả địa cầu", 30, "floor", ["study", "attic"], { action: "read" }),
   item("ke-sach", "Chồng sách", 15, "floor", ["study", "bedroom", "living"], { action: "read" }),
   item("kinh-hien-vi", "Kính hiển vi", 45, "floor", ["study"], { action: "read" }),
-  item("kinh-thien-van", "Kính thiên văn", 60, "floor", ["study"], { action: "watch" }),
+  item("kinh-thien-van", "Kính thiên văn", 60, "floor", ["study", "attic"], { action: "watch" }),
   item("ban-tinh", "Bàn tính", 20, "floor", ["study"], { action: "read" }),
   item("bang-mau", "Bảng màu vẽ", 15, "wall", ["study", "bedroom"]),
+  // Phòng tắm
+  item("bon-tam", "Bồn tắm", 60, "floor", ["bath"], { action: "sit", big: true }),
+  item("vit-cao-su", "Vịt cao su", 8, "floor", ["bath"], { action: "play" }),
+  item("xa-phong", "Xà phòng", 6, "floor", ["bath"], { action: "smell" }),
+  item("ban-chai", "Bàn chải đánh răng", 6, "floor", ["bath"]),
+  item("voi-sen", "Vòi sen", 25, "wall", ["bath"]),
+  // Phòng của thú
+  item("gio-ngu", "Giỏ ngủ êm", 30, "floor", ["pet"], { action: "sleep", big: true }),
+  item("qua-bong", "Quả bóng", 10, "floor", ["pet", "bedroom"], { action: "play" }),
+  item("banh-quy", "Hộp bánh quy", 12, "floor", ["pet", "kitchen"], { action: "eat" }),
+  item("den-sao", "Đèn ngôi sao", 15, "wall", ["pet", "attic", "bedroom"]),
+  // Gác mái ngắm sao
+  item("vali", "Va li thám hiểm", 25, "floor", ["attic"]),
+  item("ban-do", "Bản đồ kho báu", 20, "wall", ["attic", "study"]),
+  item("may-anh", "Máy ảnh", 30, "floor", ["attic"], { action: "watch" }),
+  item("dong-ho-cat", "Đồng hồ cát", 15, "floor", ["attic", "study"], { action: "read" }),
   // Vườn (giữ id đồ của khu nhà cũ)
   item("hoa", "Hoa hướng dương", 8, "yard", ["garden"], { action: "smell" }),
   item("den-long", "Đèn lồng", 10, "yard", ["garden"]),
@@ -194,6 +213,8 @@ export const THEMES: readonly ThemeDef[] = [
   { id: "do-choi", name: "Thế Giới Đồ Chơi", items: ["gau-bong", "yoyo", "ngua-go", "dieu", "cau-truot"] },
   { id: "vuon-hoa", name: "Vườn Hoa Thơm", items: ["hoa", "hoa-tulip", "chau-cay", "binh-hoa", "nam", "to-chim", "cay-xanh"] },
   { id: "bien-xanh", name: "Bờ Biển Xanh", items: ["cay-dua", "ruong-bau", "lau-dai", "ca-canh", "cau-vong"] },
+  { id: "gio-tam", name: "Giờ Tắm Vui Vẻ", items: ["bon-tam", "vit-cao-su", "xa-phong", "ban-chai", "voi-sen"] },
+  { id: "tham-hiem", name: "Góc Nhà Thám Hiểm", items: ["vali", "ban-do", "may-anh", "kinh-thien-van", "dong-ho-cat", "qua-dia-cau"] },
   { id: "thanh-tich", name: "Phòng Truyền Thống", items: BADGES.map((b) => `huy-hieu-${b.id}`) },
 ];
 

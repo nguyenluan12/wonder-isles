@@ -295,8 +295,8 @@ Mỗi giai đoạn: viết test trước cho `core/`, `npm run verify` xanh, xem
 Đã làm (nhánh `feat/ngoi-nha`, đã gộp `master`). Chi tiết kỹ thuật và vị trí mã nằm ở `docs/HANDOFF.md`.
 - **Nền:** sổ cái vỏ sò gộp nhiều máy không mất; bỏ cày vỏ khi chơi lại; tuần tra +3.
 - **Giai đoạn 1:**
-  - 5 cấp nhà (điều kiện sao/vùng + vỏ); 5 phòng: phòng khách, vườn, phòng ngủ, bếp, phòng học.
-  - 45 món bán + đồ thành tích; chế độ trang trí theo điểm đặt, thử trước khi mua; kho đồ.
+  - 5 cấp nhà (điều kiện sao/vùng + vỏ); 8 phòng: phòng khách, vườn, phòng ngủ, bếp, phòng tắm, phòng học, phòng của thú, gác mái.
+  - 58 món bán + đồ thành tích; chế độ trang trí theo điểm đặt, thử trước khi mua; kho đồ.
   - Heo đất trên bản đồ và màn kết quả; thú đi lại, dùng đồ; cảnh mở đầu tặng đèn lồng; Đảo Nhà trên bản đồ.
 - **Giai đoạn 2:**
   - Đồ thành tích (huy hiệu treo tường); Hộ Vệ ghé thăm đố bài (+1, ≤3/ngày).
@@ -307,7 +307,7 @@ Mỗi giai đoạn: viết test trước cho `core/`, `npm run verify` xanh, xem
 
 Khác với bản kịch bản ở trên (đã quyết khi làm):
 - **Ga-ra là một thẻ trên màn Đảo Nhà, không phải khu riêng.** Xe đạp và thuyền mua được ngay để có mục tiêu sớm. Giá 60→800 (xem `core/vehicles.ts`).
-- **Chưa có phòng tắm, phòng của thú, gác mái, sân chơi, ao cá.** Cấp 5 hiện chỉ đổi dáng nhà (lâu đài).
+- **Phòng tắm mở ở cấp 3, phòng của thú ở cấp 4, gác mái ngắm sao ở cấp 5.** Chưa có sân chơi và ao cá riêng (đồ chơi ngoài trời nằm trong Vườn).
 - **Món của bộ sưu tập là danh sách theo chủ đề (`THEMES`), không phải trường trên từng món.** Hoàn thành bộ không có huy hiệu riêng.
 - **Hộ Vệ đố bài không cộng vào mastery** (giữ nguyên luật mastery đã khóa bằng test).
 - **Chưa có bậc nhiều người chơi (mục 7).**

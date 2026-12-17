@@ -530,6 +530,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 4px s
 .dh-roof .dh-name { margin-top: 34px; }
 .dh-roof .asset { margin-top: 34px; filter: drop-shadow(0 3px 0 #0003); }
 .dh-rooms { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (min-width: 700px) { .dh-rooms { grid-template-columns: repeat(3, 1fr); } }
 .dh-room { isolation: isolate; position: relative; padding: 0; border: 4px solid var(--wall-dark); border-radius: 14px; overflow: hidden; background: #fff8; aspect-ratio: 16 / 10; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: var(--ink); }
 button.dh-room { cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; }
 button.dh-room:hover, .dh-garden:hover { transform: translateY(-3px); box-shadow: 0 6px 0 #0002; }
@@ -602,6 +603,20 @@ button.dh-room:hover, .dh-garden:hover { transform: translateY(-3px); box-shadow
 .scene-kitchen[data-floor] .scene-back::after { display: none; }
 .scene-garden .scene-back::after { display: none; }
 .scene-study { --wallc: #ede9fe; --walld: #ddd6fe; --floor: #a3754a; }
+.scene-bath { --wallc: #e0f2fe; --walld: #bae6fd; --floor: #f1f5f9; }
+.scene-bath .scene-back::after { background: repeating-conic-gradient(#ffffff 0 25%, #bae6fd 0 50%) 0 0 / 7cqw 7cqw; }
+.scene-bath[data-floor] .scene-back::after { display: none; }
+.scene-pet { --wallc: #ffedd5; --walld: #fed7aa; --floor: #d6a16a; }
+.scene-pet .scene-back::after { background: radial-gradient(circle at 30% 60%, #fdba74 0 6%, transparent 6.5%) 0 0 / 18cqw 100%; opacity: 0.6; }
+.scene-attic { --wallc: #312e81; --walld: #4c1d95; --floor: #92400e; }
+.scene-attic .scene-back { background:
+    radial-gradient(circle at 12% 18%, #fff 0 0.4%, transparent 0.6%), radial-gradient(circle at 34% 10%, #fde68a 0 0.5%, transparent 0.7%),
+    radial-gradient(circle at 58% 24%, #fff 0 0.4%, transparent 0.6%), radial-gradient(circle at 80% 14%, #fff 0 0.5%, transparent 0.7%),
+    radial-gradient(circle at 90% 34%, #fde68a 0 0.4%, transparent 0.6%), radial-gradient(circle at 22% 40%, #fff 0 0.3%, transparent 0.5%),
+    linear-gradient(transparent 58%, #00000022 58% 60%, transparent 60%),
+    linear-gradient(var(--floor) 0 0) bottom / 100% 41% no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 15%, #0000001a 15% 15.4%) bottom / 100% 41% no-repeat,
+    linear-gradient(var(--wallc), var(--walld) 58%); }
 .scene-garden .scene-back { background:
     radial-gradient(ellipse at 50% 120%, #e7c9a1 0 22%, transparent 22.5%),
     radial-gradient(circle at 72% 14%, #fde047 0 5%, #fde04755 5.5% 8%, transparent 8.5%),
