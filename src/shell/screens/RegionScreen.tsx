@@ -1,9 +1,11 @@
 import { motion } from "motion/react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Navigate, useNavigate, useParams } from "react-router";
 import { isNodeUnlocked, isRegionUnlocked } from "../../core/progression";
 import { Asset } from "../components/Asset";
 import { Companion } from "../components/Companion";
+import { RegionStory, storySeen } from "../components/RegionStory";
 import { TopBar } from "../components/TopBar";
 import { companionOf, findRegion, regionStatus, regionsForTier, useActive } from "../hooks";
 
@@ -21,6 +23,7 @@ export function RegionScreen() {
   const navigate = useNavigate();
   const { regionId = "" } = useParams();
   const { profile, progress } = useActive();
+  const [storyDone, setStoryDone] = useState(false);
   const found = findRegion(regionId);
   if (!found) return <Navigate to="/map" replace />;
   const { subject, region } = found;
@@ -152,6 +155,9 @@ export function RegionScreen() {
           })}
         </ol>
       </div>
+      {!storyDone && doneCount === 0 && !storySeen(profile.id, region.id) && (
+        <RegionStory regionId={region.id} regionName={region.name} onDone={() => setStoryDone(true)} />
+      )}
     </main>
   );
 }

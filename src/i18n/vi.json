@@ -325,5 +325,13 @@
     "pending": "{{count}} thay đổi đang chờ",
     "now": "Đồng bộ ngay",
     "signOut": "Đăng xuất"
+  },
+  "story": {
+    "title": "Chuyện ở {{region}}",
+    "arrive": "Tới {{region}} rồi! Ôi, sương mù dày quá… Hình như có ai đứng đằng kia!",
+    "guardian": "Ta là {{guardian}}, người gác {{region}}. Học thật giỏi rồi tới thử sức với ta nhé!",
+    "go": "Mình cùng học nhé! Vượt qua Hộ Vệ là hải đăng sẽ sáng, xua tan sương mù!",
+    "next": "Nghe tiếp",
+    "start": "Lên đường!"
   }
 }

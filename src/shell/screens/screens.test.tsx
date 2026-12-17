@@ -105,6 +105,18 @@ describe("region screen", () => {
     expect(screen.getByRole("button", { name: /Hộ Vệ Rừng — Chưa mở/ })).toBeDisabled();
   });
 
+  it("tells a short story the first time, with the region's guardian, then never again", async () => {
+    const store = await renderApp("#/region/rung-cong-tru", withChild());
+    const story = await screen.findByRole("dialog", { name: "Chuyện ở Rừng Cộng Trừ" });
+    expect(story).toHaveTextContent("Tới Rừng Cộng Trừ rồi!");
+    fireEvent.click(within(story).getByRole("button", { name: "Nghe tiếp" }));
+    expect(await within(story).findByText(/Ta là Gấu Hộ Vệ, người gác Rừng Cộng Trừ/)).toBeInTheDocument();
+    fireEvent.click(within(story).getByRole("button", { name: "Nghe tiếp" }));
+    fireEvent.click(await within(story).findByRole("button", { name: "Lên đường!" }));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(localStorage.getItem(`qdtt-story-${store.getState().profile!.id}-rung-cong-tru`)).toBe("1");
+  });
+
   it("shows a unit banner with progress and a Bắt đầu tag over the current stop", async () => {
     await renderApp("#/region/rung-cong-tru", async (store) => {
       await withChild()(store);
