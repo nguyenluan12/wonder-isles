@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { companionStage } from "./companion";
-import { dateKey, isOverLimit } from "./playtime";
+import { dateKey, isOverLimit, lastNDays } from "./playtime";
 import { challengeStars, practiceStars, sessionShells } from "./rewards";
 import { tierForAge } from "./tier";
 
@@ -66,6 +66,10 @@ describe("tierForAge", () => {
 describe("playtime", () => {
   it("formats local date keys", () => {
     expect(dateKey(new Date(2026, 0, 5, 23, 59).getTime())).toBe("2026-01-05");
+  });
+
+  it("lists the last n days ending today, across month boundaries", () => {
+    expect(lastNDays(new Date(2026, 2, 2, 9).getTime(), 3)).toEqual(["2026-02-28", "2026-03-01", "2026-03-02"]);
   });
 
   it("is never over the limit when there is no limit", () => {

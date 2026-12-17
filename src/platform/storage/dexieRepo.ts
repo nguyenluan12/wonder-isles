@@ -84,6 +84,11 @@ export class DexieRepo implements ProgressRepo {
     return (await this.db.playtime.get(playtimeKey(profileId, date)))?.seconds ?? 0;
   }
 
+  async listPlaytime(profileId: string) {
+    const rows = await this.db.playtime.where("profileId").equals(profileId).toArray();
+    return rows.map(({ date, seconds }) => ({ date, seconds })).sort((a, b) => a.date.localeCompare(b.date));
+  }
+
   async getSettings(profileId: string) {
     const row = await this.db.settings.get(profileId);
     return row ? { dailyLimitMinutes: row.dailyLimitMinutes } : { ...DEFAULT_SETTINGS };

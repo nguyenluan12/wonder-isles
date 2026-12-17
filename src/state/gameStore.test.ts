@@ -120,6 +120,9 @@ describe("gameStore", () => {
     await store.getState().addPlaytime(120);
     const report = await store.getState().getReport("p1");
     expect(report).toMatchObject({ playedToday: 120, settings: { dailyLimitMinutes: null } });
+    expect(report?.week).toHaveLength(7);
+    expect(report?.week[6]).toEqual({ date: "2026-12-17", seconds: 120 });
+    expect(report?.week[0]).toEqual({ date: "2026-12-11", seconds: 0 });
   });
 
   it("deletes a profile and signs it out", async () => {

@@ -3,7 +3,7 @@ import { findRegion } from "../content/registry";
 import type { Tier } from "../content/types";
 import type { CompanionSpecies } from "../core/companion";
 import { buyHomeItem, EMPTY_HOME, moveHomeItem, type HomeBuyError } from "../core/home";
-import { dateKey, isOverLimit } from "../core/playtime";
+import { dateKey, isOverLimit, lastNDays } from "../core/playtime";
 import type { SessionSummary } from "../core/session";
 import { buyAccessory, type BuyError } from "../core/shop";
 import { tierForAge } from "../core/tier";
@@ -16,7 +16,14 @@ import {
 } from "../platform/storage/model";
 import { applyLessonComplete, applySessionSummary } from "./apply";
 
-export type ProfileReport = { profile: Profile; progress: ProfileProgress; settings: ProfileSettings; playedToday: number };
+export type ProfileReport = {
+  profile: Profile;
+  progress: ProfileProgress;
+  settings: ProfileSettings;
+  playedToday: number;
+  /** 7 ngày gần nhất (cũ → mới), ngày không chơi có 0 giây. */
+  week: { date: string; seconds: number }[];
+};
 
 export type GameState = {
   persistent: boolean;
@@ -187,12 +194,14 @@ export function createGameStore(repo: ProgressRepo, opts: Options): GameStore {
       async getReport(profileId) {
         const profile = (await repo.listProfiles()).find((p) => p.id === profileId);
         if (!profile) return null;
-        const [progress, settings, playedToday] = await Promise.all([
+        const [progress, settings, history] = await Promise.all([
           repo.getProgress(profileId),
           repo.getSettings(profileId),
-          repo.getPlaytime(profileId, dateKey(now())),
+          repo.listPlaytime(profileId),
         ]);
-        return { profile, progress, settings, playedToday };
+        const byDate = new Map(history.map((h) => [h.date, h.seconds]));
+        const week = lastNDays(now(), 7).map((date) => ({ date, seconds: byDate.get(date) ?? 0 }));
+        return { profile, progress, settings, playedToday: week[week.length - 1].seconds, week };
       },
 
       async deleteProfile(id) {

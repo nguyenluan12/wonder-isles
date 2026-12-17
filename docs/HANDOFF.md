@@ -17,6 +17,7 @@
 - [x] PWA: `public/manifest.webmanifest`, `public/icon.svg`, service worker sinh lúc build (`src/pwa/swSource.ts` + plugin trong `vite.config.ts`, precache toàn bộ bundle, `ignoreVary`), đăng ký trong `main.tsx` (chỉ bản build). Đã kiểm tra thủ công: offline vẫn tạo hồ sơ + chơi. Các màn (trừ hồ sơ) lazy-load. `base: "./"`.
 - [x] Hiệu ứng âm thanh tổng hợp (`platform/sfx.ts`, nút 🔊/🔇 trên bản đồ, lưu localStorage)
 - [x] Plugin `sort-bins` (chạm đồ vật → chạm nhóm) + vùng "Thung Lũng Nam Châm" (`phys.magnets`, id câu `ph2.*`) và "Vườn Thú" (`en.animals`, id `en2.*`). Hiện có 6 vùng: mỗi đảo 2 vùng.
+- [x] Báo cáo 7 ngày cho phụ huynh (`WeekChart`, `repo.listPlaytime`, `lastNDays`; chạm cột để xem số phút) + số vùng đã chinh phục
 - [ ] Tài khoản phụ huynh + đồng bộ Supabase — **cần chủ dự án cung cấp project Supabase**; thiết kế: cài `SupabaseRepo implements ProgressRepo` trong `platform/storage`, không đổi interface.
 
 ## Mốc C (sau)

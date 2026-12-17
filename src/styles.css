@@ -203,7 +203,8 @@ h1, h2, h3 { margin: 0.3em 0; line-height: 1.2; }
 .bar { height: 14px; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
 .bar-fill { display: block; height: 100%; }
 .skill-meta { color: var(--ink-soft); font-size: 0.95rem; }
-.limit select { font: inherit; padding: 6px 10px; border-radius: 10px; }
+.limit { display: block; margin: 10px 0; font-weight: 700; }
+.limit select { font: inherit; padding: 6px 10px; border-radius: 10px; margin-left: 6px; }
 
 @media (max-width: 560px) {
   .keypad { grid-template-columns: repeat(3, 68px); }
@@ -239,3 +240,15 @@ h1, h2, h3 { margin: 0.3em 0; line-height: 1.2; }
 .bin-label { font-size: 1.3rem; font-weight: 800; }
 .bin-items { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; font-weight: 700; }
 .bin-item { background: #dcfce7; border-radius: 12px; padding: 2px 8px; }
+
+/* Biểu đồ 7 ngày (góc phụ huynh): một chuỗi, một màu, thanh mảnh bo 4px ở đầu dữ liệu. */
+.week-chart { margin: 0; max-width: 520px; }
+.week-chart figcaption { display: flex; justify-content: space-between; gap: 12px; font-weight: 700; margin-bottom: 8px; }
+.week-selected { color: var(--ink-soft); }
+.week-plot { position: relative; height: 160px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; border-bottom: 1px solid #cbd5e1; }
+.week-bar-slot { border: none; background: transparent; padding: 0; display: flex; align-items: flex-end; justify-content: center; height: 100%; border-radius: 8px; }
+.week-bar-slot.selected { background: #e0f2fe; }
+.week-bar { display: block; width: 45%; max-width: 28px; min-height: 2px; background: #0284c7; border-radius: 4px 4px 0 0; }
+.week-axis { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; color: var(--ink-soft); font-size: 0.9rem; padding-top: 4px; }
+.week-limit { position: absolute; left: 0; right: 0; border-top: 2px dashed #94a3b8; pointer-events: none; }
+.week-limit span { position: absolute; left: 0; top: -1.5em; padding: 0 4px; font-size: 0.8rem; color: var(--ink-soft); background: #f8fafcd0; border-radius: 4px; }

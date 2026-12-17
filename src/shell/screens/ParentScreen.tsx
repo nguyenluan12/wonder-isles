@@ -2,10 +2,12 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { SUBJECTS } from "../../content/registry";
 import { TIERS, type Tier } from "../../content/types";
-import { totalStars } from "../../core/progression";
+import { isRegionConquered, totalStars } from "../../core/progression";
 import { useGame } from "../../state/GameProvider";
 import type { ProfileReport } from "../../state/gameStore";
 import { TopBar } from "../components/TopBar";
+import { WeekChart } from "../components/WeekChart";
+import { skillsForTier } from "../hooks";
 
 const LIMITS = [null, 15, 30, 45, 60, 90];
 
@@ -58,15 +60,19 @@ function Report({ profileId }: { profileId: string }) {
   }, [profileId, getReport]);
 
   if (!report) return null;
-  const { profile, progress, settings, playedToday } = report;
+  const { profile, progress, settings, week } = report;
+  const regions = SUBJECTS.flatMap((s) => s.regions.filter((r) => skillsForTier(s, r, profile.tier).length > 0));
+  const conquered = regions.filter((r) => isRegionConquered(r, progress.nodes)).length;
   const errors = Object.entries(progress.errorTags).sort((a, b) => b[1] - a[1]).slice(0, 5);
 
   return (
     <section className="report">
       <p>
-        {t("parent.stars", { count: totalStars(progress.nodes) })} ·{" "}
-        {t("parent.today", { minutes: Math.round(playedToday / 60) })}
+        {t("parent.stars", { count: totalStars(progress.nodes) })} · {t("parent.conquered", { done: conquered, total: regions.length })}
       </p>
+
+      <h3>{t("parent.week")}</h3>
+      <WeekChart week={week} limitMinutes={settings.dailyLimitMinutes} />
 
       <label className="limit">
         {t("parent.tierLabel")}{" "}

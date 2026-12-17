@@ -53,6 +53,13 @@ export class MemoryRepo implements ProgressRepo {
     return this.playtime.get(playtimeKey(profileId, date)) ?? 0;
   }
 
+  async listPlaytime(profileId: string) {
+    return [...this.playtime.entries()]
+      .filter(([key]) => key.startsWith(`${profileId}|`))
+      .map(([key, seconds]) => ({ date: key.slice(profileId.length + 1), seconds }))
+      .sort((a, b) => a.date.localeCompare(b.date));
+  }
+
   async getSettings(profileId: string) {
     return clone(this.settings.get(profileId) ?? DEFAULT_SETTINGS);
   }

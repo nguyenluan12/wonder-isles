@@ -69,6 +69,11 @@ export function runRepoContract(name: string, makeRepo: () => ProgressRepo) {
       expect(await repo.getPlaytime("a", "2026-01-01")).toBe(75);
       expect(await repo.getPlaytime("a", "2026-01-02")).toBe(10);
       expect(await repo.getPlaytime("b", "2026-01-01")).toBe(0);
+      expect(await repo.listPlaytime("a")).toEqual([
+        { date: "2026-01-01", seconds: 75 },
+        { date: "2026-01-02", seconds: 10 },
+      ]);
+      expect(await repo.listPlaytime("b")).toEqual([]);
     });
 
     it("defaults to no time limit and saves settings", async () => {

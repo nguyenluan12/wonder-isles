@@ -51,6 +51,8 @@ export interface ProgressRepo {
   saveProgress(p: ProfileProgress): Promise<void>;
   addPlaytime(profileId: string, date: string, seconds: number): Promise<void>;
   getPlaytime(profileId: string, date: string): Promise<number>;
+  /** Mọi ngày đã chơi của hồ sơ, sắp theo ngày tăng dần. */
+  listPlaytime(profileId: string): Promise<{ date: string; seconds: number }[]>;
   getSettings(profileId: string): Promise<ProfileSettings>;
   saveSettings(profileId: string, s: ProfileSettings): Promise<void>;
 }

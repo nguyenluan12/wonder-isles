@@ -99,7 +99,12 @@
     "deleteProfile": "Xóa hồ sơ",
     "confirmDelete": "Xóa hồ sơ {{name}} và toàn bộ tiến trình?",
     "stars": "Tổng sao: {{count}}",
-    "tierLabel": "Dải học"
+    "tierLabel": "Dải học",
+    "weekTotal": "Tuần này: {{count}} phút",
+    "dayValue": "{{day}}: {{count}} phút",
+    "limitLine": "Giới hạn {{count}} phút",
+    "conquered": "Vùng đã chinh phục: {{done}}/{{total}}",
+    "week": "Thời gian chơi 7 ngày"
   },
   "tiers": {
     "mam": "Mầm (4–6 tuổi)",
