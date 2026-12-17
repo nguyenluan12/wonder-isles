@@ -1,0 +1,39 @@
+import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router";
+import { useGame } from "../../state/GameProvider";
+import { companionEmoji } from "../components/Companion";
+
+export function ProfilesScreen() {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const profiles = useGame((s) => s.profiles);
+  const selectProfile = useGame((s) => s.selectProfile);
+
+  const open = async (id: string) => {
+    await selectProfile(id);
+    navigate("/map");
+  };
+
+  return (
+    <main className="screen screen-center sea">
+      <h1 className="game-title">🏝️ {t("app.title")}</h1>
+      <p className="tagline">{t("app.tagline")}</p>
+      {profiles.length > 0 && <h2>{t("profiles.whoIsPlaying")}</h2>}
+      <div className="profile-grid">
+        {profiles.map((p) => (
+          <button type="button" key={p.id} className="profile-card" onClick={() => open(p.id)}>
+            <span className="profile-avatar">{companionEmoji(p.companionSpecies, 1)}</span>
+            <span className="profile-name">{p.name}</span>
+          </button>
+        ))}
+        <button type="button" className="profile-card profile-add" onClick={() => navigate("/new")}>
+          <span className="profile-avatar">➕</span>
+          <span className="profile-name">{t("profiles.add")}</span>
+        </button>
+      </div>
+      <button type="button" className="link-btn" onClick={() => navigate("/parent")}>
+        👪 {t("profiles.parent")}
+      </button>
+    </main>
+  );
+}

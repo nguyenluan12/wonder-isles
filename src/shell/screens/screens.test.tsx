@@ -1,0 +1,123 @@
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import { App } from "../../App";
+import { MemoryRepo } from "../../platform/storage/memoryRepo";
+import { GameProvider } from "../../state/GameProvider";
+import { createGameStore } from "../../state/gameStore";
+
+async function renderApp(hash: string, setup?: (store: ReturnType<typeof createGameStore>) => Promise<void>, persistent = true) {
+  const store = createGameStore(new MemoryRepo(), { persistent });
+  await store.getState().loadProfiles();
+  if (setup) await setup(store);
+  window.location.hash = hash;
+  render(
+    <GameProvider store={store}>
+      <App />
+    </GameProvider>,
+  );
+  return store;
+}
+
+const withChild = (age = 5) => async (store: ReturnType<typeof createGameStore>) => {
+  await store.getState().createProfile({ name: "Na", age, species: "rong-lua" });
+};
+
+describe("create profile flow", () => {
+  it("goes from name to age to egg to hatching, then lands on the map", async () => {
+    const store = await renderApp("#/");
+    fireEvent.click(screen.getByRole("button", { name: /Thêm nhà thám hiểm/ }));
+    fireEvent.change(screen.getByRole("textbox", { name: "Nhập tên" }), { target: { value: "Bin" } });
+    fireEvent.click(screen.getByRole("button", { name: /Tiếp/ }));
+    fireEvent.click(screen.getByRole("button", { name: "7 tuổi" }));
+    fireEvent.click(screen.getByRole("button", { name: "Cú Mèo" }));
+    fireEvent.click(await screen.findByRole("button", { name: /Bắt đầu phiêu lưu/ }, { timeout: 3000 }));
+    expect(await screen.findByText("Đảo Số Học")).toBeInTheDocument();
+    expect(screen.getByText("Đảo Ngôn Từ")).toBeInTheDocument();
+    expect(screen.getByText("Đảo Năng Lượng")).toBeInTheDocument();
+    expect(store.getState().profile).toMatchObject({ name: "Bin", tier: "choi", companionSpecies: "cu-meo" });
+  });
+
+  it("redirects to the profile list when no child is selected", async () => {
+    await renderApp("#/map");
+    expect(await screen.findByRole("button", { name: /Thêm nhà thám hiểm/ })).toBeInTheDocument();
+  });
+});
+
+describe("region screen", () => {
+  it("unlocks only the Khám phá node at first", async () => {
+    await renderApp("#/region/rung-cong-tru", withChild());
+    expect(await screen.findByRole("button", { name: "Khám phá" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: /Luyện tập 1 — Chưa mở/ })).toBeDisabled();
+    expect(screen.getByRole("button", { name: /Hộ Vệ Rừng — Chưa mở/ })).toBeDisabled();
+  });
+});
+
+describe("lesson", () => {
+  it("plays the Mầm math lesson to the end and unlocks practice", async () => {
+    const store = await renderApp("#/play/rung-cong-tru/rung-cong-tru.lesson", withChild(4));
+    // Bước kể chuyện/trình diễn → bấm Tiếp đến khi gặp câu thử.
+    while (screen.queryByRole("button", { name: /^Tiếp/ })) {
+      fireEvent.click(screen.getByRole("button", { name: /^Tiếp/ }));
+    }
+    fireEvent.click(screen.getByRole("button", { name: /2$/ }));
+    expect(await screen.findByText("Đếm tất cả các quả táo nhé!")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /3$/ }));
+    expect(await screen.findByText("Khám phá xong!", {}, { timeout: 3000 })).toBeInTheDocument();
+    expect(store.getState().profile?.shells).toBe(5);
+    expect(store.getState().progress?.errorTags).toEqual({});
+    fireEvent.click(screen.getByRole("button", { name: /Tiếp tục/ }));
+    expect(await screen.findByRole("button", { name: "Luyện tập 1" })).toBeEnabled();
+  });
+});
+
+describe("practice session", () => {
+  it("shows the first question and a progress bar of 6", async () => {
+    await renderApp("#/play/ho-chim-noi/ho-chim-noi.practice-1", async (store) => {
+      await withChild(4)(store);
+      await store.getState().completeLesson("ho-chim-noi.lesson");
+    });
+    expect(await screen.findByText(/sẽ nổi hay chìm\?/)).toBeInTheDocument();
+    expect(screen.getByLabelText("Câu 1/6")).toBeInTheDocument();
+  });
+
+  it("sends a child who is over the daily limit to sleep", async () => {
+    await renderApp("#/play/rung-cong-tru/rung-cong-tru.lesson", async (store) => {
+      await withChild()(store);
+      await store.getState().saveSettings(store.getState().profile!.id, { dailyLimitMinutes: 15 });
+      await store.getState().addPlaytime(15 * 60);
+    });
+    expect(await screen.findByText(/Hôm nay chơi đủ rồi!/)).toBeInTheDocument();
+  });
+});
+
+describe("parent corner", () => {
+  it("asks a grown-up question before showing reports", async () => {
+    await renderApp("#/parent", withChild());
+    await screen.findByText(/Để vào, hãy tính/);
+    const input = screen.getByLabelText(/Để vào, hãy tính/);
+    fireEvent.change(input, { target: { value: "1" } });
+    fireEvent.click(screen.getByRole("button", { name: "Vào" }));
+    expect(screen.getByText("Chưa đúng, thử lại nhé.")).toBeInTheDocument();
+
+    const again = screen.getByText(/Để vào, hãy tính/).textContent!.match(/(\d+) × (\d+)/)!;
+    fireEvent.change(screen.getByLabelText(/Để vào, hãy tính/), { target: { value: String(Number(again[1]) * Number(again[2])) } });
+    fireEvent.click(screen.getByRole("button", { name: "Vào" }));
+    expect(await screen.findByRole("tab", { name: "Na" })).toBeInTheDocument();
+    expect(await screen.findByText("Phép cộng")).toBeInTheDocument();
+  });
+});
+
+describe("storage warning", () => {
+  it("warns when progress cannot be saved", async () => {
+    await renderApp("#/", undefined, false);
+    expect(screen.getByText(/không lưu được tiến trình/)).toBeInTheDocument();
+  });
+});
+
+describe("profile list", () => {
+  it("opens the map after choosing a child", async () => {
+    await renderApp("#/", withChild());
+    fireEvent.click(await screen.findByRole("button", { name: /Na/ }));
+    await waitFor(() => expect(screen.getByText("Đảo Số Học")).toBeInTheDocument());
+  });
+});

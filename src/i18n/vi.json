@@ -1,6 +1,119 @@
 {
   "common": {
-    "readAloud": "Đọc to"
+    "readAloud": "Đọc to",
+    "next": "Tiếp",
+    "back": "Quay lại",
+    "continue": "Tiếp tục",
+    "exit": "Thoát",
+    "shells": "Vỏ sò",
+    "stars": "Sao"
+  },
+  "app": {
+    "title": "Quần Đảo Tri Thức",
+    "tagline": "Cùng thú đồng hành thắp sáng các Ngọn Hải Đăng!",
+    "notSaved": "Trình duyệt này không lưu được tiến trình. Hãy mở ở chế độ thường để giữ thành tích nhé."
+  },
+  "profiles": {
+    "whoIsPlaying": "Ai đang chơi nhỉ?",
+    "add": "Thêm nhà thám hiểm",
+    "parent": "Góc phụ huynh"
+  },
+  "create": {
+    "nameTitle": "Bạn tên là gì?",
+    "namePlaceholder": "Nhập tên",
+    "ageTitle": "Bạn mấy tuổi?",
+    "age": "{{age}} tuổi",
+    "eggTitle": "Chọn một quả trứng bí ẩn!",
+    "hatching": "Trứng đang nở...",
+    "hatched": "Chào {{name}}! Mình là {{species}}. Mình sẽ cùng bạn phiêu lưu nhé!",
+    "start": "Bắt đầu phiêu lưu"
+  },
+  "map": {
+    "hello": "Chào {{name}}! Hôm nay mình đi đảo nào?",
+    "shop": "Tiệm phụ kiện",
+    "switch": "Đổi người chơi",
+    "foggy": "Sương mù!",
+    "lit": "Hải Đăng đã sáng"
+  },
+  "region": {
+    "patrolTitle": "Sương mù đang phủ {{region}}!",
+    "patrolText": "Đi tuần tra để xua sương nhé.",
+    "patrol": "Đi tuần tra",
+    "lit": "Hải Đăng của vùng đã sáng!",
+    "locked": "Chưa mở"
+  },
+  "play": {
+    "noItems": "Ồ, chỗ này chưa có câu hỏi. Mình quay lại sau nhé!",
+    "correct1": "Đúng rồi!",
+    "correct2": "Giỏi lắm!",
+    "correct3": "Tuyệt vời!",
+    "skipped": "Ồ, câu này bị gió cuốn mất rồi!",
+    "shield": "Hộ Vệ dựng khiên!",
+    "hit": "Trúng rồi!",
+    "lessonMissing": "Bài học đang được chuẩn bị.",
+    "progress": "Câu {{current}}/{{total}}",
+    "guardianHp": "Máu Hộ Vệ: {{hp}}"
+  },
+  "result": {
+    "practice": "Hoàn thành!",
+    "challenge": "Hạ được Hộ Vệ!",
+    "challengeGaveWay": "Hộ Vệ mệt quá nên nhường đường!",
+    "patrol": "Sương mù đã tan!",
+    "lesson": "Khám phá xong!",
+    "lighthouse": "Ngọn Hải Đăng đã sáng lên!",
+    "evolved": "{{species}} đã tiến hóa!",
+    "shellsEarned": "+{{count}} vỏ sò",
+    "firstTry": "Đúng ngay lần đầu: {{correct}}/{{total}}"
+  },
+  "shop": {
+    "title": "Tiệm phụ kiện",
+    "wear": "Đeo",
+    "wearing": "Đang đeo",
+    "takeOff": "Tháo",
+    "buy": "Mua",
+    "notEnough": "Chưa đủ vỏ sò"
+  },
+  "sleep": {
+    "title": "Hôm nay chơi đủ rồi!",
+    "text": "{{species}} buồn ngủ quá. Hẹn gặp lại bạn ngày mai nhé!"
+  },
+  "parent": {
+    "title": "Góc phụ huynh",
+    "gateQuestion": "Để vào, hãy tính: {{a}} × {{b}} = ?",
+    "gateWrong": "Chưa đúng, thử lại nhé.",
+    "enter": "Vào",
+    "noProfiles": "Chưa có hồ sơ nào.",
+    "today": "Hôm nay đã chơi: {{minutes}} phút",
+    "limit": "Giới hạn mỗi ngày",
+    "noLimit": "Không giới hạn",
+    "minutes": "{{count}} phút",
+    "skills": "Mức thành thạo",
+    "difficulty": "Độ khó {{level}}/5",
+    "notStarted": "Chưa luyện",
+    "errors": "Lỗi hay gặp",
+    "noErrors": "Chưa ghi nhận lỗi nào.",
+    "times": "{{count}} lần",
+    "deleteProfile": "Xóa hồ sơ",
+    "confirmDelete": "Xóa hồ sơ {{name}} và toàn bộ tiến trình?",
+    "stars": "Tổng sao: {{count}}"
+  },
+  "tiers": {
+    "mam": "Mầm (4–6 tuổi)",
+    "choi": "Chồi (6–8 tuổi)",
+    "tan": "Tán (8–11 tuổi)"
+  },
+  "errorTags": {
+    "add_forgot-carry": "Quên nhớ khi cộng",
+    "sub_smaller-from-larger": "Lấy số lớn trừ số bé ở từng hàng (quên mượn)",
+    "count_only-one-group": "Chỉ đếm một nhóm thay vì đếm tất cả",
+    "match_wrong": "Ghép nhầm cặp",
+    "order_wrong": "Sắp xếp sai thứ tự từ trong câu",
+    "en_twelve-twenty": "Nhầm twelve (12) và twenty (20)",
+    "physics_heavy-always-sinks": "Nghĩ rằng vật nặng thì luôn chìm",
+    "physics_small-always-floats": "Nghĩ rằng vật nhỏ thì luôn nổi",
+    "physics_ice-sinks": "Nghĩ rằng đá lạnh sẽ chìm",
+    "physics_big-always-floats": "Nghĩ rằng vật to thì luôn nổi",
+    "physics_same-size-same-weight": "Nghĩ rằng cùng kích thước thì cùng nặng"
   },
   "minigame": {
     "listenAgain": "Nghe lại",

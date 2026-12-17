@@ -1,9 +1,23 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
+import "./i18n";
+import { openRepo } from "./platform/storage/openRepo";
+import { GameProvider } from "./state/GameProvider";
+import { createGameStore } from "./state/gameStore";
+import "./styles.css";
 
-createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-);
+async function bootstrap() {
+  const { repo, persistent } = await openRepo();
+  const store = createGameStore(repo, { persistent });
+  await store.getState().loadProfiles();
+  createRoot(document.getElementById("root")!).render(
+    <StrictMode>
+      <GameProvider store={store}>
+        <App />
+      </GameProvider>
+    </StrictMode>,
+  );
+}
+
+void bootstrap();

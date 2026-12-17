@@ -1,0 +1,162 @@
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { SUBJECTS } from "../../content/registry";
+import { totalStars } from "../../core/progression";
+import { useGame } from "../../state/GameProvider";
+import type { ProfileReport } from "../../state/gameStore";
+import { TopBar } from "../components/TopBar";
+
+const LIMITS = [null, 15, 30, 45, 60, 90];
+
+function newQuestion() {
+  return { a: 11 + Math.floor(Math.random() * 19), b: 3 + Math.floor(Math.random() * 7) };
+}
+
+export function ParentGate({ onPass }: { onPass(): void }) {
+  const { t } = useTranslation();
+  const [q, setQ] = useState(newQuestion);
+  const [value, setValue] = useState("");
+  const [wrong, setWrong] = useState(false);
+  return (
+    <form
+      className="stack parent-gate"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (Number(value) === q.a * q.b) onPass();
+        else {
+          setWrong(true);
+          setValue("");
+          setQ(newQuestion());
+        }
+      }}
+    >
+      <label htmlFor="gate">{t("parent.gateQuestion", { a: q.a, b: q.b })}</label>
+      <input id="gate" className="big-input" inputMode="numeric" value={value} onChange={(e) => setValue(e.target.value.replace(/\D/g, ""))} />
+      {wrong && <p className="error-text">{t("parent.gateWrong")}</p>}
+      <button type="submit" className="btn btn-primary">
+        {t("parent.enter")}
+      </button>
+    </form>
+  );
+}
+
+function Report({ profileId }: { profileId: string }) {
+  const { t } = useTranslation();
+  const getReport = useGame((s) => s.getReport);
+  const saveSettings = useGame((s) => s.saveSettings);
+  const deleteProfile = useGame((s) => s.deleteProfile);
+  const [report, setReport] = useState<ProfileReport | null>(null);
+
+  useEffect(() => {
+    let alive = true;
+    void getReport(profileId).then((r) => alive && setReport(r));
+    return () => {
+      alive = false;
+    };
+  }, [profileId, getReport]);
+
+  if (!report) return null;
+  const { profile, progress, settings, playedToday } = report;
+  const errors = Object.entries(progress.errorTags).sort((a, b) => b[1] - a[1]).slice(0, 5);
+
+  return (
+    <section className="report">
+      <p>
+        {t(`tiers.${profile.tier}`)} · {t("parent.stars", { count: totalStars(progress.nodes) })} ·{" "}
+        {t("parent.today", { minutes: Math.round(playedToday / 60) })}
+      </p>
+
+      <label className="limit">
+        {t("parent.limit")}{" "}
+        <select
+          value={settings.dailyLimitMinutes ?? ""}
+          onChange={async (e) => {
+            const next = { dailyLimitMinutes: e.target.value === "" ? null : Number(e.target.value) };
+            await saveSettings(profile.id, next);
+            setReport({ ...report, settings: next });
+          }}
+        >
+          {LIMITS.map((m) => (
+            <option key={m ?? "none"} value={m ?? ""}>
+              {m === null ? t("parent.noLimit") : t("parent.minutes", { count: m })}
+            </option>
+          ))}
+        </select>
+      </label>
+
+      <h3>{t("parent.skills")}</h3>
+      {SUBJECTS.map((subject) => (
+        <div key={subject.id} className="report-subject">
+          <h4 style={{ color: subject.island.color }}>{subject.island.name}</h4>
+          {subject.skills
+            .filter((s) => s.tiers.includes(profile.tier))
+            .map((skill) => {
+              const p = progress.skills[skill.id];
+              return (
+                <div key={skill.id} className="skill-row">
+                  <span className="skill-name">{skill.name}</span>
+                  <span className="bar" role="meter" aria-valuenow={p?.mastery ?? 0} aria-valuemin={0} aria-valuemax={100} aria-label={skill.name}>
+                    <span className="bar-fill" style={{ width: `${p?.mastery ?? 0}%`, background: subject.island.color }} />
+                  </span>
+                  <span className="skill-meta">{p ? `${p.mastery}% · ${t("parent.difficulty", { level: p.difficulty })}` : t("parent.notStarted")}</span>
+                </div>
+              );
+            })}
+        </div>
+      ))}
+
+      <h3>{t("parent.errors")}</h3>
+      {errors.length === 0 ? (
+        <p>{t("parent.noErrors")}</p>
+      ) : (
+        <ul>
+          {errors.map(([tag, n]) => (
+            <li key={tag}>
+              {t(`errorTags.${tag.replaceAll(".", "_")}`, { defaultValue: tag })} — {t("parent.times", { count: n })}
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <button
+        type="button"
+        className="btn btn-danger"
+        onClick={() => {
+          if (window.confirm(t("parent.confirmDelete", { name: profile.name }))) void deleteProfile(profile.id);
+        }}
+      >
+        {t("parent.deleteProfile")}
+      </button>
+    </section>
+  );
+}
+
+export function ParentScreen() {
+  const { t } = useTranslation();
+  const profiles = useGame((s) => s.profiles);
+  const [unlocked, setUnlocked] = useState(false);
+  const [selected, setSelected] = useState<string | null>(null);
+  const current = selected && profiles.some((p) => p.id === selected) ? selected : (profiles[0]?.id ?? null);
+
+  return (
+    <main className="screen parent-screen">
+      <TopBar back="/" title={t("parent.title")} />
+      {!unlocked ? (
+        <ParentGate onPass={() => setUnlocked(true)} />
+      ) : profiles.length === 0 ? (
+        <p>{t("parent.noProfiles")}</p>
+      ) : (
+        <>
+          <div className="tabs" role="tablist">
+            {profiles.map((p) => (
+              <button type="button" role="tab" aria-selected={p.id === current} key={p.id} className="tab" onClick={() => setSelected(p.id)}>
+                {p.name}
+              </button>
+            ))}
+          </div>
+          {current && <Report key={current} profileId={current} />}
+        </>
+      )}
+    </main>
+  );
+}

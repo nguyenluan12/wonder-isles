@@ -1,0 +1,67 @@
+import { useTranslation } from "react-i18next";
+import { Navigate, useNavigate, useParams } from "react-router";
+import { isNodeUnlocked } from "../../core/progression";
+import { Asset } from "../components/Asset";
+import { TopBar } from "../components/TopBar";
+import { findRegion, regionStatus, useActive } from "../hooks";
+
+const NODE_ICON = { lesson: "📖", practice: "🎯" } as const;
+
+export function RegionScreen() {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const { regionId = "" } = useParams();
+  const { progress } = useActive();
+  const found = findRegion(regionId);
+  if (!found) return <Navigate to="/map" replace />;
+  const { subject, region } = found;
+  const status = regionStatus(region, progress);
+
+  return (
+    <main className="screen region-screen" style={{ ["--island" as string]: subject.island.color }}>
+      <TopBar back="/map" title={region.name} />
+
+      {status.foggy && (
+        <div className="fog-banner">
+          <span className="asset asset-lg">🌫️</span>
+          <div>
+            <strong>{t("region.patrolTitle", { region: region.name })}</strong>
+            <p>{t("region.patrolText")}</p>
+          </div>
+          <button type="button" className="btn btn-primary" onClick={() => navigate(`/patrol/${region.id}`)}>
+            {t("region.patrol")}
+          </button>
+        </div>
+      )}
+      {status.conquered && !status.foggy && <p className="lit-banner">🗼 {t("region.lit")}</p>}
+
+      <ol className="node-path">
+        {region.nodes.map((node) => {
+          const unlocked = isNodeUnlocked(region, node.id, progress.nodes);
+          const result = progress.nodes[node.id];
+          return (
+            <li key={node.id}>
+              <button
+                type="button"
+                className={`node node-${node.kind} ${result?.completed ? "node-done" : ""}`}
+                disabled={!unlocked}
+                aria-label={unlocked ? node.title : `${node.title} — ${t("region.locked")}`}
+                onClick={() => navigate(`/play/${region.id}/${node.id}`)}
+              >
+                <span className="node-icon">
+                  {!unlocked ? "🔒" : node.kind === "challenge" ? <Asset k={`guardian-${region.id}`} size="lg" /> : NODE_ICON[node.kind]}
+                </span>
+                <span className="node-title">{node.title}</span>
+                {node.kind !== "lesson" && (
+                  <span className="node-stars" aria-label={`${result?.stars ?? 0} ${t("common.stars")}`}>
+                    {[1, 2, 3].map((i) => (i <= (result?.stars ?? 0) ? "★" : "☆")).join("")}
+                  </span>
+                )}
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+    </main>
+  );
+}
