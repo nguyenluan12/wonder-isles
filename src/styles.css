@@ -781,3 +781,10 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .visit-card .sort-pool .card { flex: 1 1 40%; }
 .visit-card .sort-bins { gap: 10px; }
 .island-companion { display: flex; justify-content: center; margin-top: 18px; }
+.sleep-bed { position: relative; width: 240px; height: 190px; }
+.sleep-bed-art { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; }
+.sleep-bed-art svg { width: 240px; height: auto; }
+.sleep-bed-pet { position: absolute; left: 50%; bottom: 62px; translate: -40% 0; }
+.sleep-text { color: #1e293b; max-width: 340px; text-align: center; }
+.night .btn:not(.btn-primary) { color: #1e293b; }
+.sleep-text::before, .sleep-text::after { display: none; }

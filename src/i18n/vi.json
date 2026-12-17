@@ -108,7 +108,8 @@
   },
   "sleep": {
     "title": "Hôm nay chơi đủ rồi!",
-    "text": "{{species}} buồn ngủ quá. Hẹn gặp lại bạn ngày mai nhé!"
+    "text": "{{species}} buồn ngủ quá. Hẹn gặp lại bạn ngày mai nhé!",
+    "inBed": "{{species}} đang ngủ ngon trên chiếc giường bạn mua đó. Hẹn gặp lại ngày mai nhé!"
   },
   "parent": {
     "title": "Góc phụ huynh",

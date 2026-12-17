@@ -40,6 +40,7 @@ Spec + mục 10 "Trạng thái triển khai": `docs/superpowers/specs/2026-12-18
 - [x] **Thẻ "Bộ sưu tập"** dưới khung phòng (`themeProgress(room, layout)` trong `core/home.ts`): 3 chủ đề hợp phòng, đã có x/3, hình món mờ/rõ. Biểu ngữ chủ đề nằm góc trái trên (nút Trang trí ở góc phải). Xe đỗ trên bản đồ ở (90%, 88%).
 - [x] **Góc phụ huynh**: "Phần thưởng & khu nhà" (cấp nhà, số món, vỏ theo nguồn: học/quả/Hộ Vệ/tính toán), công tắc `ProfileSettings.shopMath` (mặc định bật), "Bạn bè sẽ thấy gì (xem trước)" dùng `core/snapshot.ts` (`homeSnapshot`, `nicknameFor` — không tên thật/tiến trình/sổ cái).
 - [x] **Tủ quần áo** (`tu-quan-ao`, phòng ngủ, 40 vỏ, hành động `dress`, hình SVG vẽ tay trong `custom-art.ts`): chạm (ngoài chế độ trang trí) → thú nói "Mình thay đồ nhé!" → sau `DRESS_MS` sang `/shop` với `state.back`; nút quay lại của tiệm về đúng phòng.
+- [x] **Ngủ trên giường:** `SleepScreen` có giường (`ownedCount(ledger, "giuong") > 0`) thì vẽ thú nằm trên giường + câu `sleep.inBed` (spec 3.8).
 - [x] **Thời gian ở khu nhà:**
   - `PlaytimeTracker` (`App.tsx`) gọi `addPlaytime(s, "home")` khi hash bắt đầu bằng `#/home`. Thời gian này cộng vào tổng ngày và cộng thêm vào dòng riêng `"<ngày>:home"` (`homeTimeKey`, cùng bảng playtime, không đổi schema).
   - `getReport().homeWeek` trả tổng 7 ngày. Góc phụ huynh hiện "x phút học, y phút trang trí".

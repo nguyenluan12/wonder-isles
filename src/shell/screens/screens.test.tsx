@@ -389,6 +389,17 @@ describe("home", () => {
     expect(await screen.findByText("Hôm nay chơi đủ rồi!")).toBeInTheDocument();
   });
 
+  it("lets the companion sleep in the bed the child bought", async () => {
+    await renderApp("#/home", async (s) => {
+      await withChild()(s);
+      await s.getState().saveSettings(s.getState().profile!.id, { dailyLimitMinutes: 1 });
+      await s.getState().addPlaytime(60);
+      const p = s.getState().profile!;
+      s.setState({ profile: withLedger(p, { ...p.ledger, spent: { ...p.ledger.spent, b: { item: "home:giuong", price: 0, at: 1 } } }) });
+    });
+    expect(await screen.findByText(/đang ngủ ngon trên chiếc giường bạn mua/)).toBeInTheDocument();
+  });
+
   it("shows the room's collections and how many items each still needs", async () => {
     await renderApp("#/home/living", async (s) => {
       await withChild()(s);
