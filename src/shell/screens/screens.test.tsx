@@ -389,6 +389,24 @@ describe("home", () => {
     expect(screen.getByLabelText("Ao cá · Mở khi chinh phục Hồ Chìm Nổi")).toBeInTheDocument();
   });
 
+  it("shows the lit lighthouses through the attic telescope", async () => {
+    await renderApp("#/home/study", async (s) => {
+      await withChild()(s);
+      await s.getState().finishHomeIntro();
+      const p = s.getState().profile!;
+      const spent = { h2: { item: "house:2", price: 0, at: 1 }, h3: { item: "house:3", price: 0, at: 1 }, h4: { item: "house:4", price: 0, at: 1 }, k: { item: "home:kinh-thien-van", price: 0, at: 1 } };
+      s.setState({
+        profile: withLedger({ ...p, home: { ...p.home, rooms: { study: { placed: { f1: "kinh-thien-van" }, at: 1 } } } }, { ...p.ledger, spent: { ...p.ledger.spent, ...spent } }),
+      });
+    });
+    fireEvent.click(await screen.findByRole("button", { name: "Kính thiên văn" }));
+    const dialog = await screen.findByRole("dialog", { name: "Ngắm các hải đăng" });
+    expect(dialog).toHaveTextContent("Chưa có hải đăng nào sáng");
+    expect(within(dialog).getByLabelText("Rừng Cộng Trừ: còn sương mù")).toBeInTheDocument();
+    fireEvent.click(within(dialog).getByRole("button", { name: "Đóng" }));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
   it("rests when today's play time is used up", async () => {
     await renderApp("#/home", async (s) => {
       await withChild()(s);

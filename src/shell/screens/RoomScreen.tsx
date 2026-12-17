@@ -33,6 +33,7 @@ import { Asset } from "../components/Asset";
 import { accessoryOf } from "../components/Companion";
 import { CompanionArt, type Mood } from "../components/CompanionArt";
 import { RoomScene } from "../components/home/RoomScene";
+import { Stargaze } from "../components/home/Stargaze";
 import { Counter, TopBar } from "../components/TopBar";
 import { companionOf, useActive, useAutoSpeak } from "../hooks";
 
@@ -75,6 +76,7 @@ function Room({ room }: { room: RoomDef }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const dressTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const [stargaze, setStargaze] = useState(false);
   useEffect(() => () => clearTimeout(dressTimer.current), []);
   const { profile, progress } = useActive();
   const place = useGame((s) => s.placeHomeItem);
@@ -226,6 +228,7 @@ function Room({ room }: { room: RoomDef }) {
               ? undefined
               : (spot, id) => {
                   goTo(spot, id);
+                  if (id === "kinh-thien-van") setStargaze(true);
                   // Tủ quần áo: thú đi tới tủ rồi sang tiệm phụ kiện; nút quay lại đưa về đúng phòng này.
                   if (homeItem(id)?.action === "dress") {
                     clearTimeout(dressTimer.current);
@@ -296,6 +299,7 @@ function Room({ room }: { room: RoomDef }) {
       </div>
 
       {!editing && <CollectionCard roomId={room.id} layout={layout} />}
+      {stargaze && <Stargaze onClose={() => setStargaze(false)} />}
 
       {editing && (
         <section className="deco-panel">

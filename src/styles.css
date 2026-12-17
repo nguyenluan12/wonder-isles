@@ -806,3 +806,12 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
     radial-gradient(ellipse 46% 30% at 50% 78%, #38bdf8 0 94%, #0ea5e9 95% 100%, transparent 100%),
     radial-gradient(circle at 80% 15%, #fde047 0 5%, #fde04755 5.5% 8%, transparent 8.5%),
     linear-gradient(#a5f3fc 0 40%, #86efac 40% 41%, #4ade80 41% 100%); }
+/* Kính thiên văn: ngắm hải đăng */
+.stargaze-card { background: linear-gradient(#1e1b4b, #312e81); color: #e0e7ff; border-radius: 28px; padding: 20px; max-width: 520px; width: 100%; max-height: 92vh; overflow-y: auto; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; box-shadow: 0 10px 0 #0004; }
+.stargaze-card h2 { margin: 0; display: flex; align-items: center; gap: 8px; }
+.stargaze-islands { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; gap: 8px; }
+.stargaze-islands li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; border-radius: 16px; background: #ffffff14; border-left: 6px solid var(--island); }
+.sg-name { font-weight: 800; text-align: left; }
+.sg-lights { display: flex; gap: 6px; }
+.sg-light { opacity: 0.35; }
+.sg-light.on { opacity: 1; filter: drop-shadow(0 0 6px #fde047); }

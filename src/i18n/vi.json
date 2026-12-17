@@ -6,7 +6,8 @@
     "continue": "Tiếp tục",
     "exit": "Thoát",
     "shells": "Vỏ sò",
-    "stars": "Sao"
+    "stars": "Sao",
+    "close": "Đóng"
   },
   "app": {
     "title": "Quần Đảo Tri Thức",
@@ -291,7 +292,12 @@
     "lockedRegion": "Mở khi chinh phục {{region}}",
     "restTitle": "Khu nhà nghỉ ngơi rồi!",
     "restText": "Hôm nay mình trang trí đủ rồi. Ra đảo học thêm cùng mình nhé, mai lại về nhà chơi!",
-    "restGo": "Ra các đảo"
+    "restGo": "Ra các đảo",
+    "stargazeTitle": "Ngắm các hải đăng",
+    "stargazeLit": "Bạn đã thắp sáng {{count}} ngọn hải đăng! Nhìn kìa, chúng sáng lấp lánh!",
+    "stargazeNone": "Chưa có hải đăng nào sáng. Vượt qua Hộ Vệ đầu tiên để thắp ngọn đầu tiên nhé!",
+    "stargazeOn": "đã sáng",
+    "stargazeOff": "còn sương mù"
   },
   "island": {
     "unlockHint": "Hạ Hộ Vệ của vùng trước để mở vùng tiếp theo nhé!",

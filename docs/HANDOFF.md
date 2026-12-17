@@ -50,6 +50,7 @@ Spec + mục 10 "Trạng thái triển khai": `docs/superpowers/specs/2026-12-18
 - [x] **Giới hạn khu nhà** (`ProfileSettings.homeLimitMinutes`, góc phụ huynh: không giới hạn/10/15/20/30 phút):
   - Store có `homeToday`, nạp ở `selectProfile` từ dòng `homeTimeKey`. `isHomeResting(state)` cho biết đã hết giờ ở nhà.
   - `HomeScreen`/`RoomScreen` chụp trạng thái lúc vào màn: hết giờ ngày thì hiện `SleepScreen`, hết giờ nhà thì hiện `HomeRest` (mời ra đảo học). Các đảo học vẫn mở.
+- [x] **Kính thiên văn** (phòng học/gác mái): chạm (ngoài chế độ trang trí) → `components/home/Stargaze.tsx` liệt kê từng đảo và hải đăng đã sáng / còn sương (thay "Đài quan sát" của spec 3.3).
 - [x] **Ngủ trên giường:** `SleepScreen` có giường (`ownedCount(ledger, "giuong") > 0`) thì vẽ thú nằm trên giường + câu `sleep.inBed` (spec 3.8).
 - [x] **Thời gian ở khu nhà:**
   - `PlaytimeTracker` (`App.tsx`) gọi `addPlaytime(s, "home")` khi hash bắt đầu bằng `#/home`. Thời gian này cộng vào tổng ngày và cộng thêm vào dòng riêng `"<ngày>:home"` (`homeTimeKey`, cùng bảng playtime, không đổi schema).
