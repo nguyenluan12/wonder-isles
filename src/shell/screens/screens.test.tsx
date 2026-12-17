@@ -103,6 +103,18 @@ describe("region screen", () => {
     expect(screen.getByRole("button", { name: /Luyện tập 1 — Chưa mở/ })).toBeDisabled();
     expect(screen.getByRole("button", { name: /Hộ Vệ Rừng — Chưa mở/ })).toBeDisabled();
   });
+
+  it("shows a unit banner with progress and a Bắt đầu tag over the current stop", async () => {
+    await renderApp("#/region/rung-cong-tru", async (store) => {
+      await withChild()(store);
+      await store.getState().completeLesson("rung-cong-tru.lesson");
+    });
+    const banner = await screen.findByRole("region", { name: "Rừng Cộng Trừ" });
+    expect(banner).toHaveTextContent("Đảo Số Học");
+    expect(banner).toHaveTextContent("1/5 chặng");
+    expect(screen.getByText("Bắt đầu")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Luyện tập 1" })).toHaveClass("node-current");
+  });
 });
 
 describe("islands with several regions", () => {

@@ -50,7 +50,9 @@
     "patrolText": "Đi tuần tra để xua sương nhé.",
     "patrol": "Đi tuần tra",
     "lit": "Hải Đăng của vùng đã sáng!",
-    "locked": "Chưa mở"
+    "locked": "Chưa mở",
+    "progress": "{{done}}/{{total}} chặng",
+    "start": "Bắt đầu"
   },
   "play": {
     "noItems": "Ồ, chỗ này chưa có câu hỏi. Mình quay lại sau nhé!",

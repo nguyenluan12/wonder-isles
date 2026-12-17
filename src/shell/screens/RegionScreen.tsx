@@ -8,9 +8,13 @@ import { TopBar } from "../components/TopBar";
 import { companionOf, findRegion, regionStatus, regionsForTier, useActive } from "../hooks";
 
 const NODE_ICON = { lesson: "ui-lesson", practice: "ui-practice" } as const;
-const STEP_PX = 150;
-/** Vị trí nút trên lối đi: zíc zắc trái–phải (x theo %, y theo px). */
-const nodePoint = (i: number): [number, number] => [i % 2 === 0 ? 30 : 70, 70 + i * STEP_PX];
+const STEP_PX = 175;
+/** Lối đi uốn lượn kiểu Duolingo: nút lắc sang hai bên theo nhịp hình sin (x theo %, y theo px). */
+const SWING = [50, 67, 76, 67, 50, 33, 24, 33];
+const nodePoint = (i: number): [number, number] => [SWING[i % SWING.length], 110 + i * STEP_PX];
+/** Cảnh vật hai bên đường (trang trí, ẩn với trình đọc màn hình). */
+const DECOS = ["deco-tree", "deco-flower", "deco-bush", "deco-mushroom", "deco-rock", "deco-butterfly"];
+const sideOf = (x: number, i: number) => (x > 50 ? 12 : x < 50 ? 88 : i % 2 ? 14 : 86);
 
 export function RegionScreen() {
   const { t } = useTranslation();
@@ -25,10 +29,28 @@ export function RegionScreen() {
   const back = islandRegions.length > 1 ? `/island/${subject.island.id}` : "/map";
   const status = regionStatus(region, progress);
   const nextNodeId = region.nodes.find((n) => !progress.nodes[n.id]?.completed)?.id;
+  const doneCount = region.nodes.filter((n) => progress.nodes[n.id]?.completed).length;
+  const height = region.nodes.length * STEP_PX + 80;
 
   return (
     <main className="screen region-screen" style={{ ["--island" as string]: subject.island.color }}>
-      <TopBar back={back} title={region.name} />
+      <TopBar back={back} />
+
+      <section className="unit-banner" aria-label={region.name}>
+        <div className="unit-text">
+          <span className="unit-island">{subject.island.name}</span>
+          <h1>{region.name}</h1>
+          <span className="unit-progress">
+            <span className="unit-meter" aria-hidden>
+              <span style={{ width: `${(doneCount / region.nodes.length) * 100}%` }} />
+            </span>
+            {t("region.progress", { done: doneCount, total: region.nodes.length })}
+          </span>
+        </div>
+        <span className="unit-guardian">
+          <Asset k={`guardian-${region.id}`} size="xxl" decorative />
+        </span>
+      </section>
 
       {status.foggy && (
         <div className="fog-banner">
@@ -44,8 +66,8 @@ export function RegionScreen() {
       )}
       {status.conquered && !status.foggy && <p className="lit-banner"><Asset k="lighthouse" size="md" decorative /> {t("region.lit")}</p>}
 
-      <div className="trail" style={{ height: region.nodes.length * STEP_PX + 40 }}>
-        <svg className="trail-path" viewBox={`0 0 100 ${region.nodes.length * STEP_PX + 40}`} preserveAspectRatio="none" aria-hidden>
+      <div className="trail" style={{ height }}>
+        <svg className="trail-path" viewBox={`0 0 100 ${height}`} preserveAspectRatio="none" aria-hidden>
           {region.nodes.slice(1).map((node, i) => {
             const [x1, y1] = nodePoint(i);
             const [x2, y2] = nodePoint(i + 1);
@@ -63,6 +85,17 @@ export function RegionScreen() {
             );
           })}
         </svg>
+        <div className="trail-decos" aria-hidden>
+          {region.nodes.map((node, i) => {
+            const [x, y] = nodePoint(i);
+            if (node.id === nextNodeId) return null; // chỗ đó dành cho thú đồng hành
+            return (
+              <span key={node.id} className="trail-deco" style={{ left: `${sideOf(x, i)}%`, top: y + 10, animationDelay: `${i * 0.4}s` }}>
+                <Asset k={DECOS[i % DECOS.length]} size="lg" decorative />
+              </span>
+            );
+          })}
+        </div>
         <ol className="node-path">
           {region.nodes.map((node, i) => {
             const unlocked = isNodeUnlocked(region, node.id, progress.nodes);
@@ -78,9 +111,14 @@ export function RegionScreen() {
                 transition={{ type: "spring", stiffness: 220, damping: 15, delay: 0.1 + 0.12 * i }}
               >
                 {current && (
-                  <span className="trail-companion">
-                    <Companion {...companionOf(profile, progress)} size="sm" />
-                  </span>
+                  <>
+                    <span className="node-start" aria-hidden>
+                      {t("region.start")}
+                    </span>
+                    <span className={`trail-companion ${x >= 50 ? "left" : "right"}`}>
+                      <Companion {...companionOf(profile, progress)} size="md" mood="wave" />
+                    </span>
+                  </>
                 )}
                 <button
                   type="button"
@@ -89,14 +127,16 @@ export function RegionScreen() {
                   aria-label={unlocked ? node.title : `${node.title} — ${t("region.locked")}`}
                   onClick={() => navigate(`/play/${region.id}/${node.id}`)}
                 >
-                  <span className="node-icon">
-                    {!unlocked ? (
-                      <Asset k="lock" size="lg" decorative />
-                    ) : node.kind === "challenge" ? (
-                      <Asset k={`guardian-${region.id}`} size="lg" />
-                    ) : (
-                      <Asset k={NODE_ICON[node.kind]} size="lg" decorative />
-                    )}
+                  <span className="node-disc">
+                    <span className="node-icon">
+                      {!unlocked ? (
+                        <Asset k="lock" size="lg" decorative />
+                      ) : node.kind === "challenge" ? (
+                        <Asset k={`guardian-${region.id}`} size="lg" />
+                      ) : (
+                        <Asset k={NODE_ICON[node.kind]} size="lg" decorative />
+                      )}
+                    </span>
                   </span>
                   <span className="node-title">{node.title}</span>
                   {node.kind !== "lesson" && (
