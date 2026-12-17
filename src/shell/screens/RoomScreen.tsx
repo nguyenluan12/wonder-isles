@@ -9,6 +9,9 @@ import {
   houseLevel,
   inventory,
   isForSale,
+  ownsPaint,
+  paintDef,
+  PAINTS,
   roomDef,
   visibleLayout,
   type CompanionAction,
@@ -25,8 +28,7 @@ import { RoomScene } from "../components/home/RoomScene";
 import { Counter, TopBar } from "../components/TopBar";
 import { companionOf, useActive, useAutoSpeak } from "../hooks";
 
-type Pick =
-  { from: "store" | "shop"; id: string } | { from: "placed"; spot: string };
+type Pick = { from: "store" | "shop"; id: string } | { from: "placed"; spot: string };
 type Pet = {
   x: number;
   y: number;
@@ -49,8 +51,7 @@ export function RoomScreen() {
   const { roomId = "" } = useParams();
   const { profile } = useActive();
   const room = roomDef(roomId);
-  if (!room || room.level > houseLevel(profile.ledger))
-    return <Navigate to="/home" replace />;
+  if (!room || room.level > houseLevel(profile.ledger)) return <Navigate to="/home" replace />;
   return <Room room={room} />;
 }
 
@@ -62,6 +63,14 @@ function Room({ room }: { room: RoomDef }) {
   const store = useGame((s) => s.storeHomeItem);
   const setGoal = useGame((s) => s.setHomeGoal);
   const rewardCheckout = useGame((s) => s.rewardCheckout);
+  const paint = useGame((s) => s.paintHomeRoom);
+  const roomLayout = profile.home.rooms[room.id];
+  const buyPaint = async (id: string) => {
+    if (!(await paint(room.id, id, true))) {
+      playSfx("coin");
+      setPaintTrial(null);
+    }
+  };
   const [quiz, setQuiz] = useState<CheckoutQuestion | null>(null);
   const [note, setNote] = useState<string | null>(null);
   useEffect(() => {
@@ -71,27 +80,19 @@ function Room({ room }: { room: RoomDef }) {
   }, [note]);
 
   const [editing, setEditing] = useState(false);
-  const [tab, setTab] = useState<"store" | "shop">("store");
+  const [tab, setTab] = useState<"store" | "shop" | "paint">("store");
+  const [paintTrial, setPaintTrial] = useState<string | null>(null);
   const [pick, setPick] = useState<Pick | null>(null);
   const [trial, setTrial] = useState<{ spot: string; id: string } | null>(null);
   const [goalSaved, setGoalSaved] = useState(false);
 
   const layout = visibleLayout(profile.home, profile.ledger, room.id);
-  const stock = inventory(profile.ledger, profile.home).filter((i) =>
-    i.item.rooms.includes(room.id),
-  );
-  const shop = HOME_ITEMS.filter(
-    (i) => isForSale(i) && i.rooms.includes(room.id),
-  ).sort((a, b) => a.price - b.price);
+  const stock = inventory(profile.ledger, profile.home).filter((i) => i.item.rooms.includes(room.id));
+  const shop = HOME_ITEMS.filter((i) => isForSale(i) && i.rooms.includes(room.id)).sort((a, b) => a.price - b.price);
   const { pet, goTo } = usePet(room, layout, !editing);
   const companion = companionOf(profile, progress);
 
-  const pickedItem =
-    pick && pick.from !== "placed"
-      ? homeItem(pick.id)
-      : pick
-        ? homeItem(layout[pick.spot] ?? "")
-        : undefined;
+  const pickedItem = pick && pick.from !== "placed" ? homeItem(pick.id) : pick ? homeItem(layout[pick.spot] ?? "") : undefined;
   const spotValid = (spot: Spot) => {
     if (!pick) return false;
     if (pick.from === "placed") {
@@ -106,6 +107,7 @@ function Room({ room }: { room: RoomDef }) {
     setPick(null);
     setTrial(null);
     setQuiz(null);
+    setPaintTrial(null);
   };
 
   const onSpot = async (spot: Spot) => {
@@ -128,11 +130,7 @@ function Room({ room }: { room: RoomDef }) {
     }
     if (here) {
       setTrial(null);
-      setPick(
-        pick?.from === "placed" && pick.spot === spot.id
-          ? null
-          : { from: "placed", spot: spot.id },
-      );
+      setPick(pick?.from === "placed" && pick.spot === spot.id ? null : { from: "placed", spot: spot.id });
     } else resetPick();
   };
 
@@ -150,12 +148,7 @@ function Room({ room }: { room: RoomDef }) {
 
   const startBuy = () => {
     if (!trialItem) return;
-    const q = checkoutQuestion(
-      profile.tier,
-      profile.shells,
-      trialItem.price,
-      Date.now(),
-    );
+    const q = checkoutQuestion(profile.tier, profile.shells, trialItem.price, Date.now());
     if (q) setQuiz(q);
     else void buy();
   };
@@ -166,8 +159,7 @@ function Room({ room }: { room: RoomDef }) {
       await rewardCheckout();
       playSfx("correct");
       setNote(t("home.mathRight"));
-    } else if (choice !== null)
-      setNote(t("home.mathWrong", { count: quiz.answer }));
+    } else if (choice !== null) setNote(t("home.mathWrong", { count: quiz.answer }));
     setQuiz(null);
     await buy();
   };
@@ -183,28 +175,22 @@ function Room({ room }: { room: RoomDef }) {
           : null;
 
   return (
-    <main
-      className={`screen room-screen room-${room.id} ${editing ? "is-editing" : ""}`}
-    >
+    <main className={`screen room-screen room-${room.id} ${editing ? "is-editing" : ""}`}>
       <TopBar back="/home" title={room.name}>
-        <Counter
-          icon="shell"
-          value={profile.shells}
-          label={t("common.shells")}
-        />
+        <Counter icon="shell" value={profile.shells} label={t("common.shells")} />
       </TopBar>
 
       <div className="room-frame">
         <RoomScene
           room={room}
           layout={layout}
+          wall={paintTrial && paintDef(paintTrial)?.kind === "wall" ? paintTrial : roomLayout?.wall}
+          floor={paintTrial && paintDef(paintTrial)?.kind === "floor" ? paintTrial : roomLayout?.floor}
           onItem={editing ? undefined : (spot, id) => goTo(spot, id)}
           renderSpot={(spot, id) => (
             <>
               {trial?.spot === spot.id && trialItem && (
-                <span
-                  className={`room-item item-trial ${trialItem.big ? "item-big" : ""}`}
-                >
+                <span className={`room-item item-trial ${trialItem.big ? "item-big" : ""}`}>
                   <Asset k={trialItem.asset} size="xl" decorative />
                 </span>
               )}
@@ -213,10 +199,7 @@ function Room({ room }: { room: RoomDef }) {
                   type="button"
                   className="spot-target"
                   data-valid={spotValid(spot) || undefined}
-                  data-picked={
-                    (pick?.from === "placed" && pick.spot === spot.id) ||
-                    undefined
-                  }
+                  data-picked={(pick?.from === "placed" && pick.spot === spot.id) || undefined}
                   aria-label={
                     id
                       ? t("home.spotWith", {
@@ -231,11 +214,7 @@ function Room({ room }: { room: RoomDef }) {
             </>
           )}
         >
-          <div
-            className="room-pet"
-            style={{ left: `${pet.x}%`, top: `${pet.y}%` }}
-            data-flip={pet.flip || undefined}
-          >
+          <div className="room-pet" style={{ left: `${pet.x}%`, top: `${pet.y}%` }} data-flip={pet.flip || undefined}>
             <AnimatePresence>
               {pet.say && (
                 <motion.span
@@ -266,8 +245,7 @@ function Room({ room }: { room: RoomDef }) {
             resetPick();
           }}
         >
-          <Asset k={editing ? "ui-check" : "ui-paint"} size="sm" decorative />{" "}
-          {editing ? t("home.done") : t("home.decorate")}
+          <Asset k={editing ? "ui-check" : "ui-paint"} size="sm" decorative /> {editing ? t("home.done") : t("home.decorate")}
         </button>
       </div>
 
@@ -291,22 +269,11 @@ function Room({ room }: { room: RoomDef }) {
             </button>
           )}
 
-          {quiz && trialItem && (
-            <CheckoutQuiz
-              quiz={quiz}
-              name={trialItem.name}
-              onAnswer={(n) => void answerQuiz(n)}
-            />
-          )}
+          {quiz && trialItem && <CheckoutQuiz quiz={quiz} name={trialItem.name} onAnswer={(n) => void answerQuiz(n)} />}
 
           {trial && trialItem && !quiz && (
             <div className="trial-bar" role="group" aria-label={trialItem.name}>
-              <button
-                type="button"
-                className="btn btn-primary"
-                disabled={missing > 0}
-                onClick={startBuy}
-              >
+              <button type="button" className="btn btn-primary" disabled={missing > 0} onClick={startBuy}>
                 {t("home.buyFor", {
                   name: trialItem.name,
                   price: trialItem.price,
@@ -314,9 +281,7 @@ function Room({ room }: { room: RoomDef }) {
               </button>
               {missing > 0 && (
                 <>
-                  <span className="trial-missing">
-                    {t("home.missing", { count: missing })}
-                  </span>
+                  <span className="trial-missing">{t("home.missing", { count: missing })}</span>
                   <button
                     type="button"
                     className="btn"
@@ -327,8 +292,7 @@ function Room({ room }: { room: RoomDef }) {
                       playSfx("ting");
                     }}
                   >
-                    <Asset k="ui-piggy" size="sm" decorative />{" "}
-                    {goalSaved ? t("home.goalSet") : t("home.saveFor")}
+                    <Asset k="ui-piggy" size="sm" decorative /> {goalSaved ? t("home.goalSet") : t("home.saveFor")}
                   </button>
                 </>
               )}
@@ -339,7 +303,7 @@ function Room({ room }: { room: RoomDef }) {
           )}
 
           <div className="deco-tabs" role="tablist">
-            {(["store", "shop"] as const).map((k) => (
+            {(room.id === "garden" ? (["store", "shop"] as const) : (["store", "shop", "paint"] as const)).map((k) => (
               <button
                 key={k}
                 type="button"
@@ -351,51 +315,83 @@ function Room({ room }: { room: RoomDef }) {
                   resetPick();
                 }}
               >
-                <Asset
-                  k={k === "store" ? "ui-box" : "ui-shop"}
-                  size="sm"
-                  decorative
-                />{" "}
-                {k === "store" ? t("home.tabStore") : t("home.tabShop")}
+                <Asset k={TAB_ICON[k]} size="sm" decorative /> {t(TAB_LABEL[k])}
               </button>
             ))}
           </div>
 
-          <div className="deco-tray" role="tabpanel">
-            {tab === "store" && stock.length === 0 && (
-              <p className="deco-empty">{t("home.storeEmpty")}</p>
-            )}
-            {tab === "store" &&
-              stock.map(({ item, free }) => (
-                <TrayItem
-                  key={item.id}
-                  asset={item.asset}
-                  label={`${item.name}, ${t("home.owned", { count: free })}`}
-                  badge={`×${free}`}
-                  selected={pick?.from === "store" && pick.id === item.id}
-                  onClick={() => {
-                    setTrial(null);
-                    setPick({ from: "store", id: item.id });
-                  }}
-                />
+          {tab === "paint" && paintTrial && (
+            <PaintBar id={paintTrial} shells={profile.shells} onBuy={() => void buyPaint(paintTrial)} onCancel={resetPick} />
+          )}
+
+          {tab === "paint" ? (
+            <div className="deco-tray paint-tray" role="tabpanel">
+              {(["wall", "floor"] as const).map((kind) => (
+                <div key={kind} className="paint-group">
+                  <h3>{t(kind === "wall" ? "home.paintWall" : "home.paintFloor")}</h3>
+                  <div className="paint-row">
+                    {PAINTS.filter((p) => p.kind === kind).map((p) => {
+                      const owned = ownsPaint(profile.ledger, p.id);
+                      const current = (kind === "wall" ? roomLayout?.wall : roomLayout?.floor) ?? (p.price === 0 ? p.id : undefined);
+                      return (
+                        <button
+                          key={p.id}
+                          type="button"
+                          className="swatch"
+                          style={{ background: `linear-gradient(${p.colors[0]}, ${p.colors[1]})` }}
+                          aria-pressed={paintTrial === p.id || (!paintTrial && current === p.id)}
+                          aria-label={owned ? t("home.paintOwned", { name: p.name }) : `${p.name}, ${t("home.price", { price: p.price })}`}
+                          onClick={() => {
+                            playSfx("tap");
+                            if (owned) {
+                              setPaintTrial(null);
+                              void paint(room.id, p.id);
+                            } else setPaintTrial(p.id);
+                          }}
+                        >
+                          {!owned && <span className="swatch-price">🐚 {p.price}</span>}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
               ))}
-            {tab === "shop" &&
-              shop.map((item) => (
-                <TrayItem
-                  key={item.id}
-                  asset={item.asset}
-                  label={`${item.name}, ${t("home.price", { price: item.price })}`}
-                  badge={`🐚 ${item.price}`}
-                  dim={item.price > profile.shells}
-                  goal={profile.home.goal === item.id}
-                  selected={pick?.from === "shop" && pick.id === item.id}
-                  onClick={() => {
-                    setTrial(null);
-                    setPick({ from: "shop", id: item.id });
-                  }}
-                />
-              ))}
-          </div>
+            </div>
+          ) : (
+            <div className="deco-tray" role="tabpanel">
+              {tab === "store" && stock.length === 0 && <p className="deco-empty">{t("home.storeEmpty")}</p>}
+              {tab === "store" &&
+                stock.map(({ item, free }) => (
+                  <TrayItem
+                    key={item.id}
+                    asset={item.asset}
+                    label={`${item.name}, ${t("home.owned", { count: free })}`}
+                    badge={`×${free}`}
+                    selected={pick?.from === "store" && pick.id === item.id}
+                    onClick={() => {
+                      setTrial(null);
+                      setPick({ from: "store", id: item.id });
+                    }}
+                  />
+                ))}
+              {tab === "shop" &&
+                shop.map((item) => (
+                  <TrayItem
+                    key={item.id}
+                    asset={item.asset}
+                    label={`${item.name}, ${t("home.price", { price: item.price })}`}
+                    badge={`🐚 ${item.price}`}
+                    dim={item.price > profile.shells}
+                    goal={profile.home.goal === item.id}
+                    selected={pick?.from === "shop" && pick.id === item.id}
+                    onClick={() => {
+                      setTrial(null);
+                      setPick({ from: "shop", id: item.id });
+                    }}
+                  />
+                ))}
+            </div>
+          )}
         </section>
       )}
     </main>
@@ -435,11 +431,7 @@ function TrayItem(props: {
 }
 
 /** Thú đi lại trong phòng: thỉnh thoảng tự tới dùng một món; chạm món thì tới ngay. */
-function usePet(
-  room: RoomDef,
-  layout: Record<string, string>,
-  wander: boolean,
-) {
+function usePet(room: RoomDef, layout: Record<string, string>, wander: boolean) {
   const { t } = useTranslation();
   const floorY = room.id === "garden" ? 74 : 86;
   const [pet, setPet] = useState<Pet>({
@@ -462,17 +454,13 @@ function usePet(
     const it = homeItem(itemId);
     clear();
     const side = spot.x < 50 ? 1 : -1;
-    const x =
-      spot.kind === "wall" ? spot.x : spot.x + side * (it?.big ? 16 : 11);
+    const x = spot.kind === "wall" ? spot.x : spot.x + side * (it?.big ? 16 : 11);
     const y = spot.kind === "wall" ? floorY : Math.min(96, spot.y + 2);
     setPet((p) => ({ x, y, mood: "idle", say: null, flip: x < p.x }));
     const mood: Mood = arrive ?? (it?.action ? ACTION_MOOD[it.action] : "wave");
     const say = it?.action ? t(`home.act.${it.action}`) : null;
     timers.current.push(
-      setTimeout(
-        () => setPet((p) => ({ ...p, mood, say, flip: side < 0 })),
-        900,
-      ),
+      setTimeout(() => setPet((p) => ({ ...p, mood, say, flip: side < 0 })), 900),
       setTimeout(() => setPet((p) => ({ ...p, say: null })), 3600),
     );
   };
@@ -480,12 +468,9 @@ function usePet(
   useEffect(() => {
     if (!wander) return;
     const tick = () => {
-      const entries = Object.entries(layoutRef.current).filter(
-        ([, id]) => homeItem(id)?.action,
-      );
+      const entries = Object.entries(layoutRef.current).filter(([, id]) => homeItem(id)?.action);
       if (entries.length && Math.random() < 0.75) {
-        const [spotId, id] =
-          entries[Math.floor(Math.random() * entries.length)];
+        const [spotId, id] = entries[Math.floor(Math.random() * entries.length)];
         const spot = room.spots.find((s) => s.id === spotId);
         if (spot) goTo(spot, id);
       } else {
@@ -511,45 +496,45 @@ function usePet(
   return { pet, goTo };
 }
 
-function CheckoutQuiz({
-  quiz,
-  name,
-  onAnswer,
-}: {
-  quiz: CheckoutQuestion;
-  name: string;
-  onAnswer: (n: number | null) => void;
-}) {
+function CheckoutQuiz({ quiz, name, onAnswer }: { quiz: CheckoutQuestion; name: string; onAnswer: (n: number | null) => void }) {
   const { t } = useTranslation();
   const text = t("home.mathAsk", { have: quiz.have, name, price: quiz.price });
   useAutoSpeak(text, "vi-VN", text);
   return (
-    <div
-      className="trial-bar checkout-quiz"
-      role="group"
-      aria-label={t("home.mathTitle")}
-    >
+    <div className="trial-bar checkout-quiz" role="group" aria-label={t("home.mathTitle")}>
       <p className="checkout-text">
         <Asset k="ui-bulb" size="sm" decorative /> {text}
       </p>
       <div className="checkout-choices">
         {quiz.choices.map((n) => (
-          <button
-            key={n}
-            type="button"
-            className="btn choice-num"
-            onClick={() => onAnswer(n)}
-          >
+          <button key={n} type="button" className="btn choice-num" onClick={() => onAnswer(n)}>
             {n}
           </button>
         ))}
       </div>
-      <button
-        type="button"
-        className="btn btn-ghost"
-        onClick={() => onAnswer(null)}
-      >
+      <button type="button" className="btn btn-ghost" onClick={() => onAnswer(null)}>
         {t("home.mathSkip")}
+      </button>
+    </div>
+  );
+}
+
+const TAB_ICON = { store: "ui-box", shop: "ui-shop", paint: "ui-paint" } as const;
+const TAB_LABEL = { store: "home.tabStore", shop: "home.tabShop", paint: "home.tabPaint" } as const;
+
+function PaintBar({ id, shells, onBuy, onCancel }: { id: string; shells: number; onBuy: () => void; onCancel: () => void }) {
+  const { t } = useTranslation();
+  const p = paintDef(id);
+  if (!p) return null;
+  const missing = Math.max(0, p.price - shells);
+  return (
+    <div className="trial-bar" role="group" aria-label={p.name}>
+      <button type="button" className="btn btn-primary" disabled={missing > 0} onClick={onBuy}>
+        {t("home.paintBuy", { name: p.name, price: p.price })}
+      </button>
+      {missing > 0 && <span className="trial-missing">{t("home.missing", { count: missing })}</span>}
+      <button type="button" className="btn" onClick={onCancel}>
+        {t("home.cancel")}
       </button>
     </div>
   );

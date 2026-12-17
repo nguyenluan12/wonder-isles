@@ -101,7 +101,7 @@ export function HomeScreen() {
                   aria-label={`${t("home.enter", { room: room.name })} · ${t("home.items", { count: Object.keys(layout).length })}`}
                   onClick={() => navigate(`/home/${room.id}`)}
                 >
-                  <RoomScene room={room} layout={layout} mini />
+                  <RoomScene room={room} layout={layout} wall={profile.home.rooms[room.id]?.wall} floor={profile.home.rooms[room.id]?.floor} mini />
                   <span className="dh-label">{room.name}</span>
                 </button>
               ) : (

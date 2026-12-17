@@ -77,6 +77,12 @@ for (const [w, h, tag] of [[1000, 760, "wide"], [390, 800, "phone"]]) {
   await page.goto(URL + "#/home/garden");
   await page.waitForTimeout(1200);
   await page.screenshot({ path: `${D}/h-garden-${tag}.png` });
+  await page.goto(URL + "#/home/bedroom");
+  await page.getByRole("button", { name: /Trang trí/ }).click();
+  await page.getByRole("tab", { name: /Sơn/ }).click();
+  await page.getByRole("button", { name: "Tường tím, 8 vỏ sò" }).click();
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: `${D}/h-paint-${tag}.png`, fullPage: true });
   await page.close();
 }
 console.log("errors:", errors.join("\n") || "none");

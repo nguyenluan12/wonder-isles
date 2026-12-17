@@ -234,7 +234,13 @@
     "mathAsk": "Tính giúp mình nhé! Mình có {{have}} vỏ, {{name}} giá {{price}} vỏ. Mua xong còn bao nhiêu vỏ?",
     "mathRight": "Đúng rồi! Thưởng bạn 1 vỏ sò vì tính giỏi!",
     "mathWrong": "Mua xong còn {{count}} vỏ nhé!",
-    "mathSkip": "Bỏ qua, mua luôn"
+    "mathSkip": "Bỏ qua, mua luôn",
+    "tabPaint": "Sơn",
+    "paintWall": "Màu tường",
+    "paintFloor": "Sàn nhà",
+    "paintOwned": "{{name}} (đã có)",
+    "paintBuy": "Mua {{name}} · 🐚 {{price}}",
+    "paintHint": "Đang thử {{name}}. Thích thì mua nhé!"
   },
   "island": {
     "unlockHint": "Hạ Hộ Vệ của vùng trước để mở vùng tiếp theo nhé!"

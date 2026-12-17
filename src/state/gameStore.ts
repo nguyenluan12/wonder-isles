@@ -10,6 +10,9 @@ import {
   isForSale,
   houseLevel,
   moveItem,
+  ownsPaint,
+  paintDef,
+  paintRoom,
   placeItem,
   storeItem,
   unlockedRooms,
@@ -90,6 +93,8 @@ export type GameState = {
   /** Nâng cấp nhà nếu đủ điều kiện học + vỏ. */
   upgradeHouse(): Promise<boolean>;
   setHomeGoal(itemId: string | null): Promise<void>;
+  /** Sơn tường/lát sàn một phòng (mua mẫu nếu `buy` và chưa có). */
+  paintHomeRoom(room: RoomId, paintId: string, buy?: boolean): Promise<HomeBuyError | null>;
   /** Trả lời đúng "Tính giúp thú" khi mua: +1 vỏ. */
   rewardCheckout(): Promise<void>;
   /** Hái một quả trên Cây Tri Thức (+2 vỏ, mỗi lượt học một quả). */
@@ -320,6 +325,24 @@ export function createGameStore(repo: ProgressRepo, opts: Options): GameStore {
       async setHomeGoal(itemId) {
         const { profile, progress } = active();
         await commit({ ...profile, home: { ...profile.home, goal: itemId } }, progress);
+      },
+
+      async paintHomeRoom(room, paintId, buy = false) {
+        const { profile, progress } = active();
+        const level = houseLevel(profile.ledger);
+        let ledger = profile.ledger;
+        const p = paintDef(paintId);
+        if (!p) return "unknown";
+        if (!ownsPaint(ledger, paintId)) {
+          if (!buy) return "unknown";
+          const paid = spend(ledger, `buy:${newId()}`, `paint:${paintId}`, p.price, now());
+          if (!paid.ok) return paid.error;
+          ledger = paid.ledger;
+        }
+        const home = paintRoom(profile.home, ledger, level, room, paintId, now());
+        if (!home) return "unknown";
+        await commit(withLedger({ ...profile, home }, ledger), progress);
+        return null;
       },
 
       async rewardCheckout() {

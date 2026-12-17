@@ -299,6 +299,24 @@ describe("home", () => {
     expect(screen.getByRole("status")).toHaveTextContent("Thưởng bạn 1 vỏ sò");
   });
 
+  it("previews and buys a wall colour, then reuses it for free", async () => {
+    const store = await renderApp("#/home/living", async (s) => {
+      await withChild()(s);
+      await s.getState().finishHomeIntro();
+      await s.getState().completeLesson("rung-cong-tru.lesson");
+      await s.getState().completeLesson("cho-cang.lesson");
+    });
+    fireEvent.click(await screen.findByRole("button", { name: /Trang trí/ }));
+    fireEvent.click(screen.getByRole("tab", { name: /Sơn/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Tường hồng, 6 vỏ sò" }));
+    fireEvent.click(screen.getByRole("button", { name: "Mua Tường hồng · 🐚 6" }));
+    await waitFor(() => expect(store.getState().profile?.home.rooms.living?.wall).toBe("tuong-hong"));
+    expect(store.getState().profile?.shells).toBe(4);
+    fireEvent.click(screen.getByRole("button", { name: "Tường kem (đã có)" }));
+    await waitFor(() => expect(store.getState().profile?.home.rooms.living?.wall).toBe("tuong-kem"));
+    expect(screen.getByRole("button", { name: "Tường hồng (đã có)" })).toBeInTheDocument();
+  });
+
   it("shows the savings goal on the map", async () => {
     await renderApp("#/map", async (s) => {
       await withChild()(s);

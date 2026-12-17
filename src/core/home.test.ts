@@ -1,6 +1,8 @@
 import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import {
+  ownsPaint,
+  paintRoom,
   claimAwards,
   EMPTY_HOME,
   isForSale,
@@ -154,3 +156,19 @@ describe("achievement items", () => {
 });
 
 const ownedAward = (l: Ledger) => inventory(l, EMPTY_HOME).filter((i) => i.item.award).length;
+
+describe("paint", () => {
+  it("paints a room with an owned or free colour and keeps the furniture", () => {
+    const ledger = owning("sofa");
+    let h = placeItem(EMPTY_HOME, ledger, 1, "living", "f1", "sofa", 1)!;
+    expect(paintRoom(h, ledger, 1, "living", "tuong-hong", 2)).toBeNull();
+    const paid: Ledger = { ...ledger, spent: { ...ledger.spent, p: { item: "paint:tuong-hong", price: 6, at: 2 } } };
+    expect(ownsPaint(paid, "tuong-hong")).toBe(true);
+    h = paintRoom(h, paid, 1, "living", "tuong-hong", 3)!;
+    h = paintRoom(h, paid, 1, "living", "san-go", 4)!;
+    expect(h.rooms.living).toEqual({ placed: { f1: "sofa" }, at: 4, wall: "tuong-hong", floor: "san-go" });
+    expect(paintRoom(h, paid, 1, "garden", "san-go", 5)).toBeNull();
+    h = moveItem(h, "living", "f1", "f2", 6)!;
+    expect(h.rooms.living?.wall).toBe("tuong-hong");
+  });
+});

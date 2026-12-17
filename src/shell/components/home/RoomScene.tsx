@@ -1,10 +1,14 @@
 import type { ReactNode } from "react";
-import { homeItem, type RoomDef, type Spot } from "../../../core/home";
+import type { CSSProperties } from "react";
+import { homeItem, paintDef, type RoomDef, type Spot } from "../../../core/home";
 import { Asset } from "../Asset";
 
 type Props = {
   room: RoomDef;
   layout: Record<string, string>;
+  /** Mẫu sơn tường / lát sàn (id trong PAINTS). */
+  wall?: string;
+  floor?: string;
   /** Thu nhỏ (thẻ phòng trong nhà búp bê): không tương tác. */
   mini?: boolean;
   /** Vẽ thêm nội dung cho từng điểm đặt (nút trang trí, món thử). */
@@ -15,9 +19,15 @@ type Props = {
 };
 
 /** Một khung cảnh phòng/vườn; vị trí món theo % nên co giãn theo khung (container query). */
-export function RoomScene({ room, layout, mini = false, renderSpot, onItem, children }: Props) {
+export function RoomScene({ room, layout, wall, floor, mini = false, renderSpot, onItem, children }: Props) {
+  const w = paintDef(wall);
+  const f = paintDef(floor);
+  const style = {
+    ...(w ? { "--wallc": w.colors[0], "--walld": w.colors[1] } : {}),
+    ...(f ? { "--floor": f.colors[0], "--floord": f.colors[1] } : {}),
+  } as CSSProperties;
   return (
-    <div className={`room-scene scene-${room.id} ${mini ? "room-mini" : ""}`} data-room={room.id}>
+    <div className={`room-scene scene-${room.id} ${mini ? "room-mini" : ""}`} data-room={room.id} data-floor={f?.id} style={style}>
       <div className="scene-back" aria-hidden />
       {room.spots.map((spot) => {
         const id = layout[spot.id];

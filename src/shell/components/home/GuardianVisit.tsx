@@ -18,12 +18,7 @@ import { SpeakButton } from "../SpeakButton";
 type Outcome = "paid" | "correct" | "wrong" | null;
 
 /** Một câu đố ôn bài từ vùng của Hộ Vệ (null nếu vùng không có câu cho dải tuổi). */
-function quizFor(
-  regionId: string,
-  tier: Tier,
-  seed: number,
-  exclude: ReadonlySet<string>,
-): Item | null {
+function quizFor(regionId: string, tier: Tier, seed: number, exclude: ReadonlySet<string>): Item | null {
   const found = findRegion(regionId);
   if (!found) return null;
   const skills = skillsForTier(found.subject, found.region, tier);
@@ -37,13 +32,7 @@ function quizFor(
 }
 
 /** Hộ Vệ đã chinh phục ghé chơi: chạm để nghe câu đố, đúng được +1 vỏ (tối đa 3/ngày). */
-export function GuardianVisit({
-  regionId,
-  tier,
-}: {
-  regionId: string;
-  tier: Tier;
-}) {
+export function GuardianVisit({ regionId, tier }: { regionId: string; tier: Tier }) {
   const { t } = useTranslation();
   const reward = useGame((s) => s.rewardGuardianVisit);
   const [open, setOpen] = useState(false);
@@ -53,10 +42,7 @@ export function GuardianVisit({
   const asset = `guardian-${regionId}`;
   const name = assetDef(asset).label;
   const seed = useMemo(() => Math.floor(Math.random() * 2 ** 31), []);
-  const item = useMemo(
-    () => (open ? quizFor(regionId, tier, seed + round, seen) : null),
-    [open, round, regionId, tier, seed, seen],
-  );
+  const item = useMemo(() => (open ? quizFor(regionId, tier, seed + round, seen) : null), [open, round, regionId, tier, seed, seen]);
   if (!findRegion(regionId)) return null;
 
   const plugin = item ? getPlugin(item.minigame) : undefined;
@@ -90,11 +76,7 @@ export function GuardianVisit({
         <span className="visitor-say" aria-hidden>
           {t("home.visitorSay")}
         </span>
-        <motion.span
-          className="visitor-body"
-          animate={{ y: [0, -6, 0] }}
-          transition={{ duration: 1.6, repeat: Infinity }}
-        >
+        <motion.span className="visitor-body" animate={{ y: [0, -6, 0] }} transition={{ duration: 1.6, repeat: Infinity }}>
           <Asset k={asset} size="xl" decorative />
         </motion.span>
       </motion.button>
@@ -116,11 +98,7 @@ export function GuardianVisit({
                   <div className="bubble">
                     {outcome === null && item && (
                       <>
-                        {item.prompt}{" "}
-                        <SpeakButton
-                          text={item.prompt}
-                          lang={item.promptLang}
-                        />
+                        {item.prompt} <SpeakButton text={item.prompt} lang={item.promptLang} />
                       </>
                     )}
                     {outcome === null && !item && t("home.visitNoQuiz")}
@@ -131,21 +109,12 @@ export function GuardianVisit({
                 </div>
                 {outcome === null && item && plugin && (
                   <PluginBoundary key={`${round}-${item.id}`} onError={next}>
-                    <plugin.Component
-                      item={item}
-                      tier={tier}
-                      hintLevel={0}
-                      onAnswer={(r) => void onAnswer(r)}
-                    />
+                    <plugin.Component item={item} tier={tier} hintLevel={0} onAnswer={(r) => void onAnswer(r)} />
                   </PluginBoundary>
                 )}
                 <div className="visit-actions">
                   {outcome !== null && (
-                    <button
-                      type="button"
-                      className="btn btn-primary"
-                      onClick={next}
-                    >
+                    <button type="button" className="btn btn-primary" onClick={next}>
                       {t("home.visitMore")}
                     </button>
                   )}
@@ -160,13 +129,7 @@ export function GuardianVisit({
                     {t("home.visitBye")}
                   </button>
                 </div>
-                {outcome === null && item && (
-                  <VisitSpeak
-                    text={item.prompt}
-                    lang={item.promptLang}
-                    id={item.id}
-                  />
-                )}
+                {outcome === null && item && <VisitSpeak text={item.prompt} lang={item.promptLang} id={item.id} />}
               </div>
             </motion.div>
           )}
@@ -177,15 +140,7 @@ export function GuardianVisit({
   );
 }
 
-function VisitSpeak({
-  text,
-  lang,
-  id,
-}: {
-  text: string;
-  lang: Item["promptLang"];
-  id: string;
-}) {
+function VisitSpeak({ text, lang, id }: { text: string; lang: Item["promptLang"]; id: string }) {
   useAutoSpeak(text, lang ?? "vi-VN", id);
   return null;
 }

@@ -33,7 +33,41 @@ export type HomeItem = {
   award?: string;
 };
 
-export type RoomLayout = { placed: Record<string, string>; at: number };
+export type RoomLayout = { placed: Record<string, string>; at: number; wall?: string; floor?: string };
+
+/** Sơn tường / lát sàn: mua một lần, dùng cho mọi phòng trong nhà (không áp cho Vườn). */
+export type Paint = { id: string; kind: "wall" | "floor"; name: string; price: number; colors: readonly [string, string] };
+
+export const PAINTS: readonly Paint[] = [
+  { id: "tuong-kem", kind: "wall", name: "Tường kem", price: 0, colors: ["#fef3c7", "#fde68a"] },
+  { id: "tuong-hong", kind: "wall", name: "Tường hồng", price: 6, colors: ["#fce7f3", "#f9a8d4"] },
+  { id: "tuong-bien", kind: "wall", name: "Tường xanh biển", price: 6, colors: ["#e0f2fe", "#7dd3fc"] },
+  { id: "tuong-la", kind: "wall", name: "Tường xanh lá", price: 6, colors: ["#dcfce7", "#86efac"] },
+  { id: "tuong-tim", kind: "wall", name: "Tường tím", price: 8, colors: ["#f3e8ff", "#c4b5fd"] },
+  { id: "tuong-vang", kind: "wall", name: "Tường nắng vàng", price: 8, colors: ["#fef9c3", "#fcd34d"] },
+  { id: "san-go", kind: "floor", name: "Sàn gỗ", price: 0, colors: ["#c98d57", "#a3693a"] },
+  { id: "san-go-sang", kind: "floor", name: "Sàn gỗ sáng", price: 6, colors: ["#e8c39e", "#d1a374"] },
+  { id: "san-xanh", kind: "floor", name: "Thảm xanh", price: 8, colors: ["#93c5fd", "#60a5fa"] },
+  { id: "san-co", kind: "floor", name: "Thảm cỏ", price: 8, colors: ["#86efac", "#4ade80"] },
+  { id: "san-hong", kind: "floor", name: "Thảm hồng", price: 8, colors: ["#fbcfe8", "#f472b6"] },
+  { id: "san-da", kind: "floor", name: "Sàn đá", price: 10, colors: ["#e2e8f0", "#94a3b8"] },
+];
+
+export const paintDef = (id: string | undefined): Paint | undefined => PAINTS.find((p) => p.id === id);
+
+export function ownsPaint(ledger: Ledger, id: string): boolean {
+  const p = paintDef(id);
+  return !!p && (p.price === 0 || countOwned(ledger, `paint:${id}`) > 0);
+}
+
+/** Sơn/lát một phòng (trong nhà) bằng mẫu đã sở hữu. */
+export function paintRoom(home: HomeState, ledger: Ledger, level: number, room: RoomId, paintId: string, at: number): HomeState | null {
+  const def = roomDef(room);
+  const p = paintDef(paintId);
+  if (!def || !p || room === "garden" || def.level > level || !ownsPaint(ledger, paintId)) return null;
+  const current = home.rooms[room] ?? { placed: {}, at };
+  return { ...home, rooms: { ...home.rooms, [room]: { ...current, [p.kind]: paintId, at } } };
+}
 export type HomeState = {
   rooms: Partial<Record<RoomId, RoomLayout>>;
   /** Món bé đang để dành mua (hiện thanh để dành trên bản đồ). */
@@ -259,7 +293,7 @@ export function fits(item: HomeItem, room: RoomId, spot: Spot): boolean {
 }
 
 function withRoom(home: HomeState, room: RoomId, placed: Record<string, string>, at: number): HomeState {
-  return { ...home, rooms: { ...home.rooms, [room]: { placed, at } } };
+  return { ...home, rooms: { ...home.rooms, [room]: { ...home.rooms[room], placed, at } } };
 }
 
 /** Đặt một món từ kho vào điểm đặt; món cũ ở điểm đó (nếu có) trở về kho. null nếu không hợp lệ. */
