@@ -21,7 +21,7 @@ Trước khi commit: `npm run verify` (typecheck → unit → E2E, dừng ở l�
 | Thư mục | Vai trò | Được import |
 |---|---|---|
 | `content/` | Hợp đồng dữ liệu: schema Zod (`schema.ts`, `payloads.ts`), kiểu (`types.ts`), `validate.ts`, `itemSource.ts`, `registry.ts` (danh sách môn) | content, lib, subjects (registry) |
-| `core/` | Logic thuần, không React/IO: `skill` (mastery/độ khó), `session` (máy trạng thái lượt chơi), `rewards`, `fog` (ôn tập ngắt quãng), `progression`, `shop`, `companion`, `tier`, `playtime` | content (kiểu), lib |
+| `core/` | Logic thuần, không React/IO: `skill` (mastery/độ khó), `session` (máy trạng thái lượt chơi), `rewards`, `fog` (ôn tập ngắt quãng), `progression`, `shop`, `companion`, `tier`, `playtime`; khu nhà: `wallet` (sổ cái vỏ sò), `home` (phòng/đồ/cấp nhà/chủ đề), `visits`, `tree`, `checkout`, `vehicles`, `snapshot` | content (kiểu), lib |
 | `subjects/<môn>/` | `index.ts` export `SubjectModule`; Toán = bộ sinh (`generator.ts`), Anh/Lý = `items.json` + `lessons.json` | content, lib |
 | `minigames/<type>/` | Plugin React theo `MiniGamePlugin` (`types.ts`), đăng ký ở `registry.ts`. Chỉ hiển thị + chấm 1 câu | content, assets, platform/audio, lib, shell/components |
 | `state/` | `gameStore.ts` (Zustand, tạo bằng `createGameStore(repo, opts)`), `apply.ts` (áp kết quả — thuần), `GameProvider.tsx` (`useGame`) | mọi thứ trừ shell |
@@ -30,7 +30,7 @@ Trước khi commit: `npm run verify` (typecheck → unit → E2E, dừng ở l�
 | `assets/theme.ts` | Theme pack: khóa tài nguyên → emoji tạm | — |
 | `i18n/vi.json` | Mọi chuỗi UI. Khóa chứa `.` thì thay bằng `_` (vd. errorTags) | — |
 
-Router: HashRouter (`src/App.tsx`, các màn lazy-load). Luồng: `/` hồ sơ → `/new` (tên → tuổi → trứng → nở → kiểm tra hành trang) → `/map` → `/island/:id` (nếu đảo có >1 vùng cho dải tuổi) → `/region/:id` → `/play/:regionId/:nodeId` | `/patrol/:regionId`; `/shop`, `/home`, `/parent`.
+Router: HashRouter (`src/App.tsx`, các màn lazy-load). Luồng: `/` hồ sơ → `/new` (tên → tuổi → trứng → nở → kiểm tra hành trang) → `/map` → `/island/:id` (nếu đảo có >1 vùng cho dải tuổi) → `/region/:id` → `/play/:regionId/:nodeId` | `/patrol/:regionId`; `/shop`, `/home` → `/home/:roomId`, `/parent`.
 
 Mini-game hiện có (7): multiple-choice, number-input, drag-match (chạm-để-ghép), order-sequence, listen-choose, float-sink-lab, sort-bins.
 
@@ -39,6 +39,8 @@ Mini-game hiện có (7): multiple-choice, number-input, drag-match (chạm-đ�
 
 ## Luật chơi (giá trị chuẩn — đừng đổi tùy tiện, có test khóa)
 Mastery `round(0.8m + 0.2·(đúng?100:0))` chỉ lần thử đầu · độ khó 1–5: +1 sau 3 đúng liên tiếp, −1 sau 2 sai · gợi ý 3 bậc (bậc 2 bỏ 1 phương án sai, bậc 3 làm nổi bật đáp án `data-hint="true"`) · luyện tập 6 câu (≥90% 3★, ≥70% 2★) · Hộ Vệ 6 máu, tối đa 14 câu (≤7 câu 3★, ≤10 2★) · tuần tra 5 câu, interval ×2 nếu ≥80% (tối đa 30 ngày), về 1 ngày nếu <50% · vỏ sò +1/câu đúng lần đầu, +5/nút · thú tiến hóa ở 9★ và 24★ · tuổi→dải: ≤5 mam, 6–7 choi, ≥8 tan.
+
+**Vỏ sò:** mọi thay đổi đi qua sổ cái `core/wallet.ts` (`Profile.ledger` là nguồn sự thật, `Profile.shells` = số dư); việc chỉ xảy ra một lần dùng id khoản cố định để gộp nhiều máy không nhân đôi. Chi tiết khu nhà: `docs/HANDOFF.md` mục "Ngôi Nhà Trên Đảo".
 
 **Danh sách đảo lúc chạy:** giao diện dùng `getSubjects()` (môn cố định `SUBJECTS` + "Đảo Của Em" tự soạn), không dùng thẳng `SUBJECTS`. `registry.test.ts` chỉ kiểm `SUBJECTS`.
 
