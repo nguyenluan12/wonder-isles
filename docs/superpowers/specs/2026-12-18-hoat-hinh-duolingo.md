@@ -11,7 +11,8 @@ Yêu cầu chủ dự án: tham khảo chức năng/phương pháp Duolingo; đ�
 | Màn "Hoàn thành bài" với thẻ chỉ số (độ chính xác, thời gian, điểm) | **Lấy** | Trẻ thấy được thành quả cụ thể |
 | Lộ trình nút tròn 3D, nhãn "BẮT ĐẦU" nhảy nhót trên nút hiện tại, băng tiêu đề đơn vị | **Lấy** | Biết ngay đi đâu tiếp |
 | Ôn tập ngắt quãng, độ khó thích ứng, bài ngắn | Đã có (sương mù/tuần tra, độ khó 1–5, 6 câu) | — |
-| Ôn lại câu sai cuối bài | Để đợt sau (đụng luật lượt chơi đã khóa bằng test) | — |
+| Ôn lại câu sai cuối bài | **Đã lấy** (2026-12-18): tối đa 3 câu sai lần đầu, làm lại sau khi kết quả đã lưu, không tính điểm (`SessionState.missed`, `play/ReviewRound.tsx`) | Sửa sai ngay khi còn nhớ, không đụng luật chấm điểm |
+| Truyện ngắn mở đầu, nhân vật nói chuyện | **Lấy**: truyện 3 cảnh lần đầu vào vùng, Hộ Vệ có lời thoại | Tạo bối cảnh và động lực |
 | Chuỗi ngày (streak), giải đấu, tim giới hạn lượt, rương quà ngẫu nhiên | **Không lấy** | CLAUDE.md cấm cơ chế gây nghiện; tim phạt trẻ khi sai |
 
 ## Nhân vật v2 (`shell/components/character/`)
