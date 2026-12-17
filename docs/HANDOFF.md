@@ -21,10 +21,19 @@
 - [x] Gợi ý việc tiếp theo trên bản đồ (`shell/suggest.ts`: tuần tra vùng có sương → nút chưa xong đầu tiên) + nút "Đi thôi!"
 - [x] Xưởng câu hỏi (góc phụ huynh → tab "📝 Xưởng câu hỏi"): câu trắc nghiệm tự soạn, đủ 6 câu thì hiện "Đảo Của Em" (`content/custom.ts` → `buildCustomSubject`; `registry.setCustomSubject/getSubjects`; lưu ở bảng Dexie `custom` (schema version 2); store `loadCustomQuestions/saveCustomQuestions`)
 - [x] Bộ sưu tập huy hiệu `/badges` (8 huy hiệu tính lại từ tiến trình — `core/badges.ts`, không lưu riêng; màn kết quả báo "Huy hiệu mới")
-- [ ] Tài khoản phụ huynh + đồng bộ Supabase — **cần chủ dự án cung cấp project Supabase**; thiết kế: cài `SupabaseRepo implements ProgressRepo` trong `platform/storage`, không đổi interface.
+- [x] Màn ăn mừng khi thú tiến hóa (`ResultScreen evolved`), viền focus cho bàn phím
+- [ ] Tài khoản phụ huynh + đồng bộ Supabase — **chờ chủ dự án cung cấp project Supabase**. Thiết kế chi tiết, làm được ngay: `docs/next/supabase-sync.md`.
 
 ## Mốc C (sau)
-Giáo viên/lớp học, CMS biên soạn có AI hỗ trợ, đóng gói Capacitor, AI trong game có rào chắn, đa ngôn ngữ UI.
+- Đóng gói Capacitor: các bước ở `docs/next/capacitor.md`.
+- Giáo viên/lớp học: phác thảo ở cuối `docs/next/supabase-sync.md`.
+- Còn lại: CMS biên soạn có AI hỗ trợ (dựa trên Xưởng câu hỏi), AI trong game có rào chắn, đa ngôn ngữ UI.
+
+## Ý tưởng tiếp theo không cần máy chủ (chọn theo thứ tự)
+1. Thêm nội dung: mỗi vùng hiện có khoảng 14–20 câu mỗi dải → nâng lên 30 để ít lặp. Thêm vùng Toán cho Mầm, ví dụ "Bãi Hình Khối" (hình học: nhận dạng hình, có thể dùng `sort-bins`).
+2. Xưởng câu hỏi: cho phép thêm hình (chọn từ theme pack), xuất/nhập bộ câu hỏi bằng file JSON để chia sẻ.
+3. Kiểm thử trên điện thoại (Playwright project `phone` 390×844) và chỉnh CSS.
+4. Bài Khám phá có hoạt cảnh (motion) cho bước `show`.
 
 ## Ghi chú kỹ thuật dễ vấp
 - Màn hình (trừ ProfilesScreen) được lazy-load → trong test dùng `findBy…` cho phần tử đầu tiên của màn mới.
