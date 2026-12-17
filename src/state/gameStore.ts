@@ -35,7 +35,7 @@ import {
 } from "../platform/storage/model";
 import { UNCONFIGURED, type SyncService, type SyncStatus } from "../platform/remote/syncService";
 import { applyLessonComplete, applySessionSummary } from "./apply";
-import { EMPTY_LEDGER, spend } from "../core/wallet";
+import { earn, EMPTY_LEDGER, spend } from "../core/wallet";
 
 export type ProfileReport = {
   profile: Profile;
@@ -90,6 +90,8 @@ export type GameState = {
   /** Nâng cấp nhà nếu đủ điều kiện học + vỏ. */
   upgradeHouse(): Promise<boolean>;
   setHomeGoal(itemId: string | null): Promise<void>;
+  /** Trả lời đúng "Tính giúp thú" khi mua: +1 vỏ. */
+  rewardCheckout(): Promise<void>;
   /** Hái một quả trên Cây Tri Thức (+2 vỏ, mỗi lượt học một quả). */
   harvestFruit(sessionId: string): Promise<boolean>;
   /** Trả lời đúng câu đố của Hộ Vệ ghé thăm: +1 vỏ nếu hôm nay chưa đủ 3 lần. */
@@ -318,6 +320,11 @@ export function createGameStore(repo: ProgressRepo, opts: Options): GameStore {
       async setHomeGoal(itemId) {
         const { profile, progress } = active();
         await commit({ ...profile, home: { ...profile.home, goal: itemId } }, progress);
+      },
+
+      async rewardCheckout() {
+        const { profile, progress } = active();
+        await commit(withLedger(profile, earn(profile.ledger, `checkout:${newId()}`, 1, "checkout", now())), progress);
       },
 
       async harvestFruit(sessionId) {

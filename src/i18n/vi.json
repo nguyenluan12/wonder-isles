@@ -229,7 +229,12 @@
     "treeSprout": "Mầm cây đang chờ! Học để có sao, cây sẽ lớn lên nhé.",
     "treeGrow": "Mỗi lượt học xong, cây ra một quả. Mỗi kỹ năng giỏi, cây nở một bông hoa!",
     "treeFruits": "Có {{count}} quả chín! Chạm để hái nhé.",
-    "pickFruit": "Hái quả (+{{count}} vỏ sò)"
+    "pickFruit": "Hái quả (+{{count}} vỏ sò)",
+    "mathTitle": "Tính giúp thú",
+    "mathAsk": "Tính giúp mình nhé! Mình có {{have}} vỏ, {{name}} giá {{price}} vỏ. Mua xong còn bao nhiêu vỏ?",
+    "mathRight": "Đúng rồi! Thưởng bạn 1 vỏ sò vì tính giỏi!",
+    "mathWrong": "Mua xong còn {{count}} vỏ nhé!",
+    "mathSkip": "Bỏ qua, mua luôn"
   },
   "island": {
     "unlockHint": "Hạ Hộ Vệ của vùng trước để mở vùng tiếp theo nhé!"

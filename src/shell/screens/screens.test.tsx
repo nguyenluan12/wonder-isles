@@ -279,6 +279,26 @@ describe("home", () => {
     await waitFor(() => expect(store.getState().profile!.shells).toBe(before + 2));
   });
 
+  it("asks an older child to work out the change before buying", async () => {
+    const store = await renderApp("#/home/living", async (s) => {
+      await withChild(7)(s);
+      await s.getState().finishHomeIntro();
+      await s.getState().completeLesson("rung-cong-tru.lesson");
+      await s.getState().completeLesson("cho-cang.lesson");
+    });
+    fireEvent.click(await screen.findByRole("button", { name: /Trang trí/ }));
+    fireEvent.click(screen.getByRole("tab", { name: /Cửa hàng/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Bình hoa, 10 vỏ sò" }));
+    fireEvent.click(screen.getByRole("button", { name: "Chỗ đặt 5" }));
+    fireEvent.click(screen.getByRole("button", { name: /Mua Bình hoa/ }));
+    const quiz = screen.getByRole("group", { name: "Tính giúp thú" });
+    expect(quiz).toHaveTextContent("Mình có 10 vỏ, Bình hoa giá 10 vỏ");
+    fireEvent.click(within(quiz).getByRole("button", { name: "0" }));
+    expect(await screen.findByRole("button", { name: "Bình hoa (chỗ 5)" })).toBeInTheDocument();
+    await waitFor(() => expect(store.getState().profile?.shells).toBe(1));
+    expect(screen.getByRole("status")).toHaveTextContent("Thưởng bạn 1 vỏ sò");
+  });
+
   it("shows the savings goal on the map", async () => {
     await renderApp("#/map", async (s) => {
       await withChild()(s);

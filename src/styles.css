@@ -691,3 +691,7 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .kt-fruit { position: absolute; translate: -50% -50%; border: none; background: none; padding: 0; cursor: pointer; filter: drop-shadow(0 3px 0 #0003); }
 .tree-text { margin: 0; font-weight: 700; text-align: center; }
 @media (prefers-reduced-motion: reduce) { .kt-tree { animation: none; } }
+.checkout-quiz { flex-direction: column; }
+.checkout-text { margin: 0; font-weight: 800; font-size: 1.15rem; text-align: center; }
+.checkout-choices { display: flex; gap: 12px; }
+.choice-num { min-width: 84px; font-size: 1.6rem; }

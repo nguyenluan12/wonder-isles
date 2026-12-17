@@ -15,6 +15,7 @@ import {
   type RoomDef,
   type Spot,
 } from "../../core/home";
+import { checkoutQuestion, type CheckoutQuestion } from "../../core/checkout";
 import { playSfx } from "../../platform/sfx";
 import { useGame } from "../../state/GameProvider";
 import { Asset } from "../components/Asset";
@@ -22,10 +23,17 @@ import { accessoryOf } from "../components/Companion";
 import { CompanionArt, type Mood } from "../components/CompanionArt";
 import { RoomScene } from "../components/home/RoomScene";
 import { Counter, TopBar } from "../components/TopBar";
-import { companionOf, useActive } from "../hooks";
+import { companionOf, useActive, useAutoSpeak } from "../hooks";
 
-type Pick = { from: "store" | "shop"; id: string } | { from: "placed"; spot: string };
-type Pet = { x: number; y: number; mood: Mood; say: string | null; flip: boolean };
+type Pick =
+  { from: "store" | "shop"; id: string } | { from: "placed"; spot: string };
+type Pet = {
+  x: number;
+  y: number;
+  mood: Mood;
+  say: string | null;
+  flip: boolean;
+};
 
 const ACTION_MOOD: Record<CompanionAction, Mood> = {
   sit: "idle",
@@ -41,7 +49,8 @@ export function RoomScreen() {
   const { roomId = "" } = useParams();
   const { profile } = useActive();
   const room = roomDef(roomId);
-  if (!room || room.level > houseLevel(profile.ledger)) return <Navigate to="/home" replace />;
+  if (!room || room.level > houseLevel(profile.ledger))
+    return <Navigate to="/home" replace />;
   return <Room room={room} />;
 }
 
@@ -52,6 +61,14 @@ function Room({ room }: { room: RoomDef }) {
   const move = useGame((s) => s.moveHomeItem);
   const store = useGame((s) => s.storeHomeItem);
   const setGoal = useGame((s) => s.setHomeGoal);
+  const rewardCheckout = useGame((s) => s.rewardCheckout);
+  const [quiz, setQuiz] = useState<CheckoutQuestion | null>(null);
+  const [note, setNote] = useState<string | null>(null);
+  useEffect(() => {
+    if (!note) return;
+    const id = setTimeout(() => setNote(null), 3500);
+    return () => clearTimeout(id);
+  }, [note]);
 
   const [editing, setEditing] = useState(false);
   const [tab, setTab] = useState<"store" | "shop">("store");
@@ -60,12 +77,21 @@ function Room({ room }: { room: RoomDef }) {
   const [goalSaved, setGoalSaved] = useState(false);
 
   const layout = visibleLayout(profile.home, profile.ledger, room.id);
-  const stock = inventory(profile.ledger, profile.home).filter((i) => i.item.rooms.includes(room.id));
-  const shop = HOME_ITEMS.filter((i) => isForSale(i) && i.rooms.includes(room.id)).sort((a, b) => a.price - b.price);
+  const stock = inventory(profile.ledger, profile.home).filter((i) =>
+    i.item.rooms.includes(room.id),
+  );
+  const shop = HOME_ITEMS.filter(
+    (i) => isForSale(i) && i.rooms.includes(room.id),
+  ).sort((a, b) => a.price - b.price);
   const { pet, goTo } = usePet(room, layout, !editing);
   const companion = companionOf(profile, progress);
 
-  const pickedItem = pick && pick.from !== "placed" ? homeItem(pick.id) : pick ? homeItem(layout[pick.spot] ?? "") : undefined;
+  const pickedItem =
+    pick && pick.from !== "placed"
+      ? homeItem(pick.id)
+      : pick
+        ? homeItem(layout[pick.spot] ?? "")
+        : undefined;
   const spotValid = (spot: Spot) => {
     if (!pick) return false;
     if (pick.from === "placed") {
@@ -79,6 +105,7 @@ function Room({ room }: { room: RoomDef }) {
   const resetPick = () => {
     setPick(null);
     setTrial(null);
+    setQuiz(null);
   };
 
   const onSpot = async (spot: Spot) => {
@@ -101,7 +128,11 @@ function Room({ room }: { room: RoomDef }) {
     }
     if (here) {
       setTrial(null);
-      setPick(pick?.from === "placed" && pick.spot === spot.id ? null : { from: "placed", spot: spot.id });
+      setPick(
+        pick?.from === "placed" && pick.spot === spot.id
+          ? null
+          : { from: "placed", spot: spot.id },
+      );
     } else resetPick();
   };
 
@@ -116,19 +147,51 @@ function Room({ room }: { room: RoomDef }) {
   };
 
   const trialItem = trial ? homeItem(trial.id) : undefined;
+
+  const startBuy = () => {
+    if (!trialItem) return;
+    const q = checkoutQuestion(
+      profile.tier,
+      profile.shells,
+      trialItem.price,
+      Date.now(),
+    );
+    if (q) setQuiz(q);
+    else void buy();
+  };
+
+  const answerQuiz = async (choice: number | null) => {
+    if (!quiz) return;
+    if (choice === quiz.answer) {
+      await rewardCheckout();
+      playSfx("correct");
+      setNote(t("home.mathRight"));
+    } else if (choice !== null)
+      setNote(t("home.mathWrong", { count: quiz.answer }));
+    setQuiz(null);
+    await buy();
+  };
   const missing = trialItem ? Math.max(0, trialItem.price - profile.shells) : 0;
-  const hint = !editing
-    ? null
-    : pick?.from === "placed"
-      ? t("home.pickedPlaced")
-      : pickedItem
-        ? t("home.pickSpot", { name: pickedItem.name })
-        : null;
+  const hint = note
+    ? note
+    : !editing
+      ? null
+      : pick?.from === "placed"
+        ? t("home.pickedPlaced")
+        : pickedItem
+          ? t("home.pickSpot", { name: pickedItem.name })
+          : null;
 
   return (
-    <main className={`screen room-screen room-${room.id} ${editing ? "is-editing" : ""}`}>
+    <main
+      className={`screen room-screen room-${room.id} ${editing ? "is-editing" : ""}`}
+    >
       <TopBar back="/home" title={room.name}>
-        <Counter icon="shell" value={profile.shells} label={t("common.shells")} />
+        <Counter
+          icon="shell"
+          value={profile.shells}
+          label={t("common.shells")}
+        />
       </TopBar>
 
       <div className="room-frame">
@@ -139,7 +202,9 @@ function Room({ room }: { room: RoomDef }) {
           renderSpot={(spot, id) => (
             <>
               {trial?.spot === spot.id && trialItem && (
-                <span className={`room-item item-trial ${trialItem.big ? "item-big" : ""}`}>
+                <span
+                  className={`room-item item-trial ${trialItem.big ? "item-big" : ""}`}
+                >
                   <Asset k={trialItem.asset} size="xl" decorative />
                 </span>
               )}
@@ -148,10 +213,16 @@ function Room({ room }: { room: RoomDef }) {
                   type="button"
                   className="spot-target"
                   data-valid={spotValid(spot) || undefined}
-                  data-picked={(pick?.from === "placed" && pick.spot === spot.id) || undefined}
+                  data-picked={
+                    (pick?.from === "placed" && pick.spot === spot.id) ||
+                    undefined
+                  }
                   aria-label={
                     id
-                      ? t("home.spotWith", { name: homeItem(id)?.name, n: room.spots.indexOf(spot) + 1 })
+                      ? t("home.spotWith", {
+                          name: homeItem(id)?.name,
+                          n: room.spots.indexOf(spot) + 1,
+                        })
                       : t("home.spot", { n: room.spots.indexOf(spot) + 1 })
                   }
                   onClick={() => void onSpot(spot)}
@@ -160,15 +231,30 @@ function Room({ room }: { room: RoomDef }) {
             </>
           )}
         >
-          <div className="room-pet" style={{ left: `${pet.x}%`, top: `${pet.y}%` }} data-flip={pet.flip || undefined}>
+          <div
+            className="room-pet"
+            style={{ left: `${pet.x}%`, top: `${pet.y}%` }}
+            data-flip={pet.flip || undefined}
+          >
             <AnimatePresence>
               {pet.say && (
-                <motion.span key={pet.say} className="pet-say" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
+                <motion.span
+                  key={pet.say}
+                  className="pet-say"
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                >
                   {pet.say}
                 </motion.span>
               )}
             </AnimatePresence>
-            <CompanionArt species={companion.species} stage={companion.stage} mood={pet.mood} accessory={accessoryOf(companion.accessoryAsset)} />
+            <CompanionArt
+              species={companion.species}
+              stage={companion.stage}
+              mood={pet.mood}
+              accessory={accessoryOf(companion.accessoryAsset)}
+            />
           </div>
         </RoomScene>
         <button
@@ -180,7 +266,8 @@ function Room({ room }: { room: RoomDef }) {
             resetPick();
           }}
         >
-          <Asset k={editing ? "ui-check" : "ui-paint"} size="sm" decorative /> {editing ? t("home.done") : t("home.decorate")}
+          <Asset k={editing ? "ui-check" : "ui-paint"} size="sm" decorative />{" "}
+          {editing ? t("home.done") : t("home.decorate")}
         </button>
       </div>
 
@@ -204,14 +291,32 @@ function Room({ room }: { room: RoomDef }) {
             </button>
           )}
 
-          {trial && trialItem && (
+          {quiz && trialItem && (
+            <CheckoutQuiz
+              quiz={quiz}
+              name={trialItem.name}
+              onAnswer={(n) => void answerQuiz(n)}
+            />
+          )}
+
+          {trial && trialItem && !quiz && (
             <div className="trial-bar" role="group" aria-label={trialItem.name}>
-              <button type="button" className="btn btn-primary" disabled={missing > 0} onClick={() => void buy()}>
-                {t("home.buyFor", { name: trialItem.name, price: trialItem.price })}
+              <button
+                type="button"
+                className="btn btn-primary"
+                disabled={missing > 0}
+                onClick={startBuy}
+              >
+                {t("home.buyFor", {
+                  name: trialItem.name,
+                  price: trialItem.price,
+                })}
               </button>
               {missing > 0 && (
                 <>
-                  <span className="trial-missing">{t("home.missing", { count: missing })}</span>
+                  <span className="trial-missing">
+                    {t("home.missing", { count: missing })}
+                  </span>
                   <button
                     type="button"
                     className="btn"
@@ -222,7 +327,8 @@ function Room({ room }: { room: RoomDef }) {
                       playSfx("ting");
                     }}
                   >
-                    <Asset k="ui-piggy" size="sm" decorative /> {goalSaved ? t("home.goalSet") : t("home.saveFor")}
+                    <Asset k="ui-piggy" size="sm" decorative />{" "}
+                    {goalSaved ? t("home.goalSet") : t("home.saveFor")}
                   </button>
                 </>
               )}
@@ -245,13 +351,20 @@ function Room({ room }: { room: RoomDef }) {
                   resetPick();
                 }}
               >
-                <Asset k={k === "store" ? "ui-box" : "ui-shop"} size="sm" decorative /> {k === "store" ? t("home.tabStore") : t("home.tabShop")}
+                <Asset
+                  k={k === "store" ? "ui-box" : "ui-shop"}
+                  size="sm"
+                  decorative
+                />{" "}
+                {k === "store" ? t("home.tabStore") : t("home.tabShop")}
               </button>
             ))}
           </div>
 
           <div className="deco-tray" role="tabpanel">
-            {tab === "store" && stock.length === 0 && <p className="deco-empty">{t("home.storeEmpty")}</p>}
+            {tab === "store" && stock.length === 0 && (
+              <p className="deco-empty">{t("home.storeEmpty")}</p>
+            )}
             {tab === "store" &&
               stock.map(({ item, free }) => (
                 <TrayItem
@@ -289,7 +402,15 @@ function Room({ room }: { room: RoomDef }) {
   );
 }
 
-function TrayItem(props: { asset: string; label: string; badge: string; selected: boolean; dim?: boolean; goal?: boolean; onClick: () => void }) {
+function TrayItem(props: {
+  asset: string;
+  label: string;
+  badge: string;
+  selected: boolean;
+  dim?: boolean;
+  goal?: boolean;
+  onClick: () => void;
+}) {
   return (
     <button
       type="button"
@@ -314,10 +435,20 @@ function TrayItem(props: { asset: string; label: string; badge: string; selected
 }
 
 /** Thú đi lại trong phòng: thỉnh thoảng tự tới dùng một món; chạm món thì tới ngay. */
-function usePet(room: RoomDef, layout: Record<string, string>, wander: boolean) {
+function usePet(
+  room: RoomDef,
+  layout: Record<string, string>,
+  wander: boolean,
+) {
   const { t } = useTranslation();
   const floorY = room.id === "garden" ? 74 : 86;
-  const [pet, setPet] = useState<Pet>({ x: 50, y: floorY, mood: "wave", say: null, flip: false });
+  const [pet, setPet] = useState<Pet>({
+    x: 50,
+    y: floorY,
+    mood: "wave",
+    say: null,
+    flip: false,
+  });
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   const layoutRef = useRef(layout);
   layoutRef.current = layout;
@@ -331,13 +462,17 @@ function usePet(room: RoomDef, layout: Record<string, string>, wander: boolean) 
     const it = homeItem(itemId);
     clear();
     const side = spot.x < 50 ? 1 : -1;
-    const x = spot.kind === "wall" ? spot.x : spot.x + side * (it?.big ? 16 : 11);
+    const x =
+      spot.kind === "wall" ? spot.x : spot.x + side * (it?.big ? 16 : 11);
     const y = spot.kind === "wall" ? floorY : Math.min(96, spot.y + 2);
     setPet((p) => ({ x, y, mood: "idle", say: null, flip: x < p.x }));
     const mood: Mood = arrive ?? (it?.action ? ACTION_MOOD[it.action] : "wave");
     const say = it?.action ? t(`home.act.${it.action}`) : null;
     timers.current.push(
-      setTimeout(() => setPet((p) => ({ ...p, mood, say, flip: side < 0 })), 900),
+      setTimeout(
+        () => setPet((p) => ({ ...p, mood, say, flip: side < 0 })),
+        900,
+      ),
       setTimeout(() => setPet((p) => ({ ...p, say: null })), 3600),
     );
   };
@@ -345,15 +480,24 @@ function usePet(room: RoomDef, layout: Record<string, string>, wander: boolean) 
   useEffect(() => {
     if (!wander) return;
     const tick = () => {
-      const entries = Object.entries(layoutRef.current).filter(([, id]) => homeItem(id)?.action);
+      const entries = Object.entries(layoutRef.current).filter(
+        ([, id]) => homeItem(id)?.action,
+      );
       if (entries.length && Math.random() < 0.75) {
-        const [spotId, id] = entries[Math.floor(Math.random() * entries.length)];
+        const [spotId, id] =
+          entries[Math.floor(Math.random() * entries.length)];
         const spot = room.spots.find((s) => s.id === spotId);
         if (spot) goTo(spot, id);
       } else {
         clear();
         const x = 15 + Math.random() * 70;
-        setPet((p) => ({ x, y: floorY, mood: Math.random() < 0.5 ? "idle" : "wave", say: null, flip: x < p.x }));
+        setPet((p) => ({
+          x,
+          y: floorY,
+          mood: Math.random() < 0.5 ? "idle" : "wave",
+          say: null,
+          flip: x < p.x,
+        }));
       }
     };
     const id = setInterval(tick, 7000);
@@ -365,4 +509,48 @@ function usePet(room: RoomDef, layout: Record<string, string>, wander: boolean) 
   }, [wander, room.id]);
 
   return { pet, goTo };
+}
+
+function CheckoutQuiz({
+  quiz,
+  name,
+  onAnswer,
+}: {
+  quiz: CheckoutQuestion;
+  name: string;
+  onAnswer: (n: number | null) => void;
+}) {
+  const { t } = useTranslation();
+  const text = t("home.mathAsk", { have: quiz.have, name, price: quiz.price });
+  useAutoSpeak(text, "vi-VN", text);
+  return (
+    <div
+      className="trial-bar checkout-quiz"
+      role="group"
+      aria-label={t("home.mathTitle")}
+    >
+      <p className="checkout-text">
+        <Asset k="ui-bulb" size="sm" decorative /> {text}
+      </p>
+      <div className="checkout-choices">
+        {quiz.choices.map((n) => (
+          <button
+            key={n}
+            type="button"
+            className="btn choice-num"
+            onClick={() => onAnswer(n)}
+          >
+            {n}
+          </button>
+        ))}
+      </div>
+      <button
+        type="button"
+        className="btn btn-ghost"
+        onClick={() => onAnswer(null)}
+      >
+        {t("home.mathSkip")}
+      </button>
+    </div>
+  );
 }
