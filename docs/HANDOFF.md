@@ -10,8 +10,8 @@
 - **Mốc A (demo chơi được):** 3 đảo (Toán sinh câu hỏi; Anh 58 câu; Lý 50 câu), 9 bài Khám phá, 6 mini-game, Hộ Vệ, sương mù/tuần tra, tiệm phụ kiện, góc phụ huynh (cổng phép nhân, thành thạo, lỗi hay gặp, giới hạn phút/ngày), IndexedDB, E2E Playwright.
 
 ## Mốc B — đang làm (tick khi xong)
-- [ ] Phụ huynh đổi dải tuổi của trẻ trong góc phụ huynh
-- [ ] Kiểm tra hành trang (xếp trình độ) sau khi nở trứng
+- [x] Phụ huynh đổi dải tuổi của trẻ trong góc phụ huynh (`setTier` trong store)
+- [x] Kiểm tra hành trang sau khi nở trứng (`core/placement.ts`, `shell/play/PlacementQuiz.tsx`; 5 câu Toán ở độ khó 3; có nút Bỏ qua)
 - [ ] Khu nhà: mua & đặt đồ trang trí bằng vỏ sò
 - [ ] Nhiều vùng mỗi đảo + vùng mới "Núi Nhân Chia" (nhân/chia, dải Chồi/Tán)
 - [ ] PWA (cài như app, chơi offline) + tách bundle (lazy routes)

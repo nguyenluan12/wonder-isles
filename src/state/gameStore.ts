@@ -1,5 +1,6 @@
 import { createStore, type StoreApi } from "zustand";
 import { findRegion } from "../content/registry";
+import type { Tier } from "../content/types";
 import type { CompanionSpecies } from "../core/companion";
 import { dateKey, isOverLimit } from "../core/playtime";
 import type { SessionSummary } from "../core/session";
@@ -26,7 +27,9 @@ export type GameState = {
   playedToday: number;
 
   loadProfiles(): Promise<void>;
-  createProfile(input: { name: string; age: number; species: CompanionSpecies }): Promise<Profile>;
+  /** `tier` bỏ trống thì lấy theo tuổi. */
+  createProfile(input: { name: string; age: number; species: CompanionSpecies; tier?: Tier }): Promise<Profile>;
+  setTier(profileId: string, tier: Tier): Promise<void>;
   selectProfile(id: string): Promise<void>;
   signOut(): void;
   completeLesson(nodeId: string): Promise<void>;
@@ -80,12 +83,12 @@ export function createGameStore(repo: ProgressRepo, opts: Options): GameStore {
         set({ profiles: await repo.listProfiles() });
       },
 
-      async createProfile({ name, age, species }) {
+      async createProfile({ name, age, species, tier }) {
         const profile: Profile = {
           id: newId(),
           name: name.trim(),
           age,
-          tier: tierForAge(age),
+          tier: tier ?? tierForAge(age),
           companionSpecies: species,
           accessories: [],
           equippedAccessory: null,
@@ -96,6 +99,17 @@ export function createGameStore(repo: ProgressRepo, opts: Options): GameStore {
         set((s) => ({ profiles: [...s.profiles, profile] }));
         await get().selectProfile(profile.id);
         return profile;
+      },
+
+      async setTier(profileId, tier) {
+        const profile = (await repo.listProfiles()).find((p) => p.id === profileId);
+        if (!profile) return;
+        const updated = { ...profile, tier };
+        await repo.saveProfile(updated);
+        set((s) => ({
+          profiles: s.profiles.map((p) => (p.id === profileId ? updated : p)),
+          profile: s.profile?.id === profileId ? { ...s.profile, tier } : s.profile,
+        }));
       },
 
       async selectProfile(id) {

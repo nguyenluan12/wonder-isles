@@ -95,7 +95,8 @@
     "times": "{{count}} lần",
     "deleteProfile": "Xóa hồ sơ",
     "confirmDelete": "Xóa hồ sơ {{name}} và toàn bộ tiến trình?",
-    "stars": "Tổng sao: {{count}}"
+    "stars": "Tổng sao: {{count}}",
+    "tierLabel": "Dải học"
   },
   "tiers": {
     "mam": "Mầm (4–6 tuổi)",
@@ -121,5 +122,10 @@
     "sinks": "Chìm",
     "resultFloats": "{{name}} nổi!",
     "resultSinks": "{{name}} chìm!"
+  },
+  "placement": {
+    "title": "Kiểm tra hành trang!",
+    "intro": "Trước khi lên đường, mình thử vài câu đố nhé. Không sao nếu bạn chưa biết!",
+    "skip": "Bỏ qua (dùng dải theo tuổi)"
   }
 }

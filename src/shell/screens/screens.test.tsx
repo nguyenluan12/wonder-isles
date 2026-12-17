@@ -31,6 +31,8 @@ describe("create profile flow", () => {
     fireEvent.click(screen.getByRole("button", { name: "7 tuổi" }));
     fireEvent.click(screen.getByRole("button", { name: "Cú Mèo" }));
     fireEvent.click(await screen.findByRole("button", { name: /Bắt đầu phiêu lưu/ }, { timeout: 3000 }));
+    expect(screen.getByText("Kiểm tra hành trang!")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Bỏ qua/ }));
     expect(await screen.findByText("Đảo Số Học")).toBeInTheDocument();
     expect(screen.getByText("Đảo Ngôn Từ")).toBeInTheDocument();
     expect(screen.getByText("Đảo Năng Lượng")).toBeInTheDocument();
@@ -104,6 +106,8 @@ describe("parent corner", () => {
     fireEvent.click(screen.getByRole("button", { name: "Vào" }));
     expect(await screen.findByRole("tab", { name: "Na" })).toBeInTheDocument();
     expect(await screen.findByText("Phép cộng")).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText(/Dải học/), { target: { value: "tan" } });
+    expect(await screen.findByText("Câu giao tiếp khi mua bán")).toBeInTheDocument();
   });
 });
 

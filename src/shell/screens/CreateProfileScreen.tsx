@@ -1,8 +1,13 @@
 import { motion } from "motion/react";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
+import type { Tier } from "../../content/types";
 import { COMPANION_SPECIES, type CompanionSpecies } from "../../core/companion";
+import { PLACEMENT_LENGTH } from "../../core/placement";
+import { tierForAge } from "../../core/tier";
+import { generateMath } from "../../subjects/math/generator";
+import { PlacementQuiz } from "../play/PlacementQuiz";
 import { useGame } from "../../state/GameProvider";
 import { Companion, SPECIES_NAMES } from "../components/Companion";
 import { TopBar } from "../components/TopBar";
@@ -12,7 +17,7 @@ const AGES = [4, 5, 6, 7, 8, 9, 10, 11];
 const EGG_COLORS: Record<CompanionSpecies, string> = { "rong-lua": "#fb7185", "cu-meo": "#fbbf24", "rua-bien": "#34d399" };
 export const HATCH_MS = 1800;
 
-type Step = "name" | "age" | "egg" | "hatch";
+type Step = "name" | "age" | "egg" | "hatch" | "placement";
 
 export function CreateProfileScreen() {
   const { t } = useTranslation();
@@ -33,9 +38,18 @@ export function CreateProfileScreen() {
   const greeting = species ? t("create.hatched", { name: name.trim(), species: SPECIES_NAMES[species] }) : "";
   useAutoSpeak(hatched ? greeting : null, "vi-VN", hatched);
 
-  const start = async () => {
+  const ageTier = tierForAge(age ?? 6);
+  const placementItems = useMemo(
+    () =>
+      Array.from({ length: PLACEMENT_LENGTH }, (_, i) =>
+        generateMath({ skillId: i % 2 ? "math.sub" : "math.add", tier: ageTier, difficulty: 3, count: 1, seed: Date.now() + i })[0],
+      ),
+    [ageTier],
+  );
+
+  const finish = async (tier: Tier) => {
     if (!age || !species) return;
-    await createProfile({ name, age, species });
+    await createProfile({ name, age, species, tier });
     navigate("/map");
   };
 
@@ -130,12 +144,19 @@ export function CreateProfileScreen() {
                 <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring" }}>
                   <Companion species={species} stage={1} size="lg" message={greeting} />
                 </motion.div>
-                <button type="button" className="btn btn-primary" onClick={start}>
+                <button type="button" className="btn btn-primary" onClick={() => setStep("placement")}>
                   {t("create.start")} 🚀
                 </button>
               </>
             )}
           </div>
+        )}
+
+        {step === "placement" && species && (
+          <>
+            <Companion species={species} stage={1} message={t("placement.intro")} />
+            <PlacementQuiz items={placementItems} ageTier={ageTier} onDone={(tier) => void finish(tier)} />
+          </>
         )}
       </div>
     </main>

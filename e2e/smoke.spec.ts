@@ -19,6 +19,7 @@ test("a 4-year-old hatches a companion, finishes Khám phá and earns stars in p
   await page.getByRole("button", { name: "4 tuổi" }).click();
   await page.getByRole("button", { name: "Rồng Lửa" }).click();
   await page.getByRole("button", { name: /Bắt đầu phiêu lưu/ }).click();
+  await page.getByRole("button", { name: /Bỏ qua/ }).click();
 
   await page.getByRole("button", { name: /Đảo Số Học/ }).click();
   await page.getByRole("button", { name: "Khám phá" }).click();

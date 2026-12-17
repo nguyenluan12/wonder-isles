@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { SUBJECTS } from "../../content/registry";
+import { TIERS, type Tier } from "../../content/types";
 import { totalStars } from "../../core/progression";
 import { useGame } from "../../state/GameProvider";
 import type { ProfileReport } from "../../state/gameStore";
@@ -45,6 +46,7 @@ function Report({ profileId }: { profileId: string }) {
   const getReport = useGame((s) => s.getReport);
   const saveSettings = useGame((s) => s.saveSettings);
   const deleteProfile = useGame((s) => s.deleteProfile);
+  const setTier = useGame((s) => s.setTier);
   const [report, setReport] = useState<ProfileReport | null>(null);
 
   useEffect(() => {
@@ -62,9 +64,27 @@ function Report({ profileId }: { profileId: string }) {
   return (
     <section className="report">
       <p>
-        {t(`tiers.${profile.tier}`)} · {t("parent.stars", { count: totalStars(progress.nodes) })} ·{" "}
+        {t("parent.stars", { count: totalStars(progress.nodes) })} ·{" "}
         {t("parent.today", { minutes: Math.round(playedToday / 60) })}
       </p>
+
+      <label className="limit">
+        {t("parent.tierLabel")}{" "}
+        <select
+          value={profile.tier}
+          onChange={async (e) => {
+            const tier = e.target.value as Tier;
+            await setTier(profile.id, tier);
+            setReport({ ...report, profile: { ...profile, tier } });
+          }}
+        >
+          {TIERS.map((tier) => (
+            <option key={tier} value={tier}>
+              {t(`tiers.${tier}`)}
+            </option>
+          ))}
+        </select>
+      </label>
 
       <label className="limit">
         {t("parent.limit")}{" "}

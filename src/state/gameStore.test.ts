@@ -37,6 +37,21 @@ describe("gameStore", () => {
     expect(await repo.listProfiles()).toHaveLength(1);
   });
 
+  it("accepts a tier from the placement check", async () => {
+    const store = make();
+    const p = await store.getState().createProfile({ name: "Na", age: 5, species: "rong-lua", tier: "choi" });
+    expect(p.tier).toBe("choi");
+  });
+
+  it("lets a parent change a child's tier", async () => {
+    const store = make();
+    await store.getState().createProfile({ name: "Na", age: 5, species: "rong-lua" });
+    await store.getState().setTier("p1", "tan");
+    expect(store.getState().profile?.tier).toBe("tan");
+    expect(store.getState().profiles[0].tier).toBe("tan");
+    expect((await repo.listProfiles())[0].tier).toBe("tan");
+  });
+
   it("loads profiles and selects one with its progress, settings and playtime", async () => {
     await make().getState().createProfile({ name: "Na", age: 7, species: "cu-meo" });
     await repo.saveSettings("p1", { dailyLimitMinutes: 30 });

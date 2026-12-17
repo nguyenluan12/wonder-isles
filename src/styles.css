@@ -215,3 +215,6 @@ h1, h2, h3 { margin: 0.3em 0; line-height: 1.2; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+.placement { max-width: 720px; }
+.progress-text { margin: 0; color: var(--ink-soft); font-weight: 700; }
