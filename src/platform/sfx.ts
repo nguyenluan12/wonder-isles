@@ -1,5 +1,5 @@
 /** Hiệu ứng âm thanh tổng hợp bằng Web Audio — không cần file âm thanh, chạy offline. */
-export type Sfx = "correct" | "wrong" | "hit" | "star" | "hatch" | "tap";
+export type Sfx = "correct" | "wrong" | "hit" | "star" | "hatch" | "tap" | "ting" | "coin";
 
 // [tần số Hz, bắt đầu (giây), độ dài (giây)]
 const NOTES: Record<Sfx, [number, number, number][]> = {
@@ -9,11 +9,14 @@ const NOTES: Record<Sfx, [number, number, number][]> = {
   star: [[523, 0, 0.14], [659, 0.12, 0.14], [784, 0.24, 0.14], [1047, 0.36, 0.3]],
   hatch: [[392, 0, 0.1], [523, 0.1, 0.1], [659, 0.2, 0.1], [784, 0.3, 0.35]],
   tap: [[700, 0, 0.05]],
+  ting: [[1568, 0, 0.35]],
+  coin: [[988, 0, 0.06], [1319, 0.05, 0.14]],
 };
 
 const MUTE_KEY = "qdtt-muted";
 let ctx: AudioContext | null = null;
 let muted = readMuted();
+const muteListeners = new Set<(muted: boolean) => void>();
 
 function readMuted(): boolean {
   try {
@@ -27,8 +30,15 @@ export function isMuted(): boolean {
   return muted;
 }
 
+/** Nghe thay đổi tắt/bật tiếng (nhạc nền dùng để im theo). Trả về hàm hủy. */
+export function onMuteChange(listener: (muted: boolean) => void): () => void {
+  muteListeners.add(listener);
+  return () => muteListeners.delete(listener);
+}
+
 export function setMuted(value: boolean): void {
   muted = value;
+  for (const l of muteListeners) l(value);
   try {
     localStorage.setItem(MUTE_KEY, value ? "1" : "0");
   } catch {
@@ -36,7 +46,8 @@ export function setMuted(value: boolean): void {
   }
 }
 
-function audio(): AudioContext | null {
+/** AudioContext dùng chung cho hiệu ứng và nhạc nền (tạo khi cần lần đầu). */
+export function audio(): AudioContext | null {
   if (ctx) return ctx;
   const Ctor = (globalThis as { AudioContext?: typeof AudioContext }).AudioContext;
   if (!Ctor) return null;

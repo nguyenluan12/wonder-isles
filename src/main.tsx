@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { App } from "./App";
 import "./i18n";
 import { browserKeyValue, createSupabaseSync, deviceId, remoteConfig } from "./platform/remote/syncService";
+import { startMusicOnGesture } from "./platform/music";
 import { openRepo } from "./platform/storage/openRepo";
 import { SyncedRepo } from "./platform/storage/syncedRepo";
 import { GameProvider } from "./state/GameProvider";
@@ -34,6 +35,8 @@ async function bootstrap() {
 }
 
 void bootstrap();
+// Nhạc nền (nếu lần trước đã bật) phát sau lần chạm đầu tiên — trình duyệt chặn tự phát.
+startMusicOnGesture();
 
 if (import.meta.env.PROD && "serviceWorker" in navigator) {
   window.addEventListener("load", () => {

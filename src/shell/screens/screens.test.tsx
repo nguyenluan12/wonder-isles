@@ -6,6 +6,7 @@ import { GameProvider } from "../../state/GameProvider";
 import { exportQuestions } from "../../content/custom";
 import { setCustomSubject } from "../../content/registry";
 import { createGameStore } from "../../state/gameStore";
+import { isMusicOn } from "../../platform/music";
 
 const resetCustomIsland = async () => setCustomSubject(null);
 
@@ -20,6 +21,19 @@ async function renderApp(hash: string, setup?: (store: ReturnType<typeof createG
     </GameProvider>,
   );
   return store;
+}
+
+async function renderAppWithContainer(hash: string, setup?: (store: ReturnType<typeof createGameStore>) => Promise<void>) {
+  const store = createGameStore(new MemoryRepo(), { persistent: true });
+  await store.getState().loadProfiles();
+  if (setup) await setup(store);
+  window.location.hash = hash;
+  const { container } = render(
+    <GameProvider store={store}>
+      <App />
+    </GameProvider>,
+  );
+  return { store, container };
 }
 
 const withChild = (age = 5) => async (store: ReturnType<typeof createGameStore>) => {
@@ -46,6 +60,30 @@ describe("create profile flow", () => {
   it("redirects to the profile list when no child is selected", async () => {
     await renderApp("#/map");
     expect(await screen.findByRole("button", { name: /Thêm nhà thám hiểm/ })).toBeInTheDocument();
+  });
+});
+
+describe("map sound buttons", () => {
+  it("switches the generated background music on and off", async () => {
+    await renderApp("#/map", withChild());
+    fireEvent.click(await screen.findByRole("button", { name: "Bật nhạc nền" }));
+    expect(isMusicOn()).toBe(true);
+    fireEvent.click(screen.getByRole("button", { name: "Tắt nhạc nền" }));
+    expect(isMusicOn()).toBe(false);
+  });
+});
+
+describe("shop", () => {
+  it("tries an accessory on the companion before buying", async () => {
+    const { container } = await renderAppWithContainer("#/shop", withChild());
+    const pedestal = await screen.findByRole("button", { name: "Thử Vương miện" });
+    expect(pedestal).toHaveAttribute("aria-pressed", "false");
+    fireEvent.click(pedestal);
+    expect(pedestal).toHaveAttribute("aria-pressed", "true");
+    expect(container.querySelector(".shop-stage [data-accessory='acc-crown']")).not.toBeNull();
+    expect(screen.getByText("Vương miện trông thế nào nhỉ?")).toBeInTheDocument();
+    fireEvent.click(pedestal);
+    expect(container.querySelector(".shop-stage [data-accessory]")).toBeNull();
   });
 });
 

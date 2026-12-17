@@ -1,16 +1,24 @@
-import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { render, screen, waitFor } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
 import { MemoryRepo } from "../../platform/storage/memoryRepo";
 import { GameProvider } from "../../state/GameProvider";
 import { createGameStore } from "../../state/gameStore";
 import { ResultScreen } from "./ResultScreen";
 
-async function renderResult(evolved: boolean) {
+const played = vi.hoisted(() => [] as string[]);
+vi.mock("../../platform/sfx", async (orig) => ({
+  ...(await orig<typeof import("../../platform/sfx")>()),
+  playSfx: (name: string) => played.push(name),
+}));
+
+async function renderResult(evolved: boolean, stars: 1 | 2 | 3 = 3, shells = 0) {
   const store = createGameStore(new MemoryRepo(), { persistent: true });
   await store.getState().createProfile({ name: "Na", age: 6, species: "cu-meo" });
-  render(
+  store.setState((st) => ({ profile: st.profile && { ...st.profile, shells: 20 } }));
+  played.length = 0;
+  return render(
     <GameProvider store={store}>
-      <ResultScreen title="Hoàn thành!" stars={3} lines={["Cú Mèo đã tiến hóa!"]} evolved={evolved} onContinue={() => {}} />
+      <ResultScreen title="Hoàn thành!" stars={stars} lines={["Cú Mèo đã tiến hóa!"]} shells={shells} evolved={evolved} onContinue={() => {}} />
     </GameProvider>,
   );
 }
@@ -25,5 +33,16 @@ describe("ResultScreen", () => {
   it("shows the plain companion otherwise", async () => {
     await renderResult(false);
     expect(screen.queryByTestId("evolution")).not.toBeInTheDocument();
+  });
+
+  it("rings a ting for each star, then the fanfare", async () => {
+    await renderResult(false, 2);
+    await waitFor(() => expect(played).toEqual(["ting", "ting", "star"]), { timeout: 2500 });
+  });
+
+  it("flies the earned shells into the shell counter", async () => {
+    const { container } = await renderResult(false, 3, 11);
+    expect(screen.getByLabelText("Vỏ sò: 20")).toBeInTheDocument();
+    expect(container.querySelectorAll("[data-testid='shell-flyer']")).toHaveLength(8);
   });
 });

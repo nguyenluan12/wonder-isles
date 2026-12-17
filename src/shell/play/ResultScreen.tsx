@@ -1,5 +1,5 @@
-import { motion } from "motion/react";
-import { useEffect } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
 import { playSfx } from "../../platform/sfx";
 import { Burst } from "../components/Burst";
 import { CountUp } from "../components/CountUp";
@@ -8,19 +8,47 @@ import type { Stars } from "../../core/rewards";
 import { Companion } from "../components/Companion";
 import { companionOf, useActive } from "../hooks";
 import { Asset } from "../components/Asset";
+import { ShellFlight } from "../components/ShellFlight";
+
+const STAR_STEP = 0.25; // giây giữa hai sao bật ra
+const MAX_FLYERS = 8;
 
 type Props = { title: string; stars: Stars | null; lines: string[]; shells?: number; evolved?: boolean; onContinue(): void };
 
 export function ResultScreen({ title, stars, lines, shells = 0, evolved = false, onContinue }: Props) {
   const { t } = useTranslation();
   useEffect(() => {
-    playSfx(evolved ? "hatch" : stars ? "star" : "correct");
+    // Mỗi sao bật ra kèm một tiếng "ting" (khớp nhịp hoạt ảnh), rồi mới đến khúc mừng.
+    const n = stars ?? 0;
+    const ids = Array.from({ length: n }, (_, k) => setTimeout(() => playSfx("ting"), STAR_STEP * (k + 1) * 1000 + 120));
+    ids.push(setTimeout(() => playSfx(evolved ? "hatch" : stars ? "star" : "correct"), n > 0 ? STAR_STEP * (n + 1) * 1000 + 200 : 0));
+    return () => ids.forEach(clearTimeout);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const { profile, progress } = useActive();
+  const still = useReducedMotion();
+  const flyers = still ? 0 : Math.min(shells, MAX_FLYERS);
+  const fromRef = useRef<HTMLParagraphElement>(null);
+  const walletRef = useRef<HTMLSpanElement>(null);
+  const [landed, setLanded] = useState(0);
+  const startShells = Math.max(0, profile.shells - shells);
+  const shownShells = flyers > 0 ? startShells + Math.round((shells * landed) / flyers) : profile.shells;
   return (
     <main className="screen screen-center result-screen">
       {(evolved || (stars ?? 0) >= 2 || stars === null) && <Burst trigger="result" mode="rain" count={evolved ? 60 : 40} spread={260} />}
+      <span ref={walletRef} className={`counter result-wallet ${landed > 0 ? "wallet-bump" : ""}`} key={landed} aria-label={`${t("common.shells")}: ${profile.shells}`}>
+        <Asset k="shell" size="sm" decorative /> <span aria-hidden>{shownShells}</span>
+      </span>
+      <ShellFlight
+        count={flyers}
+        from={fromRef}
+        to={walletRef}
+        delay={STAR_STEP * ((stars ?? 0) + 1) + 0.5}
+        onLand={() => {
+          playSfx("coin");
+          setLanded((n) => Math.min(flyers, n + 1));
+        }}
+      />
       <h1>{title}</h1>
       {stars !== null && (
         <div className="result-stars" aria-label={`${stars} ${t("common.stars")}`}>
@@ -30,7 +58,7 @@ export function ResultScreen({ title, stars, lines, shells = 0, evolved = false,
               className={i <= stars ? "star-on" : "star-off"}
               initial={{ scale: 0, rotate: -90 }}
               animate={{ scale: 1, rotate: 0 }}
-              transition={{ delay: 0.25 * i, type: "spring" }}
+              transition={{ delay: STAR_STEP * i, type: "spring" }}
             >
               <Asset k="star" size="xxl" decorative />
             </motion.span>
@@ -38,7 +66,7 @@ export function ResultScreen({ title, stars, lines, shells = 0, evolved = false,
         </div>
       )}
       {shells > 0 && (
-        <motion.p className="result-shells" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
+        <motion.p ref={fromRef} className="result-shells" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
           <Asset k="shell" size="lg" decorative /> +<CountUp to={shells} /> <span>{t("common.shells").toLowerCase()}</span>
           <span className="sr-only">{t("result.shellsEarned", { count: shells })}</span>
         </motion.p>

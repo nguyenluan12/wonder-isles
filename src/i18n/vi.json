@@ -41,7 +41,9 @@
     "suggestNode": "Chào {{name}}! Mình đi {{node}} ở {{region}} nhé?",
     "suggestDone": "Chào {{name}}! Bạn đã thắp sáng mọi Hải Đăng. Giỏi quá!",
     "go": "Đi thôi!",
-    "badges": "Huy hiệu"
+    "badges": "Huy hiệu",
+    "musicOn": "Bật nhạc nền",
+    "musicOff": "Tắt nhạc nền"
   },
   "region": {
     "patrolTitle": "Sương mù đang phủ {{region}}!",
@@ -79,7 +81,9 @@
     "wearing": "Đang đeo",
     "takeOff": "Tháo",
     "buy": "Mua",
-    "notEnough": "Chưa đủ vỏ sò"
+    "notEnough": "Chưa đủ vỏ sò",
+    "tryOn": "Thử {{name}}",
+    "tryLooks": "{{name}} trông thế nào nhỉ?"
   },
   "sleep": {
     "title": "Hôm nay chơi đủ rồi!",

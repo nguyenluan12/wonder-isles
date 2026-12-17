@@ -190,6 +190,7 @@ export const THEME: Record<string, AssetDef> = {
   "ui-back": { emoji: "⬅️", label: "quay lại" },
   "ui-close": { emoji: "✖️", label: "thoát" },
   "ui-mute": { emoji: "🔇", label: "tắt tiếng" },
+  "ui-music": { emoji: "🎵", label: "nhạc nền" },
   "ui-badges": { emoji: "🏅", label: "huy hiệu" },
   "ui-home": { emoji: "🏠", label: "khu nhà" },
   "ui-shop": { emoji: "🛍️", label: "tiệm" },

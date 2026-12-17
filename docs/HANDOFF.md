@@ -15,6 +15,9 @@ Chủ dự án cho Claude tự quyết git. Quy ước: `master` là nhánh chí
 - Đáp án: đúng → xanh + dấu tick bật ra; sai → rung + chớp đỏ (`minigames/shared/ChoiceGrid.tsx`).
 - Nền màn chơi theo đảo: `PlayBackdrop.tsx` (ký hiệu môn học trôi, màu theo `--island`). Màn chào: tiêu đề nảy từng chữ + `SeaBackground`.
 - Màn chờ khi tải (CSS trong `index.html`), huy hiệu có vệt sáng, thú vui mừng khi đeo phụ kiện, khu nhà là sân cỏ có hàng rào (CSS `.yard`).
+- Tiệm: thú đứng dưới đèn sân khấu (`.shop-stage`), món đồ đặt trên bệ (`.pedestal`); chạm bệ = **thử đồ** (chưa cần mua, `aria-pressed`, phụ kiện rơi xuống đầu + pháo giấy + "… trông thế nào nhỉ?").
+- Màn kết quả: mỗi sao bật ra kèm tiếng `ting` (nhịp `STAR_STEP`), rồi khúc mừng; vỏ sò kiếm được bay về bộ đếm góc trên (`components/ShellFlight.tsx`, tối đa 8 chiếc, mỗi chiếc tiếng `coin` + bộ đếm nảy).
+- Nhạc nền tự sinh (`platform/music.ts`): vòng giai điệu ngũ cung ~16 giây + nốt trầm, **mặc định tắt**, nút 🎵 trên bản đồ (localStorage `qdtt-music`). Im khi bấm tắt tiếng (`onMuteChange` trong `sfx.ts`) hoặc khi trang bị ẩn; nếu đã bật từ trước thì phát sau lần chạm đầu (`startMusicOnGesture` trong `main.tsx`). Hiệu ứng và nhạc dùng chung `audio()` của `sfx.ts`.
 - **Lưu ý test E2E:** đừng dùng animation `transform` lặp vô hạn trên phần tử cần bấm — Playwright chờ phần tử "đứng yên" mãi. Dùng `box-shadow`/màu cho hiệu ứng lặp.
 - Xem nhanh: `npm run dev` → `#/dev/gallery` (chỉ có ở dev).
 - Mọi hoạt ảnh tôn trọng `prefers-reduced-motion` (`useReducedMotion` / media query).
@@ -50,13 +53,8 @@ Toán: Rừng Cộng Trừ, Bãi Hình Khối (Mầm/Chồi), Núi Nhân Chia (C
 
 ## Việc tiếp theo (theo thứ tự)
 1. **Chạy test tích hợp Supabase** khi chủ dự án đã tạo tài khoản phụ huynh thử (hướng dẫn ở `docs/next/supabase-sync.md`). Nếu đăng ký báo lỗi email/redirect thì nhắc chủ dự án chỉnh Site URL.
-2. **Đồ họa còn lại:**
-   - Tiệm phụ kiện: đặt món đồ trên bệ, có hiệu ứng "thử đồ".
-   - Màn kết quả: mỗi sao bật ra kèm một tiếng "ting".
-   - Hiệu ứng vỏ sò bay về bộ đếm.
-   - Nhạc nền nhẹ tự sinh bằng WebAudio (mặc định tắt).
-3. **Nội dung:** đưa Vườn Thú, Nhà Của Em, Thung Lũng Nam Châm, Xưởng Ánh Sáng lên ~30 câu mỗi dải (Chợ Cảng và Hồ Chìm Nổi đã đạt).
-4. **Mốc C:** đóng gói Capacitor (`docs/next/capacitor.md`); giáo viên/lớp học (phác thảo ở cuối `docs/next/supabase-sync.md`).
+2. **Nội dung:** đưa Vườn Thú, Nhà Của Em, Thung Lũng Nam Châm, Xưởng Ánh Sáng lên ~30 câu mỗi dải (Chợ Cảng và Hồ Chìm Nổi đã đạt).
+3. **Mốc C:** đóng gói Capacitor (`docs/next/capacitor.md`); giáo viên/lớp học (phác thảo ở cuối `docs/next/supabase-sync.md`).
 
 ## Ghi chú kỹ thuật dễ vấp
 - Màn hình (trừ ProfilesScreen) được lazy-load → trong test dùng `findBy…` cho phần tử đầu tiên của màn mới.

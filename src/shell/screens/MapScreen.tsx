@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
 import { totalStars } from "../../core/progression";
+import { isMusicOn, setMusicOn } from "../../platform/music";
 import { isMuted, setMuted } from "../../platform/sfx";
 import { useGame } from "../../state/GameProvider";
 import { isSleeping } from "../../state/gameStore";
@@ -22,6 +23,7 @@ export function MapScreen() {
   const signOut = useGame((s) => s.signOut);
   const companion = companionOf(profile, progress);
   const [muted, setMutedState] = useState(isMuted);
+  const [music, setMusicState] = useState(isMusicOn);
   const suggestion = suggestNext(getSubjects(), profile.tier, progress, Date.now());
   const suggestionText =
     suggestion.kind === "patrol"
@@ -45,6 +47,17 @@ export function MapScreen() {
           }}
         >
           <Asset k={muted ? "ui-mute" : "speaker"} size="md" decorative />
+        </button>
+        <button
+          type="button"
+          className={`icon-btn ${music ? "" : "icon-off"}`}
+          aria-label={music ? t("map.musicOff") : t("map.musicOn")}
+          onClick={() => {
+            setMusicOn(!music);
+            setMusicState(!music);
+          }}
+        >
+          <Asset k="ui-music" size="md" decorative />
         </button>
         <button type="button" className="icon-btn" aria-label={t("map.badges")} onClick={() => navigate("/badges")}>
           <Asset k="ui-badges" size="md" decorative />
