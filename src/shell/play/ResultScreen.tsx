@@ -9,6 +9,8 @@ import { Companion } from "../components/Companion";
 import { companionOf, useActive } from "../hooks";
 import { Asset } from "../components/Asset";
 import { ShellFlight } from "../components/ShellFlight";
+import { homeItem } from "../../core/home";
+import { ripeFruits } from "../../core/tree";
 
 const STAR_STEP = 0.25; // giây giữa hai sao bật ra
 const MAX_FLYERS = 8;
@@ -118,6 +120,7 @@ export function ResultScreen({ title, stars, lines, shells = 0, evolved = false,
           <li key={l}>{l}</li>
         ))}
       </ul>
+      <HomeNews />
       {evolved ? (
         <motion.div
           className="evolution"
@@ -138,5 +141,31 @@ export function ResultScreen({ title, stars, lines, shells = 0, evolved = false,
         {t("common.continue")} ▶
       </button>
     </main>
+  );
+}
+
+/** Tin từ khu nhà: heo đất còn thiếu bao nhiêu, cây vừa ra quả — nối việc học với ngôi nhà. */
+function HomeNews() {
+  const { t } = useTranslation();
+  const { profile } = useActive();
+  const goal = profile.home.goal ? homeItem(profile.home.goal) : undefined;
+  const fruits = ripeFruits(profile.ledger).length;
+  if (!goal && fruits === 0) return null;
+  const missing = goal ? Math.max(0, goal.price - profile.shells) : 0;
+  return (
+    <div className="home-news">
+      {goal && (
+        <p className="news-line">
+          <Asset k="ui-piggy" size="md" decorative />
+          <span>{missing > 0 ? t("home.goalNeed", { count: missing, name: goal.name }) : t("home.goalReady", { name: goal.name })}</span>
+        </p>
+      )}
+      {fruits > 0 && (
+        <p className="news-line">
+          <Asset k="kt-apple" size="md" decorative />
+          <span>{t("result.fruit", { count: fruits })}</span>
+        </p>
+      )}
+    </div>
   );
 }

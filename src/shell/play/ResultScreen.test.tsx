@@ -53,3 +53,17 @@ describe("ResultScreen", () => {
     expect(screen.getByRole("group", { name: "Vỏ sò: +7" })).toBeInTheDocument();
   });
 });
+
+describe("ResultScreen home news", () => {
+  it("shows how far the savings goal is", async () => {
+    const store = createGameStore(new MemoryRepo(), { persistent: true });
+    await store.getState().createProfile({ name: "Na", age: 6, species: "cu-meo" });
+    await store.getState().setHomeGoal("sofa");
+    render(
+      <GameProvider store={store}>
+        <ResultScreen title="Xong!" stars={2} lines={[]} onContinue={() => {}} />
+      </GameProvider>,
+    );
+    expect(screen.getByText("Còn 45 vỏ nữa là mua được Ghế sofa!")).toBeInTheDocument();
+  });
+});

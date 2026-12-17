@@ -80,7 +80,8 @@
     "shellsEarned": "+{{count}} vỏ sò",
     "firstTry": "Đúng ngay lần đầu: {{correct}}/{{total}}",
     "accuracy": "Chính xác",
-    "time": "Thời gian"
+    "time": "Thời gian",
+    "fruit": "Cây Tri Thức có {{count}} quả chín! Về nhà hái nhé."
   },
   "shop": {
     "title": "Tiệm phụ kiện",
