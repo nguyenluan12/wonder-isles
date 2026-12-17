@@ -99,7 +99,7 @@ Toán: Rừng Cộng Trừ, Bãi Hình Khối (Mầm/Chồi), Núi Nhân Chia (C
   - Thêm nội dung: 12–20 món mỗi phòng.
   - Sân chơi và ao cá riêng.
   - Giai đoạn 4 bạn bè: làm theo `docs/next/ban-be.md`, cần tài khoản Supabase thử.
-0. **Tiếp đợt hoạt hình/Duolingo:** vẽ Hộ Vệ thành nhân vật SVG riêng (hiện là Fluent Emoji; đã có lời thoại), thú phản ứng ở màn đảo/bản đồ.
+0. **Tiếp đợt hoạt hình/Duolingo:** vẽ Hộ Vệ thành nhân vật SVG riêng (hiện là Fluent Emoji; đã có lời thoại). Màn đảo đã có thú nói theo tình hình: sương mù → vùng đang dở → cả đảo sáng (`island.say*`).
 1. **Chạy test tích hợp Supabase** khi chủ dự án đã tạo tài khoản phụ huynh thử (hướng dẫn ở `docs/next/supabase-sync.md`). Nếu đăng ký báo lỗi email/redirect thì nhắc chủ dự án chỉnh Site URL.
 2. **Nội dung:** ĐÃ đưa Vườn Thú, Nhà Của Em, Thung Lũng Nam Châm, Xưởng Ánh Sáng lên ~30 câu mỗi dải (2026-12-18, id `en2/en3/ph2/ph3.<dải>.1NN`; thêm 18 con vật, 11 đồ vật, la bàn/kính lúp/kính râm… vào theme).
    - Còn mỏng: `en.numbers` mam (5 câu), `phys.materials` tan (2 câu), `phys.density` tan (8 câu), `en.vocab` tan (12 câu). Cách làm nhanh: viết script Python tạm ở scratchpad nối thêm vào `items.json` (đừng định dạng lại câu cũ), id mới không trùng, rồi chạy `npm run validate:content`.

@@ -135,6 +135,7 @@ describe("islands with several regions", () => {
     await renderApp("#/island/so-hoc", withChild(7));
     expect(await screen.findByRole("button", { name: "Rừng Cộng Trừ" })).toBeEnabled();
     expect(screen.getByRole("button", { name: /Núi Nhân Chia — Chưa mở/ })).toBeDisabled();
+    expect(screen.getByText("Mình cùng khám phá Rừng Cộng Trừ nhé!")).toBeInTheDocument();
   });
 
   it("opens the next region once the first is conquered", async () => {

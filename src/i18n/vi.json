@@ -287,7 +287,10 @@
     "goalReadyHome": "Đủ vỏ mua {{name}} rồi! Vào phòng, bấm Trang trí để mua nhé!"
   },
   "island": {
-    "unlockHint": "Hạ Hộ Vệ của vùng trước để mở vùng tiếp theo nhé!"
+    "unlockHint": "Hạ Hộ Vệ của vùng trước để mở vùng tiếp theo nhé!",
+    "sayFoggy": "Sương mù lại phủ {{region}} rồi! Mình đi tuần tra xua sương nhé?",
+    "sayNext": "Mình cùng khám phá {{region}} nhé!",
+    "sayAllLit": "Cả {{island}} sáng rực rồi! Bạn giỏi quá!"
   },
   "studio": {
     "tab": "📝 Xưởng câu hỏi",

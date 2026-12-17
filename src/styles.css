@@ -780,3 +780,4 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .visit-card .sort-pool { gap: 8px; min-height: 0; }
 .visit-card .sort-pool .card { flex: 1 1 40%; }
 .visit-card .sort-bins { gap: 10px; }
+.island-companion { display: flex; justify-content: center; margin-top: 18px; }
