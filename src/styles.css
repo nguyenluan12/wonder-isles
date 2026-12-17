@@ -231,3 +231,4 @@ h1, h2, h3 { margin: 0.3em 0; line-height: 1.2; }
 .region-card-icon { font-size: 3rem; }
 .region-card-status { font-size: 1.1rem; }
 .hint-text { text-align: center; font-weight: 700; color: var(--ink-soft); }
+.loading { font-size: 4rem; }

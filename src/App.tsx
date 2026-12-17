@@ -1,16 +1,20 @@
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { HashRouter, Navigate, Outlet, Route, Routes } from "react-router";
-import { CreateProfileScreen } from "./shell/screens/CreateProfileScreen";
-import { HomeScreen } from "./shell/screens/HomeScreen";
-import { IslandScreen } from "./shell/screens/IslandScreen";
-import { MapScreen } from "./shell/screens/MapScreen";
-import { ParentScreen } from "./shell/screens/ParentScreen";
-import { PlayScreen } from "./shell/screens/PlayScreen";
 import { ProfilesScreen } from "./shell/screens/ProfilesScreen";
-import { RegionScreen } from "./shell/screens/RegionScreen";
-import { ShopScreen } from "./shell/screens/ShopScreen";
 import { useGame } from "./state/GameProvider";
+
+// Màn hồ sơ tải ngay; các màn khác tải khi cần để mở app nhanh hơn.
+const CreateProfileScreen = lazy(() =>
+  import("./shell/screens/CreateProfileScreen").then((m) => ({ default: m.CreateProfileScreen })),
+);
+const HomeScreen = lazy(() => import("./shell/screens/HomeScreen").then((m) => ({ default: m.HomeScreen })));
+const IslandScreen = lazy(() => import("./shell/screens/IslandScreen").then((m) => ({ default: m.IslandScreen })));
+const MapScreen = lazy(() => import("./shell/screens/MapScreen").then((m) => ({ default: m.MapScreen })));
+const ParentScreen = lazy(() => import("./shell/screens/ParentScreen").then((m) => ({ default: m.ParentScreen })));
+const PlayScreen = lazy(() => import("./shell/screens/PlayScreen").then((m) => ({ default: m.PlayScreen })));
+const RegionScreen = lazy(() => import("./shell/screens/RegionScreen").then((m) => ({ default: m.RegionScreen })));
+const ShopScreen = lazy(() => import("./shell/screens/ShopScreen").then((m) => ({ default: m.ShopScreen })));
 
 export const PLAYTIME_TICK_SECONDS = 15;
 
@@ -40,21 +44,23 @@ export function App() {
     <HashRouter>
       <PlaytimeTracker />
       {!persistent && <div className="banner">{t("app.notSaved")}</div>}
-      <Routes>
-        <Route path="/" element={<ProfilesScreen />} />
-        <Route path="/new" element={<CreateProfileScreen />} />
-        <Route path="/parent" element={<ParentScreen />} />
-        <Route element={<RequireProfile />}>
-          <Route path="/map" element={<MapScreen />} />
-          <Route path="/island/:islandId" element={<IslandScreen />} />
-          <Route path="/region/:regionId" element={<RegionScreen />} />
-          <Route path="/play/:regionId/:nodeId" element={<PlayScreen />} />
-          <Route path="/patrol/:regionId" element={<PlayScreen patrol />} />
-          <Route path="/shop" element={<ShopScreen />} />
-          <Route path="/home" element={<HomeScreen />} />
-        </Route>
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
+      <Suspense fallback={<div className="screen screen-center sea loading">🏝️</div>}>
+        <Routes>
+          <Route path="/" element={<ProfilesScreen />} />
+          <Route path="/new" element={<CreateProfileScreen />} />
+          <Route path="/parent" element={<ParentScreen />} />
+          <Route element={<RequireProfile />}>
+            <Route path="/map" element={<MapScreen />} />
+            <Route path="/island/:islandId" element={<IslandScreen />} />
+            <Route path="/region/:regionId" element={<RegionScreen />} />
+            <Route path="/play/:regionId/:nodeId" element={<PlayScreen />} />
+            <Route path="/patrol/:regionId" element={<PlayScreen patrol />} />
+            <Route path="/shop" element={<ShopScreen />} />
+            <Route path="/home" element={<HomeScreen />} />
+          </Route>
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </Suspense>
     </HashRouter>
   );
 }
