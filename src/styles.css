@@ -571,7 +571,8 @@ button.dh-room:hover, .dh-garden:hover { transform: translateY(-3px); box-shadow
 .goal-bar span[data-ready] { background: linear-gradient(#4ade80, #16a34a); }
 .goal-clear { align-self: flex-end; }
 .goal-compact { flex-direction: row; align-items: center; gap: 12px; border: 3px solid #f9a8d4; width: min(100%, 460px); margin: 0 auto; padding: 8px 14px; cursor: pointer; font: inherit; color: var(--ink); }
-.goal-ready { animation: pulse 1.6s ease-in-out infinite; }
+.goal-ready { animation: goal-glow 1.6s ease-in-out infinite; }
+@keyframes goal-glow { 50% { box-shadow: 0 0 0 6px #4ade8066, 0 6px 0 #0002; } }
 
 /* Cảnh mở đầu và hoạt cảnh xây nhà */
 .intro-card, .build-card { background: var(--card); border-radius: 28px; padding: 22px; max-width: 520px; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 14px; box-shadow: 0 10px 0 #0003; text-align: center; }
