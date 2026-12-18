@@ -297,6 +297,15 @@ Phản hồi chủ dự án: vai trò chưa rõ, tạo tài khoản khó, soạn
 - Xưởng câu hỏi: câu trắc nghiệm/đúng-sai có ô **Đoạn văn đọc hiểu** (`CustomQuestion.passage`, `KIND_HAS_PASSAGE`); dán hàng loạt dùng dòng `> đoạn văn` cho các câu bên dưới; phiếu in hiện đoạn văn một lần cho nhóm câu liền nhau; bộ mẫu "Đọc hiểu: Chú mèo Mướp". Đi qua file chia sẻ và bộ đề của lớp trên mạng. Câu có thể đánh dấu **tiếng Anh** (`CustomQuestion.lang = "en-US"`, dán bằng dòng `@en`/`@vi`): đề, đoạn văn, các bước sắp xếp đọc bằng giọng Anh.
 - Nên mở rộng: thêm đoạn truyện (mỗi đoạn 2–4 câu hỏi). `vi.words` dải chồi đã có 20 câu (tổng 294 câu).
 
+## Chợ Đồng Hồ — vùng Toán thứ 4 (2026-12-18)
+- Vùng `cho-dong-ho` trên Đảo Số Học (Hộ Vệ: Mèo Bán Hàng đội mũ), bộ sinh `src/subjects/math/measure.ts` (gọi từ `generateMath`):
+  - `math.compare` (mọi dải): mầm so nhóm hình nhiều hơn/ít hơn (2–3 nhóm, đếm được); chồi/tấn chọn dấu < > =, số lớn nhất/bé nhất, xếp từ bé đến lớn (order-sequence).
+  - `math.time` (chồi/tấn): đọc đồng hồ giờ đúng / giờ rưỡi (hình `clock-H`, `clock-H-30` = emoji 🕐–🕧), chọn đồng hồ theo giờ, thứ trong tuần; tấn thêm “sau n giờ” và đổi giờ → phút (number-input).
+  - `math.money` (chồi/tấn): cộng tờ tiền, mua hai món, tiền trả lại (phương án sai “cộng thay vì trừ”), tấn thêm mua nhiều món cùng giá (nhân) và đổi tiền (chia).
+- Cách ghi số: số dùng khoảng trắng không ngắt ngăn lớp như SGK (`formatNumber`: 45 213), tiền dùng dấu chấm như giá ở chợ (`formatMoney`: 5.000 đồng).
+- 8 nhãn lỗi mới `compare.*`, `time.*`, `money.*`; test `measure.test.ts` kiểm cả nhãn + gợi ý phụ huynh. `Asset` có `data-asset={k}` để CSS phóng to riêng mặt đồng hồ.
+- Dải mầm giờ đi Rừng Cộng Trừ → Bãi Hình Khối → Chợ Đồng Hồ rồi mới sang Đảo Chữ Việt.
+
 ## Đảo Cuộc Sống (2026-12-18)
 - Môn thứ 5 `src/subjects/life/` (đứng cuối `SUBJECTS`): Tự nhiên & Xã hội và kỹ năng an toàn, đảo `cuoc-song` 🌱, mọi dải tuổi, 2 vùng:
   - **Vườn Cơ Thể** (`life.body`, `life.health`): giác quan, cơ quan (tim/phổi/não/dạ dày), rửa tay 5 bước, đánh răng, ăn uống đủ chất / tháp dinh dưỡng, ngủ đủ, sơ cứu đứt tay. Hộ Vệ: Gấu Trúc (`panda: true` — tai sẫm + quầng mắt).

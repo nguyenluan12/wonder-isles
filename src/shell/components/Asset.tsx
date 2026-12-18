@@ -13,5 +13,12 @@ export function Asset({ k, size = "md", className = "", decorative = false }: { 
   const svg = CUSTOM_ART[k] ?? ART[k];
   const a11y = decorative ? { "aria-hidden": true as const } : { role: "img", "aria-label": def.label };
   const cls = `asset asset-${size} ${def.faded ? "asset-faded" : ""} ${className}`;
-  return svg ? <span {...a11y} className={cls} dangerouslySetInnerHTML={{ __html: svg }} /> : <span {...a11y} className={cls}>{def.emoji}</span>;
+  // data-asset: CSS chỉnh riêng vài nhóm hình cần to hơn (vd. mặt đồng hồ phải đọc được kim).
+  return svg ? (
+    <span {...a11y} className={cls} data-asset={k} dangerouslySetInnerHTML={{ __html: svg }} />
+  ) : (
+    <span {...a11y} className={cls} data-asset={k}>
+      {def.emoji}
+    </span>
+  );
 }

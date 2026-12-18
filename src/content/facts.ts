@@ -3,6 +3,13 @@
  * Xoay vòng tất định theo tiến độ (không ngẫu nhiên). Vùng mới: thêm ít nhất 5 câu (facts.test.ts kiểm).
  */
 export const FUN_FACTS: Record<string, readonly string[]> = {
+  "cho-dong-ho": [
+    "Kim ngắn chỉ giờ, kim dài chỉ phút — kim dài đi hết một vòng là một giờ.",
+    "Một ngày có 24 giờ, một giờ có 60 phút.",
+    "Một tuần có 7 ngày, bắt đầu từ thứ Hai và kết thúc vào Chủ nhật.",
+    "Tiền giấy Việt Nam in hình Bác Hồ ở mặt trước, mỗi tờ một màu riêng.",
+    "Dấu “<” và “>” giống miệng cá sấu: luôn há về phía số lớn hơn!",
+  ],
   "rung-cong-tru": [
     "Số 0 rất đặc biệt: cộng một số với 0 thì số đó vẫn giữ nguyên!",
     "Cộng theo thứ tự nào cũng được: 3 + 5 cũng bằng 5 + 3.",

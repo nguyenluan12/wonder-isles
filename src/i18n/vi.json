@@ -246,7 +246,15 @@
     "life_animals": "Chưa phân biệt đặc điểm các con vật",
     "life_weather": "Chưa nhận ra hiện tượng thời tiết",
     "life_seasons": "Nhầm các mùa trong năm",
-    "hazard_safe": "Chạm nhầm vật an toàn khi tìm chỗ nguy hiểm"
+    "hazard_safe": "Chạm nhầm vật an toàn khi tìm chỗ nguy hiểm",
+    "compare_wrong": "Nhầm khi so sánh nhiều hơn / ít hơn, lớn hơn / bé hơn",
+    "compare_sign": "Nhầm chiều dấu < và >",
+    "time_hour": "Đọc sai kim giờ",
+    "time_minute": "Nhầm giờ đúng và giờ rưỡi",
+    "time_elapsed": "Tính sai thời gian trôi qua",
+    "time_days": "Chưa nhớ thứ tự các ngày trong tuần",
+    "money_add": "Cộng tiền chưa đúng",
+    "money_change": "Tính tiền trả lại chưa đúng (cộng thay vì trừ)"
   },
   "minigame": {
     "listenAgain": "Nghe lại",
@@ -671,7 +679,15 @@
     "life_animals": "Xem tranh hoặc đi sở thú cùng con, hỏi: con này đẻ trứng hay đẻ con? ăn cỏ hay ăn thịt? sống ở đâu?",
     "life_weather": "Mỗi sáng cùng con nhìn trời, đoán hôm nay nắng hay mưa và chọn quần áo, ô, mũ cho phù hợp.",
     "life_seasons": "Xem lại ảnh gia đình theo các tháng, cùng con nói: lúc đó trời nóng hay lạnh, là mùa nào?",
-    "hazard_safe": "Cùng con đi một vòng trong nhà, chơi “chỉ ra chỗ nguy hiểm”: con chỉ, bố mẹ hỏi “vì sao?” để con nói được lý do."
+    "hazard_safe": "Cùng con đi một vòng trong nhà, chơi “chỉ ra chỗ nguy hiểm”: con chỉ, bố mẹ hỏi “vì sao?” để con nói được lý do.",
+    "compare_wrong": "Đặt hai nhóm đồ chơi cạnh nhau, cùng con xếp thành từng cặp một-một: nhóm nào còn thừa là nhóm nhiều hơn.",
+    "compare_sign": "Vẽ dấu thành “miệng cá sấu” luôn há về phía số lớn hơn; cùng con đọc to “bé hơn”, “lớn hơn”.",
+    "time_hour": "Cùng con xem đồng hồ kim thật vào các mốc trong ngày (giờ ăn, giờ ngủ); hỏi “kim ngắn chỉ số mấy?”.",
+    "time_minute": "Chỉ cho con: kim dài ở số 12 là giờ đúng, ở số 6 là 30 phút (giờ rưỡi).",
+    "time_elapsed": "Hỏi con những câu gần gũi: “Con đi học lúc 7 giờ, 4 giờ sau là mấy giờ?” rồi cùng xoay kim đồng hồ để kiểm tra.",
+    "time_days": "Treo tờ lịch tuần, mỗi tối cùng con gạch ngày hôm nay và đọc tên ngày mai.",
+    "money_add": "Chơi “bán hàng” với tiền giấy thật hoặc tiền đồ chơi: con làm người mua, tự cộng giá các món.",
+    "money_change": "Khi đi chợ, cho con cầm tờ tiền và đoán xem cô bán hàng sẽ trả lại bao nhiêu, rồi cùng đếm tiền thừa."
   },
   "assign": {
     "title": "Giao bài",

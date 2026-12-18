@@ -17,6 +17,9 @@ export const mathSubject: SubjectModule = {
     { id: "math.shapes", name: "Nhận biết hình", gdptRef: "GDPT 2018 – Toán 1: hình vuông, hình tròn, hình tam giác", tiers: ["mam", "choi"] },
     { id: "math.mul", name: "Phép nhân", gdptRef: "GDPT 2018 – Toán 2–4: bảng nhân, nhân với số có một chữ số", tiers: ["choi", "tan"] },
     { id: "math.div", name: "Phép chia", gdptRef: "GDPT 2018 – Toán 2–4: bảng chia, chia cho số có một chữ số", tiers: ["choi", "tan"] },
+    { id: "math.compare", name: "So sánh số", gdptRef: "GDPT 2018 – Toán 1–4: nhiều hơn/ít hơn, so sánh và sắp xếp các số", tiers: ["mam", "choi", "tan"] },
+    { id: "math.time", name: "Xem giờ, ngày trong tuần", gdptRef: "GDPT 2018 – Toán 1–3: xem đồng hồ, ngày–giờ–phút", tiers: ["choi", "tan"] },
+    { id: "math.money", name: "Tiền Việt Nam", gdptRef: "GDPT 2018 – Toán 2–3: tiền Việt Nam, mua bán, trả lại tiền", tiers: ["choi", "tan"] },
   ],
   regions: [
     {
@@ -56,6 +59,19 @@ export const mathSubject: SubjectModule = {
         { id: "nui-nhan-chia.practice-2", kind: "practice", title: "Luyện tập 2" },
         { id: "nui-nhan-chia.practice-3", kind: "practice", title: "Luyện tập 3" },
         { id: "nui-nhan-chia.challenge", kind: "challenge", title: "Hộ Vệ Núi" },
+      ],
+    },
+    {
+      id: "cho-dong-ho",
+      islandId: "so-hoc",
+      name: "Chợ Đồng Hồ",
+      skills: ["math.compare", "math.time", "math.money"],
+      nodes: [
+        { id: "cho-dong-ho.lesson", kind: "lesson", title: "Khám phá" },
+        { id: "cho-dong-ho.practice-1", kind: "practice", title: "Luyện tập 1" },
+        { id: "cho-dong-ho.practice-2", kind: "practice", title: "Luyện tập 2" },
+        { id: "cho-dong-ho.practice-3", kind: "practice", title: "Luyện tập 3" },
+        { id: "cho-dong-ho.challenge", kind: "challenge", title: "Hộ Vệ Chợ" },
       ],
     },
   ],
