@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import type { Item, MiniGameType } from "../content/types";
 import { REVEAL_MS } from "./float-sink-lab";
 import { FLIP_BACK_MS, previewMs } from "./memory-flip";
+import { PULL_MS } from "./magnet-lab";
 import { getPlugin } from "./registry";
 import type { HintLevel } from "./types";
 
@@ -21,7 +22,7 @@ afterEach(() => vi.useRealTimers());
 
 describe("registry", () => {
   it("has a plugin for every minigame type whose schema accepts its payloads", () => {
-    for (const type of ["multiple-choice", "number-input", "drag-match", "order-sequence", "listen-choose", "float-sink-lab", "sort-bins", "memory-flip"] as const) {
+    for (const type of ["multiple-choice", "number-input", "drag-match", "order-sequence", "listen-choose", "float-sink-lab", "sort-bins", "memory-flip", "magnet-lab"] as const) {
       expect(getPlugin(type).type).toBe(type);
     }
   });
@@ -297,6 +298,37 @@ describe("float-sink-lab", () => {
   it("highlights the right button at hint level 3", () => {
     renderPlugin(makeItem("float-sink-lab", payload), 3);
     expect(screen.getByRole("button", { name: /Nổi/ })).toHaveAttribute("data-hint", "true");
+  });
+});
+
+describe("magnet-lab", () => {
+  const ring = { object: { asset: "ring", name: "Nhẫn vàng" }, magnetic: false, misconceptionTag: "physics.all-metals-magnetic" };
+  const nail = { object: { asset: "nail", name: "Con ốc sắt" }, magnetic: true };
+
+  it("slides the magnet over, then reports a correct prediction", () => {
+    vi.useFakeTimers();
+    const { onAnswer, container } = renderPlugin(makeItem("magnet-lab", nail));
+    fireEvent.click(screen.getByRole("button", { name: /^Bị hút/ }));
+    expect(onAnswer).not.toHaveBeenCalled();
+    expect(container.querySelector(".mlab")).toHaveAttribute("data-phase", "pull");
+    act(() => vi.advanceTimersByTime(PULL_MS));
+    expect(onAnswer).toHaveBeenCalledWith({ correct: true });
+    expect(screen.getByRole("status")).toHaveTextContent("Con ốc sắt bị nam châm hút!");
+    expect(container.querySelector(".mlab")).toHaveAttribute("data-stuck", "true");
+  });
+
+  it("reports the misconception when a non-iron metal is expected to stick", () => {
+    vi.useFakeTimers();
+    const { onAnswer } = renderPlugin(makeItem("magnet-lab", ring));
+    fireEvent.click(screen.getByRole("button", { name: /^Bị hút/ }));
+    act(() => vi.advanceTimersByTime(PULL_MS));
+    expect(onAnswer).toHaveBeenCalledWith({ correct: false, errorTag: "physics.all-metals-magnetic" });
+    expect(screen.getByRole("status")).toHaveTextContent("Nhẫn vàng không bị hút.");
+  });
+
+  it("highlights the right button at hint level 3", () => {
+    renderPlugin(makeItem("magnet-lab", ring), 3);
+    expect(screen.getByRole("button", { name: /Không bị hút/ })).toHaveAttribute("data-hint", "true");
   });
 });
 

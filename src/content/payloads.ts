@@ -77,6 +77,14 @@ export const FloatSinkPayloadSchema = z.object({
   misconceptionTag: z.string().min(1).optional(),
 });
 
+/** Thí nghiệm nam châm: đoán vật có bị hút không. */
+export const MagnetLabPayloadSchema = z.object({
+  object: z.object({ asset: z.string().min(1), name: z.string().min(1) }),
+  magnetic: z.boolean(),
+  /** Gắn khi trẻ đoán sai, vd. "physics.all-metals-magnetic". */
+  misconceptionTag: z.string().min(1).optional(),
+});
+
 export const SortBinsPayloadSchema = z
   .object({
     bins: z
@@ -99,4 +107,5 @@ export const PAYLOAD_SCHEMAS: Record<MiniGameType, z.ZodType> = {
   "float-sink-lab": FloatSinkPayloadSchema,
   "sort-bins": SortBinsPayloadSchema,
   "memory-flip": MemoryFlipPayloadSchema,
+  "magnet-lab": MagnetLabPayloadSchema,
 };

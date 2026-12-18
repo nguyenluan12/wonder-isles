@@ -204,7 +204,11 @@
       "faceDown": "Thẻ úp số {{n}}",
       "look": "Nhìn thật kỹ nhé, sắp úp thẻ rồi!",
       "find": "Lật hai thẻ để tìm cặp — còn {{left}} cặp."
-    }
+    },
+    "attracted": "Bị hút",
+    "notAttracted": "Không bị hút",
+    "resultAttracted": "{{name}} bị nam châm hút!",
+    "resultNotAttracted": "{{name}} không bị hút."
   },
   "placement": {
     "title": "Kiểm tra hành trang!",

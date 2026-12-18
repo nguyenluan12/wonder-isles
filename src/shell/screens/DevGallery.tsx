@@ -27,6 +27,10 @@ export function DevGallery() {
         Xem cảnh hải đăng
       </button>
       {light && <LighthouseCinematic regionId="vuon-thu" name="Na" onDone={() => setLight(false)} />}
+      <section className="dev-magnet">
+        <h2>Nam châm</h2>
+        <MagnetDemo />
+      </section>
       <section className="dev-memory">
         <h2>Lật thẻ</h2>
         <MemoryDemo />
@@ -79,4 +83,10 @@ function MemoryDemo() {
   const { Component } = getPlugin("memory-flip");
   const item = countingMemoryItem("math.add", 3, mulberry32(7));
   return <Component item={item as never} tier="mam" hintLevel={0} onAnswer={() => undefined} />;
+}
+
+function MagnetDemo() {
+  const { Component } = getPlugin("magnet-lab");
+  const item = { id: "dev.magnet", skillId: "phys.magnets", tier: "choi", difficulty: 2, minigame: "magnet-lab", prompt: "?", hints: ["", "", ""], payload: { object: { asset: "scissors", name: "Lưỡi kéo" }, magnetic: true } };
+  return <Component item={item as never} tier="choi" hintLevel={0} onAnswer={() => undefined} />;
 }

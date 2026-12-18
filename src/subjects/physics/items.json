@@ -12044,5 +12044,322 @@
       ]
     },
     "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph2.mam.117",
+    "skillId": "phys.magnets",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "magnet-lab",
+    "prompt": "Thí nghiệm: nam châm có hút con ốc sắt không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem vật này làm bằng gì nhé.",
+      "Nam châm chỉ hút đồ bằng sắt (hoặc thép).",
+      "Con ốc sắt làm bằng sắt nên bị nam châm hút."
+    ],
+    "payload": {
+      "object": {
+        "asset": "nail",
+        "name": "Con ốc sắt"
+      },
+      "magnetic": true
+    }
+  },
+  {
+    "id": "ph2.mam.118",
+    "skillId": "phys.magnets",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "magnet-lab",
+    "prompt": "Thí nghiệm: nam châm có hút lông vũ không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem vật này làm bằng gì nhé.",
+      "Nam châm chỉ hút đồ bằng sắt (hoặc thép).",
+      "Lông vũ không phải sắt nên không bị hút."
+    ],
+    "payload": {
+      "object": {
+        "asset": "feather",
+        "name": "Lông vũ"
+      },
+      "magnetic": false
+    }
+  },
+  {
+    "id": "ph2.mam.119",
+    "skillId": "phys.magnets",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "magnet-lab",
+    "prompt": "Thí nghiệm: nam châm có hút kẹp giấy không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem vật này làm bằng gì nhé.",
+      "Nam châm chỉ hút đồ bằng sắt (hoặc thép).",
+      "Kẹp giấy làm bằng sắt nên bị nam châm hút."
+    ],
+    "payload": {
+      "object": {
+        "asset": "paperclip",
+        "name": "Kẹp giấy"
+      },
+      "magnetic": true
+    }
+  },
+  {
+    "id": "ph2.mam.120",
+    "skillId": "phys.magnets",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "magnet-lab",
+    "prompt": "Thí nghiệm: nam châm có hút quả táo không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem vật này làm bằng gì nhé.",
+      "Nam châm chỉ hút đồ bằng sắt (hoặc thép).",
+      "Quả táo không phải sắt nên không bị hút."
+    ],
+    "payload": {
+      "object": {
+        "asset": "apple",
+        "name": "Quả táo"
+      },
+      "magnetic": false
+    }
+  },
+  {
+    "id": "ph2.mam.121",
+    "skillId": "phys.magnets",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "magnet-lab",
+    "prompt": "Thí nghiệm: nam châm có hút kim băng không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem vật này làm bằng gì nhé.",
+      "Nam châm chỉ hút đồ bằng sắt (hoặc thép).",
+      "Kim băng làm bằng sắt nên bị nam châm hút."
+    ],
+    "payload": {
+      "object": {
+        "asset": "safety-pin",
+        "name": "Kim băng"
+      },
+      "magnetic": true
+    }
+  },
+  {
+    "id": "ph2.choi.133",
+    "skillId": "phys.magnets",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "magnet-lab",
+    "prompt": "Thí nghiệm: nam châm có hút lưỡi kéo không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem vật này làm bằng gì nhé.",
+      "Nam châm chỉ hút đồ bằng sắt (hoặc thép).",
+      "Lưỡi kéo làm bằng sắt nên bị nam châm hút."
+    ],
+    "payload": {
+      "object": {
+        "asset": "scissors",
+        "name": "Lưỡi kéo"
+      },
+      "magnetic": true
+    }
+  },
+  {
+    "id": "ph2.choi.134",
+    "skillId": "phys.magnets",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "magnet-lab",
+    "prompt": "Thí nghiệm: nam châm có hút nhẫn vàng không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem vật này làm bằng gì nhé.",
+      "Nam châm chỉ hút đồ bằng sắt (hoặc thép).",
+      "Nhẫn vàng không phải sắt nên không bị hút."
+    ],
+    "payload": {
+      "object": {
+        "asset": "ring",
+        "name": "Nhẫn vàng"
+      },
+      "magnetic": false,
+      "misconceptionTag": "physics.all-metals-magnetic"
+    }
+  },
+  {
+    "id": "ph2.choi.135",
+    "skillId": "phys.magnets",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "magnet-lab",
+    "prompt": "Thí nghiệm: nam châm có hút chiếc tất không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem vật này làm bằng gì nhé.",
+      "Nam châm chỉ hút đồ bằng sắt (hoặc thép).",
+      "Chiếc tất không phải sắt nên không bị hút."
+    ],
+    "payload": {
+      "object": {
+        "asset": "sock",
+        "name": "Chiếc tất"
+      },
+      "magnetic": false
+    }
+  },
+  {
+    "id": "ph2.choi.136",
+    "skillId": "phys.magnets",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "magnet-lab",
+    "prompt": "Thí nghiệm: nam châm có hút cờ lê không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem vật này làm bằng gì nhé.",
+      "Nam châm chỉ hút đồ bằng sắt (hoặc thép).",
+      "Cờ lê làm bằng sắt nên bị nam châm hút."
+    ],
+    "payload": {
+      "object": {
+        "asset": "wrench",
+        "name": "Cờ lê"
+      },
+      "magnetic": true
+    }
+  },
+  {
+    "id": "ph2.choi.137",
+    "skillId": "phys.magnets",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "magnet-lab",
+    "prompt": "Thí nghiệm: nam châm có hút viên bi thủy tinh không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem vật này làm bằng gì nhé.",
+      "Nam châm chỉ hút đồ bằng sắt (hoặc thép).",
+      "Viên bi thủy tinh không phải sắt nên không bị hút."
+    ],
+    "payload": {
+      "object": {
+        "asset": "marble",
+        "name": "Viên bi thủy tinh"
+      },
+      "magnetic": false
+    }
+  },
+  {
+    "id": "ph2.tan.159",
+    "skillId": "phys.magnets",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "magnet-lab",
+    "prompt": "Thí nghiệm: nam châm có hút mỏ neo không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem vật này làm bằng gì nhé.",
+      "Nam châm chỉ hút đồ bằng sắt (hoặc thép).",
+      "Mỏ neo làm bằng sắt nên bị nam châm hút."
+    ],
+    "payload": {
+      "object": {
+        "asset": "anchor",
+        "name": "Mỏ neo"
+      },
+      "magnetic": true
+    }
+  },
+  {
+    "id": "ph2.tan.160",
+    "skillId": "phys.magnets",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "magnet-lab",
+    "prompt": "Thí nghiệm: nam châm có hút nhẫn vàng không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem vật này làm bằng gì nhé.",
+      "Nam châm chỉ hút đồ bằng sắt (hoặc thép).",
+      "Nhẫn vàng không phải sắt nên không bị hút."
+    ],
+    "payload": {
+      "object": {
+        "asset": "ring",
+        "name": "Nhẫn vàng"
+      },
+      "magnetic": false,
+      "misconceptionTag": "physics.all-metals-magnetic"
+    }
+  },
+  {
+    "id": "ph2.tan.161",
+    "skillId": "phys.magnets",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "magnet-lab",
+    "prompt": "Thí nghiệm: nam châm có hút hộp sắt không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem vật này làm bằng gì nhé.",
+      "Nam châm chỉ hút đồ bằng sắt (hoặc thép).",
+      "Hộp sắt làm bằng sắt nên bị nam châm hút."
+    ],
+    "payload": {
+      "object": {
+        "asset": "can",
+        "name": "Hộp sắt"
+      },
+      "magnetic": true
+    }
+  },
+  {
+    "id": "ph2.tan.162",
+    "skillId": "phys.magnets",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "magnet-lab",
+    "prompt": "Thí nghiệm: nam châm có hút hòn đá không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem vật này làm bằng gì nhé.",
+      "Nam châm chỉ hút đồ bằng sắt (hoặc thép).",
+      "Hòn đá không phải sắt nên không bị hút."
+    ],
+    "payload": {
+      "object": {
+        "asset": "stone",
+        "name": "Hòn đá"
+      },
+      "magnetic": false
+    }
+  },
+  {
+    "id": "ph2.tan.163",
+    "skillId": "phys.magnets",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "magnet-lab",
+    "prompt": "Thí nghiệm: nam châm có hút khúc gỗ không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem vật này làm bằng gì nhé.",
+      "Nam châm chỉ hút đồ bằng sắt (hoặc thép).",
+      "Khúc gỗ không phải sắt nên không bị hút."
+    ],
+    "payload": {
+      "object": {
+        "asset": "log",
+        "name": "Khúc gỗ"
+      },
+      "magnetic": false
+    }
   }
 ]
