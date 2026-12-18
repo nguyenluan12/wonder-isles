@@ -159,6 +159,7 @@ export function SessionPlayer({ subject, region, kind, nodeId, onExit }: Props) 
         accuracy={summary.firstTryTotal > 0 ? summary.ratio : undefined}
         seconds={(finishedAt.current - startedAt) / 1000}
         evolved={stageAfter > before.current.stage}
+        lighthouse={kind === "challenge" && !before.current.conquered ? region.id : undefined}
         fact={factFor(region.id, Object.values(progress.nodes).filter((n) => n.completed).length + Math.floor(finishedAt.current / 86_400_000))}
         onContinue={onExit}
       />

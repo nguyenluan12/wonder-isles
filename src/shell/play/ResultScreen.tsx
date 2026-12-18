@@ -13,6 +13,7 @@ import { homeItem } from "../../core/home";
 import { ripeFruits } from "../../core/tree";
 import { EvolutionCinematic } from "../components/EvolutionCinematic";
 import { SpeakButton } from "../components/SpeakButton";
+import { LighthouseCinematic } from "../components/LighthouseCinematic";
 
 const STAR_STEP = 0.25; // giây giữa hai sao bật ra
 const MAX_FLYERS = 8;
@@ -29,6 +30,8 @@ type Props = {
   seconds?: number;
   /** "Bạn có biết?" — điều thú vị về vùng vừa học. */
   fact?: string | null;
+  /** Vùng vừa được chinh phục lần đầu → cảnh phim hải đăng sáng (trước cảnh tiến hóa nếu có). */
+  lighthouse?: string;
   onContinue(): void;
 };
 
@@ -53,7 +56,7 @@ function StatCard({ tone, label, value, icon, index, children }: { tone: string;
   );
 }
 
-export function ResultScreen({ title, stars, lines, shells = 0, evolved = false, accuracy, seconds, fact, onContinue }: Props) {
+export function ResultScreen({ title, stars, lines, shells = 0, evolved = false, accuracy, seconds, fact, lighthouse, onContinue }: Props) {
   const { t } = useTranslation();
   useEffect(() => {
     // Mỗi sao bật ra kèm một tiếng "ting" (khớp nhịp hoạt ảnh), rồi mới đến khúc mừng.
@@ -70,13 +73,16 @@ export function ResultScreen({ title, stars, lines, shells = 0, evolved = false,
   const fromRef = useRef<HTMLDivElement>(null);
   const walletRef = useRef<HTMLSpanElement>(null);
   const [landed, setLanded] = useState(0);
-  const [film, setFilm] = useState(evolved);
+  const [film, setFilm] = useState<"lighthouse" | "evolve" | null>(lighthouse ? "lighthouse" : evolved ? "evolve" : null);
   const me = companionOf(profile, progress);
   const startShells = Math.max(0, profile.shells - shells);
   const shownShells = flyers > 0 ? startShells + Math.round((shells * landed) / flyers) : profile.shells;
   return (
     <main className="screen screen-center result-screen">
-      {film && <EvolutionCinematic species={me.species} stage={me.stage} accessoryAsset={me.accessoryAsset} onDone={() => setFilm(false)} />}
+      {film === "lighthouse" && lighthouse && (
+        <LighthouseCinematic regionId={lighthouse} name={profile.name} onDone={() => setFilm(evolved ? "evolve" : null)} />
+      )}
+      {film === "evolve" && <EvolutionCinematic species={me.species} stage={me.stage} accessoryAsset={me.accessoryAsset} onDone={() => setFilm(null)} />}
       {(evolved || (stars ?? 0) >= 2 || stars === null) && <Burst trigger="result" mode="rain" count={evolved ? 60 : 40} spread={260} />}
       <span ref={walletRef} className={`counter result-wallet ${landed > 0 ? "wallet-bump" : ""}`} key={landed} aria-label={`${t("common.shells")}: ${profile.shells}`}>
         <Asset k="shell" size="sm" decorative /> <span aria-hidden>{shownShells}</span>

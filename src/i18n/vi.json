@@ -477,5 +477,9 @@
     "class": "👩‍🏫 Lớp học: xem mọi bé trên máy trong một bảng, tải về Excel, giao bài cho cả lớp.",
     "limit": "⏰ Giới hạn giờ chơi và giờ ở khu nhà; bật/tắt “Tính giúp thú” khi mua đồ.",
     "hide": "Đã hiểu, ẩn đi"
+  },
+  "lighthouse": {
+    "title": "Hải đăng sáng",
+    "thanks": "Hải Đăng {{region}} sáng rồi! {{guardian}} nói: “Cảm ơn {{name}}! Từ nay mình là bạn của cậu nhé!”"
   }
 }

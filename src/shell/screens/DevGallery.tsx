@@ -1,3 +1,4 @@
+import { LighthouseCinematic } from "../components/LighthouseCinematic";
 import { countingMemoryItem } from "../../subjects/math/generator";
 import { mulberry32 } from "../../lib/random";
 import { getPlugin } from "../../minigames/registry";
@@ -14,6 +15,7 @@ import { MOODS } from "../components/CompanionArt";
 /** Chỉ có khi `npm run dev` (route `#/dev/gallery`): xem nhanh mọi nhân vật, biểu cảm và hình. */
 export function DevGallery() {
   const [film, setFilm] = useState(false);
+  const [light, setLight] = useState(false);
   return (
     <main className="screen dev-gallery">
       <h1>Thư viện đồ họa (dev)</h1>
@@ -21,6 +23,10 @@ export function DevGallery() {
         Xem cảnh tiến hóa
       </button>
       {film && <EvolutionCinematic species="cao-nho" stage={3} onDone={() => setFilm(false)} />}
+      <button type="button" className="btn" onClick={() => setLight(true)}>
+        Xem cảnh hải đăng
+      </button>
+      {light && <LighthouseCinematic regionId="vuon-thu" name="Na" onDone={() => setLight(false)} />}
       <section className="dev-memory">
         <h2>Lật thẻ</h2>
         <MemoryDemo />
