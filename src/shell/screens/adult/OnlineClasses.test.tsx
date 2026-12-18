@@ -106,3 +106,45 @@ describe("ClassJoinBox (family)", () => {
     await waitFor(() => expect(store.getState().settings.classLink).toBeUndefined());
   });
 });
+
+describe("OnlineClasses: sharing a question set", () => {
+  it("shares a ready set with the class, lists it for assignment, and the child's island gets it", async () => {
+    const { SAMPLE_SETS } = await import("../../../content/custom");
+    const { getSubjects } = await import("../../../content/registry");
+    const server = new MemoryClassServer();
+    const store = teacherStore(server);
+    const sample = SAMPLE_SETS[0]!;
+    await store.getState().saveCustomQuestions(sample.questions);
+    const cls = await server.api("teacher").createClass("Lớp 2A");
+    render(
+      <GameProvider store={store}>
+        <OnlineClasses />
+      </GameProvider>,
+    );
+    const box = await screen.findByRole("group", { name: "Bộ đề cho lớp chơi ở nhà" });
+    fireEvent.click(within(box).getByRole("checkbox", { name: new RegExp(sample.name) }));
+    fireEvent.click(within(box).getByRole("button", { name: "Lưu bộ đề cho lớp" }));
+    expect(await within(box).findByRole("status")).toHaveTextContent("Đã lưu!");
+    const regionId = `bo-de-${sample.questions[0]!.setId}`;
+    expect(within(screen.getByLabelText("Giao bài cho cả lớp:")).getByRole("option", { name: sample.name })).toHaveValue(regionId);
+
+    // Máy của bé (không có bộ đề nào) vào lớp và nhận bộ đề.
+    const family = createGameStore(new MemoryRepo(), { persistent: true });
+    family.getState().attachClasses(server.api(null));
+    await family.getState().loadProfiles();
+    const an = await family.getState().createProfile({ name: "An", age: 6, species: "cu-meo" });
+    await family.getState().joinClass(an.id, cls.code);
+    expect(getSubjects().some((s) => s.regions.some((r) => r.id === regionId && r.name === sample.name))).toBe(true);
+  });
+
+  it("points to the studio when the teacher has no ready set yet", async () => {
+    const server = new MemoryClassServer();
+    await server.api("teacher").createClass("Lớp 2A");
+    render(
+      <GameProvider store={teacherStore(server)}>
+        <OnlineClasses />
+      </GameProvider>,
+    );
+    expect(await screen.findByText(/Soạn một bộ đề \(ít nhất 6 câu\)/)).toBeInTheDocument();
+  });
+});

@@ -1,7 +1,7 @@
 import { openChest } from "../core/chest";
 import { getSubjects } from "../content/registry";
 import { createStore, type StoreApi } from "zustand";
-import { buildCustomSubject, type CustomQuestion } from "../content/custom";
+import { buildCustomSubject, mergeQuestions, parseSharedQuestions, type CustomQuestion } from "../content/custom";
 import { findRegion, setCustomSubject } from "../content/registry";
 import type { Tier } from "../content/types";
 import type { CompanionSpecies } from "../core/companion";
@@ -179,6 +179,12 @@ export function createGameStore(repo: ProgressRepo, opts: Options): GameStore {
   let classApi: ClassApi | null = null;
 
   return createStore<GameState>()((set, get) => {
+    /** "Đảo Của Em" = câu soạn trên máy + bộ đề lớp trên mạng của bé đang chơi. */
+    const refreshCustomIsland = () => {
+      const { customQuestions, profile, settings } = get();
+      const classSets = profile ? (settings.classLink?.sets ?? []) : [];
+      setCustomSubject(buildCustomSubject(mergeQuestions(customQuestions, classSets)));
+    };
     const active = () => {
       const { profile, progress } = get();
       if (!profile || !progress) throw new Error("No active profile");
@@ -247,7 +253,8 @@ export function createGameStore(repo: ProgressRepo, opts: Options): GameStore {
           return isClassesNotReady(e) ? "not-ready" : "offline";
         }
         if (!joined) return "bad-code";
-        await get().saveSettings(profileId, withClassAssignment({ ...settings, classLink: { code: normalizeCode(code), memberId: link.memberId, secret: link.secret, className: joined.className, assignment: null } }, joined.assignment));
+        const classLink = { code: normalizeCode(code), memberId: link.memberId, secret: link.secret, className: joined.className, assignment: null, sets: parseSharedQuestions(joined.sets) };
+        await get().saveSettings(profileId, withClassAssignment({ ...settings, classLink }, joined.assignment));
         await get().reportClass(profileId);
         return "ok";
       },
@@ -283,7 +290,7 @@ export function createGameStore(repo: ProgressRepo, opts: Options): GameStore {
           return;
         }
         if (!settings.classLink) return;
-        const next = withClassAssignment({ ...settings, classLink: { ...settings.classLink, className: back.className } }, back.assignment);
+        const next = withClassAssignment({ ...settings, classLink: { ...settings.classLink, className: back.className, sets: parseSharedQuestions(back.sets) } }, back.assignment);
         if (JSON.stringify(next) !== JSON.stringify(settings)) await get().saveSettings(profileId, next);
       },
 
@@ -304,14 +311,14 @@ export function createGameStore(repo: ProgressRepo, opts: Options): GameStore {
 
       async loadCustomQuestions() {
         const customQuestions = await repo.getCustomQuestions();
-        setCustomSubject(buildCustomSubject(customQuestions));
         set({ customQuestions });
+        refreshCustomIsland();
       },
 
       async saveCustomQuestions(customQuestions) {
         await repo.saveCustomQuestions(customQuestions);
-        setCustomSubject(buildCustomSubject(customQuestions));
         set({ customQuestions });
+        refreshCustomIsland();
       },
 
       async createProfile({ name, age, species, tier, select = true }) {
@@ -356,11 +363,13 @@ export function createGameStore(repo: ProgressRepo, opts: Options): GameStore {
           repo.getPlaytime(id, homeTimeKey(today)),
         ]);
         set({ profile, progress, settings, playedToday, homeToday });
+        refreshCustomIsland();
         void get().reportClass(id);
       },
 
       signOut() {
         set({ profile: null, progress: null, settings: DEFAULT_SETTINGS, playedToday: 0, homeToday: 0 });
+        refreshCustomIsland();
       },
 
       async completeLesson(nodeId) {
@@ -546,7 +555,10 @@ export function createGameStore(repo: ProgressRepo, opts: Options): GameStore {
 
       async saveSettings(profileId, settings) {
         await repo.saveSettings(profileId, settings);
-        if (get().profile?.id === profileId) set({ settings });
+        if (get().profile?.id === profileId) {
+          set({ settings });
+          refreshCustomIsland();
+        }
       },
 
       async addPlaytime(seconds, area) {

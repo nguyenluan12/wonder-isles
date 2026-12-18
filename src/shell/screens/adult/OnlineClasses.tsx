@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { SUBJECTS } from "../../../content/registry";
+import { CUSTOM_MIN, customSets, playableCount, type CustomQuestion } from "../../../content/custom";
 import { isClassesNotReady, type ClassInfo, type ClassMember } from "../../../platform/remote/classes";
 import { memberToReport } from "../../../state/classSync";
 import { useGame } from "../../../state/GameProvider";
@@ -101,6 +102,13 @@ export function OnlineClasses() {
               cls={cls}
               members={members}
               onReload={() => void loadMembers()}
+              onShare={(sets) =>
+                guard(async () => {
+                  await api.setSets(cls.id, sets);
+                  setClasses((l) => l?.map((c) => (c.id === cls.id ? { ...c, sets } : c)) ?? null);
+                  return true;
+                })
+              }
               onAssign={(assignment) =>
                 guard(async () => {
                   await api.setAssignment(cls.id, assignment);
@@ -140,6 +148,7 @@ function OneClass({
   members,
   onReload,
   onAssign,
+  onShare,
   onRemove,
   onDelete,
 }: {
@@ -147,6 +156,7 @@ function OneClass({
   members: ClassMember[] | null;
   onReload(): void;
   onAssign(a: { regionId: string | null; note?: string } | null): Promise<boolean | undefined>;
+  onShare(sets: CustomQuestion[]): Promise<boolean | undefined>;
   onRemove(m: ClassMember): void;
   onDelete(): void;
 }) {
@@ -155,6 +165,7 @@ function OneClass({
   const [note, setNote] = useState(cls.assignment?.note ?? "");
   const [saved, setSaved] = useState(false);
   const sorted = [...(members ?? [])].sort((a, b) => compareVietnameseNames(a.name, b.name));
+  const shared = customSets(cls.sets).filter((s) => playableCount(s) >= CUSTOM_MIN);
   const reports = sorted.map(memberToReport);
 
   return (
@@ -166,6 +177,7 @@ function OneClass({
       <p>{t("online.members", { count: sorted.length })}</p>
       {members && sorted.length === 0 && <p className="parent-note">{t("online.empty")}</p>}
       {reports.length > 0 && <ClassResults reports={reports} lastAssigned={cls.assignment?.regionId ?? ""} />}
+      <ShareSets shared={cls.sets} onShare={onShare} />
       <form
         className="class-bulk"
         onSubmit={async (e) => {
@@ -179,6 +191,15 @@ function OneClass({
           {t("online.assign")}{" "}
           <select value={region} onChange={(e) => setRegion(e.target.value)}>
             <option value="">{t("assign.none")}</option>
+            {shared.length > 0 && (
+              <optgroup label={t("online.sharedGroup")}>
+                {shared.map((s) => (
+                  <option key={s.regionId} value={s.regionId}>
+                    {s.name}
+                  </option>
+                ))}
+              </optgroup>
+            )}
             {SUBJECTS.map((s) => (
               <optgroup key={s.id} label={s.island.name}>
                 {s.regions.map((r) => (
@@ -221,5 +242,62 @@ function OneClass({
         </button>
       </div>
     </div>
+  );
+}
+
+/**
+ * Chọn bộ đề tự soạn để lớp chơi ở nhà. Lớp giữ một bản chụp: sửa bộ đề xong cần lưu lại (có nhắc khi bản lớp đã cũ).
+ */
+function ShareSets({ shared, onShare }: { shared: CustomQuestion[]; onShare(sets: CustomQuestion[]): Promise<boolean | undefined> }) {
+  const { t } = useTranslation();
+  const mine = customSets(useGame((s) => s.customQuestions)).filter((s) => playableCount(s) >= CUSTOM_MIN);
+  const sharedSets = customSets(shared);
+  const [picked, setPicked] = useState(() => new Set(sharedSets.map((s) => s.id)));
+  const [saved, setSaved] = useState(false);
+  if (mine.length === 0 && sharedSets.length === 0) return <p className="parent-note">{t("online.noSets")}</p>;
+  const stale = (id: string) => {
+    const a = sharedSets.find((s) => s.id === id);
+    const b = mine.find((s) => s.id === id);
+    return !!a && !!b && JSON.stringify(a.questions) !== JSON.stringify(b.questions);
+  };
+  // Bộ đã chia sẻ nhưng không còn trên máy này (soạn ở máy khác): giữ nguyên bản của lớp.
+  const elsewhere = sharedSets.filter((s) => !mine.some((m) => m.id === s.id));
+  return (
+    <fieldset className="online-sets">
+      <legend>{t("online.setsTitle")}</legend>
+      {[...mine, ...elsewhere].map((s) => (
+        <label key={s.id} className="check-row">
+          <input
+            type="checkbox"
+            checked={picked.has(s.id)}
+            onChange={(e) => {
+              const next = new Set(picked);
+              if (e.target.checked) next.add(s.id);
+              else next.delete(s.id);
+              setPicked(next);
+              setSaved(false);
+            }}
+          />{" "}
+          {t("online.setItem", { name: s.name, count: s.questions.length })}
+          {stale(s.id) && <span className="class-mid"> {t("online.setStale")}</span>}
+        </label>
+      ))}
+      <button
+        type="button"
+        className="btn"
+        onClick={async () => {
+          const fromMine = mine.filter((s) => picked.has(s.id)).flatMap((s) => s.questions);
+          const kept = elsewhere.filter((s) => picked.has(s.id)).flatMap((s) => s.questions);
+          setSaved(!!(await onShare([...fromMine, ...kept])));
+        }}
+      >
+        {t("online.setsSave")}
+      </button>
+      {saved && (
+        <span className="assign-saved" role="status">
+          {t("online.setsSaved")}
+        </span>
+      )}
+    </fieldset>
   );
 }

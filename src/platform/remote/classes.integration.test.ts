@@ -67,7 +67,12 @@ describe.skipIf(process.env.QDTT_IT !== "1" || !(url && key && email && password
     const anon = supabaseClassApi(createClient(url!, key!, { auth: { persistSession: false } }));
     const link = newMemberLink();
     expect(await anon.join("ZZZZZZ", link, "Bé thử")).toBeNull();
-    expect(await anon.join(cls.code.toLowerCase(), link, "Bé thử")).toEqual({ className: "Lớp thử tự động", assignment: { regionId: "rung-cong-tru", note: "Thử" } });
+    await teacher.setSets(cls.id, [{ id: "it-1", prompt: "Một tuần có mấy ngày?", answers: ["7"], kind: "number", setId: "it", setName: "Thử" }]);
+    expect(await anon.join(cls.code.toLowerCase(), link, "Bé thử")).toEqual({
+      className: "Lớp thử tự động",
+      assignment: { regionId: "rung-cong-tru", note: "Thử" },
+      sets: [{ id: "it-1", prompt: "Một tuần có mấy ngày?", answers: ["7"], kind: "number", setId: "it", setName: "Thử" }],
+    });
     expect(await anon.report(link, report)).toMatchObject({ className: "Lớp thử tự động" });
     expect(await anon.report({ ...link, secret: "sai".repeat(8) }, report)).toBeNull();
     // Người lạ (chưa đăng nhập) không đọc được lớp hay thành viên.

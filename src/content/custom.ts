@@ -254,26 +254,33 @@ export const SAMPLE_SETS = [
 
 const FILE_FORMAT = "qdtt-questions";
 
+const SharedQuestionSchema = z.object({
+  id: z.string().min(1),
+  prompt: z.string().trim().min(1).max(PROMPT_MAX),
+  answers: z.array(z.string().max(ANSWER_MAX)).max(6),
+  image: z.string().min(1).max(40).optional(),
+  kind: z.enum(CUSTOM_KINDS).optional(),
+  pairs: z.array(z.object({ left: z.string().max(ANSWER_MAX), right: z.string().max(ANSWER_MAX) })).max(6).optional(),
+  setId: z.string().min(1).max(40).optional(),
+  answerImages: z.array(z.string().min(1).max(40).nullable()).max(6).optional(),
+  pictureOnly: z.boolean().optional(),
+  setName: z.string().min(1).max(60).optional(),
+});
+
 const QuestionFileSchema = z.object({
   format: z.literal(FILE_FORMAT),
   version: z.union([z.literal(1), z.literal(2)]),
-  questions: z
-    .array(
-      z.object({
-        id: z.string().min(1),
-        prompt: z.string().trim().min(1).max(PROMPT_MAX),
-        answers: z.array(z.string().max(ANSWER_MAX)).max(6),
-        image: z.string().min(1).max(40).optional(),
-        kind: z.enum(CUSTOM_KINDS).optional(),
-        pairs: z.array(z.object({ left: z.string().max(ANSWER_MAX), right: z.string().max(ANSWER_MAX) })).max(6).optional(),
-        setId: z.string().min(1).max(40).optional(),
-        answerImages: z.array(z.string().min(1).max(40).nullable()).max(6).optional(),
-        pictureOnly: z.boolean().optional(),
-        setName: z.string().min(1).max(60).optional(),
-      }),
-    )
-    .max(1000),
+  questions: z.array(SharedQuestionSchema).max(1000),
 });
+
+/** Bộ đề thầy cô chia sẻ cho lớp trên mạng (dữ liệu từ máy chủ): giữ câu hợp lệ, bỏ phần còn lại — không bao giờ lỗi. */
+export function parseSharedQuestions(data: unknown): CustomQuestion[] {
+  if (!Array.isArray(data)) return [];
+  return data.slice(0, 1000).flatMap((q) => {
+    const r = SharedQuestionSchema.safeParse(q);
+    return r.success && questionProblem(r.data) !== "prompt" ? [r.data] : [];
+  });
+}
 
 /** Nội dung file .json để chia sẻ bộ câu hỏi. */
 export function exportQuestions(questions: CustomQuestion[]): string {

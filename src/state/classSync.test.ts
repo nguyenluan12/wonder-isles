@@ -53,7 +53,7 @@ describe("MemoryClassServer (same rules as the SQL functions)", () => {
 
     const link = newMemberLink();
     expect(await family.join("nope00", link, "An")).toBeNull();
-    expect(await family.join(cls.code.toLowerCase(), link, "An")).toEqual({ className: "Lớp 1A", assignment: { regionId: "rung-cong-tru", note: "Tuần này" } });
+    expect(await family.join(cls.code.toLowerCase(), link, "An")).toEqual({ className: "Lớp 1A", assignment: { regionId: "rung-cong-tru", note: "Tuần này" }, sets: [] });
     expect(await family.report(link, memberReport(report()))).toMatchObject({ className: "Lớp 1A" });
     expect(await family.report({ ...link, secret: "x".repeat(20) }, memberReport(report()))).toBeNull();
 
@@ -146,5 +146,48 @@ describe("when the server has no class tables yet", () => {
     const an = await store.getState().createProfile({ name: "An", age: 6, species: "cu-meo" });
     expect(await store.getState().joinClass(an.id, "ABCDEF")).toBe("not-ready");
     expect(store.getState().settings.classLink).toBeUndefined();
+  });
+});
+
+describe("store: sets the teacher shares with the online class", () => {
+  it("receives the class sets, shows them as islands for that child only, and drops them on leaving", async () => {
+    const { createGameStore } = await import("./gameStore");
+    const { MemoryRepo } = await import("../platform/storage/memoryRepo");
+    const { SAMPLE_SETS } = await import("../content/custom");
+    const { getSubjects } = await import("../content/registry");
+    const server = new MemoryClassServer();
+    const teacher = server.api("t1");
+    const cls = await teacher.createClass("Lớp 1A");
+    const set = SAMPLE_SETS[0]!.questions.map((q) => ({ ...q, setId: "lop1a-tuan1", setName: "Tuần 1" }));
+    await teacher.setSets(cls.id, set);
+    await teacher.setAssignment(cls.id, { regionId: "bo-de-lop1a-tuan1" });
+
+    const store = createGameStore(new MemoryRepo(), { persistent: true });
+    store.getState().attachClasses(server.api(null));
+    await store.getState().loadProfiles();
+    const an = await store.getState().createProfile({ name: "An", age: 6, species: "cu-meo" });
+    const binh = await store.getState().createProfile({ name: "Bình", age: 6, species: "cu-meo", select: false });
+    await store.getState().joinClass(an.id, cls.code);
+
+    const regionIds = () => getSubjects().flatMap((s) => s.regions.map((r) => r.id));
+    expect(regionIds()).toContain("bo-de-lop1a-tuan1");
+    expect(store.getState().settings.assignedRegion).toBe("bo-de-lop1a-tuan1");
+    expect(store.getState().customQuestions.some((q) => q.setId === "lop1a-tuan1")).toBe(false);
+
+    await store.getState().selectProfile(binh.id);
+    expect(regionIds()).not.toContain("bo-de-lop1a-tuan1");
+    await store.getState().selectProfile(an.id);
+    expect(regionIds()).toContain("bo-de-lop1a-tuan1");
+
+    // Cô gỡ bộ đề → lần báo cáo sau, bộ đề biến mất khỏi máy bé.
+    await teacher.setSets(cls.id, []);
+    await store.getState().reportClass(an.id);
+    expect(regionIds()).not.toContain("bo-de-lop1a-tuan1");
+
+    await teacher.setSets(cls.id, set);
+    await store.getState().reportClass(an.id);
+    expect(regionIds()).toContain("bo-de-lop1a-tuan1");
+    await store.getState().leaveClass(an.id);
+    expect(regionIds()).not.toContain("bo-de-lop1a-tuan1");
   });
 });

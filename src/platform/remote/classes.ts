@@ -6,12 +6,14 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { CompanionSpecies } from "../../core/companion";
 import type { Tier } from "../../content/types";
+import type { CustomQuestion } from "../../content/custom";
 import type { ProfileProgress } from "../storage/model";
 
 export type ClassAssignment = { regionId: string | null; note?: string };
-export type ClassInfo = { id: string; code: string; name: string; assignment: ClassAssignment | null; createdAt: number };
+export type ClassInfo = { id: string; code: string; name: string; assignment: ClassAssignment | null; sets: CustomQuestion[]; createdAt: number };
 export type MemberLink = { memberId: string; secret: string };
-export type ClassJoin = { className: string; assignment: ClassAssignment | null };
+/** Máy bé nhận về sau khi vào lớp / báo cáo: tên lớp, bài giao, bộ đề cô chia sẻ (chưa kiểm — dùng `parseSharedQuestions`). */
+export type ClassJoin = { className: string; assignment: ClassAssignment | null; sets?: unknown };
 
 export type MemberReport = {
   v: 1;
@@ -30,6 +32,8 @@ export interface ClassApi {
   createClass(name: string): Promise<ClassInfo>;
   deleteClass(id: string): Promise<void>;
   setAssignment(classId: string, assignment: ClassAssignment | null): Promise<void>;
+  /** Bộ đề tự soạn chia sẻ cho lớp (thay toàn bộ). */
+  setSets(classId: string, questions: CustomQuestion[]): Promise<void>;
   listMembers(classId: string): Promise<ClassMember[]>;
   removeMember(memberId: string): Promise<void>;
   join(code: string, link: MemberLink, name: string): Promise<ClassJoin | null>;
@@ -62,13 +66,13 @@ export class MemoryClassServer {
       const c = this.classes.get(id);
       return c && userId && c.owner === userId ? c : null;
     };
-    const info = (c: ClassInfo): ClassJoin => ({ className: c.name, assignment: c.assignment });
+    const info = (c: ClassInfo): ClassJoin => ({ className: c.name, assignment: c.assignment, sets: c.sets });
     const strip = ({ owner: _o, ...c }: ClassInfo & { owner: string }): ClassInfo => c;
     return {
       listClasses: async () => [...this.classes.values()].filter((c) => c.owner === userId).map(strip),
       createClass: async (name) => {
         if (!userId) throw new Error("not signed in");
-        const c = { id: crypto.randomUUID(), code: newClassCode(), name: name.trim().slice(0, 60), assignment: null, createdAt: Date.now(), owner: userId };
+        const c = { id: crypto.randomUUID(), code: newClassCode(), name: name.trim().slice(0, 60), assignment: null, sets: [], createdAt: Date.now(), owner: userId };
         this.classes.set(c.id, c);
         return strip(c);
       },
@@ -80,6 +84,10 @@ export class MemoryClassServer {
       setAssignment: async (classId, assignment) => {
         const c = mine(classId);
         if (c) c.assignment = assignment;
+      },
+      setSets: async (classId, questions) => {
+        const c = mine(classId);
+        if (c) c.sets = questions;
       },
       listMembers: async (classId) =>
         mine(classId) ? [...this.members.values()].filter((m) => m.classId === classId).map(({ id, name, report, updatedAt }) => ({ id, name, report, updatedAt })) : [],
@@ -123,19 +131,20 @@ function must<T>(r: { data: T; error: { message: string; code?: string } | null 
   return r.data;
 }
 
-type ClassRow = { id: string; code: string; name: string; assignment: ClassAssignment | null; created_at: string };
+type ClassRow = { id: string; code: string; name: string; assignment: ClassAssignment | null; sets: CustomQuestion[] | null; created_at: string };
 
 /** Bản thật trên Supabase (bảng + RPC của 0002_classes.sql). */
 export function supabaseClassApi(db: SupabaseClient): ClassApi {
-  const toInfo = (r: ClassRow): ClassInfo => ({ id: r.id, code: r.code, name: r.name, assignment: r.assignment, createdAt: Date.parse(r.created_at) });
+  const toInfo = (r: ClassRow): ClassInfo => ({ id: r.id, code: r.code, name: r.name, assignment: r.assignment, sets: r.sets ?? [], createdAt: Date.parse(r.created_at) });
+  const COLS = "id, code, name, assignment, sets, created_at";
   return {
     async listClasses() {
-      return (must(await db.from("classes").select("id, code, name, assignment, created_at").order("created_at")) as ClassRow[]).map(toInfo);
+      return (must(await db.from("classes").select(COLS).order("created_at")) as ClassRow[]).map(toInfo);
     },
     async createClass(name) {
       // Mã trùng (rất hiếm) → thử mã khác.
       for (let i = 0; ; i++) {
-        const r = await db.from("classes").insert({ code: newClassCode(), name: name.trim().slice(0, 60) }).select("id, code, name, assignment, created_at").single();
+        const r = await db.from("classes").insert({ code: newClassCode(), name: name.trim().slice(0, 60) }).select(COLS).single();
         if (!r.error) return toInfo(r.data as ClassRow);
         if (i >= 4 || !/duplicate|unique/i.test(r.error.message)) must(r);
       }
@@ -145,6 +154,9 @@ export function supabaseClassApi(db: SupabaseClient): ClassApi {
     },
     async setAssignment(classId, assignment) {
       must(await db.from("classes").update({ assignment }).eq("id", classId));
+    },
+    async setSets(classId, questions) {
+      must(await db.from("classes").update({ sets: questions }).eq("id", classId));
     },
     async listMembers(classId) {
       const rows = must(await db.from("class_members").select("id, name, report, updated_at").eq("class_id", classId)) as {

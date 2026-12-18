@@ -75,6 +75,8 @@ export type ClassLink = {
   secret: string;
   className: string;
   assignment?: { regionId: string | null; note?: string } | null;
+  /** Bộ đề thầy cô chia sẻ cho lớp — chỉ hiện trong "Đảo Của Em" của bé này. */
+  sets?: CustomQuestion[];
 };
 
 export const DEFAULT_SETTINGS: ProfileSettings = { dailyLimitMinutes: null };

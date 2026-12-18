@@ -120,7 +120,7 @@ Toán: Rừng Cộng Trừ, Bãi Hình Khối (Mầm/Chồi), Núi Nhân Chia (C
 1. **Chạy test tích hợp Supabase** khi chủ dự án đã tạo tài khoản phụ huynh thử (hướng dẫn ở `docs/next/supabase-sync.md`). Nếu đăng ký báo lỗi email/redirect thì nhắc chủ dự án chỉnh Site URL.
 2. **Nội dung:** ĐÃ đưa Vườn Thú, Nhà Của Em, Thung Lũng Nam Châm, Xưởng Ánh Sáng lên ~30 câu mỗi dải (2026-12-18, id `en2/en3/ph2/ph3.<dải>.1NN`; thêm 18 con vật, 11 đồ vật, la bàn/kính lúp/kính râm… vào theme).
    - Đã bù: `en.numbers` mam lên 15 câu (số 1–10), `phys.materials` tan lên 10, `phys.density` tan lên 14. `en.vocab` tan lên 22 (đã sửa lỗi "a grapes"/"a orange"). Cách làm nhanh: viết script Python tạm ở scratchpad nối thêm vào `items.json` (đừng định dạng lại câu cũ), id mới không trùng, rồi chạy `npm run validate:content`.
-3. **Mốc C:** đóng gói Capacitor (`docs/next/capacitor.md`). Lớp học trên một máy ĐÃ có (tab "Lớp học"); lớp học qua mạng: phác thảo ở cuối `docs/next/supabase-sync.md`.
+3. **Mốc C:** đóng gói Capacitor (`docs/next/capacitor.md`). Lớp học trên một máy ĐÃ có (tab "Lớp học"); lớp học qua mạng ĐÃ viết (chờ chạy `0002_classes.sql`).
 
 ## Hoạt hình "như phim" (2026-12-18)
 Kịch bản và danh sách việc: `docs/superpowers/specs/2026-12-18-hoat-hinh-dien-anh.md`. Đã làm:
@@ -289,7 +289,6 @@ Phản hồi chủ dự án: vai trò chưa rõ, tạo tài khoản khó, soạn
    - ĐÃ thử thật với Supabase (2026-12-18): `npm run test:supabase` (cần `QDTT_IT_EMAIL`/`QDTT_IT_PASSWORD` của tài khoản thử trong `.env.local`, không commit) chạy test tích hợp (đồng bộ hồ sơ/tiến độ/cài đặt/giờ chơi/bộ đề/`progress.questions` giữa 2 máy + RLS) và E2E `e2e/supabase.spec.ts` (đăng nhập 2 trình duyệt, lớp đi theo). Cả hai tự bỏ qua nếu thiếu `QDTT_IT=1`, nên `npm run verify` không cần mạng. Dữ liệu thử tự dọn. Redirect URLs localhost đã thêm; còn thiếu địa chỉ bản chạy thật khi triển khai.
    - Chưa thử tự động: luồng email xác nhận / đặt lại mật khẩu (cần mở hộp thư).
    - Lớp học trên mạng (mã lớp, bé vào lớp không cần tài khoản, giáo viên xem kết quả + giao bài): code + test xong, **chờ chủ dự án chạy `supabase/migrations/0002_classes.sql` trong SQL Editor**. Chi tiết: `docs/next/supabase-sync.md` mục "Lớp học trên mạng". Sau khi chạy: `npm run test:supabase` sẽ thử thật cả lớp học.
-   - Lớp học qua mạng (mã lớp, học sinh vào bằng thẻ tên) — phác thảo cuối `docs/next/supabase-sync.md`.
    - Gói chính 2026-12-18 tối: 1,50 MB / 412 KB gzip (tăng từ 367 KB do hình + nội dung). Nếu cần giảm: xem mục 1 dưới.
 1. **Giảm gói chính.** Ban đầu `dist/assets/index-*.js` nặng 1,4 MB (394 KB gzip), sau khi bỏ trùng SVG còn 367 KB. Các phần lớn:
    - `art.generated.ts`: 373 KB thô / 121 KB gzip.

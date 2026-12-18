@@ -797,6 +797,13 @@
     "badCode": "Không tìm thấy lớp với mã này. Kiểm tra lại với thầy cô nhé.",
     "offline": "Chưa kết nối được máy chủ. Kiểm tra mạng rồi thử lại.",
     "notReady": "Máy chủ chưa bật lớp học trên mạng. Người quản trị cần chạy một lần tệp supabase/migrations/0002_classes.sql trong Supabase → SQL Editor.",
-    "joinNotReady": "Lớp học trên mạng chưa sẵn sàng. Thầy cô sẽ báo khi dùng được nhé."
+    "joinNotReady": "Lớp học trên mạng chưa sẵn sàng. Thầy cô sẽ báo khi dùng được nhé.",
+    "setsTitle": "Bộ đề cho lớp chơi ở nhà",
+    "setItem": "{{name}} ({{count}} câu)",
+    "setStale": "— đã sửa, bấm Lưu để lớp nhận bản mới",
+    "setsSave": "Lưu bộ đề cho lớp",
+    "setsSaved": "Đã lưu! Bộ đề hiện ở “Đảo Của Em” trên máy các bé ở lần mở game tiếp theo.",
+    "noSets": "Muốn lớp chơi đề của thầy cô? Soạn một bộ đề (ít nhất 6 câu) ở mục Soạn đề, rồi quay lại đây để chia sẻ.",
+    "sharedGroup": "Bộ đề của lớp"
   }
 }

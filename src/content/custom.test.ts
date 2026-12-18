@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { isRegionUnlocked } from "../core/progression";
-import { buildCustomSubject, CUSTOM_MIN, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, previewItem, questionProblem, SAMPLE_SETS, type CustomQuestion } from "./custom";
+import { buildCustomSubject, CUSTOM_MIN, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, type CustomQuestion } from "./custom";
 import type { MultipleChoicePayload } from "./types";
 import { validateItem } from "./validate";
 
@@ -211,5 +211,15 @@ describe("picture answers", () => {
   it("travels in question files", () => {
     const back = parseQuestionsFile(exportQuestions([cat]));
     expect(back.ok && back.value[0]).toMatchObject({ answerImages: ["cat", "dog", "fish"], pictureOnly: true });
+  });
+});
+
+describe("sets shared with an online class", () => {
+  it("accepts a teacher's questions and drops anything that is not a valid question", () => {
+    const good = SAMPLE_SETS[0]!.questions;
+    expect(parseSharedQuestions(good)).toEqual(good);
+    expect(parseSharedQuestions([...good, { id: "bad", prompt: "" }, "nope", null])).toEqual(good);
+    expect(parseSharedQuestions("not a list")).toEqual([]);
+    expect(parseSharedQuestions(undefined)).toEqual([]);
   });
 });

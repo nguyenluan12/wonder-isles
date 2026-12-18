@@ -11,8 +11,13 @@ create table if not exists public.classes (
   name text not null check (char_length(name) between 1 and 60),
   -- Bài giao cho cả lớp: { "regionId": "...", "note": "..." } hoặc null.
   assignment jsonb,
+  -- Bộ đề tự soạn chia sẻ cho lớp (mảng câu hỏi, cùng dạng với custom_questions.data).
+  sets jsonb not null default '[]'::jsonb,
   created_at timestamptz not null default now()
 );
+alter table public.classes add column if not exists sets jsonb not null default '[]'::jsonb;
+alter table public.classes drop constraint if exists classes_sets_size;
+alter table public.classes add constraint classes_sets_size check (jsonb_typeof(sets) = 'array' and pg_column_size(sets) < 500000);
 
 create table if not exists public.class_members (
   id text primary key check (char_length(id) between 8 and 64),
@@ -48,7 +53,7 @@ create or replace function public.qdtt_hash(p_secret text) returns text
   select encode(sha256(convert_to(p_secret, 'UTF8')), 'hex')
 $$;
 
--- Vào lớp bằng mã. Trả về tên lớp + bài giao, hoặc null nếu sai mã. Gọi lại với cùng mã thành viên + bí mật thì chỉ đổi tên.
+-- Vào lớp bằng mã. Trả về tên lớp + bài giao + bộ đề chia sẻ, hoặc null nếu sai mã. Gọi lại với cùng mã thành viên + bí mật thì chỉ đổi tên.
 create or replace function public.join_class(p_code text, p_member text, p_secret text, p_name text) returns jsonb
   language plpgsql security definer set search_path = '' as $$
 declare c public.classes;
@@ -63,10 +68,10 @@ begin
   if not exists (select 1 from public.class_members m where m.id = p_member and m.secret_hash = public.qdtt_hash(p_secret)) then
     return null;
   end if;
-  return jsonb_build_object('className', c.name, 'assignment', c.assignment);
+  return jsonb_build_object('className', c.name, 'assignment', c.assignment, 'sets', c.sets);
 end $$;
 
--- Gửi tóm tắt tiến độ. Trả về tên lớp + bài giao mới nhất, hoặc null nếu không còn trong lớp.
+-- Gửi tóm tắt tiến độ. Trả về tên lớp + bài giao + bộ đề mới nhất, hoặc null nếu không còn trong lớp.
 create or replace function public.report_to_class(p_member text, p_secret text, p_report jsonb) returns jsonb
   language plpgsql security definer set search_path = '' as $$
 declare r jsonb;
@@ -75,7 +80,7 @@ begin
   update public.class_members m set report = p_report, updated_at = now()
     where m.id = p_member and m.secret_hash = public.qdtt_hash(p_secret);
   if not found then return null; end if;
-  select jsonb_build_object('className', c.name, 'assignment', c.assignment) into r
+  select jsonb_build_object('className', c.name, 'assignment', c.assignment, 'sets', c.sets) into r
     from public.class_members m join public.classes c on c.id = m.class_id where m.id = p_member;
   return r;
 end $$;
