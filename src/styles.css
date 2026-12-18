@@ -817,3 +817,12 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .sg-light.on { opacity: 1; filter: drop-shadow(0 0 6px #fde047); }
 /* 7 quả trứng: 3 quả một hàng trên điện thoại */
 @media (max-width: 520px) { .egg-grid { gap: 12px; } .egg-choice { width: 96px; height: 106px; } }
+/* Chiêu tấn công Hộ Vệ: lớp phủ cố định, không chặn chạm */
+.attack-layer { position: fixed; inset: 0; pointer-events: none; z-index: 900; }
+.attack-shot { position: fixed; width: 54px; height: 54px; margin: -27px 0 0 -27px; filter: drop-shadow(0 0 8px #fff9) drop-shadow(0 3px 0 #0003); }
+.attack-impact { position: fixed; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0 18%, var(--glow) 30%, transparent 62%),
+    conic-gradient(from 0deg, transparent 0 8%, var(--glow) 9% 11%, transparent 12% 20%, var(--glow) 21% 23%, transparent 24% 33%, var(--glow) 34% 36%, transparent 37% 45%, var(--glow) 46% 48%, transparent 49% 58%, var(--glow) 59% 61%, transparent 62% 70%, var(--glow) 71% 73%, transparent 74% 83%, var(--glow) 84% 86%, transparent 87%);
+  -webkit-mask: radial-gradient(circle, #000 55%, transparent 70%); mask: radial-gradient(circle, #000 55%, transparent 70%); }
+.attack-shout { position: fixed; width: 0; height: 0; }
+.attack-shout-text { position: absolute; left: 0; bottom: 30px; transform: translateX(-50%); white-space: nowrap; font-weight: 900; font-size: 1.15rem; color: #fff; background: #f97316; border: 3px solid #fff; border-radius: 999px; padding: 2px 12px; box-shadow: 0 3px 0 #c2410c; }

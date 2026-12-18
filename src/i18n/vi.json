@@ -81,6 +81,15 @@
       "hit2": "Chà, ta phải cẩn thận rồi!",
       "shield": "Hì hì, ta đỡ được! Thử lại nào!",
       "defeated": "Ta chịu thua! Mời bạn đi qua!"
+    },
+    "attack": {
+      "rong-lua": "Cầu lửa!",
+      "cu-meo": "Sao băng!",
+      "rua-bien": "Bong bóng nước!",
+      "tho-ngoc": "Trăng khuyết!",
+      "gau-truc": "Lá tre xoay!",
+      "cao-nho": "Lửa xanh!",
+      "chim-canh-cut": "Cầu tuyết!"
     }
   },
   "result": {

@@ -1,13 +1,40 @@
 import { AnimatePresence, motion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import type { CompanionSpecies } from "../../core/companion";
 import type { SessionEvent } from "../../core/session";
 import { Asset } from "../components/Asset";
+import { ATTACK_MS, AttackShot } from "./attacks";
 
-type Props = { regionId: string; hp: number; maxHp: number; lastEvent: SessionEvent | null; tick: number };
+type Props = {
+  regionId: string;
+  hp: number;
+  maxHp: number;
+  lastEvent: SessionEvent | null;
+  tick: number;
+  /** Loài thú đồng hành: có thì thú bắn chiêu riêng, Hộ Vệ chỉ phản ứng khi đạn tới. */
+  attacker?: CompanionSpecies;
+};
+
+const isAttack = (e: SessionEvent | null) => e === "boss-hit" || e === "boss-shield";
 
 /** Hộ Vệ: lơ lửng khi chờ, giật lùi + chớp sáng + "−1" khi trúng đòn, dựng khiên khi trẻ trả lời sai, gục khi hết máu. */
-export function Guardian({ regionId, hp, maxHp, lastEvent, tick }: Props) {
+export function Guardian({ regionId, hp: liveHp, maxHp, lastEvent: liveEvent, tick: liveTick, attacker }: Props) {
   const { t } = useTranslation();
+  const bodyRef = useRef<HTMLDivElement>(null);
+  // Trạng thái "đã trúng": khi có thú tấn công, chỉ cập nhật sau khi đạn bay tới.
+  const [landed, setLanded] = useState({ hp: liveHp, event: liveEvent, tick: liveTick });
+  const flying = attacker && isAttack(liveEvent) && landed.tick !== liveTick;
+  useEffect(() => {
+    const next = { hp: liveHp, event: liveEvent, tick: liveTick };
+    if (!attacker || !isAttack(liveEvent)) {
+      setLanded(next);
+      return;
+    }
+    const timer = setTimeout(() => setLanded(next), ATTACK_MS);
+    return () => clearTimeout(timer);
+  }, [attacker, liveHp, liveEvent, liveTick]);
+  const { hp, event: lastEvent, tick } = landed;
   const hit = lastEvent === "boss-hit";
   const defeated = hp === 0;
   // Hộ Vệ là người gác cổng thân thiện: lời thoại theo tình huống, không chê bai.
@@ -22,6 +49,9 @@ export function Guardian({ regionId, hp, maxHp, lastEvent, tick }: Props) {
           : null;
   return (
     <div className="guardian">
+      {attacker && isAttack(liveEvent) && (flying || landed.tick === liveTick) && (
+        <AttackShot key={liveTick} species={attacker} blocked={liveEvent === "boss-shield"} target={bodyRef} />
+      )}
       <AnimatePresence mode="wait">
         {say && (
           <motion.p
@@ -44,6 +74,7 @@ export function Guardian({ regionId, hp, maxHp, lastEvent, tick }: Props) {
       >
         <motion.div
           key={tick}
+          ref={bodyRef}
           className="guardian-body"
           animate={hit ? { x: [0, -18, 14, -6, 0], rotate: [0, -12, 8, 0], scale: [1, 0.88, 1.05, 1] } : lastEvent === "boss-shield" ? { scale: [1, 1.15, 1] } : {}}
           transition={{ duration: 0.5 }}

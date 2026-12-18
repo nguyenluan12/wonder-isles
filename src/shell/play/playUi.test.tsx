@@ -44,4 +44,20 @@ describe("Guardian", () => {
     rerender(<Guardian regionId="rung-cong-tru" hp={0} maxHp={6} lastEvent="boss-hit" tick={9} />);
     expect(await screen.findByText("Ta chịu thua! Mời bạn đi qua!")).toBeInTheDocument();
   });
+
+  it("the companion casts its own attack; the guardian loses a heart only when it lands", async () => {
+    const { rerender } = render(<Guardian regionId="rung-cong-tru" hp={6} maxHp={6} lastEvent={null} tick={0} attacker="rong-lua" />);
+    rerender(<Guardian regionId="rung-cong-tru" hp={5} maxHp={6} lastEvent="boss-hit" tick={1} attacker="rong-lua" />);
+    expect(document.querySelector('[data-attack="rong-lua"]')).not.toBeNull();
+    expect(screen.getByText("Cầu lửa!")).toBeInTheDocument();
+    // Chưa trúng: vẫn còn 6 tim
+    expect(screen.getByLabelText("Máu Hộ Vệ: 6")).toBeInTheDocument();
+    expect(await screen.findByLabelText("Máu Hộ Vệ: 5")).toBeInTheDocument();
+  });
+
+  it.each(["rong-lua", "cu-meo", "rua-bien", "tho-ngoc", "gau-truc", "cao-nho", "chim-canh-cut"] as const)("%s has an attack", (species) => {
+    const { rerender } = render(<Guardian regionId="rung-cong-tru" hp={6} maxHp={6} lastEvent={null} tick={0} attacker={species} />);
+    rerender(<Guardian regionId="rung-cong-tru" hp={6} maxHp={6} lastEvent="boss-shield" tick={1} attacker={species} />);
+    expect(document.querySelector(`[data-attack="${species}"] svg`)).not.toBeNull();
+  });
 });

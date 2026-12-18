@@ -181,6 +181,7 @@ export function SessionPlayer({ subject, region, kind, nodeId, onExit }: Props) 
             maxHp={SESSION_RULES.bossHp}
             lastEvent={session.lastEvent}
             tick={session.firstTryTotal + session.itemsUsed}
+            attacker={profile.companionSpecies}
           />
         )}
 
