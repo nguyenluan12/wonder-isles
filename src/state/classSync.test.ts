@@ -314,3 +314,38 @@ describe("store: classmates see home changes soon", () => {
     }
   });
 });
+
+describe("MemoryClassServer: a locked class", () => {
+  it("lets no new child in, while children already in the class keep reporting and can rejoin", async () => {
+    const server = new MemoryClassServer();
+    const teacher = server.api("t1");
+    const cls = await teacher.createClass("Lớp 1A");
+    const family = server.api(null);
+    const an = newMemberLink();
+    expect(await family.join(cls.code, an, "An")).not.toBeNull();
+    await teacher.setOpen(cls.id, false);
+    expect((await teacher.listClasses())[0]!.open).toBe(false);
+    expect(await family.join(cls.code, newMemberLink(), "Người lạ")).toEqual({ closed: true });
+    expect(await family.join(cls.code, an, "An")).not.toBeNull();
+    expect(await family.report(an, memberReport(report()))).not.toBeNull();
+    await teacher.setOpen(cls.id, true);
+    expect(await family.join(cls.code, newMemberLink(), "Bình")).not.toBeNull();
+  });
+});
+
+describe("store: joining a locked class", () => {
+  it("tells the parent the class is locked rather than that the code is wrong", async () => {
+    const { createGameStore } = await import("./gameStore");
+    const { MemoryRepo } = await import("../platform/storage/memoryRepo");
+    const server = new MemoryClassServer();
+    const teacher = server.api("t1");
+    const cls = await teacher.createClass("Lớp 1A");
+    await teacher.setOpen(cls.id, false);
+    const store = createGameStore(new MemoryRepo(), { persistent: true });
+    store.getState().attachClasses(server.api(null));
+    await store.getState().loadProfiles();
+    const an = await store.getState().createProfile({ name: "An", age: 6, species: "cu-meo" });
+    expect(await store.getState().joinClass(an.id, cls.code)).toBe("closed");
+    expect(store.getState().settings.classLink).toBeUndefined();
+  });
+});

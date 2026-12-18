@@ -18,6 +18,8 @@ create table if not exists public.classes (
 alter table public.classes add column if not exists sets jsonb not null default '[]'::jsonb;
 -- Thầy cô cho phép cả lớp tham quan nhà nhau (chỉ xem; nhà nào được phụ huynh đồng ý mới hiện).
 alter table public.classes add column if not exists visits boolean not null default false;
+-- Lớp đang nhận bạn mới (thầy cô khóa lại khi đủ lớp, phòng khi mã bị lộ).
+alter table public.classes add column if not exists open boolean not null default true;
 alter table public.classes drop constraint if exists classes_sets_size;
 alter table public.classes add constraint classes_sets_size check (jsonb_typeof(sets) = 'array' and pg_column_size(sets) < 500000);
 
@@ -59,7 +61,7 @@ create or replace function public.qdtt_hash(p_secret text) returns text
   select encode(sha256(convert_to(p_secret, 'UTF8')), 'hex')
 $$;
 
--- Vào lớp bằng mã. Trả về tên lớp + bài giao + bộ đề chia sẻ, hoặc null nếu sai mã. Gọi lại với cùng mã thành viên + bí mật thì chỉ đổi tên.
+-- Vào lớp bằng mã. Trả về tên lớp + bài giao + bộ đề chia sẻ, {closed: true} nếu lớp đang khóa, hoặc null nếu sai mã. Gọi lại với cùng mã thành viên + bí mật thì chỉ đổi tên.
 create or replace function public.join_class(p_code text, p_member text, p_secret text, p_name text) returns jsonb
   language plpgsql security definer set search_path = '' as $$
 declare c public.classes;
@@ -67,6 +69,12 @@ begin
   if char_length(coalesce(p_secret, '')) < 16 then return null; end if;
   select * into c from public.classes where code = upper(trim(p_code));
   if not found then return null; end if;
+  -- Lớp đã khóa: chỉ bé đã ở trong lớp này (đúng bí mật) được vào lại.
+  if not c.open and not exists (
+    select 1 from public.class_members m where m.id = p_member and m.class_id = c.id and m.secret_hash = public.qdtt_hash(p_secret)
+  ) then
+    return jsonb_build_object('closed', true);
+  end if;
   insert into public.class_members (id, class_id, secret_hash, name)
     values (p_member, c.id, public.qdtt_hash(p_secret), left(trim(p_name), 40))
   on conflict (id) do update set name = excluded.name, class_id = excluded.class_id, updated_at = now()

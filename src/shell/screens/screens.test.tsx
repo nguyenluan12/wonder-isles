@@ -631,9 +631,11 @@ describe("question studio", () => {
     fireEvent.click(screen.getByRole("radio", { name: "Chọn đáp án" }));
     const preview = screen.getByRole("list", { name: "Câu sẽ thêm" });
     expect(within(preview).getAllByRole("listitem")).toHaveLength(10);
-    const first = within(preview).getAllByRole("listitem")[0]!.textContent;
+    // So cả danh sách (câu đầu có thể tình cờ trùng — ở mức dễ chỉ có vài chục phép cộng).
+    const listText = () => within(screen.getByRole("list", { name: "Câu sẽ thêm" })).getAllByRole("listitem").map((li) => li.textContent).join("|");
+    const before = listText();
     fireEvent.click(screen.getByRole("button", { name: "Đổi câu khác" }));
-    expect(within(screen.getByRole("list", { name: "Câu sẽ thêm" })).getAllByRole("listitem")[0]!.textContent).not.toBe(first);
+    expect(listText()).not.toBe(before);
 
     fireEvent.click(screen.getByRole("button", { name: "Thêm 10 câu Toán" }));
     expect(await screen.findByText(/Bộ “Cộng trong phạm vi 10” đang mở trên Đảo Của Em với 10 câu/)).toBeInTheDocument();

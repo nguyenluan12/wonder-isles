@@ -88,7 +88,7 @@ export type GameState = {
   classesOnline: boolean;
   classApi(): ClassApi | null;
   /** Gia đình cho bé vào lớp bằng mã cô giáo đưa. */
-  joinClass(profileId: string, code: string): Promise<"ok" | "bad-code" | "offline" | "not-ready">;
+  joinClass(profileId: string, code: string): Promise<"ok" | "bad-code" | "closed" | "offline" | "not-ready">;
   leaveClass(profileId: string): Promise<void>;
   /** Gửi tóm tắt tiến độ lên lớp (nếu bé đã vào lớp) và nhận bài cô giao mới. Lỗi mạng thì bỏ qua, lần sau gửi lại. */
   reportClass(profileId: string): Promise<void>;
@@ -276,6 +276,7 @@ export function createGameStore(repo: ProgressRepo, opts: Options): GameStore {
           return isClassesNotReady(e) ? "not-ready" : "offline";
         }
         if (!joined) return "bad-code";
+        if ("closed" in joined) return "closed";
         const classLink = { code: normalizeCode(code), memberId: link.memberId, secret: link.secret, className: joined.className, assignment: null, sets: parseSharedQuestions(joined.sets) };
         await get().saveSettings(profileId, withClassAssignment({ ...settings, classLink }, joined.assignment));
         await get().reportClass(profileId);

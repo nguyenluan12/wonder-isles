@@ -11,7 +11,7 @@ import type { HomeSnapshot } from "../../core/snapshot";
 import type { ProfileProgress } from "../storage/model";
 
 export type ClassAssignment = { regionId: string | null; note?: string };
-export type ClassInfo = { id: string; code: string; name: string; assignment: ClassAssignment | null; sets: CustomQuestion[]; visits: boolean; createdAt: number };
+export type ClassInfo = { id: string; code: string; name: string; assignment: ClassAssignment | null; sets: CustomQuestion[]; visits: boolean; open: boolean; createdAt: number };
 export type MemberLink = { memberId: string; secret: string };
 /** Máy bé nhận về sau khi vào lớp / báo cáo: tên lớp, bài giao, bộ đề cô chia sẻ (chưa kiểm — dùng `parseSharedQuestions`). */
 export type ClassJoin = { className: string; assignment: ClassAssignment | null; sets?: unknown; visits?: boolean };
@@ -39,9 +39,12 @@ export interface ClassApi {
   setSets(classId: string, questions: CustomQuestion[]): Promise<void>;
   /** Cho cả lớp tham quan nhà nhau (chỉ nhà được phụ huynh đồng ý). */
   setVisits(classId: string, on: boolean): Promise<void>;
+  /** Mở/khóa lớp: khóa thì không ai vào thêm được (bé đã trong lớp vẫn bình thường). */
+  setOpen(classId: string, open: boolean): Promise<void>;
   listMembers(classId: string): Promise<ClassMember[]>;
   removeMember(memberId: string): Promise<void>;
-  join(code: string, link: MemberLink, name: string): Promise<ClassJoin | null>;
+  /** null = sai mã; `{ closed: true }` = lớp đang khóa. */
+  join(code: string, link: MemberLink, name: string): Promise<ClassJoin | { closed: true } | null>;
   /** `home`: bản chụp nhà nếu phụ huynh đồng ý chia sẻ, null = không chia sẻ. */
   report(link: MemberLink, report: MemberReport, home?: HomeSnapshot | null): Promise<ClassJoin | null>;
   classHomes(link: MemberLink): Promise<ClassHome[]>;
@@ -79,7 +82,7 @@ export class MemoryClassServer {
       listClasses: async () => [...this.classes.values()].filter((c) => c.owner === userId).map(strip),
       createClass: async (name) => {
         if (!userId) throw new Error("not signed in");
-        const c = { id: crypto.randomUUID(), code: newClassCode(), name: name.trim().slice(0, 60), assignment: null, sets: [], visits: false, createdAt: Date.now(), owner: userId };
+        const c = { id: crypto.randomUUID(), code: newClassCode(), name: name.trim().slice(0, 60), assignment: null, sets: [], visits: false, open: true, createdAt: Date.now(), owner: userId };
         this.classes.set(c.id, c);
         return strip(c);
       },
@@ -100,6 +103,10 @@ export class MemoryClassServer {
         const c = mine(classId);
         if (c) c.visits = on;
       },
+      setOpen: async (classId, open) => {
+        const c = mine(classId);
+        if (c) c.open = open;
+      },
       listMembers: async (classId) =>
         mine(classId) ? [...this.members.values()].filter((m) => m.classId === classId).map(({ id, name, report, updatedAt }) => ({ id, name, report, updatedAt })) : [],
       removeMember: async (memberId) => {
@@ -112,6 +119,7 @@ export class MemoryClassServer {
         if (!c) return null;
         const old = this.members.get(link.memberId);
         if (old && old.secret !== link.secret) return null;
+        if (!c.open && old?.classId !== c.id) return { closed: true };
         this.members.set(link.memberId, {
           id: link.memberId,
           name: name.trim().slice(0, 40),
@@ -160,12 +168,12 @@ function must<T>(r: { data: T; error: { message: string; code?: string } | null 
   return r.data;
 }
 
-type ClassRow = { id: string; code: string; name: string; assignment: ClassAssignment | null; sets: CustomQuestion[] | null; visits: boolean | null; created_at: string };
+type ClassRow = { id: string; code: string; name: string; assignment: ClassAssignment | null; sets: CustomQuestion[] | null; visits: boolean | null; open: boolean | null; created_at: string };
 
 /** Bản thật trên Supabase (bảng + RPC của 0002_classes.sql). */
 export function supabaseClassApi(db: SupabaseClient): ClassApi {
-  const toInfo = (r: ClassRow): ClassInfo => ({ id: r.id, code: r.code, name: r.name, assignment: r.assignment, sets: r.sets ?? [], visits: !!r.visits, createdAt: Date.parse(r.created_at) });
-  const COLS = "id, code, name, assignment, sets, visits, created_at";
+  const toInfo = (r: ClassRow): ClassInfo => ({ id: r.id, code: r.code, name: r.name, assignment: r.assignment, sets: r.sets ?? [], visits: !!r.visits, open: r.open !== false, createdAt: Date.parse(r.created_at) });
+  const COLS = "id, code, name, assignment, sets, visits, open, created_at";
   return {
     async listClasses() {
       return (must(await db.from("classes").select(COLS).order("created_at")) as ClassRow[]).map(toInfo);
@@ -190,6 +198,9 @@ export function supabaseClassApi(db: SupabaseClient): ClassApi {
     async setVisits(classId, on) {
       must(await db.from("classes").update({ visits: on }).eq("id", classId));
     },
+    async setOpen(classId, open) {
+      must(await db.from("classes").update({ open }).eq("id", classId));
+    },
     async listMembers(classId) {
       const rows = must(await db.from("class_members").select("id, name, report, updated_at").eq("class_id", classId)) as {
         id: string;
@@ -203,7 +214,10 @@ export function supabaseClassApi(db: SupabaseClient): ClassApi {
       must(await db.from("class_members").delete().eq("id", memberId));
     },
     async join(code, link, name) {
-      return must(await db.rpc("join_class", { p_code: normalizeCode(code), p_member: link.memberId, p_secret: link.secret, p_name: name })) as ClassJoin | null;
+      return must(await db.rpc("join_class", { p_code: normalizeCode(code), p_member: link.memberId, p_secret: link.secret, p_name: name })) as
+        | ClassJoin
+        | { closed: true }
+        | null;
     },
     async report(link, report, home = null) {
       return must(await db.rpc("report_to_class", { p_member: link.memberId, p_secret: link.secret, p_report: report, p_home: home })) as ClassJoin | null;

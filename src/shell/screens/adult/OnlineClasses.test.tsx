@@ -228,3 +228,24 @@ describe("class home visits (teacher switch, parent consent)", () => {
     expect(screen.getByRole("checkbox", { name: "Cho bạn cùng lớp tham quan nhà của bé" })).toBeChecked();
   });
 });
+
+describe("OnlineClasses: locking a class", () => {
+  it("the teacher locks the class so a leaked code lets nobody new in", async () => {
+    const server = new MemoryClassServer();
+    const cls = await server.api("teacher").createClass("Lớp 1A");
+    render(
+      <GameProvider store={teacherStore(server)}>
+        <OnlineClasses />
+      </GameProvider>,
+    );
+    const open = await screen.findByRole("checkbox", { name: /Lớp đang nhận bạn mới/ });
+    expect(open).toBeChecked();
+    fireEvent.click(open);
+    await waitFor(async () => expect((await server.api("teacher").listClasses())[0]!.open).toBe(false));
+    const family = createGameStore(new MemoryRepo(), { persistent: true });
+    family.getState().attachClasses(server.api(null));
+    await family.getState().loadProfiles();
+    const an = await family.getState().createProfile({ name: "An", age: 6, species: "cu-meo" });
+    expect(await family.getState().joinClass(an.id, cls.code)).toBe("closed");
+  });
+});

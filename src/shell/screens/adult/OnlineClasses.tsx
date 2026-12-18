@@ -104,6 +104,12 @@ export function OnlineClasses({ onOpen }: { onOpen?(report: ProfileReport): void
               members={members}
               onReload={() => void loadMembers()}
               onOpen={onOpen}
+              onOpenClass={(open) =>
+                void guard(async () => {
+                  await api.setOpen(cls.id, open);
+                  setClasses((l) => l?.map((c) => (c.id === cls.id ? { ...c, open } : c)) ?? null);
+                })
+              }
               onVisits={(on) =>
                 void guard(async () => {
                   await api.setVisits(cls.id, on);
@@ -158,6 +164,7 @@ function OneClass({
   onOpen,
   onAssign,
   onVisits,
+  onOpenClass,
   onShare,
   onRemove,
   onDelete,
@@ -169,6 +176,7 @@ function OneClass({
   onAssign(a: { regionId: string | null; note?: string } | null): Promise<boolean | undefined>;
   onShare(sets: CustomQuestion[]): Promise<boolean | undefined>;
   onVisits(on: boolean): void;
+  onOpenClass(open: boolean): void;
   onRemove(m: ClassMember): void;
   onDelete(): void;
 }) {
@@ -240,6 +248,9 @@ function OneClass({
           </span>
         )}
       </form>
+      <label className="check-row online-visits">
+        <input type="checkbox" checked={cls.open} onChange={(e) => onOpenClass(e.target.checked)} /> {t("online.open")}
+      </label>
       <label className="check-row online-visits">
         <input type="checkbox" checked={cls.visits} onChange={(e) => onVisits(e.target.checked)} /> {t("online.visits")}
       </label>

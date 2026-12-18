@@ -4,6 +4,8 @@ import type { ProfileSettings } from "../../../platform/storage/model";
 import { useGame } from "../../../state/GameProvider";
 import { nicknameFor } from "../../../core/snapshot";
 
+const PROBLEM = { "bad-code": "online.badCode", closed: "online.closed", "not-ready": "online.joinNotReady", offline: "online.offline" } as const;
+
 /** Phía gia đình: cho bé vào lớp học trên mạng bằng mã thầy cô đưa (không cần tài khoản). Ẩn khi bản này chưa có máy chủ. */
 export function ClassJoinBox({ profileId, settings, onChange }: { profileId: string; settings: ProfileSettings; onChange(): void }) {
   const { t } = useTranslation();
@@ -27,7 +29,7 @@ export function ClassJoinBox({ profileId, settings, onChange }: { profileId: str
     if (r === "ok") {
       setCode("");
       onChange();
-    } else setProblem(t(r === "bad-code" ? "online.badCode" : r === "not-ready" ? "online.joinNotReady" : "online.offline"));
+    } else setProblem(t(PROBLEM[r]));
   };
 
   return (
