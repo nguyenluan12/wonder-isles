@@ -109,7 +109,8 @@ export function AttackShot({ species, blocked, target }: { species: CompanionSpe
         <>
           <motion.span
             className="attack-shout"
-            style={{ left: shot.left, top: shot.top }}
+            // giữ nhãn trong màn hình (thú thường đứng sát mép trái)
+            style={{ left: Math.min(Math.max(shot.left, 90), window.innerWidth - 90), top: shot.top }}
             initial={{ opacity: 0, y: 0, scale: 0.6 }}
             animate={{ opacity: [0, 1, 1, 0], y: -46, scale: 1 }}
             transition={{ duration: 1 }}

@@ -165,3 +165,29 @@
 
 /* Phụ kiện trong SVG */
 .char .companion-accessory { pointer-events: none; }
+
+/* cast: lấy đà (thu người, tay co) → tung chiêu (vươn người, hai tay đẩy ra) → đứng vững. Chạy một lần. */
+.char[data-mood="cast"] .char-body { animation: char-cast 0.62s cubic-bezier(0.3, 0.7, 0.3, 1) both; }
+.char[data-mood="cast"] .char-arm-l { animation: char-cast-arm-l 0.62s ease-out both; }
+.char[data-mood="cast"] .char-arm-r { animation: char-cast-arm-r 0.62s ease-out both; }
+.char[data-mood="cast"] .char-ear-l { transform: rotate(-18deg); }
+.char[data-mood="cast"] .char-ear-r { transform: rotate(18deg); }
+.char[data-mood="cast"] .char-tail { animation-duration: 0.3s; }
+@keyframes char-cast {
+  0% { transform: none; }
+  38% { transform: translateY(3px) scale(1.1, 0.86); }
+  58% { transform: translateY(-6px) scale(0.9, 1.14); }
+  78% { transform: translateY(0) scale(1.04, 0.97); }
+  100% { transform: none; }
+}
+@keyframes char-cast-arm-l { 0% { transform: none; } 38% { transform: rotate(-20deg); } 60%, 100% { transform: rotate(calc(var(--raise) * 0.7)); } }
+@keyframes char-cast-arm-r { 0% { transform: none; } 38% { transform: rotate(20deg); } 60%, 100% { transform: rotate(calc(var(--raise) * -0.7)); } }
+
+/* Bước đi (khi khung chứa có data-walking): chân nhấc luân phiên, đuôi vẫy nhanh, thân nhún. */
+.char-foot-l, .char-foot-r { transform-origin: 50% 100%; }
+[data-walking] .char-foot-l { animation: char-step 0.34s ease-in-out infinite alternate; }
+[data-walking] .char-foot-r { animation: char-step 0.34s ease-in-out infinite alternate-reverse; }
+[data-walking] .char-tail { animation-duration: 0.5s; }
+[data-walking] .char-arm-l { animation: char-sway-l 0.68s ease-in-out infinite; }
+[data-walking] .char-arm-r { animation: char-sway-r 0.68s ease-in-out infinite; }
+@keyframes char-step { from { transform: translateY(0); } to { transform: translateY(-5px) rotate(-6deg); } }

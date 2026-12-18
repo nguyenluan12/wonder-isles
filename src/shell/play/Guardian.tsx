@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import type { CompanionSpecies } from "../../core/companion";
 import type { SessionEvent } from "../../core/session";
 import { Asset } from "../components/Asset";
+import { playSfx } from "../../platform/sfx";
 import { ATTACK_MS, AttackShot } from "./attacks";
 
 type Props = {
@@ -17,6 +18,16 @@ type Props = {
 };
 
 const isAttack = (e: SessionEvent | null) => e === "boss-hit" || e === "boss-shield";
+
+/** Chữ tượng thanh kiểu truyện tranh khi trúng đòn. */
+const COMIC = ["BÙM!", "BỐP!", "CHÍU!", "ẦM!"];
+
+/** Rung màn chơi nhẹ khi trúng đòn (bỏ qua nếu máy bật giảm chuyển động hoặc không hỗ trợ). */
+function shake(el: Element | null) {
+  if (!el || typeof el.animate !== "function") return;
+  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+  el.animate([{ transform: "translate(0,0)" }, { transform: "translate(-6px,3px)" }, { transform: "translate(5px,-3px)" }, { transform: "translate(-3px,2px)" }, { transform: "translate(0,0)" }], { duration: 320, easing: "ease-out" });
+}
 
 /** Hộ Vệ: lơ lửng khi chờ, giật lùi + chớp sáng + "−1" khi trúng đòn, dựng khiên khi trẻ trả lời sai, gục khi hết máu. */
 export function Guardian({ regionId, hp: liveHp, maxHp, lastEvent: liveEvent, tick: liveTick, attacker }: Props) {
@@ -37,6 +48,21 @@ export function Guardian({ regionId, hp: liveHp, maxHp, lastEvent: liveEvent, ti
   const { hp, event: lastEvent, tick } = landed;
   const hit = lastEvent === "boss-hit";
   const defeated = hp === 0;
+  // Lúc đạn tới: tiếng + rung màn hình (chỉ khi có thú tấn công — tránh kêu hai lần ở chế độ cũ).
+  const rootRef = useRef<HTMLDivElement>(null);
+  const firstLanding = useRef(true);
+  useEffect(() => {
+    if (firstLanding.current) {
+      firstLanding.current = false;
+      return;
+    }
+    if (!attacker || !isAttack(lastEvent)) return;
+    if (lastEvent === "boss-hit") {
+      playSfx(hp === 0 ? "poof" : "boing");
+      shake(rootRef.current?.closest(".play-body") ?? null);
+    } else playSfx("pop");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tick]);
   // Hộ Vệ là người gác cổng thân thiện: lời thoại theo tình huống, không chê bai.
   const say = defeated
     ? t("play.guardianSay.defeated")
@@ -48,7 +74,7 @@ export function Guardian({ regionId, hp: liveHp, maxHp, lastEvent: liveEvent, ti
           ? t("play.guardianSay.start")
           : null;
   return (
-    <div className="guardian">
+    <div className="guardian" ref={rootRef}>
       {attacker && isAttack(liveEvent) && (flying || landed.tick === liveTick) && (
         <AttackShot key={liveTick} species={attacker} blocked={liveEvent === "boss-shield"} target={bodyRef} />
       )}
@@ -69,15 +95,23 @@ export function Guardian({ regionId, hp: liveHp, maxHp, lastEvent: liveEvent, ti
       </AnimatePresence>
       <motion.div
         className="guardian-float"
-        animate={defeated ? { y: 30, rotate: 90, opacity: 0.4, scale: 0.8 } : { y: [0, -8, 0] }}
-        transition={defeated ? { duration: 0.8 } : { duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+        animate={defeated ? { y: 16, rotate: [0, -14, 10, -6, 0], scale: 0.88 } : { y: [0, -8, 0] }}
+        transition={defeated ? { duration: 1 } : { duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
       >
         <motion.div
           key={tick}
           ref={bodyRef}
           className="guardian-body"
-          animate={hit ? { x: [0, -18, 14, -6, 0], rotate: [0, -12, 8, 0], scale: [1, 0.88, 1.05, 1] } : lastEvent === "boss-shield" ? { scale: [1, 1.15, 1] } : {}}
-          transition={{ duration: 0.5 }}
+          // Trúng đòn: bẹp ra (nén) → bật cao (giãn) → chao vài nhịp (chuyển động theo sau).
+          animate={
+            hit
+              ? { x: [0, -10, 8, -4, 0], rotate: [0, -10, 7, -3, 0], scaleX: [1, 1.28, 0.88, 1.06, 1], scaleY: [1, 0.72, 1.14, 0.96, 1] }
+              : lastEvent === "boss-shield"
+                ? { scale: [1, 1.15, 1] }
+                : {}
+          }
+          transition={{ duration: 0.6 }}
+          style={{ transformOrigin: "50% 100%" }}
         >
           <Asset k={`guardian-${regionId}`} size="xxl" />
           <AnimatePresence>
@@ -98,6 +132,25 @@ export function Guardian({ regionId, hp: liveHp, maxHp, lastEvent: liveEvent, ti
             </motion.span>
           )}
         </motion.div>
+        {(hit || defeated) && (
+          <span key={`dizzy-${tick}`} className={`dizzy ${defeated ? "dizzy-stay" : ""}`} aria-hidden>
+            <span>★</span>
+            <span>★</span>
+            <span>★</span>
+          </span>
+        )}
+        {hit && (
+          <motion.span
+            key={`comic-${tick}`}
+            className="comic-word"
+            aria-hidden
+            initial={{ opacity: 0, scale: 0.2, rotate: -20 }}
+            animate={{ opacity: [0, 1, 1, 0], scale: [0.2, 1.35, 1, 1.05], rotate: [-20, -8, -10, -10] }}
+            transition={{ duration: 0.9, times: [0, 0.25, 0.7, 1] }}
+          >
+            {COMIC[tick % COMIC.length]}
+          </motion.span>
+        )}
         {hit && (
           <motion.span
             key={`dmg-${tick}`}

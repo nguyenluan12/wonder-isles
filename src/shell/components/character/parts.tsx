@@ -5,8 +5,8 @@
 import { ART } from "../../../assets/art.generated";
 import { CUSTOM_ART } from "../../../assets/custom-art";
 
-export type Mood = "idle" | "cheer" | "dance" | "sad" | "think" | "talk" | "sleep" | "wow" | "wave";
-export const MOODS: readonly Mood[] = ["idle", "cheer", "dance", "sad", "think", "talk", "sleep", "wow", "wave"];
+export type Mood = "idle" | "cheer" | "dance" | "sad" | "think" | "talk" | "sleep" | "wow" | "wave" | "cast";
+export const MOODS: readonly Mood[] = ["idle", "cheer", "dance", "sad", "think", "talk", "sleep", "wow", "wave", "cast"];
 
 export type Palette = {
   body: string;
@@ -112,6 +112,8 @@ export function Brows({ p, x1, x2, y, r, mood }: { p: Palette; x1: number; x2: n
   let d: string | null = null;
   if (mood === "sad") d = `M${x1 - r} ${top + 3} L${x1 + r * 0.7} ${top - 1.5} M${x2 + r} ${top + 3} L${x2 - r * 0.7} ${top - 1.5}`;
   if (mood === "think") d = `M${x1 - r * 0.8} ${top + 1} L${x1 + r * 0.8} ${top + 1} M${x2 - r * 0.8} ${top - 1} Q${x2} ${top - 5} ${x2 + r * 0.8} ${top - 1}`;
+  // cast: lông mày chụm xuống giữa — vẻ quyết tâm khi tung chiêu
+  if (mood === "cast") d = `M${x1 - r} ${top - 2} L${x1 + r * 0.7} ${top + 3} M${x2 + r} ${top - 2} L${x2 - r * 0.7} ${top + 3}`;
   if (mood === "wow") d = `M${x1 - r * 0.8} ${top - 1} Q${x1} ${top - 6} ${x1 + r * 0.8} ${top - 1} M${x2 - r * 0.8} ${top - 1} Q${x2} ${top - 6} ${x2 + r * 0.8} ${top - 1}`;
   if (!d) return null;
   return <path className="char-brows" d={d} stroke={p.line} strokeWidth={2.6} strokeLinecap="round" fill="none" />;
@@ -134,6 +136,7 @@ export function Mouth({ p, x, y, mood }: { p: Palette; x: number; y: number; moo
     case "cheer":
     case "dance":
     case "wave":
+    case "cast":
       return (
         <g className="char-mouth">
           <path d={`M${x - 9} ${y - 1} Q${x} ${y + 15} ${x + 9} ${y - 1} Z`} fill={MOUTH} stroke={p.line} strokeWidth={2} strokeLinejoin="round" />

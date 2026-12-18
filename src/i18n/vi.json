@@ -313,7 +313,8 @@
     "petSay0": "Nhà mình đẹp quá!",
     "petSay1": "Chạm sàn để dắt mình đi nhé!",
     "petSay2": "Hì hì, nhột quá!",
-    "petSay3": "Mình thích ở đây lắm!"
+    "petSay3": "Mình thích ở đây lắm!",
+    "walkTip": "Chạm sàn để dắt bạn đi, chạm đồ để chơi cùng nhé!"
   },
   "island": {
     "unlockHint": "Hạ Hộ Vệ của vùng trước để mở vùng tiếp theo nhé!",

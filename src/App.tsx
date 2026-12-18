@@ -5,6 +5,7 @@ import { HashRouter, Navigate, Outlet, Route, Routes, useLocation } from "react-
 import { ProfilesScreen } from "./shell/screens/ProfilesScreen";
 import { useGame } from "./state/GameProvider";
 import { Asset } from "./shell/components/Asset";
+import { IrisLayer } from "./shell/components/Iris";
 
 // Màn hồ sơ tải ngay; các màn khác tải khi cần để mở app nhanh hơn.
 const DevGallery = lazy(() => import("./shell/screens/DevGallery").then((m) => ({ default: m.DevGallery })));
@@ -91,6 +92,7 @@ export function App() {
     <MotionConfig reducedMotion="user">
       <HashRouter>
         <PlaytimeTracker />
+        <IrisLayer />
         {!persistent && <div className="banner">{t("app.notSaved")}</div>}
         <AnimatedRoutes />
       </HashRouter>

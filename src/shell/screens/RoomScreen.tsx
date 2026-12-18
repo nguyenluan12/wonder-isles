@@ -38,6 +38,7 @@ import { doorsFor, floorBounds, logicalY, standAt, viewY, walkMs, walkTarget, ty
 import { Stargaze } from "../components/home/Stargaze";
 import { Counter, TopBar } from "../components/TopBar";
 import { companionOf, useActive, useAutoSpeak } from "../hooks";
+import { irisTo } from "../components/Iris";
 
 type Pick = { from: "store" | "shop"; id: string } | { from: "placed"; spot: string };
 type Pet = {
@@ -78,6 +79,8 @@ export function RoomScreen() {
   if (!room || !roomOpen(room, houseLevel(profile.ledger), Object.keys(progress.regions))) return <Navigate to="/home" replace />;
   return <Room key={room.id} room={room} />;
 }
+
+const WALK_TIP_KEY = "qdtt-walk-tip";
 
 /** Tới tủ quần áo rồi chờ thêm chút trước khi sang tiệm phụ kiện. */
 const DRESS_PAUSE_MS = 600;
@@ -127,7 +130,25 @@ function Room({ room }: { room: RoomDef }) {
   const doors = doorsFor(room.id, unlockedRooms(houseLevel(profile.ledger), Object.keys(progress.regions)));
   const [mark, setMark] = useState<(Point & { k: number }) | null>(null);
   const tall = useTallRoom() && !isOutdoor(room.id);
+  // Lần đầu vào phòng: bàn tay hướng dẫn "chạm sàn để dắt bạn đi" (ẩn sau lần chạm đầu tiên).
+  const [tip, setTip] = useState(() => {
+    try {
+      return !localStorage.getItem(WALK_TIP_KEY);
+    } catch {
+      return false;
+    }
+  });
+  const dismissTip = () => {
+    if (!tip) return;
+    setTip(false);
+    try {
+      localStorage.setItem(WALK_TIP_KEY, "1");
+    } catch {
+      /* bỏ qua */
+    }
+  };
   const onWalk = (e: React.PointerEvent<HTMLDivElement>) => {
+    dismissTip();
     const rect = e.currentTarget.parentElement?.getBoundingClientRect();
     if (!rect || !rect.width || !rect.height) return;
     const to = walkOn(((e.clientX - rect.left) / rect.width) * 100, logicalY(((e.clientY - rect.top) / rect.height) * 100, tall));
@@ -223,7 +244,9 @@ function Room({ room }: { room: RoomDef }) {
   const hint = note
     ? note
     : !editing
-      ? null
+      ? tip
+        ? t("home.walkTip")
+        : null
       : pick?.from === "placed"
         ? t("home.pickedPlaced")
         : pickedItem
@@ -249,6 +272,8 @@ function Room({ room }: { room: RoomDef }) {
             editing
               ? undefined
               : (spot, id) => {
+                  playSfx("boing");
+                  dismissTip();
                   const ms = goTo(spot, id);
                   if (id === "kinh-thien-van") setStargaze(true);
                   // Tủ quần áo: thú đi tới tủ rồi sang tiệm phụ kiện; nút quay lại đưa về đúng phòng này.
@@ -286,6 +311,14 @@ function Room({ room }: { room: RoomDef }) {
           )}
         >
           {!editing && <div className="room-walk" style={{ top: `${viewY(floorBounds(isOutdoor(room.id)).minY - 8, tall)}%` }} onPointerDown={onWalk} aria-hidden />}
+          {!editing && tip && (
+            <div className="walk-tip" style={{ top: `${viewY(isOutdoor(room.id) ? 82 : 90, tall)}%` }} aria-hidden>
+              <span className="walk-tip-ring" />
+              <span className="walk-tip-hand">
+                <Asset k="ui-hand" size="lg" decorative />
+              </span>
+            </div>
+          )}
           {!editing && mark && <span key={mark.k} className="walk-mark" style={{ left: `${mark.x}%`, top: `${viewY(mark.y, tall)}%` }} aria-hidden />}
           {!editing &&
             (["left", "right"] as const).map((side) => {
@@ -297,9 +330,10 @@ function Room({ room }: { room: RoomDef }) {
                   type="button"
                   className={`room-door door-${side}`}
                   aria-label={t("home.goTo", { room: to.name })}
-                  onClick={() => {
+                  onClick={(e) => {
                     playSfx("tap");
-                    leave(side, () => navigate(`/home/${to.id}`, { replace: true, state: { enter: side === "left" ? "right" : "left" } }));
+                    const door = e.currentTarget;
+                    leave(side, () => irisTo(() => navigate(`/home/${to.id}`, { replace: true, state: { enter: side === "left" ? "right" : "left" } }), door));
                   }}
                 >
                   <span className="door-arrow" aria-hidden>{side === "left" ? "◀" : "▶"}</span>
@@ -359,6 +393,11 @@ function Room({ room }: { room: RoomDef }) {
         </button>
       </div>
 
+      {!editing && tip && (
+        <p className="room-tip" role="status">
+          {t("home.walkTip")}
+        </p>
+      )}
       {!editing && <CollectionCard roomId={room.id} layout={layout} />}
       {stargaze && <Stargaze onClose={() => setStargaze(false)} />}
 

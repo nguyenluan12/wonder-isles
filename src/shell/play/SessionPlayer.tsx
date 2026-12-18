@@ -25,6 +25,7 @@ import { badgeLines } from "./badgeLines";
 import { Burst } from "../components/Burst";
 import { PlayBackdrop } from "../components/PlayBackdrop";
 import { Guardian } from "./Guardian";
+import { ATTACK_MS } from "./attacks";
 import { PluginBoundary } from "./PluginBoundary";
 import { ResultScreen } from "./ResultScreen";
 import { ReviewRound } from "./ReviewRound";
@@ -41,7 +42,8 @@ type Props = { subject: SubjectModule; region: Region; kind: SessionKind; nodeId
 const FEEDBACK_MS = 900;
 const SAD_MS = 900;
 const CHEERS = ["play.correct1", "play.correct2", "play.correct3"];
-const SFX_FOR: Record<SessionEvent, Sfx> = { correct: "correct", "boss-hit": "hit", wrong: "wrong", "boss-shield": "wrong" };
+// Trận Hộ Vệ: tiếng trúng đòn/đỡ khiên phát lúc đạn tới (trong Guardian); ở đây chỉ báo đúng/sai ngay.
+const SFX_FOR: Record<SessionEvent, Sfx> = { correct: "correct", "boss-hit": "correct", wrong: "wrong", "boss-shield": "wrong" };
 
 export function SessionPlayer({ subject, region, kind, nodeId, onExit }: Props) {
   const { t } = useTranslation();
@@ -67,6 +69,18 @@ export function SessionPlayer({ subject, region, kind, nodeId, onExit }: Props) 
   const finishing = useRef(false);
   const [startedAt] = useState(Date.now);
   const finishedAt = useRef(0);
+
+  // Trận Hộ Vệ: mỗi lần trả lời, thú lấy đà tung chiêu (biểu cảm "cast") trong lúc đạn bay.
+  const attackTick = session.firstTryTotal + session.itemsUsed;
+  const attackEvent = session.lastEvent;
+  const [casting, setCasting] = useState(false);
+  useEffect(() => {
+    if (kind !== "challenge" || (attackEvent !== "boss-hit" && attackEvent !== "boss-shield")) return;
+    setCasting(true);
+    playSfx("whoosh");
+    const id = setTimeout(() => setCasting(false), ATTACK_MS);
+    return () => clearTimeout(id);
+  }, [kind, attackTick, attackEvent]);
 
   const onAnswer = useCallback((r: AnswerResult) => setSession((s) => answer(s, r, source)), [source]);
   const onPluginError = useCallback(() => {
@@ -152,7 +166,7 @@ export function SessionPlayer({ subject, region, kind, nodeId, onExit }: Props) 
   if (!item) return null;
   const plugin = getPlugin(item.minigame);
   const combo = session.combo >= COMBO_FROM;
-  const mood = feedback ? (combo ? "dance" : "cheer") : sadUntil ? "sad" : hintText ? "think" : "idle";
+  const mood = casting ? "cast" : feedback ? (combo ? "dance" : "cheer") : sadUntil ? "sad" : hintText ? "think" : "idle";
   const length = kind === "practice" ? SESSION_RULES.practiceLength : SESSION_RULES.patrolLength;
 
   return (

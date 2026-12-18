@@ -1,8 +1,9 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import type { CSSProperties } from "react";
 import { homeItem, isOutdoor, paintDef, roomTheme, type RoomDef, type Spot } from "../../../core/home";
 import { viewY } from "./walk";
 import { Asset } from "../Asset";
+import { Ambient } from "./Ambient";
 
 type Props = {
   room: RoomDef;
@@ -24,6 +25,8 @@ type Props = {
 /** Một khung cảnh phòng/vườn; vị trí món theo % nên co giãn theo khung (container query). */
 export function RoomScene({ room, layout, wall, floor, mini = false, renderSpot, onItem, tall = false, children }: Props) {
   const remap = tall && !isOutdoor(room.id);
+  // Món vừa được chạm: nhún như thạch (nén – giãn) — chạy lại mỗi lần chạm nhờ `key`.
+  const [jelly, setJelly] = useState<{ spot: string; k: number } | null>(null);
   const theme = roomTheme(layout);
   const w = paintDef(wall);
   const f = paintDef(floor);
@@ -34,6 +37,7 @@ export function RoomScene({ room, layout, wall, floor, mini = false, renderSpot,
   return (
     <div className={`room-scene scene-${room.id} ${mini ? "room-mini" : ""} ${remap ? "room-tall" : ""}`} data-room={room.id} data-floor={f?.id} data-theme={theme?.id} style={style}>
       <div className="scene-back" aria-hidden />
+      {!mini && <Ambient room={room.id} />}
       {room.spots.map((spot) => {
         const id = layout[spot.id];
         const it = id ? homeItem(id) : undefined;
@@ -45,8 +49,18 @@ export function RoomScene({ room, layout, wall, floor, mini = false, renderSpot,
           >
             {it &&
               (onItem && !mini ? (
-                <button type="button" className={`room-item ${it.big ? "item-big" : ""}`} aria-label={it.name} onClick={() => onItem(spot, it.id)}>
-                  <Asset k={it.asset} size="xl" decorative />
+                <button
+                  type="button"
+                  className={`room-item ${it.big ? "item-big" : ""}`}
+                  aria-label={it.name}
+                  onClick={() => {
+                    setJelly({ spot: spot.id, k: (jelly?.k ?? 0) + 1 });
+                    onItem(spot, it.id);
+                  }}
+                >
+                  <span key={jelly?.spot === spot.id ? jelly.k : 0} className={jelly?.spot === spot.id ? "item-jelly" : "item-still"}>
+                    <Asset k={it.asset} size="xl" decorative />
+                  </span>
                 </button>
               ) : (
                 <span className={`room-item ${it.big ? "item-big" : ""}`}>

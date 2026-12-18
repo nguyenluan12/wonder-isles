@@ -56,7 +56,7 @@ export function Bunny({ id, p, stage, mood, acc }: SpeciesProps) {
       <ellipse cx={60} cy={94} rx={14} ry={13} fill={u("belly")} stroke={p.bellyLine} strokeWidth={1.5} />
       {stage === 3 && <path d="M64 86 A9 9 0 1 0 64 102 A7 7 0 1 1 64 86 Z" fill="#fde047" stroke="#ca8a04" strokeWidth={1.2} />}
       {[46, 74].map((x) => (
-        <ellipse key={x} cx={x} cy={109} rx={11} ry={5} fill={u("body")} stroke={p.line} strokeWidth={S} />
+        <ellipse key={x} className={x < 60 ? "char-foot-l" : "char-foot-r"} cx={x} cy={109} rx={11} ry={5} fill={u("body")} stroke={p.line} strokeWidth={S} />
       ))}
       {acc.neck}
       <g className="char-head">
@@ -104,7 +104,7 @@ export function Panda({ id, p, stage, mood, acc }: SpeciesProps) {
       <ellipse cx={60} cy={93} rx={15} ry={13} fill={u("belly")} stroke={p.bellyLine} strokeWidth={1.3} />
       {stage === 3 && <path d="M60 99 C52 93 52 87 56 86 C58 86 60 88 60 90 C60 88 62 86 64 86 C68 87 68 93 60 99 Z" fill="#fb7185" stroke="#be123c" strokeWidth={1.2} />}
       {[46, 74].map((x) => (
-        <ellipse key={x} cx={x} cy={108} rx={10.5} ry={7} fill={u("extra")} stroke={p.line} strokeWidth={S} />
+        <ellipse key={x} className={x < 60 ? "char-foot-l" : "char-foot-r"} cx={x} cy={108} rx={10.5} ry={7} fill={u("extra")} stroke={p.line} strokeWidth={S} />
       ))}
       {acc.neck}
       <g className="char-head">
@@ -171,7 +171,7 @@ export function Fox({ id, p, stage, mood, acc }: SpeciesProps) {
       <path d={PEAR} fill={u("body")} stroke={p.line} strokeWidth={S} />
       <path d="M60 70 C69 70 74 82 73 94 C72 103 67 107 60 107 C53 107 48 103 47 94 C46 82 51 70 60 70 Z" fill={u("belly")} stroke={p.bellyLine} strokeWidth={1.4} />
       {[46, 74].map((x) => (
-        <ellipse key={x} cx={x} cy={109} rx={9.5} ry={5.5} fill={u("extra")} stroke={p.line} strokeWidth={S} />
+        <ellipse key={x} className={x < 60 ? "char-foot-l" : "char-foot-r"} cx={x} cy={109} rx={9.5} ry={5.5} fill={u("extra")} stroke={p.line} strokeWidth={S} />
       ))}
       {acc.neck}
       <g className="char-head">
@@ -212,7 +212,7 @@ const PENGUIN_CREST: Record<CompanionStage, string | null> = {
 
 function PenguinBeak({ p, id, mood }: { p: Palette; id: string; mood: Mood }) {
   const u = paint(id);
-  const open = mood === "cheer" || mood === "dance" || mood === "wave" || mood === "wow" || mood === "talk";
+  const open = mood === "cheer" || mood === "dance" || mood === "wave" || mood === "wow" || mood === "talk" || mood === "cast";
   return (
     <g className={`char-beak ${mood === "talk" ? "char-beak-talk" : ""}`} data-open={open || undefined}>
       {open && <path className="char-beak-inside" d="M55 57 L65 57 L60 66 Z" fill="#7f1d1d" />}
@@ -233,7 +233,7 @@ export function Penguin({ id, p, stage, mood, acc }: SpeciesProps) {
       <ellipse cx={60} cy={87} rx={22} ry={22} fill={u("belly")} stroke={p.bellyLine} strokeWidth={1.5} />
       {stage === 3 && <Star x={60} y={88} r={6} fill="#38bdf8" stroke="#0369a1" />}
       {[50, 70].map((x) => (
-        <ellipse key={x} cx={x} cy={110.5} rx={7.5} ry={3.8} fill={u("accent")} stroke={p.accentLine} strokeWidth={1.5} />
+        <ellipse key={x} className={x < 60 ? "char-foot-l" : "char-foot-r"} cx={x} cy={110.5} rx={7.5} ry={3.8} fill={u("accent")} stroke={p.accentLine} strokeWidth={1.5} />
       ))}
       <g className="char-arm-l">
         <path d={PENGUIN_FLIPPER} fill={u("extra")} stroke={p.line} strokeWidth={S} strokeLinejoin="round" />

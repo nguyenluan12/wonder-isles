@@ -131,7 +131,7 @@ export function Dragon({ id, p, stage, mood, acc }: SpeciesProps) {
       <path d="M48 84 Q60 88 72 84 M47 93 Q60 97 73 93 M49 101 Q60 105 71 101" stroke={p.bellyLine} strokeWidth={1.4} opacity={0.55} fill="none" />
       {/* chân */}
       {[47, 73].map((x) => (
-        <g key={x}>
+        <g key={x} className={x < 60 ? "char-foot-l" : "char-foot-r"}>
           <ellipse cx={x} cy={110} rx={9} ry={5.5} fill={u("body")} stroke={p.line} strokeWidth={S} />
           <path d={`M${x - 4} ${108} L${x - 4} ${111.5} M${x + 1} ${108} L${x + 1} ${111.5}`} stroke={p.line} strokeWidth={1.3} strokeLinecap="round" />
         </g>
@@ -190,7 +190,7 @@ const OWL_TUFT: Record<CompanionStage, string | null> = {
 };
 
 function OwlBeak({ p, id, mood }: { p: Palette; id: string; mood: Mood }) {
-  const open = mood === "cheer" || mood === "dance" || mood === "wave" || mood === "wow" || mood === "talk";
+  const open = mood === "cheer" || mood === "dance" || mood === "wave" || mood === "wow" || mood === "talk" || mood === "cast";
   const u = paint(id);
   return (
     <g className={`char-beak ${mood === "talk" ? "char-beak-talk" : ""}`} data-open={open || undefined}>
@@ -225,7 +225,7 @@ export function Owl({ id, p, stage, mood, acc }: SpeciesProps) {
       <path d="M50 82 Q54 86 58 82 M62 82 Q66 86 70 82 M54 92 Q58 96 62 92 M46 92 Q48 95 50 93 M66 93 Q70 95 72 92 M56 101 Q60 104 64 101" stroke={p.bellyLine} strokeWidth={1.4} opacity={0.6} fill="none" strokeLinecap="round" />
       {stage >= 2 &&
         [50, 70].map((x) => (
-          <g key={x} fill={u("accent")} stroke={p.accentLine} strokeWidth={1.1}>
+          <g key={x} className={x < 60 ? "char-foot-l" : "char-foot-r"} fill={u("accent")} stroke={p.accentLine} strokeWidth={1.1}>
             <ellipse cx={x - 4} cy={110} rx={2.6} ry={3.4} />
             <ellipse cx={x} cy={111} rx={2.6} ry={3.6} />
             <ellipse cx={x + 4} cy={110} rx={2.6} ry={3.4} />
@@ -295,7 +295,7 @@ export function Turtle({ id, p, stage, mood, acc }: SpeciesProps) {
       <path d="M60 66 C72 66 78 80 77 92 C76 102 70 107 60 107 C50 107 44 102 43 92 C42 80 48 66 60 66 Z" fill={u("belly")} stroke={p.bellyLine} strokeWidth={1.6} />
       <path d="M45 82 Q60 85 75 82 M44 93 Q60 96 76 93 M60 67 L60 106" stroke={p.bellyLine} strokeWidth={1.3} opacity={0.5} fill="none" />
       {[47, 73].map((x) => (
-        <ellipse key={x} cx={x} cy={110} rx={9} ry={5} fill={u("body")} stroke={p.line} strokeWidth={S} />
+        <ellipse key={x} className={x < 60 ? "char-foot-l" : "char-foot-r"} cx={x} cy={110} rx={9} ry={5} fill={u("body")} stroke={p.line} strokeWidth={S} />
       ))}
       {acc.neck}
       <g className="char-head">

@@ -373,7 +373,12 @@ describe("home", () => {
     });
     const rect = { left: 0, top: 0, width: 200, height: 125, right: 200, bottom: 125, x: 0, y: 0, toJSON: () => ({}) };
     const spy = vi.spyOn(walk.parentElement!, "getBoundingClientRect").mockReturnValue(rect as DOMRect);
+    // Lần đầu vào phòng: có hướng dẫn chạm sàn; chạm xong thì ẩn và nhớ luôn.
+    expect(screen.getByText("Chạm sàn để dắt bạn đi, chạm đồ để chơi cùng nhé!")).toBeInTheDocument();
+    expect(document.querySelector(".walk-tip")).not.toBeNull();
     fireEvent.pointerDown(walk, { clientX: 150, clientY: 110 });
+    expect(document.querySelector(".walk-tip")).toBeNull();
+    expect(localStorage.getItem("qdtt-walk-tip")).toBe("1");
     const pet = document.querySelector<HTMLElement>(".room-pet")!;
     expect(pet.style.left).toBe("75%");
     expect(pet.style.top).toBe("88%");

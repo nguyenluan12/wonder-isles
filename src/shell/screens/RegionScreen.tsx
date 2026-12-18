@@ -8,6 +8,7 @@ import { Companion } from "../components/Companion";
 import { RegionStory, storySeen } from "../components/RegionStory";
 import { TopBar } from "../components/TopBar";
 import { companionOf, findRegion, regionStatus, regionsForTier, useActive } from "../hooks";
+import { irisTo } from "../components/Iris";
 
 const NODE_ICON = { lesson: "ui-lesson", practice: "ui-practice" } as const;
 const STEP_PX = 175;
@@ -128,7 +129,7 @@ export function RegionScreen() {
                   className={`node node-${node.kind} ${result?.completed ? "node-done" : ""} ${current ? "node-current" : ""}`}
                   disabled={!unlocked}
                   aria-label={unlocked ? node.title : `${node.title} — ${t("region.locked")}`}
-                  onClick={() => navigate(`/play/${region.id}/${node.id}`)}
+                  onClick={(e) => irisTo(() => navigate(`/play/${region.id}/${node.id}`), e.currentTarget)}
                 >
                   <span className="node-disc">
                     <span className="node-icon">

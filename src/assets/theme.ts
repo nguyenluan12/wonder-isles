@@ -347,6 +347,7 @@ export const THEME: Record<string, AssetDef> = {
   "ui-plus": { emoji: "➕", label: "thêm" },
   "ui-family": { emoji: "🔐", label: "góc phụ huynh" },
   "ui-sparkles": { emoji: "✨", label: "lấp lánh" },
+  "ui-hand": { emoji: "👆", label: "bàn tay chỉ" },
   "ui-shield": { emoji: "🛡️", label: "khiên" },
   "ui-heart-empty": { emoji: "🤍", label: "hết máu" },
   "ui-trophy": { emoji: "🏆", label: "cúp" },

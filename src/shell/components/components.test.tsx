@@ -1,9 +1,10 @@
 import { COMPANION_SPECIES } from "../../core/companion";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { assetEmoji } from "../../assets/theme";
 import { canSpeak } from "../../platform/audio";
 import { Companion } from "./Companion";
+import { irisTo, IrisLayer } from "./Iris";
 import { SpeakButton } from "./SpeakButton";
 import { VisualRow } from "./VisualRow";
 
@@ -72,5 +73,24 @@ describe("Companion", () => {
         unmount();
       }
     }
+  });
+});
+
+describe("iris transition", () => {
+  it("changes screen at once when no iris layer is mounted", () => {
+    let went = 0;
+    irisTo(() => went++);
+    expect(went).toBe(1);
+  });
+
+  it("closes the circle first, then changes screen, then opens", async () => {
+    render(<IrisLayer />);
+    let went = 0;
+    act(() => irisTo(() => went++, { x: 10, y: 10 }));
+    expect(document.querySelector(".iris-close")).not.toBeNull();
+    expect(went).toBe(0);
+    await waitFor(() => expect(went).toBe(1));
+    expect(document.querySelector(".iris-open")).not.toBeNull();
+    await waitFor(() => expect(document.querySelector(".iris")).toBeNull());
   });
 });
