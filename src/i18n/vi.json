@@ -59,7 +59,10 @@
     "lit": "Hải Đăng của vùng đã sáng!",
     "locked": "Chưa mở",
     "progress": "{{done}}/{{total}} chặng",
-    "start": "Bắt đầu"
+    "start": "Bắt đầu",
+    "chestOpen": "Mở rương quà",
+    "chestOpened": "Rương đã mở",
+    "chestLocked": "Rương quà — còn khóa, đi tiếp để mở nhé"
   },
   "play": {
     "noItems": "Ồ, chỗ này chưa có câu hỏi. Mình quay lại sau nhé!",

@@ -248,7 +248,7 @@ Kịch bản và danh sách việc: `docs/superpowers/specs/2026-12-18-hoat-hinh
   - Nội dung `ph3.mam.117-121`, `ph3.choi.133-137`, `ph3.tan.159-163`.
 - **Gợi ý tiếp theo:**
   - Lớp học trên mạng (Supabase, cần tài khoản thử).
-  - Quà giữa đường cố định (không ngẫu nhiên).
+  - ~~Quà giữa đường cố định~~ ĐÃ làm: rương giữa đường (`core/chest.ts`, `components/TrailChest.tsx`) sau chặng giữa (`chestAfter`), +`CHEST_SHELLS`=5 một lần, khoản sổ cái `chest:<vùng>` lý do "chest" (báo cáo phụ huynh tính vào "học"). Store `openRegionChest`.
   - ~~Kiểu chơi "nối số" cho Toán Mầm~~ ĐÃ làm (`connect-dots`).
   - Thí nghiệm âm thanh cho vùng mới.
 

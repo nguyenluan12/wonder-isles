@@ -10,6 +10,8 @@ import { TopBar } from "../components/TopBar";
 import { companionOf, findRegion, regionStatus, regionsForTier, useActive } from "../hooks";
 import { irisTo } from "../components/Iris";
 import { GuardianFace } from "../components/GuardianFace";
+import { TrailChest } from "../components/TrailChest";
+import { chestAfter } from "../../core/chest";
 
 const NODE_ICON = { lesson: "ui-lesson", practice: "ui-practice" } as const;
 const STEP_PX = 175;
@@ -18,6 +20,8 @@ const SWING = [50, 67, 76, 67, 50, 33, 24, 33];
 const nodePoint = (i: number): [number, number] => [SWING[i % SWING.length], 110 + i * STEP_PX];
 /** Cảnh vật hai bên đường (trang trí, ẩn với trình đọc màn hình). */
 const DECOS = ["deco-tree", "deco-flower", "deco-bush", "deco-mushroom", "deco-rock", "deco-butterfly"];
+/** Rương đứng cạnh lối đi, lệch về phía giữa màn hình (không đè lên sao của chặng, không chung chỗ với cây cỏ). */
+const chestSide = (x: number) => (x > 50 ? x - 30 : x < 50 ? x + 30 : 74);
 const sideOf = (x: number, i: number) => (x > 50 ? 12 : x < 50 ? 88 : i % 2 ? 14 : 86);
 
 export function RegionScreen() {
@@ -36,6 +40,8 @@ export function RegionScreen() {
   const nextNodeId = region.nodes.find((n) => !progress.nodes[n.id]?.completed)?.id;
   const doneCount = region.nodes.filter((n) => progress.nodes[n.id]?.completed).length;
   const height = region.nodes.length * STEP_PX + 80;
+  const chestAt = chestAfter(region);
+  const chestPos = chestAt === null ? null : ([nodePoint(chestAt), nodePoint(chestAt + 1)] as const);
 
   return (
     <main className="screen region-screen" style={{ ["--island" as string]: subject.island.color }}>
@@ -161,6 +167,9 @@ export function RegionScreen() {
             );
           })}
         </ol>
+        {chestAt !== null && chestPos && (
+          <TrailChest region={region} left={chestSide((chestPos[0][0] + chestPos[1][0]) / 2)} top={(chestPos[0][1] + chestPos[1][1]) / 2 + 20} />
+        )}
       </div>
       {!storyDone && doneCount === 0 && !storySeen(profile.id, region.id) && (
         <RegionStory regionId={region.id} regionName={region.name} onDone={() => setStoryDone(true)} />

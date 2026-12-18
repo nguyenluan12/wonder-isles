@@ -129,6 +129,22 @@ describe("region screen", () => {
     expect(localStorage.getItem(`qdtt-story-${store.getState().profile!.id}-rung-cong-tru`)).toBe("1");
   });
 
+  it("has a chest halfway along the path: locked, then opened once for a fixed number of shells", async () => {
+    const played = { kind: "practice" as const, firstTryCorrect: 6, firstTryTotal: 6, ratio: 1, itemsUsed: 6, stars: 3 as const, shells: 11, errorTags: [], skills: {} };
+    const store = await renderApp("#/region/rung-cong-tru", async (s) => {
+      await withChild()(s);
+      await s.getState().completeLesson("rung-cong-tru.lesson");
+      await s.getState().finishSession("rung-cong-tru", "rung-cong-tru.practice-1", played);
+    });
+    expect(await screen.findByRole("button", { name: /Rương quà — còn khóa/ })).toBeDisabled();
+    await store.getState().finishSession("rung-cong-tru", "rung-cong-tru.practice-2", played);
+    const before = store.getState().profile!.shells;
+    fireEvent.click(await screen.findByRole("button", { name: "Mở rương quà" }));
+    expect(await screen.findByText("+5")).toBeInTheDocument();
+    await waitFor(() => expect(store.getState().profile!.shells).toBe(before + 5));
+    expect(await screen.findByRole("button", { name: "Rương đã mở" })).toBeDisabled();
+  });
+
   it("shows a unit banner with progress and a Bắt đầu tag over the current stop", async () => {
     await renderApp("#/region/rung-cong-tru", async (store) => {
       await withChild()(store);

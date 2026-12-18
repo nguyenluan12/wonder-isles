@@ -40,7 +40,7 @@ Mini-game hiện có (11): multiple-choice, number-input, drag-match (chạm-đ�
 `.env.local` (không commit) chứa `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`. Không ghi mật khẩu database vào repo, tài liệu hay bộ nhớ. Schema: `supabase/migrations/`.
 
 ## Luật chơi (giá trị chuẩn — đừng đổi tùy tiện, có test khóa)
-Mastery `round(0.8m + 0.2·(đúng?100:0))` chỉ lần thử đầu · độ khó 1–5: +1 sau 3 đúng liên tiếp, −1 sau 2 sai · gợi ý 3 bậc (bậc 2 bỏ 1 phương án sai, bậc 3 làm nổi bật đáp án `data-hint="true"`) · luyện tập 6 câu (≥90% 3★, ≥70% 2★) · Hộ Vệ 6 máu, tối đa 14 câu (≤7 câu 3★, ≤10 2★) · tuần tra 5 câu, interval ×2 nếu ≥80% (tối đa 30 ngày), về 1 ngày nếu <50% · vỏ sò +1/câu đúng lần đầu, +5/nút · thú tiến hóa ở 9★ và 24★ · tuổi→dải: ≤5 mam, 6–7 choi, ≥8 tan.
+Mastery `round(0.8m + 0.2·(đúng?100:0))` chỉ lần thử đầu · độ khó 1–5: +1 sau 3 đúng liên tiếp, −1 sau 2 sai · gợi ý 3 bậc (bậc 2 bỏ 1 phương án sai, bậc 3 làm nổi bật đáp án `data-hint="true"`) · luyện tập 6 câu (≥90% 3★, ≥70% 2★) · Hộ Vệ 6 máu, tối đa 14 câu (≤7 câu 3★, ≤10 2★) · tuần tra 5 câu, interval ×2 nếu ≥80% (tối đa 30 ngày), về 1 ngày nếu <50% · vỏ sò +1/câu đúng lần đầu, +5/nút, rương giữa đường +5 một lần mỗi vùng (`core/chest.ts`, không ngẫu nhiên) · thú tiến hóa ở 9★ và 24★ · tuổi→dải: ≤5 mam, 6–7 choi, ≥8 tan.
 
 **Vỏ sò:** mọi thay đổi đi qua sổ cái `core/wallet.ts` (`Profile.ledger` là nguồn sự thật, `Profile.shells` = số dư); việc chỉ xảy ra một lần dùng id khoản cố định để gộp nhiều máy không nhân đôi. Chi tiết khu nhà: `docs/HANDOFF.md` mục "Ngôi Nhà Trên Đảo".
 

@@ -457,6 +457,7 @@ function AdultArea({ role, onSwitch }: { role: AdultRole; onSwitch(): void }) {
 const REASON_GROUP: Record<string, string> = {
   session: "learn",
   lesson: "learn",
+  chest: "learn",
   patrol: "learn",
   legacy: "learn",
   fruit: "fruit",

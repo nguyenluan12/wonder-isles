@@ -1,3 +1,5 @@
+import { openChest } from "../core/chest";
+import { getSubjects } from "../content/registry";
 import { createStore, type StoreApi } from "zustand";
 import { buildCustomSubject, type CustomQuestion } from "../content/custom";
 import { findRegion, setCustomSubject } from "../content/registry";
@@ -113,6 +115,8 @@ export type GameState = {
   selectVehicle(id: string | null): Promise<void>;
   /** Trả lời đúng "Tính giúp thú" khi mua: +1 vỏ. */
   rewardCheckout(): Promise<void>;
+  /** Mở rương giữa đường của vùng (một lần, số vỏ cố định). */
+  openRegionChest(regionId: string): Promise<boolean>;
   /** Hái một quả trên Cây Tri Thức (+2 vỏ, mỗi lượt học một quả). */
   harvestFruit(sessionId: string): Promise<boolean>;
   /** Trả lời đúng câu đố của Hộ Vệ ghé thăm: +1 vỏ nếu hôm nay chưa đủ 3 lần. */
@@ -408,6 +412,16 @@ export function createGameStore(repo: ProgressRepo, opts: Options): GameStore {
       async rewardCheckout() {
         const { profile, progress } = active();
         await commit(withLedger(profile, earn(profile.ledger, `checkout:${newId()}`, 1, "checkout", now())), progress);
+      },
+
+      async openRegionChest(regionId) {
+        const { profile, progress } = active();
+        const region = getSubjects().flatMap((s) => s.regions).find((r) => r.id === regionId);
+        if (!region) return false;
+        const ledger = openChest(profile.ledger, region, progress.nodes, now());
+        if (ledger === profile.ledger) return false;
+        await commit(withLedger(profile, ledger), progress);
+        return true;
       },
 
       async harvestFruit(sessionId) {
