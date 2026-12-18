@@ -483,7 +483,13 @@
     "sheetsTitle": "Phiếu luyện tập cả lớp",
     "sheetsIntro": "Mỗi bạn một phiếu đúng trình độ (kỹ năng Toán cần luyện nhất). Trang cuối là đáp án cho thầy cô.",
     "sheetOf": "Phiếu của {{name}}",
-    "key": "Đáp án cả lớp"
+    "key": "Đáp án cả lớp",
+    "results": "Kết quả theo vùng / bộ đề:",
+    "resultsPick": "Chọn vùng…",
+    "resultsTable": "Kết quả {{region}}",
+    "mastery": "Thành thạo",
+    "notDone": "chưa",
+    "starsOf": "{{count}} sao"
   },
   "homeTips": {
     "add_forgot-carry": "Dùng hạt đậu hoặc que tính: cứ đủ 10 thì buộc thành một bó bằng dây chun. Cùng con làm 18 + 7 — gom 2 hạt lẻ với 8 thành bó mới, thấy ngay vì sao phải \"nhớ 1\".",

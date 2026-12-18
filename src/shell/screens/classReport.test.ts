@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { SUBJECTS } from "../../content/registry";
 import { emptyProgress, type Profile } from "../../platform/storage/model";
 import type { ProfileReport } from "../../state/gameStore";
-import { classRow, classCsv } from "./classReport";
+import { classRow, classCsv, regionResults } from "./classReport";
 
 function report(name: string, patch: Partial<ProfileReport> = {}): ProfileReport {
   const profile = { id: name, name, age: 6, tier: "choi" } as Profile;
@@ -53,5 +53,19 @@ describe("class report", () => {
     const lines = csv.slice(1).split("\r\n");
     expect(lines[0]).toBe("Tên,Tuổi,Sao,Vùng chinh phục,Phút tuần này,Kỹ năng cần luyện,Lỗi hay gặp,Bài được giao");
     expect(lines[1].startsWith('"Na, ""Bé""",6,0,0/')).toBe(true);
+  });
+});
+
+describe("region results", () => {
+  it("shows, for one region, each child's stars per stage and mastery; children whose band lacks the region are left out", () => {
+    const an = report("An");
+    an.progress.nodes = { "rung-cong-tru.lesson": { completed: true, stars: 3 }, "rung-cong-tru.practice-1": { completed: true, stars: 2 } };
+    an.progress.skills = { "math.add": { mastery: 70, difficulty: 2, correctStreak: 0, wrongStreak: 0 }, "math.sub": { mastery: 50, difficulty: 1, correctStreak: 0, wrongStreak: 0 } };
+    const binh = report("Bình");
+    const table = regionResults([an, binh], "rung-cong-tru", SUBJECTS)!;
+    expect(table.nodes.map((n) => n.title)).toEqual(["Khám phá", "Luyện tập 1", "Luyện tập 2", "Luyện tập 3", "Hộ Vệ Rừng"]);
+    expect(table.rows[0]).toMatchObject({ name: "An", stars: [3, 2, null, null, null], mastery: 60 });
+    expect(table.rows[1]).toMatchObject({ name: "Bình", stars: [null, null, null, null, null], mastery: null });
+    expect(regionResults([an], "nope", SUBJECTS)).toBeNull();
   });
 });

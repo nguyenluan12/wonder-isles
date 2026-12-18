@@ -69,3 +69,31 @@ export function classCsv(rows: readonly ClassRow[], errorLabel: (tag: string) =>
   ])];
   return "﻿" + lines.map((l) => l.map(cell).join(",")).join("\r\n");
 }
+
+export type RegionResults = {
+  regionName: string;
+  nodes: { id: string; title: string }[];
+  rows: { id: string; name: string; stars: (number | null)[]; mastery: number | null }[];
+};
+
+/**
+ * Kết quả một vùng (hoặc bộ đề tự soạn) cho cả lớp: sao từng chặng (null = chưa xong) và thành thạo trung bình
+ * các kỹ năng của vùng mà bé đã học. Bé ở dải tuổi không có vùng này thì không hiện.
+ */
+export function regionResults(reports: readonly ProfileReport[], regionId: string, subjects: readonly SubjectModule[]): RegionResults | null {
+  const subject = subjects.find((s) => s.regions.some((r) => r.id === regionId));
+  const region = subject?.regions.find((r) => r.id === regionId);
+  if (!subject || !region) return null;
+  const rows = reports
+    .filter((r) => region.skills.some((id) => subject.skills.find((k) => k.id === id)?.tiers.includes(r.profile.tier)))
+    .map((r) => {
+      const masteries = region.skills.map((id) => r.progress.skills[id]?.mastery).filter((m): m is number => m !== undefined);
+      return {
+        id: r.profile.id,
+        name: r.profile.name,
+        stars: region.nodes.map((n) => (r.progress.nodes[n.id]?.completed ? r.progress.nodes[n.id]!.stars : null)),
+        mastery: masteries.length ? Math.round(masteries.reduce((a, b) => a + b, 0) / masteries.length) : null,
+      };
+    });
+  return { regionName: region.name, nodes: region.nodes.map((n) => ({ id: n.id, title: n.title })), rows };
+}

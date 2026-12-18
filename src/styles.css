@@ -1298,3 +1298,5 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .profile-grid[data-many] .profile-card { width: 104px; min-height: 0; padding: 8px; }
 .profile-grid[data-many] .profile-avatar { width: 64px; height: 64px; }
 .profile-grid[data-many] .profile-name { font-size: 0.95rem; }
+.region-results { display: grid; gap: 8px; margin: 12px 0; }
+.region-results td { white-space: nowrap; color: #ca8a04; }

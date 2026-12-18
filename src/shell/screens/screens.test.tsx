@@ -741,6 +741,9 @@ describe("assigning work", () => {
     expect(within(table).getByText(/Bãi Hình Khối/)).toBeInTheDocument();
     const [an, binh] = ["An", "Bình"].map((n) => store.getState().profiles.find((p) => p.name === n)!.id);
     expect((await store.getState().getReport(an!))!.settings.assignedRegion).toBe("bai-hinh-khoi");
+    const results = await screen.findByRole("table", { name: "Kết quả Bãi Hình Khối" });
+    expect(within(results).getByText("An")).toBeInTheDocument();
+    expect(within(results).queryByText("Bình")).toBeNull();
     expect((await store.getState().getReport(binh!))!.settings.assignedRegion ?? null).toBeNull();
   });
 });

@@ -6,6 +6,7 @@ import type { ProfileReport } from "../../state/gameStore";
 import { regionsForTier } from "../hooks";
 import { classCsv, classRow, type ClassRow } from "./classReport";
 import { ClassSheets } from "./ClassSheets";
+import { RegionResultsTable } from "./RegionResultsTable";
 import { compareVietnameseNames } from "../../lib/names";
 
 /**
@@ -21,6 +22,7 @@ export function ClassOverview({ onOpen }: { onOpen(profileId: string): void }) {
   const [bulk, setBulk] = useState("");
   const [bulkNote, setBulkNote] = useState<string | null>(null);
   const [sheets, setSheets] = useState(false);
+  const [lastAssigned, setLastAssigned] = useState("");
 
   useEffect(() => {
     let alive = true;
@@ -48,6 +50,7 @@ export function ClassOverview({ onOpen }: { onOpen(profileId: string): void }) {
     );
     const done = reports.filter(fits).length;
     setReports(next);
+    setLastAssigned(bulk);
     setBulkNote(
       t("assign.classSaved", { count: done }) + (done < reports.length ? ` ${t("assign.classSkipped", { count: reports.length - done })}` : ""),
     );
@@ -124,6 +127,7 @@ export function ClassOverview({ onOpen }: { onOpen(profileId: string): void }) {
           </tbody>
         </table>
       </div>
+      <RegionResultsTable key={lastAssigned} reports={reports} initial={lastAssigned} />
       <div className="class-bulk">
         <label className="limit">
           {t("assign.class")}{" "}
