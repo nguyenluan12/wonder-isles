@@ -291,7 +291,9 @@ Phản hồi chủ dự án: vai trò chưa rõ, tạo tài khoản khó, soạn
    - **Lớp học trên mạng** (2026-12-18): code + test xong, **chờ chủ dự án chạy `supabase/migrations/0002_classes.sql` trong Supabase → SQL Editor** (một lần; chưa chạy thì app báo "chưa bật", không vỡ). Sau khi chạy: `npm run test:supabase` thử thật cả lớp học (test tích hợp + E2E hai máy đang tự bỏ qua).
      - Giáo viên (Lớp học → "Lớp học trên mạng", `adult/OnlineClasses.tsx`): tạo lớp có mã 6 ký tự, "Sao chép lời mời" (gửi Zalo), bảng lớp dùng chung `ClassResults`, bấm tên → báo cáo chỉ đọc, giao bài cho cả lớp, chia sẻ bộ đề tự soạn (lớp giữ bản chụp, nhắc khi đã sửa), xóa bé / xóa lớp.
      - Phụ huynh (Bài tập → "Lớp học của bé", `adult/ClassJoinBox.tsx`): nhập mã, không cần tài khoản; rời lớp.
-     - Máy bé tự gửi tóm tắt (`reportClass`) khi chọn hồ sơ và sau mỗi bài; nhận bài giao (chỉ áp bài mới; cô bỏ bài thì gỡ nếu bé còn đúng bài đó) và bộ đề (hiện trong Đảo Của Em của riêng bé).
+     - Máy bé tự gửi tóm tắt (`reportClass`) khi chọn hồ sơ và 3 giây sau mỗi thay đổi (gom lại, `scheduleClassReport` trong `commit`); nhận bài giao (chỉ áp bài mới; cô bỏ bài thì gỡ nếu bé còn đúng bài đó) và bộ đề (hiện trong Đảo Của Em của riêng bé).
+     - **Nhà các bạn cùng lớp:** cô bật "tham quan nhà nhau", phụ huynh tích đồng ý → bản chụp nhà (biệt danh, không tên thật) đi kèm báo cáo; bé xem ở khu nhà (`components/home/ClassHomesCard.tsx`, thú của bạn vẫy chào trong phòng). Chỉ xem.
+     - **Khóa lớp:** cô bỏ chọn "Lớp đang nhận bạn mới" → mã lộ cũng không ai vào thêm; phụ huynh được báo "lớp đang khóa".
      - Migration đã thử trên Postgres 14 cục bộ (cách làm: `initdb` vào scratchpad, cổng 54329, giả lập `auth.uid()` bằng `current_setting('test.uid')`, vai trò `anon`/`authenticated`). Chi tiết thiết kế: `docs/next/supabase-sync.md` mục "Lớp học trên mạng".
    - Gói chính 2026-12-18 tối: 1,50 MB / 412 KB gzip (tăng từ 367 KB do hình + nội dung). Nếu cần giảm: xem mục 1 dưới.
 1. **Giảm gói chính.** Ban đầu `dist/assets/index-*.js` nặng 1,4 MB (394 KB gzip), sau khi bỏ trùng SVG còn 367 KB. Các phần lớn:
