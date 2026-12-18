@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { getSubjects } from "../../content/registry";
 import { useGame } from "../../state/GameProvider";
+import type { ProfileReport } from "../../state/gameStore";
+import { regionsForTier } from "../hooks";
 import { classCsv, classRow, type ClassRow } from "./classReport";
 
 /**
@@ -12,21 +14,41 @@ export function ClassOverview({ onOpen }: { onOpen(profileId: string): void }) {
   const { t } = useTranslation();
   const profiles = useGame((s) => s.profiles);
   const getReport = useGame((s) => s.getReport);
-  const [rows, setRows] = useState<ClassRow[] | null>(null);
+  const saveSettings = useGame((s) => s.saveSettings);
+  const [reports, setReports] = useState<ProfileReport[] | null>(null);
+  const [bulk, setBulk] = useState("");
+  const [bulkNote, setBulkNote] = useState<string | null>(null);
 
   useEffect(() => {
     let alive = true;
-    void Promise.all(profiles.map((p) => getReport(p.id))).then((reports) => {
-      if (!alive) return;
-      const subjects = getSubjects();
-      setRows(reports.flatMap((r) => (r ? [classRow(r, subjects)] : [])).sort((a, b) => a.name.localeCompare(b.name, "vi")));
+    void Promise.all(profiles.map((p) => getReport(p.id))).then((all) => {
+      if (alive) setReports(all.filter((r): r is ProfileReport => r !== null));
     });
     return () => {
       alive = false;
     };
   }, [profiles, getReport]);
 
-  if (!rows) return null;
+  if (!reports) return null;
+  const subjects = getSubjects();
+  const rows: ClassRow[] = reports.map((r) => classRow(r, subjects)).sort((a, b) => a.name.localeCompare(b.name, "vi"));
+  /** Giao một vùng cho mọi bé có vùng đó trong dải tuổi của mình; bé khác giữ nguyên. */
+  const assignAll = async () => {
+    const fits = (r: ProfileReport) => !bulk || subjects.some((s) => regionsForTier(s, r.profile.tier).some((x) => x.id === bulk));
+    const next = await Promise.all(
+      reports.map(async (r) => {
+        if (!fits(r)) return r;
+        const settings = { ...r.settings, assignedRegion: bulk || null, assignedNote: undefined };
+        await saveSettings(r.profile.id, settings);
+        return { ...r, settings };
+      }),
+    );
+    const done = reports.filter(fits).length;
+    setReports(next);
+    setBulkNote(
+      t("assign.classSaved", { count: done }) + (done < reports.length ? ` ${t("assign.classSkipped", { count: reports.length - done })}` : ""),
+    );
+  };
   const errorLabel = (tag: string) => t(`errorTags.${tag.replaceAll(".", "_")}`, { defaultValue: tag });
   const download = () => {
     const blob = new Blob([classCsv(rows, errorLabel)], { type: "text/csv;charset=utf-8" });
@@ -55,6 +77,7 @@ export function ClassOverview({ onOpen }: { onOpen(profileId: string): void }) {
               <th scope="col">{t("class.minutes")}</th>
               <th scope="col">{t("class.weakest")}</th>
               <th scope="col">{t("class.error")}</th>
+              <th scope="col">{t("class.assigned")}</th>
             </tr>
           </thead>
           <tbody>
@@ -81,10 +104,47 @@ export function ClassOverview({ onOpen }: { onOpen(profileId: string): void }) {
                   )}
                 </td>
                 <td>{r.topError ? errorLabel(r.topError) : "—"}</td>
+                <td>
+                  {r.assigned ? (
+                    <>
+                      {r.assigned.regionName}{" "}
+                      <span className={r.assigned.conquered ? "class-ok" : "class-mid"}>
+                        {r.assigned.conquered ? "✓" : `${r.assigned.done}/${r.assigned.total}`}
+                      </span>
+                    </>
+                  ) : (
+                    "—"
+                  )}
+                </td>
               </tr>
             ))}
           </tbody>
         </table>
+      </div>
+      <div className="class-bulk">
+        <label className="limit">
+          {t("assign.class")}{" "}
+          <select value={bulk} onChange={(e) => setBulk(e.target.value)}>
+            <option value="">{t("assign.none")}</option>
+            {subjects.map((s) => (
+              <optgroup key={s.id} label={s.island.name}>
+                {s.regions.map((r) => (
+                  <option key={r.id} value={r.id}>
+                    {r.name}
+                  </option>
+                ))}
+              </optgroup>
+            ))}
+          </select>
+        </label>
+        <button type="button" className="btn" onClick={() => void assignAll()}>
+          {t("assign.classSave")}
+        </button>
+        {bulkNote && (
+          <span className="assign-saved" role="status">
+            {bulkNote}
+          </span>
+        )}
       </div>
       <div className="class-actions">
         <button type="button" className="btn btn-primary" onClick={download}>

@@ -57,6 +57,10 @@ export type ProfileSettings = {
   shopMath?: boolean;
   /** Số phút tối đa ở khu nhà mỗi ngày (nằm trong giới hạn ngày); null/không có = không giới hạn riêng. */
   homeLimitMinutes?: number | null;
+  /** Vùng phụ huynh/giáo viên giao cho bé: thú gợi ý vùng này trước. */
+  assignedRegion?: string | null;
+  /** Lời nhắn ngắn kèm bài được giao. */
+  assignedNote?: string;
 };
 
 export const DEFAULT_SETTINGS: ProfileSettings = { dailyLimitMinutes: null };

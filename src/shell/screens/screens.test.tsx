@@ -611,6 +611,51 @@ describe("class overview", () => {
   });
 });
 
+describe("assigning work", () => {
+  const enter = async () => {
+    await screen.findByText(/Để vào, hãy tính/);
+    const label = screen.getByText(/Để vào, hãy tính/).textContent!.match(/(\d+) × (\d+)/)!;
+    fireEvent.change(screen.getByLabelText(/Để vào, hãy tính/), { target: { value: String(Number(label[1]) * Number(label[2])) } });
+    fireEvent.click(screen.getByRole("button", { name: "Vào" }));
+  };
+
+  it("lets a grown-up assign a region with a note; the companion suggests it and the island gets a pin", async () => {
+    await renderApp("#/parent", withChild(6));
+    await enter();
+    const form = await screen.findByRole("form", { name: "Giao bài" });
+    fireEvent.change(within(form).getByLabelText(/Vùng được giao/), { target: { value: "cho-cang" } });
+    fireEvent.change(within(form).getByLabelText(/Lời nhắn/), { target: { value: "Cố lên nhé!" } });
+    fireEvent.click(within(form).getByRole("button", { name: "Giao bài" }));
+    expect(await within(form).findByRole("status")).toHaveTextContent("Đã lưu!");
+    expect(within(form).getByText(/Đang làm: Chợ Cảng — 0\/5 chặng/)).toBeInTheDocument();
+
+    window.location.hash = "#/map";
+    expect(await screen.findByText(/Có bài được giao nè: Chợ Cảng/)).toBeInTheDocument();
+    expect(screen.getByText(/Cố lên nhé!/)).toBeInTheDocument();
+    expect(screen.getByText("Bài được giao")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Đi thôi/ }));
+    await waitFor(() => expect(window.location.hash).toBe("#/play/cho-cang/cho-cang.lesson"));
+  });
+
+  it("assigns a region to the whole class, skipping children whose band does not have it", async () => {
+    const store = await renderApp("#/parent", async (s) => {
+      await s.getState().createProfile({ name: "An", age: 6, species: "cu-meo" });
+      await s.getState().createProfile({ name: "Bình", age: 8, species: "cao-nho" });
+    });
+    await enter();
+    fireEvent.click(await screen.findByRole("tab", { name: /Lớp học/ }));
+    await screen.findByRole("table", { name: "Tổng quan lớp" });
+    fireEvent.change(screen.getByLabelText(/Giao cho cả lớp:/), { target: { value: "bai-hinh-khoi" } });
+    fireEvent.click(screen.getByRole("button", { name: "Giao cho cả lớp" }));
+    expect(await screen.findByText(/Đã giao cho 1 bạn\. 1 bạn ở dải tuổi không có vùng này/)).toBeInTheDocument();
+    const table = screen.getByRole("table", { name: "Tổng quan lớp" });
+    expect(within(table).getByText(/Bãi Hình Khối/)).toBeInTheDocument();
+    const [an, binh] = ["An", "Bình"].map((n) => store.getState().profiles.find((p) => p.name === n)!.id);
+    expect((await store.getState().getReport(an!))!.settings.assignedRegion).toBe("bai-hinh-khoi");
+    expect((await store.getState().getReport(binh!))!.settings.assignedRegion ?? null).toBeNull();
+  });
+});
+
 describe("Đảo Của Em", () => {
   it("appears on the map and plays the parent's questions", async () => {
     await renderApp("#/map", async (store) => {

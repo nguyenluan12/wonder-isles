@@ -1025,3 +1025,14 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 /* Bóng mây trên biển */
 .sea-cloud-shadow { position: absolute; left: -20%; width: 150px; height: 46px; border-radius: 50%; background: radial-gradient(ellipse, #0c4a6e2e, transparent 70%); animation: cloud-drift linear infinite; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .result-screen > .result-rays { animation: none; } }
+/* Giao bài */
+.assign-panel { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; margin: 8px 0 12px; padding: 12px 14px; border-radius: 16px; background: #fff7ed; border: 2px dashed #fdba74; }
+.assign-panel h3 { margin: 0; }
+.assign-panel input[type="text"] { min-width: min(260px, 70vw); padding: 6px 10px; border-radius: 10px; border: 2px solid #e2e8f0; font: inherit; }
+.assign-status { margin: 0; font-weight: 800; color: #c2410c; }
+.assign-done { color: #15803d; }
+.assign-saved { font-weight: 800; color: #15803d; }
+.island-pin { position: absolute; top: 4%; right: 20%; z-index: 2; animation: pin-bob 1.6s ease-in-out infinite; filter: drop-shadow(0 3px 0 #0003); }
+@keyframes pin-bob { 50% { transform: translateY(-6px) rotate(8deg); } }
+.class-bulk { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+.class-ok { color: #15803d; font-weight: 800; }

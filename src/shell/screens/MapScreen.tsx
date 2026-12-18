@@ -12,7 +12,7 @@ import { IslandArt } from "../components/IslandArt";
 import { SeaBackground } from "../components/SeaBackground";
 import { Companion } from "../components/Companion";
 import { Counter, TopBar } from "../components/TopBar";
-import { suggestNext } from "../suggest";
+import { assignmentStatus, suggestNext } from "../suggest";
 import { GoalCard } from "../components/home/GoalCard";
 import { homeItem, houseLevel, levelDef } from "../../core/home";
 import { vehicleDef } from "../../core/vehicles";
@@ -38,9 +38,15 @@ export function MapScreen() {
     playSfx("tap");
     setTravel({ x, y, to });
   };
-  const suggestion = suggestNext(getSubjects(), profile.tier, progress, Date.now());
+  const settings = useGame((s) => s.settings);
+  const suggestion = suggestNext(getSubjects(), profile.tier, progress, Date.now(), settings.assignedRegion);
+  const assigned = assignmentStatus(getSubjects(), profile.tier, progress, settings.assignedRegion);
+  const assignedSubject = assigned && !assigned.conquered ? getSubjects().find((s) => s.regions.some((r) => r.id === assigned.regionId))?.id : undefined;
   const suggestionText =
-    suggestion.kind === "patrol"
+    suggestion.kind === "node" && suggestion.assigned
+      ? t("map.suggestAssigned", { name: profile.name, region: assigned?.regionName ?? suggestion.regionName }) +
+        (settings.assignedNote ? ` ${t("map.assignedNote", { note: settings.assignedNote })}` : "")
+      : suggestion.kind === "patrol"
       ? t("map.suggestPatrol", { name: profile.name, region: suggestion.regionName })
       : suggestion.kind === "node"
         ? t("map.suggestNode", { name: profile.name, node: suggestion.nodeTitle, region: suggestion.regionName })
@@ -120,6 +126,12 @@ export function MapScreen() {
               onClick={() => go(islandPath(subject, profile.tier), subject.island.mapPosition.x, subject.island.mapPosition.y)}
             >
               <IslandArt color={subject.island.color} icon={subject.island.icon} conquered={status.conquered} foggy={status.foggy} />
+              {assignedSubject === subject.id && (
+                <span className="island-pin" title={t("map.assigned")}>
+                  <Asset k="pin" size="md" decorative />
+                  <span className="sr-only">{t("map.assigned")}</span>
+                </span>
+              )}
               <span className="island-name">
                 {status.foggy ? <Asset k="fog" size="sm" decorative /> : status.conquered ? <Asset k="lighthouse" size="sm" decorative /> : null}
                 {subject.island.name}

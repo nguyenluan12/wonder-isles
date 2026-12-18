@@ -5,6 +5,7 @@
 import type { SubjectModule } from "../../content/types";
 import { isRegionConquered, totalStars } from "../../core/progression";
 import type { ProfileReport } from "../../state/gameStore";
+import { assignmentStatus, type AssignmentStatus } from "../suggest";
 
 export type ClassRow = {
   id: string;
@@ -18,6 +19,8 @@ export type ClassRow = {
   weakest: { name: string; mastery: number } | null;
   /** Lỗi gặp nhiều nhất (errorTag). */
   topError: string | null;
+  /** Bài được giao và tiến độ. */
+  assigned: AssignmentStatus | null;
 };
 
 export function classRow(report: ProfileReport, subjects: readonly SubjectModule[]): ClassRow {
@@ -41,10 +44,11 @@ export function classRow(report: ProfileReport, subjects: readonly SubjectModule
     weekMinutes: Math.round(week.reduce((sum, d) => sum + d.seconds, 0) / 60),
     weakest,
     topError: errors[0]?.[0] ?? null,
+    assigned: assignmentStatus(subjects, tier, progress, report.settings.assignedRegion),
   };
 }
 
-const HEADER = ["Tên", "Tuổi", "Sao", "Vùng chinh phục", "Phút tuần này", "Kỹ năng cần luyện", "Lỗi hay gặp"];
+const HEADER = ["Tên", "Tuổi", "Sao", "Vùng chinh phục", "Phút tuần này", "Kỹ năng cần luyện", "Lỗi hay gặp", "Bài được giao"];
 
 function cell(v: string | number): string {
   const s = String(v);
@@ -61,6 +65,7 @@ export function classCsv(rows: readonly ClassRow[], errorLabel: (tag: string) =>
     r.weekMinutes,
     r.weakest ? `${r.weakest.name} (${r.weakest.mastery}%)` : "",
     r.topError ? errorLabel(r.topError) : "",
+    r.assigned ? `${r.assigned.regionName} (${r.assigned.conquered ? "xong" : `${r.assigned.done}/${r.assigned.total}`})` : "",
   ])];
   return "﻿" + lines.map((l) => l.map(cell).join(",")).join("\r\n");
 }

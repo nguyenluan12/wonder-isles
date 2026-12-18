@@ -32,6 +32,14 @@ describe("class report", () => {
     expect(row.weakest?.mastery).toBe(31);
   });
 
+  it("shows the assigned region and how far the child is", () => {
+    const r = report("Mi", { settings: { dailyLimitMinutes: null, assignedRegion: "cho-cang" } });
+    r.progress.nodes = { "cho-cang.lesson": { completed: true, stars: 2 } };
+    const row = classRow(r, SUBJECTS);
+    expect(row.assigned).toMatchObject({ regionName: "Chợ Cảng", done: 1, total: 5, conquered: false });
+    expect(classCsv([row], (t) => t).split("\r\n")[1]!.endsWith(",Chợ Cảng (1/5)")).toBe(true);
+  });
+
   it("leaves weakest skill and mistake empty for a child who has not started", () => {
     const row = classRow(report("Bo"), SUBJECTS);
     expect(row.weakest).toBeNull();
@@ -43,7 +51,7 @@ describe("class report", () => {
     const csv = classCsv(rows, (tag) => tag);
     expect(csv.startsWith("﻿")).toBe(true);
     const lines = csv.slice(1).split("\r\n");
-    expect(lines[0]).toBe("Tên,Tuổi,Sao,Vùng chinh phục,Phút tuần này,Kỹ năng cần luyện,Lỗi hay gặp");
+    expect(lines[0]).toBe("Tên,Tuổi,Sao,Vùng chinh phục,Phút tuần này,Kỹ năng cần luyện,Lỗi hay gặp,Bài được giao");
     expect(lines[1].startsWith('"Na, ""Bé""",6,0,0/')).toBe(true);
   });
 });

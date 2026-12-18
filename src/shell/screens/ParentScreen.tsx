@@ -10,6 +10,7 @@ import { WeekChart } from "../components/WeekChart";
 import { QuestionStudio } from "./QuestionStudio";
 import { SyncPanel } from "./SyncPanel";
 import { ClassOverview } from "./ClassOverview";
+import { AssignPanel } from "./AssignPanel";
 import { skillsForTier } from "../hooks";
 import { houseLevel, levelDef } from "../../core/home";
 import { earnedByReason, totalSpent } from "../../core/wallet";
@@ -96,6 +97,16 @@ function Report({ profileId }: { profileId: string }) {
       <button type="button" className="btn print-btn" onClick={() => window.print()}>
         {t("class.print")}
       </button>
+
+      <AssignPanel
+        tier={profile.tier}
+        progress={progress}
+        settings={settings}
+        onSave={async (next) => {
+          await saveSettings(profile.id, next);
+          setReport({ ...report, settings: next });
+        }}
+      />
 
       <h3>{t("parent.week")}</h3>
       <WeekChart week={week} limitMinutes={settings.dailyLimitMinutes} />

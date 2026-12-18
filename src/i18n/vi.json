@@ -46,7 +46,10 @@
     "musicOn": "Bật nhạc nền",
     "musicOff": "Tắt nhạc nền",
     "goal": "Heo đất: {{name}}",
-    "goalNudge": "Còn {{count}} vỏ nữa là đủ mua {{name}} đó!"
+    "goalNudge": "Còn {{count}} vỏ nữa là đủ mua {{name}} đó!",
+    "suggestAssigned": "Chào {{name}}! Có bài được giao nè: {{region}}. Mình cùng làm nhé?",
+    "assignedNote": "Lời nhắn: “{{note}}”",
+    "assigned": "Bài được giao"
   },
   "region": {
     "patrolTitle": "Sương mù đang phủ {{region}}!",
@@ -397,7 +400,8 @@
     "age_one": "{{count}} tuổi",
     "age_other": "{{count}} tuổi",
     "csv": "Tải về Excel (CSV)",
-    "print": "In báo cáo"
+    "print": "In báo cáo",
+    "assigned": "Bài được giao"
   },
   "homeTips": {
     "add_forgot-carry": "Dùng hạt đậu hoặc que tính: cứ đủ 10 thì buộc thành một bó bằng dây chun. Cùng con làm 18 + 7 — gom 2 hạt lẻ với 8 thành bó mới, thấy ngay vì sao phải \"nhớ 1\".",
@@ -417,5 +421,23 @@
     "sort_wrong": "Cùng con xếp đồ chơi vào hai hộp theo một quy tắc (nổi/chìm, kim loại/không phải), rồi đổi quy tắc và xếp lại.",
     "shapes_counted-all": "Đi quanh nhà chỉ tìm một loại hình, ví dụ hình tròn (đồng hồ, đĩa, nắp nồi). Lần sau đổi sang hình vuông.",
     "physics_moon-glows": "Trong phòng tối, dùng đèn pin chiếu vào quả bóng: bóng sáng lên nhờ đèn — Mặt Trăng cũng sáng nhờ Mặt Trời chiếu vào."
+  },
+  "assign": {
+    "title": "Giao bài",
+    "intro": "Chọn một vùng cho bé: thú đồng hành sẽ rủ bé học vùng này trước, và đảo có ghim 📌 trên bản đồ.",
+    "region": "Vùng được giao:",
+    "none": "Không giao",
+    "note": "Lời nhắn (không bắt buộc):",
+    "notePlaceholder": "Vd. Cố lên nhé, cô tin con!",
+    "save": "Giao bài",
+    "saved": "Đã lưu!",
+    "doing": "Đang làm: {{region}} — {{done}}/{{total}} chặng.",
+    "done": "Đã hoàn thành: {{region}} 🎉",
+    "class": "Giao cho cả lớp:",
+    "classSave": "Giao cho cả lớp",
+    "classSaved_one": "Đã giao cho {{count}} bạn.",
+    "classSaved_other": "Đã giao cho {{count}} bạn.",
+    "classSkipped_one": "{{count}} bạn ở dải tuổi không có vùng này nên giữ nguyên.",
+    "classSkipped_other": "{{count}} bạn ở dải tuổi không có vùng này nên giữ nguyên."
   }
 }
