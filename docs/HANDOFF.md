@@ -242,6 +242,15 @@ Kịch bản và danh sách việc: `docs/superpowers/specs/2026-12-18-hoat-hinh
   - Payload `{ object: {asset, name}, magnetic, misconceptionTag? }`, giống float-sink-lab. Nam châm trượt tới trong `PULL_MS`; vật sắt bật dính vào.
   - Nội dung `ph2.mam.117-121`, `ph2.choi.133-137`, `ph2.tan.159-163`. Nhẫn vàng gắn tag `physics.all-metals-magnetic`.
   - Xem ở `#/dev/gallery`.
+- **S. Kiểu chơi thứ 10 "Thí nghiệm đèn pin" (`light-lab`)**, ĐÃ xong:
+  - Payload `{ object: {asset, name}, transparent, misconceptionTag? }`.
+  - Bật đèn pin trong `SHINE_MS`. Vật trong suốt làm tường sáng lên (`.llab-spot`); vật chắn sáng in bóng đen lên tường (`.llab-shadow`).
+  - Nội dung `ph3.mam.117-121`, `ph3.choi.133-137`, `ph3.tan.159-163`.
+- **Gợi ý tiếp theo:**
+  - Lớp học trên mạng (Supabase, cần tài khoản thử).
+  - Quà giữa đường cố định (không ngẫu nhiên).
+  - Kiểu chơi "nối số" cho Toán Mầm.
+  - Thí nghiệm âm thanh cho vùng mới.
 
 ## Việc kế tiếp đề xuất (đo ngày 2026-12-18)
 1. **Giảm gói chính.** Ban đầu `dist/assets/index-*.js` nặng 1,4 MB (394 KB gzip), sau khi bỏ trùng SVG còn 367 KB. Các phần lớn:
