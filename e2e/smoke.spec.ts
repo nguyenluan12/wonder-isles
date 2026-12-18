@@ -127,6 +127,34 @@ test("a 5-year-old explores Làng Chữ Cái on Đảo Chữ Việt and meets th
   await answerUntil(page, () => lessonDone.isVisible());
 });
 
+test("an 8-year-old explores Vườn Cơ Thể on Đảo Cuộc Sống and matches organs to their jobs", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /Thêm nhà thám hiểm/ }).click();
+  await page.getByRole("textbox", { name: "Nhập tên" }).fill("Na");
+  await page.getByRole("button", { name: /Tiếp/ }).click();
+  await page.getByRole("button", { name: "8 tuổi" }).click();
+  await page.getByRole("button", { name: "Rồng Lửa" }).click();
+  await page.getByRole("button", { name: /Bắt đầu phiêu lưu/ }).click();
+  await page.getByRole("button", { name: /Bỏ qua/ }).click();
+
+  await page.getByRole("button", { name: /Đảo Cuộc Sống/ }).click();
+  await page.getByRole("button", { name: /Vườn Cơ Thể/ }).click();
+  await page.getByRole("button", { name: "Nghe tiếp" }).click();
+  await page.getByRole("button", { name: "Nghe tiếp" }).click();
+  await page.getByRole("button", { name: "Lên đường!" }).click();
+  await page.getByRole("button", { name: "Khám phá" }).click();
+
+  await expect(page.getByText(/Bên trong cơ thể có những cơ quan/)).toBeVisible();
+  const next = page.getByRole("button", { name: /^Tiếp ▶/ });
+  while (await next.isVisible()) await next.click();
+  // Chạm-để-ghép: chạm cơ quan rồi chạm nhiệm vụ của nó.
+  for (const [organ, job] of [["Tim", "bơm máu"], ["Phổi", "hít thở"], ["Não", "suy nghĩ"], ["Dạ dày", "tiêu hóa thức ăn"]]) {
+    await page.getByRole("button", { name: organ, exact: true }).click();
+    await page.getByRole("button", { name: job, exact: true }).click();
+  }
+  await expect(page.getByRole("heading", { name: "Khám phá xong!" })).toBeVisible();
+});
+
 test("the child opens the home island, gets the welcome gift and places it in the garden", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: /Thêm nhà thám hiểm/ }).click();
