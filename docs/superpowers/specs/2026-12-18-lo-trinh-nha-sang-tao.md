@@ -14,6 +14,8 @@ Ngày 2026-12-18. Chủ dự án giao toàn quyền: tự lên kế hoạch và 
 - **B. Cùng con luyện (phụ huynh)** ✅ — mỗi lỗi hay gặp kèm 1 hoạt động 5 phút làm ở nhà, không cần thiết bị; báo cáo tuần in được (CSS print).
 - **C. Hộ Vệ vẽ tay** ✅ — rig SVG dùng chung bộ phận mắt/miệng của thú: biểu cảm khi trúng đòn (nhăn mặt), choáng (mắt xoắn), thua (cười vẫy tay).
 - **D. Kiểu chơi "Lật thẻ"** ✅ — trí nhớ + kiến thức (số ↔ chấm, từ ↔ hình, vật ↔ vật liệu), dùng lại payload cặp của drag-match.
-- **E. Đánh bóng** — bóng mây trên bản đồ, màn kết quả có máy quay phóng vào thú.
+- **E. Đánh bóng** ✅ (tia nắng 3★, thú nhảy vào, bóng mây; thêm lật thẻ cho Toán Chồi) — bóng mây trên bản đồ, màn kết quả có máy quay phóng vào thú.
+- **F. Giao bài** ✅ — người lớn chọn vùng + lời nhắn cho từng bé hoặc cả lớp; thú gợi ý trước, đảo có ghim, báo cáo/CSV có tiến độ.
+- **G. Kế tiếp (đề xuất)** — chăn khi thú ngủ, hoạt ảnh dùng tủ lạnh/bếp; câu hỏi giọng đọc cho Mầm ở kiểu lật thẻ hình↔hình; chế độ "Lớp học trên mạng" (Supabase, xem `docs/next/supabase-sync.md`).
 
 Mỗi đợt: test trước → `npm run verify` → commit → cập nhật HANDOFF.

@@ -182,7 +182,18 @@ Kịch bản và danh sách việc: `docs/superpowers/specs/2026-12-18-hoat-hinh
   - Chỉ tính sai (`match.wrong`) khi bạn của thẻ vừa lật đã từng lộ ra; lượt dò đầu không bị phạt.
   - Gợi ý bậc 2 cho xem lại toàn bộ, bậc 3 phát sáng một cặp.
   - Nội dung: `en.choi.107-108`, `en.tan.111`, `en2.choi.131-132`, `en2.tan.160`, `en3.choi.131-132`, `en3.tan.160`, `en4.choi.22`, `ph.choi.109`.
-- **E. Đánh bóng**: xem spec lộ trình.
+- **E. Đánh bóng**, ĐÃ làm:
+  - Tia nắng xoay sau 3★ và khi tiến hóa (`.result-rays`). Thú nhảy bật vào màn kết quả (squash/stretch).
+  - Bóng mây trôi trên biển.
+  - Toán dải Chồi độ khó 1–2: khoảng 20% số câu là lật thẻ "phép tính ↔ kết quả" (`memoryItem` trong `math/generator.ts`). Quyết định dùng một bộ sinh riêng nên các phép tính cũ theo seed giữ nguyên.
+- **F. Giao bài** (giáo viên/phụ huynh), ĐÃ xong:
+  - Lưu ở `ProfileSettings.assignedRegion` / `assignedNote` (settings đồng bộ dạng JSON nên không cần migration).
+  - `suggestNext(..., assigned)` ưu tiên vùng được giao, kể cả trước tuần tra. Nếu vùng còn khóa thì dẫn theo đường đảo tới nó. Khi vùng đã chinh phục thì quay về gợi ý thường.
+  - `assignmentStatus` tính tiến độ.
+  - Giao diện:
+    - `AssignPanel.tsx` trong báo cáo từng bé.
+    - Tab Lớp học: cột "Bài được giao" (có cả trong CSV) và nút "Giao cho cả lớp" (bỏ qua bé có dải tuổi không có vùng đó).
+    - Bản đồ: lời thú nói `map.suggestAssigned` + lời nhắn; ghim 📌 `.island-pin` trên đảo.
 
 ## Việc kế tiếp đề xuất (đo ngày 2026-12-18)
 1. **Giảm gói chính.** Ban đầu `dist/assets/index-*.js` nặng 1,4 MB (394 KB gzip), sau khi bỏ trùng SVG còn 367 KB. Các phần lớn:
