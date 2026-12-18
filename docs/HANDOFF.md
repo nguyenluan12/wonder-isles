@@ -231,6 +231,13 @@ Kịch bản và danh sách việc: `docs/superpowers/specs/2026-12-18-hoat-hinh
   - `RoomScene` tính `night` (trừ ảnh thu nhỏ `mini`) và truyền vào `Ambient`.
   - Ban đêm: lớp tối `.amb-dark`. Trong nhà có ánh trăng thay tia nắng. Vườn và sân chơi có sao `.amb-star` và đom đóm `.amb-firefly` thay cho bướm.
   - Đồ phát sáng (`LIGHTS` trong RoomScene: đèn ngủ, đèn ngôi sao, đèn lồng, tivi) có `data-light` và tỏa sáng ban đêm. Test ở `RoomScene.test.tsx`.
+- **P. Thú tự đi ngủ ban đêm**, ĐÃ xong:
+  - Hàm thuần `wanderPlan` trong `walk.ts` quyết định thú làm gì khi bé để yên. Ban đêm, nếu phòng có giường thì thú lên giường ngủ và nằm yên.
+  - Chạm vào thú thì `act` bị xóa: thú dậy chơi, sau 12 giây tự về giường ngủ tiếp.
+- **Q. Phim hải đăng sáng**, ĐÃ xong:
+  - Component `components/LighthouseCinematic.tsx`, 3 pha `dark` → `light` (1,1 s) → `friend` (2,7 s).
+  - Chạy khi chinh phục vùng lần đầu: `SessionPlayer` truyền `lighthouse={region.id}` cho ResultScreen. Phim này chạy trước phim tiến hóa (`film` = "lighthouse" | "evolve").
+  - Xem ở `#/dev/gallery` (nút "Xem cảnh hải đăng").
 
 ## Việc kế tiếp đề xuất (đo ngày 2026-12-18)
 1. **Giảm gói chính.** Ban đầu `dist/assets/index-*.js` nặng 1,4 MB (394 KB gzip), sau khi bỏ trùng SVG còn 367 KB. Các phần lớn:
