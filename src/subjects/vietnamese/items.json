@@ -10207,5 +10207,233 @@
         }
       ]
     }
+  },
+  {
+    "id": "vi.choi.117",
+    "skillId": "vi.reading",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Ông trồng cây gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại thật chậm, hoặc bấm loa để nghe.",
+      "Câu trả lời nằm ngay trong truyện.",
+      "“Ông trồng cây cam.”"
+    ],
+    "payload": {
+      "passage": "Ông trồng cây cam. Cây ra nhiều quả. Bé hái cam mời ông.",
+      "choices": [
+        {
+          "id": "w0",
+          "asset": "apple",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "w1",
+          "asset": "banana",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "a",
+          "asset": "orange"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.choi.118",
+    "skillId": "vi.reading",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Ai hái cam?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại thật chậm, hoặc bấm loa để nghe.",
+      "Câu trả lời nằm ngay trong truyện.",
+      "“Bé hái cam mời ông.”"
+    ],
+    "payload": {
+      "passage": "Ông trồng cây cam. Cây ra nhiều quả. Bé hái cam mời ông.",
+      "choices": [
+        {
+          "id": "w1",
+          "text": "Mẹ",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "a",
+          "text": "Bé"
+        },
+        {
+          "id": "w0",
+          "text": "Ông",
+          "errorTag": "viet.reading-detail"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.choi.119",
+    "skillId": "vi.reading",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Bé mời ai ăn cam?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại thật chậm, hoặc bấm loa để nghe.",
+      "Câu trả lời nằm ngay trong truyện.",
+      "“Bé hái cam mời ông.”"
+    ],
+    "payload": {
+      "passage": "Ông trồng cây cam. Cây ra nhiều quả. Bé hái cam mời ông.",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Ông"
+        },
+        {
+          "id": "w0",
+          "text": "Bố",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "w1",
+          "text": "Bạn",
+          "errorTag": "viet.reading-detail"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.choi.120",
+    "skillId": "vi.reading",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Chú cún tên là gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại thật chậm, hoặc bấm loa để nghe.",
+      "Câu trả lời nằm ngay trong truyện.",
+      "“Chú cún Vàng rất ngoan.”"
+    ],
+    "payload": {
+      "passage": "Chú cún Vàng rất ngoan. Sáng nào Vàng cũng ra cổng đón bé đi học về.",
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Mực",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "w1",
+          "text": "Bông",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "a",
+          "text": "Vàng"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.choi.121",
+    "skillId": "vi.reading",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Vàng ra đâu đón bé?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại thật chậm, hoặc bấm loa để nghe.",
+      "Câu trả lời nằm ngay trong truyện.",
+      "“Sáng nào Vàng cũng ra cổng đón bé đi học về.”"
+    ],
+    "payload": {
+      "passage": "Chú cún Vàng rất ngoan. Sáng nào Vàng cũng ra cổng đón bé đi học về.",
+      "choices": [
+        {
+          "id": "w1",
+          "text": "Ra sông",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "a",
+          "text": "Ra cổng"
+        },
+        {
+          "id": "w0",
+          "text": "Ra chợ",
+          "errorTag": "viet.reading-detail"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.choi.122",
+    "skillId": "vi.reading",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Chú cún Vàng thế nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại thật chậm, hoặc bấm loa để nghe.",
+      "Câu trả lời nằm ngay trong truyện.",
+      "“Chú cún Vàng rất ngoan.”"
+    ],
+    "payload": {
+      "passage": "Chú cún Vàng rất ngoan. Sáng nào Vàng cũng ra cổng đón bé đi học về.",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Rất ngoan"
+        },
+        {
+          "id": "w0",
+          "text": "Rất hư",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "w1",
+          "text": "Rất buồn",
+          "errorTag": "viet.reading-detail"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.choi.123",
+    "skillId": "vi.reading",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu đúng:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu bắt đầu bằng người làm việc.",
+      "Ai — làm gì — cái gì — khi nào.",
+      "Bé tưới cây mỗi sáng."
+    ],
+    "payload": {
+      "tokens": [
+        "Bé",
+        "tưới",
+        "cây",
+        "mỗi",
+        "sáng."
+      ],
+      "lang": "vi-VN"
+    }
   }
 ]

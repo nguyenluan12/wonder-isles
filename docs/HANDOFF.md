@@ -295,7 +295,7 @@ Phản hồi chủ dự án: vai trò chưa rõ, tạo tài khoản khó, soạn
 - `multiple-choice` có trường tùy chọn `passage` (≤500 ký tự): thẻ đoạn văn + nút "Đọc cho em nghe" — dùng được cho mọi môn.
 - Đảo Ngôn Từ có vùng thứ 4 **Góc Truyện Tranh** (`goc-truyen`, `en.reading` dải tấn, Hộ Vệ Ếch đội mũ): 7 truyện tiếng Anh A1 tự viết (27 câu), câu hỏi tiếng Việt, đáp án là từ tiếng Anh. Payload dùng `passageLang: "en-US"` (đoạn văn đọc bằng giọng Anh, câu hỏi giọng Việt).
 - Xưởng câu hỏi: câu trắc nghiệm/đúng-sai có ô **Đoạn văn đọc hiểu** (`CustomQuestion.passage`, `KIND_HAS_PASSAGE`); dán hàng loạt dùng dòng `> đoạn văn` cho các câu bên dưới; phiếu in hiện đoạn văn một lần cho nhóm câu liền nhau; bộ mẫu "Đọc hiểu: Chú mèo Mướp". Đi qua file chia sẻ và bộ đề của lớp trên mạng. Câu có thể đánh dấu **tiếng Anh** (`CustomQuestion.lang = "en-US"`, dán bằng dòng `@en`/`@vi`): đề, đoạn văn, các bước sắp xếp đọc bằng giọng Anh.
-- Nên mở rộng: thêm đoạn truyện (mỗi đoạn 2–4 câu hỏi). `vi.words` dải chồi đã có 20 câu (tổng 294 câu).
+- Nên mở rộng: thêm đoạn truyện (mỗi đoạn 2–4 câu hỏi). `vi.words` dải chồi đã có 20 câu; `vi.reading` chồi thêm 2 truyện (tổng 301 câu).
 
 ## Báo cáo phụ huynh gọn theo đảo (2026-12-18)
 - Mục “Mức thành thạo” là `shell/screens/adult/SkillMastery.tsx`: mỗi đảo là một khối `<details>` (mở sẵn nếu bé đã luyện), dòng tóm tắt “x/y kỹ năng đã luyện · trung bình z%”. Kỹ năng chưa luyện chỉ hiện tên dạng thẻ nhỏ, không có thanh trống. Trước khi in (`beforeprint`) mở hết các đảo.
