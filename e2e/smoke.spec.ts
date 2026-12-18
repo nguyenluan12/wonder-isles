@@ -29,10 +29,30 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
-/** Chạm lựa chọn còn bật đầu tiên cho đến khi `done` xuất hiện (lựa chọn sai sẽ bị khóa). */
+/**
+ * Chạm lựa chọn còn bật đầu tiên cho đến khi `done` xuất hiện (lựa chọn sai sẽ bị khóa).
+ * Lật thẻ: lật thẻ úp đầu tiên rồi dò lần lượt các thẻ úp khác (cặp sai tự úp lại).
+ */
 async function answerUntil(page: Page, done: () => Promise<boolean>, maxTaps = 80) {
+  let probe = 0;
+  let peeks = 0;
   for (let i = 0; i < maxTaps; i++) {
     if (await done()) return;
+    // Lúc xem trước thẻ: chờ úp xong, không tính lượt.
+    const peek = page.locator(".memory[data-peek]");
+    if (peeks < 20 && (await peek.count())) {
+      peeks++;
+      await peek.waitFor({ state: "detached", timeout: 8000 }).catch(() => {});
+      i--;
+      continue;
+    }
+    const down = await page.locator('.memory-card[data-face="down"]').elementHandles();
+    if (down.length >= 2) {
+      await down[0]!.click();
+      await down[1 + (probe++ % (down.length - 1))]!.click();
+      await page.waitForTimeout(1100);
+      continue;
+    }
     const choice = page.locator("[data-choice]:not([disabled])").first();
     if (await choice.isVisible().catch(() => false)) await choice.click({ timeout: 2000 }).catch(() => {});
     await page.waitForTimeout(150);

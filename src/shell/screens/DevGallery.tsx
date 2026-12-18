@@ -1,3 +1,5 @@
+import { countingMemoryItem } from "../../subjects/math/generator";
+import { mulberry32 } from "../../lib/random";
 import { getPlugin } from "../../minigames/registry";
 import { GUARDIANS } from "../components/character/guardians";
 import { GuardianFace } from "../components/GuardianFace";
@@ -69,15 +71,6 @@ export function DevGallery() {
 
 function MemoryDemo() {
   const { Component } = getPlugin("memory-flip");
-  const item = {
-    id: "dev.memory",
-    skillId: "en.animals",
-    tier: "choi" as const,
-    difficulty: 2 as const,
-    minigame: "memory-flip" as const,
-    prompt: "?",
-    hints: ["", "", ""],
-    payload: { pairs: [{ left: { text: "cat" }, right: { asset: "cat" } }, { left: { text: "dog" }, right: { asset: "dog" } }, { left: { text: "pig" }, right: { asset: "pig" } }] },
-  };
-  return <Component item={item as never} tier="choi" hintLevel={0} onAnswer={() => undefined} />;
+  const item = countingMemoryItem("math.add", 3, mulberry32(7));
+  return <Component item={item as never} tier="mam" hintLevel={0} onAnswer={() => undefined} />;
 }

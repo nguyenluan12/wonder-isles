@@ -1080,3 +1080,6 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
   body:has(.cert-sheet) .cert-sheet { position: fixed; inset: 0; margin: auto; width: 100%; max-height: none; box-shadow: none; }
   @page { size: A4 landscape; margin: 10mm; }
 }
+.memory-front .card-text { font-size: clamp(1.1rem, 5vw, 1.7rem); }
+.memory-front .card-assets { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; max-width: 92%; }
+.memory-front .card-assets .asset-sm { font-size: clamp(1.1rem, 5.4vw, 1.6rem); }

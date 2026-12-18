@@ -2,7 +2,8 @@ import type { Card as CardData } from "../../content/types";
 import { Asset } from "../../shell/components/Asset";
 
 /** Nội dung một thẻ/lựa chọn: hình (lặp `count` lần) và/hoặc chữ. */
-export function CardContent({ card, count }: { card: CardData; count?: number }) {
+export function CardContent({ card, count: given }: { card: CardData; count?: number }) {
+  const count = given ?? card.count;
   return (
     <>
       {card.asset && (

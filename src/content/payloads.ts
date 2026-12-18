@@ -21,6 +21,8 @@ export const CardSchema = z
   .object({
     text: z.string().min(1).optional(),
     asset: z.string().min(1).optional(),
+    /** Lặp hình `asset` bao nhiêu lần (vd. 3 quả táo). */
+    count: z.number().int().min(1).max(10).optional(),
   })
   .refine(hasTextOrAsset, "card needs text or asset");
 

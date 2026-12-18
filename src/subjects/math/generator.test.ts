@@ -129,9 +129,27 @@ describe("generateMath", () => {
     }
   });
 
+  it("sometimes turns Mầm addition into a counting memory match: a numeral and a group of that many pictures, read aloud", () => {
+    const items = Array.from({ length: 60 }, (_, seed) => generateMath({ skillId: "math.add", tier: "mam", difficulty: 2, count: 1, seed })[0]!);
+    const memory = items.filter((i) => i.minigame === "memory-flip");
+    expect(memory.length).toBeGreaterThan(4);
+    for (const item of memory) {
+      expect(validateItem(item).ok).toBe(true);
+      const payload = item.payload as MemoryFlipPayload;
+      expect(payload.lang).toBe("vi-VN");
+      const numbers = payload.pairs.map((p) => Number(p.left.text));
+      expect(new Set(numbers).size).toBe(numbers.length);
+      for (const p of payload.pairs) {
+        expect(p.right.count).toBe(Number(p.left.text));
+        expect(p.right.asset).toBeDefined();
+        expect(p.say).toMatch(/^(một|hai|ba|bốn|năm|sáu|bảy)$/);
+      }
+    }
+  });
+
   it("keeps harder rounds, Mầm and Tán as before", () => {
     for (let seed = 0; seed < 40; seed++) {
-      for (const [tier, difficulty] of [["mam", 1], ["choi", 3], ["tan", 1]] as const) {
+      for (const [tier, difficulty] of [["mam", 4], ["choi", 3], ["tan", 1]] as const) {
         expect(generateMath({ skillId: "math.sub", tier, difficulty, count: 1, seed })[0]!.minigame).not.toBe("memory-flip");
       }
     }

@@ -188,6 +188,34 @@ export function memoryItem(skillId: string, op: MathOp, difficulty: Difficulty, 
   };
 }
 
+const VI_NUMBER = ["", "một", "hai", "ba", "bốn", "năm", "sáu", "bảy", "tám", "chín", "mười"];
+const COUNT_ASSETS = ["apple", "banana", "orange", "strawberry", "fish", "star"];
+
+/** Mầm: lật thẻ "số ↔ nhóm hình" — đọc to số bằng tiếng Việt khi lật (bé chưa cần biết đọc). */
+export function countingMemoryItem(skillId: string, difficulty: Difficulty, rng: Rng): Item {
+  const max = Math.min(PROBLEM_SPECS.mam[difficulty].max, 7);
+  const numbers = shuffle(rng, Array.from({ length: max }, (_, i) => i + 1)).slice(0, 3);
+  const assets = shuffle(rng, COUNT_ASSETS);
+  return {
+    id: `${skillId}:mam:count-memory:${numbers.join(",")}`,
+    skillId,
+    tier: "mam",
+    difficulty,
+    promptLang: "vi-VN",
+    minigame: "memory-flip",
+    prompt: "Lật thẻ: tìm con số và nhóm hình có đúng bấy nhiêu!",
+    hints: [
+      "Lúc đầu nhìn thật kỹ chỗ của từng thẻ nhé.",
+      "Lật thẻ hình, đếm từng cái một, rồi tìm thẻ có con số đó.",
+      numbers.map((n) => `${n} = ${VI_NUMBER[n]}`).join(" · "),
+    ],
+    payload: {
+      lang: "vi-VN",
+      pairs: numbers.map((n, i) => ({ left: { text: String(n) }, right: { asset: assets[i % assets.length]!, count: n }, say: VI_NUMBER[n]! })),
+    },
+  };
+}
+
 export function generateMath(req: GenerateRequest): Item[] {
   if (req.skillId === "math.mul" || req.skillId === "math.div") return generateMulDiv(req);
   if (req.skillId === "math.shapes") return generateShapes(req);
@@ -199,6 +227,9 @@ export function generateMath(req: GenerateRequest): Item[] {
   if (req.tier === "choi" && req.difficulty <= 2 && req.count === 1 && pick() < MEMORY_SHARE) {
     const memory = memoryItem(req.skillId, op, req.difficulty, pick);
     if (memory) return [memory];
+  }
+  if (req.tier === "mam" && op === "+" && req.difficulty <= 3 && req.count === 1 && pick() < MEMORY_SHARE) {
+    return [countingMemoryItem(req.skillId, req.difficulty, pick)];
   }
   const s = PROBLEM_SPECS[req.tier][req.difficulty];
   return Array.from({ length: req.count }, () =>
