@@ -478,7 +478,12 @@
     "age_other": "{{count}} tuổi",
     "csv": "Tải về Excel (CSV)",
     "print": "In báo cáo",
-    "assigned": "Bài được giao"
+    "assigned": "Bài được giao",
+    "sheets": "In phiếu cho cả lớp",
+    "sheetsTitle": "Phiếu luyện tập cả lớp",
+    "sheetsIntro": "Mỗi bạn một phiếu đúng trình độ (kỹ năng Toán cần luyện nhất). Trang cuối là đáp án cho thầy cô.",
+    "sheetOf": "Phiếu của {{name}}",
+    "key": "Đáp án cả lớp"
   },
   "homeTips": {
     "add_forgot-carry": "Dùng hạt đậu hoặc que tính: cứ đủ 10 thì buộc thành một bó bằng dây chun. Cùng con làm 18 + 7 — gom 2 hạt lẻ với 8 thành bó mới, thấy ngay vì sao phải \"nhớ 1\".",

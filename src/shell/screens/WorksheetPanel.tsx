@@ -3,16 +3,15 @@ import { useTranslation } from "react-i18next";
 import { getSubjects } from "../../content/registry";
 import type { Difficulty } from "../../content/types";
 import type { Profile, ProfileProgress } from "../../platform/storage/model";
-import { WORKSHEET_SKILLS, worksheetProblems } from "./worksheet";
+import { worksheetProblems, worksheetSkills } from "./worksheet";
 
 /** Nút "In phiếu luyện tập" + hộp thoại xem trước phiếu (12 phép tính, trang sau là đáp án). */
 export function WorksheetPanel({ profile, progress }: { profile: Profile; progress: ProfileProgress }) {
   const { t } = useTranslation();
   const math = getSubjects().find((s) => s.id === "math");
   const tier = profile.tier;
-  const skills = (math?.skills ?? []).filter((k) => (WORKSHEET_SKILLS as readonly string[]).includes(k.id) && k.tiers.includes(tier));
-  const started = skills.filter((k) => progress.skills[k.id]).sort((a, b) => progress.skills[a.id]!.mastery - progress.skills[b.id]!.mastery);
-  const [skillId, setSkillId] = useState(started[0]?.id ?? skills[0]?.id ?? "math.add");
+  const { skills, preferred } = worksheetSkills(math?.skills ?? [], tier, progress);
+  const [skillId, setSkillId] = useState(preferred?.id ?? "math.add");
   const [seed, setSeed] = useState(() => Math.floor(Date.now() / 1000));
   const [open, setOpen] = useState(false);
   if (skills.length === 0) return null;

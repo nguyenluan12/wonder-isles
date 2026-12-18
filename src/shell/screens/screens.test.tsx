@@ -942,3 +942,22 @@ describe("backup by file", () => {
     expect(await screen.findByText(/không phải file sao lưu/)).toBeInTheDocument();
   });
 });
+
+describe("class worksheets", () => {
+  it("prints one worksheet per student at their own level, with the whole class's answers at the end", async () => {
+    await renderApp("#/parent", async (s) => {
+      await s.getState().createProfile({ name: "An", age: 6, species: "cu-meo" });
+      await s.getState().createProfile({ name: "Bình", age: 9, species: "cao-nho" });
+    });
+    await enterAdult("teacher");
+    fireEvent.click(await screen.findByRole("button", { name: "In phiếu cho cả lớp" }));
+    const dialog = await screen.findByRole("dialog", { name: "Phiếu luyện tập cả lớp" });
+    for (const name of ["An", "Bình"]) {
+      const sheet = within(dialog).getByRole("article", { name: `Phiếu của ${name}` });
+      expect(within(sheet).getAllByRole("listitem")).toHaveLength(12);
+    }
+    const key = within(dialog).getByRole("region", { name: "Đáp án cả lớp" });
+    expect(key).toHaveTextContent(/An:.*1\)/);
+    expect(key).toHaveTextContent(/Bình:/);
+  });
+});

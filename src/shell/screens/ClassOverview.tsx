@@ -5,6 +5,7 @@ import { useGame } from "../../state/GameProvider";
 import type { ProfileReport } from "../../state/gameStore";
 import { regionsForTier } from "../hooks";
 import { classCsv, classRow, type ClassRow } from "./classReport";
+import { ClassSheets } from "./ClassSheets";
 
 /**
  * Tab "Lớp học": mọi hồ sơ trên máy trong một bảng (giáo viên / gia đình nhiều con),
@@ -18,6 +19,7 @@ export function ClassOverview({ onOpen }: { onOpen(profileId: string): void }) {
   const [reports, setReports] = useState<ProfileReport[] | null>(null);
   const [bulk, setBulk] = useState("");
   const [bulkNote, setBulkNote] = useState<string | null>(null);
+  const [sheets, setSheets] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -153,7 +155,11 @@ export function ClassOverview({ onOpen }: { onOpen(profileId: string): void }) {
         <button type="button" className="btn" onClick={() => window.print()}>
           {t("class.print")}
         </button>
+        <button type="button" className="btn" onClick={() => setSheets(true)}>
+          {t("class.sheets")}
+        </button>
       </div>
+      {sheets && <ClassSheets reports={reports} onClose={() => setSheets(false)} />}
     </section>
   );
 }
