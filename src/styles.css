@@ -1036,3 +1036,20 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 @keyframes pin-bob { 50% { transform: translateY(-6px) rotate(8deg); } }
 .class-bulk { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
 .class-ok { color: #15803d; font-weight: 800; }
+/* Hiệu ứng khi thú dùng đồ: ký hiệu bay lên; ngủ trên giường thì đắp chăn */
+.pet-fx { position: absolute; left: 50%; top: 18%; width: 0; height: 0; pointer-events: none; z-index: 2; }
+.pet-fx span { position: absolute; left: calc((var(--i) - 1) * 3.4cqw); font-weight: 900; font-size: 5.6cqw; text-shadow: 0 0.3cqw 0 #fff, 0 -0.3cqw 0 #fff, 0.3cqw 0 0 #fff, -0.3cqw 0 0 #fff; opacity: 0; animation: fx-rise 1.8s ease-out infinite; animation-delay: calc(var(--i) * 0.45s); }
+.fx-play span { color: #7c3aed; }
+.fx-read span { color: #0369a1; font-family: inherit; }
+.fx-smell span { color: #ec4899; }
+.fx-watch span { color: #eab308; }
+.fx-eat { top: 42%; }
+.fx-eat span { color: #a16207; font-size: 3cqw; animation-name: fx-crumb; animation-duration: 1.1s; }
+.fx-eat span:last-child { color: #ef4444; font-size: 4.2cqw; animation-name: fx-rise; animation-duration: 1.8s; }
+@keyframes fx-rise { 0% { opacity: 0; transform: translate(0, 0) scale(0.6); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(calc((var(--i) - 1) * 2cqw), -12cqw) scale(1.15) rotate(12deg); } }
+@keyframes fx-crumb { 0% { opacity: 0; transform: translate(0, 0); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(calc((var(--i) - 1) * 2cqw), 6cqw); } }
+.pet-blanket { position: absolute; z-index: 3; left: 36%; right: -14%; bottom: 3%; height: 26%; border-radius: 40% 40% 18% 18% / 60% 60% 18% 18%; pointer-events: none;
+  background: radial-gradient(circle at 25% 40%, #fff8 0 6%, transparent 7%), radial-gradient(circle at 65% 60%, #fff8 0 6%, transparent 7%), linear-gradient(#93c5fd, #60a5fa);
+  border: 0.45cqw solid #1e3a8a; box-shadow: inset 0 1.2cqw 0 #ffffff55; animation: blanket-breathe 2.6s ease-in-out infinite; transform-origin: 50% 100%; }
+@keyframes blanket-breathe { 50% { transform: scaleY(1.06); } }
+@media (prefers-reduced-motion: reduce) { .pet-fx span, .pet-blanket { animation: none; } .pet-fx span { opacity: 1; } }

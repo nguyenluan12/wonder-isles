@@ -55,6 +55,17 @@ type Pet = {
   on: boolean;
   /** Điểm đặt của món đang dùng (món đó "sống" lên: tivi chớp sáng, đèn tỏa sáng…). */
   using: string | null;
+  /** Hành động đang làm với món đó (để vẽ hiệu ứng: vụn bánh, nốt nhạc, chăn…). */
+  act: CompanionAction | null;
+};
+
+/** Ký hiệu bay lên quanh thú theo hành động; ngủ thì có chăn riêng. */
+const ACT_FX: Partial<Record<CompanionAction, string[]>> = {
+  eat: ["•", "•", "•", "♥"],
+  play: ["♪", "♫", "♪"],
+  read: ["A", "?", "★"],
+  smell: ["♥", "✿", "♥"],
+  watch: ["★", "✦"],
 };
 
 const ACTION_MOOD: Record<CompanionAction, Mood> = {
@@ -351,7 +362,18 @@ function Room({ room }: { room: RoomDef }) {
             data-flip={pet.flip || undefined}
             data-walking={pet.walking || undefined}
             data-lying={(pet.on && pet.mood === "sleep") || undefined}
+            data-act={(!pet.walking && pet.act) || undefined}
           >
+            {!pet.walking && pet.act && ACT_FX[pet.act] && (
+              <span className={`pet-fx fx-${pet.act}`} aria-hidden>
+                {ACT_FX[pet.act]!.map((c, i) => (
+                  <span key={i} style={{ ["--i" as string]: i }}>
+                    {c}
+                  </span>
+                ))}
+              </span>
+            )}
+            {pet.on && pet.mood === "sleep" && <span className="pet-blanket" aria-hidden />}
             <AnimatePresence>
               {pet.say && (
                 <motion.span
@@ -594,7 +616,7 @@ function usePet(room: RoomDef, layout: Record<string, string>, wander: boolean, 
   const { t } = useTranslation();
   const floorY = isOutdoor(room.id) ? 74 : 86;
   const start: Point = { x: enter === "left" ? 4 : enter === "right" ? 96 : 50, y: floorY };
-  const [pet, setPet] = useState<Pet>({ ...start, mood: "wave", say: null, flip: enter === "right", walking: false, ms: 0, on: false, using: null });
+  const [pet, setPet] = useState<Pet>({ ...start, mood: "wave", say: null, flip: enter === "right", walking: false, ms: 0, on: false, using: null, act: null });
   const pos = useRef<Point>(start);
   const busyUntil = useRef(0);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
@@ -615,7 +637,7 @@ function usePet(room: RoomDef, layout: Record<string, string>, wander: boolean, 
     const from = pos.current;
     const ms = walkMs(from, to);
     pos.current = to;
-    setPet((p) => ({ ...p, x: to.x, y: to.y, ms, walking: true, on: opts.on ?? false, using: null, mood: "idle", say: null, flip: to.x === from.x ? p.flip : to.x < from.x }));
+    setPet((p) => ({ ...p, x: to.x, y: to.y, ms, walking: true, on: opts.on ?? false, using: null, act: null, mood: "idle", say: null, flip: to.x === from.x ? p.flip : to.x < from.x }));
     later(ms, () => {
       setPet((p) => ({ ...p, walking: false }));
       opts.then?.();
@@ -635,7 +657,7 @@ function usePet(room: RoomDef, layout: Record<string, string>, wander: boolean, 
     return walkTo(at, {
       on: at.on,
       then: () => {
-        setPet((p) => ({ ...p, mood, say, using: spot.id, flip: at.on ? false : spot.x < at.x }));
+        setPet((p) => ({ ...p, mood, say, using: spot.id, act: action ?? null, flip: at.on ? false : spot.x < at.x }));
         later(2700, () => setPet((p) => ({ ...p, say: null })));
         // Món mới: ngạc nhiên trước rồi dùng thử luôn (spec 3.8).
         if (arrive && action) later(1100, () => setPet((p) => ({ ...p, mood: ACTION_MOOD[action] })));
