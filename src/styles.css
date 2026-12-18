@@ -1054,9 +1054,16 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .class-homes { grid-column: 1 / -1; background: linear-gradient(#ecfeff, #fff); border: 3px solid #67e8f9; border-radius: var(--radius); padding: 14px 18px; box-shadow: 0 6px 0 #0002; display: flex; flex-direction: column; gap: 8px; }
 .class-homes h2 { margin: 0; font-size: 1.2rem; }
 .class-homes-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
-.class-home { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px; background: #fff; border: 3px solid #a5f3fc; border-radius: 16px; box-shadow: 0 4px 0 #0891b233; font: inherit; cursor: pointer; transition: transform 0.15s; }
+.class-homes-list li { display: flex; }
+.class-home { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px; background: #fff; border: 3px solid #a5f3fc; border-radius: 16px; box-shadow: 0 4px 0 #0891b233; font: inherit; cursor: pointer; transition: transform 0.15s; }
 .class-home:active { transform: scale(0.96); }
+.class-home-yard { position: relative; display: flex; align-items: flex-end; justify-content: center; width: 100%; height: 96px; background: radial-gradient(ellipse at 50% 100%, #bbf7d0 0 55%, transparent 56%); }
+.class-home-yard > .asset, .class-home-yard > img, .class-home-yard > svg { transform: translateX(-16px) scale(1.45); transform-origin: 50% 100%; }
+.class-home-yard .class-home-pet { position: absolute; right: 14%; bottom: 0; width: 52px; height: 52px; }
 .class-home-pet { width: 64px; height: 64px; display: inline-block; }
+.class-home:hover .class-home-pet, .class-home:focus-visible .class-home-pet { animation: pet-hop 0.5s ease-out; }
+@keyframes pet-hop { 40% { transform: translateY(-10px); } }
+.friend-pet { width: 18cqw; }
 .class-home-pet svg { width: 100%; height: 100%; }
 .class-home-name { font-weight: 800; font-size: 0.9rem; text-align: center; }
 .friend-house { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }

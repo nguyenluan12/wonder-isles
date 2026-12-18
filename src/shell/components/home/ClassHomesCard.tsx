@@ -68,9 +68,11 @@ export function ClassHomesCard() {
                     setOpen(f);
                   }}
                 >
-                  <Asset k={levelDef(f.home.level).asset} size="md" decorative />
-                  <span className="class-home-pet">
-                    <CompanionArt species={f.home.species} stage={f.home.stage} />
+                  <span className="class-home-yard">
+                    <Asset k={levelDef(f.home.level).asset} size="lg" decorative />
+                    <span className="class-home-pet">
+                      <CompanionArt species={f.home.species} stage={f.home.stage} />
+                    </span>
                   </span>
                   <span className="class-home-name">{f.home.nickname}</span>
                 </button>
@@ -110,7 +112,12 @@ function FriendHouse({ friend, onBack }: { friend: Friend; onBack(): void }) {
           </div>
           {room && data && (
             <div className="friend-house-scene">
-              <RoomScene room={room} layout={data.placed} wall={data.wall} floor={data.floor} mini />
+              <RoomScene room={room} layout={data.placed} wall={data.wall} floor={data.floor}>
+                {/* Thú của bạn đứng giữa phòng vẫy chào khách. */}
+                <div className="room-pet friend-pet" style={{ left: "50%", top: "88%", zIndex: 88 }}>
+                  <CompanionArt species={friend.home.species} stage={friend.home.stage} mood="wave" />
+                </div>
+              </RoomScene>
             </div>
           )}
         </>
