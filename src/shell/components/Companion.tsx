@@ -12,6 +12,10 @@ export const SPECIES_NAMES: Record<CompanionSpecies, string> = {
   "rong-lua": "Rồng Lửa",
   "cu-meo": "Cú Mèo",
   "rua-bien": "Rùa Biển",
+  "tho-ngoc": "Thỏ Ngọc",
+  "gau-truc": "Gấu Trúc",
+  "cao-nho": "Cáo Nhỏ",
+  "chim-canh-cut": "Chim Cánh Cụt",
 };
 
 /** Vị trí đeo phụ kiện trên nhân vật. */

@@ -5,6 +5,7 @@
  */
 import type { ReactNode } from "react";
 import type { CompanionSpecies, CompanionStage } from "../../../core/companion";
+import { Bunny, Fox, Panda, Penguin } from "./species2";
 import { Brows, Cheeks, Eye, mirror, Mouth, paint, Shine, Tear, ThinkDots, type Anchor, type Mood, type Palette, type Slot } from "./parts";
 
 export type SpeciesProps = {
@@ -26,6 +27,26 @@ export const PALETTES: Record<CompanionSpecies, Palette> = {
     belly: "#fde68a", bellyLine: "#b45309", accent: "#fb923c", accentLine: "#c2410c",
     extra: "#7c3f16", extraLight: "#b86b32", cheek: "#fb7185", iris: "#fbbf24",
   },
+  "tho-ngoc": {
+    body: "#ece6ff", light: "#ffffff", shade: "#b9a8f0", line: "#3b2a6b",
+    belly: "#fff1f6", bellyLine: "#f472b6", accent: "#f9a8d4", accentLine: "#db2777",
+    extra: "#c4b5fd", extraLight: "#ede9fe", cheek: "#fb7185", iris: "#8b5cf6",
+  },
+  "gau-truc": {
+    body: "#f8fafc", light: "#ffffff", shade: "#cbd5e1", line: "#1e293b",
+    belly: "#ffffff", bellyLine: "#94a3b8", accent: "#4ade80", accentLine: "#15803d",
+    extra: "#334155", extraLight: "#64748b", cheek: "#fb7185", iris: "#92400e",
+  },
+  "cao-nho": {
+    body: "#fb923c", light: "#fed7aa", shade: "#c2410c", line: "#431407",
+    belly: "#fff7ed", bellyLine: "#fdba74", accent: "#fde047", accentLine: "#a16207",
+    extra: "#7c2d12", extraLight: "#ea580c", cheek: "#fb7185", iris: "#16a34a",
+  },
+  "chim-canh-cut": {
+    body: "#475569", light: "#94a3b8", shade: "#1e293b", line: "#0b1220",
+    belly: "#ffffff", bellyLine: "#cbd5e1", accent: "#fb923c", accentLine: "#c2410c",
+    extra: "#1e293b", extraLight: "#475569", cheek: "#fb7185", iris: "#0ea5e9",
+  },
   "rua-bien": {
     body: "#86efac", light: "#dcfce7", shade: "#22c55e", line: "#14532d",
     belly: "#fef3c7", bellyLine: "#ca8a04", accent: "#facc15", accentLine: "#a16207",
@@ -38,6 +59,10 @@ export const ANCHORS: Record<CompanionSpecies, Record<Slot, Anchor>> = {
   "rong-lua": { head: { x: 60, y: 13, w: 34 }, eyes: { x: 60, y: 42, w: 46 }, neck: { x: 60, y: 70, w: 30 } },
   "cu-meo": { head: { x: 60, y: 22, w: 32 }, eyes: { x: 60, y: 50, w: 54 }, neck: { x: 60, y: 74, w: 32 } },
   "rua-bien": { head: { x: 60, y: 16, w: 28 }, eyes: { x: 60, y: 41, w: 40 }, neck: { x: 60, y: 66, w: 30 } },
+  "tho-ngoc": { head: { x: 60, y: 24, w: 30 }, eyes: { x: 60, y: 45, w: 44 }, neck: { x: 60, y: 70, w: 30 } },
+  "gau-truc": { head: { x: 60, y: 19, w: 32 }, eyes: { x: 60, y: 45, w: 48 }, neck: { x: 60, y: 70, w: 32 } },
+  "cao-nho": { head: { x: 60, y: 21, w: 30 }, eyes: { x: 60, y: 43, w: 44 }, neck: { x: 60, y: 68, w: 30 } },
+  "chim-canh-cut": { head: { x: 60, y: 22, w: 28 }, eyes: { x: 60, y: 47, w: 40 }, neck: { x: 60, y: 71, w: 32 } },
 };
 
 const S = 2.4; // độ dày viền chính
@@ -297,4 +322,4 @@ export function Turtle({ id, p, stage, mood, acc }: SpeciesProps) {
   );
 }
 
-export const SPECIES_ART = { "rong-lua": Dragon, "cu-meo": Owl, "rua-bien": Turtle } as const;
+export const SPECIES_ART = { "rong-lua": Dragon, "cu-meo": Owl, "rua-bien": Turtle, "tho-ngoc": Bunny, "gau-truc": Panda, "cao-nho": Fox, "chim-canh-cut": Penguin } as const;

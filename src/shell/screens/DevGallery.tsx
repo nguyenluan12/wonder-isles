@@ -1,3 +1,4 @@
+import { COMPANION_SPECIES } from "../../core/companion";
 import { THEME } from "../../assets/theme";
 import { Asset } from "../components/Asset";
 import { Companion } from "../components/Companion";
@@ -8,7 +9,7 @@ export function DevGallery() {
   return (
     <main className="screen dev-gallery">
       <h1>Thư viện đồ họa (dev)</h1>
-      {(["rong-lua", "cu-meo", "rua-bien"] as const).map((species) => (
+      {COMPANION_SPECIES.map((species) => (
         <section key={species}>
           <h2>{species}</h2>
           <div className="dev-row">

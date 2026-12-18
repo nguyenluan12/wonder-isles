@@ -1,3 +1,4 @@
+import { COMPANION_SPECIES } from "../../core/companion";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { assetEmoji } from "../../assets/theme";
@@ -64,7 +65,7 @@ describe("Companion", () => {
   });
 
   it.each(["idle", "cheer", "dance", "sad", "think", "talk", "wow", "wave"] as const)("renders the %s mood for every species", (mood) => {
-    for (const species of ["rong-lua", "cu-meo", "rua-bien"] as const) {
+    for (const species of COMPANION_SPECIES) {
       for (const stage of [1, 2, 3] as const) {
         const { container, unmount } = render(<Companion species={species} stage={stage} mood={mood} />);
         expect(container.querySelector("svg")).toHaveAttribute("data-mood", mood);

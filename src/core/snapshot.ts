@@ -20,7 +20,10 @@ export type HomeSnapshot = {
   rooms: Partial<Record<RoomId, { placed: Record<string, string>; wall?: string; floor?: string }>>;
 };
 
-const SPECIES: Record<CompanionSpecies, string> = { "rong-lua": "Rồng Lửa", "cu-meo": "Cú Mèo", "rua-bien": "Rùa Biển" };
+const SPECIES: Record<CompanionSpecies, string> = {
+  "rong-lua": "Rồng Lửa", "cu-meo": "Cú Mèo", "rua-bien": "Rùa Biển",
+  "tho-ngoc": "Thỏ Ngọc", "gau-truc": "Gấu Trúc", "cao-nho": "Cáo Nhỏ", "chim-canh-cut": "Chim Cánh Cụt",
+};
 const COLORS = ["Xanh", "Đỏ", "Vàng", "Tím", "Cam", "Hồng", "Bạc", "Ngọc"];
 const TRAITS = ["Dũng Cảm", "Vui Vẻ", "Thông Minh", "Tốt Bụng", "Chăm Chỉ", "Tinh Nghịch", "Nhanh Nhẹn", "Hiền Lành"];
 

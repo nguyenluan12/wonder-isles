@@ -18,7 +18,10 @@ import { useAutoSpeak } from "../hooks";
 import { Asset } from "../components/Asset";
 
 const AGES = [4, 5, 6, 7, 8, 9, 10, 11];
-const EGG_COLORS: Record<CompanionSpecies, string> = { "rong-lua": "#34d399", "cu-meo": "#f59e0b", "rua-bien": "#38bdf8" };
+const EGG_COLORS: Record<CompanionSpecies, string> = {
+  "rong-lua": "#34d399", "cu-meo": "#f59e0b", "rua-bien": "#38bdf8",
+  "tho-ngoc": "#c4b5fd", "gau-truc": "#a3e635", "cao-nho": "#fb923c", "chim-canh-cut": "#60a5fa",
+};
 export const HATCH_MS = 2200;
 
 type Step = "name" | "age" | "egg" | "hatch" | "placement";

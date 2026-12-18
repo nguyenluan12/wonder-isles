@@ -1,5 +1,5 @@
-export type CompanionSpecies = "rong-lua" | "cu-meo" | "rua-bien";
-export const COMPANION_SPECIES: readonly CompanionSpecies[] = ["rong-lua", "cu-meo", "rua-bien"];
+export type CompanionSpecies = "rong-lua" | "cu-meo" | "rua-bien" | "tho-ngoc" | "gau-truc" | "cao-nho" | "chim-canh-cut";
+export const COMPANION_SPECIES: readonly CompanionSpecies[] = ["rong-lua", "cu-meo", "rua-bien", "tho-ngoc", "gau-truc", "cao-nho", "chim-canh-cut"];
 
 export type CompanionStage = 1 | 2 | 3;
 

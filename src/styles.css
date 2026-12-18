@@ -815,3 +815,5 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .sg-lights { display: flex; gap: 6px; }
 .sg-light { opacity: 0.35; }
 .sg-light.on { opacity: 1; filter: drop-shadow(0 0 6px #fde047); }
+/* 7 quả trứng: 3 quả một hàng trên điện thoại */
+@media (max-width: 520px) { .egg-grid { gap: 12px; } .egg-choice { width: 96px; height: 106px; } }

@@ -6,6 +6,8 @@
 .char { overflow: visible; --raise: 120deg; }
 .char[data-species="cu-meo"] { --raise: 70deg; }
 .char[data-species="rua-bien"] { --raise: 45deg; }
+.char[data-species="chim-canh-cut"] { --raise: 60deg; }
+.char[data-species="tho-ngoc"] .char-ear-l, .char[data-species="tho-ngoc"] .char-ear-r { transform-origin: 50% 100%; }
 /* Chỉ phần có class char-* mới xoay quanh khung riêng; nhóm có thuộc tính transform (phóng cánh, bóng sáng) giữ hệ tọa độ gốc. */
 .char [class*="char-"], .char .companion-accessory { transform-box: fill-box; }
 
