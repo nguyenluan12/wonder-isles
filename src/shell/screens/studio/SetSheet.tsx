@@ -28,8 +28,11 @@ export function SetSheet({ set, onClose }: { set: CustomSet; onClose(): void }) 
           <p className="ws-meta">{t("worksheet.dateLine")}</p>
         </header>
         <ol className="sheet-list">
-          {questions.map((q) => (
+          {questions.map((q, n) => (
             <li key={q.id}>
+              {q.passage?.trim() && q.passage.trim() !== questions[n - 1]?.passage?.trim() && (
+                <blockquote className="sheet-passage">{q.passage.trim()}</blockquote>
+              )}
               <p className="sheet-q">{q.prompt}</p>
               {(q.kind ?? "choice") === "choice" && (
                 <p className="sheet-choices">

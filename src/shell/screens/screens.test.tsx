@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "../../App";
 import { MemoryRepo } from "../../platform/storage/memoryRepo";
@@ -586,6 +586,30 @@ describe("question studio", () => {
     fireEvent.click(screen.getByRole("button", { name: /Sửa câu: Hình nào là 'cat'/ }));
     expect(screen.getByLabelText("Hình cho đáp án sai 1")).toHaveValue("dog");
     expect(screen.getByRole("checkbox", { name: /Chỉ hiện hình/ })).toBeChecked();
+  });
+
+  it("adds a reading passage to a question, keeps it when editing, and prints it once for questions that share it", async () => {
+    const story = "Bé Na có một chú mèo tên là Mướp.";
+    const store = await renderApp("#/parent", withChild());
+    await enterStudio();
+    fireEvent.change(await screen.findByLabelText(/Đoạn văn đọc hiểu/), { target: { value: story } });
+    fireEvent.change(screen.getByLabelText("Câu hỏi"), { target: { value: "Chú mèo tên là gì?" } });
+    fireEvent.change(screen.getByLabelText(/Đáp án đúng/), { target: { value: "Mướp" } });
+    fireEvent.change(screen.getByLabelText(/Đáp án sai 1/), { target: { value: "Mun" } });
+    fireEvent.click(screen.getByRole("button", { name: "Thêm câu hỏi" }));
+    await screen.findByText("Chú mèo tên là gì?");
+    expect(store.getState().customQuestions[0]).toMatchObject({ passage: story });
+
+    fireEvent.click(screen.getByRole("button", { name: /Sửa câu: Chú mèo tên là gì/ }));
+    expect(screen.getByLabelText(/Đoạn văn đọc hiểu/)).toHaveValue(story);
+
+    await act(() => store.getState().saveCustomQuestions([
+      ...store.getState().customQuestions,
+      { id: "r2", kind: "truefalse", prompt: "Mướp là một chú chó.", answers: ["Sai"], passage: story },
+    ]));
+    fireEvent.click(await screen.findByRole("button", { name: /In phiếu bài tập/ }));
+    const sheet = await screen.findByRole("dialog", { name: "Phiếu bài tập" });
+    expect(within(sheet).getAllByText(story)).toHaveLength(1);
   });
 
   it("prints picture answers as pictures on the worksheet", async () => {

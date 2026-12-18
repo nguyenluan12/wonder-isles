@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { isRegionUnlocked } from "../core/progression";
-import { buildCustomSubject, CUSTOM_MIN, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, type CustomQuestion } from "./custom";
+import { buildCustomSubject, CUSTOM_MIN, PASSAGE_MAX, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, type CustomQuestion } from "./custom";
 import type { MultipleChoicePayload } from "./types";
 import { validateItem } from "./validate";
 
@@ -221,5 +221,41 @@ describe("sets shared with an online class", () => {
     expect(parseSharedQuestions([...good, { id: "bad", prompt: "" }, "nope", null])).toEqual(good);
     expect(parseSharedQuestions("not a list")).toEqual([]);
     expect(parseSharedQuestions(undefined)).toEqual([]);
+  });
+});
+
+describe("reading passages", () => {
+  const story = "Bé Na có một chú mèo tên là Mướp. Mướp thích nằm sưởi nắng bên cửa sổ.";
+  const reading: CustomQuestion = { id: "r1", kind: "choice", prompt: "Chú mèo tên là gì?", answers: ["Mướp", "Mun", "Miu"], passage: story };
+
+  it("shows the passage above a multiple-choice or true/false question", () => {
+    const item = previewItem(reading)!;
+    expect(validateItem(item).ok).toBe(true);
+    expect((item.payload as MultipleChoicePayload).passage).toBe(story);
+    const tf = previewItem({ id: "r2", kind: "truefalse", prompt: "Mướp thích nằm sưởi nắng.", answers: ["Đúng"], passage: story })!;
+    expect((tf.payload as MultipleChoicePayload).passage).toBe(story);
+  });
+
+  it("ignores a blank passage and passages on kinds that cannot show one", () => {
+    expect((previewItem({ ...reading, passage: "   " })!.payload as MultipleChoicePayload).passage).toBeUndefined();
+    const order = previewItem({ id: "o", kind: "order", prompt: "Xếp", answers: ["a", "b"], passage: story })!;
+    expect(order.payload).not.toHaveProperty("passage");
+  });
+
+  it("travels in question files and class sets, within the length limit", () => {
+    const back = parseQuestionsFile(exportQuestions([reading]));
+    expect(back.ok && back.value[0]?.passage).toBe(story);
+    expect(parseSharedQuestions([reading])).toEqual([reading]);
+    expect(parseSharedQuestions([{ ...reading, passage: "a".repeat(PASSAGE_MAX + 1) }])).toEqual([]);
+  });
+
+  it("reads a passage from a pasted line starting with > and gives it to the questions below", () => {
+    const r = parsePastedQuestions(["> " + story, "Chú mèo tên là gì? | Mướp | Mun", "Mướp thích sưởi nắng. | Đúng", ">", "Câu không có đoạn văn | Có | Không"].join("\n"));
+    expect(r.errors).toEqual([]);
+    expect(r.questions.map((x) => x.passage)).toEqual([story, story, undefined]);
+  });
+
+  it("has a ready-made reading sample set", () => {
+    expect(SAMPLE_SETS.some((set) => set.questions.filter((x) => x.passage).length >= CUSTOM_MIN)).toBe(true);
   });
 });

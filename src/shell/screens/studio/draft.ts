@@ -1,4 +1,4 @@
-import { FALSE, TRUE, type CustomKind, type CustomQuestion } from "../../../content/custom";
+import { FALSE, KIND_HAS_PASSAGE, TRUE, type CustomKind, type CustomQuestion } from "../../../content/custom";
 
 export const MAX_STEPS = 6;
 export const MAX_PAIRS = 6;
@@ -17,6 +17,8 @@ export type Draft = {
   /** Hình cho đáp án đúng + 3 đáp án sai (trắc nghiệm). */
   answerImages: (string | null)[];
   pictureOnly: boolean;
+  /** Đoạn văn đọc hiểu (trắc nghiệm, đúng/sai). */
+  passage: string;
 };
 
 export const emptyDraft = (kind: CustomKind = "choice"): Draft => ({
@@ -31,6 +33,7 @@ export const emptyDraft = (kind: CustomKind = "choice"): Draft => ({
   image: null,
   answerImages: [null, null, null, null],
   pictureOnly: false,
+  passage: "",
 });
 
 export const KIND_HAS_PICTURE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: true, order: false, pairs: false };
@@ -38,7 +41,8 @@ export const KIND_HAS_PICTURE: Record<CustomKind, boolean> = { choice: true, tru
 /** Form → câu hỏi (chưa gắn id/bộ đề). */
 export function draftToQuestion(d: Draft): Omit<CustomQuestion, "id"> {
   const prompt = d.prompt.trim();
-  const image = KIND_HAS_PICTURE[d.kind] && d.image ? { image: d.image } : {};
+  const passage = KIND_HAS_PASSAGE[d.kind] && d.passage.trim() ? { passage: d.passage.trim() } : {};
+  const image = { ...(KIND_HAS_PICTURE[d.kind] && d.image ? { image: d.image } : {}), ...passage };
   switch (d.kind) {
     case "choice": {
       const rows = [d.correct, ...d.wrong].map((text, i) => ({ text: text.trim(), image: d.answerImages[i] ?? null })).filter((r, i) => i === 0 || r.text);
@@ -48,7 +52,7 @@ export function draftToQuestion(d: Draft): Omit<CustomQuestion, "id"> {
     case "truefalse":
       return { kind: "truefalse", prompt, answers: [d.truth], ...image };
     case "number":
-      return { kind: "number", prompt, answers: [d.number.trim()], ...image };
+      return { kind: "number", prompt, answers: [d.number.trim()], ...(d.image ? { image: d.image } : {}) };
     case "order":
       return { kind: "order", prompt, answers: d.steps.map((s) => s.trim()).filter(Boolean) };
     case "pairs":
@@ -66,6 +70,7 @@ export function questionToDraft(q: CustomQuestion): Draft {
   const d = emptyDraft(q.kind ?? "choice");
   d.prompt = q.prompt;
   d.image = q.image ?? null;
+  d.passage = q.passage ?? "";
   switch (d.kind) {
     case "choice":
       d.correct = q.answers[0] ?? "";

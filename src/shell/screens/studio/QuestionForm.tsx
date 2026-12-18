@@ -5,6 +5,8 @@ import {
   ANSWER_MAX,
   CUSTOM_KINDS,
   FALSE,
+  KIND_HAS_PASSAGE,
+  PASSAGE_MAX,
   PROMPT_MAX,
   questionProblem,
   TRUE,
@@ -117,6 +119,19 @@ export function QuestionForm({
             </label>
           ))}
         </fieldset>
+
+        {KIND_HAS_PASSAGE[draft.kind] && (
+          <label className="studio-passage">
+            {t("studio.passage")}
+            <textarea
+              rows={3}
+              value={draft.passage}
+              maxLength={PASSAGE_MAX}
+              placeholder={t("studio.passageHint")}
+              onChange={(e) => setDraft({ ...draft, passage: e.target.value })}
+            />
+          </label>
+        )}
 
         <label>
           {t("studio.prompt")}

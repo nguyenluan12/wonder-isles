@@ -292,6 +292,7 @@ Phản hồi chủ dự án: vai trò chưa rõ, tạo tài khoản khó, soạn
 - Hộ Vệ có thêm phụ kiện `glasses` / `cap` trong `guardians.tsx`.
 - Thêm 2 vùng: **Vườn Vần** (`vi.rhymes` chồi/tấn: vần, âm cuối n/ng, t/c — Hộ Vệ Ong) và **Thư Viện Truyện** (`vi.reading` tấn: 6 đoạn truyện tự viết, câu hỏi chi tiết/ý nghĩa, xếp câu thành truyện — Hộ Vệ Gấu đeo kính). Tổng 172 câu, 9 bài Khám phá.
 - `multiple-choice` có trường tùy chọn `passage` (≤500 ký tự): thẻ đoạn văn + nút "Đọc cho em nghe" — dùng được cho mọi môn.
+- Xưởng câu hỏi: câu trắc nghiệm/đúng-sai có ô **Đoạn văn đọc hiểu** (`CustomQuestion.passage`, `KIND_HAS_PASSAGE`); dán hàng loạt dùng dòng `> đoạn văn` cho các câu bên dưới; phiếu in hiện đoạn văn một lần cho nhóm câu liền nhau; bộ mẫu "Đọc hiểu: Chú mèo Mướp". Đi qua file chia sẻ và bộ đề của lớp trên mạng.
 - Nên mở rộng: thêm đoạn truyện (mỗi đoạn 2–4 câu hỏi), thêm câu dải chồi cho `vi.words` (đang 8 câu).
 
 ## Việc kế tiếp đề xuất (đo ngày 2026-12-18)

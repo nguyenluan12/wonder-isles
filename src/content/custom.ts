@@ -29,6 +29,8 @@ export type CustomQuestion = {
   answerImages?: (string | null)[];
   /** Trắc nghiệm: đáp án nào có hình thì chỉ hiện hình (bé chưa đọc được, học từ tiếng Anh). */
   pictureOnly?: boolean;
+  /** Đoạn văn đọc hiểu hiện trên câu hỏi (trắc nghiệm, đúng/sai). */
+  passage?: string;
 };
 
 export const CUSTOM_MIN = 6;
@@ -38,6 +40,9 @@ export const TRUE = "Đúng";
 export const FALSE = "Sai";
 export const PROMPT_MAX = 160;
 export const ANSWER_MAX = 60;
+export const PASSAGE_MAX = 500;
+/** Dạng câu hiện được đoạn văn đọc hiểu. */
+export const KIND_HAS_PASSAGE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: false, order: false, pairs: false };
 
 /** Id câu tự soạn từ id câu chơi (`custom:<dải>:<id>`); null nếu không phải câu tự soạn. */
 export function customQuestionId(itemId: string): string | null {
@@ -79,7 +84,8 @@ function toItem(q: CustomQuestion, tier: Tier, skillId: string): Item | null {
   const answers = clean(q.answers);
   const prompt = q.prompt.trim();
   const base = { id: `custom:${tier}:${q.id}`, skillId, tier, difficulty: 1 as const, prompt, promptLang: "vi-VN" as const };
-  const visuals = q.image ? { visuals: [{ asset: q.image, count: 1 }] } : {};
+  const passageText = q.passage?.trim().slice(0, PASSAGE_MAX);
+  const visuals = { ...(q.image ? { visuals: [{ asset: q.image, count: 1 }] } : {}), ...(passageText ? { passage: passageText } : {}) };
   switch (q.kind ?? "choice") {
     case "choice": {
       const images = q.answers.map((a, i) => ({ text: a.trim(), image: q.answerImages?.[i] ?? null })).filter((x) => x.text);
@@ -92,7 +98,7 @@ function toItem(q: CustomQuestion, tier: Tier, skillId: string): Item | null {
       return {
         ...base,
         minigame: "multiple-choice",
-        hints: ["Đọc kỹ câu hỏi nhé!", "Loại bớt những đáp án chắc chắn sai.", `Đáp án đúng: ${answers[0]}`],
+        hints: [passageText ? "Đọc lại đoạn văn thật chậm nhé!" : "Đọc kỹ câu hỏi nhé!", "Loại bớt những đáp án chắc chắn sai.", `Đáp án đúng: ${answers[0]}`],
         payload: { ...visuals, choices, answerId: "a0" },
       };
     }
@@ -108,7 +114,7 @@ function toItem(q: CustomQuestion, tier: Tier, skillId: string): Item | null {
         ...base,
         minigame: "number-input",
         hints: ["Đọc kỹ câu hỏi nhé!", "Dùng ngón tay hoặc giấy nháp để tính.", `Đáp án: ${answers[0]}`],
-        payload: { ...visuals, answer: Number(answers[0]) },
+        payload: { ...(q.image ? { visuals: [{ asset: q.image, count: 1 }] } : {}), answer: Number(answers[0]) },
       };
     case "order":
       return {
@@ -191,13 +197,19 @@ const ORDER_SPLIT = /\s*(?:->|→)\s*/;
  * - `Câu hỏi | = 12` → điền số
  * - `Câu hỏi | bước 1 -> bước 2 -> bước 3` → sắp xếp
  * - `Câu hỏi | mèo = cat | chó = dog` → nối cặp
+ * - `> Đoạn văn…` → đoạn văn đọc hiểu cho các câu trắc nghiệm/đúng-sai bên dưới; `>` trống để thôi
  */
 export function parsePastedQuestions(text: string, set?: { setId: string; setName: string }): PasteResult {
   const questions: CustomQuestion[] = [];
   const errors: PasteResult["errors"] = [];
+  let passage = "";
   text.split(/\r?\n/).forEach((raw, i) => {
     const line = raw.trim();
     if (!line || line.startsWith("#")) return;
+    if (line.startsWith(">")) {
+      passage = line.slice(1).trim().slice(0, PASSAGE_MAX);
+      return;
+    }
     const parts = line.split(/\s*[|\t]\s*/).map((p) => p.trim());
     const prompt = parts[0].slice(0, PROMPT_MAX);
     const rest = parts.slice(1).filter(Boolean).map((p) => p.slice(0, ANSWER_MAX));
@@ -214,6 +226,7 @@ export function parsePastedQuestions(text: string, set?: { setId: string; setNam
     } else if (rest.length >= 2) {
       q = { ...base, kind: "choice", answers: rest.slice(0, 4) };
     }
+    if (q && passage && KIND_HAS_PASSAGE[q.kind ?? "choice"]) q.passage = passage;
     if (q && questionProblem(q) === null) questions.push(q);
     else errors.push({ line: i + 1, text: line });
   });
@@ -226,6 +239,8 @@ const sample = (setId: string, setName: string, qs: Omit<CustomQuestion, "id" | 
   name: setName,
   questions: qs.map((q, i): CustomQuestion => ({ ...q, id: `${setId}-${i + 1}`, setId, setName })),
 });
+
+const MUOP = "Bé Na có một chú mèo tên là Mướp. Mướp có bộ lông vằn vàng như quả cam. Sáng nào Mướp cũng nằm sưởi nắng bên cửa sổ. Tối đến, Mướp đi rình bắt chuột. Bé Na rất yêu chú mèo nhỏ.";
 
 /** Bộ đề mẫu để phụ huynh/giáo viên bắt đầu nhanh (thêm vào rồi sửa tùy ý). */
 export const SAMPLE_SETS = [
@@ -248,6 +263,14 @@ export const SAMPLE_SETS = [
     { kind: "number", prompt: "Từ “hoa” có mấy chữ cái?", answers: ["3"] },
     { kind: "choice", prompt: "Từ nào chỉ con vật?", answers: ["con thỏ", "cái bàn", "quả cam"], image: "rabbit" },
   ]),
+  sample("mau-doc-hieu", "Đọc hiểu: Chú mèo Mướp", [
+    { kind: "choice", prompt: "Chú mèo của bé Na tên là gì?", answers: ["Mướp", "Mun", "Miu"], passage: MUOP },
+    { kind: "choice", prompt: "Bộ lông của Mướp giống màu quả gì?", answers: ["quả cam", "quả chuối", "quả nho"], passage: MUOP },
+    { kind: "choice", prompt: "Mướp nằm sưởi nắng ở đâu?", answers: ["bên cửa sổ", "dưới gầm giường", "trên mái nhà"], passage: MUOP },
+    { kind: "truefalse", prompt: "Tối đến, Mướp đi rình bắt chuột.", answers: [TRUE], passage: MUOP },
+    { kind: "truefalse", prompt: "Mướp nằm sưởi nắng vào buổi tối.", answers: [FALSE], passage: MUOP },
+    { kind: "choice", prompt: "Bé Na thấy thế nào về Mướp?", answers: ["rất yêu Mướp", "sợ Mướp", "không thích Mướp"], passage: MUOP },
+  ]),
 ];
 
 // ---------- File chia sẻ ----------
@@ -264,6 +287,7 @@ const SharedQuestionSchema = z.object({
   setId: z.string().min(1).max(40).optional(),
   answerImages: z.array(z.string().min(1).max(40).nullable()).max(6).optional(),
   pictureOnly: z.boolean().optional(),
+  passage: z.string().max(PASSAGE_MAX).optional(),
   setName: z.string().min(1).max(60).optional(),
 });
 

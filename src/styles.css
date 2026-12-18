@@ -1428,3 +1428,6 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 }
 .mc-passage p { margin: 0 0 0.5rem; font-size: 1.15rem; line-height: 1.6; color: #422006; }
 .passage-listen { font-size: 0.95rem; padding: 0.35rem 0.9rem; min-height: 0; box-shadow: 0 3px 0 #075985; }
+.studio-passage textarea { width: 100%; font: inherit; padding: 0.5rem 0.7rem; border-radius: 0.7rem; border: 2px solid #e2e8f0; resize: vertical; }
+.sheet-passage { margin: 0 0 0.5rem; padding: 0.6rem 0.9rem; border-left: 4px solid #f59e0b; background: #fffbeb; line-height: 1.6; font-style: normal; }
+@media print { .sheet-passage { background: none; } }
