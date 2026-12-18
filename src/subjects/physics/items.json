@@ -14393,5 +14393,1131 @@
       "answerId": "cao"
     },
     "promptLang": "vi-VN"
+  },
+  {
+    "id": "snd.mam.017",
+    "skillId": "phys.sound",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "sound-lab",
+    "prompt": "Tiếng nào TO hơn? Chạm từng vật để nghe nhé!",
+    "hints": [
+      "Chạm vào từng vật để nghe thật kỹ.",
+      "Tiếng nào làm em giật mình hơn?",
+      "Chó sủa to hơn mèo kêu khẽ."
+    ],
+    "payload": {
+      "ask": "loud",
+      "options": [
+        {
+          "id": "cho",
+          "asset": "dog",
+          "name": "Chó sủa gâu gâu",
+          "freq": 400,
+          "volume": 0.9
+        },
+        {
+          "id": "meo",
+          "asset": "cat",
+          "name": "Mèo kêu meo khe khẽ",
+          "freq": 700,
+          "volume": 0.25
+        }
+      ],
+      "answerId": "cho"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "snd.mam.018",
+    "skillId": "phys.sound",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "sound-lab",
+    "prompt": "Tiếng nào NHỎ hơn? Chạm từng vật để nghe nhé!",
+    "hints": [
+      "Chạm vào từng vật để nghe thật kỹ.",
+      "Tiếng nào nhẹ như hơi thở?",
+      "Tiếng lá rơi nhỏ xíu."
+    ],
+    "payload": {
+      "ask": "soft",
+      "options": [
+        {
+          "id": "trong",
+          "asset": "drum",
+          "name": "Trống đánh mạnh",
+          "freq": 150,
+          "volume": 1.0
+        },
+        {
+          "id": "la",
+          "asset": "leaf",
+          "name": "Lá rơi xào xạc",
+          "freq": 1200,
+          "volume": 0.12
+        }
+      ],
+      "answerId": "la"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "snd.mam.019",
+    "skillId": "phys.sound",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "sound-lab",
+    "prompt": "Tiếng nào CAO (thanh, lảnh lót) hơn? Chạm để nghe nhé!",
+    "hints": [
+      "Chạm vào từng vật để nghe thật kỹ.",
+      "Tiếng cao nghe thanh và nhọn như tiếng còi.",
+      "Chuột kêu chít chít cao hơn."
+    ],
+    "payload": {
+      "ask": "high",
+      "options": [
+        {
+          "id": "su-tu",
+          "asset": "lion",
+          "name": "Sư tử gầm",
+          "freq": 130,
+          "volume": 0.8
+        },
+        {
+          "id": "chuot",
+          "asset": "mouse",
+          "name": "Chuột kêu chít chít",
+          "freq": 1600,
+          "volume": 0.5
+        }
+      ],
+      "answerId": "chuot"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "snd.mam.020",
+    "skillId": "phys.sound",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "sound-lab",
+    "prompt": "Tiếng nào TRẦM (ồm, thấp) hơn? Chạm để nghe nhé!",
+    "hints": [
+      "Chạm vào từng vật để nghe thật kỹ.",
+      "Tiếng trầm nghe ồm ồm, thấp.",
+      "Bò kêu ò ò trầm hơn."
+    ],
+    "payload": {
+      "ask": "low",
+      "options": [
+        {
+          "id": "chim",
+          "asset": "bird",
+          "name": "Chim hót líu lo",
+          "freq": 1500,
+          "volume": 0.5
+        },
+        {
+          "id": "bo",
+          "asset": "cow",
+          "name": "Bò kêu ò ò",
+          "freq": 120,
+          "volume": 0.7
+        }
+      ],
+      "answerId": "bo"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "snd.mam.021",
+    "skillId": "phys.sound",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "sound-lab",
+    "prompt": "Tiếng nào TO hơn? Chạm từng vật để nghe nhé!",
+    "hints": [
+      "Chạm vào từng vật để nghe thật kỹ.",
+      "Thổi càng mạnh, tiếng càng to.",
+      "Kèn thổi mạnh to nhất."
+    ],
+    "payload": {
+      "ask": "loud",
+      "options": [
+        {
+          "id": "ken",
+          "asset": "trumpet",
+          "name": "Kèn thổi mạnh",
+          "freq": 520,
+          "volume": 0.95
+        },
+        {
+          "id": "chuong",
+          "asset": "bell",
+          "name": "Chuông gõ khẽ",
+          "freq": 900,
+          "volume": 0.2
+        },
+        {
+          "id": "be",
+          "asset": "baby",
+          "name": "Em bé thì thầm",
+          "freq": 500,
+          "volume": 0.15
+        }
+      ],
+      "answerId": "ken"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "snd.mam.022",
+    "skillId": "phys.sound",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Con gì kêu “ò ó o”?",
+    "hints": [
+      "Con này gáy mỗi sáng sớm.",
+      "Nó có cái mào đỏ.",
+      "Gà trống kêu ò ó o."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "ga",
+          "text": "Con gà trống",
+          "asset": "chicken"
+        },
+        {
+          "id": "meo",
+          "text": "Con mèo",
+          "asset": "cat"
+        },
+        {
+          "id": "bo",
+          "text": "Con bò",
+          "asset": "cow"
+        }
+      ],
+      "answerId": "ga"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "snd.mam.023",
+    "skillId": "phys.sound",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Cái gì kêu “reng reng” báo giờ ra chơi?",
+    "hints": [
+      "Vật này làm bằng kim loại.",
+      "Gõ hoặc lắc là nó kêu.",
+      "Cái chuông kêu reng reng."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "chuong",
+          "text": "Cái chuông",
+          "asset": "bell"
+        },
+        {
+          "id": "long",
+          "text": "Chiếc lông vũ",
+          "asset": "feather"
+        },
+        {
+          "id": "bot",
+          "text": "Miếng bọt biển",
+          "asset": "sponge"
+        }
+      ],
+      "answerId": "chuong"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "snd.mam.024",
+    "skillId": "phys.sound",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Khi xem phim trong rạp, em nên làm gì?",
+    "hints": [
+      "Mọi người đang chăm chú xem phim.",
+      "Tiếng ồn làm phiền người khác.",
+      "Ngồi im, không nói to."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "im",
+          "text": "Ngồi im, không nói to"
+        },
+        {
+          "id": "het",
+          "text": "Hét thật to"
+        },
+        {
+          "id": "go",
+          "text": "Gõ vào ghế"
+        }
+      ],
+      "answerId": "im"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "snd.mam.025",
+    "skillId": "phys.sound",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "drag-match",
+    "prompt": "Ghép mỗi con vật với tiếng kêu của nó!",
+    "hints": [
+      "Nghe kỹ tiếng kêu nhé.",
+      "Mèo kêu meo meo.",
+      "mèo — meo meo · chó — gâu gâu · bò — ò ò"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "asset": "cat"
+          },
+          "right": {
+            "text": "meo meo"
+          }
+        },
+        {
+          "left": {
+            "asset": "dog"
+          },
+          "right": {
+            "text": "gâu gâu"
+          }
+        },
+        {
+          "left": {
+            "asset": "cow"
+          },
+          "right": {
+            "text": "ò ò"
+          }
+        }
+      ]
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "snd.mam.026",
+    "skillId": "phys.sound",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Tiếng nào to, tiếng nào nhỏ?",
+    "hints": [
+      "Nghĩ xem mỗi vật kêu thế nào.",
+      "Sư tử gầm rất to, chuột kêu rất nhỏ.",
+      "To: trống, sư tử · Nhỏ: lá rơi, chuột"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "to",
+          "label": "Tiếng to",
+          "asset": "megaphone"
+        },
+        {
+          "id": "nho",
+          "label": "Tiếng nhỏ",
+          "asset": "no-sound"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "drum"
+          },
+          "bin": "to"
+        },
+        {
+          "card": {
+            "asset": "leaf"
+          },
+          "bin": "nho"
+        },
+        {
+          "card": {
+            "asset": "lion"
+          },
+          "bin": "to"
+        },
+        {
+          "card": {
+            "asset": "mouse"
+          },
+          "bin": "nho"
+        }
+      ]
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "snd.choi.017",
+    "skillId": "phys.sound",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "sound-lab",
+    "prompt": "Tiếng nào TO hơn? Chạm từng vật để nghe nhé!",
+    "hints": [
+      "Chạm vào từng vật để nghe thật kỹ.",
+      "Càng ở gần, tiếng càng to.",
+      "Đài ở ngay cạnh em to nhất."
+    ],
+    "payload": {
+      "ask": "loud",
+      "options": [
+        {
+          "id": "gan",
+          "asset": "radio",
+          "name": "Đài ở ngay cạnh em",
+          "freq": 500,
+          "volume": 0.95
+        },
+        {
+          "id": "giua",
+          "asset": "radio",
+          "name": "Đài ở giữa phòng",
+          "freq": 500,
+          "volume": 0.5
+        },
+        {
+          "id": "ben",
+          "asset": "radio",
+          "name": "Đài ở phòng bên",
+          "freq": 500,
+          "volume": 0.2
+        }
+      ],
+      "answerId": "gan"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "snd.choi.018",
+    "skillId": "phys.sound",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "sound-lab",
+    "prompt": "Tiếng nào CAO (thanh, lảnh lót) hơn? Chạm để nghe nhé!",
+    "hints": [
+      "Chạm vào từng vật để nghe thật kỹ.",
+      "Tiếng cao nghe thanh, lảnh lót.",
+      "Chuông xe đạp cao hơn còi tàu."
+    ],
+    "payload": {
+      "ask": "high",
+      "options": [
+        {
+          "id": "coi-xe",
+          "asset": "bell",
+          "name": "Chuông xe đạp kính coong",
+          "freq": 1200,
+          "volume": 0.6
+        },
+        {
+          "id": "coi-tau",
+          "asset": "ship",
+          "name": "Còi tàu thủy tu tu",
+          "freq": 150,
+          "volume": 0.7
+        }
+      ],
+      "answerId": "coi-xe"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "snd.choi.019",
+    "skillId": "phys.sound",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "sound-lab",
+    "prompt": "Tiếng nào TRẦM (ồm, thấp) hơn? Chạm để nghe nhé!",
+    "hints": [
+      "Chạm vào từng vật để nghe thật kỹ.",
+      "Ống càng dài, tiếng càng trầm.",
+      "Tù và dài trầm hơn."
+    ],
+    "payload": {
+      "ask": "low",
+      "options": [
+        {
+          "id": "ken",
+          "asset": "trumpet",
+          "name": "Kèn trumpet nhỏ",
+          "freq": 700,
+          "volume": 0.6
+        },
+        {
+          "id": "tu-va",
+          "asset": "horn",
+          "name": "Tù và dài",
+          "freq": 200,
+          "volume": 0.6
+        }
+      ],
+      "answerId": "tu-va"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "snd.choi.020",
+    "skillId": "phys.sound",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "sound-lab",
+    "prompt": "Tiếng nào NHỎ hơn? Chạm từng vật để nghe nhé!",
+    "hints": [
+      "Chạm vào từng vật để nghe thật kỹ.",
+      "Tiếng nhỏ là tiếng nhẹ, khó nghe.",
+      "Thì thầm nhỏ hơn."
+    ],
+    "payload": {
+      "ask": "soft",
+      "options": [
+        {
+          "id": "loa",
+          "asset": "megaphone",
+          "name": "Nói qua loa",
+          "freq": 600,
+          "volume": 0.85
+        },
+        {
+          "id": "thi-tham",
+          "asset": "baby",
+          "name": "Thì thầm vào tai",
+          "freq": 500,
+          "volume": 0.15
+        }
+      ],
+      "answerId": "thi-tham"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "snd.choi.021",
+    "skillId": "phys.sound",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Vì sao em nghe được tiếng trống?",
+    "hints": [
+      "Đặt tay lên mặt trống khi gõ, em thấy gì?",
+      "Âm thanh sinh ra khi vật rung động.",
+      "Mặt trống rung, không khí truyền tiếng tới tai."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "drum",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "rung",
+          "text": "Mặt trống rung, làm không khí rung theo tới tai em"
+        },
+        {
+          "id": "sang",
+          "text": "Trống phát ra ánh sáng"
+        },
+        {
+          "id": "nong",
+          "text": "Tay em làm trống nóng lên"
+        }
+      ],
+      "answerId": "rung"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "snd.choi.022",
+    "skillId": "phys.sound",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Vật nào phát ra tiếng khi em gảy?",
+    "hints": [
+      "Vật phải rung lên thì mới kêu.",
+      "Gảy là kéo nhẹ rồi thả ra.",
+      "Dây đàn rung lên và kêu."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "day",
+          "text": "Dây đàn",
+          "asset": "hi-dan-guitar"
+        },
+        {
+          "id": "bot",
+          "text": "Miếng bọt biển",
+          "asset": "sponge"
+        },
+        {
+          "id": "long",
+          "text": "Chiếc lông vũ",
+          "asset": "feather"
+        }
+      ],
+      "answerId": "day"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "snd.choi.023",
+    "skillId": "phys.sound",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Đeo nút bịt tai lúc nào là hợp lý?",
+    "hints": [
+      "Nút bịt tai làm tiếng nhỏ đi.",
+      "Tiếng quá to làm hại tai.",
+      "Ở nơi rất ồn thì đeo nút bịt tai."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "ear",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "cong-truong",
+          "text": "Khi ở gần nơi rất ồn, như công trường"
+        },
+        {
+          "id": "nghe-co",
+          "text": "Khi nghe cô giảng bài"
+        },
+        {
+          "id": "ban",
+          "text": "Khi nói chuyện với bạn"
+        }
+      ],
+      "answerId": "cong-truong"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "snd.choi.024",
+    "skillId": "phys.sound",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Gõ vào cốc rồi lấy tay giữ chặt cốc. Tiếng kêu sẽ thế nào?",
+    "hints": [
+      "Tiếng kêu có là do cốc rung.",
+      "Tay giữ chặt thì cốc còn rung được không?",
+      "Cốc thôi rung nên tiếng tắt."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "glass-water",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "tat",
+          "text": "Tắt nhanh, vì cốc thôi rung"
+        },
+        {
+          "id": "to",
+          "text": "To hơn"
+        },
+        {
+          "id": "nhu",
+          "text": "Không thay đổi"
+        }
+      ],
+      "answerId": "tat"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "snd.choi.025",
+    "skillId": "phys.sound",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Xếp từ tiếng NHỎ nhất đến tiếng TO nhất:",
+    "hints": [
+      "Tiếng nào nhỏ xíu, gần như không nghe thấy?",
+      "Lá rơi nhỏ nhất, máy bay to nhất.",
+      "Lá rơi → Nói chuyện → Chó sủa → Máy bay cất cánh"
+    ],
+    "payload": {
+      "tokens": [
+        "Lá rơi",
+        "Nói chuyện",
+        "Chó sủa",
+        "Máy bay cất cánh"
+      ],
+      "lang": "vi-VN"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "snd.choi.026",
+    "skillId": "phys.sound",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Vật nào đang phát ra tiếng, vật nào im lặng?",
+    "hints": [
+      "Vật phát ra tiếng khi nó rung động.",
+      "Hòn đá nằm yên thì không rung.",
+      "Có tiếng: chuông đang reo, chim đang hót · Im lặng: hòn đá nằm yên, quyển sách đóng"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "co",
+          "label": "Đang phát ra tiếng",
+          "asset": "speaker"
+        },
+        {
+          "id": "khong",
+          "label": "Im lặng",
+          "asset": "no-sound"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "text": "Cái chuông đang reo"
+          },
+          "bin": "co"
+        },
+        {
+          "card": {
+            "text": "Hòn đá nằm yên"
+          },
+          "bin": "khong"
+        },
+        {
+          "card": {
+            "text": "Chú chim đang hót"
+          },
+          "bin": "co"
+        },
+        {
+          "card": {
+            "text": "Quyển sách đóng trên bàn"
+          },
+          "bin": "khong"
+        }
+      ]
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "snd.tan.017",
+    "skillId": "phys.sound",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "sound-lab",
+    "prompt": "Tiếng nào CAO (thanh, lảnh lót) hơn? Chạm để nghe nhé!",
+    "hints": [
+      "Chạm vào từng vật để nghe thật kỹ.",
+      "Phần thước rung càng ngắn, tiếng càng cao.",
+      "Thước thò ra 8 cm kêu cao hơn."
+    ],
+    "payload": {
+      "ask": "high",
+      "options": [
+        {
+          "id": "8",
+          "asset": "ruler",
+          "name": "Thước thò ra 8 cm",
+          "freq": 400,
+          "volume": 0.6
+        },
+        {
+          "id": "18",
+          "asset": "ruler",
+          "name": "Thước thò ra 18 cm",
+          "freq": 130,
+          "volume": 0.6
+        }
+      ],
+      "answerId": "8"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "snd.tan.018",
+    "skillId": "phys.sound",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "sound-lab",
+    "prompt": "Tiếng nào TRẦM (ồm, thấp) hơn? Chạm để nghe nhé!",
+    "hints": [
+      "Chạm vào từng vật để nghe thật kỹ.",
+      "Cốc càng nhiều nước, rung càng chậm.",
+      "Cốc đầy nước kêu trầm nhất."
+    ],
+    "payload": {
+      "ask": "low",
+      "options": [
+        {
+          "id": "day",
+          "asset": "glass-water",
+          "name": "Gõ cốc đầy nước",
+          "freq": 450,
+          "volume": 0.5
+        },
+        {
+          "id": "nua",
+          "asset": "glass-water",
+          "name": "Gõ cốc nửa nước",
+          "freq": 800,
+          "volume": 0.5
+        },
+        {
+          "id": "it",
+          "asset": "glass-water",
+          "name": "Gõ cốc ít nước",
+          "freq": 1300,
+          "volume": 0.5
+        }
+      ],
+      "answerId": "day"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "snd.tan.019",
+    "skillId": "phys.sound",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "sound-lab",
+    "prompt": "Tiếng nào NHỎ hơn? Chạm từng vật để nghe nhé!",
+    "hints": [
+      "Chạm vào từng vật để nghe thật kỹ.",
+      "Âm thanh yếu dần khi đi xa.",
+      "Đài cách 8 mét nghe nhỏ hơn."
+    ],
+    "payload": {
+      "ask": "soft",
+      "options": [
+        {
+          "id": "2",
+          "asset": "radio",
+          "name": "Đài cách em 2 mét",
+          "freq": 500,
+          "volume": 0.7
+        },
+        {
+          "id": "8",
+          "asset": "radio",
+          "name": "Đài cách em 8 mét",
+          "freq": 500,
+          "volume": 0.15
+        }
+      ],
+      "answerId": "8"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "snd.tan.020",
+    "skillId": "phys.sound",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "sound-lab",
+    "prompt": "Tiếng nào CAO (thanh, lảnh lót) hơn? Chạm để nghe nhé!",
+    "hints": [
+      "Chạm vào từng vật để nghe thật kỹ.",
+      "Dây càng ngắn, rung càng nhanh.",
+      "Dây đàn ngắn kêu cao hơn."
+    ],
+    "payload": {
+      "ask": "high",
+      "options": [
+        {
+          "id": "ngan",
+          "asset": "hi-dan-guitar",
+          "name": "Dây đàn ngắn",
+          "freq": 780,
+          "volume": 0.6
+        },
+        {
+          "id": "dai",
+          "asset": "hi-dan-guitar",
+          "name": "Dây đàn dài",
+          "freq": 260,
+          "volume": 0.6
+        }
+      ],
+      "answerId": "ngan"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "snd.tan.021",
+    "skillId": "phys.sound",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Âm thanh truyền nhanh nhất trong chất nào?",
+    "hints": [
+      "Nhớ lại: áp tai xuống bàn nghe tiếng gõ rất rõ.",
+      "Các hạt trong chất rắn xếp sát nhau nhất.",
+      "Chất rắn truyền âm nhanh nhất, rồi đến chất lỏng, chậm nhất là chất khí."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "ran",
+          "text": "Chất rắn (như sắt, gỗ)"
+        },
+        {
+          "id": "khi",
+          "text": "Chất khí (như không khí)"
+        },
+        {
+          "id": "long",
+          "text": "Chất lỏng (như nước)"
+        }
+      ],
+      "answerId": "ran"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "snd.tan.022",
+    "skillId": "phys.sound",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Phòng thu âm dán xốp, trải thảm dày lên tường và sàn để làm gì?",
+    "hints": [
+      "Bề mặt mềm, xốp làm gì với âm thanh?",
+      "Tường cứng, nhẵn làm âm dội lại thành tiếng vang.",
+      "Xốp và thảm hút âm, giảm tiếng vang."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "microphone",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "hut",
+          "text": "Hút bớt âm thanh, giảm tiếng vang"
+        },
+        {
+          "id": "dep",
+          "text": "Chỉ cho đẹp"
+        },
+        {
+          "id": "am",
+          "text": "Giữ cho phòng ấm"
+        }
+      ],
+      "answerId": "hut"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "snd.tan.023",
+    "skillId": "phys.sound",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Ống nghe của bác sĩ giúp bác sĩ làm gì?",
+    "hints": [
+      "Đầu ống nghe áp vào ngực.",
+      "Âm thanh đi theo ống đến tai bác sĩ.",
+      "Ống nghe giúp nghe rõ tiếng tim, tiếng thở."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "ear",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "nghe",
+          "text": "Nghe rõ tiếng tim, tiếng thở"
+        },
+        {
+          "id": "nhin",
+          "text": "Nhìn vào trong người"
+        },
+        {
+          "id": "do",
+          "text": "Đo nhiệt độ"
+        }
+      ],
+      "answerId": "nghe"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "snd.tan.024",
+    "skillId": "phys.sound",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Con dơi dùng tiếng vang để làm gì?",
+    "hints": [
+      "Dơi kêu rồi nghe tiếng dội lại.",
+      "Tiếng dội cho dơi biết phía trước có gì.",
+      "Dơi dùng tiếng vang để tìm đường, bắt mồi."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "guardian-doi-am-thanh",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "tim",
+          "text": "Tìm đường và bắt mồi trong đêm"
+        },
+        {
+          "id": "suoi",
+          "text": "Sưởi ấm"
+        },
+        {
+          "id": "goi",
+          "text": "Gọi mưa"
+        }
+      ],
+      "answerId": "tim"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "snd.tan.025",
+    "skillId": "phys.sound",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "drag-match",
+    "prompt": "Ghép mỗi nhạc cụ với cách làm nó phát ra tiếng!",
+    "hints": [
+      "Mỗi nhạc cụ rung theo một cách.",
+      "Đàn ghi-ta thì gảy dây.",
+      "trống–gõ · đàn ghi-ta–gảy dây · kèn–thổi · chuông–lắc hoặc gõ"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "Trống"
+          },
+          "right": {
+            "text": "gõ vào mặt trống"
+          }
+        },
+        {
+          "left": {
+            "text": "Đàn ghi-ta"
+          },
+          "right": {
+            "text": "gảy dây đàn"
+          }
+        },
+        {
+          "left": {
+            "text": "Kèn"
+          },
+          "right": {
+            "text": "thổi hơi vào"
+          }
+        },
+        {
+          "left": {
+            "text": "Chuông"
+          },
+          "right": {
+            "text": "lắc hoặc gõ"
+          }
+        }
+      ]
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "snd.tan.026",
+    "skillId": "phys.sound",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "sort-bins",
+    "prompt": "Âm thanh truyền qua được đâu?",
+    "hints": [
+      "Âm thanh cần chất (rắn, lỏng, khí) để truyền đi.",
+      "Ngoài vũ trụ là chân không — không có gì cả.",
+      "Truyền được: không khí, nước, tường gỗ · Không truyền được: chân không"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "co",
+          "label": "Truyền qua được",
+          "asset": "speaker"
+        },
+        {
+          "id": "khong",
+          "label": "Không truyền được",
+          "asset": "no-sound"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "text": "Không khí"
+          },
+          "bin": "co"
+        },
+        {
+          "card": {
+            "text": "Nước"
+          },
+          "bin": "co"
+        },
+        {
+          "card": {
+            "text": "Tường gỗ"
+          },
+          "bin": "co"
+        },
+        {
+          "card": {
+            "text": "Chân không ngoài vũ trụ"
+          },
+          "bin": "khong"
+        }
+      ]
+    },
+    "promptLang": "vi-VN"
   }
 ]

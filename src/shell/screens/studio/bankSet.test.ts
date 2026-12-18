@@ -26,7 +26,9 @@ describe("bankQuestions", () => {
   });
 
   it("gives what there is when asking for more than the bank has", () => {
-    expect(bankQuestions(SUBJECTS, "doi-am-thanh", "mam", 20, 1)).toHaveLength(6);
+    const inBank = bankRegions(SUBJECTS, "mam").find((r) => r.region.id === "doi-am-thanh")!.count;
+    expect(inBank).toBeLessThan(20);
+    expect(bankQuestions(SUBJECTS, "doi-am-thanh", "mam", 20, 1)).toHaveLength(inBank);
   });
 
   it("keeps the reading passage of reading questions (Thư Viện Truyện)", () => {
