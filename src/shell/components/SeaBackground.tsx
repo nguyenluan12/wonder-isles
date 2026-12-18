@@ -15,6 +15,9 @@ export function SeaBackground() {
       {[10, 26, 42, 58, 74, 90].map((y, i) => (
         <span key={y}>{wave(y, 0.22 + (i % 3) * 0.08, i % 2 ? "wave-b" : "wave-a")}</span>
       ))}
+      {/* bóng mây trôi trên mặt biển, cùng nhịp với mây */}
+      <span className="sea-cloud-shadow" style={{ top: "16%", animationDuration: "48s" }} />
+      <span className="sea-cloud-shadow" style={{ top: "52%", animationDuration: "64s", animationDelay: "-30s" }} />
       <span className="sea-cloud" style={{ top: "4%", animationDuration: "48s" }}>
         <Asset k="ui-cloud" size="xl" decorative />
       </span>

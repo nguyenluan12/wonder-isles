@@ -89,6 +89,7 @@ export function ResultScreen({ title, stars, lines, shells = 0, evolved = false,
         }}
       />
       <h1>{title}</h1>
+      {(stars === 3 || evolved) && <span className="result-rays" aria-hidden />}
       {stars !== null && (
         <div className="result-stars" aria-label={`${stars} ${t("common.stars")}`}>
           {[1, 2, 3].map((i) => (
@@ -140,7 +141,14 @@ export function ResultScreen({ title, stars, lines, shells = 0, evolved = false,
           <Companion {...companionOf(profile, progress)} size="lg" mood="dance" />
         </motion.div>
       ) : (
-        <Companion {...companionOf(profile, progress)} size="lg" mood={stars === 3 ? "dance" : stars === 1 ? "idle" : "cheer"} />
+        <motion.div
+          className="result-hero"
+          initial={still ? false : { y: 120, scaleX: 0.8, scaleY: 1.2, opacity: 0 }}
+          animate={still ? undefined : { y: [120, -18, 0, 0], scaleX: [0.8, 0.9, 1.18, 1], scaleY: [1.2, 1.1, 0.84, 1], opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.35, times: [0, 0.55, 0.78, 1], ease: "easeOut" }}
+        >
+          <Companion {...companionOf(profile, progress)} size="lg" mood={stars === 3 ? "dance" : stars === 1 ? "idle" : "cheer"} />
+        </motion.div>
       )}
       <button type="button" className="btn btn-primary" onClick={onContinue}>
         {t("common.continue")} ▶
