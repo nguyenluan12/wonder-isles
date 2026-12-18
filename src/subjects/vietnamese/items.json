@@ -4214,5 +4214,1814 @@
       ],
       "answerId": "a"
     }
+  },
+  {
+    "id": "vi.choi.043",
+    "skillId": "vi.rhymes",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng “cam” có vần gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc chậm rồi bỏ âm đầu đi.",
+      "Vần là phần đứng sau âm đầu: “mèo” = m + eo.",
+      "“cam” có vần am."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "orange",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "am"
+        },
+        {
+          "id": "w0",
+          "text": "an",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "w1",
+          "text": "ang",
+          "errorTag": "viet.rhyme"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.choi.044",
+    "skillId": "vi.rhymes",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng “mèo” có vần gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc chậm rồi bỏ âm đầu đi.",
+      "Vần là phần đứng sau âm đầu: “mèo” = m + eo.",
+      "“mèo” có vần eo."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "cat",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "ao",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "w1",
+          "text": "e",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "a",
+          "text": "eo"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.choi.045",
+    "skillId": "vi.rhymes",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng “voi” có vần gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc chậm rồi bỏ âm đầu đi.",
+      "Vần là phần đứng sau âm đầu: “mèo” = m + eo.",
+      "“voi” có vần oi."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "elephant",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w1",
+          "text": "ơi",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "a",
+          "text": "oi"
+        },
+        {
+          "id": "w0",
+          "text": "ôi",
+          "errorTag": "viet.rhyme"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.choi.046",
+    "skillId": "vi.rhymes",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng “gấu” có vần gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc chậm rồi bỏ âm đầu đi.",
+      "Vần là phần đứng sau âm đầu: “mèo” = m + eo.",
+      "“gấu” có vần âu."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "bear",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "âu"
+        },
+        {
+          "id": "w0",
+          "text": "au",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "w1",
+          "text": "u",
+          "errorTag": "viet.rhyme"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.choi.047",
+    "skillId": "vi.rhymes",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng “chuối” có vần gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc chậm rồi bỏ âm đầu đi.",
+      "Vần là phần đứng sau âm đầu: “mèo” = m + eo.",
+      "“chuối” có vần uôi."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "banana",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "ui",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "w1",
+          "text": "ôi",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "a",
+          "text": "uôi"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.choi.048",
+    "skillId": "vi.rhymes",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng “lá” có vần gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc chậm rồi bỏ âm đầu đi.",
+      "Vần là phần đứng sau âm đầu: “mèo” = m + eo.",
+      "“lá” có vần a."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "leaf",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w1",
+          "text": "ao",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "a",
+          "text": "a"
+        },
+        {
+          "id": "w0",
+          "text": "ai",
+          "errorTag": "viet.rhyme"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.choi.049",
+    "skillId": "vi.rhymes",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng nào có vần “an”?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc từng tiếng, nghe phần cuối.",
+      "Tìm tiếng kết thúc bằng “an”.",
+      "Đáp án: “bàn”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "bánh",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "w1",
+          "text": "bóng",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "a",
+          "text": "bàn"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.choi.050",
+    "skillId": "vi.rhymes",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng nào có vần “ông”?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc từng tiếng, nghe phần cuối.",
+      "Tìm tiếng kết thúc bằng “ông”.",
+      "Đáp án: “bông”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w1",
+          "text": "bàng",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "a",
+          "text": "bông"
+        },
+        {
+          "id": "w0",
+          "text": "bong",
+          "errorTag": "viet.rhyme"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.choi.051",
+    "skillId": "vi.rhymes",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng nào có vần “ai”?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc từng tiếng, nghe phần cuối.",
+      "Tìm tiếng kết thúc bằng “ai”.",
+      "Đáp án: “tai”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "tai"
+        },
+        {
+          "id": "w0",
+          "text": "tay",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "w1",
+          "text": "táo",
+          "errorTag": "viet.rhyme"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.choi.052",
+    "skillId": "vi.rhymes",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng nào có vần “ưa”?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc từng tiếng, nghe phần cuối.",
+      "Tìm tiếng kết thúc bằng “ưa”.",
+      "Đáp án: “mưa”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "mừng",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "w1",
+          "text": "mây",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "a",
+          "text": "mưa"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.choi.053",
+    "skillId": "vi.rhymes",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Xếp tiếng vào đúng vần!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc to từng tiếng, nghe phần cuối.",
+      "Vần “ang” kết thúc bằng ng.",
+      "an: bàn, đàn · ang: vàng, làng"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "an",
+          "label": "vần an"
+        },
+        {
+          "id": "ang",
+          "label": "vần ang"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "text": "bàn"
+          },
+          "bin": "an"
+        },
+        {
+          "card": {
+            "text": "vàng"
+          },
+          "bin": "ang"
+        },
+        {
+          "card": {
+            "text": "đàn"
+          },
+          "bin": "an"
+        },
+        {
+          "card": {
+            "text": "làng"
+          },
+          "bin": "ang"
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.choi.054",
+    "skillId": "vi.rhymes",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "drag-match",
+    "prompt": "Ghép mỗi tiếng với vần của nó!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bỏ âm đầu đi, phần còn lại là vần.",
+      "mèo = m + eo.",
+      "mèo–eo · voi–oi · gấu–âu"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "mèo"
+          },
+          "right": {
+            "text": "eo"
+          }
+        },
+        {
+          "left": {
+            "text": "voi"
+          },
+          "right": {
+            "text": "oi"
+          }
+        },
+        {
+          "left": {
+            "text": "gấu"
+          },
+          "right": {
+            "text": "âu"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.choi.055",
+    "skillId": "vi.rhymes",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "memory-flip",
+    "prompt": "Lật thẻ: tìm hai tiếng cùng vần!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhớ chỗ của từng thẻ nhé.",
+      "Hai tiếng cùng vần nghe vui tai như thơ.",
+      "mèo–kẹo · voi–còi · trăng–măng"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "mèo"
+          },
+          "right": {
+            "text": "kẹo"
+          },
+          "say": "mèo — kẹo"
+        },
+        {
+          "left": {
+            "text": "voi"
+          },
+          "right": {
+            "text": "còi"
+          },
+          "say": "voi — còi"
+        },
+        {
+          "left": {
+            "text": "trăng"
+          },
+          "right": {
+            "text": "măng"
+          },
+          "say": "trăng — măng"
+        }
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "vi.choi.056",
+    "skillId": "vi.rhymes",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "listen-choose",
+    "prompt": "Nghe rồi chạm vào tiếng em nghe được!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe kỹ âm cuối của tiếng.",
+      "Âm cuối n và ng, t và c nghe gần giống nhau.",
+      "Tiếng em nghe là “bàn”."
+    ],
+    "payload": {
+      "say": "bàn",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "a",
+          "text": "bàn"
+        },
+        {
+          "id": "w0",
+          "text": "bàng",
+          "errorTag": "viet.final"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.choi.057",
+    "skillId": "vi.rhymes",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "listen-choose",
+    "prompt": "Nghe rồi chạm vào tiếng em nghe được!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe kỹ âm cuối của tiếng.",
+      "Âm cuối n và ng, t và c nghe gần giống nhau.",
+      "Tiếng em nghe là “lươn”."
+    ],
+    "payload": {
+      "say": "lươn",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "w0",
+          "text": "lương",
+          "errorTag": "viet.final"
+        },
+        {
+          "id": "a",
+          "text": "lươn"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.choi.058",
+    "skillId": "vi.rhymes",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "listen-choose",
+    "prompt": "Nghe rồi chạm vào tiếng em nghe được!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe kỹ âm cuối của tiếng.",
+      "Âm cuối n và ng, t và c nghe gần giống nhau.",
+      "Tiếng em nghe là “sóc”."
+    ],
+    "payload": {
+      "say": "con sóc",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "a",
+          "text": "sóc"
+        },
+        {
+          "id": "w0",
+          "text": "sót",
+          "errorTag": "viet.final"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.choi.059",
+    "skillId": "vi.rhymes",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "order-sequence",
+    "prompt": "Ghép âm đầu với vần để được tiếng “cam”!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Âm đầu đứng trước, vần đứng sau.",
+      "c + am",
+      "c · am → cam"
+    ],
+    "payload": {
+      "tokens": [
+        "c",
+        "am"
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "vi.choi.060",
+    "skillId": "vi.rhymes",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Ghép âm đầu, vần và dấu để được tiếng “cá”!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Âm đầu đứng trước, rồi tới vần, cuối cùng đặt dấu.",
+      "c + a + dấu sắc",
+      "c · a · dấu sắc → cá"
+    ],
+    "payload": {
+      "tokens": [
+        "c",
+        "a",
+        "dấu sắc"
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "vi.tan.043",
+    "skillId": "vi.rhymes",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Chọn từ viết đúng chính tả:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc thật chậm, chú ý âm cuối.",
+      "Âm cuối n/ng và t/c dễ nhầm — nhớ theo nghĩa của từ.",
+      "Viết đúng là “cái bát”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "cái bát"
+        },
+        {
+          "id": "w0",
+          "text": "cái bác",
+          "errorTag": "viet.final"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.044",
+    "skillId": "vi.rhymes",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Chọn từ viết đúng chính tả:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc thật chậm, chú ý âm cuối.",
+      "Âm cuối n/ng và t/c dễ nhầm — nhớ theo nghĩa của từ.",
+      "Viết đúng là “con lươn”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "con lương",
+          "errorTag": "viet.final"
+        },
+        {
+          "id": "a",
+          "text": "con lươn"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.045",
+    "skillId": "vi.rhymes",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Chọn từ viết đúng chính tả:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc thật chậm, chú ý âm cuối.",
+      "Âm cuối n/ng và t/c dễ nhầm — nhớ theo nghĩa của từ.",
+      "Viết đúng là “siêng năng”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "siêng năng"
+        },
+        {
+          "id": "w0",
+          "text": "siên năng",
+          "errorTag": "viet.final"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.046",
+    "skillId": "vi.rhymes",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Chọn từ viết đúng chính tả:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc thật chậm, chú ý âm cuối.",
+      "Âm cuối n/ng và t/c dễ nhầm — nhớ theo nghĩa của từ.",
+      "Viết đúng là “hạt mít”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "hạc mít",
+          "errorTag": "viet.final"
+        },
+        {
+          "id": "a",
+          "text": "hạt mít"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.047",
+    "skillId": "vi.rhymes",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Chọn từ viết đúng chính tả:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc thật chậm, chú ý âm cuối.",
+      "Âm cuối n/ng và t/c dễ nhầm — nhớ theo nghĩa của từ.",
+      "Viết đúng là “chuông gió”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "chuông gió"
+        },
+        {
+          "id": "w0",
+          "text": "chuôn gió",
+          "errorTag": "viet.final"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.048",
+    "skillId": "vi.rhymes",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Chọn từ viết đúng chính tả:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc thật chậm, chú ý âm cuối.",
+      "Âm cuối n/ng và t/c dễ nhầm — nhớ theo nghĩa của từ.",
+      "Viết đúng là “bàn chân”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "bàng chân",
+          "errorTag": "viet.final"
+        },
+        {
+          "id": "a",
+          "text": "bàn chân"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.049",
+    "skillId": "vi.rhymes",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Chọn từ viết đúng chính tả:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc thật chậm, chú ý âm cuối.",
+      "Âm cuối n/ng và t/c dễ nhầm — nhớ theo nghĩa của từ.",
+      "Viết đúng là “củ sắn”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "củ sắn"
+        },
+        {
+          "id": "w0",
+          "text": "củ sắng",
+          "errorTag": "viet.final"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.050",
+    "skillId": "vi.rhymes",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Chọn từ viết đúng chính tả:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc thật chậm, chú ý âm cuối.",
+      "Âm cuối n/ng và t/c dễ nhầm — nhớ theo nghĩa của từ.",
+      "Viết đúng là “con ốc”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "con ốt",
+          "errorTag": "viet.final"
+        },
+        {
+          "id": "a",
+          "text": "con ốc"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.051",
+    "skillId": "vi.rhymes",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng “khoe” có vần gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bỏ âm đầu và dấu thanh, phần còn lại là vần.",
+      "Vần là phần đứng sau âm đầu: “mèo” = m + eo.",
+      "“khoe” có vần oe."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "oe"
+        },
+        {
+          "id": "w0",
+          "text": "e",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "w1",
+          "text": "oa",
+          "errorTag": "viet.rhyme"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.052",
+    "skillId": "vi.rhymes",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng “thuyền” có vần gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bỏ âm đầu và dấu thanh, phần còn lại là vần.",
+      "Vần là phần đứng sau âm đầu: “mèo” = m + eo.",
+      "“thuyền” có vần uyên."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "iên",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "w1",
+          "text": "uyêt",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "a",
+          "text": "uyên"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.053",
+    "skillId": "vi.rhymes",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng “ngoan” có vần gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bỏ âm đầu và dấu thanh, phần còn lại là vần.",
+      "Vần là phần đứng sau âm đầu: “mèo” = m + eo.",
+      "“ngoan” có vần oan."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w1",
+          "text": "oang",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "a",
+          "text": "oan"
+        },
+        {
+          "id": "w0",
+          "text": "an",
+          "errorTag": "viet.rhyme"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.054",
+    "skillId": "vi.rhymes",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng “hươu” có vần gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bỏ âm đầu và dấu thanh, phần còn lại là vần.",
+      "Vần là phần đứng sau âm đầu: “mèo” = m + eo.",
+      "“hươu” có vần ươu."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "ươu"
+        },
+        {
+          "id": "w0",
+          "text": "ưu",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "w1",
+          "text": "iêu",
+          "errorTag": "viet.rhyme"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.055",
+    "skillId": "vi.rhymes",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Vần kết thúc bằng n hay ng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc thật chậm, ngậm miệng lại ở cuối tiếng.",
+      "Âm cuối ng thì miệng mở lâu hơn: làng, chuông.",
+      "n: bàn, lươn, sắn · ng: làng, chuông, siêng"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "n",
+          "label": "âm cuối n"
+        },
+        {
+          "id": "ng",
+          "label": "âm cuối ng"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "text": "bàn"
+          },
+          "bin": "n"
+        },
+        {
+          "card": {
+            "text": "làng"
+          },
+          "bin": "ng"
+        },
+        {
+          "card": {
+            "text": "lươn"
+          },
+          "bin": "n"
+        },
+        {
+          "card": {
+            "text": "chuông"
+          },
+          "bin": "ng"
+        },
+        {
+          "card": {
+            "text": "sắn"
+          },
+          "bin": "n"
+        },
+        {
+          "card": {
+            "text": "siêng"
+          },
+          "bin": "ng"
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.tan.056",
+    "skillId": "vi.rhymes",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "sort-bins",
+    "prompt": "Vần kết thúc bằng t hay c?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc thật chậm âm cuối.",
+      "Âm cuối t thì đầu lưỡi chạm răng; c thì không.",
+      "t: bát, mít, hạt · c: bác, học, sóc"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "t",
+          "label": "âm cuối t"
+        },
+        {
+          "id": "c",
+          "label": "âm cuối c"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "text": "bát"
+          },
+          "bin": "t"
+        },
+        {
+          "card": {
+            "text": "bác"
+          },
+          "bin": "c"
+        },
+        {
+          "card": {
+            "text": "mít"
+          },
+          "bin": "t"
+        },
+        {
+          "card": {
+            "text": "học"
+          },
+          "bin": "c"
+        },
+        {
+          "card": {
+            "text": "hạt"
+          },
+          "bin": "t"
+        },
+        {
+          "card": {
+            "text": "sóc"
+          },
+          "bin": "c"
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.tan.057",
+    "skillId": "vi.rhymes",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "memory-flip",
+    "prompt": "Lật thẻ: tìm hai tiếng cùng vần!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhớ chỗ của từng thẻ nhé.",
+      "Cùng vần thì phần cuối giống nhau.",
+      "thuyền–khuyên · hươu–bướu · ngoan–đoàn"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "thuyền"
+          },
+          "right": {
+            "text": "khuyên"
+          },
+          "say": "thuyền — khuyên"
+        },
+        {
+          "left": {
+            "text": "hươu"
+          },
+          "right": {
+            "text": "bướu"
+          },
+          "say": "hươu — bướu"
+        },
+        {
+          "left": {
+            "text": "ngoan"
+          },
+          "right": {
+            "text": "đoàn"
+          },
+          "say": "ngoan — đoàn"
+        }
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "vi.tan.058",
+    "skillId": "vi.rhymes",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "drag-match",
+    "prompt": "Ghép tiếng với vần của nó!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bỏ âm đầu và dấu thanh.",
+      "thuyền = th + uyên + dấu huyền.",
+      "thuyền–uyên · khoe–oe · hươu–ươu · ngoan–oan"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "thuyền"
+          },
+          "right": {
+            "text": "uyên"
+          }
+        },
+        {
+          "left": {
+            "text": "khoe"
+          },
+          "right": {
+            "text": "oe"
+          }
+        },
+        {
+          "left": {
+            "text": "hươu"
+          },
+          "right": {
+            "text": "ươu"
+          }
+        },
+        {
+          "left": {
+            "text": "ngoan"
+          },
+          "right": {
+            "text": "oan"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.tan.059",
+    "skillId": "vi.reading",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Lan ra công viên cùng ai?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại truyện thật chậm nhé.",
+      "Tìm câu trong truyện có nói tới điều này.",
+      "Câu đầu: “Lan cùng bố ra công viên.”"
+    ],
+    "payload": {
+      "passage": "Sáng chủ nhật, Lan cùng bố ra công viên. Hai bố con thả diều. Con diều hình cánh bướm bay cao, bay xa. Lan reo lên: “Diều của con chạm tới mây rồi!”",
+      "choices": [
+        {
+          "id": "a",
+          "text": "bố"
+        },
+        {
+          "id": "w0",
+          "text": "mẹ",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "w1",
+          "text": "bà",
+          "errorTag": "viet.reading-detail"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.060",
+    "skillId": "vi.reading",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Con diều của Lan có hình gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại truyện thật chậm nhé.",
+      "Tìm câu trong truyện có nói tới điều này.",
+      "“Con diều hình cánh bướm bay cao, bay xa.”"
+    ],
+    "payload": {
+      "passage": "Sáng chủ nhật, Lan cùng bố ra công viên. Hai bố con thả diều. Con diều hình cánh bướm bay cao, bay xa. Lan reo lên: “Diều của con chạm tới mây rồi!”",
+      "choices": [
+        {
+          "id": "w0",
+          "text": "con cá",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "w1",
+          "text": "ngôi sao",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "a",
+          "text": "cánh bướm"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.061",
+    "skillId": "vi.reading",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Hai bố con ra công viên khi nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại truyện thật chậm nhé.",
+      "Tìm câu trong truyện có nói tới điều này.",
+      "Câu đầu tiên có nói: “Sáng chủ nhật…”"
+    ],
+    "payload": {
+      "passage": "Sáng chủ nhật, Lan cùng bố ra công viên. Hai bố con thả diều. Con diều hình cánh bướm bay cao, bay xa. Lan reo lên: “Diều của con chạm tới mây rồi!”",
+      "choices": [
+        {
+          "id": "w1",
+          "text": "tối chủ nhật",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "a",
+          "text": "sáng chủ nhật"
+        },
+        {
+          "id": "w0",
+          "text": "chiều thứ bảy",
+          "errorTag": "viet.reading-detail"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.062",
+    "skillId": "vi.reading",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Hoa bưởi có màu gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại truyện thật chậm nhé.",
+      "Tìm câu trong truyện có nói tới điều này.",
+      "“Mùa xuân, cây nở hoa trắng, thơm ngát.”"
+    ],
+    "payload": {
+      "passage": "Bà trồng một cây bưởi trước sân. Mùa xuân, cây nở hoa trắng, thơm ngát. Ong bướm bay đến quanh cây. Mùa thu, cây trĩu quả. Bà hái bưởi chia cho cả xóm.",
+      "choices": [
+        {
+          "id": "a",
+          "text": "trắng"
+        },
+        {
+          "id": "w0",
+          "text": "vàng",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "w1",
+          "text": "hồng",
+          "errorTag": "viet.reading-detail"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.063",
+    "skillId": "vi.reading",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Mùa nào cây bưởi trĩu quả?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại truyện thật chậm nhé.",
+      "Tìm câu trong truyện có nói tới điều này.",
+      "“Mùa thu, cây trĩu quả.”"
+    ],
+    "payload": {
+      "passage": "Bà trồng một cây bưởi trước sân. Mùa xuân, cây nở hoa trắng, thơm ngát. Ong bướm bay đến quanh cây. Mùa thu, cây trĩu quả. Bà hái bưởi chia cho cả xóm.",
+      "choices": [
+        {
+          "id": "w0",
+          "text": "mùa xuân",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "w1",
+          "text": "mùa hè",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "a",
+          "text": "mùa thu"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.064",
+    "skillId": "vi.reading",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Bà làm gì với những quả bưởi?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại truyện thật chậm nhé.",
+      "Tìm câu trong truyện có nói tới điều này.",
+      "Câu cuối: “Bà hái bưởi chia cho cả xóm.”"
+    ],
+    "payload": {
+      "passage": "Bà trồng một cây bưởi trước sân. Mùa xuân, cây nở hoa trắng, thơm ngát. Ong bướm bay đến quanh cây. Mùa thu, cây trĩu quả. Bà hái bưởi chia cho cả xóm.",
+      "choices": [
+        {
+          "id": "w1",
+          "text": "cất đi ăn một mình",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "a",
+          "text": "chia cho cả xóm"
+        },
+        {
+          "id": "w0",
+          "text": "đem ra chợ bán",
+          "errorTag": "viet.reading-detail"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.065",
+    "skillId": "vi.reading",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: “Cây trĩu quả” nghĩa là gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại truyện thật chậm nhé.",
+      "Nghĩ xem nhân vật đã làm gì và vì sao.",
+      "Quả nhiều tới mức cành cây cong xuống."
+    ],
+    "payload": {
+      "passage": "Bà trồng một cây bưởi trước sân. Mùa xuân, cây nở hoa trắng, thơm ngát. Ong bướm bay đến quanh cây. Mùa thu, cây trĩu quả. Bà hái bưởi chia cho cả xóm.",
+      "choices": [
+        {
+          "id": "a",
+          "text": "cây có rất nhiều quả"
+        },
+        {
+          "id": "w0",
+          "text": "cây chưa có quả",
+          "errorTag": "viet.reading-meaning"
+        },
+        {
+          "id": "w1",
+          "text": "cây bị gãy cành",
+          "errorTag": "viet.reading-meaning"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.066",
+    "skillId": "vi.reading",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Vì sao Thỏ trắng đứng run rẩy dưới gốc cây?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại truyện thật chậm nhé.",
+      "Nghĩ xem nhân vật đã làm gì và vì sao.",
+      "“Trời mưa to. Thỏ trắng không về kịp nhà…”"
+    ],
+    "payload": {
+      "passage": "Trời mưa to. Thỏ trắng không về kịp nhà nên đứng run rẩy dưới gốc cây. Sóc nâu thấy vậy liền gọi: “Thỏ ơi, vào hang của tớ trú mưa đi!” Hai bạn ngồi bên nhau ăn hạt dẻ, chờ mưa tạnh.",
+      "choices": [
+        {
+          "id": "w0",
+          "text": "vì Thỏ bị lạc đường",
+          "errorTag": "viet.reading-meaning"
+        },
+        {
+          "id": "w1",
+          "text": "vì Thỏ đang chơi trốn tìm",
+          "errorTag": "viet.reading-meaning"
+        },
+        {
+          "id": "a",
+          "text": "vì trời mưa to, không về kịp nhà"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.067",
+    "skillId": "vi.reading",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Ai mời Thỏ trắng vào hang trú mưa?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại truyện thật chậm nhé.",
+      "Tìm câu trong truyện có nói tới điều này.",
+      "“Sóc nâu thấy vậy liền gọi…”"
+    ],
+    "payload": {
+      "passage": "Trời mưa to. Thỏ trắng không về kịp nhà nên đứng run rẩy dưới gốc cây. Sóc nâu thấy vậy liền gọi: “Thỏ ơi, vào hang của tớ trú mưa đi!” Hai bạn ngồi bên nhau ăn hạt dẻ, chờ mưa tạnh.",
+      "choices": [
+        {
+          "id": "w1",
+          "text": "Chim sẻ",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "a",
+          "text": "Sóc nâu"
+        },
+        {
+          "id": "w0",
+          "text": "Gấu con",
+          "errorTag": "viet.reading-detail"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.068",
+    "skillId": "vi.reading",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Em thấy Sóc nâu là bạn thế nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại truyện thật chậm nhé.",
+      "Nghĩ xem nhân vật đã làm gì và vì sao.",
+      "Sóc nâu mời bạn vào hang và chia hạt dẻ."
+    ],
+    "payload": {
+      "passage": "Trời mưa to. Thỏ trắng không về kịp nhà nên đứng run rẩy dưới gốc cây. Sóc nâu thấy vậy liền gọi: “Thỏ ơi, vào hang của tớ trú mưa đi!” Hai bạn ngồi bên nhau ăn hạt dẻ, chờ mưa tạnh.",
+      "choices": [
+        {
+          "id": "a",
+          "text": "tốt bụng, biết giúp bạn"
+        },
+        {
+          "id": "w0",
+          "text": "lười biếng",
+          "errorTag": "viet.reading-meaning"
+        },
+        {
+          "id": "w1",
+          "text": "hay giận dỗi",
+          "errorTag": "viet.reading-meaning"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.069",
+    "skillId": "vi.reading",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Cô giáo khen Minh điều gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại truyện thật chậm nhé.",
+      "Tìm câu trong truyện có nói tới điều này.",
+      "Câu cuối: “Cô giáo khen Minh luôn đi học đúng giờ.”"
+    ],
+    "payload": {
+      "passage": "Mỗi sáng, Minh tự gấp chăn rồi đánh răng, rửa mặt. Ăn sáng xong, Minh đeo cặp đến trường. Cô giáo khen Minh luôn đi học đúng giờ.",
+      "choices": [
+        {
+          "id": "w0",
+          "text": "viết chữ đẹp",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "w1",
+          "text": "hát hay",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "a",
+          "text": "luôn đi học đúng giờ"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.070",
+    "skillId": "vi.reading",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Bộ lông của gà trống màu gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại truyện thật chậm nhé.",
+      "Tìm câu trong truyện có nói tới điều này.",
+      "“Chú có bộ lông đỏ rực…”"
+    ],
+    "payload": {
+      "passage": "Vườn nhà Hoa có một chú gà trống. Chú có bộ lông đỏ rực và cái mào đỏ chót. Sáng nào, gà trống cũng gáy “ò ó o” gọi cả nhà thức dậy.",
+      "choices": [
+        {
+          "id": "w1",
+          "text": "đen nhánh",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "a",
+          "text": "đỏ rực"
+        },
+        {
+          "id": "w0",
+          "text": "trắng muốt",
+          "errorTag": "viet.reading-detail"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.071",
+    "skillId": "vi.reading",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Gà trống gáy để làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại truyện thật chậm nhé.",
+      "Nghĩ xem nhân vật đã làm gì và vì sao.",
+      "“…gáy “ò ó o” gọi cả nhà thức dậy.”"
+    ],
+    "payload": {
+      "passage": "Vườn nhà Hoa có một chú gà trống. Chú có bộ lông đỏ rực và cái mào đỏ chót. Sáng nào, gà trống cũng gáy “ò ó o” gọi cả nhà thức dậy.",
+      "choices": [
+        {
+          "id": "a",
+          "text": "gọi cả nhà thức dậy"
+        },
+        {
+          "id": "w0",
+          "text": "gọi mưa về",
+          "errorTag": "viet.reading-meaning"
+        },
+        {
+          "id": "w1",
+          "text": "đuổi mèo đi",
+          "errorTag": "viet.reading-meaning"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.072",
+    "skillId": "vi.reading",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Buổi sáng, mặt trời trên biển màu gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại truyện thật chậm nhé.",
+      "Tìm câu trong truyện có nói tới điều này.",
+      "“Mặt trời đỏ ối nhô lên phía chân trời.”"
+    ],
+    "payload": {
+      "passage": "Biển buổi sáng thật đẹp. Mặt trời đỏ ối nhô lên phía chân trời. Sóng vỗ rì rào. Những chiếc thuyền đánh cá nối nhau trở về, chở đầy tôm cá.",
+      "choices": [
+        {
+          "id": "w0",
+          "text": "vàng nhạt",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "w1",
+          "text": "trắng bạc",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "a",
+          "text": "đỏ ối"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.073",
+    "skillId": "vi.reading",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Những chiếc thuyền chở gì trở về?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại truyện thật chậm nhé.",
+      "Tìm câu trong truyện có nói tới điều này.",
+      "Câu cuối: “…chở đầy tôm cá.”"
+    ],
+    "payload": {
+      "passage": "Biển buổi sáng thật đẹp. Mặt trời đỏ ối nhô lên phía chân trời. Sóng vỗ rì rào. Những chiếc thuyền đánh cá nối nhau trở về, chở đầy tôm cá.",
+      "choices": [
+        {
+          "id": "w1",
+          "text": "rau xanh",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "a",
+          "text": "tôm cá"
+        },
+        {
+          "id": "w0",
+          "text": "cát trắng",
+          "errorTag": "viet.reading-detail"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.074",
+    "skillId": "vi.reading",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Từ nào tả tiếng sóng biển?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại truyện thật chậm nhé.",
+      "Nghĩ xem nhân vật đã làm gì và vì sao.",
+      "“Sóng vỗ rì rào.”"
+    ],
+    "payload": {
+      "passage": "Biển buổi sáng thật đẹp. Mặt trời đỏ ối nhô lên phía chân trời. Sóng vỗ rì rào. Những chiếc thuyền đánh cá nối nhau trở về, chở đầy tôm cá.",
+      "choices": [
+        {
+          "id": "a",
+          "text": "rì rào"
+        },
+        {
+          "id": "w0",
+          "text": "líu lo",
+          "errorTag": "viet.reading-meaning"
+        },
+        {
+          "id": "w1",
+          "text": "meo meo",
+          "errorTag": "viet.reading-meaning"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.075",
+    "skillId": "vi.reading",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "order-sequence",
+    "prompt": "Buổi sáng, bạn Minh làm việc gì trước, việc gì sau? Sắp xếp nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Buổi sáng, việc đầu tiên khi vừa ngủ dậy là gì?",
+      "Gấp chăn → đánh răng → ăn sáng → …",
+      "gấp chăn · đánh răng · ăn sáng · đến trường"
+    ],
+    "payload": {
+      "tokens": [
+        "gấp chăn",
+        "đánh răng",
+        "ăn sáng",
+        "đến trường"
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "vi.tan.076",
+    "skillId": "vi.reading",
+    "tier": "tan",
+    "difficulty": 5,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp các câu thành đoạn truyện đúng:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu chuyện bắt đầu khi trời mưa.",
+      "Có mưa → Thỏ đứng run → Sóc gọi → hai bạn ăn hạt dẻ.",
+      "Trời mưa to · Thỏ đứng run dưới gốc cây · Sóc nâu mời Thỏ vào hang · Hai bạn ăn hạt dẻ chờ mưa tạnh"
+    ],
+    "payload": {
+      "tokens": [
+        "Trời mưa to.",
+        "Thỏ đứng run dưới gốc cây.",
+        "Sóc nâu mời Thỏ vào hang.",
+        "Hai bạn ăn hạt dẻ chờ mưa tạnh."
+      ],
+      "lang": "vi-VN"
+    }
   }
 ]

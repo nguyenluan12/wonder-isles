@@ -223,7 +223,11 @@
     "viet_s-x": "Nhầm s và x",
     "viet_word-type": "Nhầm loại từ (sự vật, hoạt động, đặc điểm)",
     "viet_antonym": "Chưa chọn đúng từ trái nghĩa",
-    "viet_punctuation": "Dùng chưa đúng dấu câu"
+    "viet_punctuation": "Dùng chưa đúng dấu câu",
+    "viet_rhyme": "Nhầm vần của tiếng",
+    "viet_final": "Nhầm âm cuối (n/ng, t/c)",
+    "viet_reading-detail": "Chưa tìm đúng chi tiết trong bài đọc",
+    "viet_reading-meaning": "Chưa hiểu ý nghĩa của truyện hoặc của từ"
   },
   "minigame": {
     "listenAgain": "Nghe lại",
@@ -245,7 +249,8 @@
     "resultThrough": "Ánh sáng đi qua {{name}}!",
     "resultBlocked": "{{name}} chắn ánh sáng, tạo ra cái bóng.",
     "dotsReveal": "{{name}}!",
-    "soundPick": "Là cái này!"
+    "soundPick": "Là cái này!",
+    "readPassage": "Đọc cho em nghe"
   },
   "placement": {
     "title": "Kiểm tra hành trang!",
@@ -616,7 +621,11 @@
     "viet_s-x": "Học theo nghĩa: “sân” là chỗ chơi, “xoài” là quả. Làm 6 thẻ từ có s và x, mỗi tối con đọc và đặt câu với 2 thẻ.",
     "viet_word-type": "Chơi “Ai — làm gì — thế nào”: mẹ nói một từ, con giơ 1 ngón nếu là sự vật, 2 ngón nếu là hoạt động, 3 ngón nếu là đặc điểm.",
     "viet_antonym": "Chơi “Nói ngược”: mẹ nói “cao”, con nói “thấp” và làm động tác. Đổi vai cho con ra đề.",
-    "viet_punctuation": "Đọc truyện cùng con, dừng ở cuối câu và hỏi: câu này kể, hỏi hay reo lên? Rồi chỉ vào dấu . ? ! tương ứng."
+    "viet_punctuation": "Đọc truyện cùng con, dừng ở cuối câu và hỏi: câu này kể, hỏi hay reo lên? Rồi chỉ vào dấu . ? ! tương ứng.",
+    "viet_rhyme": "Chơi “Tìm bạn cùng vần”: mẹ nói “mèo”, con tìm tiếng cùng vần (kẹo, trèo, bèo). Đọc đồng dao cùng con và vỗ tay ở những tiếng cùng vần.",
+    "viet_final": "Viết 4 cặp từ lên giấy: bàn/bàng, lươn/lương, bát/bác, hạt/hạc. Con đọc từng từ và nói nghĩa — hiểu nghĩa sẽ nhớ cách viết.",
+    "viet_reading-detail": "Khi đọc truyện cùng con, dừng sau mỗi đoạn và hỏi: Ai? Ở đâu? Khi nào? Con lấy ngón tay chỉ vào câu có câu trả lời.",
+    "viet_reading-meaning": "Đọc xong truyện, hỏi con: Vì sao nhân vật làm vậy? Con thấy bạn ấy thế nào? Gặp từ lạ, hai mẹ con đoán nghĩa dựa vào câu xung quanh."
   },
   "assign": {
     "title": "Giao bài",

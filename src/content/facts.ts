@@ -73,6 +73,20 @@ export const FUN_FACTS: Record<string, readonly string[]> = {
     "Câu hỏi kết thúc bằng dấu chấm hỏi (?), câu bày tỏ cảm xúc thường kết thúc bằng dấu chấm than (!).",
     "Tiếng Việt có rất nhiều từ láy nghe vui tai: líu lo, róc rách, lấp lánh, rì rào.",
   ],
+  "vuon-van": [
+    "Mỗi tiếng tiếng Việt có vần: “mèo” gồm âm đầu m và vần eo.",
+    "Thơ và đồng dao nghe vui tai vì có những tiếng cùng vần: “Con mèo, con mèo / Leo cây cau”.",
+    "Có tiếng chỉ có vần, không có âm đầu — như “ăn”, “ông”, “ếch”.",
+    "Âm cuối n và ng dễ nhầm: “con lươn” bơi dưới bùn, còn “lương” là tiền công.",
+    "Tiếng Việt có khoảng 150 vần khác nhau, từ dễ như “a” tới khó như “uyên”, “ươu”.",
+  ],
+  "thu-vien-truyen": [
+    "Đọc to mỗi ngày 10 phút giúp em đọc nhanh hơn và hiểu bài tốt hơn.",
+    "Truyện cổ tích Việt Nam như Tấm Cám, Thánh Gióng đã được ông bà kể cho con cháu qua hàng trăm năm.",
+    "Câu trả lời cho câu hỏi đọc hiểu thường nằm ngay trong bài — em chỉ cần tìm đúng câu.",
+    "Đọc xong một truyện, thử kể lại bằng lời của em: đó là cách nhớ truyện lâu nhất.",
+    "Thư viện là nơi ai cũng được đọc sách miễn phí — hỏi bố mẹ đưa em tới thư viện gần nhà nhé!",
+  ],
   "doi-am-thanh": [
     "Dơi kêu những tiếng rất cao mà tai người không nghe được, rồi nghe tiếng vang để “nhìn” đường trong đêm.",
     "Âm thanh đi trong nước nhanh gấp khoảng 4 lần trong không khí — cá voi gọi nhau được từ rất xa.",

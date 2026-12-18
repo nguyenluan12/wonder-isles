@@ -1414,3 +1414,17 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .g-tassel { transform-origin: 90px 17px; animation: tassel-swing 2.4s ease-in-out infinite; }
 @keyframes tassel-swing { 50% { transform: rotate(8deg); } }
 @media (prefers-reduced-motion: reduce) { .g-tassel { animation: none; } }
+
+/* Đoạn văn đọc hiểu (multiple-choice có passage) */
+.mc-passage {
+  margin: 0 auto 0.6rem;
+  max-width: 34rem;
+  padding: 0.9rem 1.1rem 0.7rem;
+  background: #fffbeb;
+  border: 2px solid #fcd34d;
+  border-radius: 1.1rem;
+  box-shadow: 0 4px 0 #fde68a;
+  text-align: left;
+}
+.mc-passage p { margin: 0 0 0.5rem; font-size: 1.15rem; line-height: 1.6; color: #422006; }
+.passage-listen { font-size: 0.95rem; padding: 0.35rem 0.9rem; min-height: 0; box-shadow: 0 3px 0 #075985; }

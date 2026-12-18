@@ -50,6 +50,9 @@ export const GUARDIANS: Record<string, Def> = {
   // Cú đọc sách (mắt vàng, mào lông) và Cáo đỏ (mõm dài, ria) của Đảo Chữ Việt.
   "lang-chu-cai": { p: pal("#a16207", "#facc15", "#713f12", "#3b2405", "#fef3c7", "#f97316", "#9a3412", "#f59e0b"), ears: "tuft", snout: "beak", glasses: true },
   "pho-tu-ngu": { p: pal("#ea580c", "#fdba74", "#9a3412", "#431407", "#fff7ed", "#e11d48", "#881337", "#166534"), ears: "point", snout: "muzzle", whiskers: true, cap: true },
+  // Ong Vần Vè (vàng, đốm nâu, râu) và Gấu Thủ Thư đeo kính.
+  "vuon-van": { p: pal("#eab308", "#fde047", "#a16207", "#3f2a04", "#fef9c3", "#78350f", "#451a03", "#f97316"), horn: "antenna", snout: "muzzle", spots: true },
+  "thu-vien-truyen": { p: pal("#92400e", "#d6a06b", "#78350f", "#2b1405", "#fde7c8", "#f472b6", "#9d174d", "#16a34a"), ears: "round", snout: "muzzle", glasses: true },
   "nha-cua-em": { p: pal("#fb923c", "#fed7aa", "#c2410c", "#431407", "#fff7ed", "#f9a8d4", "#be185d", "#16a34a"), ears: "point", snout: "muzzle", whiskers: true },
 };
 

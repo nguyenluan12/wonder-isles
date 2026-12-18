@@ -64,6 +64,18 @@ describe("multiple-choice", () => {
     renderPlugin(makeItem("multiple-choice", mcPayload), 3);
     expect(screen.getByRole("button", { name: /2/ })).toHaveAttribute("data-hint", "true");
   });
+
+  it("shows a short reading passage above the question, with a button to hear it", () => {
+    const passage = "Bé Na có một chú mèo. Chú mèo tên là Mướp.";
+    renderPlugin(makeItem("multiple-choice", { ...mcPayload, visuals: undefined, passage }));
+    expect(screen.getByTestId("mc-passage")).toHaveTextContent(passage);
+  });
+
+  it("accepts a passage only up to a few short sentences", () => {
+    const { payloadSchema } = getPlugin("multiple-choice");
+    expect(payloadSchema.safeParse({ ...mcPayload, passage: "Ngắn." }).success).toBe(true);
+    expect(payloadSchema.safeParse({ ...mcPayload, passage: "a".repeat(501) }).success).toBe(false);
+  });
 });
 
 describe("number-input", () => {

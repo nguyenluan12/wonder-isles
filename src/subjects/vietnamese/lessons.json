@@ -449,5 +449,203 @@
         }
       }
     ]
+  },
+  {
+    "id": "lesson.vuon-van.choi",
+    "regionId": "vuon-van",
+    "tier": "choi",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Chào mừng đến Vườn Vần! Mỗi tiếng có âm đầu và vần."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "cat",
+            "count": 1
+          }
+        ],
+        "caption": "mèo = m + eo"
+      },
+      {
+        "type": "say",
+        "text": "Bỏ âm đầu m đi, phần còn lại là vần eo."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "orange",
+            "count": 1
+          }
+        ],
+        "caption": "cam = c + am"
+      },
+      {
+        "type": "say",
+        "text": "Hai tiếng cùng vần nghe vui tai như thơ: mèo — kẹo, voi — còi. Em thử tìm vần nhé!"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.vuon-van.choi.1",
+          "skillId": "vi.rhymes",
+          "tier": "choi",
+          "difficulty": 2,
+          "minigame": "multiple-choice",
+          "prompt": "Tiếng “cam” có vần gì?",
+          "hints": [
+            "Đọc chậm rồi bỏ âm đầu đi.",
+            "Vần là phần đứng sau âm đầu: “mèo” = m + eo.",
+            "“cam” có vần am."
+          ],
+          "payload": {
+            "visuals": [
+              {
+                "asset": "orange",
+                "count": 1
+              }
+            ],
+            "choices": [
+              {
+                "id": "a",
+                "text": "am"
+              },
+              {
+                "id": "w0",
+                "text": "an",
+                "errorTag": "viet.rhyme"
+              },
+              {
+                "id": "w1",
+                "text": "ang",
+                "errorTag": "viet.rhyme"
+              }
+            ],
+            "answerId": "a"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "lesson.vuon-van.tan",
+    "regionId": "vuon-van",
+    "tier": "tan",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Ở Vườn Vần có những cặp âm cuối rất hay nhầm: n với ng, t với c."
+      },
+      {
+        "type": "say",
+        "text": "Bàn có âm cuối n. Làng có âm cuối ng."
+      },
+      {
+        "type": "say",
+        "text": "Hạt có âm cuối t. Học có âm cuối c."
+      },
+      {
+        "type": "say",
+        "text": "Khi phân vân, hãy nghĩ tới nghĩa của từ: cái bát để ăn cơm, còn bác là anh của bố. Em thử nhé!"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.vuon-van.tan.1",
+          "skillId": "vi.rhymes",
+          "tier": "tan",
+          "difficulty": 3,
+          "minigame": "multiple-choice",
+          "prompt": "Chọn từ viết đúng chính tả:",
+          "hints": [
+            "Đọc thật chậm, chú ý âm cuối.",
+            "Âm cuối n/ng và t/c dễ nhầm — nhớ theo nghĩa của từ.",
+            "Viết đúng là “cái bát”."
+          ],
+          "payload": {
+            "choices": [
+              {
+                "id": "a",
+                "text": "cái bát"
+              },
+              {
+                "id": "w0",
+                "text": "cái bác",
+                "errorTag": "viet.final"
+              }
+            ],
+            "answerId": "a"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "lesson.thu-vien-truyen.tan",
+    "regionId": "thu-vien-truyen",
+    "tier": "tan",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Chào mừng đến Thư Viện Truyện! Ở đây em đọc những câu chuyện ngắn."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "book",
+            "count": 1
+          }
+        ],
+        "caption": "Đọc chậm, đọc hết cả đoạn"
+      },
+      {
+        "type": "say",
+        "text": "Đọc xong, em tìm câu trong truyện có câu trả lời. Câu trả lời thường nằm ngay trong bài."
+      },
+      {
+        "type": "say",
+        "text": "Nếu muốn, em bấm nút loa để nghe đọc truyện. Mình thử đọc một truyện nhé!"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.thu-vien-truyen.tan.1",
+          "skillId": "vi.reading",
+          "tier": "tan",
+          "difficulty": 2,
+          "minigame": "multiple-choice",
+          "prompt": "Đọc truyện rồi trả lời: Lan ra công viên cùng ai?",
+          "hints": [
+            "Đọc lại truyện thật chậm nhé.",
+            "Tìm câu trong truyện có nói tới điều này.",
+            "Câu đầu: “Lan cùng bố ra công viên.”"
+          ],
+          "payload": {
+            "passage": "Sáng chủ nhật, Lan cùng bố ra công viên. Hai bố con thả diều. Con diều hình cánh bướm bay cao, bay xa. Lan reo lên: “Diều của con chạm tới mây rồi!”",
+            "choices": [
+              {
+                "id": "a",
+                "text": "bố"
+              },
+              {
+                "id": "w0",
+                "text": "mẹ",
+                "errorTag": "viet.reading-detail"
+              },
+              {
+                "id": "w1",
+                "text": "bà",
+                "errorTag": "viet.reading-detail"
+              }
+            ],
+            "answerId": "a"
+          }
+        }
+      }
+    ]
   }
 ]
