@@ -811,6 +811,23 @@
     "inviteCopied": "Đã chép! Dán vào Zalo hoặc tin nhắn gửi phụ huynh.",
     "inviteManual": "Lời mời — chép và gửi cho phụ huynh",
     "invite": "Kính gửi phụ huynh {{name}}: mời bé vào lớp học trên Quần Đảo Tri Thức để thầy cô theo dõi việc học và giao bài.\n1. Mở {{url}} trên máy của bé.\n2. Chọn Góc phụ huynh → chọn bé → Bài tập.\n3. Nhập mã lớp {{code}} → bấm Vào lớp.\nKhông cần tạo tài khoản. Thầy cô chỉ thấy kết quả học tập (sao, kỹ năng, lỗi hay gặp, thời gian học).",
-    "readOnly": "Bé ở lớp trên mạng: đây là kết quả máy của bé gửi lên lần gần nhất (chỉ xem)."
+    "readOnly": "Bé ở lớp trên mạng: đây là kết quả máy của bé gửi lên lần gần nhất (chỉ xem).",
+    "visits": "Cho cả lớp tham quan nhà nhau (chỉ xem; chỉ nhà được phụ huynh đồng ý; dùng biệt danh, không tên thật)",
+    "shareHome": "Cho bạn cùng lớp tham quan nhà của bé",
+    "shareHomeHelp": "Các bạn chỉ thấy đồ trong nhà và biệt danh “{{nickname}}” — không thấy tên thật, tuổi hay kết quả học. Không nhắn tin được.",
+    "visitsOff": "Thầy cô chưa bật tham quan nhà cho lớp này."
+  },
+  "classHomes": {
+    "title": "Nhà các bạn cùng lớp",
+    "tip": "Chạm vào một ngôi nhà để ghé thăm. Xem nhà bạn để lấy ý tưởng trang trí nhé!",
+    "loading": "Đang gõ cửa nhà các bạn…",
+    "offline": "Chưa ghé được nhà các bạn lúc này.",
+    "retry": "Thử lại",
+    "empty": "Chưa có bạn nào mở cửa nhà. Khi bạn mời, nhà bạn sẽ hiện ở đây.",
+    "visit": "Ghé thăm nhà {{nickname}}",
+    "houseOf": "Nhà của {{nickname}}",
+    "rooms": "Các phòng",
+    "emptyHouse": "Bạn ấy chưa bày đồ nào. Lần sau ghé lại nhé!",
+    "back": "Về các nhà"
   }
 }

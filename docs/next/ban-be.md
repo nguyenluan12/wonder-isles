@@ -1,5 +1,7 @@
 # Giai đoạn 4: Tham quan nhà bạn bè (thiết kế, chưa làm phía máy chủ)
 
+> **2026-12-18:** đã làm bản trong lớp học — "Nhà các bạn cùng lớp" (xem `docs/next/supabase-sync.md` mục "Lớp học trên mạng"). Tài liệu dưới đây là bậc kết bạn ngoài lớp (mã mời giữa hai phụ huynh), vẫn chưa làm.
+
 Spec gốc: `docs/superpowers/specs/2026-12-18-ngoi-nha-tren-dao.md` mục 7 (bậc A + B). Phía máy khách đã có:
 
 - **`core/snapshot.ts`:**

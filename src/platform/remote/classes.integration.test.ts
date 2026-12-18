@@ -72,6 +72,7 @@ describe.skipIf(process.env.QDTT_IT !== "1" || !(url && key && email && password
       className: "Lớp thử tự động",
       assignment: { regionId: "rung-cong-tru", note: "Thử" },
       sets: [{ id: "it-1", prompt: "Một tuần có mấy ngày?", answers: ["7"], kind: "number", setId: "it", setName: "Thử" }],
+      visits: false,
     });
     expect(await anon.report(link, report)).toMatchObject({ className: "Lớp thử tự động" });
     expect(await anon.report({ ...link, secret: "sai".repeat(8) }, report)).toBeNull();
@@ -82,6 +83,17 @@ describe.skipIf(process.env.QDTT_IT !== "1" || !(url && key && email && password
     const members = await teacher.listMembers(cls.id);
     expect(members.map((m) => m.name)).toEqual(["Bé thử"]);
     expect(members[0]!.report?.progress.nodes["rung-cong-tru.lesson"]?.completed).toBe(true);
+
+    // Tham quan nhà: bạn thứ hai chia sẻ nhà; khi cô bật, bạn thứ nhất thấy (khóa băm, không lộ mã thành viên).
+    const link2 = newMemberLink();
+    await anon.join(cls.code, link2, "Bé thử 2");
+    const home = { v: 1, nickname: "Cú Mèo Xanh Vui Vẻ", species: "cu-meo", stage: 1, level: 1, vehicle: null, rooms: {} } as const;
+    await anon.report(link2, report, home);
+    expect(await anon.classHomes(link)).toEqual([]);
+    await teacher.setVisits(cls.id, true);
+    const homes = await anon.classHomes(link);
+    expect(homes.map((h) => h.home)).toEqual([home]);
+    expect(homes[0]!.key).not.toContain(link2.memberId);
 
     await teacher.removeMember(members[0]!.id);
     expect(await anon.report(link, report)).toBeNull();

@@ -77,6 +77,10 @@ export type ClassLink = {
   assignment?: { regionId: string | null; note?: string } | null;
   /** Bộ đề thầy cô chia sẻ cho lớp — chỉ hiện trong "Đảo Của Em" của bé này. */
   sets?: CustomQuestion[];
+  /** Thầy cô cho cả lớp tham quan nhà nhau. */
+  visits?: boolean;
+  /** Phụ huynh đồng ý cho bạn cùng lớp xem nhà của bé (bản chụp có biệt danh, không tên thật). */
+  shareHome?: boolean;
 };
 
 export const DEFAULT_SETTINGS: ProfileSettings = { dailyLimitMinutes: null };

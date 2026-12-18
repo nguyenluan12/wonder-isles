@@ -194,3 +194,37 @@ describe("OnlineClasses: inviting parents", () => {
     expect(await screen.findByLabelText(/Lời mời — chép/)).toHaveValue(sent);
   });
 });
+
+describe("class home visits (teacher switch, parent consent)", () => {
+  it("the teacher turns visits on; the parent then sees the consent box with the child's nickname", async () => {
+    const { nicknameFor } = await import("../../../core/snapshot");
+    const server = new MemoryClassServer();
+    const cls = await server.api("teacher").createClass("Lớp 1A");
+    render(
+      <GameProvider store={teacherStore(server)}>
+        <OnlineClasses />
+      </GameProvider>,
+    );
+    fireEvent.click(await screen.findByRole("checkbox", { name: /Cho cả lớp tham quan nhà nhau/ }));
+    await waitFor(async () => expect((await server.api("teacher").listClasses())[0]!.visits).toBe(true));
+
+    const family = createGameStore(new MemoryRepo(), { persistent: true });
+    family.getState().attachClasses(server.api(null));
+    await family.getState().loadProfiles();
+    const an = await family.getState().createProfile({ name: "An", age: 6, species: "tho-ngoc" });
+    await family.getState().joinClass(an.id, cls.code);
+    const box = () => (
+      <GameProvider store={family}>
+        <ClassJoinBox profileId={an.id} settings={family.getState().settings} onChange={() => {}} />
+      </GameProvider>
+    );
+    const { rerender } = render(box());
+    const consent = screen.getByRole("checkbox", { name: "Cho bạn cùng lớp tham quan nhà của bé" });
+    expect(consent).not.toBeChecked();
+    expect(screen.getByText(new RegExp(nicknameFor(an.id, "tho-ngoc")))).toBeInTheDocument();
+    fireEvent.click(consent);
+    await waitFor(() => expect(family.getState().settings.classLink?.shareHome).toBe(true));
+    rerender(box());
+    expect(screen.getByRole("checkbox", { name: "Cho bạn cùng lớp tham quan nhà của bé" })).toBeChecked();
+  });
+});

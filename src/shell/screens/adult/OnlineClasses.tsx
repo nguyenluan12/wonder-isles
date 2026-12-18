@@ -104,6 +104,12 @@ export function OnlineClasses({ onOpen }: { onOpen?(report: ProfileReport): void
               members={members}
               onReload={() => void loadMembers()}
               onOpen={onOpen}
+              onVisits={(on) =>
+                void guard(async () => {
+                  await api.setVisits(cls.id, on);
+                  setClasses((l) => l?.map((c) => (c.id === cls.id ? { ...c, visits: on } : c)) ?? null);
+                })
+              }
               onShare={(sets) =>
                 guard(async () => {
                   await api.setSets(cls.id, sets);
@@ -151,6 +157,7 @@ function OneClass({
   onReload,
   onOpen,
   onAssign,
+  onVisits,
   onShare,
   onRemove,
   onDelete,
@@ -161,6 +168,7 @@ function OneClass({
   onOpen?(report: ProfileReport): void;
   onAssign(a: { regionId: string | null; note?: string } | null): Promise<boolean | undefined>;
   onShare(sets: CustomQuestion[]): Promise<boolean | undefined>;
+  onVisits(on: boolean): void;
   onRemove(m: ClassMember): void;
   onDelete(): void;
 }) {
@@ -232,6 +240,9 @@ function OneClass({
           </span>
         )}
       </form>
+      <label className="check-row online-visits">
+        <input type="checkbox" checked={cls.visits} onChange={(e) => onVisits(e.target.checked)} /> {t("online.visits")}
+      </label>
       <div className="class-actions">
         <button type="button" className="btn" onClick={onReload}>
           {t("online.refresh")}

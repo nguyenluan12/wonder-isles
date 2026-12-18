@@ -53,7 +53,7 @@ describe("MemoryClassServer (same rules as the SQL functions)", () => {
 
     const link = newMemberLink();
     expect(await family.join("nope00", link, "An")).toBeNull();
-    expect(await family.join(cls.code.toLowerCase(), link, "An")).toEqual({ className: "Lớp 1A", assignment: { regionId: "rung-cong-tru", note: "Tuần này" }, sets: [] });
+    expect(await family.join(cls.code.toLowerCase(), link, "An")).toEqual({ className: "Lớp 1A", assignment: { regionId: "rung-cong-tru", note: "Tuần này" }, sets: [], visits: false });
     expect(await family.report(link, memberReport(report()))).toMatchObject({ className: "Lớp 1A" });
     expect(await family.report({ ...link, secret: "x".repeat(20) }, memberReport(report()))).toBeNull();
 
@@ -234,5 +234,53 @@ describe("store: the teacher takes an assignment back", () => {
     await store.getState().joinClass(an.id, cls.code);
     await store.getState().reportClass(an.id);
     expect(store.getState().settings.classLink?.className).toBe("Lớp 1A");
+  });
+});
+
+describe("store: visiting classmates' houses", () => {
+  it("shares a nickname-only snapshot when the parent agrees, and shows classmates' houses once the teacher allows visits", async () => {
+    const { createGameStore } = await import("./gameStore");
+    const { MemoryRepo } = await import("../platform/storage/memoryRepo");
+    const server = new MemoryClassServer();
+    const teacher = server.api("t1");
+    const cls = await teacher.createClass("Lớp 1A");
+
+    const make = async (name: string) => {
+      const store = createGameStore(new MemoryRepo(), { persistent: true });
+      store.getState().attachClasses(server.api(null));
+      await store.getState().loadProfiles();
+      const p = await store.getState().createProfile({ name, age: 6, species: "cu-meo" });
+      await store.getState().joinClass(p.id, cls.code);
+      return { store, id: p.id };
+    };
+    const an = await make("An");
+    const binh = await make("Bình");
+
+    await binh.store.getState().setShareHome(binh.id, true);
+    expect(await an.store.getState().loadClassHomes(an.id)).toEqual([]);
+
+    await teacher.setVisits(cls.id, true);
+    await an.store.getState().reportClass(an.id);
+    expect(an.store.getState().settings.classLink?.visits).toBe(true);
+    const homes = await an.store.getState().loadClassHomes(an.id);
+    expect(homes).toHaveLength(1);
+    expect(homes![0]!.home.nickname).toMatch(/^Cú Mèo /);
+    expect(JSON.stringify(homes)).not.toContain("Bình");
+
+    await binh.store.getState().setShareHome(binh.id, false);
+    expect(await an.store.getState().loadClassHomes(an.id)).toEqual([]);
+  });
+
+  it("returns null (not an error) when the houses cannot be loaded", async () => {
+    const { createGameStore } = await import("./gameStore");
+    const { MemoryRepo } = await import("../platform/storage/memoryRepo");
+    const server = new MemoryClassServer();
+    const cls = await server.api("t1").createClass("Lớp 1A");
+    const store = createGameStore(new MemoryRepo(), { persistent: true });
+    store.getState().attachClasses({ ...server.api(null), classHomes: async () => Promise.reject(new Error("offline")) });
+    await store.getState().loadProfiles();
+    const p = await store.getState().createProfile({ name: "An", age: 6, species: "cu-meo" });
+    await store.getState().joinClass(p.id, cls.code);
+    expect(await store.getState().loadClassHomes(p.id)).toBeNull();
   });
 });

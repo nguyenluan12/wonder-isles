@@ -7,13 +7,16 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import type { CompanionSpecies } from "../../core/companion";
 import type { Tier } from "../../content/types";
 import type { CustomQuestion } from "../../content/custom";
+import type { HomeSnapshot } from "../../core/snapshot";
 import type { ProfileProgress } from "../storage/model";
 
 export type ClassAssignment = { regionId: string | null; note?: string };
-export type ClassInfo = { id: string; code: string; name: string; assignment: ClassAssignment | null; sets: CustomQuestion[]; createdAt: number };
+export type ClassInfo = { id: string; code: string; name: string; assignment: ClassAssignment | null; sets: CustomQuestion[]; visits: boolean; createdAt: number };
 export type MemberLink = { memberId: string; secret: string };
 /** Máy bé nhận về sau khi vào lớp / báo cáo: tên lớp, bài giao, bộ đề cô chia sẻ (chưa kiểm — dùng `parseSharedQuestions`). */
-export type ClassJoin = { className: string; assignment: ClassAssignment | null; sets?: unknown };
+export type ClassJoin = { className: string; assignment: ClassAssignment | null; sets?: unknown; visits?: boolean };
+/** Nhà một bạn cùng lớp: khóa băm + bản chụp (chưa kiểm — dùng `parseSnapshot`). */
+export type ClassHome = { key: string; home: unknown };
 
 export type MemberReport = {
   v: 1;
@@ -34,10 +37,14 @@ export interface ClassApi {
   setAssignment(classId: string, assignment: ClassAssignment | null): Promise<void>;
   /** Bộ đề tự soạn chia sẻ cho lớp (thay toàn bộ). */
   setSets(classId: string, questions: CustomQuestion[]): Promise<void>;
+  /** Cho cả lớp tham quan nhà nhau (chỉ nhà được phụ huynh đồng ý). */
+  setVisits(classId: string, on: boolean): Promise<void>;
   listMembers(classId: string): Promise<ClassMember[]>;
   removeMember(memberId: string): Promise<void>;
   join(code: string, link: MemberLink, name: string): Promise<ClassJoin | null>;
-  report(link: MemberLink, report: MemberReport): Promise<ClassJoin | null>;
+  /** `home`: bản chụp nhà nếu phụ huynh đồng ý chia sẻ, null = không chia sẻ. */
+  report(link: MemberLink, report: MemberReport, home?: HomeSnapshot | null): Promise<ClassJoin | null>;
+  classHomes(link: MemberLink): Promise<ClassHome[]>;
   leave(link: MemberLink): Promise<void>;
 }
 
@@ -59,20 +66,20 @@ export const normalizeCode = (code: string) => code.trim().toUpperCase().replace
 /** Máy chủ giả trong bộ nhớ, cùng luật với các hàm SQL — cho test và cho máy chưa cấu hình. */
 export class MemoryClassServer {
   private classes = new Map<string, ClassInfo & { owner: string }>();
-  private members = new Map<string, ClassMember & { classId: string; secret: string }>();
+  private members = new Map<string, ClassMember & { classId: string; secret: string; home: HomeSnapshot | null; joinedAt: number }>();
 
   api(userId: string | null): ClassApi {
     const mine = (id: string) => {
       const c = this.classes.get(id);
       return c && userId && c.owner === userId ? c : null;
     };
-    const info = (c: ClassInfo): ClassJoin => ({ className: c.name, assignment: c.assignment, sets: c.sets });
+    const info = (c: ClassInfo): ClassJoin => ({ className: c.name, assignment: c.assignment, sets: c.sets, visits: c.visits });
     const strip = ({ owner: _o, ...c }: ClassInfo & { owner: string }): ClassInfo => c;
     return {
       listClasses: async () => [...this.classes.values()].filter((c) => c.owner === userId).map(strip),
       createClass: async (name) => {
         if (!userId) throw new Error("not signed in");
-        const c = { id: crypto.randomUUID(), code: newClassCode(), name: name.trim().slice(0, 60), assignment: null, sets: [], createdAt: Date.now(), owner: userId };
+        const c = { id: crypto.randomUUID(), code: newClassCode(), name: name.trim().slice(0, 60), assignment: null, sets: [], visits: false, createdAt: Date.now(), owner: userId };
         this.classes.set(c.id, c);
         return strip(c);
       },
@@ -89,6 +96,10 @@ export class MemoryClassServer {
         const c = mine(classId);
         if (c) c.sets = questions;
       },
+      setVisits: async (classId, on) => {
+        const c = mine(classId);
+        if (c) c.visits = on;
+      },
       listMembers: async (classId) =>
         mine(classId) ? [...this.members.values()].filter((m) => m.classId === classId).map(({ id, name, report, updatedAt }) => ({ id, name, report, updatedAt })) : [],
       removeMember: async (memberId) => {
@@ -101,15 +112,33 @@ export class MemoryClassServer {
         if (!c) return null;
         const old = this.members.get(link.memberId);
         if (old && old.secret !== link.secret) return null;
-        this.members.set(link.memberId, { id: link.memberId, name: name.trim().slice(0, 40), report: old?.report ?? null, updatedAt: Date.now(), classId: c.id, secret: link.secret });
+        this.members.set(link.memberId, {
+          id: link.memberId,
+          name: name.trim().slice(0, 40),
+          report: old?.report ?? null,
+          home: old?.home ?? null,
+          updatedAt: Date.now(),
+          joinedAt: old?.joinedAt ?? Date.now(),
+          classId: c.id,
+          secret: link.secret,
+        });
         return info(c);
       },
-      report: async (link, report) => {
+      report: async (link, report, home = null) => {
         const m = this.members.get(link.memberId);
         if (!m || m.secret !== link.secret) return null;
         m.report = report;
+        m.home = home;
         m.updatedAt = Date.now();
         return info(this.classes.get(m.classId)!);
+      },
+      classHomes: async (link) => {
+        const me = this.members.get(link.memberId);
+        if (!me || me.secret !== link.secret || !this.classes.get(me.classId)?.visits) return [];
+        return [...this.members.values()]
+          .filter((o) => o.classId === me.classId && o.id !== me.id && o.home)
+          .sort((a, b) => a.joinedAt - b.joinedAt)
+          .map((o) => ({ key: `k-${o.id.slice(0, 8)}`, home: o.home }));
       },
       leave: async (link) => {
         const m = this.members.get(link.memberId);
@@ -131,12 +160,12 @@ function must<T>(r: { data: T; error: { message: string; code?: string } | null 
   return r.data;
 }
 
-type ClassRow = { id: string; code: string; name: string; assignment: ClassAssignment | null; sets: CustomQuestion[] | null; created_at: string };
+type ClassRow = { id: string; code: string; name: string; assignment: ClassAssignment | null; sets: CustomQuestion[] | null; visits: boolean | null; created_at: string };
 
 /** Bản thật trên Supabase (bảng + RPC của 0002_classes.sql). */
 export function supabaseClassApi(db: SupabaseClient): ClassApi {
-  const toInfo = (r: ClassRow): ClassInfo => ({ id: r.id, code: r.code, name: r.name, assignment: r.assignment, sets: r.sets ?? [], createdAt: Date.parse(r.created_at) });
-  const COLS = "id, code, name, assignment, sets, created_at";
+  const toInfo = (r: ClassRow): ClassInfo => ({ id: r.id, code: r.code, name: r.name, assignment: r.assignment, sets: r.sets ?? [], visits: !!r.visits, createdAt: Date.parse(r.created_at) });
+  const COLS = "id, code, name, assignment, sets, visits, created_at";
   return {
     async listClasses() {
       return (must(await db.from("classes").select(COLS).order("created_at")) as ClassRow[]).map(toInfo);
@@ -158,6 +187,9 @@ export function supabaseClassApi(db: SupabaseClient): ClassApi {
     async setSets(classId, questions) {
       must(await db.from("classes").update({ sets: questions }).eq("id", classId));
     },
+    async setVisits(classId, on) {
+      must(await db.from("classes").update({ visits: on }).eq("id", classId));
+    },
     async listMembers(classId) {
       const rows = must(await db.from("class_members").select("id, name, report, updated_at").eq("class_id", classId)) as {
         id: string;
@@ -173,8 +205,11 @@ export function supabaseClassApi(db: SupabaseClient): ClassApi {
     async join(code, link, name) {
       return must(await db.rpc("join_class", { p_code: normalizeCode(code), p_member: link.memberId, p_secret: link.secret, p_name: name })) as ClassJoin | null;
     },
-    async report(link, report) {
-      return must(await db.rpc("report_to_class", { p_member: link.memberId, p_secret: link.secret, p_report: report })) as ClassJoin | null;
+    async report(link, report, home = null) {
+      return must(await db.rpc("report_to_class", { p_member: link.memberId, p_secret: link.secret, p_report: report, p_home: home })) as ClassJoin | null;
+    },
+    async classHomes(link) {
+      return (must(await db.rpc("class_homes", { p_member: link.memberId, p_secret: link.secret })) as ClassHome[] | null) ?? [];
     },
     async leave(link) {
       must(await db.rpc("leave_class", { p_member: link.memberId, p_secret: link.secret }));

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { normalizeProfile } from "../platform/storage/model";
-import { homeSnapshot, nicknameFor } from "./snapshot";
+import { homeSnapshot, nicknameFor, parseSnapshot } from "./snapshot";
 
 describe("home snapshot for friends", () => {
   it("gives a stable preset nickname that never contains the child's name", () => {
@@ -27,5 +27,44 @@ describe("home snapshot for friends", () => {
     expect(json).not.toContain("goal");
     expect(snap.rooms.living).toEqual({ placed: { f1: "sofa" }, wall: "tuong-hong" });
     expect(snap).toMatchObject({ v: 1, level: 1, species: "cu-meo", stage: 2 });
+  });
+});
+
+describe("parseSnapshot (a classmate's house from the network)", () => {
+  const good = {
+    v: 1,
+    nickname: "Cú Mèo Xanh Vui Vẻ",
+    species: "cu-meo",
+    stage: 2,
+    level: 2,
+    vehicle: null,
+    rooms: { garden: { placed: { y1: "den-long" } }, living: { placed: {}, wall: "tuong-hong" } },
+  };
+
+  it("keeps a valid snapshot as is", () => {
+    expect(parseSnapshot(good)).toEqual(good);
+  });
+
+  it("drops unknown rooms, items, paints and vehicles instead of failing", () => {
+    const snap = parseSnapshot({
+      ...good,
+      vehicle: "ufo",
+      rooms: {
+        garden: { placed: { y1: "den-long", y2: "bom-hat-nhan", y3: 7, w1: "den-long" }, wall: "neon", floor: 3 },
+        living: { placed: { w1: "den-long" } },
+        moon: { placed: {} },
+      },
+    });
+    expect(snap?.vehicle).toBeNull();
+    // Đèn lồng không đặt được trong phòng khách / chỗ trên tường → bỏ.
+    expect(snap?.rooms).toEqual({ garden: { placed: { y1: "den-long" } }, living: { placed: {} } });
+  });
+
+  it("refuses anything that is not a snapshot, or a made-up nickname", () => {
+    expect(parseSnapshot(null)).toBeNull();
+    expect(parseSnapshot({ ...good, v: 2 })).toBeNull();
+    expect(parseSnapshot({ ...good, species: "khung-long" })).toBeNull();
+    expect(parseSnapshot({ ...good, level: 9 })).toBeNull();
+    expect(parseSnapshot({ ...good, nickname: "Nguyễn Văn An" })).toBeNull();
   });
 });

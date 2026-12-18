@@ -30,6 +30,7 @@ import { RoomScene } from "../components/home/RoomScene";
 import { GuardianVisit } from "../components/home/GuardianVisit";
 import { KnowledgeTree } from "../components/home/KnowledgeTree";
 import { GarageCard } from "../components/home/GarageCard";
+import { ClassHomesCard } from "../components/home/ClassHomesCard";
 import { visitorFor } from "../../core/visits";
 import { dateKey } from "../../core/playtime";
 import { Counter, TopBar } from "../components/TopBar";
@@ -222,6 +223,7 @@ function Home() {
         <KnowledgeTree />
         <GoalCard />
         <GarageCard />
+        <ClassHomesCard />
       </div>
 
       {!profile.home.seenIntro && <HomeIntro onDone={() => void finishIntro()} />}

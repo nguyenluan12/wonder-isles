@@ -2,12 +2,16 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { ProfileSettings } from "../../../platform/storage/model";
 import { useGame } from "../../../state/GameProvider";
+import { nicknameFor } from "../../../core/snapshot";
 
 /** Phía gia đình: cho bé vào lớp học trên mạng bằng mã thầy cô đưa (không cần tài khoản). Ẩn khi bản này chưa có máy chủ. */
 export function ClassJoinBox({ profileId, settings, onChange }: { profileId: string; settings: ProfileSettings; onChange(): void }) {
   const { t } = useTranslation();
   const joinClass = useGame((s) => s.joinClass);
   const leaveClass = useGame((s) => s.leaveClass);
+  const setShareHome = useGame((s) => s.setShareHome);
+  const profile = useGame((s) => s.profiles.find((p) => p.id === profileId));
+  const nickname = profile ? nicknameFor(profile.id, profile.companionSpecies) : null;
   const available = useGame((s) => s.classesOnline);
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
@@ -33,6 +37,24 @@ export function ClassJoinBox({ profileId, settings, onChange }: { profileId: str
         <>
           <p>{t("online.joined", { name: link.className, code: link.code })}</p>
           <p className="parent-note">{t("online.joinedHelp")}</p>
+          {link.visits ? (
+            <>
+              <label className="check-row">
+                <input
+                  type="checkbox"
+                  checked={!!link.shareHome}
+                  onChange={async (e) => {
+                    await setShareHome(profileId, e.target.checked);
+                    onChange();
+                  }}
+                />{" "}
+                {t("online.shareHome")}
+              </label>
+              {nickname && <p className="parent-note">{t("online.shareHomeHelp", { nickname })}</p>}
+            </>
+          ) : (
+            <p className="parent-note">{t("online.visitsOff")}</p>
+          )}
           <button
             type="button"
             className="btn btn-small"

@@ -4,7 +4,7 @@ import { createStore, type StoreApi } from "zustand";
 import { buildCustomSubject, mergeQuestions, parseSharedQuestions, type CustomQuestion } from "../content/custom";
 import { findRegion, setCustomSubject } from "../content/registry";
 import type { Tier } from "../content/types";
-import type { CompanionSpecies } from "../core/companion";
+import { companionStage, type CompanionSpecies } from "../core/companion";
 import {
   claimAwards,
   EMPTY_HOME,
@@ -42,6 +42,7 @@ import {
 import { UNCONFIGURED, type SyncService, type SyncStatus } from "../platform/remote/syncService";
 import { isClassesNotReady, newMemberLink, normalizeCode, type ClassApi, type ClassAssignment } from "../platform/remote/classes";
 import { memberReport } from "./classSync";
+import { homeSnapshot, parseSnapshot, type HomeSnapshot } from "../core/snapshot";
 import { applyLessonComplete, applySessionSummary } from "./apply";
 import { exportBackup, parseBackup, restoreBackup, type Backup, type RestoreResult } from "./backup";
 import { earn, EMPTY_LEDGER, spend } from "../core/wallet";
@@ -91,6 +92,10 @@ export type GameState = {
   leaveClass(profileId: string): Promise<void>;
   /** Gửi tóm tắt tiến độ lên lớp (nếu bé đã vào lớp) và nhận bài cô giao mới. Lỗi mạng thì bỏ qua, lần sau gửi lại. */
   reportClass(profileId: string): Promise<void>;
+  /** Phụ huynh bật/tắt cho bạn cùng lớp tham quan nhà của bé. */
+  setShareHome(profileId: string, on: boolean): Promise<void>;
+  /** Nhà của các bạn cùng lớp (đã kiểm); null nếu chưa tải được. */
+  loadClassHomes(profileId: string): Promise<{ key: string; home: HomeSnapshot }[] | null>;
   signInParent(email: string, password: string): Promise<void>;
   signUpParent(email: string, password: string): Promise<"signed-in" | "check-email">;
   signOutParent(): Promise<void>;
@@ -281,8 +286,10 @@ export function createGameStore(repo: ProgressRepo, opts: Options): GameStore {
         const link = report?.settings.classLink;
         if (!report || !link) return;
         let back;
+        const { profile, progress } = report;
+        const home = link.shareHome ? homeSnapshot(profile, companionStage(totalStars(progress.nodes)), Object.keys(progress.regions)) : null;
         try {
-          back = await classApi.report(link, memberReport(report));
+          back = await classApi.report(link, memberReport(report), home);
         } catch {
           return;
         }
@@ -294,8 +301,29 @@ export function createGameStore(repo: ProgressRepo, opts: Options): GameStore {
           return;
         }
         if (!settings.classLink) return;
-        const next = withClassAssignment({ ...settings, classLink: { ...settings.classLink, className: back.className, sets: parseSharedQuestions(back.sets) } }, back.assignment);
+        const next = withClassAssignment({ ...settings, classLink: { ...settings.classLink, className: back.className, sets: parseSharedQuestions(back.sets), visits: !!back.visits } }, back.assignment);
         if (JSON.stringify(next) !== JSON.stringify(settings)) await get().saveSettings(profileId, next);
+      },
+
+      async setShareHome(profileId, on) {
+        const settings = await repo.getSettings(profileId);
+        if (!settings.classLink) return;
+        await get().saveSettings(profileId, { ...settings, classLink: { ...settings.classLink, shareHome: on } });
+        await get().reportClass(profileId);
+      },
+
+      async loadClassHomes(profileId) {
+        const link = (await repo.getSettings(profileId)).classLink;
+        if (!classApi || !link) return null;
+        try {
+          const homes = await classApi.classHomes(link);
+          return homes.flatMap((h) => {
+            const home = parseSnapshot(h.home);
+            return home ? [{ key: String(h.key), home }] : [];
+          });
+        } catch {
+          return null;
+        }
       },
 
       attachSync(service) {
