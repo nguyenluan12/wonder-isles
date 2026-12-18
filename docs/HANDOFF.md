@@ -194,6 +194,21 @@ Kịch bản và danh sách việc: `docs/superpowers/specs/2026-12-18-hoat-hinh
     - `AssignPanel.tsx` trong báo cáo từng bé.
     - Tab Lớp học: cột "Bài được giao" (có cả trong CSV) và nút "Giao cho cả lớp" (bỏ qua bé có dải tuổi không có vùng đó).
     - Bản đồ: lời thú nói `map.suggestAssigned` + lời nhắn; ghim 📌 `.island-pin` trên đảo.
+- **G. Hiệu ứng dùng đồ trong nhà**, ĐÃ xong. Trong `RoomScreen`, `Pet.act` + `ACT_FX` cho các ký hiệu bay quanh thú:
+  - ăn: vụn bánh + tim;
+  - chơi: nốt nhạc;
+  - đọc: chữ;
+  - ngửi: tim/hoa;
+  - xem: sao.
+
+  Ngủ trên giường thì có `.pet-blanket`.
+- **H. Lật thẻ có giọng đọc cho Mầm**, ĐÃ xong:
+  - Payload `memory-flip` thêm `pairs[].say` + `lang` (mặc định en-US). Lật thẻ thì đọc to từ đó.
+  - Câu mới `en.mam.111-112`, `en2.mam.117-118`, `en3.mam.117`, `en4.mam.12`: hai hình giống nhau, thẻ phải có chữ.
+- **I. Giấy khen**, ĐÃ xong:
+  - Component `components/Certificate.tsx` (`canCertify`), màn `#/certificate/:regionId` (chỉ khi vùng đã chinh phục, nếu không thì về bản đồ).
+  - Mở từ nút "Giấy khen của em" ở màn vùng, và từ danh sách "Giấy khen" trong báo cáo phụ huynh (mở dạng hộp thoại).
+  - Khi in: `body:has(.cert-sheet)` chỉ in tờ giấy khen, khổ A4 ngang.
 
 ## Việc kế tiếp đề xuất (đo ngày 2026-12-18)
 1. **Giảm gói chính.** Ban đầu `dist/assets/index-*.js` nặng 1,4 MB (394 KB gzip), sau khi bỏ trùng SVG còn 367 KB. Các phần lớn:

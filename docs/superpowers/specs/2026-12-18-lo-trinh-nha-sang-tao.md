@@ -16,6 +16,12 @@ Ngày 2026-12-18. Chủ dự án giao toàn quyền: tự lên kế hoạch và 
 - **D. Kiểu chơi "Lật thẻ"** ✅ — trí nhớ + kiến thức (số ↔ chấm, từ ↔ hình, vật ↔ vật liệu), dùng lại payload cặp của drag-match.
 - **E. Đánh bóng** ✅ (tia nắng 3★, thú nhảy vào, bóng mây; thêm lật thẻ cho Toán Chồi) — bóng mây trên bản đồ, màn kết quả có máy quay phóng vào thú.
 - **F. Giao bài** ✅ — người lớn chọn vùng + lời nhắn cho từng bé hoặc cả lớp; thú gợi ý trước, đảo có ghim, báo cáo/CSV có tiến độ.
-- **G. Kế tiếp (đề xuất)** — chăn khi thú ngủ, hoạt ảnh dùng tủ lạnh/bếp; câu hỏi giọng đọc cho Mầm ở kiểu lật thẻ hình↔hình; chế độ "Lớp học trên mạng" (Supabase, xem `docs/next/supabase-sync.md`).
+- **G. Hiệu ứng dùng đồ** ✅ (chăn khi ngủ, ký hiệu bay theo hành động).
+- **H. Lật thẻ có giọng đọc cho Mầm** ✅.
+- **I. Giấy khen in được** ✅.
+- **Đề xuất tiếp:**
+  - "Lớp học trên mạng" (Supabase, xem `docs/next/supabase-sync.md`), để giáo viên xem lớp trên máy của mình.
+  - Phần thưởng giữa chừng trên đường vùng (rương chỉ mở bằng sao, không ngẫu nhiên).
+  - Thú nói câu riêng theo tên vùng; kiểu chơi "nối số" cho Toán Mầm.
 
 Mỗi đợt: test trước → `npm run verify` → commit → cập nhật HANDOFF.
