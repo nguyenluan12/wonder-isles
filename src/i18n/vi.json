@@ -596,13 +596,13 @@
     "tips": "🏠 Lỗi hay gặp: mỗi lỗi kèm một hoạt động 5 phút để cùng con làm ở nhà.",
     "worksheet": "📝 Phiếu luyện tập: in 12 phép tính đúng trình độ của bé, có đáp án ở trang sau.",
     "cert": "🏆 Giấy khen: in cho mỗi vùng bé đã chinh phục.",
-    "studio": "📝 Soạn bài: tự soạn bộ đề (trắc nghiệm, đúng/sai, điền số, sắp xếp, nối cặp) — bé chơi ngay trên Đảo Của Em, hoặc in thành phiếu.",
+    "studio": "📝 Soạn bài: tự soạn bộ đề (trắc nghiệm, đúng/sai, điền số, sắp xếp, nối cặp) hoặc tạo nhanh đề Toán trong một chạm — bé chơi ngay trên Đảo Của Em, hoặc in thành phiếu.",
     "limit": "⏰ Giới hạn giờ chơi và giờ ở khu nhà; bật/tắt “Tính giúp thú” khi mua đồ.",
     "teacher_add": "👧 Thêm học sinh: dán danh sách tên cả lớp, mỗi bạn có hồ sơ riêng ngay.",
-    "teacher_class": "📊 Lớp học: bảng tiến độ cả lớp, tải về Excel, in; chạm tên một bạn để xem báo cáo riêng.",
+    "teacher_class": "📊 Lớp học: “Cả lớp tuần này”, bảng tiến độ, kết quả theo vùng, tải về Excel; in phiếu luyện tập và thẻ tên cho cả lớp.",
     "teacher_assign": "📌 Giao cho cả lớp: chọn một vùng hoặc một bộ đề tự soạn, thú đồng hành sẽ rủ cả lớp học trước.",
-    "teacher_studio": "📝 Soạn bài: bộ đề theo tuần/chủ đề, 5 dạng câu, dán nhanh từ Word/Excel, in phiếu có đáp án.",
-    "teacher_account": "☁️ Tài khoản: đăng nhập trên máy khác để mang lớp và bộ đề theo.",
+    "teacher_studio": "📝 Soạn bài: bộ đề theo tuần/chủ đề, 5 dạng câu, tạo nhanh đề Toán theo mức, dán nhanh từ Word/Excel, in phiếu có đáp án.",
+    "teacher_account": "☁️ Tài khoản: đăng nhập trên máy khác để mang lớp và bộ đề theo; hoặc sao lưu bằng file.",
     "hide": "Đã hiểu, ẩn đi"
   },
   "lighthouse": {
