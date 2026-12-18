@@ -1128,3 +1128,14 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 @media (prefers-reduced-motion: reduce) { .sky-star { animation: none; } }
 .map-screen[data-daypart="night"] { background: linear-gradient(180deg, #312e81, #1e3a8a 60%, #1e40af); }
 .map-screen[data-daypart="evening"] { background: linear-gradient(180deg, #fdba74, #f9a8d4 40%, #93c5fd); }
+/* Nhà ban đêm */
+.amb-dark { position: absolute; inset: 0; background: linear-gradient(180deg, #1e1b4bb3, #1e3a8a66 60%, #0f172a55); }
+.ambient-garden .amb-dark, .ambient-playground .amb-dark, .ambient-pond .amb-dark { background: linear-gradient(180deg, #1e1b4bd9, #1e3a8a99 50%, #0f172a77); }
+.amb-moonbeam { background: linear-gradient(90deg, transparent, #bfdbfe44 40%, #bfdbfe22 60%, transparent) !important; }
+[data-night] .amb-dust { background: #dbeafe; box-shadow: 0 0 1cqw #93c5fd; }
+[data-night] .amb-cloud { opacity: 0.35; }
+.amb-star { position: absolute; width: 0.8cqw; height: 0.8cqw; border-radius: 50%; background: #fff; box-shadow: 0 0 1.2cqw #fff; animation: sky-twinkle 2.6s ease-in-out infinite; }
+.amb-firefly { position: absolute; z-index: 140; width: 1.2cqw; height: 1.2cqw; border-radius: 50%; background: #fef08a; box-shadow: 0 0 1.6cqw 0.6cqw #fde047aa; animation: amb-firefly 5s ease-in-out infinite; }
+@keyframes amb-firefly { 0%, 100% { transform: translate(0, 0); opacity: 0.2; } 25% { transform: translate(3cqw, -2cqw); opacity: 1; } 50% { transform: translate(5cqw, 1cqw); opacity: 0.4; } 75% { transform: translate(1cqw, 2.5cqw); opacity: 1; } }
+.room-scene[data-night] .room-item[data-light] { filter: drop-shadow(0 0 1.2cqw #fde047) drop-shadow(0 0 3cqw #fde047aa); }
+@media (prefers-reduced-motion: reduce) { .amb-star, .amb-firefly { animation: none; opacity: 0.9; } }

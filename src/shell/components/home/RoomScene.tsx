@@ -4,6 +4,7 @@ import { homeItem, isOutdoor, paintDef, roomTheme, type RoomDef, type Spot } fro
 import { viewY } from "./walk";
 import { Asset } from "../Asset";
 import { Ambient } from "./Ambient";
+import { dayPart } from "../../daypart";
 
 type Props = {
   room: RoomDef;
@@ -30,6 +31,7 @@ export function RoomScene({ room, layout, wall, floor, mini = false, renderSpot,
   // Món vừa được chạm: nhún như thạch (nén – giãn) — chạy lại mỗi lần chạm nhờ `key`.
   const [jelly, setJelly] = useState<{ spot: string; k: number } | null>(null);
   const theme = roomTheme(layout);
+  const night = !mini && dayPart(new Date()) === "night";
   const w = paintDef(wall);
   const f = paintDef(floor);
   const style = {
@@ -37,9 +39,9 @@ export function RoomScene({ room, layout, wall, floor, mini = false, renderSpot,
     ...(f ? { "--floor": f.colors[0], "--floord": f.colors[1] } : {}),
   } as CSSProperties;
   return (
-    <div className={`room-scene scene-${room.id} ${mini ? "room-mini" : ""} ${remap ? "room-tall" : ""}`} data-room={room.id} data-floor={f?.id} data-theme={theme?.id} style={style}>
+    <div className={`room-scene scene-${room.id} ${mini ? "room-mini" : ""} ${remap ? "room-tall" : ""}`} data-night={night || undefined} data-room={room.id} data-floor={f?.id} data-theme={theme?.id} style={style}>
       <div className="scene-back" aria-hidden />
-      {!mini && <Ambient room={room.id} />}
+      {!mini && <Ambient room={room.id} night={night} />}
       {room.spots.map((spot) => {
         const id = layout[spot.id];
         const it = id ? homeItem(id) : undefined;
@@ -56,6 +58,7 @@ export function RoomScene({ room, layout, wall, floor, mini = false, renderSpot,
                   className={`room-item ${it.big ? "item-big" : ""}`}
                   data-active={activeSpot === spot.id || undefined}
                   data-act={activeSpot === spot.id ? it.action : undefined}
+                  data-light={LIGHTS.has(it.id) || undefined}
                   aria-label={it.name}
                   onClick={() => {
                     setJelly({ spot: spot.id, k: (jelly?.k ?? 0) + 1 });
@@ -67,7 +70,7 @@ export function RoomScene({ room, layout, wall, floor, mini = false, renderSpot,
                   </span>
                 </button>
               ) : (
-                <span className={`room-item ${it.big ? "item-big" : ""}`}>
+                <span className={`room-item ${it.big ? "item-big" : ""}`} data-light={LIGHTS.has(it.id) || undefined}>
                   <Asset k={it.asset} size="xl" decorative={mini} />
                 </span>
               ))}
@@ -92,3 +95,6 @@ export function RoomScene({ room, layout, wall, floor, mini = false, renderSpot,
 const SPARKLES: readonly [number, number, number][] = [
   [8, 12, 0], [28, 22, 0.6], [46, 8, 1.2], [66, 18, 0.3], [88, 10, 0.9], [18, 50, 1.5], [78, 46, 0.45], [56, 40, 1.8],
 ];
+
+/** Đồ phát sáng: ban đêm tỏa sáng ấm. */
+const LIGHTS = new Set(["den-ngu", "den-sao", "den-long", "tivi"]);
