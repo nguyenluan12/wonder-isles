@@ -810,6 +810,7 @@
     "inviteCopy": "Sao chép lời mời gửi phụ huynh",
     "inviteCopied": "Đã chép! Dán vào Zalo hoặc tin nhắn gửi phụ huynh.",
     "inviteManual": "Lời mời — chép và gửi cho phụ huynh",
-    "invite": "Kính gửi phụ huynh {{name}}: mời bé vào lớp học trên Quần Đảo Tri Thức để thầy cô theo dõi việc học và giao bài.\n1. Mở {{url}} trên máy của bé.\n2. Chọn Góc phụ huynh → chọn bé → Bài tập.\n3. Nhập mã lớp {{code}} → bấm Vào lớp.\nKhông cần tạo tài khoản. Thầy cô chỉ thấy kết quả học tập (sao, kỹ năng, lỗi hay gặp, thời gian học)."
+    "invite": "Kính gửi phụ huynh {{name}}: mời bé vào lớp học trên Quần Đảo Tri Thức để thầy cô theo dõi việc học và giao bài.\n1. Mở {{url}} trên máy của bé.\n2. Chọn Góc phụ huynh → chọn bé → Bài tập.\n3. Nhập mã lớp {{code}} → bấm Vào lớp.\nKhông cần tạo tài khoản. Thầy cô chỉ thấy kết quả học tập (sao, kỹ năng, lỗi hay gặp, thời gian học).",
+    "readOnly": "Bé ở lớp trên mạng: đây là kết quả máy của bé gửi lên lần gần nhất (chỉ xem)."
   }
 }

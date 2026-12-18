@@ -149,6 +149,27 @@ describe("OnlineClasses: sharing a question set", () => {
   });
 });
 
+describe("OnlineClasses: a child's details", () => {
+  it("opens the child's report when the teacher taps a name", async () => {
+    const server = new MemoryClassServer();
+    const cls = await server.api("teacher").createClass("Lớp 1A");
+    const family = createGameStore(new MemoryRepo(), { persistent: true });
+    family.getState().attachClasses(server.api(null));
+    await family.getState().loadProfiles();
+    const an = await family.getState().createProfile({ name: "An", age: 7, species: "cu-meo" });
+    await family.getState().joinClass(an.id, cls.code);
+    const onOpen = vi.fn();
+    render(
+      <GameProvider store={teacherStore(server)}>
+        <OnlineClasses onOpen={onOpen} />
+      </GameProvider>,
+    );
+    const table = await screen.findByRole("table", { name: "Tổng quan lớp" });
+    fireEvent.click(within(table).getByRole("button", { name: "An" }));
+    expect(onOpen).toHaveBeenCalledWith(expect.objectContaining({ profile: expect.objectContaining({ name: "An", age: 7 }) }));
+  });
+});
+
 describe("OnlineClasses: inviting parents", () => {
   it("copies a ready-to-send invitation with the code and steps, or shows it when copying is blocked", async () => {
     const server = new MemoryClassServer();

@@ -73,7 +73,8 @@ export function ParentGate({ onPass }: { onPass(): void }) {
   );
 }
 
-function Report({ profileId }: { profileId: string }) {
+/** Báo cáo một bé. `preset`: báo cáo có sẵn (bé ở lớp trên mạng) — chỉ đọc, chỉ phần Tổng quan. */
+function Report({ profileId, preset }: { profileId: string; preset?: ProfileReport }) {
   const { t, i18n } = useTranslation();
   const getReport = useGame((s) => s.getReport);
   const saveSettings = useGame((s) => s.saveSettings);
@@ -84,12 +85,13 @@ function Report({ profileId }: { profileId: string }) {
   const [part, setPart] = useState<"overview" | "work" | "settings">("overview");
 
   useEffect(() => {
+    if (preset) return setReport(preset);
     let alive = true;
     void getReport(profileId).then((r) => alive && setReport(r));
     return () => {
       alive = false;
     };
-  }, [profileId, getReport]);
+  }, [profileId, getReport, preset]);
 
   if (!report) return null;
   const { profile, progress, settings, week, homeWeek } = report;
@@ -115,6 +117,8 @@ function Report({ profileId }: { profileId: string }) {
           </p>
         </div>
       </header>
+      {preset && <p className="parent-note">{t("online.readOnly")}</p>}
+      {!preset && (
       <div className="tabs report-tabs" role="tablist" aria-label={t("adult.reportSections")}>
         {PARTS.map((k) => (
           <button key={k} type="button" role="tab" className="tab" aria-selected={part === k} onClick={() => setPart(k)}>
@@ -122,6 +126,7 @@ function Report({ profileId }: { profileId: string }) {
           </button>
         ))}
       </div>
+      )}
 
       {part === "overview" && (
         <>
@@ -201,7 +206,7 @@ function Report({ profileId }: { profileId: string }) {
             ))}
         </div>
       )}
-      <RewardsReport profile={profile} />
+      {!preset && <RewardsReport profile={profile} />}
           <div className="report-actions">
         <button type="button" className="btn print-btn" onClick={() => window.print()}>
           {t("class.print")}
@@ -360,6 +365,7 @@ function AdultArea({ role, onSwitch }: { role: AdultRole; onSwitch(): void }) {
   const recovery = useGame((s) => s.sync.recovery || s.sync.notice);
   const [section, setSection] = useState<Section>(recovery ? "account" : SECTIONS[role][0]!);
   const [selected, setSelected] = useState<string | null>(null);
+  const [onlineChild, setOnlineChild] = useState<ProfileReport | null>(null);
   const [adding, setAdding] = useState(false);
   const [added, setAdded] = useState<string | null>(null);
   const child = selected && profiles.some((p) => p.id === selected) ? selected : role === "parent" ? (profiles[0]?.id ?? null) : null;
@@ -439,7 +445,14 @@ function AdultArea({ role, onSwitch }: { role: AdultRole; onSwitch(): void }) {
       )}
 
       {section === "class" &&
-        (child ? (
+        (onlineChild ? (
+          <>
+            <button type="button" className="btn btn-small back-to-class" onClick={() => setOnlineChild(null)}>
+              ← {t("adult.backToClass")}
+            </button>
+            <Report key={onlineChild.profile.id} profileId={onlineChild.profile.id} preset={onlineChild} />
+          </>
+        ) : child ? (
           <>
             <button type="button" className="btn btn-small back-to-class" onClick={() => setSelected(null)}>
               ← {t("adult.backToClass")}
@@ -450,7 +463,7 @@ function AdultArea({ role, onSwitch }: { role: AdultRole; onSwitch(): void }) {
           <>
             <AddStudents />
             {profiles.length > 0 && <ClassOverview onOpen={(id) => setSelected(id)} />}
-            <OnlineClasses />
+            <OnlineClasses onOpen={setOnlineChild} />
           </>
         ))}
 

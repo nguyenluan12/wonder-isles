@@ -1155,3 +1155,31 @@ describe("home-made questions in a child's report", () => {
     expect(box).toHaveTextContent("sai 2 lần, đúng 1 lần");
   });
 });
+
+describe("online class in the teacher's corner", () => {
+  it("opens a read-only report for a child who joined from home", async () => {
+    const { MemoryClassServer } = await import("../../platform/remote/classes");
+    const server = new MemoryClassServer();
+    const cls = await server.api("teacher").createClass("Lớp 1A");
+    const family = createGameStore(new MemoryRepo(), { persistent: true });
+    family.getState().attachClasses(server.api(null));
+    await family.getState().loadProfiles();
+    const an = await family.getState().createProfile({ name: "Bé An", age: 7, species: "cu-meo" });
+    await family.getState().completeLesson("rung-cong-tru.lesson");
+    await family.getState().joinClass(an.id, cls.code);
+
+    await renderApp("#/parent", async (s) => {
+      s.getState().attachClasses(server.api("teacher"));
+      s.setState({ sync: { configured: true, email: "co@truong.vn", state: "idle", lastSyncAt: null, error: null, pending: 0 } });
+    });
+    await enterAdult("teacher");
+    fireEvent.click(await screen.findByRole("tab", { name: /Lớp học/ }));
+    const online = await screen.findByRole("region", { name: "Lớp học trên mạng" });
+    fireEvent.click(await within(online).findByRole("button", { name: "Bé An" }));
+    expect(await screen.findByRole("heading", { name: "Bé An" })).toBeInTheDocument();
+    expect(screen.getByText(/chỉ xem/)).toBeInTheDocument();
+    expect(screen.queryByRole("tablist", { name: "Phần báo cáo" })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Về lớp/ }));
+    expect(await screen.findByRole("region", { name: "Lớp học trên mạng" })).toBeInTheDocument();
+  });
+});

@@ -4,6 +4,7 @@ import { SUBJECTS } from "../../../content/registry";
 import { CUSTOM_MIN, customSets, playableCount, type CustomQuestion } from "../../../content/custom";
 import { isClassesNotReady, type ClassInfo, type ClassMember } from "../../../platform/remote/classes";
 import { memberToReport } from "../../../state/classSync";
+import type { ProfileReport } from "../../../state/gameStore";
 import { useGame } from "../../../state/GameProvider";
 import { compareVietnameseNames } from "../../../lib/names";
 import { ClassResults } from "../ClassOverview";
@@ -12,7 +13,7 @@ import { ClassResults } from "../ClassOverview";
  * Phía giáo viên (đã đăng nhập): tạo lớp có mã, xem kết quả các bé chơi ở nhà, giao bài cho cả lớp.
  * Chỉ giao được vùng của các đảo cố định: bộ đề tự soạn chỉ nằm trong tài khoản của thầy cô, máy của bé không có.
  */
-export function OnlineClasses() {
+export function OnlineClasses({ onOpen }: { onOpen?(report: ProfileReport): void }) {
   const { t } = useTranslation();
   const online = useGame((s) => s.classesOnline);
   const email = useGame((s) => s.sync.email);
@@ -102,6 +103,7 @@ export function OnlineClasses() {
               cls={cls}
               members={members}
               onReload={() => void loadMembers()}
+              onOpen={onOpen}
               onShare={(sets) =>
                 guard(async () => {
                   await api.setSets(cls.id, sets);
@@ -147,6 +149,7 @@ function OneClass({
   cls,
   members,
   onReload,
+  onOpen,
   onAssign,
   onShare,
   onRemove,
@@ -155,6 +158,7 @@ function OneClass({
   cls: ClassInfo;
   members: ClassMember[] | null;
   onReload(): void;
+  onOpen?(report: ProfileReport): void;
   onAssign(a: { regionId: string | null; note?: string } | null): Promise<boolean | undefined>;
   onShare(sets: CustomQuestion[]): Promise<boolean | undefined>;
   onRemove(m: ClassMember): void;
@@ -177,7 +181,11 @@ function OneClass({
       <InviteText cls={cls} />
       <p>{t("online.members", { count: sorted.length })}</p>
       {members && sorted.length === 0 && <p className="parent-note">{t("online.empty")}</p>}
-      {reports.length > 0 && <ClassResults reports={reports} lastAssigned={cls.assignment?.regionId ?? ""} />}
+      {reports.length > 0 && <ClassResults
+          reports={reports}
+          lastAssigned={cls.assignment?.regionId ?? ""}
+          onOpen={onOpen && ((id) => onOpen(reports.find((r) => r.profile.id === id)!))}
+        />}
       <ShareSets shared={cls.sets} onShare={onShare} />
       <form
         className="class-bulk"
