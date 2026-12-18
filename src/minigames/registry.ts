@@ -2,6 +2,7 @@ import type { MiniGameType } from "../content/types";
 import { dragMatchPlugin } from "./drag-match";
 import { floatSinkLabPlugin } from "./float-sink-lab";
 import { listenChoosePlugin } from "./listen-choose";
+import { memoryFlipPlugin } from "./memory-flip";
 import { multipleChoicePlugin } from "./multiple-choice";
 import { numberInputPlugin } from "./number-input";
 import { orderSequencePlugin } from "./order-sequence";
@@ -17,6 +18,7 @@ const PLUGINS = {
   "listen-choose": listenChoosePlugin,
   "float-sink-lab": floatSinkLabPlugin,
   "sort-bins": sortBinsPlugin,
+  "memory-flip": memoryFlipPlugin,
 } satisfies { [K in MiniGameType]: MiniGamePlugin<never> | MiniGamePlugin<any> };
 
 export function getPlugin(type: MiniGameType): MiniGamePlugin<unknown> {

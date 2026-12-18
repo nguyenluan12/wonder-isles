@@ -194,7 +194,12 @@
     "floats": "Nổi",
     "sinks": "Chìm",
     "resultFloats": "{{name}} nổi!",
-    "resultSinks": "{{name}} chìm!"
+    "resultSinks": "{{name}} chìm!",
+    "memory": {
+      "faceDown": "Thẻ úp số {{n}}",
+      "look": "Nhìn thật kỹ nhé, sắp úp thẻ rồi!",
+      "find": "Lật hai thẻ để tìm cặp — còn {{left}} cặp."
+    }
   },
   "placement": {
     "title": "Kiểm tra hành trang!",

@@ -1,3 +1,4 @@
+import { getPlugin } from "../../minigames/registry";
 import { GUARDIANS } from "../components/character/guardians";
 import { GuardianFace } from "../components/GuardianFace";
 import { useState } from "react";
@@ -18,6 +19,10 @@ export function DevGallery() {
         Xem cảnh tiến hóa
       </button>
       {film && <EvolutionCinematic species="cao-nho" stage={3} onDone={() => setFilm(false)} />}
+      <section className="dev-memory">
+        <h2>Lật thẻ</h2>
+        <MemoryDemo />
+      </section>
       <section className="dev-guardians">
         <h2>Hộ Vệ</h2>
         {Object.keys(GUARDIANS).map((id) => (
@@ -60,4 +65,19 @@ export function DevGallery() {
       </div>
     </main>
   );
+}
+
+function MemoryDemo() {
+  const { Component } = getPlugin("memory-flip");
+  const item = {
+    id: "dev.memory",
+    skillId: "en.animals",
+    tier: "choi" as const,
+    difficulty: 2 as const,
+    minigame: "memory-flip" as const,
+    prompt: "?",
+    hints: ["", "", ""],
+    payload: { pairs: [{ left: { text: "cat" }, right: { asset: "cat" } }, { left: { text: "dog" }, right: { asset: "dog" } }, { left: { text: "pig" }, right: { asset: "pig" } }] },
+  };
+  return <Component item={item as never} tier="choi" hintLevel={0} onAnswer={() => undefined} />;
 }

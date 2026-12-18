@@ -11990,5 +11990,59 @@
       ]
     },
     "promptLang": "vi-VN"
+  },
+  {
+    "id": "ph.choi.109",
+    "skillId": "phys.materials",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "memory-flip",
+    "prompt": "Lật thẻ: tìm đồ vật và vật liệu làm ra nó!",
+    "hints": [
+      "Lúc đầu nhìn thật kỹ chỗ của từng thẻ nhé.",
+      "Lật một đồ vật, rồi nhớ xem thẻ vật liệu của nó nằm ở đâu.",
+      "Làm từng cặp một, bắt đầu từ đồ con biết chắc nhất."
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "asset": "coin"
+          },
+          "right": {
+            "asset": "mat-metal",
+            "text": "Kim loại"
+          }
+        },
+        {
+          "left": {
+            "asset": "mirror"
+          },
+          "right": {
+            "asset": "mat-glass",
+            "text": "Thủy tinh"
+          }
+        },
+        {
+          "left": {
+            "asset": "log"
+          },
+          "right": {
+            "asset": "mat-wood",
+            "text": "Gỗ"
+          }
+        },
+        {
+          "left": {
+            "asset": "obj-mountain"
+          },
+          "right": {
+            "asset": "mat-stone",
+            "text": "Đá"
+          }
+        }
+      ]
+    },
+    "promptLang": "vi-VN"
   }
 ]

@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { Item, MiniGameType } from "../content/types";
 import { REVEAL_MS } from "./float-sink-lab";
+import { FLIP_BACK_MS, previewMs } from "./memory-flip";
 import { getPlugin } from "./registry";
 import type { HintLevel } from "./types";
 
@@ -20,7 +21,7 @@ afterEach(() => vi.useRealTimers());
 
 describe("registry", () => {
   it("has a plugin for every minigame type whose schema accepts its payloads", () => {
-    for (const type of ["multiple-choice", "number-input", "drag-match", "order-sequence", "listen-choose", "float-sink-lab", "sort-bins"] as const) {
+    for (const type of ["multiple-choice", "number-input", "drag-match", "order-sequence", "listen-choose", "float-sink-lab", "sort-bins", "memory-flip"] as const) {
       expect(getPlugin(type).type).toBe(type);
     }
   });
@@ -133,6 +134,69 @@ describe("drag-match", () => {
     renderPlugin(makeItem("drag-match", payload), 3);
     expect(left("apple")).toHaveAttribute("data-hint", "true");
     expect(right("quả táo")).toHaveAttribute("data-hint", "true");
+  });
+});
+
+describe("memory-flip", () => {
+  const payload = {
+    pairs: [
+      { left: { text: "cat" }, right: { text: "con mèo" } },
+      { left: { text: "dog" }, right: { text: "con chó" } },
+    ],
+  };
+  const slots = () => screen.getAllByRole("button");
+  /** Trong lúc xem trước mọi thẻ đều ngửa: ghi lại thẻ nào ở ô nào. */
+  const layout = () => slots().map((b) => b.textContent ?? "");
+  const tap = (i: number) => fireEvent.click(slots()[i]!);
+  const partner: Record<string, string> = { cat: "con mèo", "con mèo": "cat", dog: "con chó", "con chó": "dog" };
+
+  it("shows every card first, then turns them face down", () => {
+    vi.useFakeTimers();
+    renderPlugin(makeItem("memory-flip", payload));
+    expect(slots()).toHaveLength(4);
+    expect(slots().every((b) => b.dataset.face === "up")).toBe(true);
+    act(() => vi.advanceTimersByTime(previewMs(2)));
+    expect(slots().every((b) => b.dataset.face === "down")).toBe(true);
+    expect(slots()[0]).toHaveAccessibleName(/Thẻ úp/);
+  });
+
+  it("keeps matched pairs open and reports correct when all are found", () => {
+    vi.useFakeTimers();
+    const { onAnswer } = renderPlugin(makeItem("memory-flip", payload));
+    const cards = layout();
+    act(() => vi.advanceTimersByTime(previewMs(2)));
+    const a = cards.indexOf("cat");
+    tap(a);
+    tap(cards.indexOf(partner.cat!));
+    expect(slots()[a]).toHaveAttribute("data-face", "up");
+    expect(onAnswer).not.toHaveBeenCalled();
+    tap(cards.indexOf("dog"));
+    tap(cards.indexOf("con chó"));
+    expect(onAnswer).toHaveBeenCalledWith({ correct: true });
+  });
+
+  it("turns a mismatch back over, and only counts it wrong when the partner was already seen", () => {
+    vi.useFakeTimers();
+    const { onAnswer } = renderPlugin(makeItem("memory-flip", payload));
+    const cards = layout();
+    act(() => vi.advanceTimersByTime(previewMs(2)));
+    // lượt 1: cat + con chó — chưa từng thấy bạn của cat sau khi úp → chỉ là lượt dò, không tính sai
+    tap(cards.indexOf("cat"));
+    tap(cards.indexOf("con chó"));
+    expect(onAnswer).not.toHaveBeenCalled();
+    act(() => vi.advanceTimersByTime(FLIP_BACK_MS));
+    expect(slots().every((b) => b.dataset.face === "down")).toBe(true);
+    // lượt 2: con chó đã lật rồi, chọn dog lại ghép với cat → biết mà vẫn nhầm
+    tap(cards.indexOf("dog"));
+    tap(cards.indexOf("cat"));
+    expect(onAnswer).toHaveBeenCalledWith({ correct: false, errorTag: "match.wrong" });
+  });
+
+  it("glows a matching pair at hint level 3", () => {
+    vi.useFakeTimers();
+    renderPlugin(makeItem("memory-flip", payload), 3);
+    act(() => vi.advanceTimersByTime(previewMs(2)));
+    expect(slots().filter((b) => b.dataset.hint === "true")).toHaveLength(2);
   });
 });
 

@@ -18,6 +18,7 @@ import type {
   CardSchema,
   ChoiceSchema,
   DragMatchPayloadSchema,
+  MemoryFlipPayloadSchema,
   FloatSinkPayloadSchema,
   ListenChoosePayloadSchema,
   MultipleChoicePayloadSchema,
@@ -46,6 +47,7 @@ export type Card = z.infer<typeof CardSchema>;
 export type MultipleChoicePayload = z.infer<typeof MultipleChoicePayloadSchema>;
 export type NumberInputPayload = z.infer<typeof NumberInputPayloadSchema>;
 export type DragMatchPayload = z.infer<typeof DragMatchPayloadSchema>;
+export type MemoryFlipPayload = z.infer<typeof MemoryFlipPayloadSchema>;
 export type OrderSequencePayload = z.infer<typeof OrderSequencePayloadSchema>;
 export type ListenChoosePayload = z.infer<typeof ListenChoosePayloadSchema>;
 export type FloatSinkPayload = z.infer<typeof FloatSinkPayloadSchema>;

@@ -10506,5 +10506,497 @@
       "answerId": "n10"
     },
     "promptLang": "vi-VN"
+  },
+  {
+    "id": "en.choi.107",
+    "skillId": "en.vocab",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "memory-flip",
+    "prompt": "Lật thẻ: tìm từ tiếng Anh và hình đi cùng nhau!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Lúc đầu nhìn thật kỹ chỗ của từng thẻ nhé.",
+      "Lật một từ, rồi nhớ xem hình của nó nằm ở đâu.",
+      "apple = quả táo · banana = quả chuối · orange = quả cam"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "apple"
+          },
+          "right": {
+            "asset": "apple"
+          }
+        },
+        {
+          "left": {
+            "text": "banana"
+          },
+          "right": {
+            "asset": "banana"
+          }
+        },
+        {
+          "left": {
+            "text": "orange"
+          },
+          "right": {
+            "asset": "orange"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "en.choi.108",
+    "skillId": "en.vocab",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "memory-flip",
+    "prompt": "Lật thẻ: tìm từ tiếng Anh và hình đi cùng nhau!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Lúc đầu nhìn thật kỹ chỗ của từng thẻ nhé.",
+      "Lật một từ, rồi nhớ xem hình của nó nằm ở đâu.",
+      "grapes = nho · mango = xoài · lemon = chanh · pear = lê"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "grapes"
+          },
+          "right": {
+            "asset": "grapes"
+          }
+        },
+        {
+          "left": {
+            "text": "mango"
+          },
+          "right": {
+            "asset": "mango"
+          }
+        },
+        {
+          "left": {
+            "text": "lemon"
+          },
+          "right": {
+            "asset": "lemon"
+          }
+        },
+        {
+          "left": {
+            "text": "pear"
+          },
+          "right": {
+            "asset": "pear"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "en.tan.111",
+    "skillId": "en.vocab",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "memory-flip",
+    "prompt": "Lật thẻ: tìm từ tiếng Anh và hình đi cùng nhau!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Lúc đầu nhìn thật kỹ chỗ của từng thẻ nhé.",
+      "Lật một từ, rồi nhớ xem hình của nó nằm ở đâu.",
+      "strawberry = dâu tây · pineapple = dứa · coconut = dừa · cherry = anh đào · watermelon = dưa hấu"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "strawberry"
+          },
+          "right": {
+            "asset": "strawberry"
+          }
+        },
+        {
+          "left": {
+            "text": "pineapple"
+          },
+          "right": {
+            "asset": "pineapple"
+          }
+        },
+        {
+          "left": {
+            "text": "coconut"
+          },
+          "right": {
+            "asset": "coconut"
+          }
+        },
+        {
+          "left": {
+            "text": "cherry"
+          },
+          "right": {
+            "asset": "cherry"
+          }
+        },
+        {
+          "left": {
+            "text": "watermelon"
+          },
+          "right": {
+            "asset": "watermelon"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "en2.choi.131",
+    "skillId": "en.animals",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "memory-flip",
+    "prompt": "Lật thẻ: tìm từ tiếng Anh và hình đi cùng nhau!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Lúc đầu nhìn thật kỹ chỗ của từng thẻ nhé.",
+      "Lật một từ, rồi nhớ xem hình của nó nằm ở đâu.",
+      "cat = con mèo · dog = con chó · fish = con cá"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "cat"
+          },
+          "right": {
+            "asset": "cat"
+          }
+        },
+        {
+          "left": {
+            "text": "dog"
+          },
+          "right": {
+            "asset": "dog"
+          }
+        },
+        {
+          "left": {
+            "text": "fish"
+          },
+          "right": {
+            "asset": "fish"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "en2.choi.132",
+    "skillId": "en.animals",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "memory-flip",
+    "prompt": "Lật thẻ: tìm từ tiếng Anh và hình đi cùng nhau!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Lúc đầu nhìn thật kỹ chỗ của từng thẻ nhé.",
+      "Lật một từ, rồi nhớ xem hình của nó nằm ở đâu.",
+      "monkey = con khỉ · lion = sư tử · rabbit = con thỏ · pig = con lợn"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "monkey"
+          },
+          "right": {
+            "asset": "monkey"
+          }
+        },
+        {
+          "left": {
+            "text": "lion"
+          },
+          "right": {
+            "asset": "lion"
+          }
+        },
+        {
+          "left": {
+            "text": "rabbit"
+          },
+          "right": {
+            "asset": "rabbit"
+          }
+        },
+        {
+          "left": {
+            "text": "pig"
+          },
+          "right": {
+            "asset": "pig"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "en2.tan.160",
+    "skillId": "en.animals",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "memory-flip",
+    "prompt": "Lật thẻ: tìm từ tiếng Anh và hình đi cùng nhau!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Lúc đầu nhìn thật kỹ chỗ của từng thẻ nhé.",
+      "Lật một từ, rồi nhớ xem hình của nó nằm ở đâu.",
+      "giraffe = hươu cao cổ · zebra = ngựa vằn · turtle = con rùa · octopus = bạch tuộc · butterfly = con bướm"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "giraffe"
+          },
+          "right": {
+            "asset": "giraffe"
+          }
+        },
+        {
+          "left": {
+            "text": "zebra"
+          },
+          "right": {
+            "asset": "zebra"
+          }
+        },
+        {
+          "left": {
+            "text": "turtle"
+          },
+          "right": {
+            "asset": "turtle"
+          }
+        },
+        {
+          "left": {
+            "text": "octopus"
+          },
+          "right": {
+            "asset": "octopus"
+          }
+        },
+        {
+          "left": {
+            "text": "butterfly"
+          },
+          "right": {
+            "asset": "butterfly"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "en3.choi.131",
+    "skillId": "en.house",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "memory-flip",
+    "prompt": "Lật thẻ: tìm từ tiếng Anh và hình đi cùng nhau!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Lúc đầu nhìn thật kỹ chỗ của từng thẻ nhé.",
+      "Lật một từ, rồi nhớ xem hình của nó nằm ở đâu.",
+      "bed = cái giường · cup = cái cốc · chair = cái ghế"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "bed"
+          },
+          "right": {
+            "asset": "bed"
+          }
+        },
+        {
+          "left": {
+            "text": "cup"
+          },
+          "right": {
+            "asset": "cup"
+          }
+        },
+        {
+          "left": {
+            "text": "chair"
+          },
+          "right": {
+            "asset": "chair"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "en3.choi.132",
+    "skillId": "en.house",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "memory-flip",
+    "prompt": "Lật thẻ: tìm từ tiếng Anh và hình đi cùng nhau!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Lúc đầu nhìn thật kỹ chỗ của từng thẻ nhé.",
+      "Lật một từ, rồi nhớ xem hình của nó nằm ở đâu.",
+      "spoon = cái thìa · plate = cái đĩa · fork = cái nĩa · bowl = cái bát"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "spoon"
+          },
+          "right": {
+            "asset": "spoon"
+          }
+        },
+        {
+          "left": {
+            "text": "plate"
+          },
+          "right": {
+            "asset": "plate"
+          }
+        },
+        {
+          "left": {
+            "text": "fork"
+          },
+          "right": {
+            "asset": "fork"
+          }
+        },
+        {
+          "left": {
+            "text": "bowl"
+          },
+          "right": {
+            "asset": "bowl"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "en3.tan.160",
+    "skillId": "en.house",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "memory-flip",
+    "prompt": "Lật thẻ: tìm từ tiếng Anh và hình đi cùng nhau!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Lúc đầu nhìn thật kỹ chỗ của từng thẻ nhé.",
+      "Lật một từ, rồi nhớ xem hình của nó nằm ở đâu.",
+      "mirror = cái gương · umbrella = cái ô · toothbrush = bàn chải đánh răng · broom = cái chổi · key = chìa khóa"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "mirror"
+          },
+          "right": {
+            "asset": "mirror"
+          }
+        },
+        {
+          "left": {
+            "text": "umbrella"
+          },
+          "right": {
+            "asset": "umbrella"
+          }
+        },
+        {
+          "left": {
+            "text": "toothbrush"
+          },
+          "right": {
+            "asset": "toothbrush"
+          }
+        },
+        {
+          "left": {
+            "text": "broom"
+          },
+          "right": {
+            "asset": "broom"
+          }
+        },
+        {
+          "left": {
+            "text": "key"
+          },
+          "right": {
+            "asset": "key"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "en4.choi.22",
+    "skillId": "en.vocab",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "memory-flip",
+    "prompt": "Lật thẻ: tìm từ tiếng Anh và hình đi cùng nhau!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Lúc đầu nhìn thật kỹ chỗ của từng thẻ nhé.",
+      "Lật một từ, rồi nhớ xem hình của nó nằm ở đâu.",
+      "bread = bánh mì · milk = sữa · egg = quả trứng"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "bread"
+          },
+          "right": {
+            "asset": "bread"
+          }
+        },
+        {
+          "left": {
+            "text": "milk"
+          },
+          "right": {
+            "asset": "milk"
+          }
+        },
+        {
+          "left": {
+            "text": "egg"
+          },
+          "right": {
+            "asset": "egg"
+          }
+        }
+      ]
+    }
   }
 ]

@@ -46,6 +46,11 @@ export const DragMatchPayloadSchema = z.object({
   pairs: z.array(z.object({ left: CardSchema, right: CardSchema })).min(2).max(6),
 });
 
+/** Lật thẻ tìm cặp: cùng dạng cặp với drag-match, nhưng các thẻ úp và trộn chung một lưới. */
+export const MemoryFlipPayloadSchema = z.object({
+  pairs: z.array(z.object({ left: CardSchema, right: CardSchema })).min(2).max(6),
+});
+
 export const OrderSequencePayloadSchema = z.object({
   /** Thứ tự đúng; giao diện tự xáo trộn. */
   tokens: z.array(z.string().min(1)).min(2).max(8),
@@ -89,4 +94,5 @@ export const PAYLOAD_SCHEMAS: Record<MiniGameType, z.ZodType> = {
   "listen-choose": ListenChoosePayloadSchema,
   "float-sink-lab": FloatSinkPayloadSchema,
   "sort-bins": SortBinsPayloadSchema,
+  "memory-flip": MemoryFlipPayloadSchema,
 };

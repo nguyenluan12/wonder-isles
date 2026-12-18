@@ -996,3 +996,20 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 @keyframes g-wobble { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
 @keyframes g-tentacle { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
 @keyframes g-blink { 0% { fill: #ef4444; } 100% { fill: #fde047; } }
+/* Lật thẻ */
+.memory { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; }
+.memory-grid { display: grid; gap: 10px; width: min(100%, 520px); }
+.memory-card { position: relative; aspect-ratio: 4 / 5; min-height: 88px; padding: 0; border: none; background: none; perspective: 700px; cursor: pointer; border-radius: 16px; }
+.memory-inner { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 0.38s cubic-bezier(0.3, 1.4, 0.5, 1); }
+.memory-card[data-face="down"] .memory-inner { transform: rotateY(180deg); }
+.memory-front, .memory-back { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: 16px; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.memory-front { margin: 0; width: auto; min-height: 0; }
+.memory-back { transform: rotateY(180deg); border: 3px solid #1e3a8a; box-shadow: 0 4px 0 #1e3a8a; background: radial-gradient(circle at 50% 45%, #fde047 0 14%, transparent 15%), repeating-linear-gradient(45deg, #3b82f6 0 10px, #2563eb 10px 20px); }
+.memory-back::after { content: "?"; font-size: 1.9rem; font-weight: 900; color: #1e3a8a; }
+.memory-matched .memory-front { background: #dcfce7; border-color: #22c55e; box-shadow: 0 4px 0 #16a34a; }
+.memory-pop .memory-inner { animation: memory-pop 0.45s ease-out; }
+.memory-card.hint-glow { box-shadow: 0 0 0 4px #facc15, 0 0 18px 6px #fde04799; }
+.memory-note { margin: 0; font-weight: 700; color: #475569; text-align: center; }
+.memory[data-peek] .memory-note { color: #b45309; }
+@keyframes memory-pop { 0% { transform: scale(1); } 40% { transform: scale(1.12) rotate(-3deg); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .memory-inner { transition: none; } .memory-pop .memory-inner { animation: none; } }
