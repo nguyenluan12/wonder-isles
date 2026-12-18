@@ -141,3 +141,29 @@ test("the child opens the home island, gets the welcome gift and places it in th
   await page.getByRole("button", { name: /Đảo Nhà Của Em/ }).click();
   await expect(page.getByRole("button", { name: /Vào Vườn · 1 món/ })).toBeVisible();
 });
+
+test("a teacher adds the class, starts a question set from a sample, assigns it, and a student is led to it", async ({ page }) => {
+  await page.goto("/#/parent");
+  const gate = await page.getByText(/Để vào, hãy tính/).textContent();
+  const [, a, b] = gate!.match(/(\d+) × (\d+)/)!;
+  await page.getByLabel(/Để vào, hãy tính/).fill(String(Number(a) * Number(b)));
+  await page.getByRole("button", { name: "Vào" }).click();
+  await page.getByRole("button", { name: /Tôi là giáo viên/ }).click();
+
+  await page.getByLabel("Tên học sinh, mỗi dòng một bạn").fill("1. Trần Bình\n2. Nguyễn An");
+  await page.getByRole("button", { name: "Thêm 2 học sinh" }).click();
+  await expect(page.getByRole("table", { name: "Tổng quan lớp" })).toBeVisible();
+
+  await page.getByRole("tab", { name: /Soạn bài/ }).click();
+  await page.getByRole("button", { name: /Dùng bộ mẫu “Thế giới quanh em”/ }).click();
+  await expect(page.getByText(/đang mở trên Đảo Của Em với 8 câu/)).toBeVisible();
+
+  await page.getByRole("tab", { name: /Lớp học/ }).click();
+  await page.getByLabel(/Giao cho cả lớp:/).selectOption({ label: "Thế giới quanh em" });
+  await page.getByRole("button", { name: "Giao cho cả lớp" }).click();
+  await expect(page.getByText(/Đã giao cho 2 bạn/)).toBeVisible();
+
+  await page.goto("/#/");
+  await page.getByRole("button", { name: /Nguyễn An/ }).click();
+  await expect(page.getByText(/Có bài được giao nè: Thế giới quanh em/)).toBeVisible();
+});
