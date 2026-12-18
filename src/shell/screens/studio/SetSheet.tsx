@@ -1,0 +1,86 @@
+import { useTranslation } from "react-i18next";
+import type { CustomSet } from "../../../content/custom";
+import { questionProblem } from "../../../content/custom";
+import { hashString, mulberry32, shuffle } from "../../../lib/random";
+import { answerSummary } from "./draft";
+
+const LETTERS = "ABCDEF";
+
+/** Phiếu bài tập in từ một bộ đề: mỗi dạng câu có cách làm trên giấy; trang sau là đáp án. */
+export function SetSheet({ set, onClose }: { set: CustomSet; onClose(): void }) {
+  const { t } = useTranslation();
+  const questions = set.questions.filter((q) => questionProblem(q) === null);
+  /** Xáo cố định theo id; nếu tình cờ trùng thứ tự gốc thì xoay một bước để phiếu không lộ đáp án. */
+  const mix = <T,>(id: string, xs: T[]) => {
+    const out = shuffle(mulberry32(hashString(id)), xs);
+    return xs.length > 1 && out.every((x, i) => x === xs[i]) ? [...out.slice(1), out[0]] : out;
+  };
+  const choiceOrder = (id: string, answers: string[]) => mix(id, answers.map((a, i) => ({ a, correct: i === 0 })));
+
+  return (
+    <div className="cert-overlay" role="dialog" aria-modal="true" aria-label={t("studio.sheetTitle")}>
+      <article className="ws-sheet set-sheet print-sheet" aria-label={t("studio.sheetTitle")}>
+        <header className="ws-head">
+          <h2>{set.name}</h2>
+          <p>{t("studio.sheetName")}</p>
+          <p className="ws-meta">{t("worksheet.dateLine")}</p>
+        </header>
+        <ol className="sheet-list">
+          {questions.map((q) => (
+            <li key={q.id}>
+              <p className="sheet-q">{q.prompt}</p>
+              {(q.kind ?? "choice") === "choice" && (
+                <p className="sheet-choices">
+                  {choiceOrder(q.id, q.answers).map((c, i) => (
+                    <span key={c.a}>
+                      {LETTERS[i]}. {c.a}
+                    </span>
+                  ))}
+                </p>
+              )}
+              {q.kind === "truefalse" && <p className="sheet-choices">{t("studio.sheetTrueFalse")}</p>}
+              {q.kind === "number" && <p className="sheet-choices"><span className="ws-blank sheet-blank" /></p>}
+              {q.kind === "order" && (
+                <>
+                  <p className="sheet-help">{t("studio.sheetOrder")}</p>
+                  <p className="sheet-choices">
+                    {mix(q.id, q.answers).map((a) => (
+                      <span key={a}>☐ {a}</span>
+                    ))}
+                  </p>
+                </>
+              )}
+              {q.kind === "pairs" && (
+                <>
+                  <p className="sheet-help">{t("studio.sheetPairs")}</p>
+                  <div className="sheet-pairs">
+                    <ul>{(q.pairs ?? []).map((p) => <li key={p.left}>{p.left} •</li>)}</ul>
+                    <ul>{mix(q.id, (q.pairs ?? []).map((p) => p.right)).map((r) => <li key={r}>• {r}</li>)}</ul>
+                  </div>
+                </>
+              )}
+            </li>
+          ))}
+        </ol>
+        <p className="ws-cheer">{t("worksheet.cheer")}</p>
+        <section className="ws-answers" aria-label={t("studio.sheetAnswers")}>
+          <h3>{t("studio.sheetAnswers")}</h3>
+          <ol className="sheet-answers">
+            {questions.map((q) => {
+              const letter = (q.kind ?? "choice") === "choice" ? `${LETTERS[choiceOrder(q.id, q.answers).findIndex((c) => c.correct)]}. ` : "";
+              return <li key={q.id}>{letter}{answerSummary(q)}</li>;
+            })}
+          </ol>
+        </section>
+      </article>
+      <div className="cert-actions">
+        <button type="button" className="btn" onClick={onClose}>
+          {t("common.back")}
+        </button>
+        <button type="button" className="btn btn-primary" onClick={() => window.print()}>
+          {t("worksheet.print")}
+        </button>
+      </div>
+    </div>
+  );
+}

@@ -2,7 +2,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
-import { assetDef } from "../../assets/theme";
+import { assetDef, guardianKey } from "../../assets/theme";
 import { findRegion } from "../../content/registry";
 import { playSfx } from "../../platform/sfx";
 import { GuardianFace } from "./GuardianFace";
@@ -40,7 +40,7 @@ export function LighthouseCinematic({ regionId, name, onDone }: { regionId: stri
   }, [still]);
 
   const region = findRegion(regionId)?.region;
-  const guardian = assetDef(`guardian-${regionId}`).label;
+  const guardian = assetDef(guardianKey(regionId)).label;
   return createPortal(
     <div className="lh-film" role="dialog" aria-modal="true" aria-label={t("lighthouse.title")} data-phase={phase}>
       <div className="lh-sky" aria-hidden>

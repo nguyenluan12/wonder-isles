@@ -28,5 +28,5 @@ export function totalStars(nodes: NodeResults): number {
 export function isRegionUnlocked(regions: Region[], regionId: string, nodes: NodeResults): boolean {
   const idx = regions.findIndex((r) => r.id === regionId);
   if (idx < 0) return false;
-  return idx === 0 || isRegionConquered(regions[idx - 1], nodes);
+  return idx === 0 || regions[idx].open === true || isRegionConquered(regions[idx - 1], nodes);
 }

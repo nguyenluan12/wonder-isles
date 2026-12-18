@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { buildCustomSubject, CUSTOM_MIN, exportQuestions, mergeQuestions, parseQuestionsFile, type CustomQuestion } from "./custom";
+import { isRegionUnlocked } from "../core/progression";
+import { buildCustomSubject, CUSTOM_MIN, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, questionProblem, SAMPLE_SETS, type CustomQuestion } from "./custom";
 import type { MultipleChoicePayload } from "./types";
 import { validateItem } from "./validate";
 
@@ -55,5 +56,127 @@ describe("question files", () => {
 
   it("merges imported questions without duplicating ids", () => {
     expect(mergeQuestions([q(1), q(2)], [q(2), q(3)]).map((x) => x.id)).toEqual(["q1", "q2", "q3"]);
+  });
+});
+
+describe("question kinds", () => {
+  const six = (extra: Partial<CustomQuestion>) => [1, 2, 3, 4, 5, 6].map((n) => ({ ...q(n), ...extra }));
+  const first = (qs: CustomQuestion[]) => buildCustomSubject(qs)!.items![0];
+
+  it("turns true/false statements into a fixed Đúng / Sai choice", () => {
+    const item = first(six({ kind: "truefalse", answers: ["Sai"] }));
+    const p = item.payload as MultipleChoicePayload;
+    expect(item.minigame).toBe("multiple-choice");
+    expect(p.choices.map((c) => c.text)).toEqual(["Đúng", "Sai"]);
+    expect(p.choices.find((c) => c.id === p.answerId)?.text).toBe("Sai");
+  });
+
+  it("turns number questions into keypad items", () => {
+    const item = first(six({ kind: "number", answers: ["12"] }));
+    expect(item.minigame).toBe("number-input");
+    expect(item.payload).toMatchObject({ answer: 12 });
+  });
+
+  it("turns ordering questions into order-sequence items", () => {
+    const item = first(six({ kind: "order", answers: ["Thức dậy", "Đánh răng", "Ăn sáng"] }));
+    expect(item.minigame).toBe("order-sequence");
+    expect(item.payload).toEqual({ tokens: ["Thức dậy", "Đánh răng", "Ăn sáng"], lang: "vi-VN" });
+  });
+
+  it("turns pair questions into matching items", () => {
+    const pairs = [{ left: "mèo", right: "cat" }, { left: "chó", right: "dog" }];
+    const item = first(six({ kind: "pairs", answers: [], pairs }));
+    expect(item.minigame).toBe("drag-match");
+    expect(item.payload).toEqual({ pairs: [{ left: { text: "mèo" }, right: { text: "cat" } }, { left: { text: "chó" }, right: { text: "dog" } }] });
+  });
+
+  it("produces only valid items, and skips broken questions", () => {
+    const qs: CustomQuestion[] = [
+      ...six({}),
+      { id: "n", prompt: "Bao nhiêu?", answers: ["mười"], kind: "number" },
+      { id: "o", prompt: "Xếp", answers: ["một"], kind: "order" },
+      { id: "p", prompt: "Nối", answers: [], kind: "pairs", pairs: [{ left: "a", right: "" }, { left: "b", right: "c" }] },
+    ];
+    expect(questionProblem(qs[6])).toBe("number");
+    expect(questionProblem(qs[7])).toBe("order");
+    expect(questionProblem(qs[8])).toBe("pairs");
+    expect(questionProblem(qs[0])).toBeNull();
+    const s = buildCustomSubject(qs)!;
+    expect(s.items).toHaveLength(18);
+    for (const item of s.items!) {
+      const r = validateItem(item);
+      expect(r.ok, r.ok ? "" : r.error).toBe(true);
+    }
+  });
+});
+
+describe("question sets", () => {
+  const inSet = (n: number, setId: string, setName: string): CustomQuestion => ({ ...q(n), id: `${setId}-${n}`, setId, setName });
+
+  it("groups questions into sets in the order they first appear; unnamed questions form the parents' set", () => {
+    const qs = [inSet(1, "s1", "Toán lớp 1"), q(2), inSet(3, "s1", "Toán lớp 1")];
+    expect(customSets(qs).map((s) => [s.id, s.name, s.regionId, s.questions.length])).toEqual([
+      ["s1", "Toán lớp 1", "bo-de-s1", 2],
+      ["", "Bộ câu hỏi của bố mẹ", "bo-cau-hoi", 1],
+    ]);
+  });
+
+  it("makes one open region per set with at least 6 playable questions, each drawing only its own questions", () => {
+    const qs = [...[1, 2, 3, 4, 5, 6].map((n) => inSet(n, "s1", "Toán lớp 1")), ...[1, 2, 3].map((n) => inSet(n, "s2", "Tiếng Việt")), ...[1, 2, 3, 4, 5, 6].map(q)];
+    const s = buildCustomSubject(qs)!;
+    expect(s.regions.map((r) => [r.id, r.name, r.open])).toEqual([
+      ["bo-de-s1", "Toán lớp 1", true],
+      ["bo-cau-hoi", "Bộ câu hỏi của bố mẹ", true],
+    ]);
+    expect(s.regions[0].nodes[3]).toMatchObject({ id: "bo-de-s1.challenge", title: "Hộ Vệ Toán lớp 1" });
+    const skill = s.regions[0].skills[0];
+    expect(s.items!.filter((i) => i.skillId === skill).every((i) => i.id.includes(":s1-"))).toBe(true);
+    expect(s.regions[1].skills).toEqual(["custom.quiz"]);
+  });
+
+  it("keeps every custom region unlocked", () => {
+    const qs = [...[1, 2, 3, 4, 5, 6].map((n) => inSet(n, "s1", "A")), ...[1, 2, 3, 4, 5, 6].map((n) => inSet(n, "s2", "B"))];
+    const s = buildCustomSubject(qs)!;
+    expect(isRegionUnlocked(s.regions, "bo-de-s2", {})).toBe(true);
+  });
+});
+
+describe("pasting questions", () => {
+  it("reads one question per line, separated by | or tabs (pasted from Excel)", () => {
+    const r = parsePastedQuestions(
+      ["# dòng ghi chú", "Thủ đô Việt Nam? | Hà Nội | Huế | Đà Nẵng", "Cá sống dưới nước. | Đúng", "5 + 7 = ? | = 12", "Xếp từ bé đến lớn | 1 -> 5 -> 9", "Nối từ | mèo = cat | chó = dog", "Mặt Trời\tNóng\tLạnh", ""].join("\n"),
+    );
+    expect(r.errors).toEqual([]);
+    expect(r.questions.map((x) => [x.kind, x.prompt, x.answers, x.pairs])).toEqual([
+      ["choice", "Thủ đô Việt Nam?", ["Hà Nội", "Huế", "Đà Nẵng"], undefined],
+      ["truefalse", "Cá sống dưới nước.", ["Đúng"], undefined],
+      ["number", "5 + 7 = ?", ["12"], undefined],
+      ["order", "Xếp từ bé đến lớn", ["1", "5", "9"], undefined],
+      ["pairs", "Nối từ", [], [{ left: "mèo", right: "cat" }, { left: "chó", right: "dog" }]],
+      ["choice", "Mặt Trời", ["Nóng", "Lạnh"], undefined],
+    ]);
+    expect(new Set(r.questions.map((x) => x.id)).size).toBe(6);
+  });
+
+  it("reports the lines it cannot read", () => {
+    const r = parsePastedQuestions("Chỉ có câu hỏi\nĐúng không? | \nSố mấy? | = mười");
+    expect(r.questions).toHaveLength(0);
+    expect(r.errors.map((e) => e.line)).toEqual([1, 2, 3]);
+  });
+});
+
+describe("question files v2", () => {
+  it("round-trips kinds and sets, and still reads version 1 files", () => {
+    const qs: CustomQuestion[] = [{ id: "a", prompt: "Nối", answers: [], kind: "pairs", pairs: [{ left: "1", right: "một" }, { left: "2", right: "hai" }], setId: "s", setName: "Số" }];
+    expect(parseQuestionsFile(exportQuestions(qs))).toEqual({ ok: true, value: qs });
+    expect(parseQuestionsFile(JSON.stringify({ format: "qdtt-questions", version: 1, questions: [q(1)] }))).toEqual({ ok: true, value: [q(1)] });
+  });
+
+  it("has ready-made sample sets that are all playable", () => {
+    expect(SAMPLE_SETS.length).toBeGreaterThanOrEqual(2);
+    for (const set of SAMPLE_SETS) {
+      expect(set.questions.length).toBeGreaterThanOrEqual(CUSTOM_MIN);
+      expect(set.questions.every((x) => questionProblem(x) === null)).toBe(true);
+    }
   });
 });

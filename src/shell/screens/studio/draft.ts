@@ -1,0 +1,92 @@
+import { FALSE, TRUE, type CustomKind, type CustomQuestion } from "../../../content/custom";
+
+export const MAX_STEPS = 6;
+export const MAX_PAIRS = 6;
+
+/** Nội dung đang gõ trong form soạn câu — đủ chỗ cho mọi dạng câu. */
+export type Draft = {
+  kind: CustomKind;
+  prompt: string;
+  correct: string;
+  wrong: string[];
+  truth: typeof TRUE | typeof FALSE;
+  number: string;
+  steps: string[];
+  pairs: { left: string; right: string }[];
+  image: string | null;
+};
+
+export const emptyDraft = (kind: CustomKind = "choice"): Draft => ({
+  kind,
+  prompt: "",
+  correct: "",
+  wrong: ["", "", ""],
+  truth: TRUE,
+  number: "",
+  steps: Array(MAX_STEPS).fill(""),
+  pairs: Array.from({ length: MAX_PAIRS }, () => ({ left: "", right: "" })),
+  image: null,
+});
+
+export const KIND_HAS_PICTURE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: true, order: false, pairs: false };
+
+/** Form → câu hỏi (chưa gắn id/bộ đề). */
+export function draftToQuestion(d: Draft): Omit<CustomQuestion, "id"> {
+  const prompt = d.prompt.trim();
+  const image = KIND_HAS_PICTURE[d.kind] && d.image ? { image: d.image } : {};
+  switch (d.kind) {
+    case "choice":
+      return { kind: "choice", prompt, answers: [d.correct.trim(), ...d.wrong.map((w) => w.trim()).filter(Boolean)], ...image };
+    case "truefalse":
+      return { kind: "truefalse", prompt, answers: [d.truth], ...image };
+    case "number":
+      return { kind: "number", prompt, answers: [d.number.trim()], ...image };
+    case "order":
+      return { kind: "order", prompt, answers: d.steps.map((s) => s.trim()).filter(Boolean) };
+    case "pairs":
+      return {
+        kind: "pairs",
+        prompt,
+        answers: [],
+        pairs: d.pairs.map((p) => ({ left: p.left.trim(), right: p.right.trim() })).filter((p) => p.left || p.right),
+      };
+  }
+}
+
+/** Câu hỏi → form (để sửa). */
+export function questionToDraft(q: CustomQuestion): Draft {
+  const d = emptyDraft(q.kind ?? "choice");
+  d.prompt = q.prompt;
+  d.image = q.image ?? null;
+  switch (d.kind) {
+    case "choice":
+      d.correct = q.answers[0] ?? "";
+      d.wrong = [...q.answers.slice(1), "", "", ""].slice(0, 3);
+      break;
+    case "truefalse":
+      d.truth = q.answers[0] === FALSE ? FALSE : TRUE;
+      break;
+    case "number":
+      d.number = q.answers[0] ?? "";
+      break;
+    case "order":
+      d.steps = [...q.answers, ...Array(MAX_STEPS).fill("")].slice(0, MAX_STEPS);
+      break;
+    case "pairs":
+      d.pairs = [...(q.pairs ?? []), ...Array.from({ length: MAX_PAIRS }, () => ({ left: "", right: "" }))].slice(0, MAX_PAIRS);
+      break;
+  }
+  return d;
+}
+
+/** Tóm tắt đáp án một dòng, cho danh sách câu và đáp án trên phiếu. */
+export function answerSummary(q: CustomQuestion): string {
+  switch (q.kind ?? "choice") {
+    case "order":
+      return q.answers.join(" → ");
+    case "pairs":
+      return (q.pairs ?? []).map((p) => `${p.left} — ${p.right}`).join("; ");
+    default:
+      return q.answers[0] ?? "";
+  }
+}

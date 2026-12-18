@@ -1,82 +1,268 @@
 import { z } from "zod";
 import { hashString, mulberry32, shuffle } from "../lib/random";
-import { TIERS, type Item, type MultipleChoicePayload, type SubjectModule } from "./types";
+import { TIERS, type Item, type Region, type SubjectModule, type Tier } from "./types";
 
-/** Câu hỏi phụ huynh/giáo viên tự soạn. `answers[0]` là đáp án đúng. */
-export type CustomQuestion = { id: string; prompt: string; answers: string[]; /** Khóa tài nguyên trong theme pack. */ image?: string };
+/** Dạng câu tự soạn, mỗi dạng ứng với một mini-game có sẵn. */
+export const CUSTOM_KINDS = ["choice", "truefalse", "number", "order", "pairs"] as const;
+export type CustomKind = (typeof CUSTOM_KINDS)[number];
+
+/**
+ * Câu hỏi phụ huynh/giáo viên tự soạn.
+ * - choice (mặc định): `answers[0]` là đáp án đúng, còn lại là phương án sai (2–4 phương án).
+ * - truefalse: `answers = ["Đúng"]` hoặc `["Sai"]`.
+ * - number: `answers = ["12"]` (số nguyên 0–9999, trẻ bấm bàn phím số).
+ * - order: `answers` là các bước theo thứ tự đúng (2–6).
+ * - pairs: `pairs` là 2–6 cặp cần nối.
+ * `setId`/`setName`: thuộc bộ đề nào (không có = bộ mặc định của bố mẹ).
+ */
+export type CustomQuestion = {
+  id: string;
+  prompt: string;
+  answers: string[];
+  /** Khóa tài nguyên trong theme pack. */
+  image?: string;
+  kind?: CustomKind;
+  pairs?: { left: string; right: string }[];
+  setId?: string;
+  setName?: string;
+};
 
 export const CUSTOM_MIN = 6;
 export const CUSTOM_REGION_ID = "bo-cau-hoi";
+export const DEFAULT_SET_NAME = "Bộ câu hỏi của bố mẹ";
+export const TRUE = "Đúng";
+export const FALSE = "Sai";
+export const PROMPT_MAX = 160;
+export const ANSWER_MAX = 60;
 
-function toItem(q: CustomQuestion, tier: (typeof TIERS)[number]): Item | null {
-  const answers = q.answers.map((a) => a.trim()).filter(Boolean);
-  if (!q.prompt.trim() || answers.length < 2) return null;
-  const choices = shuffle(
-    mulberry32(hashString(q.id)),
-    answers.map((text, i) => ({ id: `a${i}`, text })),
-  );
-  const payload: MultipleChoicePayload = { ...(q.image ? { visuals: [{ asset: q.image, count: 1 }] } : {}), choices, answerId: "a0" };
-  return {
-    id: `custom:${tier}:${q.id}`,
-    skillId: "custom.quiz",
-    tier,
-    difficulty: 1,
-    minigame: "multiple-choice",
-    prompt: q.prompt.trim(),
-    promptLang: "vi-VN",
-    hints: ["Đọc kỹ câu hỏi nhé!", "Loại bớt những đáp án chắc chắn sai.", `Đáp án đúng: ${answers[0]}`],
-    payload,
-  };
+export type CustomSet = { id: string; name: string; regionId: string; skillId: string; questions: CustomQuestion[] };
+
+export const setRegionId = (setId: string) => (setId ? `bo-de-${setId}` : CUSTOM_REGION_ID);
+const setSkillId = (setId: string) => (setId ? `custom.${setId}` : "custom.quiz");
+
+const clean = (xs: string[]) => xs.map((a) => a.trim()).filter(Boolean);
+const NUMBER = /^\d{1,4}$/;
+
+/** Câu có chơi được không; trả về tên dạng câu bị lỗi, hoặc null nếu hợp lệ. */
+export function questionProblem(q: CustomQuestion): CustomKind | "prompt" | null {
+  const kind = q.kind ?? "choice";
+  if (!q.prompt.trim()) return "prompt";
+  const answers = clean(q.answers);
+  switch (kind) {
+    case "choice":
+      return answers.length >= 2 ? null : kind;
+    case "truefalse":
+      return answers[0] === TRUE || answers[0] === FALSE ? null : kind;
+    case "number":
+      return answers.length === 1 && NUMBER.test(answers[0]) ? null : kind;
+    case "order":
+      return answers.length >= 2 && answers.length <= 6 ? null : kind;
+    case "pairs": {
+      const pairs = (q.pairs ?? []).filter((p) => p.left.trim() || p.right.trim());
+      return pairs.length >= 2 && pairs.length <= 6 && pairs.every((p) => p.left.trim() && p.right.trim()) ? null : kind;
+    }
+  }
 }
 
-/** Dựng "Đảo Của Em" từ bộ câu hỏi tự soạn; chưa đủ câu thì trả về null (đảo chưa hiện). */
+function toItem(q: CustomQuestion, tier: Tier, skillId: string): Item | null {
+  if (questionProblem(q) !== null) return null;
+  const answers = clean(q.answers);
+  const prompt = q.prompt.trim();
+  const base = { id: `custom:${tier}:${q.id}`, skillId, tier, difficulty: 1 as const, prompt, promptLang: "vi-VN" as const };
+  const visuals = q.image ? { visuals: [{ asset: q.image, count: 1 }] } : {};
+  switch (q.kind ?? "choice") {
+    case "choice": {
+      const choices = shuffle(
+        mulberry32(hashString(q.id)),
+        answers.slice(0, 6).map((text, i) => ({ id: `a${i}`, text })),
+      );
+      return {
+        ...base,
+        minigame: "multiple-choice",
+        hints: ["Đọc kỹ câu hỏi nhé!", "Loại bớt những đáp án chắc chắn sai.", `Đáp án đúng: ${answers[0]}`],
+        payload: { ...visuals, choices, answerId: "a0" },
+      };
+    }
+    case "truefalse":
+      return {
+        ...base,
+        minigame: "multiple-choice",
+        hints: ["Đọc kỹ câu nhé!", "Câu này nói đúng hay nói sai nhỉ?", `Đáp án: ${answers[0]}`],
+        payload: { ...visuals, choices: [{ id: "t", text: TRUE }, { id: "f", text: FALSE }], answerId: answers[0] === TRUE ? "t" : "f" },
+      };
+    case "number":
+      return {
+        ...base,
+        minigame: "number-input",
+        hints: ["Đọc kỹ câu hỏi nhé!", "Dùng ngón tay hoặc giấy nháp để tính.", `Đáp án: ${answers[0]}`],
+        payload: { ...visuals, answer: Number(answers[0]) },
+      };
+    case "order":
+      return {
+        ...base,
+        minigame: "order-sequence",
+        hints: ["Cái gì đến trước nhỉ?", `Đầu tiên là: ${answers[0]}`, `Thứ tự đúng: ${answers.join(" → ")}`],
+        payload: { tokens: answers, lang: "vi-VN" },
+      };
+    case "pairs": {
+      const pairs = (q.pairs ?? []).filter((p) => p.left.trim() || p.right.trim()).map((p) => ({ left: p.left.trim(), right: p.right.trim() }));
+      return {
+        ...base,
+        minigame: "drag-match",
+        hints: ["Ghép từng cặp hợp với nhau nhé.", `Ví dụ: ${pairs[0].left} — ${pairs[0].right}`, pairs.map((p) => `${p.left} — ${p.right}`).join(", ")],
+        payload: { pairs: pairs.map((p) => ({ left: { text: p.left }, right: { text: p.right } })) },
+      };
+    }
+  }
+}
+
+/** Gom câu theo bộ đề, theo thứ tự xuất hiện. */
+export function customSets(questions: CustomQuestion[]): CustomSet[] {
+  const sets = new Map<string, CustomSet>();
+  for (const q of questions) {
+    const id = q.setId ?? "";
+    let set = sets.get(id);
+    if (!set) {
+      set = { id, name: q.setName?.trim() || DEFAULT_SET_NAME, regionId: setRegionId(id), skillId: setSkillId(id), questions: [] };
+      sets.set(id, set);
+    }
+    set.questions.push(q);
+  }
+  return [...sets.values()];
+}
+
+export const playableCount = (set: CustomSet) => set.questions.filter((q) => questionProblem(q) === null).length;
+
+/** Dựng "Đảo Của Em": mỗi bộ đề đủ câu là một vùng mở sẵn; chưa bộ nào đủ thì trả về null (đảo chưa hiện). */
 export function buildCustomSubject(questions: CustomQuestion[]): SubjectModule | null {
-  const items = TIERS.flatMap((tier) => questions.map((q) => toItem(q, tier))).filter((i): i is Item => i !== null);
-  if (items.length < CUSTOM_MIN * TIERS.length) return null;
-  const id = CUSTOM_REGION_ID;
+  const ready = customSets(questions).filter((s) => playableCount(s) >= CUSTOM_MIN);
+  if (ready.length === 0) return null;
+  const regions: Region[] = ready.map((s) => ({
+    id: s.regionId,
+    islandId: "cua-em",
+    name: s.name,
+    skills: [s.skillId],
+    open: true,
+    nodes: [
+      { id: `${s.regionId}.practice-1`, kind: "practice", title: "Luyện tập 1" },
+      { id: `${s.regionId}.practice-2`, kind: "practice", title: "Luyện tập 2" },
+      { id: `${s.regionId}.practice-3`, kind: "practice", title: "Luyện tập 3" },
+      { id: `${s.regionId}.challenge`, kind: "challenge", title: `Hộ Vệ ${s.regionId === CUSTOM_REGION_ID ? "Đảo Của Em" : s.name}` },
+    ],
+  }));
   return {
     id: "custom",
     island: { id: "cua-em", name: "Đảo Của Em", icon: "island-custom", color: "#ec4899", mapPosition: { x: 26, y: 22 } },
-    skills: [{ id: "custom.quiz", name: "Bộ câu hỏi của bố mẹ", tiers: [...TIERS] }],
-    regions: [
-      {
-        id,
-        islandId: "cua-em",
-        name: "Bộ câu hỏi của bố mẹ",
-        skills: ["custom.quiz"],
-        nodes: [
-          { id: `${id}.practice-1`, kind: "practice", title: "Luyện tập 1" },
-          { id: `${id}.practice-2`, kind: "practice", title: "Luyện tập 2" },
-          { id: `${id}.practice-3`, kind: "practice", title: "Luyện tập 3" },
-          { id: `${id}.challenge`, kind: "challenge", title: "Hộ Vệ Đảo Của Em" },
-        ],
-      },
-    ],
+    skills: ready.map((s) => ({ id: s.skillId, name: s.name, tiers: [...TIERS] })),
+    regions,
     lessons: [],
-    items,
+    items: ready.flatMap((s) => TIERS.flatMap((tier) => s.questions.map((q) => toItem(q, tier, s.skillId)))).filter((i): i is Item => i !== null),
   };
 }
+
+/** Câu đầu tiên của bộ (dải Chồi) dưới dạng Item — để "Chơi thử". */
+export function previewItem(q: CustomQuestion): Item | null {
+  return toItem(q, "choi", "custom.preview");
+}
+
+// ---------- Dán nhiều câu một lần ----------
+
+export type PasteResult = { questions: CustomQuestion[]; errors: { line: number; text: string }[] };
+
+const ORDER_SPLIT = /\s*(?:->|→)\s*/;
+
+/**
+ * Mỗi dòng một câu, các phần ngăn bằng `|` hoặc Tab (dán từ Excel). Dòng bắt đầu bằng `#` bị bỏ qua.
+ * - `Câu hỏi | đáp án đúng | sai | sai` → trắc nghiệm
+ * - `Câu hỏi | Đúng` (hoặc `Sai`) → đúng/sai
+ * - `Câu hỏi | = 12` → điền số
+ * - `Câu hỏi | bước 1 -> bước 2 -> bước 3` → sắp xếp
+ * - `Câu hỏi | mèo = cat | chó = dog` → nối cặp
+ */
+export function parsePastedQuestions(text: string, set?: { setId: string; setName: string }): PasteResult {
+  const questions: CustomQuestion[] = [];
+  const errors: PasteResult["errors"] = [];
+  text.split(/\r?\n/).forEach((raw, i) => {
+    const line = raw.trim();
+    if (!line || line.startsWith("#")) return;
+    const parts = line.split(/\s*[|\t]\s*/).map((p) => p.trim());
+    const prompt = parts[0].slice(0, PROMPT_MAX);
+    const rest = parts.slice(1).filter(Boolean).map((p) => p.slice(0, ANSWER_MAX));
+    let q: CustomQuestion | null = null;
+    const base = { id: crypto.randomUUID(), prompt, ...(set?.setId ? set : {}) };
+    if (rest.length === 1 && rest[0].startsWith("=")) {
+      q = { ...base, kind: "number", answers: [rest[0].slice(1).trim()] };
+    } else if (rest.length === 1 && /^(đúng|sai)$/i.test(rest[0])) {
+      q = { ...base, kind: "truefalse", answers: [/^đúng$/i.test(rest[0]) ? TRUE : FALSE] };
+    } else if (rest.length === 1 && ORDER_SPLIT.test(rest[0])) {
+      q = { ...base, kind: "order", answers: rest[0].split(ORDER_SPLIT).map((s) => s.trim()).filter(Boolean) };
+    } else if (rest.length >= 2 && rest.every((p) => /^[^=]+=[^=]+$/.test(p))) {
+      q = { ...base, kind: "pairs", answers: [], pairs: rest.map((p) => { const [left, right] = p.split("="); return { left: left.trim(), right: right.trim() }; }) };
+    } else if (rest.length >= 2) {
+      q = { ...base, kind: "choice", answers: rest.slice(0, 4) };
+    }
+    if (q && questionProblem(q) === null) questions.push(q);
+    else errors.push({ line: i + 1, text: line });
+  });
+  return { questions, errors };
+}
+
+// ---------- Bộ mẫu ----------
+
+const sample = (setId: string, setName: string, qs: Omit<CustomQuestion, "id" | "setId" | "setName">[]) => ({
+  name: setName,
+  questions: qs.map((q, i): CustomQuestion => ({ ...q, id: `${setId}-${i + 1}`, setId, setName })),
+});
+
+/** Bộ đề mẫu để phụ huynh/giáo viên bắt đầu nhanh (thêm vào rồi sửa tùy ý). */
+export const SAMPLE_SETS = [
+  sample("mau-the-gioi", "Mẫu: Thế giới quanh em", [
+    { kind: "choice", prompt: "Con vật nào biết bay?", answers: ["Con chim", "Con cá", "Con mèo"], image: "bird" },
+    { kind: "truefalse", prompt: "Cá sống dưới nước.", answers: [TRUE], image: "fish" },
+    { kind: "truefalse", prompt: "Mặt Trời mọc vào ban đêm.", answers: [FALSE], image: "sun" },
+    { kind: "number", prompt: "Một tuần có mấy ngày?", answers: ["7"] },
+    { kind: "order", prompt: "Xếp lại một buổi sáng của em", answers: ["Thức dậy", "Đánh răng", "Ăn sáng", "Đi học"] },
+    { kind: "pairs", prompt: "Nối con vật với tiếng kêu", answers: [], pairs: [{ left: "Con mèo", right: "Meo meo" }, { left: "Con chó", right: "Gâu gâu" }, { left: "Con gà", right: "Ò ó o" }] },
+    { kind: "choice", prompt: "Quả nào có màu vàng?", answers: ["Quả chuối", "Quả dưa hấu", "Quả táo đỏ"], image: "banana" },
+    { kind: "number", prompt: "Con mèo có mấy chân?", answers: ["4"], image: "cat" },
+  ]),
+  sample("mau-tieng-viet", "Mẫu: Tiếng Việt lớp 1", [
+    { kind: "choice", prompt: "Từ nào viết đúng chính tả?", answers: ["con nghé", "con ngé", "con nghẹ"] },
+    { kind: "choice", prompt: "Chữ nào đứng đầu từ “bóng”?", answers: ["b", "d", "p"], image: "ball" },
+    { kind: "truefalse", prompt: "“Mẹ” có dấu nặng.", answers: [TRUE] },
+    { kind: "order", prompt: "Xếp thành câu đúng", answers: ["Em", "yêu", "mẹ", "lắm"] },
+    { kind: "pairs", prompt: "Nối từ trái nghĩa", answers: [], pairs: [{ left: "to", right: "nhỏ" }, { left: "cao", right: "thấp" }, { left: "nóng", right: "lạnh" }] },
+    { kind: "number", prompt: "Từ “hoa” có mấy chữ cái?", answers: ["3"] },
+    { kind: "choice", prompt: "Từ nào chỉ con vật?", answers: ["con thỏ", "cái bàn", "quả cam"], image: "rabbit" },
+  ]),
+];
+
+// ---------- File chia sẻ ----------
 
 const FILE_FORMAT = "qdtt-questions";
 
 const QuestionFileSchema = z.object({
   format: z.literal(FILE_FORMAT),
-  version: z.literal(1),
+  version: z.union([z.literal(1), z.literal(2)]),
   questions: z
     .array(
       z.object({
         id: z.string().min(1),
-        prompt: z.string().trim().min(1).max(160),
-        answers: z.array(z.string().max(60)).min(2).max(4),
+        prompt: z.string().trim().min(1).max(PROMPT_MAX),
+        answers: z.array(z.string().max(ANSWER_MAX)).max(6),
         image: z.string().min(1).max(40).optional(),
+        kind: z.enum(CUSTOM_KINDS).optional(),
+        pairs: z.array(z.object({ left: z.string().max(ANSWER_MAX), right: z.string().max(ANSWER_MAX) })).max(6).optional(),
+        setId: z.string().min(1).max(40).optional(),
+        setName: z.string().min(1).max(60).optional(),
       }),
     )
-    .max(500),
+    .max(1000),
 });
 
 /** Nội dung file .json để chia sẻ bộ câu hỏi. */
 export function exportQuestions(questions: CustomQuestion[]): string {
-  return JSON.stringify({ format: FILE_FORMAT, version: 1, questions }, null, 2);
+  return JSON.stringify({ format: FILE_FORMAT, version: 2, questions }, null, 2);
 }
 
 export function parseQuestionsFile(text: string): { ok: true; value: CustomQuestion[] } | { ok: false; error: string } {
@@ -87,7 +273,9 @@ export function parseQuestionsFile(text: string): { ok: true; value: CustomQuest
     return { ok: false, error: "not-json" };
   }
   const r = QuestionFileSchema.safeParse(data);
-  return r.success ? { ok: true, value: r.data.questions } : { ok: false, error: "invalid-format" };
+  if (!r.success) return { ok: false, error: "invalid-format" };
+  if (r.data.questions.some((q) => questionProblem(q) === "prompt")) return { ok: false, error: "invalid-format" };
+  return { ok: true, value: r.data.questions };
 }
 
 /** Thêm câu nhập vào cuối, bỏ câu trùng id. */

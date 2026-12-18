@@ -529,30 +529,113 @@ describe("parent corner", () => {
 });
 
 describe("question studio", () => {
-  it("lets a parent write questions until Đảo Của Em opens", async () => {
-    const store = await renderApp("#/parent", withChild());
+  const enterStudio = async () => {
     await screen.findByText(/Để vào, hãy tính/);
     const label = screen.getByText(/Để vào, hãy tính/).textContent!.match(/(\d+) × (\d+)/)!;
     fireEvent.change(screen.getByLabelText(/Để vào, hãy tính/), { target: { value: String(Number(label[1]) * Number(label[2])) } });
     fireEvent.click(screen.getByRole("button", { name: "Vào" }));
-    fireEvent.click(await screen.findByRole("tab", { name: /Xưởng câu hỏi/ }));
-    for (let i = 1; i <= 6; i++) {
-      fireEvent.change(screen.getByLabelText("Câu hỏi"), { target: { value: `Thủ đô Việt Nam ${i}?` } });
-      fireEvent.change(screen.getByLabelText(/Đáp án đúng/), { target: { value: "Hà Nội" } });
-      fireEvent.change(screen.getByLabelText(/Đáp án sai 1/), { target: { value: "Huế" } });
-      if (i === 1) fireEvent.click(screen.getByRole("button", { name: "con mèo" }));
-      fireEvent.click(screen.getByRole("button", { name: "Thêm câu hỏi" }));
-      await screen.findByText(`Thủ đô Việt Nam ${i}?`);
-    }
-    expect(await screen.findByText(/Đảo Của Em đang mở với 6 câu hỏi/)).toBeInTheDocument();
-    expect(store.getState().customQuestions[0]).toMatchObject({ answers: ["Hà Nội", "Huế"], image: "cat" });
-    expect(store.getState().customQuestions[1].image).toBeUndefined();
-    fireEvent.click(screen.getByRole("button", { name: "Xóa câu: Thủ đô Việt Nam 1?" }));
-    expect(await screen.findByText(/Đã có 5 câu/)).toBeInTheDocument();
+    fireEvent.click(await screen.findByRole("tab", { name: /Soạn bài/ }));
+  };
+
+  it("lets a grown-up write every kind of question into a named set until it opens on Đảo Của Em", async () => {
+    const store = await renderApp("#/parent", withChild());
+    await enterStudio();
+    fireEvent.click(await screen.findByRole("button", { name: "Tạo bộ đề mới" }));
+    fireEvent.change(screen.getByLabelText("Tên bộ đề mới"), { target: { value: "Toán lớp 1" } });
+    fireEvent.click(screen.getByRole("button", { name: "Tạo" }));
+    expect(await screen.findByText(/Bộ “Toán lớp 1” có 0 câu/)).toBeInTheDocument();
+
+    // Trắc nghiệm, có hình
+    fireEvent.change(screen.getByLabelText("Câu hỏi"), { target: { value: "Con nào kêu meo meo?" } });
+    fireEvent.change(screen.getByLabelText(/Đáp án đúng/), { target: { value: "Con mèo" } });
+    fireEvent.change(screen.getByLabelText(/Đáp án sai 1/), { target: { value: "Con chó" } });
+    fireEvent.click(screen.getByRole("button", { name: "con mèo" }));
+    fireEvent.click(screen.getByRole("button", { name: "Thêm câu hỏi" }));
+    await screen.findByText("Con nào kêu meo meo?");
+
+    // Đúng / Sai
+    fireEvent.click(screen.getByRole("radio", { name: /Đúng \/ Sai/ }));
+    fireEvent.change(screen.getByLabelText("Câu hỏi"), { target: { value: "Cá sống dưới nước." } });
+    fireEvent.click(screen.getByRole("radio", { name: "Câu này đúng" }));
+    fireEvent.click(screen.getByRole("button", { name: "Thêm câu hỏi" }));
+    await screen.findByText("Cá sống dưới nước.");
+
+    // Điền số
+    fireEvent.click(screen.getByRole("radio", { name: /Điền số/ }));
+    fireEvent.change(screen.getByLabelText("Câu hỏi"), { target: { value: "5 + 7 = ?" } });
+    fireEvent.change(screen.getByLabelText("Đáp số"), { target: { value: "12" } });
+    fireEvent.click(screen.getByRole("button", { name: "Thêm câu hỏi" }));
+    await screen.findByText("5 + 7 = ?");
+
+    // Sắp xếp
+    fireEvent.click(screen.getByRole("radio", { name: /Sắp xếp/ }));
+    fireEvent.change(screen.getByLabelText("Câu hỏi"), { target: { value: "Xếp từ bé đến lớn" } });
+    ["1", "5", "9"].forEach((v, i) => fireEvent.change(screen.getByLabelText(`Bước ${i + 1}`), { target: { value: v } }));
+    fireEvent.click(screen.getByRole("button", { name: "Thêm câu hỏi" }));
+    await screen.findByText("Xếp từ bé đến lớn");
+
+    // Nối cặp
+    fireEvent.click(screen.getByRole("radio", { name: /Nối cặp/ }));
+    fireEvent.change(screen.getByLabelText("Câu hỏi"), { target: { value: "Nối số với chữ" } });
+    fireEvent.change(screen.getByLabelText("Cặp 1 — bên trái"), { target: { value: "1" } });
+    fireEvent.change(screen.getByLabelText("Cặp 1 — bên phải"), { target: { value: "một" } });
+    fireEvent.change(screen.getByLabelText("Cặp 2 — bên trái"), { target: { value: "2" } });
+    fireEvent.change(screen.getByLabelText("Cặp 2 — bên phải"), { target: { value: "hai" } });
+    fireEvent.click(screen.getByRole("button", { name: "Thêm câu hỏi" }));
+    await screen.findByText("Nối số với chữ");
+
+    expect(screen.getByText(/Bộ “Toán lớp 1” có 5 câu\. Cần ít nhất 6 câu/)).toBeInTheDocument();
+
+    // Dán nhiều câu
+    fireEvent.click(screen.getByText("Dán nhiều câu một lần (từ Word, Excel…)"));
+    fireEvent.change(screen.getByLabelText("Các câu hỏi, mỗi dòng một câu"), { target: { value: "2 + 2 = ? | = 4\nchỉ có câu hỏi" } });
+    expect(screen.getByText(/Đọc được 1 câu/)).toBeInTheDocument();
+    expect(screen.getByText(/Dòng chưa đọc được: 2/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Thêm 1 câu" }));
+    expect(await screen.findByText(/Bộ “Toán lớp 1” đang mở trên Đảo Của Em với 6 câu/)).toBeInTheDocument();
+
+    const qs = store.getState().customQuestions;
+    expect(qs.map((q) => q.kind)).toEqual(["choice", "truefalse", "number", "order", "pairs", "number"]);
+    expect(qs.every((q) => q.setName === "Toán lớp 1" && q.setId === qs[0].setId)).toBe(true);
+    expect(qs[0]).toMatchObject({ answers: ["Con mèo", "Con chó"], image: "cat" });
+    expect(qs[1].answers).toEqual(["Đúng"]);
+    expect(qs[4].pairs).toEqual([{ left: "1", right: "một" }, { left: "2", right: "hai" }]);
+  });
+
+  it("edits, previews, deletes, prints and shares questions; sample sets get a grown-up started", async () => {
+    const store = await renderApp("#/parent", withChild());
+    await enterStudio();
+    fireEvent.click(await screen.findByRole("button", { name: /Dùng bộ mẫu “Mẫu: Thế giới quanh em”/ }));
+    expect(await screen.findByText(/đang mở trên Đảo Của Em với 8 câu/)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Sửa câu: Một tuần có mấy ngày?" }));
+    expect(screen.getByLabelText("Đáp số")).toHaveValue("7");
+    fireEvent.change(screen.getByLabelText("Câu hỏi"), { target: { value: "Một tuần có bao nhiêu ngày?" } });
+    fireEvent.click(screen.getByRole("button", { name: "Lưu thay đổi" }));
+    expect(await screen.findByText("Một tuần có bao nhiêu ngày?")).toBeInTheDocument();
+    expect(store.getState().customQuestions).toHaveLength(8);
+
+    fireEvent.click(screen.getByRole("button", { name: "Chơi thử: Con vật nào biết bay?" }));
+    const preview = await screen.findByRole("dialog", { name: "Chơi thử" });
+    expect(within(preview).getByText("Con vật nào biết bay?")).toBeInTheDocument();
+    fireEvent.click(within(preview).getByRole("button", { name: /Con chim/ }));
+    expect(await within(preview).findByText("Đúng rồi!")).toBeInTheDocument();
+    fireEvent.click(within(preview).getByRole("button", { name: "Đóng" }));
+
+    fireEvent.click(screen.getByRole("button", { name: "In phiếu bài tập" }));
+    const sheet = await screen.findByRole("dialog", { name: "Phiếu bài tập" });
+    expect(within(sheet).getByText("Mẫu: Thế giới quanh em")).toBeInTheDocument();
+    expect(within(sheet).getAllByText(/Mặt Trời mọc vào ban đêm/).length).toBeGreaterThan(0);
+    expect(within(sheet).getByRole("region", { name: "Đáp án" })).toHaveTextContent("Thức dậy → Đánh răng → Ăn sáng → Đi học");
+    fireEvent.click(within(sheet).getByRole("button", { name: "Quay lại" }));
+
+    fireEvent.click(screen.getByRole("button", { name: "Xóa câu: Con mèo có mấy chân?" }));
+    expect(await screen.findByText(/với 7 câu/)).toBeInTheDocument();
 
     const file = new File([exportQuestions([{ id: "new", prompt: "Câu nhập?", answers: ["A", "B"] }])], "bo.json", { type: "application/json" });
     fireEvent.change(screen.getByLabelText(/Nhập file/), { target: { files: [file] } });
     expect(await screen.findByText("Đã nhập thêm 1 câu.")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Bộ câu hỏi của bố mẹ/ }));
     expect(await screen.findByText("Câu nhập?")).toBeInTheDocument();
   });
 });

@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { assetDef } from "../../assets/theme";
+import { assetDef, guardianKey } from "../../assets/theme";
 import { playSfx } from "../../platform/sfx";
 import { companionOf, useActive, useAutoSpeak } from "../hooks";
 import { Asset } from "./Asset";
@@ -35,7 +35,7 @@ export function RegionStory({ regionId, regionName, onDone }: { regionId: string
   const { t } = useTranslation();
   const { profile, progress } = useActive();
   const [step, setStep] = useState(0);
-  const guardian = assetDef(`guardian-${regionId}`).label;
+  const guardian = assetDef(guardianKey(regionId)).label;
   const lines = [t("story.arrive", { region: regionName }), t("story.guardian", { guardian, region: regionName }), t("story.go")];
   const speaker = step === 1 ? "guardian" : "companion";
   useAutoSpeak(lines[step], "vi-VN", `${regionId}-${step}`);

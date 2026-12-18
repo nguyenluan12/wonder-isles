@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
-import { assetDef } from "../../../assets/theme";
+import { assetDef, guardianKey } from "../../../assets/theme";
 import { createItemSource } from "../../../content/itemSource";
 import { findRegion } from "../../../content/registry";
 import type { Item, Tier } from "../../../content/types";
@@ -40,7 +40,7 @@ export function GuardianVisit({ regionId, tier }: { regionId: string; tier: Tier
   const [round, setRound] = useState(0);
   const [outcome, setOutcome] = useState<Outcome>(null);
   const [seen] = useState(() => new Set<string>());
-  const asset = `guardian-${regionId}`;
+  const asset = guardianKey(regionId);
   const name = assetDef(asset).label;
   const seed = useMemo(() => Math.floor(Math.random() * 2 ** 31), []);
   const item = useMemo(() => (open ? quizFor(regionId, tier, seed + round, seen) : null), [open, round, regionId, tier, seed, seen]);

@@ -1,0 +1,329 @@
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { assetDef } from "../../../assets/theme";
+import {
+  ANSWER_MAX,
+  CUSTOM_KINDS,
+  FALSE,
+  PROMPT_MAX,
+  questionProblem,
+  TRUE,
+  type CustomQuestion,
+} from "../../../content/custom";
+import { Asset } from "../../components/Asset";
+import {
+  draftToQuestion,
+  KIND_HAS_PICTURE,
+  MAX_PAIRS,
+  MAX_STEPS,
+  type Draft,
+} from "./draft";
+import { QuestionPreview } from "./QuestionPreview";
+
+/** Hình cho phép chọn trong Xưởng câu hỏi (khóa trong theme pack). */
+const PICTURES = [
+  "apple",
+  "banana",
+  "orange",
+  "watermelon",
+  "cat",
+  "dog",
+  "bird",
+  "fish",
+  "elephant",
+  "monkey",
+  "lion",
+  "rabbit",
+  "sun",
+  "moon",
+  "rainbow",
+  "bulb",
+  "book",
+  "ball",
+  "shape-circle",
+  "shape-square",
+  "shape-triangle",
+  "obj-clock",
+  "bed",
+  "cup",
+];
+
+/** Số ô hiện ra: đã điền + 1 ô trống, trong khoảng [min, max]. */
+const visible = (filled: number, min: number, max: number) =>
+  Math.min(max, Math.max(min, filled + 1));
+
+/** Form soạn/sửa một câu hỏi, đổi ô nhập theo dạng câu. */
+export function QuestionForm({
+  title,
+  draft,
+  setDraft,
+  editing,
+  onSubmit,
+  onCancel,
+}: {
+  title: string;
+  draft: Draft;
+  setDraft(d: Draft): void;
+  editing: boolean;
+  onSubmit(q: Omit<CustomQuestion, "id">): Promise<void>;
+  onCancel(): void;
+}) {
+  const { t } = useTranslation();
+  const [preview, setPreview] = useState(false);
+  const question = draftToQuestion(draft);
+  const problem = questionProblem({ id: "draft", ...question });
+  const touched = draft.prompt.trim() !== "";
+  const lastFilled = (xs: boolean[]) => xs.lastIndexOf(true) + 1;
+  const stepCount = visible(
+    lastFilled(draft.steps.map((s) => s.trim() !== "")),
+    3,
+    MAX_STEPS,
+  );
+  const pairCount = visible(
+    lastFilled(
+      draft.pairs.map((p) => p.left.trim() !== "" || p.right.trim() !== ""),
+    ),
+    2,
+    MAX_PAIRS,
+  );
+
+  return (
+    <>
+      <form
+        className="studio-form"
+        aria-label={title}
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (problem === null) void onSubmit(question);
+        }}
+      >
+        <h3>{title}</h3>
+        <fieldset className="kind-picker">
+          <legend>{t("studio.kind")}</legend>
+          {CUSTOM_KINDS.map((k) => (
+            <label
+              key={k}
+              className="kind-option"
+              data-on={draft.kind === k ? "true" : undefined}
+            >
+              <input
+                type="radio"
+                name="kind"
+                checked={draft.kind === k}
+                onChange={() => setDraft({ ...draft, kind: k })}
+              />
+              <strong>{t(`studio.kind_${k}`)}</strong>
+              <small>{t(`studio.help_${k}`)}</small>
+            </label>
+          ))}
+        </fieldset>
+
+        <label>
+          {t("studio.prompt")}
+          <input
+            value={draft.prompt}
+            maxLength={PROMPT_MAX}
+            onChange={(e) => setDraft({ ...draft, prompt: e.target.value })}
+          />
+        </label>
+
+        {draft.kind === "choice" && (
+          <>
+            <label>
+              <span>
+                <Asset k="ui-check" size="sm" decorative />{" "}
+                {t("studio.correct")}
+              </span>
+              <input
+                value={draft.correct}
+                maxLength={ANSWER_MAX}
+                onChange={(e) =>
+                  setDraft({ ...draft, correct: e.target.value })
+                }
+              />
+            </label>
+            {draft.wrong.map((w, i) => (
+              <label key={i}>
+                <span>
+                  <Asset k="ui-cross" size="sm" decorative />{" "}
+                  {t("studio.wrong", { n: i + 1 })}
+                </span>
+                <input
+                  value={w}
+                  maxLength={ANSWER_MAX}
+                  onChange={(e) =>
+                    setDraft({
+                      ...draft,
+                      wrong: draft.wrong.map((x, j) =>
+                        j === i ? e.target.value : x,
+                      ),
+                    })
+                  }
+                />
+              </label>
+            ))}
+          </>
+        )}
+
+        {draft.kind === "truefalse" && (
+          <div
+            className="truth-picker"
+            role="radiogroup"
+            aria-label={t("studio.kind_truefalse")}
+          >
+            {[TRUE, FALSE].map((v) => (
+              <label
+                key={v}
+                className="kind-option"
+                data-on={draft.truth === v ? "true" : undefined}
+              >
+                <input
+                  type="radio"
+                  name="truth"
+                  checked={draft.truth === v}
+                  onChange={() =>
+                    setDraft({ ...draft, truth: v as Draft["truth"] })
+                  }
+                />
+                {v === TRUE ? t("studio.isTrue") : t("studio.isFalse")}
+              </label>
+            ))}
+          </div>
+        )}
+
+        {draft.kind === "number" && (
+          <label>
+            {t("studio.number")}
+            <input
+              inputMode="numeric"
+              value={draft.number}
+              maxLength={4}
+              onChange={(e) =>
+                setDraft({
+                  ...draft,
+                  number: e.target.value.replace(/\D/g, ""),
+                })
+              }
+            />
+          </label>
+        )}
+
+        {draft.kind === "order" && (
+          <>
+            <p className="studio-help">{t("studio.stepsHelp")}</p>
+            {draft.steps.slice(0, stepCount).map((s, i) => (
+              <label key={i}>
+                {t("studio.step", { n: i + 1 })}
+                <input
+                  value={s}
+                  maxLength={ANSWER_MAX}
+                  onChange={(e) =>
+                    setDraft({
+                      ...draft,
+                      steps: draft.steps.map((x, j) =>
+                        j === i ? e.target.value : x,
+                      ),
+                    })
+                  }
+                />
+              </label>
+            ))}
+          </>
+        )}
+
+        {draft.kind === "pairs" &&
+          draft.pairs.slice(0, pairCount).map((p, i) => (
+            <div key={i} className="pair-row">
+              <input
+                aria-label={t("studio.pairLeft", { n: i + 1 })}
+                placeholder={t("studio.pairLeft", { n: i + 1 })}
+                value={p.left}
+                maxLength={ANSWER_MAX}
+                onChange={(e) =>
+                  setDraft({
+                    ...draft,
+                    pairs: draft.pairs.map((x, j) =>
+                      j === i ? { ...x, left: e.target.value } : x,
+                    ),
+                  })
+                }
+              />
+              <span aria-hidden>↔</span>
+              <input
+                aria-label={t("studio.pairRight", { n: i + 1 })}
+                placeholder={t("studio.pairRight", { n: i + 1 })}
+                value={p.right}
+                maxLength={ANSWER_MAX}
+                onChange={(e) =>
+                  setDraft({
+                    ...draft,
+                    pairs: draft.pairs.map((x, j) =>
+                      j === i ? { ...x, right: e.target.value } : x,
+                    ),
+                  })
+                }
+              />
+            </div>
+          ))}
+
+        {KIND_HAS_PICTURE[draft.kind] && (
+          <fieldset className="picture-picker">
+            <legend>{t("studio.picture")}</legend>
+            <button
+              type="button"
+              aria-pressed={draft.image === null}
+              className="picture"
+              onClick={() => setDraft({ ...draft, image: null })}
+            >
+              {t("studio.noPicture")}
+            </button>
+            {PICTURES.map((key) => (
+              <button
+                type="button"
+                key={key}
+                aria-pressed={draft.image === key}
+                aria-label={assetDef(key).label}
+                className="picture"
+                onClick={() => setDraft({ ...draft, image: key })}
+              >
+                <Asset k={key} size="sm" decorative />
+              </button>
+            ))}
+          </fieldset>
+        )}
+
+        {touched && problem !== null && (
+          <p className="studio-problem">{t(`studio.problem_${problem}`)}</p>
+        )}
+        <div className="studio-form-actions">
+          <button
+            type="submit"
+            className="btn btn-primary"
+            disabled={problem !== null}
+          >
+            {editing ? t("studio.saveEdit") : t("studio.add")}
+          </button>
+          <button
+            type="button"
+            className="btn"
+            disabled={problem !== null}
+            onClick={() => setPreview(true)}
+          >
+            {t("studio.previewDraft")}
+          </button>
+          {editing && (
+            <button type="button" className="btn" onClick={onCancel}>
+              {t("studio.cancelEdit")}
+            </button>
+          )}
+        </div>
+      </form>
+      {preview && (
+        <QuestionPreview
+          question={question}
+          onClose={() => setPreview(false)}
+        />
+      )}
+    </>
+  );
+}

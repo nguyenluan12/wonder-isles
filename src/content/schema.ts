@@ -64,6 +64,8 @@ export const RegionSchema = z.object({
   name: z.string().min(1),
   skills: z.array(z.string().min(1)).min(1),
   nodes: z.array(NodeDefSchema).min(1),
+  /** Vùng mở sẵn, không cần chinh phục vùng trước (bộ đề tự soạn). */
+  open: z.boolean().optional(),
 });
 
 export const IslandSchema = z.object({

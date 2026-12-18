@@ -1,47 +1,68 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { CUSTOM_MIN, exportQuestions, mergeQuestions, parseQuestionsFile } from "../../content/custom";
-import { assetDef } from "../../assets/theme";
+import {
+  CUSTOM_MIN,
+  customSets,
+  DEFAULT_SET_NAME,
+  exportQuestions,
+  mergeQuestions,
+  parseQuestionsFile,
+  playableCount,
+  questionProblem,
+  SAMPLE_SETS,
+  setRegionId,
+  type CustomQuestion,
+  type CustomSet,
+} from "../../content/custom";
 import { useGame } from "../../state/GameProvider";
 import { Asset } from "../components/Asset";
+import { answerSummary, emptyDraft, questionToDraft, type Draft } from "./studio/draft";
+import { PastePanel } from "./studio/PastePanel";
+import { QuestionForm } from "./studio/QuestionForm";
+import { QuestionPreview } from "./studio/QuestionPreview";
+import { SetSheet } from "./studio/SetSheet";
 
-const EMPTY = { prompt: "", correct: "", wrong: ["", "", ""], image: null as string | null };
+const newSetId = () => crypto.randomUUID().replace(/-/g, "").slice(0, 10);
 
-/** Hình cho phép chọn trong Xưởng câu hỏi (khóa trong theme pack). */
-const PICTURES = [
-  "apple",
-  "banana",
-  "orange",
-  "watermelon",
-  "cat",
-  "dog",
-  "bird",
-  "fish",
-  "elephant",
-  "monkey",
-  "lion",
-  "rabbit",
-  "sun",
-  "moon",
-  "rainbow",
-  "bulb",
-  "book",
-  "ball",
-  "shape-circle",
-  "shape-square",
-  "shape-triangle",
-  "obj-clock",
-  "bed",
-  "cup",
-];
-
-/** Xưởng câu hỏi: phụ huynh/giáo viên tự soạn câu trắc nghiệm cho "Đảo Của Em". */
+/** Soạn bài: phụ huynh/giáo viên soạn các bộ đề (5 dạng câu) cho "Đảo Của Em", chơi thử, in phiếu, chia sẻ file. */
 export function QuestionStudio() {
   const { t } = useTranslation();
   const questions = useGame((s) => s.customQuestions);
   const save = useGame((s) => s.saveCustomQuestions);
-  const [draft, setDraft] = useState(EMPTY);
+  const [pending, setPending] = useState<{ id: string; name: string } | null>(null);
+  const [selected, setSelected] = useState<string | null>(null);
+  const [naming, setNaming] = useState<string | null>(null);
+  const [rename, setRename] = useState<string | null>(null);
+  const [draft, setDraft] = useState<Draft>(emptyDraft);
+  const [editing, setEditing] = useState<string | null>(null);
+  const [preview, setPreview] = useState<CustomQuestion | null>(null);
+  const [sheet, setSheet] = useState(false);
   const [fileMessage, setFileMessage] = useState<string | null>(null);
+
+  const sets: CustomSet[] = customSets(questions);
+  if (pending && !sets.some((s) => s.id === pending.id)) {
+    sets.push({ id: pending.id, name: pending.name, regionId: setRegionId(pending.id), skillId: "", questions: [] });
+  }
+  const current: CustomSet =
+    sets.find((s) => s.id === selected) ?? sets[0] ?? { id: "", name: DEFAULT_SET_NAME, regionId: setRegionId(""), skillId: "", questions: [] };
+  const setFields = (s: CustomSet) => (s.id ? { setId: s.id, setName: s.name } : s.name !== DEFAULT_SET_NAME ? { setName: s.name } : {});
+
+  const choose = (id: string) => {
+    setSelected(id);
+    setEditing(null);
+    setDraft(emptyDraft(draft.kind));
+    setRename(null);
+  };
+
+  const submit = async (q: Omit<CustomQuestion, "id">) => {
+    if (editing) {
+      await save(questions.map((x) => (x.id === editing ? { id: x.id, ...q, ...(x.setId ? { setId: x.setId } : {}), ...(x.setName ? { setName: x.setName } : {}) } : x)));
+      setEditing(null);
+    } else {
+      await save([...questions, { id: crypto.randomUUID(), ...q, ...setFields(current) }]);
+    }
+    setDraft(emptyDraft(q.kind));
+  };
 
   const download = () => {
     const url = URL.createObjectURL(new Blob([exportQuestions(questions)], { type: "application/json" }));
@@ -64,83 +85,181 @@ export function QuestionStudio() {
     setFileMessage(t("studio.imported", { count: merged.length - questions.length }));
   };
 
-  const wrong = draft.wrong.map((w) => w.trim()).filter(Boolean);
-  const canAdd = draft.prompt.trim() !== "" && draft.correct.trim() !== "" && wrong.length > 0;
-
-  const add = async () => {
-    if (!canAdd) return;
-    await save([
-      ...questions,
-      {
-        id: crypto.randomUUID(),
-        prompt: draft.prompt.trim(),
-        answers: [draft.correct.trim(), ...wrong],
-        ...(draft.image ? { image: draft.image } : {}),
-      },
-    ]);
-    setDraft(EMPTY);
-  };
-
+  const ready = playableCount(current);
   return (
     <section className="studio">
-      <p className="studio-status">
-        {questions.length >= CUSTOM_MIN
-          ? t("studio.open", { count: questions.length })
-          : t("studio.needMore", { count: questions.length, min: CUSTOM_MIN })}
-      </p>
+      <p className="studio-intro">{t("studio.intro", { min: CUSTOM_MIN })}</p>
 
-      <form
-        className="studio-form"
-        onSubmit={(e) => {
-          e.preventDefault();
-          void add();
-        }}
-      >
-        <label>
-          {t("studio.prompt")}
-          <input value={draft.prompt} maxLength={160} onChange={(e) => setDraft({ ...draft, prompt: e.target.value })} />
-        </label>
-        <label>
-          <Asset k="ui-check" size="sm" decorative /> {t("studio.correct")}
-          <input value={draft.correct} maxLength={60} onChange={(e) => setDraft({ ...draft, correct: e.target.value })} />
-        </label>
-        {draft.wrong.map((w, i) => (
-          <label key={i}>
-            <Asset k="ui-cross" size="sm" decorative /> {t("studio.wrong", { n: i + 1 })}
-            <input
-              value={w}
-              maxLength={60}
-              onChange={(e) => setDraft({ ...draft, wrong: draft.wrong.map((x, j) => (j === i ? e.target.value : x)) })}
-            />
-          </label>
-        ))}
-        <fieldset className="picture-picker">
-          <legend>{t("studio.picture")}</legend>
-          <button
-            type="button"
-            aria-pressed={draft.image === null}
-            className="picture"
-            onClick={() => setDraft({ ...draft, image: null })}
-          >
-            {t("studio.noPicture")}
+      <div className="set-bar" role="group" aria-label={t("studio.sets")}>
+        {sets.map((s) => (
+          <button key={s.id || "default"} type="button" className="set-chip" aria-pressed={s.id === current.id} onClick={() => choose(s.id)}>
+            {s.name} <span className="set-count">({s.questions.length})</span>
+            {playableCount(s) >= CUSTOM_MIN && <Asset k="ui-check" size="sm" decorative />}
           </button>
-          {PICTURES.map((key) => (
+        ))}
+        {naming === null ? (
+          <button type="button" className="set-chip set-new" onClick={() => setNaming("")}>
+            <Asset k="ui-plus" size="sm" decorative /> {t("studio.newSet")}
+          </button>
+        ) : (
+          <form
+            className="set-name-form"
+            onSubmit={(e) => {
+              e.preventDefault();
+              const name = naming.trim();
+              if (!name) return;
+              const id = newSetId();
+              setPending({ id, name });
+              setNaming(null);
+              choose(id);
+            }}
+          >
+            <label>
+              {t("studio.newSetName")}
+              <input autoFocus value={naming} maxLength={60} placeholder={t("studio.newSetPlaceholder")} onChange={(e) => setNaming(e.target.value)} />
+            </label>
+            <button type="submit" className="btn btn-primary btn-small" disabled={!naming.trim()}>
+              {t("studio.create")}
+            </button>
+            <button type="button" className="btn btn-small" onClick={() => setNaming(null)}>
+              {t("studio.cancel")}
+            </button>
+          </form>
+        )}
+      </div>
+
+      {questions.length === 0 && (
+        <div className="studio-samples">
+          <p>{t("studio.samples")}</p>
+          {SAMPLE_SETS.map((s) => (
             <button
+              key={s.name}
               type="button"
-              key={key}
-              aria-pressed={draft.image === key}
-              aria-label={assetDef(key).label}
-              className="picture"
-              onClick={() => setDraft({ ...draft, image: key })}
+              className="btn"
+              onClick={async () => {
+                await save(mergeQuestions(questions, s.questions));
+                choose(s.questions[0].setId ?? "");
+              }}
             >
-              <Asset k={key} size="sm" decorative />
+              {t("studio.useSample", { name: s.name })}
             </button>
           ))}
-        </fieldset>
-        <button type="submit" className="btn btn-primary" disabled={!canAdd}>
-          {t("studio.add")}
-        </button>
-      </form>
+        </div>
+      )}
+
+      <div className="set-head">
+        <p className="studio-status" role="status">
+          {ready >= CUSTOM_MIN
+            ? t("studio.setOpen", { name: current.name, count: ready })
+            : t("studio.setNeed", { name: current.name, count: ready, min: CUSTOM_MIN })}
+        </p>
+        <div className="set-actions">
+          {rename === null ? (
+            <button type="button" className="btn btn-small" onClick={() => setRename(current.name)}>
+              {t("studio.rename")}
+            </button>
+          ) : (
+            <form
+              className="set-name-form"
+              onSubmit={async (e) => {
+                e.preventDefault();
+                const name = rename.trim();
+                if (!name) return;
+                if (pending?.id === current.id) setPending({ ...pending, name });
+                await save(questions.map((q) => ((q.setId ?? "") === current.id ? { ...q, setName: name } : q)));
+                setRename(null);
+              }}
+            >
+              <label>
+                {t("studio.renameLabel")}
+                <input autoFocus value={rename} maxLength={60} onChange={(e) => setRename(e.target.value)} />
+              </label>
+              <button type="submit" className="btn btn-primary btn-small" disabled={!rename.trim()}>
+                {t("studio.rename")}
+              </button>
+            </form>
+          )}
+          <button type="button" className="btn btn-small" disabled={ready === 0} onClick={() => setSheet(true)}>
+            {t("studio.printSet")}
+          </button>
+          {current.questions.length > 0 && (
+            <button
+              type="button"
+              className="btn btn-small btn-danger"
+              onClick={async () => {
+                if (!window.confirm(t("studio.confirmDeleteSet", { name: current.name, count: current.questions.length }))) return;
+                await save(questions.filter((q) => (q.setId ?? "") !== current.id));
+                setSelected(null);
+              }}
+            >
+              {t("studio.deleteSet")}
+            </button>
+          )}
+        </div>
+      </div>
+
+      <QuestionForm
+        title={editing ? t("studio.editing") : t("studio.formTitle", { name: current.name })}
+        draft={draft}
+        setDraft={setDraft}
+        editing={editing !== null}
+        onSubmit={submit}
+        onCancel={() => {
+          setEditing(null);
+          setDraft(emptyDraft(draft.kind));
+        }}
+      />
+
+      <PastePanel set={current.id ? { setId: current.id, setName: current.name } : undefined} onAdd={(qs) => save([...questions, ...qs.map((q) => ({ ...q, ...setFields(current) }))])} />
+
+      {current.questions.length === 0 ? (
+        <p className="studio-help">{t("studio.empty")}</p>
+      ) : (
+        <ol className="studio-list">
+          {current.questions.map((q) => (
+            <li key={q.id} data-broken={questionProblem(q) !== null ? "true" : undefined}>
+              <span className="studio-q">
+                <span className="kind-badge">{t(`studio.kind_${q.kind ?? "choice"}`)}</span>
+                {q.image && <Asset k={q.image} size="sm" decorative />} <strong>{q.prompt}</strong>
+                <span className="studio-answer">
+                  <Asset k="ui-check" size="sm" decorative /> {answerSummary(q)}
+                </span>
+              </span>
+              <span className="studio-row-actions">
+                <button
+                  type="button"
+                  className="btn btn-small"
+                  aria-label={t("studio.edit", { prompt: q.prompt })}
+                  onClick={() => {
+                    setEditing(q.id);
+                    setDraft(questionToDraft(q));
+                    document.querySelector(".studio-form")?.scrollIntoView?.({ behavior: "smooth" });
+                  }}
+                >
+                  <Asset k="ui-pencil" size="sm" decorative />
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-small"
+                  aria-label={t("studio.preview", { prompt: q.prompt })}
+                  disabled={questionProblem(q) !== null}
+                  onClick={() => setPreview(q)}
+                >
+                  <Asset k="ui-play" size="sm" decorative />
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-small"
+                  aria-label={t("studio.remove", { prompt: q.prompt })}
+                  onClick={() => void save(questions.filter((x) => x.id !== q.id))}
+                >
+                  <Asset k="ui-trash" size="sm" decorative />
+                </button>
+              </span>
+            </li>
+          ))}
+        </ol>
+      )}
 
       <div className="studio-files">
         <button type="button" className="btn btn-small" disabled={questions.length === 0} onClick={download}>
@@ -153,24 +272,8 @@ export function QuestionStudio() {
         {fileMessage && <span role="status">{fileMessage}</span>}
       </div>
 
-      <ol className="studio-list">
-        {questions.map((q) => (
-          <li key={q.id}>
-            <span>
-              {q.image && <Asset k={q.image} size="sm" decorative />} 
-              <strong>{q.prompt}</strong> — <Asset k="ui-check" size="sm" decorative /> {q.answers[0]}
-            </span>
-            <button
-              type="button"
-              className="btn btn-small"
-              aria-label={t("studio.remove", { prompt: q.prompt })}
-              onClick={() => void save(questions.filter((x) => x.id !== q.id))}
-            >
-              <Asset k="ui-trash" size="md" decorative />
-            </button>
-          </li>
-        ))}
-      </ol>
+      {preview && <QuestionPreview question={preview} onClose={() => setPreview(null)} />}
+      {sheet && <SetSheet set={current} onClose={() => setSheet(false)} />}
     </section>
   );
 }

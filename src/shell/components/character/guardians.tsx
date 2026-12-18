@@ -40,7 +40,9 @@ export const GUARDIANS: Record<string, Def> = {
   "nha-cua-em": { p: pal("#fb923c", "#fed7aa", "#c2410c", "#431407", "#fff7ed", "#f9a8d4", "#be185d", "#16a34a"), ears: "point", snout: "muzzle", whiskers: true },
 };
 
-export const hasGuardianArt = (regionId: string) => regionId in GUARDIANS;
+/** Bộ đề tự soạn (`bo-de-*`) dùng chung Kỳ Lân của Đảo Của Em. */
+const artId = (regionId: string) => (regionId.startsWith("bo-de-") ? "bo-cau-hoi" : regionId);
+export const hasGuardianArt = (regionId: string) => artId(regionId) in GUARDIANS;
 
 const S = 2.6;
 const BODY = "M60 20 C88 20 104 40 104 66 C104 94 86 112 60 112 C34 112 16 94 16 66 C16 40 32 20 60 20 Z";
@@ -68,7 +70,7 @@ function DizzyEyes({ p, x1, x2, y }: { p: Palette; x1: number; x2: number; y: nu
 export function GuardianArt({ regionId, mood = "idle" }: { regionId: string; mood?: GuardianMood }) {
   const raw = useId().replace(/[^a-zA-Z0-9]/g, "");
   const id = `g${raw}`;
-  const def = GUARDIANS[regionId];
+  const def = GUARDIANS[artId(regionId)];
   if (!def) return null;
   const { p } = def;
   const u = paint(id);

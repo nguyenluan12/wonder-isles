@@ -1,3 +1,4 @@
+import { guardianKey } from "../../assets/theme";
 import { useTranslation } from "react-i18next";
 import { Navigate, useNavigate, useParams } from "react-router";
 import { isRegionUnlocked, totalStars } from "../../core/progression";
@@ -46,7 +47,7 @@ export function IslandScreen() {
                 aria-label={unlocked ? region.name : `${region.name} — ${t("region.locked")}`}
                 onClick={() => navigate(`/region/${region.id}`)}
               >
-                <span className="region-card-icon">{unlocked ? <Asset k={`guardian-${region.id}`} size="xl" /> : <Asset k="lock" size="xl" decorative />}</span>
+                <span className="region-card-icon">{unlocked ? <Asset k={guardianKey(region.id)} size="xl" /> : <Asset k="lock" size="xl" decorative />}</span>
                 <span className="region-card-name">{region.name}</span>
                 <span className="region-card-status">
                   {status.foggy ? <Asset k="fog" size="sm" decorative /> : status.conquered ? <Asset k="lighthouse" size="sm" decorative /> : null} <Asset k="star" size="sm" decorative /> {stars}

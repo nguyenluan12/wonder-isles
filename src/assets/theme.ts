@@ -345,6 +345,15 @@ export const THEME: Record<string, AssetDef> = {
   "ui-rocket": { emoji: "🚀", label: "bắt đầu" },
   "ui-island": { emoji: "🏝️", label: "hòn đảo" },
   "ui-plus": { emoji: "➕", label: "thêm" },
+  "ui-pencil": { emoji: "✏️", label: "sửa" },
+  "ui-play": { emoji: "▶️", label: "chơi thử" },
+  "ui-print": { emoji: "🖨️", label: "in" },
+  "ui-parent": { emoji: "🏡", label: "phụ huynh" },
+  "ui-teacher": { emoji: "🧑‍🏫", label: "giáo viên" },
+  "ui-account": { emoji: "👤", label: "tài khoản" },
+  "ui-child": { emoji: "🧒", label: "bé" },
+  "ui-key": { emoji: "🔑", label: "mật khẩu" },
+  "ui-mail": { emoji: "📧", label: "email" },
   "ui-family": { emoji: "🔐", label: "góc phụ huynh" },
   "ui-sparkles": { emoji: "✨", label: "lấp lánh" },
   "ui-hand": { emoji: "👆", label: "bàn tay chỉ" },
@@ -355,6 +364,11 @@ export const THEME: Record<string, AssetDef> = {
 };
 
 const FALLBACK: AssetDef = { emoji: "❓", label: "hình" };
+
+/** Khóa hình Hộ Vệ của một vùng; bộ đề tự soạn (`bo-de-*`) dùng chung Kỳ Lân của Đảo Của Em. */
+export function guardianKey(regionId: string): string {
+  return regionId.startsWith("bo-de-") ? "guardian-bo-cau-hoi" : `guardian-${regionId}`;
+}
 
 export function assetDef(key: string): AssetDef {
   return THEME[key] ?? FALLBACK;

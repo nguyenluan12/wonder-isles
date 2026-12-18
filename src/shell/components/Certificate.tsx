@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { findRegion } from "../../content/registry";
 import { isRegionConquered } from "../../core/progression";
-import { assetDef } from "../../assets/theme";
+import { assetDef, guardianKey } from "../../assets/theme";
 import type { Profile, ProfileProgress } from "../../platform/storage/model";
 import { companionOf } from "../hooks";
 import { Asset } from "./Asset";
@@ -33,7 +33,7 @@ export function Certificate({ profile, progress, regionId, date = new Date() }: 
         <p className="cert-to">{t("cert.to")}</p>
         <p className="cert-name">{profile.name}</p>
         <p className="cert-for">
-          {t("cert.for", { guardian: assetDef(`guardian-${region.id}`).label, region: region.name, island: subject.island.name })}
+          {t("cert.for", { guardian: assetDef(guardianKey(region.id)).label, region: region.name, island: subject.island.name })}
         </p>
         <p className="cert-stars" aria-label={t("cert.stars", { count: stars, total: region.nodes.length * 3 })}>
           <Asset k="star" size="md" decorative /> {stars}/{region.nodes.length * 3}

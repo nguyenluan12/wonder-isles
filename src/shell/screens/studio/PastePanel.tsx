@@ -1,0 +1,45 @@
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { CUSTOM_KINDS, parsePastedQuestions, type CustomQuestion } from "../../../content/custom";
+
+/** Dán nhiều câu một lần — đọc thử ngay khi gõ, báo dòng chưa đọc được. */
+export function PastePanel({ set, onAdd }: { set: { setId: string; setName: string } | undefined; onAdd(qs: CustomQuestion[]): Promise<void> }) {
+  const { t } = useTranslation();
+  const [text, setText] = useState("");
+  const parsed = text.trim() ? parsePastedQuestions(text, set) : null;
+  return (
+    <details className="studio-paste">
+      <summary>{t("studio.paste")}</summary>
+      <p>{t("studio.pasteHelp")}</p>
+      <ul className="paste-examples">
+        {CUSTOM_KINDS.map((k) => (
+          <li key={k}>
+            <code>{t(`studio.pasteEx_${k}`)}</code>
+          </li>
+        ))}
+      </ul>
+      <label>
+        {t("studio.pasteLabel")}
+        <textarea rows={6} value={text} onChange={(e) => setText(e.target.value)} />
+      </label>
+      {parsed && (
+        <p role="status" className="paste-status">
+          {t("studio.pasteRead", { count: parsed.questions.length })}
+          {parsed.errors.length > 0 && <> {t("studio.pasteErrors", { lines: parsed.errors.map((e) => e.line).join(", ") })}</>}
+        </p>
+      )}
+      <button
+        type="button"
+        className="btn btn-primary"
+        disabled={!parsed || parsed.questions.length === 0}
+        onClick={async () => {
+          if (!parsed) return;
+          await onAdd(parsed.questions);
+          setText("");
+        }}
+      >
+        {t("studio.pasteAdd", { count: parsed?.questions.length ?? 0 })}
+      </button>
+    </details>
+  );
+}
