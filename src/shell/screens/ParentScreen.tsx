@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { SkillMastery } from "./adult/SkillMastery";
 import { useTranslation } from "react-i18next";
 import { getSubjects } from "../../content/registry";
 import { TIERS, type Tier } from "../../content/types";
@@ -146,34 +147,7 @@ function Report({ profileId, preset }: { profileId: string; preset?: ProfileRepo
         </p>
       )}
       <h3>{t("parent.skills")}</h3>
-      {getSubjects().map((subject) => (
-        <div key={subject.id} className="report-subject">
-          <h4 style={{ color: subject.island.color }}>{subject.island.name}</h4>
-          {subject.skills
-            .filter((s) => s.tiers.includes(profile.tier))
-            .map((skill) => {
-              const p = progress.skills[skill.id];
-              return (
-                <div key={skill.id} className="skill-row">
-                  <span className="skill-name">{skill.name}</span>
-                  <span
-                    className="bar"
-                    role="meter"
-                    aria-valuenow={p?.mastery ?? 0}
-                    aria-valuemin={0}
-                    aria-valuemax={100}
-                    aria-label={skill.name}
-                  >
-                    <span className="bar-fill" style={{ width: `${p?.mastery ?? 0}%`, background: subject.island.color }} />
-                  </span>
-                  <span className="skill-meta">
-                    {p ? `${p.mastery}% · ${t("parent.difficulty", { level: p.difficulty })}` : t("parent.notStarted")}
-                  </span>
-                </div>
-              );
-            })}
-        </div>
-      ))}
+      <SkillMastery subjects={getSubjects()} tier={profile.tier} skills={progress.skills} />
       <CustomMissed name={profile.name} tallies={progress.questions} />
       <h3>{t("parent.errors")}</h3>
       {errors.length === 0 ? (

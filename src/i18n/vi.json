@@ -173,7 +173,9 @@
     "homeLimit": "Thời gian ở khu nhà mỗi ngày",
     "tryAtHome": "Cùng con thử ở nhà (5 phút):",
     "customMissed": "Câu tự soạn {{name}} còn sai",
-    "customTally": "sai {{wrong}} lần, đúng {{right}} lần"
+    "customTally": "sai {{wrong}} lần, đúng {{right}} lần",
+    "islandProgress": "{{done}}/{{total}} kỹ năng đã luyện · trung bình {{avg}}%",
+    "islandIdle": "Chưa luyện {{total}} kỹ năng"
   },
   "tiers": {
     "mam": "Mầm (4–6 tuổi)",
