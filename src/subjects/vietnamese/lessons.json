@@ -1,0 +1,453 @@
+[
+  {
+    "id": "lesson.lang-chu-cai.mam",
+    "regionId": "lang-chu-cai",
+    "tier": "mam",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Chào mừng đến Làng Chữ Cái! Mỗi tiếng em nói đều bắt đầu bằng một chữ cái."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "fish",
+            "count": 1
+          }
+        ],
+        "caption": "cá — bắt đầu bằng chữ c"
+      },
+      {
+        "type": "say",
+        "text": "cá"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "cow",
+            "count": 1
+          }
+        ],
+        "caption": "bò — bắt đầu bằng chữ b"
+      },
+      {
+        "type": "say",
+        "text": "bò"
+      },
+      {
+        "type": "say",
+        "text": "Giờ em nghe và chọn hình đúng nhé!"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.lang-chu-cai.mam.1",
+          "skillId": "vi.letters",
+          "tier": "mam",
+          "difficulty": 1,
+          "minigame": "listen-choose",
+          "prompt": "Nghe và chạm vào hình đúng nhé!",
+          "hints": [
+            "Nghe lại thật kỹ nhé!",
+            "Con này bơi dưới nước.",
+            "“cá” là hình này nè — chạm vào nhé!"
+          ],
+          "payload": {
+            "say": "cá",
+            "lang": "vi-VN",
+            "choices": [
+              {
+                "id": "fish",
+                "asset": "fish"
+              },
+              {
+                "id": "cat",
+                "asset": "cat"
+              },
+              {
+                "id": "cow",
+                "asset": "cow"
+              }
+            ],
+            "answerId": "fish"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "lesson.lang-chu-cai.choi",
+    "regionId": "lang-chu-cai",
+    "tier": "choi",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Có những âm được ghép từ hai chữ cái: ch, tr, kh, ng, th, nh."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "dog",
+            "count": 1
+          }
+        ],
+        "caption": "chó — âm ch"
+      },
+      {
+        "type": "say",
+        "text": "Tiếng Việt còn có sáu thanh: ngang, sắc, huyền, hỏi, ngã, nặng."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "fish",
+            "count": 1
+          }
+        ],
+        "caption": "cá — dấu sắc"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "chicken",
+            "count": 1
+          }
+        ],
+        "caption": "gà — dấu huyền"
+      },
+      {
+        "type": "say",
+        "text": "Đổi dấu là đổi nghĩa đó! Em thử nhé."
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.lang-chu-cai.choi.1",
+          "skillId": "vi.tones",
+          "tier": "choi",
+          "difficulty": 3,
+          "minigame": "multiple-choice",
+          "prompt": "Tiếng “cá” có dấu gì?",
+          "hints": [
+            "Nhìn kỹ phía trên hoặc phía dưới chữ.",
+            "Dấu sắc /, dấu huyền \\, dấu hỏi ?, dấu ngã ~, dấu nặng là chấm dưới.",
+            "“cá” — dấu sắc."
+          ],
+          "payload": {
+            "visuals": [
+              {
+                "asset": "fish",
+                "count": 1
+              }
+            ],
+            "choices": [
+              {
+                "id": "t0",
+                "text": "dấu sắc"
+              },
+              {
+                "id": "t1",
+                "text": "dấu huyền",
+                "errorTag": "viet.tone"
+              },
+              {
+                "id": "t2",
+                "text": "dấu hỏi",
+                "errorTag": "viet.tone"
+              }
+            ],
+            "answerId": "t0"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "lesson.lang-chu-cai.tan",
+    "regionId": "lang-chu-cai",
+    "tier": "tan",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Dấu hỏi và dấu ngã hay bị nhầm lắm. Có một câu thần chú giúp em nhớ."
+      },
+      {
+        "type": "say",
+        "text": "Chị Huyền mang Nặng Ngã đau, anh Ngang Sắc thuốc Hỏi đâu mà làm."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "star",
+            "count": 1
+          }
+        ],
+        "caption": "Từ láy: huyền, nặng đi với ngã — ngang, sắc đi với hỏi"
+      },
+      {
+        "type": "say",
+        "text": "Ví dụ: sạch sẽ — sạch có dấu nặng nên sẽ mang dấu ngã. Vui vẻ — vui thanh ngang nên vẻ mang dấu hỏi."
+      },
+      {
+        "type": "say",
+        "text": "Em thử chọn từ viết đúng nhé!"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.lang-chu-cai.tan.1",
+          "skillId": "vi.tones",
+          "tier": "tan",
+          "difficulty": 2,
+          "minigame": "multiple-choice",
+          "prompt": "Tiếng nào mang dấu ngã?",
+          "hints": [
+            "Nhìn kỹ dấu của từng tiếng.",
+            "Dấu hỏi giống cái móc câu, dấu ngã như làn sóng.",
+            "Đáp án: “mũi”."
+          ],
+          "payload": {
+            "choices": [
+              {
+                "id": "mũi",
+                "text": "mũi"
+              },
+              {
+                "id": "mùi",
+                "text": "mùi",
+                "errorTag": "viet.tone"
+              },
+              {
+                "id": "múi",
+                "text": "múi",
+                "errorTag": "viet.tone"
+              }
+            ],
+            "answerId": "mũi"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "lesson.pho-tu-ngu.mam",
+    "regionId": "pho-tu-ngu",
+    "tier": "mam",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Chào mừng đến Phố Từ Ngữ! Mọi thứ quanh em đều có tên gọi."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "cat",
+            "count": 1
+          }
+        ],
+        "caption": "con mèo"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "umbrella",
+            "count": 1
+          }
+        ],
+        "caption": "cái ô"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "orange",
+            "count": 1
+          }
+        ],
+        "caption": "quả cam"
+      },
+      {
+        "type": "say",
+        "text": "Con vật thường có chữ con, đồ vật có chữ cái, trái cây có chữ quả. Em thử nhé!"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.pho-tu-ngu.mam.1",
+          "skillId": "vi.words",
+          "tier": "mam",
+          "difficulty": 1,
+          "minigame": "listen-choose",
+          "prompt": "Nghe và chạm vào hình đúng nhé!",
+          "hints": [
+            "Nghe lại thật kỹ nhé!",
+            "Quả này vỏ vàng, cong cong.",
+            "“quả chuối” là hình này nè!"
+          ],
+          "payload": {
+            "say": "quả chuối",
+            "lang": "vi-VN",
+            "choices": [
+              {
+                "id": "banana",
+                "asset": "banana"
+              },
+              {
+                "id": "mango",
+                "asset": "mango"
+              },
+              {
+                "id": "lemon",
+                "asset": "lemon"
+              }
+            ],
+            "answerId": "banana"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "lesson.pho-tu-ngu.choi",
+    "regionId": "pho-tu-ngu",
+    "tier": "choi",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Ở Phố Từ Ngữ có luật viết chữ rất vui."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "scissors",
+            "count": 1
+          }
+        ],
+        "caption": "cái kéo — k đứng trước e"
+      },
+      {
+        "type": "say",
+        "text": "k đi với i, e, ê. c đi với các vần còn lại: cá, cò, cú."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "chair",
+            "count": 1
+          }
+        ],
+        "caption": "cái ghế — gh đứng trước ê"
+      },
+      {
+        "type": "say",
+        "text": "gh và ngh cũng chỉ đi với i, e, ê: ghế, nghé. Em thử điền chữ nhé!"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.pho-tu-ngu.choi.1",
+          "skillId": "vi.spelling",
+          "tier": "choi",
+          "difficulty": 2,
+          "minigame": "multiple-choice",
+          "prompt": "Điền chữ còn thiếu: …éo (cái kéo)",
+          "hints": [
+            "Nhìn chữ đứng ngay sau chỗ trống.",
+            "Nhớ: k đi với i, e, ê; c đi với các vần còn lại.",
+            "Viết đúng là “cái kéo”."
+          ],
+          "payload": {
+            "visuals": [
+              {
+                "asset": "scissors",
+                "count": 1
+              }
+            ],
+            "choices": [
+              {
+                "id": "k",
+                "text": "k"
+              },
+              {
+                "id": "c",
+                "text": "c",
+                "errorTag": "viet.c-k"
+              }
+            ],
+            "answerId": "k"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "lesson.pho-tu-ngu.tan",
+    "regionId": "pho-tu-ngu",
+    "tier": "tan",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Từ ngữ có ba nhóm hay gặp: sự vật, hoạt động và đặc điểm."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "book",
+            "count": 1
+          }
+        ],
+        "caption": "quyển sách — sự vật"
+      },
+      {
+        "type": "say",
+        "text": "Đọc, viết, chạy là hoạt động. Xanh, cao, chăm chỉ là đặc điểm."
+      },
+      {
+        "type": "say",
+        "text": "Ghép từ thành câu thì đầu câu viết hoa, cuối câu có dấu câu."
+      },
+      {
+        "type": "say",
+        "text": "Em thử sắp xếp một câu nhé!"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.pho-tu-ngu.tan.1",
+          "skillId": "vi.sentences",
+          "tier": "tan",
+          "difficulty": 2,
+          "minigame": "order-sequence",
+          "prompt": "Sắp xếp thành câu đúng:",
+          "hints": [
+            "Câu bắt đầu bằng chữ viết hoa “Em”.",
+            "Dấu chấm luôn đứng cuối câu.",
+            "Câu đúng: Em đi học đúng giờ."
+          ],
+          "payload": {
+            "tokens": [
+              "Em",
+              "đi",
+              "học",
+              "đúng",
+              "giờ",
+              "."
+            ],
+            "lang": "vi-VN"
+          }
+        }
+      }
+    ]
+  }
+]

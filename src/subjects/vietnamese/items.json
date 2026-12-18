@@ -1,0 +1,4218 @@
+[
+  {
+    "id": "vi.mam.001",
+    "skillId": "vi.letters",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Con này bơi dưới nước.",
+      "“cá” là hình này nè — chạm vào nhé!"
+    ],
+    "payload": {
+      "say": "cá",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "fish",
+          "asset": "fish"
+        },
+        {
+          "id": "cat",
+          "asset": "cat"
+        },
+        {
+          "id": "cow",
+          "asset": "cow"
+        }
+      ],
+      "answerId": "fish"
+    }
+  },
+  {
+    "id": "vi.mam.002",
+    "skillId": "vi.letters",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Con này gáy ò ó o mỗi sáng.",
+      "“gà” là hình này nè — chạm vào nhé!"
+    ],
+    "payload": {
+      "say": "gà",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "animal-duck",
+          "asset": "animal-duck"
+        },
+        {
+          "id": "bird",
+          "asset": "bird"
+        },
+        {
+          "id": "chicken",
+          "asset": "chicken"
+        }
+      ],
+      "answerId": "chicken"
+    }
+  },
+  {
+    "id": "vi.mam.003",
+    "skillId": "vi.letters",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Con này có cái vòi thật dài.",
+      "“voi” là hình này nè — chạm vào nhé!"
+    ],
+    "payload": {
+      "say": "voi",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "cow",
+          "asset": "cow"
+        },
+        {
+          "id": "elephant",
+          "asset": "elephant"
+        },
+        {
+          "id": "horse",
+          "asset": "horse"
+        }
+      ],
+      "answerId": "elephant"
+    }
+  },
+  {
+    "id": "vi.mam.004",
+    "skillId": "vi.letters",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Con này kêu meo meo.",
+      "“mèo” là hình này nè — chạm vào nhé!"
+    ],
+    "payload": {
+      "say": "mèo",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "cat",
+          "asset": "cat"
+        },
+        {
+          "id": "dog",
+          "asset": "dog"
+        },
+        {
+          "id": "rabbit",
+          "asset": "rabbit"
+        }
+      ],
+      "answerId": "cat"
+    }
+  },
+  {
+    "id": "vi.mam.005",
+    "skillId": "vi.letters",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Cái này tròn, em đá được.",
+      "“bóng” là hình này nè — chạm vào nhé!"
+    ],
+    "payload": {
+      "say": "bóng",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "egg",
+          "asset": "egg"
+        },
+        {
+          "id": "apple",
+          "asset": "apple"
+        },
+        {
+          "id": "ball",
+          "asset": "ball"
+        }
+      ],
+      "answerId": "ball"
+    }
+  },
+  {
+    "id": "vi.mam.006",
+    "skillId": "vi.letters",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Cái này che mưa cho em.",
+      "“ô” là hình này nè — chạm vào nhé!"
+    ],
+    "payload": {
+      "say": "ô",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "basket",
+          "asset": "basket"
+        },
+        {
+          "id": "umbrella",
+          "asset": "umbrella"
+        },
+        {
+          "id": "bag",
+          "asset": "bag"
+        }
+      ],
+      "answerId": "umbrella"
+    }
+  },
+  {
+    "id": "vi.mam.007",
+    "skillId": "vi.letters",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Con này có đôi tai dài, thích ăn cà rốt.",
+      "“thỏ” là hình này nè — chạm vào nhé!"
+    ],
+    "payload": {
+      "say": "thỏ",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "rabbit",
+          "asset": "rabbit"
+        },
+        {
+          "id": "mouse",
+          "asset": "mouse"
+        },
+        {
+          "id": "cat",
+          "asset": "cat"
+        }
+      ],
+      "answerId": "rabbit"
+    }
+  },
+  {
+    "id": "vi.mam.008",
+    "skillId": "vi.letters",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Con này bò ngang, có hai cái càng.",
+      "“cua” là hình này nè — chạm vào nhé!"
+    ],
+    "payload": {
+      "say": "cua",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "fish",
+          "asset": "fish"
+        },
+        {
+          "id": "turtle",
+          "asset": "turtle"
+        },
+        {
+          "id": "crab",
+          "asset": "crab"
+        }
+      ],
+      "answerId": "crab"
+    }
+  },
+  {
+    "id": "vi.mam.009",
+    "skillId": "vi.letters",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "“Bò” bắt đầu bằng chữ nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc thật chậm tiếng đầu tiên nhé.",
+      "Miệng em mở ra thế nào khi nói “bò”?",
+      "“bò” bắt đầu bằng chữ b."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "cow",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "d",
+          "text": "d",
+          "errorTag": "viet.bdp"
+        },
+        {
+          "id": "p",
+          "text": "p",
+          "errorTag": "viet.bdp"
+        },
+        {
+          "id": "b",
+          "text": "b"
+        }
+      ],
+      "answerId": "b"
+    }
+  },
+  {
+    "id": "vi.mam.010",
+    "skillId": "vi.letters",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "“Cá” bắt đầu bằng chữ nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc thật chậm tiếng đầu tiên nhé.",
+      "Miệng em mở ra thế nào khi nói “cá”?",
+      "“cá” bắt đầu bằng chữ c."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "fish",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "e",
+          "text": "e",
+          "errorTag": "viet.letter"
+        },
+        {
+          "id": "c",
+          "text": "c"
+        },
+        {
+          "id": "o",
+          "text": "o",
+          "errorTag": "viet.letter"
+        }
+      ],
+      "answerId": "c"
+    }
+  },
+  {
+    "id": "vi.mam.011",
+    "skillId": "vi.letters",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "“Mèo” bắt đầu bằng chữ nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc thật chậm tiếng đầu tiên nhé.",
+      "Miệng em mở ra thế nào khi nói “mèo”?",
+      "“mèo” bắt đầu bằng chữ m."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "cat",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "m",
+          "text": "m"
+        },
+        {
+          "id": "n",
+          "text": "n",
+          "errorTag": "viet.letter"
+        },
+        {
+          "id": "u",
+          "text": "u",
+          "errorTag": "viet.letter"
+        }
+      ],
+      "answerId": "m"
+    }
+  },
+  {
+    "id": "vi.mam.012",
+    "skillId": "vi.letters",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "“Gà” bắt đầu bằng chữ nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc thật chậm tiếng đầu tiên nhé.",
+      "Miệng em mở ra thế nào khi nói “gà”?",
+      "“gà” bắt đầu bằng chữ g."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "chicken",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "y",
+          "text": "y",
+          "errorTag": "viet.letter"
+        },
+        {
+          "id": "q",
+          "text": "q",
+          "errorTag": "viet.letter"
+        },
+        {
+          "id": "g",
+          "text": "g"
+        }
+      ],
+      "answerId": "g"
+    }
+  },
+  {
+    "id": "vi.mam.013",
+    "skillId": "vi.letters",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "“Voi” bắt đầu bằng chữ nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc thật chậm tiếng đầu tiên nhé.",
+      "Miệng em mở ra thế nào khi nói “voi”?",
+      "“voi” bắt đầu bằng chữ v."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "elephant",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "y",
+          "text": "y",
+          "errorTag": "viet.letter"
+        },
+        {
+          "id": "v",
+          "text": "v"
+        },
+        {
+          "id": "u",
+          "text": "u",
+          "errorTag": "viet.letter"
+        }
+      ],
+      "answerId": "v"
+    }
+  },
+  {
+    "id": "vi.mam.014",
+    "skillId": "vi.letters",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "“Đèn pin” bắt đầu bằng chữ nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc thật chậm tiếng đầu tiên nhé.",
+      "Miệng em mở ra thế nào khi nói “đèn pin”?",
+      "“đèn pin” bắt đầu bằng chữ đ."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "flashlight",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "đ",
+          "text": "đ"
+        },
+        {
+          "id": "d",
+          "text": "d",
+          "errorTag": "viet.d-dd"
+        },
+        {
+          "id": "b",
+          "text": "b",
+          "errorTag": "viet.d-dd"
+        }
+      ],
+      "answerId": "đ"
+    }
+  },
+  {
+    "id": "vi.mam.015",
+    "skillId": "vi.letters",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "“Lá” bắt đầu bằng chữ nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc thật chậm tiếng đầu tiên nhé.",
+      "Miệng em mở ra thế nào khi nói “lá”?",
+      "“lá” bắt đầu bằng chữ l."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "leaf",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "t",
+          "text": "t",
+          "errorTag": "viet.letter"
+        },
+        {
+          "id": "i",
+          "text": "i",
+          "errorTag": "viet.letter"
+        },
+        {
+          "id": "l",
+          "text": "l"
+        }
+      ],
+      "answerId": "l"
+    }
+  },
+  {
+    "id": "vi.mam.016",
+    "skillId": "vi.letters",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "“Nho” bắt đầu bằng chữ nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc thật chậm tiếng đầu tiên nhé.",
+      "Miệng em mở ra thế nào khi nói “nho”?",
+      "“nho” bắt đầu bằng chữ n."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "grapes",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "u",
+          "text": "u",
+          "errorTag": "viet.letter"
+        },
+        {
+          "id": "n",
+          "text": "n"
+        },
+        {
+          "id": "m",
+          "text": "m",
+          "errorTag": "viet.letter"
+        }
+      ],
+      "answerId": "n"
+    }
+  },
+  {
+    "id": "vi.mam.017",
+    "skillId": "vi.letters",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "drag-match",
+    "prompt": "Ghép mỗi chữ cái với hình có tên bắt đầu bằng chữ đó!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc tên từng hình thật chậm.",
+      "Cá — c, bò — b, mèo — m.",
+      "c ↔ con cá · b ↔ con bò · m ↔ con mèo"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "c"
+          },
+          "right": {
+            "asset": "fish"
+          }
+        },
+        {
+          "left": {
+            "text": "b"
+          },
+          "right": {
+            "asset": "cow"
+          }
+        },
+        {
+          "left": {
+            "text": "m"
+          },
+          "right": {
+            "asset": "cat"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.mam.018",
+    "skillId": "vi.letters",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "drag-match",
+    "prompt": "Ghép chữ cái với hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc tên từng hình thật chậm.",
+      "Gà — g, voi — v, lá — l.",
+      "g ↔ con gà · v ↔ con voi · l ↔ chiếc lá"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "g"
+          },
+          "right": {
+            "asset": "chicken"
+          }
+        },
+        {
+          "left": {
+            "text": "v"
+          },
+          "right": {
+            "asset": "elephant"
+          }
+        },
+        {
+          "left": {
+            "text": "l"
+          },
+          "right": {
+            "asset": "leaf"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.mam.019",
+    "skillId": "vi.letters",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "memory-flip",
+    "prompt": "Lật thẻ: tìm chữ cái và hình đi cùng nhau!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhớ chỗ của từng thẻ nhé.",
+      "Lật một chữ, rồi tìm hình có tên bắt đầu bằng chữ đó.",
+      "c — cá · g — gà · v — voi"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "c"
+          },
+          "right": {
+            "asset": "fish"
+          },
+          "say": "cá"
+        },
+        {
+          "left": {
+            "text": "g"
+          },
+          "right": {
+            "asset": "chicken"
+          },
+          "say": "gà"
+        },
+        {
+          "left": {
+            "text": "v"
+          },
+          "right": {
+            "asset": "elephant"
+          },
+          "say": "voi"
+        }
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "vi.mam.020",
+    "skillId": "vi.letters",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "memory-flip",
+    "prompt": "Lật thẻ: chữ cái nào đi với hình nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhớ chỗ của từng thẻ nhé.",
+      "Lật một chữ, rồi tìm hình có tên bắt đầu bằng chữ đó.",
+      "m — mèo · b — bóng · ô — cái ô"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "m"
+          },
+          "right": {
+            "asset": "cat"
+          },
+          "say": "mèo"
+        },
+        {
+          "left": {
+            "text": "b"
+          },
+          "right": {
+            "asset": "ball"
+          },
+          "say": "bóng"
+        },
+        {
+          "left": {
+            "text": "ô"
+          },
+          "right": {
+            "asset": "umbrella"
+          },
+          "say": "ô"
+        }
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "vi.choi.001",
+    "skillId": "vi.letters",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng “chó” bắt đầu bằng âm nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Có những âm được ghép từ hai chữ cái đó.",
+      "Đọc chậm: “chó” — nghe âm đầu tiên.",
+      "“chó” bắt đầu bằng âm ch."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "dog",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "ch",
+          "text": "ch"
+        },
+        {
+          "id": "tr",
+          "text": "tr",
+          "errorTag": "viet.ch-tr"
+        },
+        {
+          "id": "c",
+          "text": "c",
+          "errorTag": "viet.digraph"
+        }
+      ],
+      "answerId": "ch"
+    }
+  },
+  {
+    "id": "vi.choi.002",
+    "skillId": "vi.letters",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng “trứng” bắt đầu bằng âm nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Có những âm được ghép từ hai chữ cái đó.",
+      "Đọc chậm: “trứng” — nghe âm đầu tiên.",
+      "“trứng” bắt đầu bằng âm tr."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "egg",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "ch",
+          "text": "ch",
+          "errorTag": "viet.ch-tr"
+        },
+        {
+          "id": "t",
+          "text": "t",
+          "errorTag": "viet.digraph"
+        },
+        {
+          "id": "tr",
+          "text": "tr"
+        }
+      ],
+      "answerId": "tr"
+    }
+  },
+  {
+    "id": "vi.choi.003",
+    "skillId": "vi.letters",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng “khỉ” bắt đầu bằng âm nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Có những âm được ghép từ hai chữ cái đó.",
+      "Đọc chậm: “khỉ” — nghe âm đầu tiên.",
+      "“khỉ” bắt đầu bằng âm kh."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "monkey",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "h",
+          "text": "h",
+          "errorTag": "viet.digraph"
+        },
+        {
+          "id": "kh",
+          "text": "kh"
+        },
+        {
+          "id": "k",
+          "text": "k",
+          "errorTag": "viet.digraph"
+        }
+      ],
+      "answerId": "kh"
+    }
+  },
+  {
+    "id": "vi.choi.004",
+    "skillId": "vi.letters",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng “ngựa” bắt đầu bằng âm nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Có những âm được ghép từ hai chữ cái đó.",
+      "Đọc chậm: “ngựa” — nghe âm đầu tiên.",
+      "“ngựa” bắt đầu bằng âm ng."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "horse",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "ng",
+          "text": "ng"
+        },
+        {
+          "id": "n",
+          "text": "n",
+          "errorTag": "viet.digraph"
+        },
+        {
+          "id": "g",
+          "text": "g",
+          "errorTag": "viet.digraph"
+        }
+      ],
+      "answerId": "ng"
+    }
+  },
+  {
+    "id": "vi.choi.005",
+    "skillId": "vi.letters",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng “thỏ” bắt đầu bằng âm nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Có những âm được ghép từ hai chữ cái đó.",
+      "Đọc chậm: “thỏ” — nghe âm đầu tiên.",
+      "“thỏ” bắt đầu bằng âm th."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "rabbit",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "t",
+          "text": "t",
+          "errorTag": "viet.digraph"
+        },
+        {
+          "id": "h",
+          "text": "h",
+          "errorTag": "viet.digraph"
+        },
+        {
+          "id": "th",
+          "text": "th"
+        }
+      ],
+      "answerId": "th"
+    }
+  },
+  {
+    "id": "vi.choi.006",
+    "skillId": "vi.letters",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng “nho” bắt đầu bằng âm nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Có những âm được ghép từ hai chữ cái đó.",
+      "Đọc chậm: “nho” — nghe âm đầu tiên.",
+      "“nho” bắt đầu bằng âm nh."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "grapes",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "ng",
+          "text": "ng",
+          "errorTag": "viet.digraph"
+        },
+        {
+          "id": "nh",
+          "text": "nh"
+        },
+        {
+          "id": "n",
+          "text": "n",
+          "errorTag": "viet.digraph"
+        }
+      ],
+      "answerId": "nh"
+    }
+  },
+  {
+    "id": "vi.choi.007",
+    "skillId": "vi.letters",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng “giỏ” bắt đầu bằng âm nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Có những âm được ghép từ hai chữ cái đó.",
+      "Đọc chậm: “giỏ” — nghe âm đầu tiên.",
+      "“giỏ” bắt đầu bằng âm gi."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "basket",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "gi",
+          "text": "gi"
+        },
+        {
+          "id": "d",
+          "text": "d",
+          "errorTag": "viet.gi-d"
+        },
+        {
+          "id": "g",
+          "text": "g",
+          "errorTag": "viet.digraph"
+        }
+      ],
+      "answerId": "gi"
+    }
+  },
+  {
+    "id": "vi.choi.008",
+    "skillId": "vi.letters",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng “chuối” bắt đầu bằng âm nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Có những âm được ghép từ hai chữ cái đó.",
+      "Đọc chậm: “chuối” — nghe âm đầu tiên.",
+      "“chuối” bắt đầu bằng âm ch."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "banana",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "tr",
+          "text": "tr",
+          "errorTag": "viet.ch-tr"
+        },
+        {
+          "id": "c",
+          "text": "c",
+          "errorTag": "viet.digraph"
+        },
+        {
+          "id": "ch",
+          "text": "ch"
+        }
+      ],
+      "answerId": "ch"
+    }
+  },
+  {
+    "id": "vi.choi.009",
+    "skillId": "vi.letters",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "drag-match",
+    "prompt": "Ghép âm ghép với hình đúng!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc tên từng con vật thật chậm.",
+      "Chó — ch, khỉ — kh.",
+      "ch ↔ chó · kh ↔ khỉ · ng ↔ ngựa · th ↔ thỏ"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "ch"
+          },
+          "right": {
+            "asset": "dog"
+          }
+        },
+        {
+          "left": {
+            "text": "kh"
+          },
+          "right": {
+            "asset": "monkey"
+          }
+        },
+        {
+          "left": {
+            "text": "ng"
+          },
+          "right": {
+            "asset": "horse"
+          }
+        },
+        {
+          "left": {
+            "text": "th"
+          },
+          "right": {
+            "asset": "rabbit"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.choi.010",
+    "skillId": "vi.tones",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe rồi chạm vào tiếng em nghe được!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe kỹ giọng lên hay xuống nhé.",
+      "Ba tiếng giống nhau, chỉ khác dấu.",
+      "Tiếng em nghe là “mèo”."
+    ],
+    "payload": {
+      "say": "mèo",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "mèo",
+          "text": "mèo"
+        },
+        {
+          "id": "méo",
+          "text": "méo",
+          "errorTag": "viet.tone"
+        },
+        {
+          "id": "mẹo",
+          "text": "mẹo",
+          "errorTag": "viet.tone"
+        }
+      ],
+      "answerId": "mèo"
+    }
+  },
+  {
+    "id": "vi.choi.011",
+    "skillId": "vi.tones",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe rồi chạm vào tiếng em nghe được!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe kỹ giọng lên hay xuống nhé.",
+      "Ba tiếng giống nhau, chỉ khác dấu.",
+      "Tiếng em nghe là “lá”."
+    ],
+    "payload": {
+      "say": "lá",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "là",
+          "text": "là",
+          "errorTag": "viet.tone"
+        },
+        {
+          "id": "lả",
+          "text": "lả",
+          "errorTag": "viet.tone"
+        },
+        {
+          "id": "lá",
+          "text": "lá"
+        }
+      ],
+      "answerId": "lá"
+    }
+  },
+  {
+    "id": "vi.choi.012",
+    "skillId": "vi.tones",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe rồi chạm vào tiếng em nghe được!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe kỹ giọng lên hay xuống nhé.",
+      "Ba tiếng giống nhau, chỉ khác dấu.",
+      "Tiếng em nghe là “bò”."
+    ],
+    "payload": {
+      "say": "bò",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "bỏ",
+          "text": "bỏ",
+          "errorTag": "viet.tone"
+        },
+        {
+          "id": "bò",
+          "text": "bò"
+        },
+        {
+          "id": "bó",
+          "text": "bó",
+          "errorTag": "viet.tone"
+        }
+      ],
+      "answerId": "bò"
+    }
+  },
+  {
+    "id": "vi.choi.013",
+    "skillId": "vi.tones",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "listen-choose",
+    "prompt": "Nghe rồi chạm vào tiếng em nghe được!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe kỹ giọng lên hay xuống nhé.",
+      "Ba tiếng giống nhau, chỉ khác dấu.",
+      "Tiếng em nghe là “cá”."
+    ],
+    "payload": {
+      "say": "cá",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "cá",
+          "text": "cá"
+        },
+        {
+          "id": "cà",
+          "text": "cà",
+          "errorTag": "viet.tone"
+        },
+        {
+          "id": "cả",
+          "text": "cả",
+          "errorTag": "viet.tone"
+        }
+      ],
+      "answerId": "cá"
+    }
+  },
+  {
+    "id": "vi.choi.014",
+    "skillId": "vi.tones",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "listen-choose",
+    "prompt": "Nghe rồi chạm vào tiếng em nghe được!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe kỹ giọng lên hay xuống nhé.",
+      "Ba tiếng giống nhau, chỉ khác dấu.",
+      "Tiếng em nghe là “gà”."
+    ],
+    "payload": {
+      "say": "gà",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "gá",
+          "text": "gá",
+          "errorTag": "viet.tone"
+        },
+        {
+          "id": "gạ",
+          "text": "gạ",
+          "errorTag": "viet.tone"
+        },
+        {
+          "id": "gà",
+          "text": "gà"
+        }
+      ],
+      "answerId": "gà"
+    }
+  },
+  {
+    "id": "vi.choi.015",
+    "skillId": "vi.tones",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "listen-choose",
+    "prompt": "Nghe rồi chạm vào tiếng em nghe được!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe kỹ giọng lên hay xuống nhé.",
+      "Ba tiếng giống nhau, chỉ khác dấu.",
+      "Tiếng em nghe là “lợn”."
+    ],
+    "payload": {
+      "say": "lợn",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "lớn",
+          "text": "lớn",
+          "errorTag": "viet.tone"
+        },
+        {
+          "id": "lợn",
+          "text": "lợn"
+        },
+        {
+          "id": "lơn",
+          "text": "lơn",
+          "errorTag": "viet.tone"
+        }
+      ],
+      "answerId": "lợn"
+    }
+  },
+  {
+    "id": "vi.choi.016",
+    "skillId": "vi.tones",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng “cá” có dấu gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhìn kỹ phía trên hoặc phía dưới chữ.",
+      "Dấu sắc /, dấu huyền \\, dấu hỏi ?, dấu ngã ~, dấu nặng là chấm dưới.",
+      "“cá” — dấu sắc."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "fish",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "t0",
+          "text": "dấu sắc"
+        },
+        {
+          "id": "t1",
+          "text": "dấu huyền",
+          "errorTag": "viet.tone"
+        },
+        {
+          "id": "t2",
+          "text": "dấu hỏi",
+          "errorTag": "viet.tone"
+        }
+      ],
+      "answerId": "t0"
+    }
+  },
+  {
+    "id": "vi.choi.017",
+    "skillId": "vi.tones",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng “gà” có dấu gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhìn kỹ phía trên hoặc phía dưới chữ.",
+      "Dấu sắc /, dấu huyền \\, dấu hỏi ?, dấu ngã ~, dấu nặng là chấm dưới.",
+      "“gà” — dấu huyền."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "chicken",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "t2",
+          "text": "dấu hỏi",
+          "errorTag": "viet.tone"
+        },
+        {
+          "id": "t3",
+          "text": "dấu ngã",
+          "errorTag": "viet.tone"
+        },
+        {
+          "id": "t1",
+          "text": "dấu huyền"
+        }
+      ],
+      "answerId": "t1"
+    }
+  },
+  {
+    "id": "vi.choi.018",
+    "skillId": "vi.tones",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng “thỏ” có dấu gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhìn kỹ phía trên hoặc phía dưới chữ.",
+      "Dấu sắc /, dấu huyền \\, dấu hỏi ?, dấu ngã ~, dấu nặng là chấm dưới.",
+      "“thỏ” — dấu hỏi."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "rabbit",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "t4",
+          "text": "dấu nặng",
+          "errorTag": "viet.tone"
+        },
+        {
+          "id": "t2",
+          "text": "dấu hỏi"
+        },
+        {
+          "id": "t3",
+          "text": "dấu ngã",
+          "errorTag": "viet.tone"
+        }
+      ],
+      "answerId": "t2"
+    }
+  },
+  {
+    "id": "vi.choi.019",
+    "skillId": "vi.tones",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng “sữa” có dấu gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhìn kỹ phía trên hoặc phía dưới chữ.",
+      "Dấu sắc /, dấu huyền \\, dấu hỏi ?, dấu ngã ~, dấu nặng là chấm dưới.",
+      "“sữa” — dấu ngã."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "milk",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "t3",
+          "text": "dấu ngã"
+        },
+        {
+          "id": "t0",
+          "text": "dấu sắc",
+          "errorTag": "viet.tone"
+        },
+        {
+          "id": "t1",
+          "text": "dấu huyền",
+          "errorTag": "viet.tone"
+        }
+      ],
+      "answerId": "t3"
+    }
+  },
+  {
+    "id": "vi.choi.020",
+    "skillId": "vi.tones",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng “chuột” có dấu gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhìn kỹ phía trên hoặc phía dưới chữ.",
+      "Dấu sắc /, dấu huyền \\, dấu hỏi ?, dấu ngã ~, dấu nặng là chấm dưới.",
+      "“chuột” — dấu nặng."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "mouse",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "t1",
+          "text": "dấu huyền",
+          "errorTag": "viet.tone"
+        },
+        {
+          "id": "t2",
+          "text": "dấu hỏi",
+          "errorTag": "viet.tone"
+        },
+        {
+          "id": "t4",
+          "text": "dấu nặng"
+        }
+      ],
+      "answerId": "t4"
+    }
+  },
+  {
+    "id": "vi.choi.021",
+    "skillId": "vi.tones",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng “voi” có dấu gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhìn kỹ phía trên hoặc phía dưới chữ.",
+      "Dấu sắc /, dấu huyền \\, dấu hỏi ?, dấu ngã ~, dấu nặng là chấm dưới.",
+      "“voi” — không có dấu."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "elephant",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "t3",
+          "text": "dấu ngã",
+          "errorTag": "viet.tone"
+        },
+        {
+          "id": "t5",
+          "text": "không có dấu"
+        },
+        {
+          "id": "t2",
+          "text": "dấu hỏi",
+          "errorTag": "viet.tone"
+        }
+      ],
+      "answerId": "t5"
+    }
+  },
+  {
+    "id": "vi.choi.022",
+    "skillId": "vi.tones",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "drag-match",
+    "prompt": "Ghép tên dấu với tiếng có dấu đó!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhìn dấu trên mỗi tiếng nhé.",
+      "Cá có dấu nghiêng sang phải — dấu sắc.",
+      "sắc — cá · huyền — gà · hỏi — thỏ · nặng — chuột"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "dấu sắc"
+          },
+          "right": {
+            "text": "cá"
+          }
+        },
+        {
+          "left": {
+            "text": "dấu huyền"
+          },
+          "right": {
+            "text": "gà"
+          }
+        },
+        {
+          "left": {
+            "text": "dấu hỏi"
+          },
+          "right": {
+            "text": "thỏ"
+          }
+        },
+        {
+          "left": {
+            "text": "dấu nặng"
+          },
+          "right": {
+            "text": "chuột"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.tan.001",
+    "skillId": "vi.tones",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng nào mang dấu ngã?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhìn kỹ dấu của từng tiếng.",
+      "Dấu hỏi giống cái móc câu, dấu ngã như làn sóng.",
+      "Đáp án: “mũi”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "mũi",
+          "text": "mũi"
+        },
+        {
+          "id": "mùi",
+          "text": "mùi",
+          "errorTag": "viet.tone"
+        },
+        {
+          "id": "múi",
+          "text": "múi",
+          "errorTag": "viet.tone"
+        }
+      ],
+      "answerId": "mũi"
+    }
+  },
+  {
+    "id": "vi.tan.002",
+    "skillId": "vi.tones",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng nào mang dấu hỏi?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhìn kỹ dấu của từng tiếng.",
+      "Dấu hỏi giống cái móc câu, dấu ngã như làn sóng.",
+      "Đáp án: “củ”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "cú",
+          "text": "cú",
+          "errorTag": "viet.tone"
+        },
+        {
+          "id": "cũ",
+          "text": "cũ",
+          "errorTag": "viet.hoi-nga"
+        },
+        {
+          "id": "củ",
+          "text": "củ"
+        }
+      ],
+      "answerId": "củ"
+    }
+  },
+  {
+    "id": "vi.tan.003",
+    "skillId": "vi.tones",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng nào mang dấu nặng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhìn kỹ dấu của từng tiếng.",
+      "Dấu hỏi giống cái móc câu, dấu ngã như làn sóng.",
+      "Đáp án: “mạ”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "mà",
+          "text": "mà",
+          "errorTag": "viet.tone"
+        },
+        {
+          "id": "mạ",
+          "text": "mạ"
+        },
+        {
+          "id": "má",
+          "text": "má",
+          "errorTag": "viet.tone"
+        }
+      ],
+      "answerId": "mạ"
+    }
+  },
+  {
+    "id": "vi.tan.004",
+    "skillId": "vi.tones",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng nào mang dấu huyền?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhìn kỹ dấu của từng tiếng.",
+      "Dấu hỏi giống cái móc câu, dấu ngã như làn sóng.",
+      "Đáp án: “bàn”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "bàn",
+          "text": "bàn"
+        },
+        {
+          "id": "bán",
+          "text": "bán",
+          "errorTag": "viet.tone"
+        },
+        {
+          "id": "bạn",
+          "text": "bạn",
+          "errorTag": "viet.tone"
+        }
+      ],
+      "answerId": "bàn"
+    }
+  },
+  {
+    "id": "vi.tan.005",
+    "skillId": "vi.tones",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Chọn từ viết đúng chính tả:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc to cả hai từ, chú ý dấu hỏi và dấu ngã.",
+      "Mẹo: “Chị Huyền mang Nặng Ngã đau, anh Ngang Sắc thuốc Hỏi đâu mà làm.”",
+      "Viết đúng là “sạch sẽ”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "sạch sẽ"
+        },
+        {
+          "id": "b",
+          "text": "sạch sẻ",
+          "errorTag": "viet.hoi-nga"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.006",
+    "skillId": "vi.tones",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Chọn từ viết đúng chính tả:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc to cả hai từ, chú ý dấu hỏi và dấu ngã.",
+      "Mẹo: “Chị Huyền mang Nặng Ngã đau, anh Ngang Sắc thuốc Hỏi đâu mà làm.”",
+      "Viết đúng là “vẽ tranh”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "b",
+          "text": "vẻ tranh",
+          "errorTag": "viet.hoi-nga"
+        },
+        {
+          "id": "a",
+          "text": "vẽ tranh"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.007",
+    "skillId": "vi.tones",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Chọn từ viết đúng chính tả:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc to cả hai từ, chú ý dấu hỏi và dấu ngã.",
+      "Mẹo: “Chị Huyền mang Nặng Ngã đau, anh Ngang Sắc thuốc Hỏi đâu mà làm.”",
+      "Viết đúng là “nghỉ hè”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "nghỉ hè"
+        },
+        {
+          "id": "b",
+          "text": "nghĩ hè",
+          "errorTag": "viet.hoi-nga"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.008",
+    "skillId": "vi.tones",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Chọn từ viết đúng chính tả:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc to cả hai từ, chú ý dấu hỏi và dấu ngã.",
+      "Mẹo: “Chị Huyền mang Nặng Ngã đau, anh Ngang Sắc thuốc Hỏi đâu mà làm.”",
+      "Viết đúng là “xin lỗi”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "b",
+          "text": "xin lổi",
+          "errorTag": "viet.hoi-nga"
+        },
+        {
+          "id": "a",
+          "text": "xin lỗi"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.009",
+    "skillId": "vi.tones",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Chọn từ viết đúng chính tả:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc to cả hai từ, chú ý dấu hỏi và dấu ngã.",
+      "Mẹo: “Chị Huyền mang Nặng Ngã đau, anh Ngang Sắc thuốc Hỏi đâu mà làm.”",
+      "Viết đúng là “cái mũ”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "cái mũ"
+        },
+        {
+          "id": "b",
+          "text": "cái mủ",
+          "errorTag": "viet.hoi-nga"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.010",
+    "skillId": "vi.tones",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Chọn từ viết đúng chính tả:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc to cả hai từ, chú ý dấu hỏi và dấu ngã.",
+      "Mẹo: “Chị Huyền mang Nặng Ngã đau, anh Ngang Sắc thuốc Hỏi đâu mà làm.”",
+      "Viết đúng là “bãi biển”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "b",
+          "text": "bải biển",
+          "errorTag": "viet.hoi-nga"
+        },
+        {
+          "id": "a",
+          "text": "bãi biển"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.011",
+    "skillId": "vi.tones",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Chọn từ viết đúng chính tả:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc to cả hai từ, chú ý dấu hỏi và dấu ngã.",
+      "Mẹo: “Chị Huyền mang Nặng Ngã đau, anh Ngang Sắc thuốc Hỏi đâu mà làm.”",
+      "Viết đúng là “dũng cảm”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "dũng cảm"
+        },
+        {
+          "id": "b",
+          "text": "dủng cảm",
+          "errorTag": "viet.hoi-nga"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.012",
+    "skillId": "vi.tones",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Chọn từ viết đúng chính tả:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc to cả hai từ, chú ý dấu hỏi và dấu ngã.",
+      "Mẹo: “Chị Huyền mang Nặng Ngã đau, anh Ngang Sắc thuốc Hỏi đâu mà làm.”",
+      "Viết đúng là “vui vẻ”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "b",
+          "text": "vui vẽ",
+          "errorTag": "viet.hoi-nga"
+        },
+        {
+          "id": "a",
+          "text": "vui vẻ"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.013",
+    "skillId": "vi.tones",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "listen-choose",
+    "prompt": "Nghe rồi chạm vào tiếng em nghe được!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe kỹ: dấu ngã giọng gãy lên, dấu hỏi giọng trầm rồi lên.",
+      "Đọc theo rồi so với hai chữ.",
+      "Tiếng em nghe là “nghỉ”."
+    ],
+    "payload": {
+      "say": "nghỉ",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "nghỉ",
+          "text": "nghỉ"
+        },
+        {
+          "id": "nghĩ",
+          "text": "nghĩ",
+          "errorTag": "viet.hoi-nga"
+        }
+      ],
+      "answerId": "nghỉ"
+    }
+  },
+  {
+    "id": "vi.tan.014",
+    "skillId": "vi.tones",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "listen-choose",
+    "prompt": "Nghe rồi chạm vào tiếng em nghe được!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe kỹ: dấu ngã giọng gãy lên, dấu hỏi giọng trầm rồi lên.",
+      "Đọc theo rồi so với hai chữ.",
+      "Tiếng em nghe là “vẽ”."
+    ],
+    "payload": {
+      "say": "vẽ",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "vẻ",
+          "text": "vẻ",
+          "errorTag": "viet.hoi-nga"
+        },
+        {
+          "id": "vẽ",
+          "text": "vẽ"
+        }
+      ],
+      "answerId": "vẽ"
+    }
+  },
+  {
+    "id": "vi.tan.015",
+    "skillId": "vi.tones",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "listen-choose",
+    "prompt": "Nghe rồi chạm vào tiếng em nghe được!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe kỹ: dấu ngã giọng gãy lên, dấu hỏi giọng trầm rồi lên.",
+      "Đọc theo rồi so với hai chữ.",
+      "Tiếng em nghe là “cũ”."
+    ],
+    "payload": {
+      "say": "cũ",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "cũ",
+          "text": "cũ"
+        },
+        {
+          "id": "củ",
+          "text": "củ",
+          "errorTag": "viet.hoi-nga"
+        }
+      ],
+      "answerId": "cũ"
+    }
+  },
+  {
+    "id": "vi.tan.016",
+    "skillId": "vi.tones",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "drag-match",
+    "prompt": "Ghép mỗi tiếng với dấu thanh của nó!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chỉ khác nhau ở dấu thôi.",
+      "Dấu hỏi như móc câu, dấu ngã như làn sóng.",
+      "bé sắc · bè huyền · bẻ hỏi · bẽ ngã · bẹ nặng"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "bé"
+          },
+          "right": {
+            "text": "dấu sắc"
+          }
+        },
+        {
+          "left": {
+            "text": "bè"
+          },
+          "right": {
+            "text": "dấu huyền"
+          }
+        },
+        {
+          "left": {
+            "text": "bẻ"
+          },
+          "right": {
+            "text": "dấu hỏi"
+          }
+        },
+        {
+          "left": {
+            "text": "bẽ"
+          },
+          "right": {
+            "text": "dấu ngã"
+          }
+        },
+        {
+          "left": {
+            "text": "bẹ"
+          },
+          "right": {
+            "text": "dấu nặng"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.tan.017",
+    "skillId": "vi.tones",
+    "tier": "tan",
+    "difficulty": 5,
+    "minigame": "order-sequence",
+    "prompt": "Xếp theo thứ tự các thanh: ngang, sắc, huyền, hỏi, ngã, nặng",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bắt đầu bằng tiếng không có dấu.",
+      "Sau thanh ngang là sắc, rồi huyền.",
+      "ma · má · mà · mả · mã · mạ"
+    ],
+    "payload": {
+      "tokens": [
+        "ma",
+        "má",
+        "mà",
+        "mả",
+        "mã",
+        "mạ"
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "vi.tan.018",
+    "skillId": "vi.tones",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Từ láy nào viết đúng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Từ láy: tiếng sắc đi với tiếng hỏi.",
+      "Nhớ mẹo “anh Ngang Sắc thuốc Hỏi”.",
+      "Viết đúng là “mát mẻ”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "b",
+          "text": "mát mẽ",
+          "errorTag": "viet.hoi-nga"
+        },
+        {
+          "id": "a",
+          "text": "mát mẻ"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.mam.021",
+    "skillId": "vi.words",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Quả này vỏ vàng, cong cong.",
+      "“quả chuối” là hình này nè!"
+    ],
+    "payload": {
+      "say": "quả chuối",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "banana",
+          "asset": "banana"
+        },
+        {
+          "id": "mango",
+          "asset": "mango"
+        },
+        {
+          "id": "lemon",
+          "asset": "lemon"
+        }
+      ],
+      "answerId": "banana"
+    }
+  },
+  {
+    "id": "vi.mam.022",
+    "skillId": "vi.words",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Cái này che mưa.",
+      "“cái ô” là hình này nè!"
+    ],
+    "payload": {
+      "say": "cái ô",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "basket",
+          "asset": "basket"
+        },
+        {
+          "id": "bag",
+          "asset": "bag"
+        },
+        {
+          "id": "umbrella",
+          "asset": "umbrella"
+        }
+      ],
+      "answerId": "umbrella"
+    }
+  },
+  {
+    "id": "vi.mam.023",
+    "skillId": "vi.words",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Quả này tròn, màu cam.",
+      "“quả cam” là hình này nè!"
+    ],
+    "payload": {
+      "say": "quả cam",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "watermelon",
+          "asset": "watermelon"
+        },
+        {
+          "id": "orange",
+          "asset": "orange"
+        },
+        {
+          "id": "apple",
+          "asset": "apple"
+        }
+      ],
+      "answerId": "orange"
+    }
+  },
+  {
+    "id": "vi.mam.024",
+    "skillId": "vi.words",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Con này có cánh và hót líu lo.",
+      "“con chim” là hình này nè!"
+    ],
+    "payload": {
+      "say": "con chim",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "bird",
+          "asset": "bird"
+        },
+        {
+          "id": "butterfly",
+          "asset": "butterfly"
+        },
+        {
+          "id": "bee",
+          "asset": "bee"
+        }
+      ],
+      "answerId": "bird"
+    }
+  },
+  {
+    "id": "vi.mam.025",
+    "skillId": "vi.words",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Cái này để ngồi.",
+      "“cái ghế” là hình này nè!"
+    ],
+    "payload": {
+      "say": "cái ghế",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "bed",
+          "asset": "bed"
+        },
+        {
+          "id": "sofa",
+          "asset": "sofa"
+        },
+        {
+          "id": "chair",
+          "asset": "chair"
+        }
+      ],
+      "answerId": "chair"
+    }
+  },
+  {
+    "id": "vi.mam.026",
+    "skillId": "vi.words",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Cái này để đọc truyện.",
+      "“quyển sách” là hình này nè!"
+    ],
+    "payload": {
+      "say": "quyển sách",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "pencil",
+          "asset": "pencil"
+        },
+        {
+          "id": "book",
+          "asset": "book"
+        },
+        {
+          "id": "paper",
+          "asset": "paper"
+        }
+      ],
+      "answerId": "book"
+    }
+  },
+  {
+    "id": "vi.mam.027",
+    "skillId": "vi.words",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Cái này để uống nước.",
+      "“cái cốc” là hình này nè!"
+    ],
+    "payload": {
+      "say": "cái cốc",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "cup",
+          "asset": "cup"
+        },
+        {
+          "id": "bowl",
+          "asset": "bowl"
+        },
+        {
+          "id": "plate",
+          "asset": "plate"
+        }
+      ],
+      "answerId": "cup"
+    }
+  },
+  {
+    "id": "vi.mam.028",
+    "skillId": "vi.words",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Cái gì dùng để ngồi?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem mỗi đồ vật dùng để làm gì.",
+      "Em kéo nó ra để ngồi vào bàn học.",
+      "Đáp án là hình này nè!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "chair",
+          "asset": "chair"
+        },
+        {
+          "id": "cup",
+          "asset": "cup"
+        },
+        {
+          "id": "book",
+          "asset": "book"
+        }
+      ],
+      "answerId": "chair"
+    }
+  },
+  {
+    "id": "vi.mam.029",
+    "skillId": "vi.words",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Cái gì dùng để đọc?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem mỗi đồ vật dùng để làm gì.",
+      "Trong đó có chữ và tranh.",
+      "Đáp án là hình này nè!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "ball",
+          "asset": "ball"
+        },
+        {
+          "id": "spoon",
+          "asset": "spoon"
+        },
+        {
+          "id": "book",
+          "asset": "book"
+        }
+      ],
+      "answerId": "book"
+    }
+  },
+  {
+    "id": "vi.mam.030",
+    "skillId": "vi.words",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Cái gì dùng để quét nhà?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem mỗi đồ vật dùng để làm gì.",
+      "Nó có cán dài và nhiều sợi.",
+      "Đáp án là hình này nè!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "umbrella",
+          "asset": "umbrella"
+        },
+        {
+          "id": "broom",
+          "asset": "broom"
+        },
+        {
+          "id": "fork",
+          "asset": "fork"
+        }
+      ],
+      "answerId": "broom"
+    }
+  },
+  {
+    "id": "vi.mam.031",
+    "skillId": "vi.words",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Con gì kêu meo meo?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem mỗi đồ vật dùng để làm gì.",
+      "Con này thích bắt chuột.",
+      "Đáp án là hình này nè!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "cat",
+          "asset": "cat"
+        },
+        {
+          "id": "dog",
+          "asset": "dog"
+        },
+        {
+          "id": "cow",
+          "asset": "cow"
+        }
+      ],
+      "answerId": "cat"
+    }
+  },
+  {
+    "id": "vi.mam.032",
+    "skillId": "vi.words",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Con gì gáy ò ó o?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem mỗi đồ vật dùng để làm gì.",
+      "Con này gáy gọi mọi người dậy.",
+      "Đáp án là hình này nè!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "animal-duck",
+          "asset": "animal-duck"
+        },
+        {
+          "id": "pig",
+          "asset": "pig"
+        },
+        {
+          "id": "chicken",
+          "asset": "chicken"
+        }
+      ],
+      "answerId": "chicken"
+    }
+  },
+  {
+    "id": "vi.mam.033",
+    "skillId": "vi.words",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Cái gì để đánh răng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem mỗi đồ vật dùng để làm gì.",
+      "Có lông nhỏ, dùng mỗi sáng và tối.",
+      "Đáp án là hình này nè!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "spoon",
+          "asset": "spoon"
+        },
+        {
+          "id": "toothbrush",
+          "asset": "toothbrush"
+        },
+        {
+          "id": "soap",
+          "asset": "soap"
+        }
+      ],
+      "answerId": "toothbrush"
+    }
+  },
+  {
+    "id": "vi.mam.034",
+    "skillId": "vi.words",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "sort-bins",
+    "prompt": "Con nào là con vật, cái nào là đồ ăn?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Con vật thì biết đi, biết kêu.",
+      "Quả táo và bánh ngọt thì ăn được.",
+      "Con vật: chó, thỏ · Đồ ăn: táo, bánh ngọt."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "animal",
+          "label": "Con vật",
+          "asset": "cat"
+        },
+        {
+          "id": "food",
+          "label": "Đồ ăn",
+          "asset": "bread"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "dog"
+          },
+          "bin": "animal"
+        },
+        {
+          "card": {
+            "asset": "apple"
+          },
+          "bin": "food"
+        },
+        {
+          "card": {
+            "asset": "rabbit"
+          },
+          "bin": "animal"
+        },
+        {
+          "card": {
+            "asset": "cake"
+          },
+          "bin": "food"
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.mam.035",
+    "skillId": "vi.words",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Cái nào là đồ chơi, cái nào là đồ ăn?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đồ chơi thì để chơi, đồ ăn thì ăn được.",
+      "Quả bóng là đồ chơi.",
+      "Đồ chơi: bóng, gấu bông · Đồ ăn: chuối, kem."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "toy",
+          "label": "Đồ chơi",
+          "asset": "teddy"
+        },
+        {
+          "id": "food",
+          "label": "Đồ ăn",
+          "asset": "bread"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "ball"
+          },
+          "bin": "toy"
+        },
+        {
+          "card": {
+            "asset": "banana"
+          },
+          "bin": "food"
+        },
+        {
+          "card": {
+            "asset": "teddy"
+          },
+          "bin": "toy"
+        },
+        {
+          "card": {
+            "asset": "ice-cream"
+          },
+          "bin": "food"
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.mam.036",
+    "skillId": "vi.words",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "memory-flip",
+    "prompt": "Lật thẻ: tìm tên và hình đi cùng nhau!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhớ chỗ của từng thẻ nhé.",
+      "Lật một thẻ chữ, nghe tên rồi tìm hình.",
+      "con mèo · quả táo · cái ô"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "con mèo"
+          },
+          "right": {
+            "asset": "cat"
+          },
+          "say": "con mèo"
+        },
+        {
+          "left": {
+            "text": "quả táo"
+          },
+          "right": {
+            "asset": "apple"
+          },
+          "say": "quả táo"
+        },
+        {
+          "left": {
+            "text": "cái ô"
+          },
+          "right": {
+            "asset": "umbrella"
+          },
+          "say": "cái ô"
+        }
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "vi.choi.023",
+    "skillId": "vi.words",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "drag-match",
+    "prompt": "Ghép tên con vật với hình!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc từng tên thật chậm.",
+      "Con vịt bơi dưới ao.",
+      "gà · vịt · lợn"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "con gà"
+          },
+          "right": {
+            "asset": "chicken"
+          }
+        },
+        {
+          "left": {
+            "text": "con vịt"
+          },
+          "right": {
+            "asset": "animal-duck"
+          }
+        },
+        {
+          "left": {
+            "text": "con lợn"
+          },
+          "right": {
+            "asset": "pig"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.choi.024",
+    "skillId": "vi.words",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "drag-match",
+    "prompt": "Ghép tên quả với hình!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc từng tên thật chậm.",
+      "Quả dứa có nhiều mắt và chùm lá trên đầu.",
+      "xoài · dứa · lê"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "quả xoài"
+          },
+          "right": {
+            "asset": "mango"
+          }
+        },
+        {
+          "left": {
+            "text": "quả dứa"
+          },
+          "right": {
+            "asset": "pineapple"
+          }
+        },
+        {
+          "left": {
+            "text": "quả lê"
+          },
+          "right": {
+            "asset": "pear"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.choi.025",
+    "skillId": "vi.words",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "sort-bins",
+    "prompt": "Xếp từ vào đúng nhóm!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Con vật thường có chữ “con”, đồ vật hay có chữ “cái”.",
+      "Con cá là con vật.",
+      "Con vật: mèo, cá · Đồ vật: bàn, ghế."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "animal",
+          "label": "Từ chỉ con vật"
+        },
+        {
+          "id": "thing",
+          "label": "Từ chỉ đồ vật"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "text": "con mèo"
+          },
+          "bin": "animal"
+        },
+        {
+          "card": {
+            "text": "cái bàn"
+          },
+          "bin": "thing"
+        },
+        {
+          "card": {
+            "text": "con cá"
+          },
+          "bin": "animal"
+        },
+        {
+          "card": {
+            "text": "cái ghế"
+          },
+          "bin": "thing"
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.choi.026",
+    "skillId": "vi.words",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Từ nào chỉ hoạt động, từ nào chỉ sự vật?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Hoạt động là việc mình làm.",
+      "Chạy, nhảy là việc làm.",
+      "Hoạt động: chạy, nhảy · Sự vật: quả bóng, cái cặp."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "act",
+          "label": "Hoạt động"
+        },
+        {
+          "id": "thing",
+          "label": "Sự vật"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "text": "chạy"
+          },
+          "bin": "act"
+        },
+        {
+          "card": {
+            "text": "quả bóng"
+          },
+          "bin": "thing"
+        },
+        {
+          "card": {
+            "text": "nhảy"
+          },
+          "bin": "act"
+        },
+        {
+          "card": {
+            "text": "cái cặp"
+          },
+          "bin": "thing"
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.choi.027",
+    "skillId": "vi.words",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Từ nào chỉ hoạt động?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc từng từ và nghĩ xem nó chỉ gì.",
+      "Hoạt động là việc mình làm.",
+      "Đáp án: “chạy”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "chạy"
+        },
+        {
+          "id": "w0",
+          "text": "bàn",
+          "errorTag": "viet.word-type"
+        },
+        {
+          "id": "w1",
+          "text": "đỏ",
+          "errorTag": "viet.word-type"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.choi.028",
+    "skillId": "vi.words",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Từ nào chỉ màu sắc?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc từng từ và nghĩ xem nó chỉ gì.",
+      "Màu của lá cây non.",
+      "Đáp án: “xanh”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "ghế",
+          "errorTag": "viet.word-type"
+        },
+        {
+          "id": "w1",
+          "text": "ăn",
+          "errorTag": "viet.word-type"
+        },
+        {
+          "id": "a",
+          "text": "xanh"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.choi.029",
+    "skillId": "vi.words",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Từ nào có nghĩa giống “to”?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc từng từ và nghĩ xem nó chỉ gì.",
+      "Con voi rất to, cũng là rất ...",
+      "Đáp án: “lớn”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w1",
+          "text": "bé",
+          "errorTag": "viet.antonym"
+        },
+        {
+          "id": "a",
+          "text": "lớn"
+        },
+        {
+          "id": "w0",
+          "text": "nhỏ",
+          "errorTag": "viet.antonym"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.choi.030",
+    "skillId": "vi.words",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Từ nào chỉ đồ dùng học tập?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc từng từ và nghĩ xem nó chỉ gì.",
+      "Em mang nó trong cặp sách.",
+      "Đáp án: “bút chì”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "bút chì"
+        },
+        {
+          "id": "w0",
+          "text": "con mèo",
+          "errorTag": "viet.word-type"
+        },
+        {
+          "id": "w1",
+          "text": "quả cam",
+          "errorTag": "viet.word-type"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.choi.031",
+    "skillId": "vi.spelling",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Điền chữ còn thiếu: …éo (cái kéo)",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhìn chữ đứng ngay sau chỗ trống.",
+      "Nhớ: k đi với i, e, ê; c đi với các vần còn lại.",
+      "Viết đúng là “cái kéo”."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "scissors",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "k",
+          "text": "k"
+        },
+        {
+          "id": "c",
+          "text": "c",
+          "errorTag": "viet.c-k"
+        }
+      ],
+      "answerId": "k"
+    }
+  },
+  {
+    "id": "vi.choi.032",
+    "skillId": "vi.spelling",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Điền chữ còn thiếu: …á (con cá)",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhìn chữ đứng ngay sau chỗ trống.",
+      "Nhớ: k đi với i, e, ê; c đi với các vần còn lại.",
+      "Viết đúng là “con cá”."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "fish",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "k",
+          "text": "k",
+          "errorTag": "viet.c-k"
+        },
+        {
+          "id": "c",
+          "text": "c"
+        }
+      ],
+      "answerId": "c"
+    }
+  },
+  {
+    "id": "vi.choi.033",
+    "skillId": "vi.spelling",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Điền chữ còn thiếu: …em (que kem)",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhìn chữ đứng ngay sau chỗ trống.",
+      "Nhớ: k đi với i, e, ê; c đi với các vần còn lại.",
+      "Viết đúng là “que kem”."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "ice-cream",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "k",
+          "text": "k"
+        },
+        {
+          "id": "c",
+          "text": "c",
+          "errorTag": "viet.c-k"
+        }
+      ],
+      "answerId": "k"
+    }
+  },
+  {
+    "id": "vi.choi.034",
+    "skillId": "vi.spelling",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Điền chữ còn thiếu: …ua (con cua)",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhìn chữ đứng ngay sau chỗ trống.",
+      "Nhớ: k đi với i, e, ê; c đi với các vần còn lại.",
+      "Viết đúng là “con cua”."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "crab",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "k",
+          "text": "k",
+          "errorTag": "viet.c-k"
+        },
+        {
+          "id": "c",
+          "text": "c"
+        }
+      ],
+      "answerId": "c"
+    }
+  },
+  {
+    "id": "vi.choi.035",
+    "skillId": "vi.spelling",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Điền chữ còn thiếu: …ế (cái ghế)",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhìn chữ đứng ngay sau chỗ trống.",
+      "Nhớ: gh đi với i, e, ê; g đi với các vần còn lại.",
+      "Viết đúng là “cái ghế”."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "chair",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "gh",
+          "text": "gh"
+        },
+        {
+          "id": "g",
+          "text": "g",
+          "errorTag": "viet.g-gh"
+        }
+      ],
+      "answerId": "gh"
+    }
+  },
+  {
+    "id": "vi.choi.036",
+    "skillId": "vi.spelling",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Điền chữ còn thiếu: …à (con gà)",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhìn chữ đứng ngay sau chỗ trống.",
+      "Nhớ: gh đi với i, e, ê; g đi với các vần còn lại.",
+      "Viết đúng là “con gà”."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "chicken",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "gh",
+          "text": "gh",
+          "errorTag": "viet.g-gh"
+        },
+        {
+          "id": "g",
+          "text": "g"
+        }
+      ],
+      "answerId": "g"
+    }
+  },
+  {
+    "id": "vi.choi.037",
+    "skillId": "vi.spelling",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Điền chữ còn thiếu: …ấu (con gấu)",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhìn chữ đứng ngay sau chỗ trống.",
+      "Nhớ: gh đi với i, e, ê; g đi với các vần còn lại.",
+      "Viết đúng là “con gấu”."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "bear",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "g",
+          "text": "g"
+        },
+        {
+          "id": "gh",
+          "text": "gh",
+          "errorTag": "viet.g-gh"
+        }
+      ],
+      "answerId": "g"
+    }
+  },
+  {
+    "id": "vi.choi.038",
+    "skillId": "vi.spelling",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Điền chữ còn thiếu: …ựa (con ngựa)",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhìn chữ đứng ngay sau chỗ trống.",
+      "Nhớ: ngh đi với i, e, ê; ng đi với các vần còn lại.",
+      "Viết đúng là “con ngựa”."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "horse",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "ngh",
+          "text": "ngh",
+          "errorTag": "viet.ng-ngh"
+        },
+        {
+          "id": "ng",
+          "text": "ng"
+        }
+      ],
+      "answerId": "ng"
+    }
+  },
+  {
+    "id": "vi.choi.039",
+    "skillId": "vi.spelling",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Điền chữ còn thiếu: …ỉ ngơi",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhìn chữ đứng ngay sau chỗ trống.",
+      "Nhớ: ngh đi với i, e, ê; ng đi với các vần còn lại.",
+      "Viết đúng là “nghỉ ngơi”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "ng",
+          "text": "ng",
+          "errorTag": "viet.ng-ngh"
+        },
+        {
+          "id": "ngh",
+          "text": "ngh"
+        }
+      ],
+      "answerId": "ngh"
+    }
+  },
+  {
+    "id": "vi.choi.040",
+    "skillId": "vi.spelling",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Điền chữ còn thiếu: …e nhạc",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhìn chữ đứng ngay sau chỗ trống.",
+      "Nhớ: ngh đi với i, e, ê; ng đi với các vần còn lại.",
+      "Viết đúng là “nghe nhạc”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "ngh",
+          "text": "ngh"
+        },
+        {
+          "id": "ng",
+          "text": "ng",
+          "errorTag": "viet.ng-ngh"
+        }
+      ],
+      "answerId": "ngh"
+    }
+  },
+  {
+    "id": "vi.choi.041",
+    "skillId": "vi.spelling",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Điền chữ còn thiếu: …ủ trưa",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhìn chữ đứng ngay sau chỗ trống.",
+      "Nhớ: ngh đi với i, e, ê; ng đi với các vần còn lại.",
+      "Viết đúng là “ngủ trưa”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "ngh",
+          "text": "ngh",
+          "errorTag": "viet.ng-ngh"
+        },
+        {
+          "id": "ng",
+          "text": "ng"
+        }
+      ],
+      "answerId": "ng"
+    }
+  },
+  {
+    "id": "vi.choi.042",
+    "skillId": "vi.spelling",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Điền chữ còn thiếu: …i nhớ",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhìn chữ đứng ngay sau chỗ trống.",
+      "Nhớ: gh đi với i, e, ê; g đi với các vần còn lại.",
+      "Viết đúng là “ghi nhớ”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "gh",
+          "text": "gh"
+        },
+        {
+          "id": "g",
+          "text": "g",
+          "errorTag": "viet.g-gh"
+        }
+      ],
+      "answerId": "gh"
+    }
+  },
+  {
+    "id": "vi.tan.019",
+    "skillId": "vi.words",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "drag-match",
+    "prompt": "Ghép mỗi từ với từ trái nghĩa của nó!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Trái nghĩa là nghĩa ngược nhau.",
+      "Cao ngược với thấp.",
+      "cao–thấp · to–nhỏ · nóng–lạnh · nhanh–chậm"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "cao"
+          },
+          "right": {
+            "text": "thấp"
+          }
+        },
+        {
+          "left": {
+            "text": "to"
+          },
+          "right": {
+            "text": "nhỏ"
+          }
+        },
+        {
+          "left": {
+            "text": "nóng"
+          },
+          "right": {
+            "text": "lạnh"
+          }
+        },
+        {
+          "left": {
+            "text": "nhanh"
+          },
+          "right": {
+            "text": "chậm"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.tan.020",
+    "skillId": "vi.words",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "drag-match",
+    "prompt": "Ghép mỗi từ với từ cùng nghĩa!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Cùng nghĩa là nghĩa giống nhau.",
+      "Chăm chỉ cũng là siêng năng.",
+      "to–lớn · chăm chỉ–siêng năng · xinh–đẹp"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "to"
+          },
+          "right": {
+            "text": "lớn"
+          }
+        },
+        {
+          "left": {
+            "text": "chăm chỉ"
+          },
+          "right": {
+            "text": "siêng năng"
+          }
+        },
+        {
+          "left": {
+            "text": "xinh"
+          },
+          "right": {
+            "text": "đẹp"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.tan.021",
+    "skillId": "vi.words",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Xếp từ vào đúng nhóm!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Sự vật là tên người, đồ vật, con vật…",
+      "Hoạt động là việc làm; đặc điểm là màu sắc, hình dáng, tính nết.",
+      "Sự vật: cái bút, quyển vở · Hoạt động: viết, đọc · Đặc điểm: xanh, cao."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "thing",
+          "label": "Sự vật"
+        },
+        {
+          "id": "act",
+          "label": "Hoạt động"
+        },
+        {
+          "id": "trait",
+          "label": "Đặc điểm"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "text": "cái bút"
+          },
+          "bin": "thing"
+        },
+        {
+          "card": {
+            "text": "viết"
+          },
+          "bin": "act"
+        },
+        {
+          "card": {
+            "text": "xanh"
+          },
+          "bin": "trait"
+        },
+        {
+          "card": {
+            "text": "quyển vở"
+          },
+          "bin": "thing"
+        },
+        {
+          "card": {
+            "text": "đọc"
+          },
+          "bin": "act"
+        },
+        {
+          "card": {
+            "text": "cao"
+          },
+          "bin": "trait"
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.tan.022",
+    "skillId": "vi.words",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Từ nào trái nghĩa với “vui”?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc từng từ thật kỹ.",
+      "Trái nghĩa là nghĩa ngược nhau; đặc điểm là tính chất, màu sắc, hình dáng.",
+      "Đáp án: “buồn”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "buồn"
+        },
+        {
+          "id": "w0",
+          "text": "mừng",
+          "errorTag": "viet.antonym"
+        },
+        {
+          "id": "w1",
+          "text": "cười",
+          "errorTag": "viet.antonym"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.023",
+    "skillId": "vi.words",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Từ nào trái nghĩa với “sáng”?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc từng từ thật kỹ.",
+      "Trái nghĩa là nghĩa ngược nhau; đặc điểm là tính chất, màu sắc, hình dáng.",
+      "Đáp án: “tối”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "trưa",
+          "errorTag": "viet.antonym"
+        },
+        {
+          "id": "w1",
+          "text": "nắng",
+          "errorTag": "viet.antonym"
+        },
+        {
+          "id": "a",
+          "text": "tối"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.024",
+    "skillId": "vi.words",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Từ nào chỉ đặc điểm?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc từng từ thật kỹ.",
+      "Trái nghĩa là nghĩa ngược nhau; đặc điểm là tính chất, màu sắc, hình dáng.",
+      "Đáp án: “chăm chỉ”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w1",
+          "text": "bảng đen",
+          "errorTag": "viet.word-type"
+        },
+        {
+          "id": "a",
+          "text": "chăm chỉ"
+        },
+        {
+          "id": "w0",
+          "text": "học bài",
+          "errorTag": "viet.word-type"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.025",
+    "skillId": "vi.words",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Từ nào chỉ hoạt động?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc từng từ thật kỹ.",
+      "Trái nghĩa là nghĩa ngược nhau; đặc điểm là tính chất, màu sắc, hình dáng.",
+      "Đáp án: “tưới cây”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "tưới cây"
+        },
+        {
+          "id": "w0",
+          "text": "vườn hoa",
+          "errorTag": "viet.word-type"
+        },
+        {
+          "id": "w1",
+          "text": "xanh tươi",
+          "errorTag": "viet.word-type"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.026",
+    "skillId": "vi.spelling",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Chọn từ viết đúng chính tả:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc thật chậm từng tiếng.",
+      "Nhớ: ngh đi với i, e, ê; ng đi với các vần còn lại.",
+      "Viết đúng là “nghỉ ngơi”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "nghỉ ngơi"
+        },
+        {
+          "id": "b",
+          "text": "ngỉ ngơi",
+          "errorTag": "viet.ng-ngh"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.027",
+    "skillId": "vi.spelling",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Chọn từ viết đúng chính tả:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc thật chậm từng tiếng.",
+      "Nhớ: k đi với i, e, ê; c đi với các vần còn lại.",
+      "Viết đúng là “kiên nhẫn”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "b",
+          "text": "ciên nhẫn",
+          "errorTag": "viet.c-k"
+        },
+        {
+          "id": "a",
+          "text": "kiên nhẫn"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.028",
+    "skillId": "vi.spelling",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Chọn từ viết đúng chính tả:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc thật chậm từng tiếng.",
+      "Nhớ: gh đi với i, e, ê; g đi với các vần còn lại.",
+      "Viết đúng là “ghi nhớ”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "ghi nhớ"
+        },
+        {
+          "id": "b",
+          "text": "gi nhớ",
+          "errorTag": "viet.g-gh"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.029",
+    "skillId": "vi.spelling",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Chọn từ viết đúng chính tả:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc thật chậm từng tiếng.",
+      "Nhớ: ngh đi với i, e, ê; ng đi với các vần còn lại.",
+      "Viết đúng là “con nghé”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "b",
+          "text": "con ngé",
+          "errorTag": "viet.ng-ngh"
+        },
+        {
+          "id": "a",
+          "text": "con nghé"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.030",
+    "skillId": "vi.spelling",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Chọn từ viết đúng chính tả:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc thật chậm từng tiếng.",
+      "Nhớ: k đi với i, e, ê; c đi với các vần còn lại.",
+      "Viết đúng là “cây cầu”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "cây cầu"
+        },
+        {
+          "id": "b",
+          "text": "kây cầu",
+          "errorTag": "viet.c-k"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.031",
+    "skillId": "vi.spelling",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Chọn từ viết đúng chính tả:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc thật chậm từng tiếng.",
+      "Nhớ: gh đi với i, e, ê; g đi với các vần còn lại.",
+      "Viết đúng là “gồ ghề”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "b",
+          "text": "gồ gề",
+          "errorTag": "viet.g-gh"
+        },
+        {
+          "id": "a",
+          "text": "gồ ghề"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.032",
+    "skillId": "vi.spelling",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Chọn từ viết đúng chính tả:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc thật chậm từng tiếng.",
+      "Sân là khoảng đất rộng để chơi — viết bằng s.",
+      "Viết đúng là “sân trường”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "sân trường"
+        },
+        {
+          "id": "b",
+          "text": "xân trường",
+          "errorTag": "viet.s-x"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.033",
+    "skillId": "vi.spelling",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Chọn từ viết đúng chính tả:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc thật chậm từng tiếng.",
+      "Xoài viết bằng x.",
+      "Viết đúng là “quả xoài”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "b",
+          "text": "quả soài",
+          "errorTag": "viet.s-x"
+        },
+        {
+          "id": "a",
+          "text": "quả xoài"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.034",
+    "skillId": "vi.spelling",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Chọn từ viết đúng chính tả:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc thật chậm từng tiếng.",
+      "Chăm chỉ viết bằng ch (trăm là số 100).",
+      "Viết đúng là “chăm chỉ”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "chăm chỉ"
+        },
+        {
+          "id": "b",
+          "text": "trăm chỉ",
+          "errorTag": "viet.ch-tr"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.035",
+    "skillId": "vi.sentences",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu đúng:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu bắt đầu bằng chữ viết hoa “Em”.",
+      "Dấu chấm luôn đứng cuối câu.",
+      "Câu đúng: Em đi học đúng giờ."
+    ],
+    "payload": {
+      "tokens": [
+        "Em",
+        "đi",
+        "học",
+        "đúng",
+        "giờ",
+        "."
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "vi.tan.036",
+    "skillId": "vi.sentences",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu đúng:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Ai nấu cơm? — Mẹ.",
+      "Dấu chấm luôn đứng cuối câu.",
+      "Câu đúng: Mẹ nấu cơm rất ngon."
+    ],
+    "payload": {
+      "tokens": [
+        "Mẹ",
+        "nấu",
+        "cơm",
+        "rất",
+        "ngon",
+        "."
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "vi.tan.037",
+    "skillId": "vi.sentences",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu đúng:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bắt đầu bằng “Chú mèo”.",
+      "Dấu chấm luôn đứng cuối câu.",
+      "Câu đúng: Chú mèo nằm sưởi nắng."
+    ],
+    "payload": {
+      "tokens": [
+        "Chú",
+        "mèo",
+        "nằm",
+        "sưởi",
+        "nắng",
+        "."
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "vi.tan.038",
+    "skillId": "vi.sentences",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu đúng:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bé thích làm gì?",
+      "Dấu chấm luôn đứng cuối câu.",
+      "Câu đúng: Bé thích đọc truyện tranh."
+    ],
+    "payload": {
+      "tokens": [
+        "Bé",
+        "thích",
+        "đọc",
+        "truyện",
+        "tranh",
+        "."
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "vi.tan.039",
+    "skillId": "vi.sentences",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Điền dấu câu: “Bạn tên là gì …”",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu này để hỏi, để kể, hay để bày tỏ cảm xúc?",
+      "Hỏi dùng ?, kể dùng ., cảm xúc mạnh dùng !",
+      "Dấu đúng là “?”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "?"
+        },
+        {
+          "id": "w0",
+          "text": ".",
+          "errorTag": "viet.punctuation"
+        },
+        {
+          "id": "w1",
+          "text": "!",
+          "errorTag": "viet.punctuation"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.040",
+    "skillId": "vi.sentences",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Điền dấu câu: “Ôi, bông hoa đẹp quá …”",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu này để hỏi, để kể, hay để bày tỏ cảm xúc?",
+      "Hỏi dùng ?, kể dùng ., cảm xúc mạnh dùng !",
+      "Dấu đúng là “!”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": ".",
+          "errorTag": "viet.punctuation"
+        },
+        {
+          "id": "w1",
+          "text": "?",
+          "errorTag": "viet.punctuation"
+        },
+        {
+          "id": "a",
+          "text": "!"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.041",
+    "skillId": "vi.sentences",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Điền dấu câu: “Em học lớp Hai …”",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu này để hỏi, để kể, hay để bày tỏ cảm xúc?",
+      "Hỏi dùng ?, kể dùng ., cảm xúc mạnh dùng !",
+      "Dấu đúng là “.”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w1",
+          "text": "!",
+          "errorTag": "viet.punctuation"
+        },
+        {
+          "id": "a",
+          "text": "."
+        },
+        {
+          "id": "w0",
+          "text": "?",
+          "errorTag": "viet.punctuation"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.042",
+    "skillId": "vi.sentences",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Câu nào viết đúng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đầu câu phải viết hoa.",
+      "Cuối câu phải có dấu câu.",
+      "Câu đúng: “Hôm nay trời đẹp quá!”"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "c",
+          "text": "Hôm nay trời đẹp quá",
+          "errorTag": "viet.punctuation"
+        },
+        {
+          "id": "a",
+          "text": "Hôm nay trời đẹp quá!"
+        },
+        {
+          "id": "b",
+          "text": "hôm nay trời đẹp quá!",
+          "errorTag": "viet.punctuation"
+        }
+      ],
+      "answerId": "a"
+    }
+  }
+]

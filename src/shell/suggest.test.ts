@@ -26,8 +26,8 @@ describe("suggestNext", () => {
     const one = { ...emptyProgress("p"), nodes: { "rung-cong-tru.challenge": { completed: true, stars: 1 as const } } };
     expect(suggestNext(SUBJECTS, "mam", one, NOW)).toMatchObject({ regionId: "bai-hinh-khoi", nodeId: "bai-hinh-khoi.lesson" });
     const both = { ...one, nodes: { ...one.nodes, "bai-hinh-khoi.challenge": { completed: true, stars: 1 as const } } };
-    // Mầm không có Núi Nhân Chia → sang đảo tiếp theo.
-    expect(suggestNext(SUBJECTS, "mam", both, NOW)).toMatchObject({ regionId: "cho-cang", nodeId: "cho-cang.lesson" });
+    // Mầm không có Núi Nhân Chia → sang đảo tiếp theo (Đảo Chữ Việt).
+    expect(suggestNext(SUBJECTS, "mam", both, NOW)).toMatchObject({ regionId: "lang-chu-cai", nodeId: "lang-chu-cai.lesson" });
   });
 
   it("says everything is done when all regions are conquered and clear", () => {

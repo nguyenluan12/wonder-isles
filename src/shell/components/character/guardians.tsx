@@ -22,6 +22,10 @@ type Def = {
   hood?: boolean;
   /** Cánh dơi (màng cánh có gân) sau lưng. */
   wings?: boolean;
+  /** Kính tròn (Cú Thông Thái). */
+  glasses?: boolean;
+  /** Mũ tốt nghiệp có tua (Cáo Học Giả). */
+  cap?: boolean;
 };
 
 /** Cánh dơi bên trái: từ vai xòe ra, mép dưới lượn sóng ba múi. */
@@ -43,6 +47,9 @@ export const GUARDIANS: Record<string, Def> = {
   "bai-hinh-khoi": { p: pal("#f472b6", "#fbcfe8", "#db2777", "#6b0f3a", "#fce7f3", "#c084fc", "#7e22ce", "#7e22ce"), snout: "none", tentacles: true },
   "xuong-anh-sang": { p: pal("#4f46e5", "#a5b4fc", "#3730a3", "#1e1b4b", "#e0e7ff", "#fbbf24", "#b45309", "#fbbf24"), ears: "tuft", snout: "beak" },
   "doi-am-thanh": { p: pal("#6d28d9", "#c4b5fd", "#4c1d95", "#1e0b3a", "#ede9fe", "#f472b6", "#9d174d", "#facc15"), ears: "point", snout: "muzzle", wings: true },
+  // Cú đọc sách (mắt vàng, mào lông) và Cáo đỏ (mõm dài, ria) của Đảo Chữ Việt.
+  "lang-chu-cai": { p: pal("#a16207", "#facc15", "#713f12", "#3b2405", "#fef3c7", "#f97316", "#9a3412", "#f59e0b"), ears: "tuft", snout: "beak", glasses: true },
+  "pho-tu-ngu": { p: pal("#ea580c", "#fdba74", "#9a3412", "#431407", "#fff7ed", "#e11d48", "#881337", "#166534"), ears: "point", snout: "muzzle", whiskers: true, cap: true },
   "nha-cua-em": { p: pal("#fb923c", "#fed7aa", "#c2410c", "#431407", "#fff7ed", "#f9a8d4", "#be185d", "#16a34a"), ears: "point", snout: "muzzle", whiskers: true },
 };
 
@@ -202,6 +209,16 @@ export function GuardianArt({ regionId, mood = "idle" }: { regionId: string; moo
           </>
         )}
         {def.robot && <rect x={28} y={40} width={64} height={52} rx={12} fill="#0f172a" stroke={p.line} strokeWidth={2} />}
+        {def.cap && (
+          <g className="g-cap" strokeLinejoin="round">
+            <path d="M40 26 Q60 16 80 26 L80 33 Q60 25 40 33 Z" fill="#1e293b" stroke={p.line} strokeWidth={2} />
+            <path d="M60 2 L98 14 L60 26 L22 14 Z" fill="#334155" stroke={p.line} strokeWidth={2} />
+            <path d="M60 6 L88 14 L60 22" fill="none" stroke="#64748b" strokeWidth={1.4} />
+            <circle cx={60} cy={14} r={2.6} fill={p.accent} />
+            <path className="g-tassel" d="M60 14 L90 17 L90 32" fill="none" stroke={p.accent} strokeWidth={2.2} strokeLinecap="round" />
+            <path d="M87 31 L93 31 L94 40 L86 40 Z" fill={p.accent} stroke={p.accentLine} strokeWidth={1.2} />
+          </g>
+        )}
         {/* mõm / mỏ */}
         {def.snout === "muzzle" && (
           <>
@@ -237,6 +254,14 @@ export function GuardianArt({ regionId, mood = "idle" }: { regionId: string; moo
             </g>
           ) : (
             eyes
+          )}
+          {def.glasses && (
+            <g className="g-glasses" fill="#ffffff22" stroke={p.line} strokeWidth={2.4}>
+              <circle cx={x1} cy={eyeY} r={13.5} />
+              <circle cx={x2} cy={eyeY} r={13.5} />
+              <path d={`M${x1 + 13.5} ${eyeY - 2} Q60 ${eyeY - 7} ${x2 - 13.5} ${eyeY - 2}`} fill="none" />
+              <path d={`M${x1 - 13} ${eyeY - 4} L18 ${eyeY - 8} M${x2 + 13} ${eyeY - 4} L102 ${eyeY - 8}`} fill="none" strokeLinecap="round" />
+            </g>
           )}
           {def.snout === "beak" ? (
             <g className="g-beak" data-open={mood === "hurt" || mood === "happy" || mood === "proud" || undefined}>

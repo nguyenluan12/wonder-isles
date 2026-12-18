@@ -284,6 +284,14 @@ Phản hồi chủ dự án: vai trò chưa rõ, tạo tài khoản khó, soạn
 - **Câu nhiều bạn sai** (bộ đề tự soạn): `SessionState.firstTries` / `SessionSummary.firstTries` ghi kết quả lần thử đầu từng câu; `applySessionSummary` cộng vào `ProfileProgress.questions` (khóa = id câu tự soạn, qua `customQuestionId`; câu khác không lưu); `mergeProgress` lấy max từng số đếm. Trong "Kết quả theo vùng", chọn một bộ đề tự soạn → danh sách câu theo tỉ lệ sai lần đầu, kèm tên các bạn sai (`questionResults` trong `classReport.ts`). Phụ huynh: mục Tổng quan của bé có "Câu tự soạn … còn sai" (`CustomMissed` trong `ParentScreen.tsx`). Nút "Tạo bộ ôn từ các câu sai" (`reviewQuestions`): chép câu bị sai (khó nhất trước, bù cho đủ 6) sang bộ mới "Ôn lại: …" với id mới, rồi giáo viên giao bộ đó cho cả lớp. Trường mới tùy chọn nên không cần đổi Dexie/Supabase (progress là jsonb).
 - **Xếp tên kiểu lớp học Việt Nam** (`lib/names.ts`: theo chữ cuối rồi tới cả họ tên) cho bảng lớp, phiếu cả lớp, và màn chọn hồ sơ khi có hơn 6 hồ sơ (thẻ nhỏ hơn, `data-many`).
 
+## Đảo Chữ Việt (2026-12-18)
+- Môn thứ 4 `src/subjects/vietnamese/` (đứng thứ hai trong `SUBJECTS`, sau Toán): đảo `chu-viet` ở bản đồ (46%, 36%), 2 vùng.
+  - **Làng Chữ Cái** (`vi.letters` mầm/chồi, `vi.tones` chồi/tấn): nghe tiếng chọn hình, chữ cái đầu, âm ghép ch/tr/kh/ng/th/nh/gi, 6 dấu thanh, hỏi/ngã (câu thần chú “Chị Huyền mang Nặng Ngã đau…”). Hộ Vệ: Cú đeo kính.
+  - **Phố Từ Ngữ** (`vi.words` mọi dải, `vi.spelling` chồi/tấn, `vi.sentences` tấn): tên sự vật, loại từ, trái/cùng nghĩa, c/k, g/gh, ng/ngh, s/x, ch/tr, xếp câu, dấu câu. Hộ Vệ: Cáo đội mũ tốt nghiệp.
+- 120 câu (`vi.<dải>.NNN`) + 6 bài Khám phá, sinh một lần bằng script Python tạm; giờ JSON là bản gốc. 15 nhãn lỗi `viet.*` kèm gợi ý 5 phút cho phụ huynh. Huy hiệu "Bậc Thầy Chữ Việt".
+- Hộ Vệ có thêm phụ kiện `glasses` / `cap` trong `guardians.tsx`.
+- Nên mở rộng: vần (an/at/ang…), đọc hiểu đoạn ngắn cho dải tấn, thêm câu dải chồi cho `vi.words` (đang 8 câu).
+
 ## Việc kế tiếp đề xuất (đo ngày 2026-12-18)
 0. **Ưu tiên phiên sau** (sau đợt phụ huynh/giáo viên + Đồi Âm Thanh):
    - ĐÃ thử thật với Supabase (2026-12-18): `npm run test:supabase` (cần `QDTT_IT_EMAIL`/`QDTT_IT_PASSWORD` của tài khoản thử trong `.env.local`, không commit) chạy test tích hợp (đồng bộ hồ sơ/tiến độ/cài đặt/giờ chơi/bộ đề/`progress.questions` giữa 2 máy + RLS) và E2E `e2e/supabase.spec.ts` (đăng nhập 2 trình duyệt, lớp đi theo). Cả hai tự bỏ qua nếu thiếu `QDTT_IT=1`, nên `npm run verify` không cần mạng. Dữ liệu thử tự dọn. Redirect URLs localhost đã thêm; còn thiếu địa chỉ bản chạy thật khi triển khai.

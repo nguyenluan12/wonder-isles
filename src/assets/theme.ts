@@ -14,6 +14,7 @@ export const THEME: Record<string, AssetDef> = {
   // Đảo & Hộ Vệ
   "island-math": { emoji: "🔢", label: "Đảo Số Học" },
   "island-english": { emoji: "🔤", label: "Đảo Ngôn Từ" },
+  "island-vietnamese": { emoji: "✍️", label: "Đảo Chữ Việt" },
   "island-physics": { emoji: "⚡", label: "Đảo Năng Lượng" },
   "island-custom": { emoji: "💖", label: "Đảo Của Em" },
   "guardian-bo-cau-hoi": { emoji: "🦄", label: "Kỳ Lân Hộ Vệ" },
@@ -177,6 +178,7 @@ export const THEME: Record<string, AssetDef> = {
   "badge-math": { emoji: "🧮", label: "huy hiệu bậc thầy số học" },
   "badge-english": { emoji: "📚", label: "huy hiệu bậc thầy ngôn từ" },
   "badge-physics": { emoji: "🔬", label: "huy hiệu bậc thầy năng lượng" },
+  "badge-vietnamese": { emoji: "📜", label: "huy hiệu bậc thầy chữ Việt" },
   "badge-dragon": { emoji: "🐉", label: "huy hiệu bạn đồng hành trưởng thành" },
   // Ánh sáng
   sun: { emoji: "☀️", label: "mặt trời" },
@@ -204,6 +206,8 @@ export const THEME: Record<string, AssetDef> = {
   sofa: { emoji: "🛋️", label: "ghế sofa" },
   "guardian-xuong-anh-sang": { emoji: "🦉", label: "Cú Đêm Hộ Vệ" },
   "guardian-doi-am-thanh": { emoji: "🦇", label: "Dơi Hộ Vệ" },
+  "guardian-lang-chu-cai": { emoji: "🦉", label: "Cú Hộ Vệ" },
+  "guardian-pho-tu-ngu": { emoji: "🦊", label: "Cáo Hộ Vệ" },
   drum: { emoji: "🥁", label: "cái trống" },
   bell: { emoji: "🔔", label: "cái chuông" },
   trumpet: { emoji: "🎺", label: "kèn trumpet" },

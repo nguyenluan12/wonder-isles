@@ -1410,3 +1410,7 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .studio-check { display: flex !important; align-items: center; gap: 8px; font-weight: 700; }
 .studio-answer { display: grid; gap: 2px; }
 .sheet-pic { display: inline-flex; align-items: center; gap: 4px; }
+/* Mũ tốt nghiệp của Hộ Vệ Phố Từ Ngữ: tua đung đưa */
+.g-tassel { transform-origin: 90px 17px; animation: tassel-swing 2.4s ease-in-out infinite; }
+@keyframes tassel-swing { 50% { transform: rotate(8deg); } }
+@media (prefers-reduced-motion: reduce) { .g-tassel { animation: none; } }

@@ -1,10 +1,11 @@
 import { englishSubject } from "../subjects/english";
 import { mathSubject } from "../subjects/math";
 import { physicsSubject } from "../subjects/physics";
+import { vietnameseSubject } from "../subjects/vietnamese";
 import type { Region, SubjectModule } from "./types";
 
 /** Thêm môn mới: import module của môn và thêm vào danh sách này. */
-export const SUBJECTS: readonly SubjectModule[] = [mathSubject, englishSubject, physicsSubject];
+export const SUBJECTS: readonly SubjectModule[] = [mathSubject, vietnameseSubject, englishSubject, physicsSubject];
 
 /** "Đảo Của Em" dựng từ câu hỏi phụ huynh tự soạn (đặt lúc chạy, xem state/gameStore). */
 let customSubject: SubjectModule | null = null;

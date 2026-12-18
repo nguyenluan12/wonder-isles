@@ -23,7 +23,7 @@ Trước khi commit: `npm run verify` (typecheck → unit → E2E, dừng ở l�
 |---|---|---|
 | `content/` | Hợp đồng dữ liệu: schema Zod (`schema.ts`, `payloads.ts`), kiểu (`types.ts`), `validate.ts`, `itemSource.ts`, `registry.ts` (danh sách môn) | content, lib, subjects (registry) |
 | `core/` | Logic thuần, không React/IO: `skill` (mastery/độ khó), `session` (máy trạng thái lượt chơi), `rewards`, `fog` (ôn tập ngắt quãng), `progression`, `shop`, `companion`, `tier`, `playtime`; khu nhà: `wallet` (sổ cái vỏ sò), `home` (phòng/đồ/cấp nhà/chủ đề), `visits`, `tree`, `checkout`, `vehicles`, `snapshot` | content (kiểu), lib |
-| `subjects/<môn>/` | `index.ts` export `SubjectModule`; Toán = bộ sinh (`generator.ts`), Anh/Lý = `items.json` + `lessons.json` | content, lib |
+| `subjects/<môn>/` | `index.ts` export `SubjectModule`; Toán = bộ sinh (`generator.ts`), Tiếng Việt/Anh/Lý = `items.json` + `lessons.json` | content, lib |
 | `minigames/<type>/` | Plugin React theo `MiniGamePlugin` (`types.ts`), đăng ký ở `registry.ts`. Chỉ hiển thị + chấm 1 câu | content, assets, platform/audio, lib, shell/components |
 | `state/` | `gameStore.ts` (Zustand, tạo bằng `createGameStore(repo, opts)`), `apply.ts` (áp kết quả — thuần), `GameProvider.tsx` (`useGame`) | mọi thứ trừ shell |
 | `platform/` | `storage/` (`ProgressRepo`: Dexie + MemoryRepo + `SyncedRepo`, `openRepo`), `remote/` (Supabase: `syncService`, `supabaseRemote`, `memoryRemote` cho test), `audio.ts`, `sfx.ts` | content, core (kiểu), lib, state/merge |

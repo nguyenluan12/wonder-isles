@@ -59,6 +59,20 @@ export const FUN_FACTS: Record<string, readonly string[]> = {
     "Bẻ đôi một thanh nam châm, em sẽ có hai nam châm nhỏ, mỗi cái vẫn có đủ hai cực!",
     "Các nhà khoa học cho rằng chim bồ câu cảm nhận được từ trường Trái Đất để tìm đường về nhà.",
   ],
+  "lang-chu-cai": [
+    "Bảng chữ cái tiếng Việt có 29 chữ cái, từ a đến y.",
+    "Tiếng Việt có 6 thanh: ngang, sắc, huyền, hỏi, ngã, nặng — cùng là “ma” mà đổi dấu là đổi nghĩa!",
+    "Các chữ ă, â, ê, ô, ơ, ư là chữ a, e, o, u đội thêm mũ, móc hoặc trăng để thành âm mới.",
+    "Chữ Quốc ngữ em đang học dùng chữ cái La-tinh, đã có từ khoảng 400 năm trước.",
+    "Thần chú nhớ dấu: “Chị Huyền mang Nặng Ngã đau, anh Ngang Sắc thuốc Hỏi đâu mà làm.”",
+  ],
+  "pho-tu-ngu": [
+    "“k” luôn đứng trước i, e, ê — như kim, kéo, kê. Còn “c” đứng trước các vần khác: cá, cò, cú.",
+    "“gh” và “ngh” cũng chỉ thích i, e, ê: ghế, ghi, nghé, nghe.",
+    "Từ trái nghĩa là cặp từ có nghĩa ngược nhau: cao — thấp, nóng — lạnh, vui — buồn.",
+    "Câu hỏi kết thúc bằng dấu chấm hỏi (?), câu bày tỏ cảm xúc thường kết thúc bằng dấu chấm than (!).",
+    "Tiếng Việt có rất nhiều từ láy nghe vui tai: líu lo, róc rách, lấp lánh, rì rào.",
+  ],
   "doi-am-thanh": [
     "Dơi kêu những tiếng rất cao mà tai người không nghe được, rồi nghe tiếng vang để “nhìn” đường trong đêm.",
     "Âm thanh đi trong nước nhanh gấp khoảng 4 lần trong không khí — cá voi gọi nhau được từ rất xa.",
