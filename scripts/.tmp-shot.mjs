@@ -1,0 +1,16 @@
+import { chromium } from "@playwright/test";
+const out = "/private/tmp/claude-502/s/490416936181/scratchpad";
+const b = await chromium.launch();
+const page = await b.newPage({ viewport: { width: 900, height: 900 } });
+await page.goto("http://localhost:5188/#/parent");
+const gate = await page.getByText(/Để vào, hãy tính/).textContent();
+const [, a, c] = gate.match(/(\d+) × (\d+)/);
+await page.getByLabel(/Để vào, hãy tính/).fill(String(Number(a) * Number(c)));
+await page.getByRole("button", { name: "Vào" }).click();
+await page.screenshot({ path: `${out}/acc0.png`, fullPage: true });
+await page.getByRole("button", { name: /Tôi là phụ huynh/ }).click();
+await page.getByRole("button", { name: /Đã hiểu/ }).click().catch(() => {});
+await page.getByRole("tab", { name: /Tài khoản/ }).click();
+await page.waitForTimeout(600);
+await page.screenshot({ path: `${out}/acc1.png`, fullPage: true });
+await b.close();

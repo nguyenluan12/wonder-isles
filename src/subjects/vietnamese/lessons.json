@@ -647,5 +647,70 @@
         }
       }
     ]
+  },
+  {
+    "id": "lesson.thu-vien-truyen.choi",
+    "regionId": "thu-vien-truyen",
+    "tier": "choi",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Chào mừng đến Thư Viện Truyện! Mình cùng đọc những truyện thật ngắn nhé."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "cat",
+            "count": 1
+          }
+        ],
+        "caption": "Bé Lan có con mèo."
+      },
+      {
+        "type": "say",
+        "text": "Em đọc từng chữ thật chậm. Không chắc thì bấm nút loa để nghe."
+      },
+      {
+        "type": "say",
+        "text": "Đọc xong, câu trả lời nằm ngay trong truyện. Mình thử nào!"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.thu-vien-truyen.choi.1",
+          "skillId": "vi.reading",
+          "tier": "choi",
+          "difficulty": 1,
+          "minigame": "multiple-choice",
+          "prompt": "Đọc truyện rồi trả lời: Bé Lan có con gì?",
+          "hints": [
+            "Đọc lại thật chậm, hoặc bấm loa để nghe.",
+            "Câu trả lời nằm ngay trong truyện.",
+            "“Bé Lan có con mèo.”"
+          ],
+          "payload": {
+            "passage": "Bé Lan có con mèo. Mèo nằm trên ghế.",
+            "choices": [
+              {
+                "id": "cat",
+                "asset": "cat"
+              },
+              {
+                "id": "dog",
+                "asset": "dog",
+                "errorTag": "viet.reading-detail"
+              },
+              {
+                "id": "fish",
+                "asset": "fish",
+                "errorTag": "viet.reading-detail"
+              }
+            ],
+            "answerId": "cat"
+          }
+        }
+      }
+    ]
   }
 ]

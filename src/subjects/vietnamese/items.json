@@ -9386,5 +9386,540 @@
       ],
       "lang": "vi-VN"
     }
+  },
+  {
+    "id": "vi.choi.094",
+    "skillId": "vi.reading",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Bé Lan có con gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại thật chậm, hoặc bấm loa để nghe.",
+      "Câu trả lời nằm ngay trong truyện.",
+      "“Bé Lan có con mèo.”"
+    ],
+    "payload": {
+      "passage": "Bé Lan có con mèo. Mèo nằm trên ghế.",
+      "choices": [
+        {
+          "id": "cat",
+          "asset": "cat"
+        },
+        {
+          "id": "dog",
+          "asset": "dog",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "fish",
+          "asset": "fish",
+          "errorTag": "viet.reading-detail"
+        }
+      ],
+      "answerId": "cat"
+    }
+  },
+  {
+    "id": "vi.choi.095",
+    "skillId": "vi.reading",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Mèo nằm ở đâu?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại thật chậm, hoặc bấm loa để nghe.",
+      "Câu trả lời nằm ngay trong truyện.",
+      "“Mèo nằm trên ghế.”"
+    ],
+    "payload": {
+      "passage": "Bé Lan có con mèo. Mèo nằm trên ghế.",
+      "choices": [
+        {
+          "id": "bed",
+          "asset": "bed",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "basket",
+          "asset": "basket",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "chair",
+          "asset": "chair"
+        }
+      ],
+      "answerId": "chair"
+    }
+  },
+  {
+    "id": "vi.choi.096",
+    "skillId": "vi.reading",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Ai có con mèo?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại thật chậm, hoặc bấm loa để nghe.",
+      "Câu trả lời nằm ngay trong truyện.",
+      "“Bé Lan có con mèo.”"
+    ],
+    "payload": {
+      "passage": "Bé Lan có con mèo. Mèo nằm trên ghế.",
+      "choices": [
+        {
+          "id": "w1",
+          "text": "mẹ",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "a",
+          "text": "bé Lan"
+        },
+        {
+          "id": "w0",
+          "text": "bé Bi",
+          "errorTag": "viet.reading-detail"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.choi.097",
+    "skillId": "vi.reading",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Bố mua cho Bi cái gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại thật chậm, hoặc bấm loa để nghe.",
+      "Câu trả lời nằm ngay trong truyện.",
+      "“Bố mua cho Bi quả bóng…”"
+    ],
+    "payload": {
+      "passage": "Bố mua cho Bi quả bóng đỏ. Bi đá bóng ở sân.",
+      "choices": [
+        {
+          "id": "ball",
+          "asset": "ball"
+        },
+        {
+          "id": "teddy",
+          "asset": "teddy",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "book",
+          "asset": "book",
+          "errorTag": "viet.reading-detail"
+        }
+      ],
+      "answerId": "ball"
+    }
+  },
+  {
+    "id": "vi.choi.098",
+    "skillId": "vi.reading",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Quả bóng màu gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại thật chậm, hoặc bấm loa để nghe.",
+      "Câu trả lời nằm ngay trong truyện.",
+      "“…quả bóng đỏ.”"
+    ],
+    "payload": {
+      "passage": "Bố mua cho Bi quả bóng đỏ. Bi đá bóng ở sân.",
+      "choices": [
+        {
+          "id": "w0",
+          "text": "xanh",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "w1",
+          "text": "vàng",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "a",
+          "text": "đỏ"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.choi.099",
+    "skillId": "vi.reading",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Bi đá bóng ở đâu?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại thật chậm, hoặc bấm loa để nghe.",
+      "Câu trả lời nằm ngay trong truyện.",
+      "“Bi đá bóng ở sân.”"
+    ],
+    "payload": {
+      "passage": "Bố mua cho Bi quả bóng đỏ. Bi đá bóng ở sân.",
+      "choices": [
+        {
+          "id": "w1",
+          "text": "ở chợ",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "a",
+          "text": "ở sân"
+        },
+        {
+          "id": "w0",
+          "text": "trong bếp",
+          "errorTag": "viet.reading-detail"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.choi.100",
+    "skillId": "vi.reading",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Mẹ đi đâu?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại thật chậm, hoặc bấm loa để nghe.",
+      "Câu trả lời nằm ngay trong truyện.",
+      "“Mẹ đi chợ.”"
+    ],
+    "payload": {
+      "passage": "Mẹ đi chợ. Mẹ mua cá và rau.",
+      "choices": [
+        {
+          "id": "a",
+          "text": "đi chợ"
+        },
+        {
+          "id": "w0",
+          "text": "đi học",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "w1",
+          "text": "đi ngủ",
+          "errorTag": "viet.reading-detail"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.choi.101",
+    "skillId": "vi.reading",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Mẹ mua con gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại thật chậm, hoặc bấm loa để nghe.",
+      "Câu trả lời nằm ngay trong truyện.",
+      "“Mẹ mua cá…”"
+    ],
+    "payload": {
+      "passage": "Mẹ đi chợ. Mẹ mua cá và rau.",
+      "choices": [
+        {
+          "id": "chicken",
+          "asset": "chicken",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "crab",
+          "asset": "crab",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "fish",
+          "asset": "fish"
+        }
+      ],
+      "answerId": "fish"
+    }
+  },
+  {
+    "id": "vi.choi.102",
+    "skillId": "vi.reading",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Mẹ còn mua gì nữa?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại thật chậm, hoặc bấm loa để nghe.",
+      "Câu trả lời nằm ngay trong truyện.",
+      "“Mẹ mua cá và rau.”"
+    ],
+    "payload": {
+      "passage": "Mẹ đi chợ. Mẹ mua cá và rau.",
+      "choices": [
+        {
+          "id": "w1",
+          "text": "bánh",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "a",
+          "text": "rau"
+        },
+        {
+          "id": "w0",
+          "text": "kẹo",
+          "errorTag": "viet.reading-detail"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.choi.103",
+    "skillId": "vi.reading",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Trời thế nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại thật chậm, hoặc bấm loa để nghe.",
+      "Câu trả lời nằm ngay trong truyện.",
+      "Câu đầu: “Trời mưa.”"
+    ],
+    "payload": {
+      "passage": "Trời mưa. Bé che ô đi học.",
+      "choices": [
+        {
+          "id": "a",
+          "text": "trời mưa"
+        },
+        {
+          "id": "w0",
+          "text": "trời nắng",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "w1",
+          "text": "trời gió",
+          "errorTag": "viet.reading-detail"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.choi.104",
+    "skillId": "vi.reading",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Bé che cái gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại thật chậm, hoặc bấm loa để nghe.",
+      "Câu trả lời nằm ngay trong truyện.",
+      "“Bé che ô đi học.”"
+    ],
+    "payload": {
+      "passage": "Trời mưa. Bé che ô đi học.",
+      "choices": [
+        {
+          "id": "bag",
+          "asset": "bag",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "basket",
+          "asset": "basket",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "umbrella",
+          "asset": "umbrella"
+        }
+      ],
+      "answerId": "umbrella"
+    }
+  },
+  {
+    "id": "vi.choi.105",
+    "skillId": "vi.reading",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Bé đi đâu?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại thật chậm, hoặc bấm loa để nghe.",
+      "Câu trả lời nằm ngay trong truyện.",
+      "“Bé che ô đi học.”"
+    ],
+    "payload": {
+      "passage": "Trời mưa. Bé che ô đi học.",
+      "choices": [
+        {
+          "id": "w1",
+          "text": "đi ngủ",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "a",
+          "text": "đi học"
+        },
+        {
+          "id": "w0",
+          "text": "đi chơi",
+          "errorTag": "viet.reading-detail"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.choi.106",
+    "skillId": "vi.reading",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Truyện kể về con vật nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại thật chậm, hoặc bấm loa để nghe.",
+      "Câu trả lời nằm ngay trong truyện.",
+      "“Gà mẹ có năm chú gà con.”"
+    ],
+    "payload": {
+      "passage": "Gà mẹ có năm chú gà con. Gà con kêu chiếp chiếp.",
+      "choices": [
+        {
+          "id": "chicken",
+          "asset": "chicken"
+        },
+        {
+          "id": "animal-duck",
+          "asset": "animal-duck",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "bird",
+          "asset": "bird",
+          "errorTag": "viet.reading-detail"
+        }
+      ],
+      "answerId": "chicken"
+    }
+  },
+  {
+    "id": "vi.choi.107",
+    "skillId": "vi.reading",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Gà mẹ có mấy chú gà con?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại thật chậm, hoặc bấm loa để nghe.",
+      "Câu trả lời nằm ngay trong truyện.",
+      "“Gà mẹ có năm chú gà con.”"
+    ],
+    "payload": {
+      "passage": "Gà mẹ có năm chú gà con. Gà con kêu chiếp chiếp.",
+      "choices": [
+        {
+          "id": "w0",
+          "text": "ba",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "w1",
+          "text": "bốn",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "a",
+          "text": "năm"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.choi.108",
+    "skillId": "vi.reading",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Gà con kêu thế nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại thật chậm, hoặc bấm loa để nghe.",
+      "Câu trả lời nằm ngay trong truyện.",
+      "“Gà con kêu chiếp chiếp.”"
+    ],
+    "payload": {
+      "passage": "Gà mẹ có năm chú gà con. Gà con kêu chiếp chiếp.",
+      "choices": [
+        {
+          "id": "w1",
+          "text": "gâu gâu",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "a",
+          "text": "chiếp chiếp"
+        },
+        {
+          "id": "w0",
+          "text": "meo meo",
+          "errorTag": "viet.reading-detail"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.choi.109",
+    "skillId": "vi.reading",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu đúng:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu bắt đầu bằng chữ viết hoa “Bé”.",
+      "Bé làm gì? — che ô đi học.",
+      "Câu đúng: Bé che ô đi học."
+    ],
+    "payload": {
+      "tokens": [
+        "Bé",
+        "che",
+        "ô",
+        "đi",
+        "học",
+        "."
+      ],
+      "lang": "vi-VN"
+    }
   }
 ]
