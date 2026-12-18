@@ -9921,5 +9921,291 @@
       ],
       "lang": "vi-VN"
     }
+  },
+  {
+    "id": "vi.choi.110",
+    "skillId": "vi.words",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Mẹ của mẹ em, em gọi là gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Mẹ của bố là bà nội.",
+      "Bên mẹ thì gọi là “ngoại”.",
+      "Bà ngoại."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Bà nội",
+          "errorTag": "viet.word-type"
+        },
+        {
+          "id": "w1",
+          "text": "Cô",
+          "errorTag": "viet.word-type"
+        },
+        {
+          "id": "a",
+          "text": "Bà ngoại"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.choi.111",
+    "skillId": "vi.words",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "drag-match",
+    "prompt": "Ghép mỗi từ với từ trái nghĩa của nó!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Trái nghĩa là nghĩa ngược nhau.",
+      "Rùa đi chậm, thỏ chạy nhanh.",
+      "cao–thấp · ngày–đêm · vui–buồn · nhanh–chậm"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "cao"
+          },
+          "right": {
+            "text": "thấp"
+          }
+        },
+        {
+          "left": {
+            "text": "ngày"
+          },
+          "right": {
+            "text": "đêm"
+          }
+        },
+        {
+          "left": {
+            "text": "vui"
+          },
+          "right": {
+            "text": "buồn"
+          }
+        },
+        {
+          "left": {
+            "text": "nhanh"
+          },
+          "right": {
+            "text": "chậm"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.choi.112",
+    "skillId": "vi.words",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Từ nào chỉ đặc điểm tính nết của người?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Từ nói con người như thế nào?",
+      "“cái bàn” là đồ vật, “nhảy dây” là hoạt động.",
+      "chăm chỉ."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w1",
+          "text": "nhảy dây",
+          "errorTag": "viet.word-type"
+        },
+        {
+          "id": "a",
+          "text": "chăm chỉ"
+        },
+        {
+          "id": "w0",
+          "text": "cái bàn",
+          "errorTag": "viet.word-type"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.choi.113",
+    "skillId": "vi.words",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng nào ghép với “cặp” để được tên đồ dùng học tập?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Em đeo nó đến trường.",
+      "cặp ... đựng sách vở.",
+      "cặp sách."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "bag",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "sách"
+        },
+        {
+          "id": "w0",
+          "text": "cá",
+          "errorTag": "viet.word-type"
+        },
+        {
+          "id": "w1",
+          "text": "mưa",
+          "errorTag": "viet.word-type"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.choi.114",
+    "skillId": "vi.words",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Em dùng nó để kẻ đường thẳng.",
+      "Thước kẻ là hình này!"
+    ],
+    "payload": {
+      "say": "cái thước kẻ",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "book",
+          "asset": "book"
+        },
+        {
+          "id": "ruler",
+          "asset": "ruler"
+        },
+        {
+          "id": "pencil",
+          "asset": "pencil"
+        }
+      ],
+      "answerId": "ruler"
+    }
+  },
+  {
+    "id": "vi.choi.115",
+    "skillId": "vi.words",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "memory-flip",
+    "prompt": "Lật thẻ: tìm từ và hình đi cùng nhau!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhớ chỗ của từng thẻ nhé.",
+      "Lật một thẻ chữ, nghe từ rồi tìm hình.",
+      "bút chì · quyển sách · cái kéo"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "bút chì"
+          },
+          "right": {
+            "asset": "pencil"
+          },
+          "say": "bút chì"
+        },
+        {
+          "left": {
+            "text": "quyển sách"
+          },
+          "right": {
+            "asset": "book"
+          },
+          "say": "quyển sách"
+        },
+        {
+          "left": {
+            "text": "cái kéo"
+          },
+          "right": {
+            "asset": "scissors"
+          },
+          "say": "cái kéo"
+        }
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "vi.choi.116",
+    "skillId": "vi.words",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Từ nào chỉ đồ dùng trong nhà, từ nào chỉ đồ dùng học tập?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đồ dùng học tập em mang đến lớp.",
+      "Chổi quét nhà, nồi nấu cơm.",
+      "Trong nhà: chổi, nồi · Học tập: bút, thước"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "nha",
+          "label": "Đồ dùng trong nhà"
+        },
+        {
+          "id": "hoc",
+          "label": "Đồ dùng học tập"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "text": "cái chổi"
+          },
+          "bin": "nha"
+        },
+        {
+          "card": {
+            "text": "bút mực"
+          },
+          "bin": "hoc"
+        },
+        {
+          "card": {
+            "text": "cái nồi"
+          },
+          "bin": "nha"
+        },
+        {
+          "card": {
+            "text": "thước kẻ"
+          },
+          "bin": "hoc"
+        }
+      ]
+    }
   }
 ]
