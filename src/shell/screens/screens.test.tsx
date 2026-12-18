@@ -977,3 +977,20 @@ describe("profile list for a class", () => {
     expect(names.slice(0, 7)).toEqual(["Nguyễn An", "Trần Bình", "Lê Chi", "Phạm Dũng", "Vũ Em", "Hồ Giang", "Mai Hoa"]);
   });
 });
+
+describe("class name cards", () => {
+  it("prints a card per student with their companion, ordered like the class list", async () => {
+    await renderApp("#/parent", async (s) => {
+      await s.getState().createProfile({ name: "Trần Bình", age: 6, species: "cu-meo", select: false });
+      await s.getState().createProfile({ name: "Nguyễn An", age: 7, species: "rua-bien", select: false });
+    });
+    await enterAdult("teacher");
+    fireEvent.click(await screen.findByRole("button", { name: "In thẻ tên" }));
+    const dialog = await screen.findByRole("dialog", { name: "Thẻ tên cả lớp" });
+    const cards = within(dialog).getAllByRole("article");
+    expect(cards.map((c) => c.getAttribute("aria-label"))).toEqual(["Thẻ của Nguyễn An", "Thẻ của Trần Bình"]);
+    expect(cards[0]).toHaveTextContent(/em chạm vào .* có tên mình/);
+    fireEvent.click(within(dialog).getByRole("button", { name: "Đóng" }));
+    expect(screen.queryByRole("dialog", { name: "Thẻ tên cả lớp" })).toBeNull();
+  });
+});

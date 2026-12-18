@@ -6,6 +6,7 @@ import type { ProfileReport } from "../../state/gameStore";
 import { regionsForTier } from "../hooks";
 import { classCsv, classRow, type ClassRow } from "./classReport";
 import { ClassSheets } from "./ClassSheets";
+import { ClassCards } from "./ClassCards";
 import { RegionResultsTable } from "./RegionResultsTable";
 import { compareVietnameseNames } from "../../lib/names";
 
@@ -22,6 +23,7 @@ export function ClassOverview({ onOpen }: { onOpen(profileId: string): void }) {
   const [bulk, setBulk] = useState("");
   const [bulkNote, setBulkNote] = useState<string | null>(null);
   const [sheets, setSheets] = useState(false);
+  const [cards, setCards] = useState(false);
   const [lastAssigned, setLastAssigned] = useState("");
 
   useEffect(() => {
@@ -36,6 +38,7 @@ export function ClassOverview({ onOpen }: { onOpen(profileId: string): void }) {
 
   if (!reports) return null;
   const subjects = getSubjects();
+  const ordered = [...reports].sort((a, b) => compareVietnameseNames(a.profile.name, b.profile.name));
   const rows: ClassRow[] = reports.map((r) => classRow(r, subjects)).sort((a, b) => compareVietnameseNames(a.name, b.name));
   /** Giao một vùng cho mọi bé có vùng đó trong dải tuổi của mình; bé khác giữ nguyên. */
   const assignAll = async () => {
@@ -163,8 +166,12 @@ export function ClassOverview({ onOpen }: { onOpen(profileId: string): void }) {
         <button type="button" className="btn" onClick={() => setSheets(true)}>
           {t("class.sheets")}
         </button>
+        <button type="button" className="btn" onClick={() => setCards(true)}>
+          {t("class.cards")}
+        </button>
       </div>
-      {sheets && <ClassSheets reports={[...reports].sort((a, b) => compareVietnameseNames(a.profile.name, b.profile.name))} onClose={() => setSheets(false)} />}
+      {sheets && <ClassSheets reports={ordered} onClose={() => setSheets(false)} />}
+      {cards && <ClassCards reports={ordered} onClose={() => setCards(false)} />}
     </section>
   );
 }

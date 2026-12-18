@@ -1,13 +1,11 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { COMPANION_SPECIES } from "../../../core/companion";
+import { leastUsedSpecies } from "../../../core/companion";
 import { useGame } from "../../../state/GameProvider";
 import type { Profile } from "../../../platform/storage/model";
 
 const AGES = [3, 4, 5, 6, 7, 8, 9, 10, 11];
 const GRADES = [5, 6, 7, 8, 9, 10];
-const randomSpecies = () =>
-  COMPANION_SPECIES[Math.floor(Math.random() * COMPANION_SPECIES.length)]!;
 
 /** Phụ huynh thêm một bé (tên + tuổi) mà không cần qua màn ấp trứng. */
 export function AddChild({
@@ -19,6 +17,7 @@ export function AddChild({
 }) {
   const { t } = useTranslation();
   const createProfile = useGame((s) => s.createProfile);
+  const siblings = useGame((s) => s.profiles);
   const [name, setName] = useState("");
   const [age, setAge] = useState(6);
   const [busy, setBusy] = useState(false);
@@ -33,7 +32,7 @@ export function AddChild({
         const p = await createProfile({
           name: name.trim(),
           age,
-          species: randomSpecies(),
+          species: leastUsedSpecies(siblings.map((p) => p.companionSpecies)),
           select: false,
         });
         setBusy(false);
@@ -143,13 +142,12 @@ export function AddStudents() {
           disabled={fresh.length === 0 || busy}
           onClick={async () => {
             setBusy(true);
-            for (const name of fresh)
-              await createProfile({
-                name,
-                age,
-                species: randomSpecies(),
-                select: false,
-              });
+            const taken = profiles.map((p) => p.companionSpecies);
+            for (const name of fresh) {
+              const species = leastUsedSpecies(taken);
+              taken.push(species);
+              await createProfile({ name, age, species, select: false });
+            }
             const skipped = names.length - fresh.length;
             setMessage(
               t("adult.addedStudents", { count: fresh.length }) +

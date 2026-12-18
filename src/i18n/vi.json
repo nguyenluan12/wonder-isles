@@ -492,7 +492,13 @@
     "resultsTable": "Kết quả {{region}}",
     "mastery": "Thành thạo",
     "notDone": "chưa",
-    "starsOf": "{{count}} sao"
+    "starsOf": "{{count}} sao",
+    "cards": "In thẻ tên",
+    "cardsTitle": "Thẻ tên cả lớp",
+    "cardsIntro": "Cắt rời, dán lên bàn hoặc đeo cổ. Bé chưa đọc thạo vẫn tìm được hồ sơ nhờ hình thú đồng hành.",
+    "cardOf": "Thẻ của {{name}}",
+    "cardTip": "Trên máy, em chạm vào {{species}} có tên mình nhé!",
+    "cardsPrint": "In thẻ"
   },
   "homeTips": {
     "add_forgot-carry": "Dùng hạt đậu hoặc que tính: cứ đủ 10 thì buộc thành một bó bằng dây chun. Cùng con làm 18 + 7 — gom 2 hạt lẻ với 8 thành bó mới, thấy ngay vì sao phải \"nhớ 1\".",

@@ -1314,3 +1314,14 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .dot-next { animation: dot-pulse 0.9s ease-in-out infinite; }
 @keyframes dot-pulse { 50% { scale: 1.18; } }
 @media (prefers-reduced-motion: reduce) { .dot-next, .dots-shape { animation: none; } }
+/* Thẻ tên cả lớp */
+.class-cards { width: min(94vw, 680px); max-height: 66vh; overflow: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; padding: 4px; }
+.name-card { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 10px; background: #fff; color: #0f172a; border: 3px dashed #94a3b8; border-radius: 18px; text-align: center; break-inside: avoid; }
+.name-card-art { width: 96px; height: 96px; display: grid; place-items: center; }
+.name-card-art svg, .name-card-art img { width: 100%; height: 100%; }
+.name-card-name { font-size: 1.5rem; font-weight: 900; line-height: 1.15; }
+.name-card-tip { font-size: 0.8rem; color: #475569; font-weight: 600; }
+@media print {
+  .class-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; page: worksheet; }
+  .name-card { border-color: #64748b; }
+}
