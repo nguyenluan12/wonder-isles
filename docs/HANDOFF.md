@@ -285,7 +285,7 @@ Phản hồi chủ dự án: vai trò chưa rõ, tạo tài khoản khó, soạn
 - **Xếp tên kiểu lớp học Việt Nam** (`lib/names.ts`: theo chữ cuối rồi tới cả họ tên) cho bảng lớp, phiếu cả lớp, và màn chọn hồ sơ khi có hơn 6 hồ sơ (thẻ nhỏ hơn, `data-many`).
 
 ## Đảo Chữ Việt (2026-12-18)
-- Môn thứ 4 `src/subjects/vietnamese/` (đứng thứ hai trong `SUBJECTS`, sau Toán): đảo `chu-viet` ở bản đồ (46%, 36%), 2 vùng.
+- Môn thứ 4 `src/subjects/vietnamese/` (đứng thứ hai trong `SUBJECTS`, sau Toán): đảo `chu-viet` ở bản đồ (44%, 40%), 2 vùng.
   - **Làng Chữ Cái** (`vi.letters` mầm/chồi, `vi.tones` chồi/tấn): nghe tiếng chọn hình, chữ cái đầu, âm ghép ch/tr/kh/ng/th/nh/gi, 6 dấu thanh, hỏi/ngã (câu thần chú “Chị Huyền mang Nặng Ngã đau…”). Hộ Vệ: Cú đeo kính.
   - **Phố Từ Ngữ** (`vi.words` mọi dải, `vi.spelling` chồi/tấn, `vi.sentences` tấn): tên sự vật, loại từ, trái/cùng nghĩa, c/k, g/gh, ng/ngh, s/x, ch/tr, xếp câu, dấu câu. Hộ Vệ: Cáo đội mũ tốt nghiệp.
 - 120 câu (`vi.<dải>.NNN`) + 6 bài Khám phá, sinh một lần bằng script Python tạm; giờ JSON là bản gốc. 15 nhãn lỗi `viet.*` kèm gợi ý 5 phút cho phụ huynh. Huy hiệu "Bậc Thầy Chữ Việt".

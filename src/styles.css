@@ -1432,3 +1432,11 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .sheet-passage { margin: 0 0 0.5rem; padding: 0.6rem 0.9rem; border-left: 4px solid #f59e0b; background: #fffbeb; line-height: 1.6; font-style: normal; }
 @media print { .sheet-passage { background: none; } }
 .studio-add-passage { align-self: flex-start; border-style: dashed; }
+
+/* Bản đồ trên điện thoại dọc: 6 đảo trong khoảng 360px — đảo nhỏ lại cho khỏi chồng nhau */
+@media (max-width: 520px) {
+  .island { width: clamp(108px, 31vw, 140px); }
+  .island-name { font-size: 0.85rem; padding: 3px 10px; max-width: 40vw; }
+  /* nhãn "Đảo Nhà Của Em" dài hơn đảo: dời vào để khỏi chạm mép */
+  .island.island-home { left: 78% !important; }
+}

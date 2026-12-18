@@ -18,7 +18,7 @@ export const vietnameseSubject: SubjectModule = {
     name: "Đảo Chữ Việt",
     icon: "island-vietnamese",
     color: "#e11d48",
-    mapPosition: { x: 46, y: 36 },
+    mapPosition: { x: 44, y: 40 },
   },
   skills: [
     { id: "vi.letters", name: "Chữ cái & âm đầu", gdptRef: "GDPT 2018 – Tiếng Việt lớp 1: âm, chữ ghi âm", tiers: ["mam", "choi"] },
