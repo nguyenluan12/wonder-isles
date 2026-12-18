@@ -288,7 +288,11 @@ Phản hồi chủ dự án: vai trò chưa rõ, tạo tài khoản khó, soạn
 0. **Ưu tiên phiên sau** (sau đợt phụ huynh/giáo viên + Đồi Âm Thanh):
    - ĐÃ thử thật với Supabase (2026-12-18): `npm run test:supabase` (cần `QDTT_IT_EMAIL`/`QDTT_IT_PASSWORD` của tài khoản thử trong `.env.local`, không commit) chạy test tích hợp (đồng bộ hồ sơ/tiến độ/cài đặt/giờ chơi/bộ đề/`progress.questions` giữa 2 máy + RLS) và E2E `e2e/supabase.spec.ts` (đăng nhập 2 trình duyệt, lớp đi theo). Cả hai tự bỏ qua nếu thiếu `QDTT_IT=1`, nên `npm run verify` không cần mạng. Dữ liệu thử tự dọn. Redirect URLs localhost đã thêm; còn thiếu địa chỉ bản chạy thật khi triển khai.
    - Chưa thử tự động: luồng email xác nhận / đặt lại mật khẩu (cần mở hộp thư).
-   - Lớp học trên mạng (mã lớp, bé vào lớp không cần tài khoản, giáo viên xem kết quả + giao bài): code + test xong, **chờ chủ dự án chạy `supabase/migrations/0002_classes.sql` trong SQL Editor**. Chi tiết: `docs/next/supabase-sync.md` mục "Lớp học trên mạng". Sau khi chạy: `npm run test:supabase` sẽ thử thật cả lớp học.
+   - **Lớp học trên mạng** (2026-12-18): code + test xong, **chờ chủ dự án chạy `supabase/migrations/0002_classes.sql` trong Supabase → SQL Editor** (một lần; chưa chạy thì app báo "chưa bật", không vỡ). Sau khi chạy: `npm run test:supabase` thử thật cả lớp học (test tích hợp + E2E hai máy đang tự bỏ qua).
+     - Giáo viên (Lớp học → "Lớp học trên mạng", `adult/OnlineClasses.tsx`): tạo lớp có mã 6 ký tự, "Sao chép lời mời" (gửi Zalo), bảng lớp dùng chung `ClassResults`, bấm tên → báo cáo chỉ đọc, giao bài cho cả lớp, chia sẻ bộ đề tự soạn (lớp giữ bản chụp, nhắc khi đã sửa), xóa bé / xóa lớp.
+     - Phụ huynh (Bài tập → "Lớp học của bé", `adult/ClassJoinBox.tsx`): nhập mã, không cần tài khoản; rời lớp.
+     - Máy bé tự gửi tóm tắt (`reportClass`) khi chọn hồ sơ và sau mỗi bài; nhận bài giao (chỉ áp bài mới; cô bỏ bài thì gỡ nếu bé còn đúng bài đó) và bộ đề (hiện trong Đảo Của Em của riêng bé).
+     - Migration đã thử trên Postgres 14 cục bộ (cách làm: `initdb` vào scratchpad, cổng 54329, giả lập `auth.uid()` bằng `current_setting('test.uid')`, vai trò `anon`/`authenticated`). Chi tiết thiết kế: `docs/next/supabase-sync.md` mục "Lớp học trên mạng".
    - Gói chính 2026-12-18 tối: 1,50 MB / 412 KB gzip (tăng từ 367 KB do hình + nội dung). Nếu cần giảm: xem mục 1 dưới.
 1. **Giảm gói chính.** Ban đầu `dist/assets/index-*.js` nặng 1,4 MB (394 KB gzip), sau khi bỏ trùng SVG còn 367 KB. Các phần lớn:
    - `art.generated.ts`: 373 KB thô / 121 KB gzip.
