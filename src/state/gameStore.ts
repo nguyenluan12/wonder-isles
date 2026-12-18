@@ -167,7 +167,11 @@ function withClassAssignment(settings: ProfileSettings, assignment: ClassAssignm
   if (!link) return settings;
   const same = JSON.stringify(link.assignment ?? null) === JSON.stringify(assignment ?? null);
   if (same) return settings;
-  const applied = assignment?.regionId ? { assignedRegion: assignment.regionId, assignedNote: assignment.note || undefined } : {};
+  const previous = link.assignment?.regionId ?? null;
+  let applied: Partial<ProfileSettings> = {};
+  if (assignment?.regionId) applied = { assignedRegion: assignment.regionId, assignedNote: assignment.note || undefined };
+  // Cô bỏ bài: chỉ gỡ nếu bé vẫn đang có đúng bài cô giao (phụ huynh tự giao bài khác thì giữ).
+  else if (previous && settings.assignedRegion === previous) applied = { assignedRegion: null, assignedNote: undefined };
   return { ...settings, ...applied, classLink: { ...link, assignment: assignment ?? null } };
 }
 

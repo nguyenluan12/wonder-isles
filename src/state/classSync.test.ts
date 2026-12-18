@@ -191,3 +191,48 @@ describe("store: sets the teacher shares with the online class", () => {
     expect(regionIds()).not.toContain("bo-de-lop1a-tuan1");
   });
 });
+
+describe("store: the teacher takes an assignment back", () => {
+  it("clears the class assignment on the child's device, but keeps one the parent chose", async () => {
+    const { createGameStore } = await import("./gameStore");
+    const { MemoryRepo } = await import("../platform/storage/memoryRepo");
+    const server = new MemoryClassServer();
+    const teacher = server.api("t1");
+    const cls = await teacher.createClass("Lớp 1A");
+    await teacher.setAssignment(cls.id, { regionId: "rung-cong-tru", note: "Ôn cộng" });
+    const store = createGameStore(new MemoryRepo(), { persistent: true });
+    store.getState().attachClasses(server.api(null));
+    await store.getState().loadProfiles();
+    const an = await store.getState().createProfile({ name: "An", age: 6, species: "cu-meo" });
+    await store.getState().joinClass(an.id, cls.code);
+    expect(store.getState().settings.assignedRegion).toBe("rung-cong-tru");
+
+    await teacher.setAssignment(cls.id, null);
+    await store.getState().reportClass(an.id);
+    expect(store.getState().settings).toMatchObject({ assignedRegion: null });
+    expect(store.getState().settings.assignedNote).toBeUndefined();
+
+    // Phụ huynh tự giao một vùng khác; cô giao rồi lại bỏ một bài khác → bài của phụ huynh vẫn còn.
+    await teacher.setAssignment(cls.id, { regionId: "cho-cang" });
+    await store.getState().reportClass(an.id);
+    await store.getState().saveSettings(an.id, { ...store.getState().settings, assignedRegion: "rung-cong-tru" });
+    await teacher.setAssignment(cls.id, null);
+    await store.getState().reportClass(an.id);
+    expect(store.getState().settings.assignedRegion).toBe("rung-cong-tru");
+  });
+
+  it("keeps the class when a report fails on the server (it is not a removal)", async () => {
+    const { createGameStore } = await import("./gameStore");
+    const { MemoryRepo } = await import("../platform/storage/memoryRepo");
+    const server = new MemoryClassServer();
+    const cls = await server.api("t1").createClass("Lớp 1A");
+    const api = server.api(null);
+    const store = createGameStore(new MemoryRepo(), { persistent: true });
+    store.getState().attachClasses({ ...api, report: async () => Promise.reject(new Error("report too large")) });
+    await store.getState().loadProfiles();
+    const an = await store.getState().createProfile({ name: "An", age: 6, species: "cu-meo" });
+    await store.getState().joinClass(an.id, cls.code);
+    await store.getState().reportClass(an.id);
+    expect(store.getState().settings.classLink?.className).toBe("Lớp 1A");
+  });
+});

@@ -76,7 +76,8 @@ create or replace function public.report_to_class(p_member text, p_secret text, 
   language plpgsql security definer set search_path = '' as $$
 declare r jsonb;
 begin
-  if pg_column_size(p_report) > 60000 then return null; end if;
+  -- Quá lớn: báo lỗi (không trả null — null nghĩa là "không còn trong lớp", máy bé sẽ rời lớp).
+  if pg_column_size(p_report) > 60000 then raise exception 'report too large' using errcode = '22023'; end if;
   update public.class_members m set report = p_report, updated_at = now()
     where m.id = p_member and m.secret_hash = public.qdtt_hash(p_secret);
   if not found then return null; end if;
