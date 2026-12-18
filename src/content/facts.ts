@@ -108,6 +108,13 @@ export const FUN_FACTS: Record<string, readonly string[]> = {
     "Vạch kẻ trắng cho người đi bộ qua đường còn được gọi là “vạch ngựa vằn”.",
     "Khi có khói, lớp không khí sát sàn nhà sạch hơn — vì vậy hãy cúi thấp mà thoát ra.",
   ],
+  "rung-thien-nhien": [
+    "Một con sóc có thể chôn hàng nghìn hạt mỗi mùa — hạt nó quên lấy sẽ mọc thành cây mới.",
+    "Con bướm nếm vị bằng chân!",
+    "Cây xanh hút khí thải và nhả ra khí ô-xi để chúng ta thở.",
+    "Miền Bắc Việt Nam có bốn mùa, còn miền Nam có mùa mưa và mùa khô.",
+    "Nòng nọc thở bằng mang như cá, lớn lên thành ếch lại thở bằng phổi.",
+  ],
   "doi-am-thanh": [
     "Dơi kêu những tiếng rất cao mà tai người không nghe được, rồi nghe tiếng vang để “nhìn” đường trong đêm.",
     "Âm thanh đi trong nước nhanh gấp khoảng 4 lần trong không khí — cá voi gọi nhau được từ rất xa.",

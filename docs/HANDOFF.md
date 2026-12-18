@@ -301,9 +301,10 @@ Phản hồi chủ dự án: vai trò chưa rõ, tạo tài khoản khó, soạn
 - Môn thứ 5 `src/subjects/life/` (đứng cuối `SUBJECTS`): Tự nhiên & Xã hội và kỹ năng an toàn, đảo `cuoc-song` 🌱, mọi dải tuổi, 2 vùng:
   - **Vườn Cơ Thể** (`life.body`, `life.health`): giác quan, cơ quan (tim/phổi/não/dạ dày), rửa tay 5 bước, đánh răng, ăn uống đủ chất / tháp dinh dưỡng, ngủ đủ, sơ cứu đứt tay. Hộ Vệ: Gấu Trúc (`panda: true` — tai sẫm + quầng mắt).
   - **Phố An Toàn** (`life.traffic`, `life.safety`): đèn giao thông, qua đường, mũ bảo hiểm/dây an toàn, 4 loại biển báo, số khẩn cấp 113/114/115, cháy (bò thấp, khăn ướt, không đi thang máy), bỏng (xả nước mát ~20 phút), đuối nước (không nhảy xuống cứu), người lạ, bí mật làm em sợ, mạng. Hộ Vệ: Rô-bốt vàng.
-- 97 câu (`life.<dải>.NNN`, 16–17 câu mỗi vùng × dải) + 6 bài Khám phá. Sinh bằng script tạm, giờ JSON là bản gốc. 12 nhãn lỗi `life.*` kèm gợi ý cho phụ huynh, huy hiệu "Bậc Thầy Cuộc Sống" (13 huy hiệu).
+  - **Rừng Thiên Nhiên** (`life.nature`, `life.weather`): tên/tiếng con vật, đẻ trứng/đẻ con, ăn cỏ/ăn thịt, thú–chim–cá, bộ phận và nhu cầu của cây, vòng đời bướm/ếch/cây đậu, chuỗi thức ăn, thích nghi (lạc đà, gấu Bắc Cực), 4 mùa miền Bắc / 2 mùa miền Nam, sấm sét, cầu vồng, vòng tuần hoàn nước, ngày và đêm. Hộ Vệ: Sóc.
+- 144 câu (`life.<dải>.NNN`, 14–17 câu mỗi vùng × dải) + 9 bài Khám phá. Sinh bằng script tạm, giờ JSON là bản gốc. 16 nhãn lỗi `life.*` kèm gợi ý cho phụ huynh, huy hiệu "Bậc Thầy Cuộc Sống" (13 huy hiệu).
 - **Bản đồ trên điện thoại dọc** (`shell/screens/mapLayout.ts`, `useMediaQuery` trong `hooks.ts`): khung ≤520px dọc thì xếp đảo zíc-zắc hai cột theo thứ tự cố định `PORTRAIT_ORDER`, cách đều — thêm đảo không còn chồng nhau. Màn rộng vẫn dùng `mapPosition`. Đảo mới nên thêm id vào `PORTRAIT_ORDER`.
-- Nên mở rộng: vùng thứ ba "Rừng Thiên Nhiên" (cây, con vật, mùa, thời tiết) cho Đảo Cuộc Sống.
+- Nên mở rộng: Rừng Thiên Nhiên dải chồi đang đúng 14 câu (mức tối thiểu) — thêm câu khi rảnh.
 
 ## Việc kế tiếp đề xuất (đo ngày 2026-12-18)
 0. **Ưu tiên phiên sau** (sau đợt phụ huynh/giáo viên + Đồi Âm Thanh):

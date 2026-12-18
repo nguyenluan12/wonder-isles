@@ -3629,5 +3629,1776 @@
       ],
       "answerId": "a"
     }
+  },
+  {
+    "id": "life.mam.034",
+    "skillId": "life.nature",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Con vật này kêu “meo meo”.",
+      "“con mèo” là hình này nè!"
+    ],
+    "payload": {
+      "say": "con mèo",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "cat",
+          "asset": "cat"
+        },
+        {
+          "id": "dog",
+          "asset": "dog"
+        },
+        {
+          "id": "rabbit",
+          "asset": "rabbit"
+        }
+      ],
+      "answerId": "cat"
+    }
+  },
+  {
+    "id": "life.mam.035",
+    "skillId": "life.nature",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Con vật này gáy “ò ó o” mỗi sáng.",
+      "“con gà” là hình này nè!"
+    ],
+    "payload": {
+      "say": "con gà",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "duckling",
+          "asset": "duckling"
+        },
+        {
+          "id": "bird",
+          "asset": "bird"
+        },
+        {
+          "id": "chicken",
+          "asset": "chicken"
+        }
+      ],
+      "answerId": "chicken"
+    }
+  },
+  {
+    "id": "life.mam.036",
+    "skillId": "life.nature",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Con vật này ăn cỏ và cho sữa.",
+      "“con bò” là hình này nè!"
+    ],
+    "payload": {
+      "say": "con bò",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "horse",
+          "asset": "horse"
+        },
+        {
+          "id": "cow",
+          "asset": "cow"
+        },
+        {
+          "id": "pig",
+          "asset": "pig"
+        }
+      ],
+      "answerId": "cow"
+    }
+  },
+  {
+    "id": "life.mam.037",
+    "skillId": "life.nature",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Con vật này có đuôi xù, thích ăn hạt.",
+      "“con sóc” là hình này nè!"
+    ],
+    "payload": {
+      "say": "con sóc",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "squirrel",
+          "asset": "squirrel"
+        },
+        {
+          "id": "mouse",
+          "asset": "mouse"
+        },
+        {
+          "id": "rabbit",
+          "asset": "rabbit"
+        }
+      ],
+      "answerId": "squirrel"
+    }
+  },
+  {
+    "id": "life.mam.038",
+    "skillId": "life.nature",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Con gì kêu “gâu gâu”?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Con vật này trông nhà cho em.",
+      "Nó vẫy đuôi khi vui.",
+      "Con chó kêu gâu gâu."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "asset": "cat",
+          "errorTag": "life.animals"
+        },
+        {
+          "id": "w1",
+          "asset": "cow",
+          "errorTag": "life.animals"
+        },
+        {
+          "id": "a",
+          "asset": "dog"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.039",
+    "skillId": "life.nature",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Con nào sống dưới nước?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Con vật nào biết bơi suốt ngày?",
+      "Nó thở bằng mang, có vây.",
+      "Con cá sống dưới nước."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w1",
+          "asset": "chicken",
+          "errorTag": "life.animals"
+        },
+        {
+          "id": "a",
+          "asset": "fish"
+        },
+        {
+          "id": "w0",
+          "asset": "cat",
+          "errorTag": "life.animals"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.040",
+    "skillId": "life.nature",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Cây cần gì để lớn lên?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Em tưới gì cho cây mỗi ngày?",
+      "Cây khát cũng giống em khát.",
+      "Cây cần nước."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "Nước tưới",
+          "asset": "water-drop"
+        },
+        {
+          "id": "w0",
+          "text": "Kẹo",
+          "asset": "candy",
+          "errorTag": "life.plants"
+        },
+        {
+          "id": "w1",
+          "text": "Đồ chơi",
+          "asset": "teddy",
+          "errorTag": "life.plants"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.041",
+    "skillId": "life.nature",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Con nào nở ra từ quả trứng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Gà mẹ ấp trứng.",
+      "Trứng nở ra con vật nhỏ màu vàng.",
+      "Gà con nở ra từ trứng."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "asset": "dog",
+          "errorTag": "life.animals"
+        },
+        {
+          "id": "w1",
+          "asset": "cat",
+          "errorTag": "life.animals"
+        },
+        {
+          "id": "a",
+          "asset": "chick"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.042",
+    "skillId": "life.nature",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "drag-match",
+    "prompt": "Ghép con mẹ với con con!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Mỗi con mẹ có một em bé.",
+      "Sâu lớn lên sẽ thành bướm.",
+      "gà — gà con · bướm — sâu · ếch — sống ở nước"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "asset": "chicken"
+          },
+          "right": {
+            "asset": "chick"
+          }
+        },
+        {
+          "left": {
+            "asset": "frog"
+          },
+          "right": {
+            "asset": "water"
+          }
+        },
+        {
+          "left": {
+            "asset": "butterfly"
+          },
+          "right": {
+            "asset": "caterpillar"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.mam.043",
+    "skillId": "life.nature",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "memory-flip",
+    "prompt": "Lật thẻ: tìm tên và hình con vật!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhớ chỗ của từng thẻ nhé.",
+      "Lật một thẻ chữ, nghe tên rồi tìm hình.",
+      "cá · ong · ốc sên"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "cá"
+          },
+          "right": {
+            "asset": "fish"
+          },
+          "say": "con cá"
+        },
+        {
+          "left": {
+            "text": "ong"
+          },
+          "right": {
+            "asset": "bee"
+          },
+          "say": "con ong"
+        },
+        {
+          "left": {
+            "text": "ốc"
+          },
+          "right": {
+            "asset": "snail"
+          },
+          "say": "con ốc sên"
+        }
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "life.mam.044",
+    "skillId": "life.weather",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Có mây đen và những hạt nước rơi.",
+      "Trời mưa là hình này!"
+    ],
+    "payload": {
+      "say": "trời mưa",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "sun",
+          "asset": "sun"
+        },
+        {
+          "id": "snowman",
+          "asset": "snowman"
+        },
+        {
+          "id": "rain",
+          "asset": "rain"
+        }
+      ],
+      "answerId": "rain"
+    }
+  },
+  {
+    "id": "life.mam.045",
+    "skillId": "life.weather",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Ông chiếu sáng vào ban ngày.",
+      "Ông mặt trời là hình này!"
+    ],
+    "payload": {
+      "say": "ông mặt trời",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "rain",
+          "asset": "rain"
+        },
+        {
+          "id": "sun",
+          "asset": "sun"
+        },
+        {
+          "id": "moon",
+          "asset": "moon"
+        }
+      ],
+      "answerId": "sun"
+    }
+  },
+  {
+    "id": "life.mam.046",
+    "skillId": "life.weather",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Trời mưa, bé mang gì khi ra ngoài?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Cái gì che cho em khỏi ướt?",
+      "Em mở nó ra trên đầu.",
+      "Cái ô."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "rain",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "asset": "umbrella"
+        },
+        {
+          "id": "w0",
+          "asset": "sunglasses",
+          "errorTag": "life.weather"
+        },
+        {
+          "id": "w1",
+          "asset": "ball",
+          "errorTag": "life.weather"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.047",
+    "skillId": "life.weather",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Trời lạnh, bé mặc gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Mặc gì để cơ thể ấm lên?",
+      "Áo dày giữ ấm cho em.",
+      "Áo ấm và khăn quàng."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Quần đùi",
+          "asset": "shorts",
+          "errorTag": "life.weather"
+        },
+        {
+          "id": "w1",
+          "text": "Đồ bơi",
+          "asset": "swimmer",
+          "errorTag": "life.weather"
+        },
+        {
+          "id": "a",
+          "text": "Áo ấm và khăn quàng",
+          "asset": "coat"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.048",
+    "skillId": "life.weather",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Trời nắng to, bé đội gì khi ra ngoài?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Cái gì che nắng cho đầu em?",
+      "Khăn len và găng tay dùng khi lạnh.",
+      "Mũ che nắng."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "sun",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w1",
+          "text": "Găng tay",
+          "asset": "gloves",
+          "errorTag": "life.weather"
+        },
+        {
+          "id": "a",
+          "text": "Mũ rộng vành",
+          "asset": "hat"
+        },
+        {
+          "id": "w0",
+          "text": "Khăn len",
+          "asset": "scarf",
+          "errorTag": "life.weather"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.049",
+    "skillId": "life.weather",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Đồ nào dùng khi trời nóng, đồ nào khi trời lạnh?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Trời nóng cần mát, trời lạnh cần ấm.",
+      "Khăn quàng và áo dày giữ ấm.",
+      "Nóng: quần đùi, kem · Lạnh: áo ấm, khăn"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "nong",
+          "label": "Trời nóng",
+          "asset": "sun"
+        },
+        {
+          "id": "lanh",
+          "label": "Trời lạnh",
+          "asset": "snowflake"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "shorts"
+          },
+          "bin": "nong"
+        },
+        {
+          "card": {
+            "asset": "coat"
+          },
+          "bin": "lanh"
+        },
+        {
+          "card": {
+            "asset": "ice-cream"
+          },
+          "bin": "nong"
+        },
+        {
+          "card": {
+            "asset": "scarf"
+          },
+          "bin": "lanh"
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.mam.050",
+    "skillId": "life.weather",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Ban đêm, trên bầu trời có gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Ban đêm trời tối.",
+      "Nó sáng dịu, có lúc tròn, có lúc khuyết.",
+      "Mặt trăng."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "asset": "sun",
+          "errorTag": "life.weather"
+        },
+        {
+          "id": "w1",
+          "asset": "rainbow",
+          "errorTag": "life.weather"
+        },
+        {
+          "id": "a",
+          "asset": "moon"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.033",
+    "skillId": "life.nature",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Bộ phận nào của cây hút nước từ đất?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bộ phận này nằm dưới đất.",
+      "Nó bám chặt vào đất, giữ cho cây đứng vững.",
+      "Rễ hút nước."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "seedling",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Lá",
+          "errorTag": "life.plants"
+        },
+        {
+          "id": "w1",
+          "text": "Hoa",
+          "errorTag": "life.plants"
+        },
+        {
+          "id": "a",
+          "text": "Rễ"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.034",
+    "skillId": "life.nature",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "drag-match",
+    "prompt": "Ghép bộ phận của cây với việc nó làm!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Mỗi bộ phận làm một việc.",
+      "Lá màu xanh, đón nắng.",
+      "rễ–hút nước · thân–nâng đỡ · lá–đón ánh sáng · hoa–tạo quả"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "Rễ"
+          },
+          "right": {
+            "text": "hút nước, giữ cây"
+          }
+        },
+        {
+          "left": {
+            "text": "Thân"
+          },
+          "right": {
+            "text": "nâng đỡ cây"
+          }
+        },
+        {
+          "left": {
+            "text": "Lá"
+          },
+          "right": {
+            "text": "đón ánh sáng"
+          }
+        },
+        {
+          "left": {
+            "text": "Hoa"
+          },
+          "right": {
+            "text": "tạo ra quả và hạt"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.choi.035",
+    "skillId": "life.nature",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Cây cần những gì để sống?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đặt cây trong tủ tối lâu ngày, cây sẽ héo.",
+      "Cây cần thứ ông mặt trời cho.",
+      "Nước, ánh sáng và không khí."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w1",
+          "text": "Kẹo và sữa",
+          "errorTag": "life.plants"
+        },
+        {
+          "id": "a",
+          "text": "Nước, ánh sáng, không khí"
+        },
+        {
+          "id": "w0",
+          "text": "Chỉ cần bóng tối",
+          "errorTag": "life.plants"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.036",
+    "skillId": "life.nature",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "sort-bins",
+    "prompt": "Con nào ăn cỏ, lá; con nào ăn thịt?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Con có răng nanh sắc thường ăn thịt.",
+      "Bò và thỏ gặm cỏ.",
+      "Ăn cỏ: bò, thỏ · Ăn thịt: hổ, sư tử"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "co",
+          "label": "Ăn cỏ, lá",
+          "asset": "leaf"
+        },
+        {
+          "id": "thit",
+          "label": "Ăn thịt"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "cow"
+          },
+          "bin": "co"
+        },
+        {
+          "card": {
+            "asset": "tiger"
+          },
+          "bin": "thit"
+        },
+        {
+          "card": {
+            "asset": "rabbit"
+          },
+          "bin": "co"
+        },
+        {
+          "card": {
+            "asset": "lion"
+          },
+          "bin": "thit"
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.choi.037",
+    "skillId": "life.nature",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Con nào đẻ trứng, con nào đẻ con?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Gà mẹ ấp trứng.",
+      "Mèo và chó đẻ con, cho con bú sữa.",
+      "Đẻ trứng: gà, rùa · Đẻ con: mèo, chó"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "de-trung",
+          "label": "Đẻ trứng",
+          "asset": "egg"
+        },
+        {
+          "id": "de-con",
+          "label": "Đẻ con",
+          "asset": "baby"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "chicken"
+          },
+          "bin": "de-trung"
+        },
+        {
+          "card": {
+            "asset": "cat"
+          },
+          "bin": "de-con"
+        },
+        {
+          "card": {
+            "asset": "turtle"
+          },
+          "bin": "de-trung"
+        },
+        {
+          "card": {
+            "asset": "dog"
+          },
+          "bin": "de-con"
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.choi.038",
+    "skillId": "life.nature",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Con vật nào có ích vì làm ra mật?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Con vật nhỏ bay từ hoa này sang hoa khác.",
+      "Nó sống trong tổ, làm ra thứ ngọt ngào.",
+      "Con ong làm mật."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "honey",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "asset": "bee"
+        },
+        {
+          "id": "w0",
+          "asset": "mosquito",
+          "errorTag": "life.animals"
+        },
+        {
+          "id": "w1",
+          "asset": "snake",
+          "errorTag": "life.animals"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.039",
+    "skillId": "life.nature",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Giun đất có ích gì cho cây?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Giun sống trong đất.",
+      "Nó đào đường, giúp không khí và nước xuống đất.",
+      "Giun làm đất tơi xốp."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "worm",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Ăn hết lá cây",
+          "errorTag": "life.animals"
+        },
+        {
+          "id": "w1",
+          "text": "Làm cây héo",
+          "errorTag": "life.animals"
+        },
+        {
+          "id": "a",
+          "text": "Làm đất tơi xốp"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.040",
+    "skillId": "life.nature",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Vì sao phải trồng nhiều cây xanh?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đứng dưới gốc cây, em thấy thế nào?",
+      "Lá cây giúp làm sạch không khí.",
+      "Cây cho bóng mát, làm không khí trong lành."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "tree",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w1",
+          "text": "Để đường thêm chật",
+          "errorTag": "life.plants"
+        },
+        {
+          "id": "a",
+          "text": "Cây cho bóng mát và làm không khí trong lành"
+        },
+        {
+          "id": "w0",
+          "text": "Để che hết ánh nắng mặt trời",
+          "errorTag": "life.plants"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.041",
+    "skillId": "life.weather",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Miền Bắc nước ta có mấy mùa?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Có mùa hoa đào nở, có mùa rét.",
+      "Xuân – hạ – thu – đông.",
+      "Miền Bắc có bốn mùa."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Một mùa",
+          "errorTag": "life.seasons"
+        },
+        {
+          "id": "w1",
+          "text": "Chỉ có mùa đông",
+          "errorTag": "life.seasons"
+        },
+        {
+          "id": "a",
+          "text": "Bốn mùa: xuân, hạ, thu, đông"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.042",
+    "skillId": "life.weather",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Miền Nam nước ta có những mùa nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Miền Nam nắng ấm quanh năm.",
+      "Có mùa mưa nhiều và mùa ít mưa.",
+      "Mùa mưa và mùa khô."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "Mùa mưa và mùa khô"
+        },
+        {
+          "id": "w0",
+          "text": "Mùa xuân và mùa đông",
+          "errorTag": "life.seasons"
+        },
+        {
+          "id": "w1",
+          "text": "Chỉ có mùa tuyết",
+          "errorTag": "life.seasons"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.043",
+    "skillId": "life.weather",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "drag-match",
+    "prompt": "Ghép mỗi mùa với hình ảnh của nó!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Xuân có hoa, hạ nắng chang chang.",
+      "Mùa thu lá vàng rơi, mùa đông rét.",
+      "xuân–hoa · hạ–nắng · thu–lá rơi · đông–áo ấm"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "Mùa xuân"
+          },
+          "right": {
+            "asset": "tulip"
+          }
+        },
+        {
+          "left": {
+            "text": "Mùa hạ"
+          },
+          "right": {
+            "asset": "sun"
+          }
+        },
+        {
+          "left": {
+            "text": "Mùa thu"
+          },
+          "right": {
+            "asset": "fallen-leaf"
+          }
+        },
+        {
+          "left": {
+            "text": "Mùa đông"
+          },
+          "right": {
+            "asset": "coat"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.choi.044",
+    "skillId": "life.weather",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Khi có sấm sét, em KHÔNG nên làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Sét hay đánh vào vật cao.",
+      "Cây to giữa trời rất nguy hiểm khi có sét.",
+      "Không đứng dưới gốc cây to."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "thunder",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w1",
+          "text": "Tránh xa chỗ nước",
+          "errorTag": "life.weather"
+        },
+        {
+          "id": "a",
+          "text": "Đứng trú dưới gốc cây to"
+        },
+        {
+          "id": "w0",
+          "text": "Vào trong nhà",
+          "errorTag": "life.weather"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.045",
+    "skillId": "life.weather",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Cầu vồng thường xuất hiện khi nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Cần cả hạt nước và ánh nắng.",
+      "Ánh nắng chiếu qua hạt mưa tạo ra bảy màu.",
+      "Sau mưa, có nắng."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "rainbow",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Lúc nửa đêm",
+          "errorTag": "life.weather"
+        },
+        {
+          "id": "w1",
+          "text": "Khi trời tối đen",
+          "errorTag": "life.weather"
+        },
+        {
+          "id": "a",
+          "text": "Khi vừa mưa xong và có nắng"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.046",
+    "skillId": "life.weather",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Gió mạnh làm cây cối thế nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Gió đẩy vào lá và cành.",
+      "Bão là gió rất mạnh.",
+      "Cây nghiêng ngả, có khi gãy cành."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "wind",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Nghiêng ngả, có khi gãy cành"
+        },
+        {
+          "id": "w0",
+          "text": "Đứng yên không động",
+          "errorTag": "life.weather"
+        },
+        {
+          "id": "w1",
+          "text": "Mọc cao lên ngay",
+          "errorTag": "life.weather"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.033",
+    "skillId": "life.nature",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "order-sequence",
+    "prompt": "Xếp vòng đời của con bướm:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bướm mẹ đẻ trứng trên lá.",
+      "Sâu ăn lá rồi cuộn mình trong kén thành nhộng.",
+      "Trứng → sâu → nhộng → bướm"
+    ],
+    "payload": {
+      "tokens": [
+        "Trứng",
+        "Sâu",
+        "Nhộng",
+        "Bướm"
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "life.tan.034",
+    "skillId": "life.nature",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Xếp vòng đời của con ếch:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Ếch đẻ trứng dưới nước.",
+      "Nòng nọc có đuôi, rồi mọc chân.",
+      "Trứng → nòng nọc → ếch con → ếch lớn"
+    ],
+    "payload": {
+      "tokens": [
+        "Trứng",
+        "Nòng nọc",
+        "Ếch con",
+        "Ếch trưởng thành"
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "life.tan.035",
+    "skillId": "life.nature",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Xếp các giai đoạn của cây đậu:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bắt đầu từ một hạt nhỏ.",
+      "Cây lớn rồi mới ra hoa, hoa tạo quả.",
+      "Hạt → nảy mầm → cây con → ra hoa → kết quả"
+    ],
+    "payload": {
+      "tokens": [
+        "Hạt đậu",
+        "Nảy mầm",
+        "Cây con",
+        "Ra hoa",
+        "Kết quả"
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "life.tan.036",
+    "skillId": "life.nature",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Lá cây cần gì để tự làm ra thức ăn cho cây?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Cây trong chỗ tối thường vàng úa.",
+      "Lá xanh “ăn nắng” để tạo thức ăn.",
+      "Ánh sáng mặt trời."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "leaf",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Bóng tối",
+          "errorTag": "life.plants"
+        },
+        {
+          "id": "w1",
+          "text": "Tiếng ồn",
+          "errorTag": "life.plants"
+        },
+        {
+          "id": "a",
+          "text": "Ánh sáng mặt trời"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.037",
+    "skillId": "life.nature",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Lạc đà sống được ở sa mạc khô nóng vì sao?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Sa mạc rất ít nước, nhiều cát.",
+      "Lạc đà có thể đi nhiều ngày không uống nước.",
+      "Nhịn khát lâu, chân to đi trên cát."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "camel",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w1",
+          "text": "Vì có bộ lông dày như gấu",
+          "errorTag": "life.animals"
+        },
+        {
+          "id": "a",
+          "text": "Nhịn khát được lâu, chân to không lún cát"
+        },
+        {
+          "id": "w0",
+          "text": "Vì biết bơi giỏi",
+          "errorTag": "life.animals"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.038",
+    "skillId": "life.nature",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Gấu Bắc Cực chịu được giá lạnh nhờ đâu?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Ở Bắc Cực có băng tuyết quanh năm.",
+      "Có thứ gì giữ ấm như áo khoác?",
+      "Lông dày và lớp mỡ."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "polar-bear",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Bộ lông dày và lớp mỡ dưới da"
+        },
+        {
+          "id": "w0",
+          "text": "Vì nó ngủ suốt ngày",
+          "errorTag": "life.animals"
+        },
+        {
+          "id": "w1",
+          "text": "Vì nó ăn đá lạnh",
+          "errorTag": "life.animals"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.039",
+    "skillId": "life.nature",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Con nào KHÔNG đẻ trứng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Có một con sống dưới nước nhưng thở bằng phổi.",
+      "Cá heo đẻ con và nuôi con bằng sữa.",
+      "Cá heo."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "dolphin",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Rùa",
+          "errorTag": "life.animals"
+        },
+        {
+          "id": "w1",
+          "text": "Chim cánh cụt",
+          "errorTag": "life.animals"
+        },
+        {
+          "id": "a",
+          "text": "Cá heo"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.040",
+    "skillId": "life.nature",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "order-sequence",
+    "prompt": "Xếp chuỗi thức ăn: ai bị ai ăn?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bắt đầu từ cây xanh.",
+      "Thỏ ăn cỏ, cáo ăn thỏ.",
+      "Cỏ → thỏ → cáo"
+    ],
+    "payload": {
+      "tokens": [
+        "Cỏ",
+        "Thỏ",
+        "Cáo"
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "life.tan.041",
+    "skillId": "life.nature",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Con nào thuộc nhóm nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chim có lông vũ và cánh, kể cả khi không bay được.",
+      "Cá mập là cá, thở bằng mang.",
+      "Thú: bò, khỉ · Chim: cú, chim cánh cụt · Cá: cá, cá mập"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "thu",
+          "label": "Thú (có lông, đẻ con)"
+        },
+        {
+          "id": "chim",
+          "label": "Chim (có lông vũ, cánh)"
+        },
+        {
+          "id": "ca",
+          "label": "Cá (có vây, mang)"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "cow"
+          },
+          "bin": "thu"
+        },
+        {
+          "card": {
+            "asset": "monkey"
+          },
+          "bin": "thu"
+        },
+        {
+          "card": {
+            "asset": "owl"
+          },
+          "bin": "chim"
+        },
+        {
+          "card": {
+            "asset": "penguin"
+          },
+          "bin": "chim"
+        },
+        {
+          "card": {
+            "asset": "fish"
+          },
+          "bin": "ca"
+        },
+        {
+          "card": {
+            "asset": "shark"
+          },
+          "bin": "ca"
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.tan.042",
+    "skillId": "life.nature",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Việc làm nào giúp bảo vệ con vật hoang dã?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Rừng là nhà của các con vật.",
+      "Mất nhà, các con vật sẽ biến mất.",
+      "Không mua bán, nuôi nhốt thú rừng."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "deer",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w1",
+          "text": "Chặt cây phá rừng",
+          "errorTag": "life.animals"
+        },
+        {
+          "id": "a",
+          "text": "Không mua bán, không nuôi nhốt thú rừng"
+        },
+        {
+          "id": "w0",
+          "text": "Bắt chim về nuôi trong lồng",
+          "errorTag": "life.animals"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.043",
+    "skillId": "life.weather",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Xếp vòng tuần hoàn của nước:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Mặt trời làm nước nóng lên.",
+      "Hơi nước bay lên cao gặp lạnh thành mây.",
+      "Bay hơi → mây → mưa → về sông biển"
+    ],
+    "payload": {
+      "tokens": [
+        "Nắng làm nước bay hơi",
+        "Hơi nước tạo thành mây",
+        "Mây nặng hạt rơi xuống thành mưa",
+        "Nước chảy về sông, biển"
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "life.tan.044",
+    "skillId": "life.weather",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Nước trong vũng mưa biến mất sau khi nắng lên là do đâu?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nắng làm nước nóng lên.",
+      "Nước nóng biến thành hơi bay vào không khí.",
+      "Nước đã bay hơi."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "sun",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Nước bay hơi"
+        },
+        {
+          "id": "w0",
+          "text": "Có người uống hết",
+          "errorTag": "life.weather"
+        },
+        {
+          "id": "w1",
+          "text": "Nước biến thành đá",
+          "errorTag": "life.weather"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.045",
+    "skillId": "life.weather",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Dụng cụ nào dùng để đo nhiệt độ không khí?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Dụng cụ cho biết trời nóng hay lạnh bao nhiêu độ.",
+      "Thước đo độ dài, la bàn chỉ hướng.",
+      "Nhiệt kế."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "asset": "ruler",
+          "errorTag": "life.weather"
+        },
+        {
+          "id": "w1",
+          "asset": "compass",
+          "errorTag": "life.weather"
+        },
+        {
+          "id": "a",
+          "asset": "thermometer"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.046",
+    "skillId": "life.weather",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Mùa nào ở miền Bắc lá cây hay vàng và rụng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Sau mùa hè nóng nực.",
+      "Trời se lạnh, lá chuyển màu vàng.",
+      "Mùa thu."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "fallen-leaf",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w1",
+          "text": "Mùa hạ",
+          "errorTag": "life.seasons"
+        },
+        {
+          "id": "a",
+          "text": "Mùa thu"
+        },
+        {
+          "id": "w0",
+          "text": "Mùa xuân",
+          "errorTag": "life.seasons"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.047",
+    "skillId": "life.weather",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Mặt trời mọc ở hướng nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Mặt trời mọc buổi sáng, lặn buổi chiều.",
+      "Mặt trời lặn ở hướng tây.",
+      "Mặt trời mọc ở hướng đông."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "sun",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Hướng đông"
+        },
+        {
+          "id": "w0",
+          "text": "Hướng tây",
+          "errorTag": "life.weather"
+        },
+        {
+          "id": "w1",
+          "text": "Hướng bắc",
+          "errorTag": "life.weather"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.048",
+    "skillId": "life.weather",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Vì sao Trái Đất có ngày và đêm?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Mặt Trời luôn sáng, không bao giờ tắt.",
+      "Trái Đất quay như con quay.",
+      "Trái Đất tự quay: nửa được chiếu sáng là ngày, nửa kia là đêm."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "earth",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Mặt Trời tắt vào ban đêm",
+          "errorTag": "life.weather"
+        },
+        {
+          "id": "w1",
+          "text": "Mây che hết Mặt Trời",
+          "errorTag": "life.weather"
+        },
+        {
+          "id": "a",
+          "text": "Trái Đất tự quay, nửa hướng về Mặt Trời là ngày"
+        }
+      ],
+      "answerId": "a"
+    }
   }
 ]

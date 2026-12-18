@@ -241,7 +241,11 @@
     "life_emergency": "Chưa nhớ số khẩn cấp và cách thoát hiểm",
     "life_water": "Chưa nắm an toàn khi bơi, gần nước",
     "life_stranger": "Chưa biết cách ứng xử với người lạ",
-    "life_signs": "Nhầm các loại biển báo giao thông"
+    "life_signs": "Nhầm các loại biển báo giao thông",
+    "life_plants": "Chưa nắm bộ phận và nhu cầu của cây",
+    "life_animals": "Chưa phân biệt đặc điểm các con vật",
+    "life_weather": "Chưa nhận ra hiện tượng thời tiết",
+    "life_seasons": "Nhầm các mùa trong năm"
   },
   "minigame": {
     "listenAgain": "Nghe lại",
@@ -659,7 +663,11 @@
     "life_emergency": "Đọc to cùng con 113 – 114 – 115 và chơi “gọi điện giả” bằng điện thoại đồ chơi. Chỉ cho con lối thoát hiểm trong nhà, chung cư.",
     "life_water": "Nhắc con: chỉ xuống nước khi có người lớn trông. Nếu có thể, cho con học bơi ở nơi có huấn luyện viên.",
     "life_stranger": "Đóng vai cùng con: người lạ cho quà, gõ cửa, nhắn tin hỏi địa chỉ — con tập nói “Không” và chạy đi báo bố mẹ.",
-    "life_signs": "Trên đường đi, cùng con tìm và gọi tên biển báo: hình tròn viền đỏ là cấm, tam giác là nguy hiểm."
+    "life_signs": "Trên đường đi, cùng con tìm và gọi tên biển báo: hình tròn viền đỏ là cấm, tam giác là nguy hiểm.",
+    "life_plants": "Cùng con gieo vài hạt đậu xanh trong cốc có bông ẩm, đặt nơi có nắng; mỗi ngày con tưới nước và kể cây đã lớn thế nào.",
+    "life_animals": "Xem tranh hoặc đi sở thú cùng con, hỏi: con này đẻ trứng hay đẻ con? ăn cỏ hay ăn thịt? sống ở đâu?",
+    "life_weather": "Mỗi sáng cùng con nhìn trời, đoán hôm nay nắng hay mưa và chọn quần áo, ô, mũ cho phù hợp.",
+    "life_seasons": "Xem lại ảnh gia đình theo các tháng, cùng con nói: lúc đó trời nóng hay lạnh, là mùa nào?"
   },
   "assign": {
     "title": "Giao bài",

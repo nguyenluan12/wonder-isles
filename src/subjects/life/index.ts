@@ -10,7 +10,7 @@ const nodes = (id: string, guardian: string) => [
   { id: `${id}.challenge`, kind: "challenge" as const, title: guardian },
 ];
 
-/** Đảo Cuộc Sống — Tự nhiên & Xã hội lớp 1–3 (GDPT 2018): cơ thể, vệ sinh, dinh dưỡng, an toàn giao thông, an toàn ở nhà. */
+/** Đảo Cuộc Sống — Tự nhiên & Xã hội lớp 1–3 (GDPT 2018): cơ thể, vệ sinh, dinh dưỡng, an toàn giao thông, an toàn ở nhà, cây cối, con vật, thời tiết. */
 export const lifeSubject: SubjectModule = {
   id: "life",
   island: {
@@ -24,11 +24,14 @@ export const lifeSubject: SubjectModule = {
     { id: "life.body", name: "Cơ thể & giác quan", gdptRef: "GDPT 2018 – Tự nhiên và Xã hội lớp 1–3: con người và sức khỏe", tiers: ["mam", "choi", "tan"] },
     { id: "life.health", name: "Vệ sinh & ăn uống", gdptRef: "GDPT 2018 – Tự nhiên và Xã hội lớp 1–3: giữ vệ sinh, dinh dưỡng", tiers: ["mam", "choi", "tan"] },
     { id: "life.traffic", name: "An toàn giao thông", gdptRef: "GDPT 2018 – Tự nhiên và Xã hội lớp 1–3: an toàn khi đi trên đường", tiers: ["mam", "choi", "tan"] },
+    { id: "life.nature", name: "Cây cối & con vật", gdptRef: "GDPT 2018 – Tự nhiên và Xã hội lớp 1–3: thực vật và động vật", tiers: ["mam", "choi", "tan"] },
+    { id: "life.weather", name: "Thời tiết & bầu trời", gdptRef: "GDPT 2018 – Tự nhiên và Xã hội lớp 1–3: Trái Đất và bầu trời", tiers: ["mam", "choi", "tan"] },
     { id: "life.safety", name: "An toàn ở nhà & khi vui chơi", gdptRef: "GDPT 2018 – Tự nhiên và Xã hội lớp 1–3: phòng tránh tai nạn, đuối nước", tiers: ["mam", "choi", "tan"] },
   ],
   regions: [
     { id: "vuon-co-the", islandId: "cuoc-song", name: "Vườn Cơ Thể", skills: ["life.body", "life.health"], nodes: nodes("vuon-co-the", "Hộ Vệ Vườn Cơ Thể") },
     { id: "pho-an-toan", islandId: "cuoc-song", name: "Phố An Toàn", skills: ["life.traffic", "life.safety"], nodes: nodes("pho-an-toan", "Hộ Vệ Phố An Toàn") },
+    { id: "rung-thien-nhien", islandId: "cuoc-song", name: "Rừng Thiên Nhiên", skills: ["life.nature", "life.weather"], nodes: nodes("rung-thien-nhien", "Hộ Vệ Rừng Thiên Nhiên") },
   ],
   lessons: lessons as Lesson[],
   items: items as Item[],

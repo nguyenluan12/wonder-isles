@@ -471,5 +471,209 @@
         }
       }
     ]
+  },
+  {
+    "id": "lesson.rung-thien-nhien.mam",
+    "regionId": "rung-thien-nhien",
+    "tier": "mam",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Chào mừng đến Rừng Thiên Nhiên! Ở đây có nhiều cây xanh và con vật."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "cat",
+            "count": 1
+          }
+        ],
+        "caption": "Con mèo kêu meo meo"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "chick",
+            "count": 1
+          }
+        ],
+        "caption": "Gà con nở ra từ quả trứng"
+      },
+      {
+        "type": "say",
+        "text": "Trời mưa thì mang ô, trời lạnh thì mặc áo ấm. Mình thử nào!"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.rung-thien-nhien.mam.1",
+          "skillId": "life.nature",
+          "tier": "mam",
+          "difficulty": 1,
+          "minigame": "listen-choose",
+          "prompt": "Nghe và chạm vào hình đúng nhé!",
+          "hints": [
+            "Nghe lại thật kỹ nhé!",
+            "Con vật này kêu “meo meo”.",
+            "“con mèo” là hình này nè!"
+          ],
+          "payload": {
+            "say": "con mèo",
+            "lang": "vi-VN",
+            "choices": [
+              {
+                "id": "cat",
+                "asset": "cat"
+              },
+              {
+                "id": "dog",
+                "asset": "dog"
+              },
+              {
+                "id": "rabbit",
+                "asset": "rabbit"
+              }
+            ],
+            "answerId": "cat"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "lesson.rung-thien-nhien.choi",
+    "regionId": "rung-thien-nhien",
+    "tier": "choi",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Cây có rễ, thân, lá, hoa. Cây cần nước, ánh sáng và không khí."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "seedling",
+            "count": 1
+          }
+        ],
+        "caption": "Rễ hút nước, lá đón ánh sáng"
+      },
+      {
+        "type": "say",
+        "text": "Có con vật đẻ trứng như gà, rùa; có con đẻ con như mèo, chó."
+      },
+      {
+        "type": "say",
+        "text": "Miền Bắc có bốn mùa xuân, hạ, thu, đông; miền Nam có mùa mưa và mùa khô."
+      },
+      {
+        "type": "say",
+        "text": "Em thử nhé!"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.rung-thien-nhien.choi.1",
+          "skillId": "life.nature",
+          "tier": "choi",
+          "difficulty": 1,
+          "minigame": "multiple-choice",
+          "prompt": "Bộ phận nào của cây hút nước từ đất?",
+          "hints": [
+            "Bộ phận này nằm dưới đất.",
+            "Nó bám chặt vào đất, giữ cho cây đứng vững.",
+            "Rễ hút nước."
+          ],
+          "payload": {
+            "visuals": [
+              {
+                "asset": "seedling",
+                "count": 1
+              }
+            ],
+            "choices": [
+              {
+                "id": "w0",
+                "text": "Lá",
+                "errorTag": "life.plants"
+              },
+              {
+                "id": "w1",
+                "text": "Hoa",
+                "errorTag": "life.plants"
+              },
+              {
+                "id": "a",
+                "text": "Rễ"
+              }
+            ],
+            "answerId": "a"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "lesson.rung-thien-nhien.tan",
+    "regionId": "rung-thien-nhien",
+    "tier": "tan",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Mọi sinh vật đều có vòng đời: sinh ra, lớn lên, sinh sản."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "caterpillar",
+            "count": 1
+          }
+        ],
+        "caption": "Trứng → sâu → nhộng → bướm"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "butterfly",
+            "count": 1
+          }
+        ],
+        "caption": "Bướm trưởng thành lại đẻ trứng"
+      },
+      {
+        "type": "say",
+        "text": "Nước cũng đi một vòng: bay hơi thành mây, mây rơi thành mưa. Em thử xếp nhé!"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.rung-thien-nhien.tan.1",
+          "skillId": "life.nature",
+          "tier": "tan",
+          "difficulty": 2,
+          "minigame": "order-sequence",
+          "prompt": "Xếp vòng đời của con bướm:",
+          "hints": [
+            "Bướm mẹ đẻ trứng trên lá.",
+            "Sâu ăn lá rồi cuộn mình trong kén thành nhộng.",
+            "Trứng → sâu → nhộng → bướm"
+          ],
+          "payload": {
+            "tokens": [
+              "Trứng",
+              "Sâu",
+              "Nhộng",
+              "Bướm"
+            ],
+            "lang": "vi-VN"
+          }
+        }
+      }
+    ]
   }
 ]

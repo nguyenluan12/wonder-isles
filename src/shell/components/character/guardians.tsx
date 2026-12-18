@@ -58,6 +58,8 @@ export const GUARDIANS: Record<string, Def> = {
   // Gấu Trúc Bác Sĩ (Vườn Cơ Thể) và Rô-bốt Đèn Giao Thông (Phố An Toàn).
   "vuon-co-the": { p: pal("#f8fafc", "#ffffff", "#cbd5e1", "#1e293b", "#ffffff", "#334155", "#0f172a", "#7c2d12"), ears: "round", snout: "muzzle", panda: true },
   "pho-an-toan": { p: pal("#facc15", "#fef08a", "#ca8a04", "#422006", "#fef9c3", "#ef4444", "#991b1b", "#22c55e"), snout: "none", horn: "antenna", robot: true },
+  // Sóc Rừng tai chỏm lông (Rừng Thiên Nhiên).
+  "rung-thien-nhien": { p: pal("#c2410c", "#fb923c", "#9a3412", "#431407", "#fed7aa", "#65a30d", "#3f6212", "#451a03"), ears: "tuft", snout: "muzzle", whiskers: true },
   // Ếch Kể Chuyện đội mũ tốt nghiệp (Góc Truyện Tranh).
   "goc-truyen": { p: pal("#22c55e", "#bbf7d0", "#15803d", "#052e16", "#f0fdf4", "#f472b6", "#9d174d", "#facc15"), spots: true, cap: true },
   "nha-cua-em": { p: pal("#fb923c", "#fed7aa", "#c2410c", "#431407", "#fff7ed", "#f9a8d4", "#be185d", "#16a34a"), ears: "point", snout: "muzzle", whiskers: true },
