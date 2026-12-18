@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "../../App";
 import { MemoryRepo } from "../../platform/storage/memoryRepo";
 import { GameProvider } from "../../state/GameProvider";
@@ -10,6 +10,18 @@ import { isMusicOn } from "../../platform/music";
 import { withLedger } from "../../platform/storage/model";
 
 const resetCustomIsland = async () => setCustomSubject(null);
+
+beforeEach(() => localStorage.removeItem("qdtt-adult-role"));
+afterEach(() => setCustomSubject(null));
+
+/** Qua cổng phép nhân rồi chọn vai trò. */
+async function enterAdult(role: "parent" | "teacher" = "parent") {
+  await screen.findByText(/Để vào, hãy tính/);
+  const label = screen.getByText(/Để vào, hãy tính/).textContent!.match(/(\d+) × (\d+)/)!;
+  fireEvent.change(screen.getByLabelText(/Để vào, hãy tính/), { target: { value: String(Number(label[1]) * Number(label[2])) } });
+  fireEvent.click(screen.getByRole("button", { name: "Vào" }));
+  fireEvent.click(await screen.findByRole("button", { name: role === "parent" ? /Tôi là phụ huynh/ : /Tôi là giáo viên/ }));
+}
 
 async function renderApp(hash: string, setup?: (store: ReturnType<typeof createGameStore>) => Promise<void>, persistent = true) {
   const store = createGameStore(new MemoryRepo(), { persistent });
@@ -511,12 +523,16 @@ describe("parent corner", () => {
     const again = screen.getByText(/Để vào, hãy tính/).textContent!.match(/(\d+) × (\d+)/)!;
     fireEvent.change(screen.getByLabelText(/Để vào, hãy tính/), { target: { value: String(Number(again[1]) * Number(again[2])) } });
     fireEvent.click(screen.getByRole("button", { name: "Vào" }));
-    expect(await screen.findByRole("tab", { name: "Na" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Bạn là…" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Tôi là phụ huynh/ }));
+    expect(await screen.findByRole("tab", { name: "Na", selected: true })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Na" })).toBeInTheDocument();
     expect(await screen.findByText("Phép cộng")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Phần thưởng & khu nhà" })).toBeInTheDocument();
     expect(screen.getByText(/Nhà: Lều nhỏ/)).toBeInTheDocument();
-    expect(screen.getByText(/Biệt danh: Rồng Lửa /)).toBeInTheDocument();
     expect(screen.getByText(/Trong 7 ngày: khoảng 2 phút học .*, 1 phút trang trí khu nhà/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("tab", { name: "Cài đặt" }));
+    expect(screen.getByText(/Biệt danh: Rồng Lửa /)).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText(/Thời gian ở khu nhà mỗi ngày/), { target: { value: "15" } });
     await waitFor(() => expect(screen.getByLabelText(/Thời gian ở khu nhà mỗi ngày/)).toHaveValue("15"));
     const shopMath = screen.getByRole("checkbox", { name: /mua xong còn bao nhiêu vỏ/ });
@@ -524,16 +540,15 @@ describe("parent corner", () => {
     fireEvent.click(shopMath);
     await waitFor(() => expect(screen.getByRole("checkbox", { name: /mua xong còn bao nhiêu vỏ/ })).not.toBeChecked());
     fireEvent.change(screen.getByLabelText(/Dải học/), { target: { value: "tan" } });
+    await waitFor(() => expect(screen.getByLabelText(/Dải học/)).toHaveValue("tan"));
+    fireEvent.click(screen.getByRole("tab", { name: "Tổng quan" }));
     expect(await screen.findByText("Câu giao tiếp khi mua bán")).toBeInTheDocument();
   });
 });
 
 describe("question studio", () => {
   const enterStudio = async () => {
-    await screen.findByText(/Để vào, hãy tính/);
-    const label = screen.getByText(/Để vào, hãy tính/).textContent!.match(/(\d+) × (\d+)/)!;
-    fireEvent.change(screen.getByLabelText(/Để vào, hãy tính/), { target: { value: String(Number(label[1]) * Number(label[2])) } });
-    fireEvent.click(screen.getByRole("button", { name: "Vào" }));
+    await enterAdult();
     fireEvent.click(await screen.findByRole("tab", { name: /Soạn bài/ }));
   };
 
@@ -654,10 +669,7 @@ describe("home practice tips", () => {
         <App />
       </GameProvider>,
     );
-    await screen.findByText(/Để vào, hãy tính/);
-    const label = screen.getByText(/Để vào, hãy tính/).textContent!.match(/(\d+) × (\d+)/)!;
-    fireEvent.change(screen.getByLabelText(/Để vào, hãy tính/), { target: { value: String(Number(label[1]) * Number(label[2])) } });
-    fireEvent.click(screen.getByRole("button", { name: "Vào" }));
+    await enterAdult();
     expect(await screen.findByText(/Nghĩ rằng mặt trăng tự phát sáng/)).toBeInTheDocument();
     expect(screen.getByText("Cùng con thử ở nhà (5 phút):")).toBeInTheDocument();
     expect(screen.getByText(/dùng đèn pin chiếu vào quả bóng/)).toBeInTheDocument();
@@ -670,11 +682,7 @@ describe("class overview", () => {
       await s.getState().createProfile({ name: "An", age: 6, species: "cu-meo" });
       await s.getState().createProfile({ name: "Bình", age: 8, species: "cao-nho" });
     });
-    await screen.findByText(/Để vào, hãy tính/);
-    const label = screen.getByText(/Để vào, hãy tính/).textContent!.match(/(\d+) × (\d+)/)!;
-    fireEvent.change(screen.getByLabelText(/Để vào, hãy tính/), { target: { value: String(Number(label[1]) * Number(label[2])) } });
-    fireEvent.click(screen.getByRole("button", { name: "Vào" }));
-    fireEvent.click(await screen.findByRole("tab", { name: /Lớp học/ }));
+    await enterAdult("teacher");
     const table = await screen.findByRole("table", { name: "Tổng quan lớp" });
     expect(within(table).getByText("An")).toBeInTheDocument();
     expect(within(table).getByText("Bình")).toBeInTheDocument();
@@ -690,21 +698,18 @@ describe("class overview", () => {
     expect(await created[0].text()).toContain("Bình");
     URL.createObjectURL = origCreate;
     fireEvent.click(within(table).getByRole("button", { name: "Bình" }));
-    expect(await screen.findByRole("tab", { name: /Bình/, selected: true })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Bình" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Về lớp/ }));
+    expect(await screen.findByRole("table", { name: "Tổng quan lớp" })).toBeInTheDocument();
   });
 });
 
 describe("assigning work", () => {
-  const enter = async () => {
-    await screen.findByText(/Để vào, hãy tính/);
-    const label = screen.getByText(/Để vào, hãy tính/).textContent!.match(/(\d+) × (\d+)/)!;
-    fireEvent.change(screen.getByLabelText(/Để vào, hãy tính/), { target: { value: String(Number(label[1]) * Number(label[2])) } });
-    fireEvent.click(screen.getByRole("button", { name: "Vào" }));
-  };
 
   it("lets a grown-up assign a region with a note; the companion suggests it and the island gets a pin", async () => {
     await renderApp("#/parent", withChild(6));
-    await enter();
+    await enterAdult();
+    fireEvent.click(await screen.findByRole("tab", { name: "Bài tập" }));
     const form = await screen.findByRole("form", { name: "Giao bài" });
     fireEvent.change(within(form).getByLabelText(/Vùng được giao/), { target: { value: "cho-cang" } });
     fireEvent.change(within(form).getByLabelText(/Lời nhắn/), { target: { value: "Cố lên nhé!" } });
@@ -725,8 +730,7 @@ describe("assigning work", () => {
       await s.getState().createProfile({ name: "An", age: 6, species: "cu-meo" });
       await s.getState().createProfile({ name: "Bình", age: 8, species: "cao-nho" });
     });
-    await enter();
-    fireEvent.click(await screen.findByRole("tab", { name: /Lớp học/ }));
+    await enterAdult("teacher");
     await screen.findByRole("table", { name: "Tổng quan lớp" });
     fireEvent.change(screen.getByLabelText(/Giao cho cả lớp:/), { target: { value: "bai-hinh-khoi" } });
     fireEvent.click(screen.getByRole("button", { name: "Giao cho cả lớp" }));
@@ -758,10 +762,7 @@ describe("parent guide", () => {
   it("explains what the parent corner offers and can be hidden for good", async () => {
     localStorage.removeItem("qdtt-parent-guide");
     await renderApp("#/parent", withChild(6));
-    await screen.findByText(/Để vào, hãy tính/);
-    const label = screen.getByText(/Để vào, hãy tính/).textContent!.match(/(\d+) × (\d+)/)!;
-    fireEvent.change(screen.getByLabelText(/Để vào, hãy tính/), { target: { value: String(Number(label[1]) * Number(label[2])) } });
-    fireEvent.click(screen.getByRole("button", { name: "Vào" }));
+    await enterAdult();
     const guide = await screen.findByRole("complementary", { name: "Góc phụ huynh có gì?" });
     expect(within(guide).getByText(/Phiếu luyện tập/)).toBeInTheDocument();
     fireEvent.click(within(guide).getByRole("button", { name: "Đã hiểu, ẩn đi" }));
@@ -773,10 +774,8 @@ describe("parent guide", () => {
 describe("printable worksheet", () => {
   it("prints 12 written sums at the child's level with an answer key, and can make another one", async () => {
     await renderApp("#/parent", withChild(7));
-    await screen.findByText(/Để vào, hãy tính/);
-    const label = screen.getByText(/Để vào, hãy tính/).textContent!.match(/(\d+) × (\d+)/)!;
-    fireEvent.change(screen.getByLabelText(/Để vào, hãy tính/), { target: { value: String(Number(label[1]) * Number(label[2])) } });
-    fireEvent.click(screen.getByRole("button", { name: "Vào" }));
+    await enterAdult();
+    fireEvent.click(await screen.findByRole("tab", { name: "Bài tập" }));
     fireEvent.click(await screen.findByRole("button", { name: "In phiếu luyện tập" }));
     const sheet = screen.getByRole("article", { name: "Phiếu luyện tập" });
     const list = within(sheet).getAllByRole("list")[0]!;
@@ -855,5 +854,59 @@ describe("profile list", () => {
     await renderApp("#/", withChild());
     fireEvent.click(await screen.findByRole("button", { name: /Na/ }));
     await waitFor(() => expect(screen.getByText("Đảo Số Học")).toBeInTheDocument());
+  });
+});
+
+describe("grown-up roles", () => {
+  it("asks parent or teacher once, remembers it, and shows each role its own sections", async () => {
+    await renderApp("#/parent", withChild(6));
+    await enterAdult("teacher");
+    expect(await screen.findByRole("heading", { name: "Góc giáo viên" })).toBeInTheDocument();
+    const nav = screen.getByRole("tablist", { name: "Mục" });
+    expect(within(nav).getAllByRole("tab").map((t) => t.textContent?.trim())).toEqual(["Lớp học", "Soạn bài", "Tài khoản"]);
+    expect(screen.getByRole("complementary", { name: "Góc giáo viên có gì?" })).toBeInTheDocument();
+    expect(localStorage.getItem("qdtt-adult-role")).toBe("teacher");
+
+    fireEvent.click(screen.getByRole("button", { name: "Đổi vai trò" }));
+    fireEvent.click(await screen.findByRole("button", { name: /Tôi là phụ huynh/ }));
+    expect(await screen.findByRole("heading", { name: "Góc phụ huynh" })).toBeInTheDocument();
+    expect(within(screen.getByRole("tablist", { name: "Mục" })).getAllByRole("tab").map((t) => t.textContent?.trim())).toEqual([
+      "Các con",
+      "Soạn bài",
+      "Tài khoản",
+    ]);
+  });
+
+  it("lets a parent add a child right here, without the egg-hatching flow", async () => {
+    const store = await renderApp("#/parent");
+    await enterAdult();
+    expect(await screen.findByText(/Chưa có bé nào/)).toBeInTheDocument();
+    const form = screen.getByRole("form", { name: "Thêm con" });
+    fireEvent.change(within(form).getByLabelText("Tên của bé"), { target: { value: "Bi" } });
+    fireEvent.change(within(form).getByLabelText("Tuổi"), { target: { value: "8" } });
+    fireEvent.click(within(form).getByRole("button", { name: "Thêm" }));
+    expect(await screen.findByText(/Đã thêm Bi!/)).toBeInTheDocument();
+    expect(await screen.findByRole("tab", { name: "Bi", selected: true })).toBeInTheDocument();
+    expect(store.getState().profiles[0]).toMatchObject({ name: "Bi", age: 8, tier: "tan" });
+    expect(store.getState().profile).toBeNull();
+  });
+
+  it("lets a teacher paste the whole class list, skipping names already on this device", async () => {
+    const store = await renderApp("#/parent", async (s) => {
+      await s.getState().createProfile({ name: "An", age: 6, species: "cu-meo" });
+    });
+    await enterAdult("teacher");
+    fireEvent.click(await screen.findByText("Thêm học sinh"));
+    fireEvent.change(screen.getByLabelText("Tên học sinh, mỗi dòng một bạn"), { target: { value: "1. An\n2. Bình\n3. Chi\n\nbình" } });
+    fireEvent.change(screen.getByLabelText(/Lớp/), { target: { value: "7" } });
+    fireEvent.click(screen.getByRole("button", { name: "Thêm 2 học sinh" }));
+    expect(await screen.findByText(/Đã thêm 2 bạn\..*Bỏ qua 1 tên đã có\./)).toBeInTheDocument();
+    expect(store.getState().profiles.map((p) => [p.name, p.age])).toEqual([
+      ["An", 6],
+      ["Bình", 7],
+      ["Chi", 7],
+    ]);
+    const table = await screen.findByRole("table", { name: "Tổng quan lớp" });
+    expect(within(table).getByText("Chi")).toBeInTheDocument();
   });
 });

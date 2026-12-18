@@ -1,7 +1,7 @@
 // @vitest-environment node
 /**
  * Kiểm tra thật với Supabase — tự bỏ qua nếu thiếu biến môi trường. Cách chạy:
- *   1. Tạo một tài khoản phụ huynh thử (trong app: Góc phụ huynh → ☁️ Đồng bộ → Tạo tài khoản, rồi xác nhận email).
+ *   1. Tạo một tài khoản phụ huynh thử (trong app: Phụ huynh & giáo viên → Tài khoản → Tạo tài khoản mới, rồi xác nhận email).
  *   2. QDTT_IT_EMAIL=... QDTT_IT_PASSWORD=... npx vitest run src/platform/remote/supabase.integration.test.ts
  * Đọc VITE_SUPABASE_URL / VITE_SUPABASE_PUBLISHABLE_KEY từ .env.local. Dữ liệu thử được xóa sau khi chạy.
  */

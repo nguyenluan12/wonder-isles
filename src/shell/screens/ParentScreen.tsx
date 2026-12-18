@@ -8,7 +8,11 @@ import type { ProfileReport } from "../../state/gameStore";
 import { TopBar } from "../components/TopBar";
 import { WeekChart } from "../components/WeekChart";
 import { QuestionStudio } from "./QuestionStudio";
-import { SyncPanel } from "./SyncPanel";
+import { AccountPanel } from "./adult/AccountPanel";
+import { AddChild, AddStudents } from "./adult/AddChildren";
+import { RolePicker } from "./adult/RolePicker";
+import { useAdultRole, type AdultRole } from "./adult/role";
+import { CompanionArt } from "../components/CompanionArt";
 import { ClassOverview } from "./ClassOverview";
 import { AssignPanel } from "./AssignPanel";
 import { Certificate } from "../components/Certificate";
@@ -72,6 +76,7 @@ function Report({ profileId }: { profileId: string }) {
   const setTier = useGame((s) => s.setTier);
   const [report, setReport] = useState<ProfileReport | null>(null);
   const [cert, setCert] = useState<string | null>(null);
+  const [part, setPart] = useState<"overview" | "work" | "settings">("overview");
 
   useEffect(() => {
     let alive = true;
@@ -90,56 +95,31 @@ function Report({ profileId }: { profileId: string }) {
     .sort((a, b) => b[1] - a[1])
     .slice(0, 5);
 
+  const PARTS = ["overview", "work", "settings"] as const;
   return (
     <section className="report">
-      <p>
-        {t("parent.stars", { count: totalStars(progress.nodes) })} ·{" "}
-        {t("parent.conquered", { done: conquered, total: regions.length })}
-      </p>
-
-      <div className="report-actions">
-        <button type="button" className="btn print-btn" onClick={() => window.print()}>
-          {t("class.print")}
-        </button>
-        <WorksheetPanel profile={profile} progress={progress} />
+      <header className="report-head">
+        <span className="report-avatar">
+          <CompanionArt species={profile.companionSpecies} stage={1} />
+        </span>
+        <div>
+          <h2 className="report-name">{profile.name}</h2>
+          <p>
+            {t("adult.ageOption", { count: profile.age })} · {t(`tiers.${profile.tier}`)} · {t("parent.stars", { count: totalStars(progress.nodes) })} ·{" "}
+            {t("parent.conquered", { done: conquered, total: regions.length })}
+          </p>
+        </div>
+      </header>
+      <div className="tabs report-tabs" role="tablist" aria-label={t("adult.reportSections")}>
+        {PARTS.map((k) => (
+          <button key={k} type="button" role="tab" className="tab" aria-selected={part === k} onClick={() => setPart(k)}>
+            {t(`adult.sub_${k}`)}
+          </button>
+        ))}
       </div>
 
-      <AssignPanel
-        tier={profile.tier}
-        progress={progress}
-        settings={settings}
-        onSave={async (next) => {
-          await saveSettings(profile.id, next);
-          setReport({ ...report, settings: next });
-        }}
-      />
-
-      {regions.some((r) => isRegionConquered(r, progress.nodes)) && (
-        <div className="cert-list">
-          <h3>{t("cert.listTitle")}</h3>
-          {regions
-            .filter((r) => isRegionConquered(r, progress.nodes))
-            .map((r) => (
-              <button key={r.id} type="button" className="btn" onClick={() => setCert(r.id)}>
-                {t("cert.openFor", { region: r.name })}
-              </button>
-            ))}
-        </div>
-      )}
-      {cert && (
-        <div className="cert-overlay" role="dialog" aria-modal="true" aria-label={t("cert.title")}>
-          <Certificate profile={profile} progress={progress} regionId={cert} />
-          <div className="cert-actions">
-            <button type="button" className="btn" onClick={() => setCert(null)}>
-              {t("common.back")}
-            </button>
-            <button type="button" className="btn btn-primary" onClick={() => window.print()}>
-              {t("cert.print")}
-            </button>
-          </div>
-        </div>
-      )}
-
+      {part === "overview" && (
+        <>
       <h3>{t("parent.week")}</h3>
       <WeekChart week={week} limitMinutes={settings.dailyLimitMinutes} />
       {weekTotal > 0 && (
@@ -147,77 +127,6 @@ function Report({ profileId }: { profileId: string }) {
           {t("parent.homeTime", { home: Math.round(homeWeek / 60), learn: Math.round((weekTotal - homeWeek) / 60) })}
         </p>
       )}
-
-      <label className="limit">
-        {t("parent.tierLabel")}{" "}
-        <select
-          value={profile.tier}
-          onChange={async (e) => {
-            const tier = e.target.value as Tier;
-            await setTier(profile.id, tier);
-            setReport({ ...report, profile: { ...profile, tier } });
-          }}
-        >
-          {TIERS.map((tier) => (
-            <option key={tier} value={tier}>
-              {t(`tiers.${tier}`)}
-            </option>
-          ))}
-        </select>
-      </label>
-
-      <label className="limit">
-        {t("parent.limit")}{" "}
-        <select
-          value={settings.dailyLimitMinutes ?? ""}
-          onChange={async (e) => {
-            const next = { ...settings, dailyLimitMinutes: e.target.value === "" ? null : Number(e.target.value) };
-            await saveSettings(profile.id, next);
-            setReport({ ...report, settings: next });
-          }}
-        >
-          {LIMITS.map((m) => (
-            <option key={m ?? "none"} value={m ?? ""}>
-              {m === null ? t("parent.noLimit") : t("parent.minutes", { count: m })}
-            </option>
-          ))}
-        </select>
-      </label>
-
-      <label className="limit">
-        {t("parent.homeLimit")}{" "}
-        <select
-          value={settings.homeLimitMinutes ?? ""}
-          onChange={async (e) => {
-            const next = { ...settings, homeLimitMinutes: e.target.value === "" ? null : Number(e.target.value) };
-            await saveSettings(profile.id, next);
-            setReport({ ...report, settings: next });
-          }}
-        >
-          {HOME_LIMITS.map((m) => (
-            <option key={m ?? "none"} value={m ?? ""}>
-              {m === null ? t("parent.noLimit") : t("parent.minutes", { count: m })}
-            </option>
-          ))}
-        </select>
-      </label>
-
-      <RewardsReport profile={profile} />
-      <FriendPreview profile={profile} stage={companionStage(totalStars(progress.nodes))} conquered={Object.keys(progress.regions)} />
-
-      <label className="limit check">
-        <input
-          type="checkbox"
-          checked={settings.shopMath !== false}
-          onChange={async (e) => {
-            const next = { ...settings, shopMath: e.target.checked };
-            await saveSettings(profile.id, next);
-            setReport({ ...report, settings: next });
-          }}
-        />{" "}
-        {t("parent.shopMath")}
-      </label>
-
       <h3>{t("parent.skills")}</h3>
       {getSubjects().map((subject) => (
         <div key={subject.id} className="report-subject">
@@ -247,7 +156,6 @@ function Report({ profileId }: { profileId: string }) {
             })}
         </div>
       ))}
-
       <h3>{t("parent.errors")}</h3>
       {errors.length === 0 ? (
         <p>{t("parent.noErrors")}</p>
@@ -267,7 +175,110 @@ function Report({ profileId }: { profileId: string }) {
           ))}
         </ul>
       )}
+      {regions.some((r) => isRegionConquered(r, progress.nodes)) && (
+        <div className="cert-list">
+          <h3>{t("cert.listTitle")}</h3>
+          {regions
+            .filter((r) => isRegionConquered(r, progress.nodes))
+            .map((r) => (
+              <button key={r.id} type="button" className="btn" onClick={() => setCert(r.id)}>
+                {t("cert.openFor", { region: r.name })}
+              </button>
+            ))}
+        </div>
+      )}
+      <RewardsReport profile={profile} />
+          <div className="report-actions">
+        <button type="button" className="btn print-btn" onClick={() => window.print()}>
+          {t("class.print")}
+        </button>
+          </div>
+        </>
+      )}
 
+      {part === "work" && (
+        <>
+      <AssignPanel
+        tier={profile.tier}
+        progress={progress}
+        settings={settings}
+        onSave={async (next) => {
+          await saveSettings(profile.id, next);
+          setReport({ ...report, settings: next });
+        }}
+      />
+          <div className="report-actions">
+        <WorksheetPanel profile={profile} progress={progress} />
+          </div>
+        </>
+      )}
+
+      {part === "settings" && (
+        <>
+      <label className="limit">
+        {t("parent.tierLabel")}{" "}
+        <select
+          value={profile.tier}
+          onChange={async (e) => {
+            const tier = e.target.value as Tier;
+            await setTier(profile.id, tier);
+            setReport({ ...report, profile: { ...profile, tier } });
+          }}
+        >
+          {TIERS.map((tier) => (
+            <option key={tier} value={tier}>
+              {t(`tiers.${tier}`)}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label className="limit">
+        {t("parent.limit")}{" "}
+        <select
+          value={settings.dailyLimitMinutes ?? ""}
+          onChange={async (e) => {
+            const next = { ...settings, dailyLimitMinutes: e.target.value === "" ? null : Number(e.target.value) };
+            await saveSettings(profile.id, next);
+            setReport({ ...report, settings: next });
+          }}
+        >
+          {LIMITS.map((m) => (
+            <option key={m ?? "none"} value={m ?? ""}>
+              {m === null ? t("parent.noLimit") : t("parent.minutes", { count: m })}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label className="limit">
+        {t("parent.homeLimit")}{" "}
+        <select
+          value={settings.homeLimitMinutes ?? ""}
+          onChange={async (e) => {
+            const next = { ...settings, homeLimitMinutes: e.target.value === "" ? null : Number(e.target.value) };
+            await saveSettings(profile.id, next);
+            setReport({ ...report, settings: next });
+          }}
+        >
+          {HOME_LIMITS.map((m) => (
+            <option key={m ?? "none"} value={m ?? ""}>
+              {m === null ? t("parent.noLimit") : t("parent.minutes", { count: m })}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label className="limit check">
+        <input
+          type="checkbox"
+          checked={settings.shopMath !== false}
+          onChange={async (e) => {
+            const next = { ...settings, shopMath: e.target.checked };
+            await saveSettings(profile.id, next);
+            setReport({ ...report, settings: next });
+          }}
+        />{" "}
+        {t("parent.shopMath")}
+      </label>
+      <FriendPreview profile={profile} stage={companionStage(totalStars(progress.nodes))} conquered={Object.keys(progress.regions)} />
       <button
         type="button"
         className="btn btn-danger"
@@ -277,66 +288,152 @@ function Report({ profileId }: { profileId: string }) {
       >
         {t("parent.deleteProfile")}
       </button>
+        </>
+      )}
+      {cert && (
+        <div className="cert-overlay" role="dialog" aria-modal="true" aria-label={t("cert.title")}>
+          <Certificate profile={profile} progress={progress} regionId={cert} />
+          <div className="cert-actions">
+            <button type="button" className="btn" onClick={() => setCert(null)}>
+              {t("common.back")}
+            </button>
+            <button type="button" className="btn btn-primary" onClick={() => window.print()}>
+              {t("cert.print")}
+            </button>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
 
+type Section = "children" | "class" | "studio" | "account";
+const SECTIONS: Record<AdultRole, Section[]> = { parent: ["children", "studio", "account"], teacher: ["class", "studio", "account"] };
+const SECTION_ICON: Record<Section, string> = { children: "ui-child", class: "ui-teacher", studio: "ui-pencil", account: "ui-account" };
+
 export function ParentScreen() {
   const { t } = useTranslation();
-  const profiles = useGame((s) => s.profiles);
   const [unlocked, setUnlocked] = useState(false);
-  const [selected, setSelected] = useState<string | null>(null);
-  const [tab, setTab] = useState<"report" | "class" | "studio" | "sync">("report");
-  const studio = tab === "studio";
-  const current = selected && profiles.some((p) => p.id === selected) ? selected : (profiles[0]?.id ?? null);
+  const [role, setRole] = useAdultRole();
+  const title = !unlocked || !role ? t("adult.titleChoose") : role === "parent" ? t("adult.titleParent") : t("adult.titleTeacher");
 
   return (
     <main className="screen parent-screen">
-      <TopBar back="/" title={t("parent.title")} />
+      <TopBar back="/" title={title} />
       {!unlocked ? (
         <ParentGate onPass={() => setUnlocked(true)} />
+      ) : !role ? (
+        <RolePicker onPick={setRole} />
       ) : (
+        <AdultArea key={role} role={role} onSwitch={() => setRole(null)} />
+      )}
+    </main>
+  );
+}
+
+/** Khu người lớn sau khi chọn vai trò: thanh mục rõ ràng, mỗi vai trò thấy đúng phần của mình. */
+function AdultArea({ role, onSwitch }: { role: AdultRole; onSwitch(): void }) {
+  const { t } = useTranslation();
+  const profiles = useGame((s) => s.profiles);
+  const recovery = useGame((s) => s.sync.recovery || s.sync.notice);
+  const [section, setSection] = useState<Section>(recovery ? "account" : SECTIONS[role][0]!);
+  const [selected, setSelected] = useState<string | null>(null);
+  const [adding, setAdding] = useState(false);
+  const [added, setAdded] = useState<string | null>(null);
+  const child = selected && profiles.some((p) => p.id === selected) ? selected : role === "parent" ? (profiles[0]?.id ?? null) : null;
+
+  return (
+    <>
+      <div className="adult-head">
+        <span className="role-badge">
+          <Asset k={role === "parent" ? "ui-parent" : "ui-teacher"} size="sm" decorative /> {role === "parent" ? t("adult.roleParent") : t("adult.roleTeacher")}
+        </span>
+        <button type="button" className="link-btn" onClick={onSwitch}>
+          {t("adult.switchRole")}
+        </button>
+      </div>
+      <ParentGuide role={role} />
+      <nav className="tabs adult-sections" role="tablist" aria-label={t("adult.sections")}>
+        {SECTIONS[role].map((k) => (
+          <button
+            key={k}
+            type="button"
+            role="tab"
+            className="tab"
+            aria-selected={section === k}
+            onClick={() => {
+              setSection(k);
+              if (k === "class") setSelected(null);
+            }}
+          >
+            <Asset k={SECTION_ICON[k]} size="sm" decorative /> {t(`adult.section${k[0]!.toUpperCase()}${k.slice(1)}`)}
+          </button>
+        ))}
+      </nav>
+
+      {section === "children" && (
         <>
-          <ParentGuide />
-          <div className="tabs" role="tablist">
+          <div className="tabs child-picker" role="tablist" aria-label={t("adult.pickChild")}>
             {profiles.map((p) => (
               <button
                 type="button"
                 role="tab"
-                aria-selected={tab === "report" && p.id === current}
+                aria-selected={p.id === child && !adding}
                 key={p.id}
-                className="tab"
+                className="tab child-tab"
                 onClick={() => {
-                  setTab("report");
                   setSelected(p.id);
+                  setAdding(false);
                 }}
               >
                 {p.name}
               </button>
             ))}
-            {profiles.length > 0 && (
-              <button type="button" role="tab" aria-selected={tab === "class"} className="tab" onClick={() => setTab("class")}>
-                {t("class.tab")}
-              </button>
-            )}
-            <button type="button" role="tab" aria-selected={studio} className="tab" onClick={() => setTab("studio")}>
-              {t("studio.tab")}
-            </button>
-            <button type="button" role="tab" aria-selected={tab === "sync"} className="tab" onClick={() => setTab("sync")}>
-              {t("sync.tab")}
+            <button type="button" className="tab tab-add" aria-pressed={adding} onClick={() => setAdding(true)}>
+              <Asset k="ui-plus" size="sm" decorative /> {t("adult.addChild")}
             </button>
           </div>
-          {tab === "class" ? (
-            <ClassOverview
-              onOpen={(id) => {
-                setSelected(id);
-                setTab("report");
-              }}
-            />
-          ) : tab === "sync" ? <SyncPanel /> : studio ? <QuestionStudio /> : current ? <Report key={current} profileId={current} /> : <p>{t("parent.noProfiles")}</p>}
+          {added && (
+            <p role="status" className="account-ok">
+              {t("adult.addedChild", { name: added })}
+            </p>
+          )}
+          {adding || profiles.length === 0 ? (
+            <>
+              {profiles.length === 0 && <p>{t("adult.noChildren")}</p>}
+              <AddChild
+                onAdded={(p) => {
+                  setAdded(p.name);
+                  setSelected(p.id);
+                  setAdding(false);
+                }}
+                onCancel={profiles.length > 0 ? () => setAdding(false) : undefined}
+              />
+            </>
+          ) : (
+            child && <Report key={child} profileId={child} />
+          )}
         </>
       )}
-    </main>
+
+      {section === "class" &&
+        (child ? (
+          <>
+            <button type="button" className="btn btn-small back-to-class" onClick={() => setSelected(null)}>
+              ← {t("adult.backToClass")}
+            </button>
+            <Report key={child} profileId={child} />
+          </>
+        ) : (
+          <>
+            <AddStudents />
+            {profiles.length > 0 && <ClassOverview onOpen={(id) => setSelected(id)} />}
+          </>
+        ))}
+
+      {section === "studio" && <QuestionStudio />}
+      {section === "account" && <AccountPanel />}
+    </>
   );
 }
 
@@ -406,25 +503,32 @@ function FriendPreview({ profile, stage, conquered }: { profile: Profile; stage:
   );
 }
 
-const GUIDE_KEY = "qdtt-parent-guide";
-const GUIDE_ITEMS = ["assign", "tips", "worksheet", "cert", "class", "limit"] as const;
+const GUIDE: Record<AdultRole, { key: string; title: string; items: string[] }> = {
+  parent: { key: "qdtt-parent-guide", title: "guide.title", items: ["assign", "tips", "worksheet", "studio", "cert", "limit"] },
+  teacher: {
+    key: "qdtt-teacher-guide",
+    title: "guide.titleTeacher",
+    items: ["teacher_add", "teacher_class", "teacher_assign", "teacher_studio", "teacher_account"],
+  },
+};
 
-/** Thẻ "Góc phụ huynh có gì?" — tóm tắt tính năng, ẩn được (nhớ trong máy). */
-function ParentGuide() {
+/** Thẻ "Góc … có gì?" theo vai trò — tóm tắt tính năng, ẩn được (nhớ trong máy). */
+function ParentGuide({ role }: { role: AdultRole }) {
   const { t } = useTranslation();
+  const guide = GUIDE[role];
   const [hidden, setHidden] = useState(() => {
     try {
-      return localStorage.getItem(GUIDE_KEY) === "1";
+      return localStorage.getItem(guide.key) === "1";
     } catch {
       return false;
     }
   });
   if (hidden) return null;
   return (
-    <aside className="parent-guide" aria-label={t("guide.title")}>
-      <h2>{t("guide.title")}</h2>
+    <aside className="parent-guide" aria-label={t(guide.title)}>
+      <h2>{t(guide.title)}</h2>
       <ul>
-        {GUIDE_ITEMS.map((k) => (
+        {guide.items.map((k) => (
           <li key={k}>{t(`guide.${k}`)}</li>
         ))}
       </ul>
@@ -433,7 +537,7 @@ function ParentGuide() {
         className="btn"
         onClick={() => {
           try {
-            localStorage.setItem(GUIDE_KEY, "1");
+            localStorage.setItem(guide.key, "1");
           } catch {
             /* không lưu được thì chỉ ẩn trong lần này */
           }

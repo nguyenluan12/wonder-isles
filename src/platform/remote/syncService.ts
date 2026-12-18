@@ -2,7 +2,19 @@ import type { SyncedRepo } from "../storage/syncedRepo";
 import type { KeyValue } from "./types";
 
 export type SyncState = "signed-out" | "idle" | "syncing" | "error" | "offline";
-export type SyncStatus = { configured: boolean; email: string | null; state: SyncState; lastSyncAt: number | null; error: string | null; pending: number };
+/** Thông báo sau khi quay lại từ liên kết trong email. */
+export type AuthNotice = "welcome" | "confirmed" | "reset-failed";
+export type SyncStatus = {
+  configured: boolean;
+  email: string | null;
+  state: SyncState;
+  lastSyncAt: number | null;
+  error: string | null;
+  pending: number;
+  /** Vừa mở liên kết "đặt lại mật khẩu" → cần nhập mật khẩu mới. */
+  recovery?: boolean;
+  notice?: AuthNotice | null;
+};
 
 /** Đăng nhập phụ huynh + đồng bộ. Giao diện chỉ làm việc với interface này (dễ thay/giả lập trong test). */
 export interface SyncService {
@@ -13,6 +25,10 @@ export interface SyncService {
   signUp(email: string, password: string): Promise<"signed-in" | "check-email">;
   signOut(): Promise<void>;
   syncNow(): Promise<void>;
+  /** Gửi email có liên kết đặt lại mật khẩu (mở trên chính thiết bị này). */
+  resetPassword(email: string): Promise<void>;
+  /** Đặt mật khẩu mới (sau khi mở liên kết đặt lại). */
+  updatePassword(password: string): Promise<void>;
 }
 
 export const UNCONFIGURED: SyncService = {
@@ -22,7 +38,14 @@ export const UNCONFIGURED: SyncService = {
   signUp: async () => "check-email",
   signOut: async () => {},
   syncNow: async () => {},
+  resetPassword: async () => {},
+  updatePassword: async () => {},
 };
+
+/** Địa chỉ quay về sau khi bấm liên kết trong email: đúng trang này, mở thẳng góc người lớn. */
+function returnUrl(kind: "confirm" | "reset"): string {
+  return `${location.origin}${location.pathname}?auth=${kind}#/parent`;
+}
 
 const USER_KEY = "qdtt-sync-user";
 const DEBOUNCE_MS = 3000;
@@ -38,7 +61,7 @@ export function remoteConfig(): { url: string; key: string } | null {
 /** Tạo dịch vụ đồng bộ Supabase (tải thư viện khi cần để không làm nặng gói chính). */
 export async function createSupabaseSync(repo: SyncedRepo, kv: KeyValue, config: { url: string; key: string }): Promise<SyncService> {
   const [{ createClient }, { SupabaseRemote }] = await Promise.all([import("@supabase/supabase-js"), import("./supabaseRemote")]);
-  const client = createClient(config.url, config.key, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false } });
+  const client = createClient(config.url, config.key, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, flowType: "pkce" } });
 
   let user: { id: string; email: string | null } | null = null;
   let status: SyncStatus = { configured: true, email: null, state: "signed-out", lastSyncAt: null, error: null, pending: repo.pendingCount() };
@@ -83,8 +106,25 @@ export async function createSupabaseSync(repo: SyncedRepo, kv: KeyValue, config:
     else void syncNow();
   };
 
+  // Quay lại từ liên kết trong email: ?auth=confirm|reset&code=… (hoặc &error=… nếu liên kết hết hạn).
+  let returned: Partial<SyncStatus> = {};
+  if (typeof location !== "undefined") {
+    const params = new URLSearchParams(location.search);
+    const kind = params.get("auth");
+    if (kind === "confirm" || kind === "reset") {
+      const code = params.get("code");
+      const result = code ? await client.auth.exchangeCodeForSession(code) : null;
+      const ok = !!result && !result.error;
+      if (kind === "reset") returned = ok ? { recovery: true, notice: null } : { notice: "reset-failed" };
+      // Xác nhận email: email đã được xác nhận dù mở liên kết ở máy khác; chỉ là chưa đăng nhập sẵn.
+      else returned = { notice: ok ? "welcome" : "confirmed" };
+      history.replaceState(null, "", `${location.pathname}${location.hash}`);
+    }
+  }
+
   const { data } = await client.auth.getSession();
   await setUser(data.session?.user ?? null);
+  update(returned);
   client.auth.onAuthStateChange((event, session) => {
     if (event === "SIGNED_OUT") void setUser(null);
   });
@@ -115,13 +155,22 @@ export async function createSupabaseSync(repo: SyncedRepo, kv: KeyValue, config:
       await setUser(data.user, true);
     },
     async signUp(email, password) {
-      const { data, error } = await client.auth.signUp({ email, password });
+      const { data, error } = await client.auth.signUp({ email, password, options: { emailRedirectTo: returnUrl("confirm") } });
       if (error) throw new Error(error.message);
       if (data.session) {
         await setUser(data.user, true);
         return "signed-in";
       }
       return "check-email";
+    },
+    async resetPassword(email) {
+      const { error } = await client.auth.resetPasswordForEmail(email, { redirectTo: returnUrl("reset") });
+      if (error) throw new Error(error.message);
+    },
+    async updatePassword(password) {
+      const { error } = await client.auth.updateUser({ password });
+      if (error) throw new Error(error.message);
+      update({ recovery: false, notice: null });
     },
     async signOut() {
       await syncNow();

@@ -75,10 +75,13 @@ export type GameState = {
   signInParent(email: string, password: string): Promise<void>;
   signUpParent(email: string, password: string): Promise<"signed-in" | "check-email">;
   signOutParent(): Promise<void>;
+  resetParentPassword(email: string): Promise<void>;
+  updateParentPassword(password: string): Promise<void>;
   syncNow(): Promise<void>;
   saveCustomQuestions(questions: CustomQuestion[]): Promise<void>;
   /** `tier` bỏ trống thì lấy theo tuổi. */
-  createProfile(input: { name: string; age: number; species: CompanionSpecies; tier?: Tier }): Promise<Profile>;
+  /** `select: false`: chỉ tạo hồ sơ (người lớn thêm con/học sinh), không chuyển sang chơi. */
+  createProfile(input: { name: string; age: number; species: CompanionSpecies; tier?: Tier; select?: boolean }): Promise<Profile>;
   setTier(profileId: string, tier: Tier): Promise<void>;
   selectProfile(id: string): Promise<void>;
   signOut(): void;
@@ -188,6 +191,8 @@ export function createGameStore(repo: ProgressRepo, opts: Options): GameStore {
       signInParent: (email, password) => syncService.signIn(email, password),
       signUpParent: (email, password) => syncService.signUp(email, password),
       signOutParent: () => syncService.signOut(),
+      resetParentPassword: (email) => syncService.resetPassword(email),
+      updateParentPassword: (password) => syncService.updatePassword(password),
       syncNow: () => syncService.syncNow(),
 
       async loadCustomQuestions() {
@@ -202,7 +207,7 @@ export function createGameStore(repo: ProgressRepo, opts: Options): GameStore {
         set({ customQuestions });
       },
 
-      async createProfile({ name, age, species, tier }) {
+      async createProfile({ name, age, species, tier, select = true }) {
         const profile: Profile = {
           id: newId(),
           name: name.trim(),
@@ -218,7 +223,7 @@ export function createGameStore(repo: ProgressRepo, opts: Options): GameStore {
         };
         await repo.saveProfile(profile);
         set((s) => ({ profiles: [...s.profiles, profile] }));
-        await get().selectProfile(profile.id);
+        if (select) await get().selectProfile(profile.id);
         return profile;
       },
 
