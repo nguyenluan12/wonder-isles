@@ -290,6 +290,7 @@ Phản hồi chủ dự án: vai trò chưa rõ, tạo tài khoản khó, soạn
   - **Phố Từ Ngữ** (`vi.words` mọi dải, `vi.spelling` chồi/tấn, `vi.sentences` tấn): tên sự vật, loại từ, trái/cùng nghĩa, c/k, g/gh, ng/ngh, s/x, ch/tr, xếp câu, dấu câu. Hộ Vệ: Cáo đội mũ tốt nghiệp.
 - 120 câu (`vi.<dải>.NNN`) + 6 bài Khám phá, sinh một lần bằng script Python tạm; giờ JSON là bản gốc. 15 nhãn lỗi `viet.*` kèm gợi ý 5 phút cho phụ huynh. Huy hiệu "Bậc Thầy Chữ Việt".
 - Hộ Vệ có thêm phụ kiện `glasses` / `cap` trong `guardians.tsx`.
+- Khu nhà: 6 món phòng học (sổ tay, bút máy, truyện cổ tích, đèn dầu, bảng chữ cái, cuộn thư cổ) + bộ sưu tập **Góc Đọc Sách** (cùng chồng sách cũ).
 - Thêm 2 vùng: **Vườn Vần** (`vi.rhymes` chồi/tấn: vần, âm cuối n/ng, t/c — Hộ Vệ Ong) và **Thư Viện Truyện** (`vi.reading` tấn: 6 đoạn truyện tự viết, câu hỏi chi tiết/ý nghĩa, xếp câu thành truyện — Hộ Vệ Gấu đeo kính). Tổng 271 câu (26–34 câu mỗi vùng × dải), 9 bài Khám phá.
 - `multiple-choice` có trường tùy chọn `passage` (≤500 ký tự): thẻ đoạn văn + nút "Đọc cho em nghe" — dùng được cho mọi môn.
 - Đảo Ngôn Từ có vùng thứ 4 **Góc Truyện Tranh** (`goc-truyen`, `en.reading` dải tấn, Hộ Vệ Ếch đội mũ): 7 truyện tiếng Anh A1 tự viết (27 câu), câu hỏi tiếng Việt, đáp án là từ tiếng Anh. Payload dùng `passageLang: "en-US"` (đoạn văn đọc bằng giọng Anh, câu hỏi giọng Việt).

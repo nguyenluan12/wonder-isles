@@ -172,6 +172,12 @@ export const HOME_ITEMS: readonly HomeItem[] = [
   item("kinh-thien-van", "Kính thiên văn", 60, "floor", ["study", "attic"], { action: "watch" }),
   item("ban-tinh", "Bàn tính", 20, "floor", ["study"], { action: "read" }),
   item("bang-mau", "Bảng màu vẽ", 15, "wall", ["study", "bedroom"]),
+  item("so-tay", "Sổ tay", 8, "floor", ["study", "bedroom"], { action: "read" }),
+  item("but-long", "Bút máy", 10, "floor", ["study"]),
+  item("truyen-co-tich", "Truyện cổ tích", 12, "floor", ["study", "bedroom", "living"], { action: "read" }),
+  item("den-dau", "Đèn dầu", 14, "floor", ["study", "attic"]),
+  item("bang-chu-cai", "Bảng chữ cái", 14, "wall", ["study", "bedroom"]),
+  item("cuon-thu", "Cuộn thư cổ", 16, "wall", ["study", "attic"]),
   // Phòng tắm
   item("bon-tam", "Bồn tắm", 60, "floor", ["bath"], { action: "sit", big: true }),
   item("vit-cao-su", "Vịt cao su", 8, "floor", ["bath"], { action: "play" }),
@@ -265,6 +271,7 @@ export const THEMES: readonly ThemeDef[] = [
   { id: "ban-cua-ao", name: "Bạn Của Ao", items: ["vit-con", "rua-con", "cua", "ca-ro", "thien-nga", "hong-hac"] },
   { id: "goc-thu-cung", name: "Góc Thú Cưng", items: ["gio-ngu", "bat-an", "xuong", "cuon-len", "long-vu", "dau-chan"] },
   { id: "the-thao", name: "Góc Thể Thao", items: ["bong-da", "cau-long", "giay-patin", "bong-ro", "dia-nem", "van-truot"] },
+  { id: "goc-doc-sach", name: "Góc Đọc Sách", items: ["ke-sach", "truyen-co-tich", "so-tay", "but-long", "bang-chu-cai", "cuon-thu", "den-dau"] },
   { id: "tham-hiem", name: "Góc Nhà Thám Hiểm", items: ["vali", "ban-do", "may-anh", "kinh-thien-van", "dong-ho-cat", "qua-dia-cau"] },
   { id: "thanh-tich", name: "Phòng Truyền Thống", items: BADGES.map((b) => `huy-hieu-${b.id}`) },
 ];
