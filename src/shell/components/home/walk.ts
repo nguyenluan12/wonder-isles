@@ -2,7 +2,7 @@
  * Hình học đi lại trong phòng (tọa độ % của khung cảnh): thú đi trên sàn, ngồi/nằm lên đồ,
  * và cửa sang phòng kế bên. Thuần, không React: test ở walk.test.ts.
  */
-import type { HomeItem, RoomDef, RoomId, Spot } from "../../../core/home";
+import type { CompanionAction, HomeItem, RoomDef, RoomId, Spot } from "../../../core/home";
 
 export type Point = { x: number; y: number };
 
@@ -60,4 +60,29 @@ export function viewY(y: number, tall: boolean): number {
 export function logicalY(v: number, tall: boolean): number {
   if (!tall) return v;
   return v <= TALL_WALL ? (v * WALL) / TALL_WALL : WALL + ((v - TALL_WALL) * (100 - WALL)) / (100 - TALL_WALL);
+}
+
+export type WanderPlan = { kind: "use"; spotId: string; itemId: string } | { kind: "stroll" } | { kind: "stay" };
+
+/**
+ * Thú tự chơi khi bé để yên: ban ngày thỉnh thoảng dùng một món, không thì đi dạo.
+ * Ban đêm: có giường thì lên giường ngủ và ngủ yên; không có giường thì phần lớn đứng nghỉ.
+ * `items`: [chỗ, món, hành động] của các món dùng được trong phòng.
+ */
+export function wanderPlan(
+  items: readonly (readonly [string, string, CompanionAction])[],
+  night: boolean,
+  current: CompanionAction | null,
+  rand: () => number,
+): WanderPlan {
+  if (night) {
+    const bed = items.find(([, , action]) => action === "sleep");
+    if (bed) return current === "sleep" ? { kind: "stay" } : { kind: "use", spotId: bed[0], itemId: bed[1] };
+    if (rand() < 0.7) return { kind: "stay" };
+  }
+  if (items.length && rand() < 0.6) {
+    const [spotId, itemId] = items[Math.floor(rand() * items.length) % items.length]!;
+    return { kind: "use", spotId, itemId };
+  }
+  return { kind: "stroll" };
 }

@@ -34,7 +34,8 @@ import { Asset } from "../components/Asset";
 import { accessoryOf, SPECIES_NAMES } from "../components/Companion";
 import { CompanionArt, type Mood } from "../components/CompanionArt";
 import { RoomScene } from "../components/home/RoomScene";
-import { doorsFor, floorBounds, logicalY, standAt, viewY, walkMs, walkTarget, type Point } from "../components/home/walk";
+import { doorsFor, floorBounds, logicalY, standAt, viewY, walkMs, walkTarget, wanderPlan, type Point } from "../components/home/walk";
+import { dayPart } from "../daypart";
 import { Stargaze } from "../components/home/Stargaze";
 import { Counter, TopBar } from "../components/TopBar";
 import { companionOf, useActive, useAutoSpeak } from "../hooks";
@@ -685,7 +686,8 @@ function usePet(room: RoomDef, layout: Record<string, string>, wander: boolean, 
     clear();
     playSfx("giggle");
     const say = t(`home.petSay${Math.floor(Math.random() * 4)}`);
-    setPet((p) => ({ ...p, walking: false, mood: "cheer", say }));
+    // Chạm là thức dậy chơi với bé (bỏ việc đang làm); ban đêm lát nữa sẽ tự về giường ngủ tiếp.
+    setPet((p) => ({ ...p, walking: false, mood: "cheer", say, act: null, using: null }));
     later(2200, () => setPet((p) => ({ ...p, mood: "wave", say: null })));
   };
 
@@ -696,19 +698,28 @@ function usePet(room: RoomDef, layout: Record<string, string>, wander: boolean, 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Hành động hiện tại cho vòng lặp tự chơi (đọc trong setInterval, không cần chạy lại effect).
+  const actRef = useRef<CompanionAction | null>(null);
+  useEffect(() => {
+    actRef.current = pet.act;
+  }, [pet.act]);
+
   useEffect(() => {
     if (!wander) return;
     const tick = () => {
       if (Date.now() < busyUntil.current) return;
-      const entries = Object.entries(layoutRef.current).filter(([, id]) => homeItem(id)?.action);
-      if (entries.length && Math.random() < 0.6) {
-        const [spotId, id] = entries[Math.floor(Math.random() * entries.length)];
-        const spot = room.spots.find((s) => s.id === spotId);
+      const items = Object.entries(layoutRef.current).flatMap(([spotId, id]) => {
+        const action = homeItem(id)?.action;
+        return action ? [[spotId, id, action] as const] : [];
+      });
+      const plan = wanderPlan(items, dayPart(new Date()) === "night", actRef.current, Math.random);
+      if (plan.kind === "use") {
+        const spot = room.spots.find((s) => s.id === plan.spotId);
         if (spot) {
-          goTo(spot, id);
+          goTo(spot, plan.itemId);
           busyUntil.current = 0;
         }
-      } else {
+      } else if (plan.kind === "stroll") {
         walkTo({ x: Math.round(15 + Math.random() * 70), y: floorY }, { then: () => setPet((p) => ({ ...p, mood: Math.random() < 0.5 ? "idle" : "wave" })) });
       }
     };

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { homeItem, roomDef, ROOMS, unlockedRooms } from "../../../core/home";
-import { doorsFor, floorBounds, logicalY, standAt, viewY, walkMs, walkTarget, WALK_ORDER } from "./walk";
+import type { CompanionAction } from "../../../core/home";
+import { doorsFor, floorBounds, logicalY, standAt, viewY, walkMs, walkTarget, wanderPlan, WALK_ORDER } from "./walk";
 
 describe("walking around a room", () => {
   it("keeps the companion on the floor, never on the wall or past the edges", () => {
@@ -45,5 +46,28 @@ describe("walking around a room", () => {
     expect(viewY(100, true)).toBe(100);
     expect(viewY(30, false)).toBe(30);
     for (const y of [10, 40, 59, 70, 86, 97]) expect(logicalY(viewY(y, true), true)).toBeCloseTo(y);
+  });
+});
+
+describe("what the companion does when left alone", () => {
+  const items: [string, string, CompanionAction][] = [
+    ["f1", "giuong", "sleep"],
+    ["f2", "gau-bong", "play"],
+  ];
+  const always = (v: number) => () => v;
+
+  it("by day uses a toy now and then, otherwise strolls", () => {
+    expect(wanderPlan(items, false, null, always(0.1))).toMatchObject({ kind: "use" });
+    expect(wanderPlan(items, false, null, always(0.9))).toEqual({ kind: "stroll" });
+    expect(wanderPlan([], false, null, always(0.1))).toEqual({ kind: "stroll" });
+  });
+
+  it("at night goes to bed and stays asleep", () => {
+    expect(wanderPlan(items, true, null, always(0.9))).toEqual({ kind: "use", spotId: "f1", itemId: "giuong" });
+    expect(wanderPlan(items, true, "sleep", always(0.9))).toEqual({ kind: "stay" });
+  });
+
+  it("at night without a bed mostly rests in place", () => {
+    expect(wanderPlan([items[1]!], true, null, always(0.2))).toEqual({ kind: "stay" });
   });
 });
