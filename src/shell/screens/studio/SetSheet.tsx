@@ -3,6 +3,7 @@ import type { CustomSet } from "../../../content/custom";
 import { questionProblem } from "../../../content/custom";
 import { hashString, mulberry32, shuffle } from "../../../lib/random";
 import { answerSummary } from "./draft";
+import { Asset } from "../../components/Asset";
 
 const LETTERS = "ABCDEF";
 
@@ -15,7 +16,8 @@ export function SetSheet({ set, onClose }: { set: CustomSet; onClose(): void }) 
     const out = shuffle(mulberry32(hashString(id)), xs);
     return xs.length > 1 && out.every((x, i) => x === xs[i]) ? [...out.slice(1), out[0]] : out;
   };
-  const choiceOrder = (id: string, answers: string[]) => mix(id, answers.map((a, i) => ({ a, correct: i === 0 })));
+  const choiceOrder = (id: string, answers: string[], images?: (string | null)[]) =>
+    mix(id, answers.map((a, i) => ({ a, image: images?.[i] ?? null, correct: i === 0 })));
 
   return (
     <div className="cert-overlay" role="dialog" aria-modal="true" aria-label={t("studio.sheetTitle")}>
@@ -31,9 +33,10 @@ export function SetSheet({ set, onClose }: { set: CustomSet; onClose(): void }) 
               <p className="sheet-q">{q.prompt}</p>
               {(q.kind ?? "choice") === "choice" && (
                 <p className="sheet-choices">
-                  {choiceOrder(q.id, q.answers).map((c, i) => (
-                    <span key={c.a}>
-                      {LETTERS[i]}. {c.a}
+                  {choiceOrder(q.id, q.answers, q.answerImages).map((c, i) => (
+                    <span key={c.a} className={c.image ? "sheet-pic" : undefined}>
+                      {LETTERS[i]}. {c.image && <Asset k={c.image} size="md" decorative={!q.pictureOnly} />}
+                      {!(c.image && q.pictureOnly) && c.a}
                     </span>
                   ))}
                 </p>

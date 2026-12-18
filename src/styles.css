@@ -1375,3 +1375,4 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .answer-picture { margin-top: 4px; min-height: 36px; font: inherit; border-radius: 10px; max-width: 100%; }
 .studio-check { display: flex !important; align-items: center; gap: 8px; font-weight: 700; }
 .studio-answer { display: grid; gap: 2px; }
+.sheet-pic { display: inline-flex; align-items: center; gap: 4px; }

@@ -588,6 +588,21 @@ describe("question studio", () => {
     expect(screen.getByRole("checkbox", { name: /Chỉ hiện hình/ })).toBeChecked();
   });
 
+  it("prints picture answers as pictures on the worksheet", async () => {
+    await renderApp("#/parent", async (s) => {
+      await withChild()(s);
+      await s.getState().saveCustomQuestions([
+        { id: "p1", kind: "choice", prompt: "Hình nào là 'cat'?", answers: ["con mèo", "con chó"], answerImages: ["cat", "dog"], pictureOnly: true },
+      ]);
+    });
+    await enterStudio();
+    fireEvent.click(await screen.findByRole("button", { name: /In phiếu bài tập/ }));
+    const sheet = await screen.findByRole("dialog", { name: "Phiếu bài tập" });
+    const q = within(sheet).getByText("Hình nào là 'cat'?").closest("li")!;
+    expect(within(q).getByRole("img", { name: "con mèo" })).toBeInTheDocument();
+    expect(within(q).queryByText(/con chó/)).toBeNull();
+  });
+
   it("copies ready-made questions from an island's bank into the open set, pictures included", async () => {
     const store = await renderApp("#/parent", withChild());
     await enterStudio();
