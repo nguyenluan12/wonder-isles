@@ -33,6 +33,7 @@ import { Asset } from "../components/Asset";
 import { FeedbackSheet } from "./FeedbackSheet";
 import { ProgressBar } from "./ProgressBar";
 import { PromptBubble } from "./PromptBubble";
+import { playableHere } from "../playable";
 import { factFor } from "../../content/facts";
 
 /** Từ mốc này, câu đúng được ăn mừng kiểu "chuỗi đúng liên tiếp". */
@@ -52,7 +53,7 @@ export function SessionPlayer({ subject, region, kind, nodeId, onExit }: Props) 
   const finishSession = useGame((s) => s.finishSession);
   const tier = profile.tier;
 
-  const source = useMemo(() => createItemSource(subject, tier, Date.now() % 2 ** 31), [subject, tier]);
+  const source = useMemo(() => createItemSource(subject, tier, Date.now() % 2 ** 31, playableHere), [subject, tier]);
   const [session, setSession] = useState(() =>
     createSession({ kind, skillIds: skillsForTier(subject, region, tier), skills: progress.skills }, source),
   );

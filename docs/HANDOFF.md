@@ -320,6 +320,7 @@ Phản hồi chủ dự án: vai trò chưa rõ, tạo tài khoản khó, soạn
 4. **Giai đoạn 4 bạn bè:** theo `docs/next/ban-be.md`, cần tài khoản Supabase thử.
 
 ## Ghi chú kỹ thuật dễ vấp
+- Máy không có giọng đọc của ngôn ngữ (thường gặp: tiếng Việt trên Android/Windows) → `createItemSource(..., playableHere)` (`shell/playable.ts`) ưu tiên câu khác thay cho câu "nghe rồi chọn"; chỉ dùng câu nghe khi vùng hết câu khác. Trong jsdom không có `speechSynthesis` nên test phiên chơi cũng né câu nghe.
 - Máy chủ dev thứ hai (khi người dùng đang chạy 5173): `npx vite --port 5188 --strictPort --bypass-lock`.
 - Script chụp màn hình bằng Playwright: tải lại trang hoặc `goto` sang hash khác sẽ mất hồ sơ đang chọn (về `/`). Hãy chọn lại hồ sơ rồi đi bằng cách bấm giao diện. Script tạm đặt trong `scripts/.tmp-*.mjs` (để tìm được `playwright`), chạy xong thì xóa.
 - **E2E dùng giọng đọc giả** (`test.beforeEach` + `addInitScript` trong `e2e/smoke.spec.ts`). Trên macOS, Chromium headless có thể treo khoảng 15 giây ở `speechSynthesis.cancel()` khi đang đọc bằng giọng hệ thống, làm test hết giờ. Nên thử trên iPad/Safari thật xem việc đổi câu nhanh có bị khựng không.

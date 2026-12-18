@@ -14,6 +14,7 @@ import { PluginBoundary } from "../../play/PluginBoundary";
 import { skillsForTier, useAutoSpeak } from "../../hooks";
 import { Asset } from "../Asset";
 import { SpeakButton } from "../SpeakButton";
+import { playableHere } from "../../playable";
 import { GuardianFace } from "../GuardianFace";
 
 type Outcome = "paid" | "correct" | "wrong" | null;
@@ -24,7 +25,7 @@ function quizFor(regionId: string, tier: Tier, seed: number, exclude: ReadonlySe
   if (!found) return null;
   const skills = skillsForTier(found.subject, found.region, tier);
   if (skills.length === 0) return null;
-  const source = createItemSource(found.subject, tier, seed);
+  const source = createItemSource(found.subject, tier, seed, playableHere);
   return source({
     skillId: skills[seed % skills.length],
     difficulty: 2,

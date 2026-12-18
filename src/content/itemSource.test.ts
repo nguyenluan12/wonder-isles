@@ -50,6 +50,22 @@ describe("createItemSource with a bank", () => {
   });
 });
 
+describe("createItemSource on a device that cannot play some items", () => {
+  const listen = (id: string): Item => ({ ...item(id, "mam", 1), minigame: "listen-choose" });
+  const subject: SubjectModule = { ...base, items: [listen("l1"), listen("l2"), item("n1", "mam", 3)] };
+  const noListening = (i: Item) => i.minigame !== "listen-choose";
+
+  it("prefers items the device can play, even at a less fitting difficulty", () => {
+    const src = createItemSource(subject, "mam", 1, noListening);
+    expect(src({ skillId: "s", difficulty: 1, excludeIds: new Set() })?.id).toBe("n1");
+  });
+
+  it("still gives an item rather than none when only unplayable ones are left", () => {
+    const src = createItemSource(subject, "mam", 1, noListening);
+    expect(src({ skillId: "s", difficulty: 1, excludeIds: new Set(["n1"]) })?.id).toMatch(/^l/);
+  });
+});
+
 describe("createItemSource with a generator", () => {
   it("asks the generator for one item at the requested difficulty", () => {
     const generate = vi.fn((req: GenerateRequest) => [item(`g-${req.seed}`, req.tier, req.difficulty)]);
