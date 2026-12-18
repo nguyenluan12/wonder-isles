@@ -162,7 +162,8 @@
     "friendsNick": "Biệt danh: {{nickname}}",
     "friendsNote": "Tính năng tham quan nhà bạn bè chưa bật. Khi có, chỉ bạn được phụ huynh hai bên đồng ý mới xem được; chỉ hiện biệt danh và ngôi nhà như trên — không có tên thật, tuổi, kết quả học hay vỏ sò. Không có trò chuyện tự do và không trao đổi đồ.",
     "homeTime": "Trong 7 ngày: khoảng {{learn}} phút học và chơi trên các đảo, {{home}} phút trang trí khu nhà. Giới hạn mỗi ngày tính cả hai.",
-    "homeLimit": "Thời gian ở khu nhà mỗi ngày"
+    "homeLimit": "Thời gian ở khu nhà mỗi ngày",
+    "tryAtHome": "Cùng con thử ở nhà (5 phút):"
   },
   "tiers": {
     "mam": "Mầm (4–6 tuổi)",
@@ -392,5 +393,24 @@
     "age_other": "{{count}} tuổi",
     "csv": "Tải về Excel (CSV)",
     "print": "In báo cáo"
+  },
+  "homeTips": {
+    "add_forgot-carry": "Dùng hạt đậu hoặc que tính: cứ đủ 10 thì buộc thành một bó bằng dây chun. Cùng con làm 18 + 7 — gom 2 hạt lẻ với 8 thành bó mới, thấy ngay vì sao phải \"nhớ 1\".",
+    "sub_smaller-from-larger": "Chơi đi chợ với tiền giả: có 3 tờ 10 nghìn và 2 tờ 1 nghìn, mua món 7 nghìn. Con phải đổi 1 tờ 10 nghìn thành 10 tờ 1 nghìn — đó chính là \"mượn\".",
+    "count_only-one-group": "Bày hai đĩa kẹo rồi hỏi \"Tất cả có bao nhiêu?\". Cho con chạm từng viên ở cả hai đĩa và đếm to thành tiếng.",
+    "match_wrong": "Tự làm thẻ \"tìm bạn\": một thẻ viết số, một thẻ vẽ chấm tương ứng. Úp hết xuống, lật hai thẻ một lượt để tìm cặp.",
+    "order_wrong": "Viết từng từ của một câu ngắn lên giấy nhớ, xáo lên rồi cùng con xếp lại và đọc to cả câu.",
+    "en_twelve-twenty": "Khi đếm đồ trong nhà bằng tiếng Anh, nhấn mạnh \"twelve\" (12) và \"twenty\" (20 — có đuôi \"ty\" như thirty, forty).",
+    "physics_heavy-always-sinks": "Thả vào chậu nước một quả táo (nặng mà nổi) và một chiếc kẹp giấy (nhẹ mà chìm), rồi hỏi con vì sao.",
+    "physics_small-always-floats": "Thả một viên sỏi nhỏ và một nắp chai nhựa to vào nước: vật nhỏ vẫn có thể chìm đấy!",
+    "physics_ice-sinks": "Thả đá viên vào cốc nước và quan sát cùng con: đá nổi lên vì nhẹ hơn lượng nước cùng kích thước.",
+    "physics_big-always-floats": "Thả một chiếc thìa inox và một miếng xốp to vào nước: to chưa chắc đã nổi.",
+    "physics_same-size-same-weight": "Cho con cầm hai hộp giống hệt nhau: một hộp rỗng, một hộp đựng đầy gạo. Cùng cỡ mà nặng nhẹ khác nhau.",
+    "mul_added-instead": "Xếp 3 đĩa, mỗi đĩa 4 cái bánh. \"3 lần 4\" là 4 + 4 + 4 = 12, khác hẳn 3 + 4.",
+    "div_subtracted-instead": "Chia đều 12 viên kẹo cho 3 bạn gấu bông, mỗi lượt mỗi bạn một viên. Hết kẹo thì đếm xem mỗi bạn được mấy viên.",
+    "physics_all-metals-magnetic": "Lấy nam châm tủ lạnh đi thử: chìa khóa, thìa inox, lon nhôm, đồng xu… Không phải kim loại nào cũng bị hút!",
+    "sort_wrong": "Cùng con xếp đồ chơi vào hai hộp theo một quy tắc (nổi/chìm, kim loại/không phải), rồi đổi quy tắc và xếp lại.",
+    "shapes_counted-all": "Đi quanh nhà chỉ tìm một loại hình, ví dụ hình tròn (đồng hồ, đĩa, nắp nồi). Lần sau đổi sang hình vuông.",
+    "physics_moon-glows": "Trong phòng tối, dùng đèn pin chiếu vào quả bóng: bóng sáng lên nhờ đèn — Mặt Trăng cũng sáng nhờ Mặt Trời chiếu vào."
   }
 }

@@ -62,7 +62,7 @@ export function ParentGate({ onPass }: { onPass(): void }) {
 }
 
 function Report({ profileId }: { profileId: string }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const getReport = useGame((s) => s.getReport);
   const saveSettings = useGame((s) => s.saveSettings);
   const deleteProfile = useGame((s) => s.deleteProfile);
@@ -92,6 +92,10 @@ function Report({ profileId }: { profileId: string }) {
         {t("parent.stars", { count: totalStars(progress.nodes) })} ·{" "}
         {t("parent.conquered", { done: conquered, total: regions.length })}
       </p>
+
+      <button type="button" className="btn print-btn" onClick={() => window.print()}>
+        {t("class.print")}
+      </button>
 
       <h3>{t("parent.week")}</h3>
       <WeekChart week={week} limitMinutes={settings.dailyLimitMinutes} />
@@ -207,8 +211,15 @@ function Report({ profileId }: { profileId: string }) {
       ) : (
         <ul>
           {errors.map(([tag, n]) => (
-            <li key={tag}>
-              {t(`errorTags.${tag.replaceAll(".", "_")}`, { defaultValue: tag })} — {t("parent.times", { count: n })}
+            <li key={tag} className="error-item">
+              <span className="error-name">
+                {t(`errorTags.${tag.replaceAll(".", "_")}`, { defaultValue: tag })} — {t("parent.times", { count: n })}
+              </span>
+              {i18n.exists(`homeTips.${tag.replaceAll(".", "_")}`) && (
+                <span className="home-tip">
+                  <strong>{t("parent.tryAtHome")}</strong> {t(`homeTips.${tag.replaceAll(".", "_")}`)}
+                </span>
+              )}
             </li>
           ))}
         </ul>

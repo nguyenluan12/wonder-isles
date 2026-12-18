@@ -557,6 +557,30 @@ describe("question studio", () => {
   });
 });
 
+describe("home practice tips", () => {
+  it("pairs each common mistake with a 5-minute activity to try at home", async () => {
+    const repo = new MemoryRepo();
+    const store = createGameStore(repo, { persistent: true });
+    await store.getState().loadProfiles();
+    await store.getState().createProfile({ name: "Na", age: 8, species: "rong-lua" });
+    const id = store.getState().profile!.id;
+    await repo.saveProgress({ ...(await repo.getProgress(id)), errorTags: { "physics.moon-glows": 3 } });
+    window.location.hash = "#/parent";
+    render(
+      <GameProvider store={store}>
+        <App />
+      </GameProvider>,
+    );
+    await screen.findByText(/Để vào, hãy tính/);
+    const label = screen.getByText(/Để vào, hãy tính/).textContent!.match(/(\d+) × (\d+)/)!;
+    fireEvent.change(screen.getByLabelText(/Để vào, hãy tính/), { target: { value: String(Number(label[1]) * Number(label[2])) } });
+    fireEvent.click(screen.getByRole("button", { name: "Vào" }));
+    expect(await screen.findByText(/Nghĩ rằng mặt trăng tự phát sáng/)).toBeInTheDocument();
+    expect(screen.getByText("Cùng con thử ở nhà (5 phút):")).toBeInTheDocument();
+    expect(screen.getByText(/dùng đèn pin chiếu vào quả bóng/)).toBeInTheDocument();
+  });
+});
+
 describe("class overview", () => {
   it("shows every child in one table for teachers, downloads a CSV, and opens a child's report", async () => {
     await renderApp("#/parent", async (s) => {
