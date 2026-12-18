@@ -209,6 +209,13 @@ Kịch bản và danh sách việc: `docs/superpowers/specs/2026-12-18-hoat-hinh
   - Component `components/Certificate.tsx` (`canCertify`), màn `#/certificate/:regionId` (chỉ khi vùng đã chinh phục, nếu không thì về bản đồ).
   - Mở từ nút "Giấy khen của em" ở màn vùng, và từ danh sách "Giấy khen" trong báo cáo phụ huynh (mở dạng hộp thoại).
   - Khi in: `body:has(.cert-sheet)` chỉ in tờ giấy khen, khổ A4 ngang.
+- **J. Lật thẻ đếm cho Toán Mầm**, ĐÃ xong:
+  - `countingMemoryItem` trong `math/generator.ts`: khoảng 20% câu `math.add` dải Mầm độ khó 1–3 thành trò ghép số ↔ nhóm hình. Thẻ hình dùng `Card.count`, có trong `CardSchema`, tối đa 10. Lật thẻ thì đọc số bằng tiếng Việt.
+  - Bộ giải E2E (`answerUntil`) đã biết chơi lật thẻ. Thời gian E2E vì thế tăng lên khoảng 50–60 giây.
+- **K. "Bạn có biết?"**, ĐÃ xong:
+  - Nội dung ở `content/facts.ts`: `FUN_FACTS` theo vùng, mỗi vùng ít nhất 5 câu, có test.
+  - `factFor(region, n)` xoay vòng tất định; giữ phép tính trên một dòng bằng NBSP.
+  - Màn kết quả hiện thẻ `role="note"` có nút đọc to. Vùng mới thì nhớ thêm câu.
 
 ## Việc kế tiếp đề xuất (đo ngày 2026-12-18)
 1. **Giảm gói chính.** Ban đầu `dist/assets/index-*.js` nặng 1,4 MB (394 KB gzip), sau khi bỏ trùng SVG còn 367 KB. Các phần lớn:
