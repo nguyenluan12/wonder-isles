@@ -31,6 +31,7 @@ export const physicsSubject: SubjectModule = {
       tiers: ["mam", "choi", "tan"],
     },
     { id: "phys.light", name: "Ánh sáng và bóng", gdptRef: "GDPT 2018 – Khoa học 4: ánh sáng", tiers: ["mam", "choi", "tan"] },
+    { id: "phys.sound", name: "Âm thanh quanh em", gdptRef: "GDPT 2018 – Khoa học 4: âm thanh, sự lan truyền âm thanh", tiers: ["mam", "choi", "tan"] },
     { id: "phys.density", name: "Vì sao vật nổi hay chìm", gdptRef: "GDPT 2018 – Khoa học: nước và không khí", tiers: ["tan"] },
   ],
   regions: [
@@ -71,6 +72,19 @@ export const physicsSubject: SubjectModule = {
         { id: "xuong-anh-sang.practice-2", kind: "practice", title: "Luyện tập 2" },
         { id: "xuong-anh-sang.practice-3", kind: "practice", title: "Luyện tập 3" },
         { id: "xuong-anh-sang.challenge", kind: "challenge", title: "Hộ Vệ Xưởng" },
+      ],
+    },
+    {
+      id: "doi-am-thanh",
+      islandId: "nang-luong",
+      name: "Đồi Âm Thanh",
+      skills: ["phys.sound"],
+      nodes: [
+        { id: "doi-am-thanh.lesson", kind: "lesson", title: "Khám phá" },
+        { id: "doi-am-thanh.practice-1", kind: "practice", title: "Luyện tập 1" },
+        { id: "doi-am-thanh.practice-2", kind: "practice", title: "Luyện tập 2" },
+        { id: "doi-am-thanh.practice-3", kind: "practice", title: "Luyện tập 3" },
+        { id: "doi-am-thanh.challenge", kind: "challenge", title: "Hộ Vệ Đồi" },
       ],
     },
   ],

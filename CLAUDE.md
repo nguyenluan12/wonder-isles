@@ -34,7 +34,7 @@ Router: HashRouter (`src/App.tsx`, các màn lazy-load). Luồng: `/` hồ sơ �
 
 Thú đồng hành: 7 loài (thêm loài: xem HANDOFF mục "Linh vật"). Khu nhà kiểu Avatar: chạm sàn để đi, cửa sang phòng bên (`shell/components/home/walk.ts`).
 
-Mini-game hiện có (11): multiple-choice, number-input, drag-match (chạm-để-ghép), order-sequence, listen-choose, float-sink-lab, sort-bins, memory-flip (lật thẻ), magnet-lab, light-lab, connect-dots (nối số — Toán sinh qua `subjects/math/dots.ts`).
+Mini-game hiện có (12): multiple-choice, number-input, drag-match (chạm-để-ghép), order-sequence, listen-choose, float-sink-lab, sort-bins, memory-flip (lật thẻ), magnet-lab, light-lab, connect-dots (nối số — Toán sinh qua `subjects/math/dots.ts`), sound-lab (thí nghiệm âm thanh, tiếng tổng hợp bằng `playTone`).
 
 ## Bí mật / cấu hình
 `.env.local` (không commit) chứa `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`. Không ghi mật khẩu database vào repo, tài liệu hay bộ nhớ. Schema: `supabase/migrations/`.

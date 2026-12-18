@@ -199,7 +199,16 @@
     "shapes_counted-all": "Đếm tất cả các hình thay vì một loại hình",
     "physics_moon-glows": "Nghĩ rằng mặt trăng tự phát sáng",
     "count_sequence": "Nhầm thứ tự khi đếm số",
-    "count_skip": "Đếm thêm 2, 5, 10 còn nhầm"
+    "count_skip": "Đếm thêm 2, 5, 10 còn nhầm",
+    "physics_small-low": "Nghĩ vật nhỏ kêu trầm hơn vật to",
+    "physics_big-high": "Nghĩ vật to kêu cao hơn vật nhỏ",
+    "physics_thick-high": "Nghĩ dây to kêu cao hơn dây mảnh",
+    "physics_loud-high": "Nhầm tiếng TO với tiếng CAO",
+    "physics_pitch-loudness": "Nhầm độ to với độ cao của âm",
+    "physics_distance": "Chưa thấy càng xa tiếng càng nhỏ",
+    "physics_long-high": "Nghĩ phần rung dài kêu cao hơn",
+    "physics_loose-high": "Nghĩ dây chùng kêu cao hơn dây căng",
+    "physics_water-pitch": "Nhầm cách nước làm đổi tiếng cốc"
   },
   "minigame": {
     "listenAgain": "Nghe lại",
@@ -220,7 +229,8 @@
     "lightBlocked": "Chắn ánh sáng",
     "resultThrough": "Ánh sáng đi qua {{name}}!",
     "resultBlocked": "{{name}} chắn ánh sáng, tạo ra cái bóng.",
-    "dotsReveal": "{{name}}!"
+    "dotsReveal": "{{name}}!",
+    "soundPick": "Là cái này!"
   },
   "placement": {
     "title": "Kiểm tra hành trang!",
@@ -555,7 +565,16 @@
     "shapes_counted-all": "Đi quanh nhà chỉ tìm một loại hình, ví dụ hình tròn (đồng hồ, đĩa, nắp nồi). Lần sau đổi sang hình vuông.",
     "physics_moon-glows": "Trong phòng tối, dùng đèn pin chiếu vào quả bóng: bóng sáng lên nhờ đèn — Mặt Trăng cũng sáng nhờ Mặt Trời chiếu vào.",
     "count_sequence": "Đếm bậc cầu thang cùng con: mỗi bậc một số, đi lên đếm xuôi 1, 2, 3…, đi xuống đếm ngược.",
-    "count_skip": "Đếm đôi tất theo cặp (2, 4, 6…), đếm ngón tay theo bàn tay (5, 10, 15…), xếp que thành bó 10 rồi đếm bó."
+    "count_skip": "Đếm đôi tất theo cặp (2, 4, 6…), đếm ngón tay theo bàn tay (5, 10, 15…), xếp que thành bó 10 rồi đếm bó.",
+    "physics_small-low": "Gõ thìa vào nồi to và chén nhỏ: cái nào trầm, cái nào cao? Rồi đổi sang chai to, chai nhỏ.",
+    "physics_big-high": "Gõ thìa vào nồi to và chén nhỏ: cái nào trầm, cái nào cao? Rồi đổi sang chai to, chai nhỏ.",
+    "physics_thick-high": "Căng hai sợi dây chun (một to, một mảnh) quanh hộp rồi gảy thử: dây nào kêu cao hơn?",
+    "physics_loud-high": "Chơi trò “to–nhỏ, cao–thấp”: bố mẹ hát cùng một nốt to rồi nhỏ, sau đó hát cao rồi trầm; con đoán đó là kiểu nào.",
+    "physics_pitch-loudness": "Chơi trò “to–nhỏ, cao–thấp”: bố mẹ hát cùng một nốt to rồi nhỏ, sau đó hát cao rồi trầm; con đoán đó là kiểu nào.",
+    "physics_distance": "Mở nhạc nhỏ trên điện thoại, con đi xa dần từng bước và nói khi nào hết nghe thấy.",
+    "physics_long-high": "Đặt thước kẻ thò ra mép bàn, đè chặt rồi búng: thò dài, thò ngắn — tiếng nào trầm hơn?",
+    "physics_loose-high": "Kéo căng dần một sợi dây chun và gảy: dây càng căng tiếng càng cao.",
+    "physics_water-pitch": "Xếp 3 cốc thủy tinh với lượng nước khác nhau, gõ nhẹ bằng thìa: cốc nhiều nước kêu trầm hơn."
   },
   "assign": {
     "title": "Giao bài",

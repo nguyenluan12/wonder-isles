@@ -92,6 +92,28 @@ export const LightLabPayloadSchema = z.object({
   misconceptionTag: z.string().min(1).optional(),
 });
 
+/** Thí nghiệm âm thanh: 2–3 vật, mỗi vật một tiếng (độ cao Hz, độ to 0–1); bé chọn vật kêu to/nhỏ/cao/trầm nhất. */
+export const SoundLabPayloadSchema = z
+  .object({
+    ask: z.enum(["loud", "soft", "high", "low"]),
+    options: z
+      .array(z.object({ id: z.string().min(1), asset: z.string().min(1), name: z.string().min(1), freq: z.number().min(60).max(2000), volume: z.number().min(0.05).max(1) }))
+      .min(2)
+      .max(3),
+    answerId: z.string().min(1),
+    misconceptionTag: z.string().min(1).optional(),
+  })
+  .refine((p) => p.options.some((o) => o.id === p.answerId), { message: "answerId must be one of the options" })
+  .refine(
+    (p) => {
+      const key = (o: { freq: number; volume: number }) => (p.ask === "loud" || p.ask === "soft" ? o.volume : o.freq);
+      const best = p.ask === "loud" || p.ask === "high" ? Math.max(...p.options.map(key)) : Math.min(...p.options.map(key));
+      const answer = p.options.find((o) => o.id === p.answerId);
+      return !!answer && key(answer) === best && p.options.filter((o) => key(o) === best).length === 1;
+    },
+    { message: "the answer must be the one clear loudest/softest/highest/lowest sound" },
+  );
+
 /** Nối số: các điểm (tọa độ 0–100) theo thứ tự; nhãn = start + i·step (đếm thêm 2, 5, 10…). */
 export const ConnectDotsPayloadSchema = z.object({
   points: z.array(z.object({ x: z.number().min(0).max(100), y: z.number().min(0).max(100) })).min(3).max(20),
@@ -127,4 +149,5 @@ export const PAYLOAD_SCHEMAS: Record<MiniGameType, z.ZodType> = {
   "magnet-lab": MagnetLabPayloadSchema,
   "light-lab": LightLabPayloadSchema,
   "connect-dots": ConnectDotsPayloadSchema,
+  "sound-lab": SoundLabPayloadSchema,
 };

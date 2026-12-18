@@ -37,6 +37,7 @@ export const GUARDIANS: Record<string, Def> = {
   "vuon-thu": { p: pal("#facc15", "#fef08a", "#ca8a04", "#713f12", "#fef9c3", "#b45309", "#78350f", "#78350f"), ears: "point", snout: "muzzle", horn: "ossicones", spots: true },
   "bai-hinh-khoi": { p: pal("#f472b6", "#fbcfe8", "#db2777", "#6b0f3a", "#fce7f3", "#c084fc", "#7e22ce", "#7e22ce"), snout: "none", tentacles: true },
   "xuong-anh-sang": { p: pal("#4f46e5", "#a5b4fc", "#3730a3", "#1e1b4b", "#e0e7ff", "#fbbf24", "#b45309", "#fbbf24"), ears: "tuft", snout: "beak" },
+  "doi-am-thanh": { p: pal("#6d28d9", "#c4b5fd", "#4c1d95", "#1e0b3a", "#ede9fe", "#f472b6", "#9d174d", "#facc15"), ears: "point", snout: "muzzle" },
   "nha-cua-em": { p: pal("#fb923c", "#fed7aa", "#c2410c", "#431407", "#fff7ed", "#f9a8d4", "#be185d", "#16a34a"), ears: "point", snout: "muzzle", whiskers: true },
 };
 

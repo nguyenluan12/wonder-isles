@@ -24,7 +24,7 @@ afterEach(() => vi.useRealTimers());
 
 describe("registry", () => {
   it("has a plugin for every minigame type whose schema accepts its payloads", () => {
-    for (const type of ["multiple-choice", "number-input", "drag-match", "order-sequence", "listen-choose", "float-sink-lab", "sort-bins", "memory-flip", "magnet-lab", "light-lab", "connect-dots"] as const) {
+    for (const type of ["multiple-choice", "number-input", "drag-match", "order-sequence", "listen-choose", "float-sink-lab", "sort-bins", "memory-flip", "magnet-lab", "light-lab", "connect-dots", "sound-lab"] as const) {
       expect(getPlugin(type).type).toBe(type);
     }
   });
@@ -364,6 +364,47 @@ describe("light-lab", () => {
   it("highlights the right button at hint level 3", () => {
     renderPlugin(makeItem("light-lab", book), 3);
     expect(screen.getByRole("button", { name: /Chắn ánh sáng/ })).toHaveAttribute("data-hint", "true");
+  });
+});
+
+describe("sound-lab", () => {
+  const drums = {
+    ask: "low",
+    options: [
+      { id: "big", asset: "drum", name: "Trống to", freq: 110, volume: 0.8 },
+      { id: "small", asset: "drum", name: "Trống nhỏ", freq: 440, volume: 0.8 },
+      { id: "bell", asset: "bell", name: "Chuông nhỏ", freq: 1200, volume: 0.5 },
+    ],
+    answerId: "big",
+    misconceptionTag: "physics.small-low",
+  };
+
+  it("lets the child tap to hear each thing (its sound waves appear), pick one and check", () => {
+    const { onAnswer } = renderPlugin(makeItem("sound-lab", drums));
+    const big = screen.getByRole("button", { name: /Trống to/ });
+    fireEvent.click(big);
+    expect(big).toHaveAttribute("aria-pressed", "true");
+    expect(big).toHaveAttribute("data-heard", "true");
+    fireEvent.click(screen.getByRole("button", { name: "Là cái này!" }));
+    expect(onAnswer).toHaveBeenCalledWith({ correct: true });
+  });
+
+  it("reports the misconception for a wrong pick and lets the child try another", () => {
+    const { onAnswer } = renderPlugin(makeItem("sound-lab", drums));
+    expect(screen.getByRole("button", { name: "Là cái này!" })).toBeDisabled();
+    fireEvent.click(screen.getByRole("button", { name: /Chuông nhỏ/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Là cái này!" }));
+    expect(onAnswer).toHaveBeenCalledWith({ correct: false, errorTag: "physics.small-low" });
+    expect(screen.getByRole("button", { name: /Chuông nhỏ/ })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Là cái này!" })).toBeDisabled();
+  });
+
+  it("drops a wrong option at hint level 2 and points at the answer at hint level 3", () => {
+    const { rerender } = renderPlugin(makeItem("sound-lab", drums), 2);
+    expect(screen.getAllByRole("button", { name: /Trống|Chuông/ }).filter((b) => (b as HTMLButtonElement).disabled)).toHaveLength(1);
+    const { Component } = getPlugin("sound-lab");
+    rerender(<Component item={makeItem("sound-lab", drums)} tier="choi" hintLevel={3} onAnswer={() => {}} />);
+    expect(screen.getByRole("button", { name: /Trống to/ })).toHaveAttribute("data-hint", "true");
   });
 });
 

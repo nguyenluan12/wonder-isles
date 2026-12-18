@@ -81,3 +81,31 @@ export function playSfx(name: Sfx): void {
     osc.stop(t + dur + 0.02);
   }
 }
+
+/**
+ * Một tiếng cho thí nghiệm âm thanh: `freq` là độ cao (Hz), `volume` 0–1 là độ to. Tiếng gõ (tắt dần) như trống/chuông,
+ * hai sóng hài cho đỡ "điện tử".
+ */
+export function playTone(freq: number, volume: number, seconds = 0.9): void {
+  if (muted) return;
+  const ac = audio();
+  if (!ac) return;
+  if (ac.state === "suspended") void ac.resume();
+  const t = ac.currentTime;
+  const gain = ac.createGain();
+  gain.gain.setValueAtTime(0.0001, t);
+  gain.gain.exponentialRampToValueAtTime(Math.max(0.002, 0.45 * volume), t + 0.015);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t + seconds);
+  gain.connect(ac.destination);
+  for (const [mult, type, level] of [[1, "triangle", 1], [2, "sine", 0.3]] as const) {
+    const osc = ac.createOscillator();
+    const g = ac.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq * mult, t);
+    g.gain.value = level;
+    osc.connect(g);
+    g.connect(gain);
+    osc.start(t);
+    osc.stop(t + seconds + 0.05);
+  }
+}

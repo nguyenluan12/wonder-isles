@@ -59,6 +59,13 @@ export const FUN_FACTS: Record<string, readonly string[]> = {
     "Bẻ đôi một thanh nam châm, em sẽ có hai nam châm nhỏ, mỗi cái vẫn có đủ hai cực!",
     "Các nhà khoa học cho rằng chim bồ câu cảm nhận được từ trường Trái Đất để tìm đường về nhà.",
   ],
+  "doi-am-thanh": [
+    "Dơi kêu những tiếng rất cao mà tai người không nghe được, rồi nghe tiếng vang để “nhìn” đường trong đêm.",
+    "Âm thanh đi trong nước nhanh gấp khoảng 4 lần trong không khí — cá voi gọi nhau được từ rất xa.",
+    "Ngoài vũ trụ hoàn toàn im lặng, vì không có không khí để truyền âm thanh.",
+    "Đếm số giây từ lúc thấy chớp tới lúc nghe sấm, chia cho 3 là biết cơn giông cách em bao nhiêu ki-lô-mét.",
+    "Tai em có xương bàn đạp — chiếc xương nhỏ nhất trong cơ thể người, chỉ bằng hạt gạo.",
+  ],
   "xuong-anh-sang": [
     "Ánh sáng đi nhanh nhất vũ trụ: chỉ mất khoảng 8 phút để đi từ Mặt Trời tới Trái Đất.",
     "Mặt Trăng không tự phát sáng, nó sáng nhờ ánh sáng Mặt Trời chiếu vào.",

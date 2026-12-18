@@ -671,5 +671,243 @@
         }
       }
     ]
+  },
+  {
+    "id": "lesson.doi-am-thanh.mam",
+    "regionId": "doi-am-thanh",
+    "tier": "mam",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Ở Đồi Âm Thanh, mọi thứ đều biết kêu! Có tiếng to, có tiếng nhỏ."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "drum",
+            "count": 1
+          }
+        ],
+        "caption": "Đánh trống mạnh: tiếng TO"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "no-sound",
+            "count": 1
+          }
+        ],
+        "caption": "Gõ thật khẽ: tiếng NHỎ"
+      },
+      {
+        "type": "say",
+        "text": "Em chạm vào từng vật để nghe, rồi chọn tiếng to hơn nhé!"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.doi-am-thanh.mam.1",
+          "skillId": "phys.sound",
+          "tier": "mam",
+          "difficulty": 1,
+          "minigame": "sound-lab",
+          "prompt": "Tiếng nào TO hơn? Chạm từng vật để nghe nhé!",
+          "hints": [
+            "Chạm vào từng vật để nghe thật kỹ.",
+            "Đánh càng mạnh, ở càng gần thì tiếng càng to.",
+            "Trống đánh mạnh kêu to hơn."
+          ],
+          "payload": {
+            "ask": "loud",
+            "options": [
+              {
+                "id": "manh",
+                "asset": "drum",
+                "name": "Trống đánh mạnh",
+                "freq": 150,
+                "volume": 1.0
+              },
+              {
+                "id": "khe",
+                "asset": "drum",
+                "name": "Trống gõ khẽ",
+                "freq": 150,
+                "volume": 0.2
+              }
+            ],
+            "answerId": "manh"
+          },
+          "promptLang": "vi-VN"
+        }
+      }
+    ]
+  },
+  {
+    "id": "lesson.doi-am-thanh.choi",
+    "regionId": "doi-am-thanh",
+    "tier": "choi",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Mọi âm thanh đều sinh ra khi vật rung lên. Tiếng có thể CAO (lảnh lót) hoặc TRẦM (ồm)."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "bell",
+            "count": 1
+          }
+        ],
+        "caption": "Chuông nhỏ kêu cao"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "drum",
+            "count": 1
+          }
+        ],
+        "caption": "Trống to kêu trầm"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "hi-dan-guitar",
+            "count": 1
+          }
+        ],
+        "caption": "Dây đàn rung lên thì phát ra tiếng"
+      },
+      {
+        "type": "say",
+        "text": "Nhớ nhé: TO khác CAO. Sư tử gầm rất to nhưng tiếng lại trầm!"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.doi-am-thanh.choi.1",
+          "skillId": "phys.sound",
+          "tier": "choi",
+          "difficulty": 1,
+          "minigame": "sound-lab",
+          "prompt": "Tiếng nào TRẦM (ồm, thấp) hơn? Chạm để nghe nhé!",
+          "hints": [
+            "Chạm vào từng vật để nghe thật kỹ.",
+            "Vật càng to, càng dài, càng nặng thì tiếng thường càng trầm; vật nhỏ, ngắn thì tiếng cao.",
+            "Chuông to kêu trầm hơn."
+          ],
+          "payload": {
+            "ask": "low",
+            "options": [
+              {
+                "id": "to",
+                "asset": "bell",
+                "name": "Chuông to",
+                "freq": 300,
+                "volume": 0.7
+              },
+              {
+                "id": "nho",
+                "asset": "bell",
+                "name": "Chuông nhỏ",
+                "freq": 1300,
+                "volume": 0.7
+              }
+            ],
+            "answerId": "to",
+            "misconceptionTag": "physics.small-low"
+          },
+          "promptLang": "vi-VN"
+        }
+      }
+    ]
+  },
+  {
+    "id": "lesson.doi-am-thanh.tan",
+    "regionId": "doi-am-thanh",
+    "tier": "tan",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Âm thanh do vật rung động tạo ra và truyền qua chất rắn, lỏng, khí — nhưng không truyền qua chân không."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "ruler",
+            "count": 1
+          }
+        ],
+        "caption": "Thước thò ra dài rung chậm: tiếng trầm"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "glass-water",
+            "count": 1
+          }
+        ],
+        "caption": "Gõ cốc đầy nước: tiếng trầm hơn cốc ít nước"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "astronaut",
+            "count": 1
+          }
+        ],
+        "caption": "Ngoài vũ trụ không có không khí: không nghe được tiếng"
+      },
+      {
+        "type": "say",
+        "text": "Vật rung càng nhanh, tiếng càng cao; rung càng mạnh, tiếng càng to. Thử với chiếc thước nhé!"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.doi-am-thanh.tan.1",
+          "skillId": "phys.sound",
+          "tier": "tan",
+          "difficulty": 1,
+          "minigame": "sound-lab",
+          "prompt": "Tiếng nào TRẦM (ồm, thấp) hơn? Chạm để nghe nhé!",
+          "hints": [
+            "Chạm vào từng vật để nghe thật kỹ.",
+            "Vật càng to, càng dài, càng nặng thì tiếng thường càng trầm; vật nhỏ, ngắn thì tiếng cao.",
+            "Phần thước rung càng dài thì tiếng càng trầm."
+          ],
+          "payload": {
+            "ask": "low",
+            "options": [
+              {
+                "id": "dai",
+                "asset": "ruler",
+                "name": "Thước thò dài ra mép bàn",
+                "freq": 120,
+                "volume": 0.6
+              },
+              {
+                "id": "ngan",
+                "asset": "ruler",
+                "name": "Thước thò ngắn ra mép bàn",
+                "freq": 520,
+                "volume": 0.6
+              }
+            ],
+            "answerId": "dai",
+            "misconceptionTag": "physics.long-high"
+          },
+          "promptLang": "vi-VN"
+        }
+      }
+    ]
   }
 ]

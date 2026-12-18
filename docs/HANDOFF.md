@@ -108,7 +108,7 @@ Spec: `docs/superpowers/specs/2026-12-18-hoat-hinh-duolingo.md` (bảng lấy/kh
 - Còn lại: CMS biên soạn có AI hỗ trợ (dựa trên Xưởng câu hỏi), AI trong game có rào chắn, đa ngôn ngữ UI.
 
 ## Nội dung hiện có
-Toán: Rừng Cộng Trừ, Bãi Hình Khối (Mầm/Chồi), Núi Nhân Chia (Chồi/Tán), tất cả do bộ sinh câu hỏi tạo. Anh: Chợ Cảng (`en.*`), Vườn Thú (`en2.*`), Nhà Của Em (`en3.*`). Lý: Hồ Chìm Nổi (`ph.*`), Thung Lũng Nam Châm (`ph2.*`), Xưởng Ánh Sáng (`ph3.*`). Cộng thêm Đảo Của Em tự soạn. Mỗi vùng Anh/Lý có khoảng 14–20 câu mỗi dải.
+Toán: Rừng Cộng Trừ, Bãi Hình Khối (Mầm/Chồi), Núi Nhân Chia (Chồi/Tán), tất cả do bộ sinh câu hỏi tạo. Anh: Chợ Cảng (`en.*`), Vườn Thú (`en2.*`), Nhà Của Em (`en3.*`). Lý: Hồ Chìm Nổi (`ph.*`), Thung Lũng Nam Châm (`ph2.*`), Xưởng Ánh Sáng (`ph3.*`), Đồi Âm Thanh (`snd.*`). Cộng thêm Đảo Của Em tự soạn. Mỗi vùng Anh/Lý có khoảng 14–20 câu mỗi dải.
 
 ## Việc tiếp theo (theo thứ tự)
 - **Ngôi Nhà — việc còn lại** (xem mục "Ngôi Nhà Trên Đảo" ở trên + spec mục 10):
@@ -250,7 +250,7 @@ Kịch bản và danh sách việc: `docs/superpowers/specs/2026-12-18-hoat-hinh
   - Lớp học trên mạng (Supabase, cần tài khoản thử).
   - ~~Quà giữa đường cố định~~ ĐÃ làm: rương giữa đường (`core/chest.ts`, `components/TrailChest.tsx`) sau chặng giữa (`chestAfter`), +`CHEST_SHELLS`=5 một lần, khoản sổ cái `chest:<vùng>` lý do "chest" (báo cáo phụ huynh tính vào "học"). Store `openRegionChest`.
   - ~~Kiểu chơi "nối số" cho Toán Mầm~~ ĐÃ làm (`connect-dots`).
-  - Thí nghiệm âm thanh cho vùng mới.
+  - ~~Thí nghiệm âm thanh cho vùng mới~~ ĐÃ làm: **Đồi Âm Thanh** (`doi-am-thanh`, kỹ năng `phys.sound` cả 3 dải, Hộ Vệ Dơi `guardian-doi-am-thanh`, 5 chuyện vui). Kiểu chơi thứ 12 `sound-lab`: payload `{ask: loud|soft|high|low, options[2–3]{id,asset,name,freq,volume}, answerId, misconceptionTag?}`; schema tự kiểm đáp án là vật to/nhỏ/cao/trầm nhất duy nhất. Chạm vật → `playTone(freq, volume)` trong `platform/sfx.ts` + vẽ sóng (cao = dày, to = cao sóng) nên tắt loa vẫn chơi được. Nội dung `snd.<dải>.001–016` (10 thí nghiệm + 6 trắc nghiệm mầm/chồi, 8 + 8 tán) và 3 bài Khám phá; 9 thẻ lỗi `physics.*` (nhỏ-trầm, dây to-cao, to≠cao, khoảng cách, thước dài, dây chùng, cốc nước) có mẹo ở nhà.
 
 ## Khu người lớn: phụ huynh & giáo viên (2026-12-18) — spec `docs/superpowers/specs/2026-12-18-khu-nguoi-lon.md`
 Phản hồi chủ dự án: vai trò chưa rõ, tạo tài khoản khó, soạn đề "chưa dùng được". Đã làm:

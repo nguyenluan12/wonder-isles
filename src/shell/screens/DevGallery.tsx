@@ -1,3 +1,4 @@
+import { physicsSubject } from "../../subjects/physics";
 import { DOTS_SHAPES } from "../../subjects/math/dots";
 import { LighthouseCinematic } from "../components/LighthouseCinematic";
 import { countingMemoryItem } from "../../subjects/math/generator";
@@ -32,6 +33,11 @@ export function DevGallery() {
         <h2>Nam châm</h2>
         <MagnetDemo />
         <LightDemo />
+      </section>
+      <section className="dev-sound">
+        <h2>Thí nghiệm âm thanh</h2>
+        <SoundDemo />
+        <GuardianFace regionId="doi-am-thanh" size="xxl" />
       </section>
       <section className="dev-dots">
         <h2>Nối số</h2>
@@ -109,4 +115,10 @@ function DotsDemo({ shape }: { shape: (typeof DOTS_SHAPES)[number] }) {
   const { Component } = getPlugin("connect-dots");
   const item = { id: `dev.dots.${shape.picture}`, skillId: "math.add", tier: "mam", difficulty: 1, minigame: "connect-dots", prompt: "?", hints: ["", "", ""], payload: { points: shape.points, picture: shape.picture, name: shape.name } };
   return <Component item={item as never} tier="mam" hintLevel={0} onAnswer={() => undefined} />;
+}
+
+function SoundDemo() {
+  const { Component } = getPlugin("sound-lab");
+  const item = (physicsSubject.items ?? []).find((i) => i.id === "snd.choi.007")!;
+  return <Component item={item} tier="choi" hintLevel={0} onAnswer={() => undefined} />;
 }

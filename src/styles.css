@@ -1350,3 +1350,19 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .chest-ready { box-shadow: 0 5px 0 #d97706, 0 0 0 6px #fde68a88; }
 .chest-burst { position: absolute; top: -6px; display: inline-flex; align-items: center; gap: 2px; font-weight: 900; color: #b45309; font-size: 1.2rem; text-shadow: 0 2px 0 #fff; pointer-events: none; }
 .chest-locked .asset, .chest-locked img, .chest-locked svg { filter: grayscale(1) opacity(0.55); }
+/* Thí nghiệm âm thanh */
+.slab { display: flex; flex-direction: column; align-items: center; gap: 14px; width: 100%; }
+.slab-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.slab-card { position: relative; width: min(30vw, 130px); min-height: 170px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 6px 8px; border: none; border-radius: 22px; background: #fff; box-shadow: 0 5px 0 #0002; font: inherit; }
+.slab-card[aria-pressed="true"] { outline: 4px solid #8b5cf6; box-shadow: 0 5px 0 #6d28d9; }
+.slab-card:disabled { opacity: 0.35; filter: grayscale(1); }
+.slab-card[data-playing] .asset { animation: slab-shake 0.12s linear 6; }
+@keyframes slab-shake { 25% { translate: -2px 0; } 75% { translate: 2px 0; } }
+.slab-name { font-weight: 800; font-size: 0.95rem; color: #1e293b; text-align: center; line-height: 1.2; }
+.slab-wave { width: 100%; height: 34px; }
+.slab-wave path { fill: none; stroke: #8b5cf6; stroke-width: 2.5px; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.slab-card[data-playing] .slab-wave path { stroke: #f59e0b; }
+.slab-ear { position: absolute; top: 6px; right: 8px; opacity: 0.7; }
+@media (prefers-reduced-motion: reduce) { .slab-card[data-playing] .asset { animation: none; } }
+.slab-row { gap: 8px; flex-wrap: nowrap; }
+.slab-card { width: min(28vw, 130px); min-height: 160px; }
