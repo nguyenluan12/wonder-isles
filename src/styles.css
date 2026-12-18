@@ -935,3 +935,23 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .sea-gull-2 { transform: scale(0.7); }
 @keyframes gull-fly { 0% { left: -10%; margin-top: 0; } 50% { margin-top: 18px; } 100% { left: 110%; margin-top: 0; } }
 @keyframes gull-flap { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+/* Cảnh phim tiến hóa */
+.evolve-film { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; overflow: hidden;
+  background: radial-gradient(circle at 50% 45%, #4c1d95, #1e1b4b 60%, #0f0a2e); color: #fff; text-align: center; padding: 20px; }
+.evolve-rays { position: absolute; left: 50%; top: 45%; width: 220vmax; height: 220vmax; margin: -110vmax 0 0 -110vmax; pointer-events: none;
+  background: repeating-conic-gradient(from 0deg, #ffffff1f 0 6deg, transparent 6deg 18deg); animation: evolve-spin 14s linear infinite;
+  -webkit-mask: radial-gradient(circle, #000 0 18%, transparent 45%); mask: radial-gradient(circle, #000 0 18%, transparent 45%); }
+.evolve-film[data-phase="flash"] .evolve-rays { animation-duration: 4s; }
+@keyframes evolve-spin { to { transform: rotate(360deg); } }
+.evolve-stage { position: relative; width: min(56vw, 260px); aspect-ratio: 1; }
+.evolve-stage > span:not(.evolve-sparkles) { position: absolute; inset: 0; }
+.evolve-stage svg.char { width: 100%; height: 100%; }
+.evolve-silhouette svg.char { filter: brightness(0) invert(1) drop-shadow(0 0 18px #fff) drop-shadow(0 0 40px #c4b5fd); }
+.evolve-silhouette { animation: evolve-pulse 0.5s ease-in-out infinite alternate; }
+@keyframes evolve-pulse { from { transform: scale(0.96); } to { transform: scale(1.04); } }
+.evolve-hidden { visibility: hidden; }
+.evolve-whiteout { position: absolute; inset: 0; background: #fff; pointer-events: none; animation: evolve-white 0.8s ease-out forwards; }
+@keyframes evolve-white { from { opacity: 1; } to { opacity: 0; } }
+.evolve-sparkles { position: absolute; left: -10%; right: -10%; top: -6%; display: flex; justify-content: space-between; animation: evolve-twinkle 1.2s ease-in-out infinite alternate; }
+@keyframes evolve-twinkle { from { transform: scale(0.85); opacity: 0.7; } to { transform: scale(1.15); opacity: 1; } }
+.evolve-text { position: relative; margin: 0; font-size: 1.6rem; font-weight: 900; text-shadow: 0 3px 0 #0006; }

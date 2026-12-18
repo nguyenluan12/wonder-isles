@@ -371,5 +371,9 @@
     "go": "Mình cùng học nhé! Vượt qua Hộ Vệ là hải đăng sẽ sáng, xua tan sương mù!",
     "next": "Nghe tiếp",
     "start": "Lên đường!"
+  },
+  "evolve": {
+    "title": "Tiến hóa",
+    "grown": "{{name}} đã lớn lên!"
   }
 }

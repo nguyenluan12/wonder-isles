@@ -11,6 +11,7 @@ import { Asset } from "../components/Asset";
 import { ShellFlight } from "../components/ShellFlight";
 import { homeItem } from "../../core/home";
 import { ripeFruits } from "../../core/tree";
+import { EvolutionCinematic } from "../components/EvolutionCinematic";
 
 const STAR_STEP = 0.25; // giây giữa hai sao bật ra
 const MAX_FLYERS = 8;
@@ -55,7 +56,8 @@ export function ResultScreen({ title, stars, lines, shells = 0, evolved = false,
     // Mỗi sao bật ra kèm một tiếng "ting" (khớp nhịp hoạt ảnh), rồi mới đến khúc mừng.
     const n = stars ?? 0;
     const ids = Array.from({ length: n }, (_, k) => setTimeout(() => playSfx("ting"), STAR_STEP * (k + 1) * 1000 + 120));
-    ids.push(setTimeout(() => playSfx(evolved ? "hatch" : stars ? "star" : "correct"), n > 0 ? STAR_STEP * (n + 1) * 1000 + 200 : 0));
+    // Tiến hóa: tiếng "nở" đã có trong cảnh phim, ở đây chỉ khúc mừng sao.
+    ids.push(setTimeout(() => playSfx(stars ? "star" : "correct"), n > 0 ? STAR_STEP * (n + 1) * 1000 + 200 : 0));
     return () => ids.forEach(clearTimeout);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -65,10 +67,13 @@ export function ResultScreen({ title, stars, lines, shells = 0, evolved = false,
   const fromRef = useRef<HTMLDivElement>(null);
   const walletRef = useRef<HTMLSpanElement>(null);
   const [landed, setLanded] = useState(0);
+  const [film, setFilm] = useState(evolved);
+  const me = companionOf(profile, progress);
   const startShells = Math.max(0, profile.shells - shells);
   const shownShells = flyers > 0 ? startShells + Math.round((shells * landed) / flyers) : profile.shells;
   return (
     <main className="screen screen-center result-screen">
+      {film && <EvolutionCinematic species={me.species} stage={me.stage} accessoryAsset={me.accessoryAsset} onDone={() => setFilm(false)} />}
       {(evolved || (stars ?? 0) >= 2 || stars === null) && <Burst trigger="result" mode="rain" count={evolved ? 60 : 40} spread={260} />}
       <span ref={walletRef} className={`counter result-wallet ${landed > 0 ? "wallet-bump" : ""}`} key={landed} aria-label={`${t("common.shells")}: ${profile.shells}`}>
         <Asset k="shell" size="sm" decorative /> <span aria-hidden>{shownShells}</span>

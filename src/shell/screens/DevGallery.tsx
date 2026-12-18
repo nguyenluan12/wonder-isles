@@ -1,3 +1,5 @@
+import { useState } from "react";
+import { EvolutionCinematic } from "../components/EvolutionCinematic";
 import { COMPANION_SPECIES } from "../../core/companion";
 import { THEME } from "../../assets/theme";
 import { Asset } from "../components/Asset";
@@ -6,9 +8,14 @@ import { MOODS } from "../components/CompanionArt";
 
 /** Chỉ có khi `npm run dev` (route `#/dev/gallery`): xem nhanh mọi nhân vật, biểu cảm và hình. */
 export function DevGallery() {
+  const [film, setFilm] = useState(false);
   return (
     <main className="screen dev-gallery">
       <h1>Thư viện đồ họa (dev)</h1>
+      <button type="button" className="btn" onClick={() => setFilm(true)}>
+        Xem cảnh tiến hóa
+      </button>
+      {film && <EvolutionCinematic species="cao-nho" stage={3} onDone={() => setFilm(false)} />}
       {COMPANION_SPECIES.map((species) => (
         <section key={species}>
           <h2>{species}</h2>

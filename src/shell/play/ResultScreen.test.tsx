@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { MemoryRepo } from "../../platform/storage/memoryRepo";
 import { GameProvider } from "../../state/GameProvider";
@@ -28,6 +28,18 @@ describe("ResultScreen", () => {
     await renderResult(true);
     expect(screen.getByTestId("evolution")).toBeInTheDocument();
     expect(screen.getByText("Cú Mèo đã tiến hóa!")).toBeInTheDocument();
+  });
+
+  it("plays an evolution cinematic: silhouettes flash between old and new, then the grown-up companion appears", async () => {
+    await renderResult(true);
+    const film = screen.getByRole("dialog", { name: "Tiến hóa" });
+    expect(film).toHaveAttribute("data-phase", "flash");
+    expect(film.querySelectorAll("svg.char").length).toBe(2);
+    expect(await screen.findByText("Cú Mèo đã lớn lên!", {}, { timeout: 4000 })).toBeInTheDocument();
+    expect(film).toHaveAttribute("data-phase", "reveal");
+    expect(played).toContain("hatch");
+    fireEvent.click(screen.getByRole("button", { name: "Tuyệt quá!" }));
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "Tiến hóa" })).not.toBeInTheDocument());
   });
 
   it("shows the plain companion otherwise", async () => {
