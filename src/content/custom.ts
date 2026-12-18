@@ -25,6 +25,10 @@ export type CustomQuestion = {
   pairs?: { left: string; right: string }[];
   setId?: string;
   setName?: string;
+  /** Trắc nghiệm: hình cho từng đáp án (cùng thứ tự với `answers`; null = không hình). */
+  answerImages?: (string | null)[];
+  /** Trắc nghiệm: đáp án nào có hình thì chỉ hiện hình (bé chưa đọc được, học từ tiếng Anh). */
+  pictureOnly?: boolean;
 };
 
 export const CUSTOM_MIN = 6;
@@ -78,9 +82,12 @@ function toItem(q: CustomQuestion, tier: Tier, skillId: string): Item | null {
   const visuals = q.image ? { visuals: [{ asset: q.image, count: 1 }] } : {};
   switch (q.kind ?? "choice") {
     case "choice": {
+      const images = q.answers.map((a, i) => ({ text: a.trim(), image: q.answerImages?.[i] ?? null })).filter((x) => x.text);
       const choices = shuffle(
         mulberry32(hashString(q.id)),
-        answers.slice(0, 6).map((text, i) => ({ id: `a${i}`, text })),
+        images.slice(0, 6).map(({ text, image }, i) =>
+          image ? (q.pictureOnly ? { id: `a${i}`, asset: image } : { id: `a${i}`, asset: image, text }) : { id: `a${i}`, text },
+        ),
       );
       return {
         ...base,
@@ -260,6 +267,8 @@ const QuestionFileSchema = z.object({
         kind: z.enum(CUSTOM_KINDS).optional(),
         pairs: z.array(z.object({ left: z.string().max(ANSWER_MAX), right: z.string().max(ANSWER_MAX) })).max(6).optional(),
         setId: z.string().min(1).max(40).optional(),
+        answerImages: z.array(z.string().min(1).max(40).nullable()).max(6).optional(),
+        pictureOnly: z.boolean().optional(),
         setName: z.string().min(1).max(60).optional(),
       }),
     )

@@ -276,6 +276,7 @@ Phản hồi chủ dự án: vai trò chưa rõ, tạo tài khoản khó, soạn
 - **In phiếu cho cả lớp** (`screens/ClassSheets.tsx`): mỗi bạn một phiếu Toán theo kỹ năng yếu nhất (`worksheetSkills` trong `worksheet.ts`); trang cuối là đáp án cả lớp. Đã sửa lỗi tờ in dài bị cắt còn 1 trang (`body:has(.print-sheet) .screen { overflow: visible; position: static }`).
 - **Kết quả theo vùng / bộ đề** (`classReport.ts` `regionResults`, `RegionResultsTable.tsx`): trong mục Lớp học, chọn một vùng → bảng sao từng chặng + thành thạo của từng bạn; tự chuyển sang vùng vừa giao cho cả lớp.
 - **Nối số** (`minigames/connect-dots`, `subjects/math/dots.ts`): 8 hình (lều, quà, nhà, núi, thuyền, cá, tim, sao). Mầm (cộng/trừ) đếm 1→N, số điểm theo độ khó (`DOTS_MAX`); Chồi (phép nhân) đếm thêm 2/5/10. Chỉ xuất hiện khi xin 1 câu (~15%, bộ sinh riêng `seed ^ 0x51ed2701` nên phép tính theo seed cũ không đổi), không vào phiếu in. Lỗi: `count.sequence` / `count.skip` (có mẹo ở nhà).
+- **Đáp án bằng hình** (trắc nghiệm tự soạn): `CustomQuestion.answerImages` (cùng thứ tự `answers`, null = không hình) + `pictureOnly` (đáp án có hình thì ẩn chữ — cho bé chưa đọc được hoặc học từ tiếng Anh). Form có ô chọn hình cho từng đáp án (`AnswerPicture`, danh sách `ANSWER_PICTURES`); file chia sẻ mang theo hai trường này. Phiếu in vẫn dùng chữ.
 - **Tạo nhanh đề Toán** (`studio/MathPanel.tsx`, `studio/mathSet.ts`): trong Soạn bài chọn phép tính (cộng/trừ/nhân/chia), 5 mức (lớp 1 → lớp 4–5, ánh xạ dải + độ khó của bộ sinh), số câu, kiểu trả lời (tự gõ số / chọn đáp án với 3 phương án sai gần đúng) → xem trước, "Đổi câu khác", thêm vào bộ đề đang mở.
 - **Thẻ tên cả lớp** (`ClassCards.tsx`, nút "In thẻ tên"): mỗi bạn một thẻ có thú đồng hành + tên để bé chưa đọc thạo tìm hồ sơ. Thêm học sinh/thêm con giờ chọn loài ít dùng nhất (`leastUsedSpecies` trong `core/companion.ts`).
 - **"Cả lớp tuần này"** (`classInsights` trong `classReport.ts`, ô trên bảng lớp): số bạn đã học tuần này, kỹ năng yếu chung (<70%) và lỗi chung, kèm gợi ý dùng "Tạo nhanh đề Toán" rồi giao cả lớp.
@@ -286,7 +287,7 @@ Phản hồi chủ dự án: vai trò chưa rõ, tạo tài khoản khó, soạn
 0. **Ưu tiên phiên sau** (sau đợt phụ huynh/giáo viên + Đồi Âm Thanh):
    - Thử thật với Supabase: đăng ký → email xác nhận → đăng nhập máy thứ hai → đồng bộ lớp + bộ đề + `progress.questions` (cần chủ dự án thêm Redirect URLs, xem mục "Khu người lớn").
    - Lớp học qua mạng (mã lớp, học sinh vào bằng thẻ tên) — phác thảo cuối `docs/next/supabase-sync.md`.
-   - Thêm "Tạo nhanh đề" cho Tiếng Anh (từ vựng có hình → trắc nghiệm có hình; cần thêm `asset` cho phương án của câu tự soạn).
+   - "Tạo nhanh đề Tiếng Anh": chép câu trắc nghiệm có hình từ ngân hàng `en*` sang bộ đề (giờ đã có `answerImages` + `pictureOnly` để giữ nguyên dạng hình).
    - Gói chính 2026-12-18 tối: 1,50 MB / 412 KB gzip (tăng từ 367 KB do hình + nội dung). Nếu cần giảm: xem mục 1 dưới.
 1. **Giảm gói chính.** Ban đầu `dist/assets/index-*.js` nặng 1,4 MB (394 KB gzip), sau khi bỏ trùng SVG còn 367 KB. Các phần lớn:
    - `art.generated.ts`: 373 KB thô / 121 KB gzip.

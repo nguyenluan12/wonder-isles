@@ -142,26 +142,52 @@ export function QuestionForm({
                 }
               />
             </label>
+            <AnswerPicture
+              draft={draft}
+              setDraft={setDraft}
+              index={0}
+              label={t("studio.correct")}
+            />
             {draft.wrong.map((w, i) => (
-              <label key={i}>
-                <span>
-                  <Asset k="ui-cross" size="sm" decorative />{" "}
-                  {t("studio.wrong", { n: i + 1 })}
-                </span>
+              <div key={i} className="studio-answer">
+                <label>
+                  <span>
+                    <Asset k="ui-cross" size="sm" decorative />{" "}
+                    {t("studio.wrong", { n: i + 1 })}
+                  </span>
+                  <input
+                    value={w}
+                    maxLength={ANSWER_MAX}
+                    onChange={(e) =>
+                      setDraft({
+                        ...draft,
+                        wrong: draft.wrong.map((x, j) =>
+                          j === i ? e.target.value : x,
+                        ),
+                      })
+                    }
+                  />
+                </label>
+                <AnswerPicture
+                  draft={draft}
+                  setDraft={setDraft}
+                  index={i + 1}
+                  label={t("studio.wrong", { n: i + 1 })}
+                />
+              </div>
+            ))}
+            {draft.answerImages.some(Boolean) && (
+              <label className="studio-check">
                 <input
-                  value={w}
-                  maxLength={ANSWER_MAX}
+                  type="checkbox"
+                  checked={draft.pictureOnly}
                   onChange={(e) =>
-                    setDraft({
-                      ...draft,
-                      wrong: draft.wrong.map((x, j) =>
-                        j === i ? e.target.value : x,
-                      ),
-                    })
+                    setDraft({ ...draft, pictureOnly: e.target.checked })
                   }
                 />
+                {t("studio.pictureOnly")}
               </label>
-            ))}
+            )}
           </>
         )}
 
@@ -327,3 +353,77 @@ export function QuestionForm({
     </>
   );
 }
+
+/** Chọn hình cho một đáp án trắc nghiệm (ô chọn gọn, đọc được tên hình). */
+function AnswerPicture({
+  draft,
+  setDraft,
+  index,
+  label,
+}: {
+  draft: Draft;
+  setDraft(d: Draft): void;
+  index: number;
+  label: string;
+}) {
+  const { t } = useTranslation();
+  return (
+    <select
+      className="answer-picture"
+      aria-label={t("studio.answerPicture", {
+        answer: label.toLocaleLowerCase("vi"),
+      })}
+      value={draft.answerImages[index] ?? ""}
+      onChange={(e) =>
+        setDraft({
+          ...draft,
+          answerImages: draft.answerImages.map((x, j) =>
+            j === index ? e.target.value || null : x,
+          ),
+        })
+      }
+    >
+      <option value="">{t("studio.noPicture")}</option>
+      {ANSWER_PICTURES.map((key) => (
+        <option key={key} value={key}>
+          {assetDef(key).emoji} {assetDef(key).label}
+        </option>
+      ))}
+    </select>
+  );
+}
+
+/** Hình cho đáp án: các hình minh họa + con vật, đồ vật hay gặp khi học từ. */
+const ANSWER_PICTURES = [
+  ...PICTURES,
+  "cow",
+  "pig",
+  "horse",
+  "frog",
+  "bee",
+  "butterfly",
+  "duckling",
+  "tiger",
+  "bear",
+  "monkey",
+  "grapes",
+  "strawberry",
+  "pear",
+  "mango",
+  "lemon",
+  "egg",
+  "bread",
+  "milk",
+  "cake",
+  "teddy",
+  "chair",
+  "door",
+  "window",
+  "tv",
+  "umbrella",
+  "bag",
+  "pencil",
+  "boat",
+  "drum",
+  "bell",
+].filter((k, i, a) => a.indexOf(k) === i);

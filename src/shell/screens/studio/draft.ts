@@ -14,6 +14,9 @@ export type Draft = {
   steps: string[];
   pairs: { left: string; right: string }[];
   image: string | null;
+  /** Hình cho đáp án đúng + 3 đáp án sai (trắc nghiệm). */
+  answerImages: (string | null)[];
+  pictureOnly: boolean;
 };
 
 export const emptyDraft = (kind: CustomKind = "choice"): Draft => ({
@@ -26,6 +29,8 @@ export const emptyDraft = (kind: CustomKind = "choice"): Draft => ({
   steps: Array(MAX_STEPS).fill(""),
   pairs: Array.from({ length: MAX_PAIRS }, () => ({ left: "", right: "" })),
   image: null,
+  answerImages: [null, null, null, null],
+  pictureOnly: false,
 });
 
 export const KIND_HAS_PICTURE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: true, order: false, pairs: false };
@@ -35,8 +40,11 @@ export function draftToQuestion(d: Draft): Omit<CustomQuestion, "id"> {
   const prompt = d.prompt.trim();
   const image = KIND_HAS_PICTURE[d.kind] && d.image ? { image: d.image } : {};
   switch (d.kind) {
-    case "choice":
-      return { kind: "choice", prompt, answers: [d.correct.trim(), ...d.wrong.map((w) => w.trim()).filter(Boolean)], ...image };
+    case "choice": {
+      const rows = [d.correct, ...d.wrong].map((text, i) => ({ text: text.trim(), image: d.answerImages[i] ?? null })).filter((r, i) => i === 0 || r.text);
+      const pictures = rows.some((r) => r.image) ? { answerImages: rows.map((r) => r.image), ...(d.pictureOnly ? { pictureOnly: true } : {}) } : {};
+      return { kind: "choice", prompt, answers: rows.map((r) => r.text), ...image, ...pictures };
+    }
     case "truefalse":
       return { kind: "truefalse", prompt, answers: [d.truth], ...image };
     case "number":
@@ -62,6 +70,8 @@ export function questionToDraft(q: CustomQuestion): Draft {
     case "choice":
       d.correct = q.answers[0] ?? "";
       d.wrong = [...q.answers.slice(1), "", "", ""].slice(0, 3);
+      d.answerImages = [...(q.answerImages ?? []), null, null, null, null].slice(0, 4);
+      d.pictureOnly = q.pictureOnly === true;
       break;
     case "truefalse":
       d.truth = q.answers[0] === FALSE ? FALSE : TRUE;

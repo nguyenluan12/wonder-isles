@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { isRegionUnlocked } from "../core/progression";
-import { buildCustomSubject, CUSTOM_MIN, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, questionProblem, SAMPLE_SETS, type CustomQuestion } from "./custom";
+import { buildCustomSubject, CUSTOM_MIN, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, previewItem, questionProblem, SAMPLE_SETS, type CustomQuestion } from "./custom";
 import type { MultipleChoicePayload } from "./types";
 import { validateItem } from "./validate";
 
@@ -178,5 +178,38 @@ describe("question files v2", () => {
       expect(set.questions.length).toBeGreaterThanOrEqual(CUSTOM_MIN);
       expect(set.questions.every((x) => questionProblem(x) === null)).toBe(true);
     }
+  });
+});
+
+describe("picture answers", () => {
+  const cat: CustomQuestion = {
+    id: "p1",
+    kind: "choice",
+    prompt: "Hình nào là 'cat'?",
+    answers: ["con mèo", "con chó", "con cá"],
+    answerImages: ["cat", "dog", "fish"],
+    pictureOnly: true,
+  };
+
+  it("shows a picture on each answer; picture-only hides the words so the picture is the answer", () => {
+    const item = previewItem(cat)!;
+    expect(validateItem(item).ok).toBe(true);
+    const p = item.payload as MultipleChoicePayload;
+    const right = p.choices.find((c) => c.id === p.answerId)!;
+    expect(right).toEqual({ id: "a0", asset: "cat" });
+    expect(p.choices.every((c) => c.asset && !c.text)).toBe(true);
+
+    const withWords = previewItem({ ...cat, pictureOnly: false })!.payload as MultipleChoicePayload;
+    expect(withWords.choices.find((c) => c.id === "a0")).toEqual({ id: "a0", asset: "cat", text: "con mèo" });
+  });
+
+  it("keeps words for answers without a picture, even when picture-only is on", () => {
+    const p = previewItem({ ...cat, answerImages: ["cat", null, "fish"] })!.payload as MultipleChoicePayload;
+    expect(p.choices.find((c) => c.id === "a1")).toEqual({ id: "a1", text: "con chó" });
+  });
+
+  it("travels in question files", () => {
+    const back = parseQuestionsFile(exportQuestions([cat]));
+    expect(back.ok && back.value[0]).toMatchObject({ answerImages: ["cat", "dog", "fish"], pictureOnly: true });
   });
 });

@@ -570,6 +570,24 @@ describe("question studio", () => {
     fireEvent.click(await screen.findByRole("tab", { name: /Soạn bài/ }));
   };
 
+  it("lets answers be pictures — and picture-only for children who cannot read yet", async () => {
+    const store = await renderApp("#/parent", withChild());
+    await enterStudio();
+    fireEvent.change(await screen.findByLabelText("Câu hỏi"), { target: { value: "Hình nào là 'cat'?" } });
+    fireEvent.change(screen.getByLabelText(/Đáp án đúng/), { target: { value: "con mèo" } });
+    fireEvent.change(screen.getByLabelText("Hình cho đáp án đúng"), { target: { value: "cat" } });
+    fireEvent.change(screen.getByLabelText(/Đáp án sai 1/), { target: { value: "con chó" } });
+    fireEvent.change(screen.getByLabelText("Hình cho đáp án sai 1"), { target: { value: "dog" } });
+    fireEvent.click(screen.getByRole("checkbox", { name: /Chỉ hiện hình/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Thêm câu hỏi" }));
+    await screen.findByText("Hình nào là 'cat'?");
+    expect(store.getState().customQuestions[0]).toMatchObject({ answers: ["con mèo", "con chó"], answerImages: ["cat", "dog"], pictureOnly: true });
+
+    fireEvent.click(screen.getByRole("button", { name: /Sửa câu: Hình nào là 'cat'/ }));
+    expect(screen.getByLabelText("Hình cho đáp án sai 1")).toHaveValue("dog");
+    expect(screen.getByRole("checkbox", { name: /Chỉ hiện hình/ })).toBeChecked();
+  });
+
   it("makes a ready Math set in one go: pick the operation, level and how many, preview, then add", async () => {
     const store = await renderApp("#/parent", withChild());
     await enterStudio();

@@ -457,7 +457,9 @@
     "mathPreview": "Câu sẽ thêm",
     "mathAnother": "Đổi câu khác",
     "mathAdd": "Thêm {{count}} câu Toán",
-    "mathAdded": "Đã thêm {{count}} câu Toán vào bộ đề."
+    "mathAdded": "Đã thêm {{count}} câu Toán vào bộ đề.",
+    "answerPicture": "Hình cho {{answer}}",
+    "pictureOnly": "Chỉ hiện hình, ẩn chữ (cho bé chưa biết đọc, hoặc học từ tiếng Anh)"
   },
   "badges": {
     "title": "Bộ sưu tập huy hiệu",
