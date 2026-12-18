@@ -4,6 +4,7 @@ import { getSubjects } from "../../content/registry";
 import { TIERS, type Tier } from "../../content/types";
 import { isRegionConquered, totalStars } from "../../core/progression";
 import { useGame } from "../../state/GameProvider";
+import type { ProfileProgress } from "../../platform/storage/model";
 import type { ProfileReport } from "../../state/gameStore";
 import { TopBar } from "../components/TopBar";
 import { WeekChart } from "../components/WeekChart";
@@ -166,6 +167,7 @@ function Report({ profileId }: { profileId: string }) {
             })}
         </div>
       ))}
+      <CustomMissed name={profile.name} tallies={progress.questions} />
       <h3>{t("parent.errors")}</h3>
       {errors.length === 0 ? (
         <p>{t("parent.noErrors")}</p>
@@ -562,5 +564,32 @@ function ParentGuide({ role }: { role: AdultRole }) {
         {t("guide.hide")}
       </button>
     </aside>
+  );
+}
+
+/** Câu tự soạn bé còn sai (sai nhiều nhất trước) — để bố mẹ ôn đúng chỗ hoặc sửa câu cho rõ. */
+function CustomMissed({ name, tallies }: { name: string; tallies: ProfileProgress["questions"] }) {
+  const { t } = useTranslation();
+  const questions = useGame((s) => s.customQuestions);
+  if (!tallies) return null;
+  const missed = questions
+    .map((q) => ({ q, tally: tallies[q.id] }))
+    .filter((x) => x.tally && x.tally.wrong > 0)
+    .sort((a, b) => b.tally!.wrong - a.tally!.wrong)
+    .slice(0, 6);
+  if (missed.length === 0) return null;
+  const title = t("parent.customMissed", { name });
+  return (
+    <section aria-label={title} className="q-results">
+      <h3>{title}</h3>
+      <ol>
+        {missed.map(({ q, tally }) => (
+          <li key={q.id}>
+            <span className="q-prompt">{q.prompt}</span>
+            <span className="q-stat">{t("parent.customTally", { wrong: tally!.wrong, right: tally!.right })}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
   );
 }

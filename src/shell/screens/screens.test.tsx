@@ -1053,3 +1053,26 @@ describe("question results for a home-made set", () => {
     expect(items[1]).toHaveTextContent("0/1 bạn sai lần đầu");
   });
 });
+
+describe("home-made questions in a child's report", () => {
+  it("tells the parent which of their own questions the child still gets wrong", async () => {
+    const { SAMPLE_SETS } = await import("../../content/custom");
+    const repo = new MemoryRepo();
+    const store = createGameStore(repo, { persistent: true });
+    await store.getState().loadProfiles();
+    const an = await store.getState().createProfile({ name: "An", age: 6, species: "cu-meo" });
+    await store.getState().saveCustomQuestions(SAMPLE_SETS[0]!.questions);
+    await repo.saveProgress({ ...(await repo.getProgress(an.id)), questions: { "mau-the-gioi-4": { right: 1, wrong: 2 }, "mau-the-gioi-1": { right: 2, wrong: 0 } } });
+    window.location.hash = "#/parent";
+    render(
+      <GameProvider store={store}>
+        <App />
+      </GameProvider>,
+    );
+    await enterAdult("parent");
+    const box = await screen.findByRole("region", { name: "Câu tự soạn An còn sai" });
+    expect(within(box).getAllByRole("listitem")).toHaveLength(1);
+    expect(box).toHaveTextContent("Một tuần có mấy ngày?");
+    expect(box).toHaveTextContent("sai 2 lần, đúng 1 lần");
+  });
+});
