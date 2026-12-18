@@ -5,7 +5,8 @@ import { compareVietnameseNames } from "../../lib/names";
 import type { ProfileReport } from "../../state/gameStore";
 import { customSets, type CustomQuestion } from "../../content/custom";
 import { useGame } from "../../state/GameProvider";
-import { questionResults, regionResults, reviewQuestions } from "./classReport";
+import { questionResults, regionResults, regionResultsCsv, reviewQuestions } from "./classReport";
+import { downloadText } from "../download";
 
 /** Giáo viên chọn một vùng / bộ đề → bảng sao từng chặng và thành thạo của từng bạn. */
 export function RegionResultsTable({ reports, initial }: { reports: ProfileReport[]; initial?: string }) {
@@ -64,6 +65,11 @@ export function RegionResultsTable({ reports, initial }: { reports: ProfileRepor
             </tbody>
           </table>
         </div>
+      )}
+      {table && table.rows.length > 0 && (
+        <button type="button" className="btn" onClick={() => downloadText(`ket-qua-${regionId}-${new Date().toISOString().slice(0, 10)}.csv`, regionResultsCsv(table))}>
+          {t("class.resultsCsv")}
+        </button>
       )}
       {perQuestion && set && <QuestionList results={perQuestion} questions={set.questions} setName={set.name} />}
     </section>

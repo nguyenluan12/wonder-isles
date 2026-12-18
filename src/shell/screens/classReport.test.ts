@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { SUBJECTS } from "../../content/registry";
 import { emptyProgress, type Profile } from "../../platform/storage/model";
 import type { ProfileReport } from "../../state/gameStore";
-import { classCsv, classInsights, classRow, questionResults, regionResults, reviewQuestions, type ClassRow } from "./classReport";
+import { classCsv, classInsights, classRow, questionResults, regionResults, regionResultsCsv, reviewQuestions, type ClassRow } from "./classReport";
 
 function report(name: string, patch: Partial<ProfileReport> = {}): ProfileReport {
   const profile = { id: name, name, age: 6, tier: "choi" } as Profile;
@@ -124,5 +124,20 @@ describe("reviewQuestions", () => {
     expect(out.slice(0, 2).map((q) => q.prompt)).toEqual(["Câu 3", "Câu 5"]);
     expect(new Set(out.map((q) => q.id)).size).toBe(6);
     expect(out.every((q) => q.setId === "on1" && q.setName === "Ôn lại: Bộ A" && !set.some((s) => s.id === q.id))).toBe(true);
+  });
+});
+
+describe("regionResultsCsv", () => {
+  it("writes one row per student with stars per stage (empty when not done) and mastery, Excel-friendly", () => {
+    const csv = regionResultsCsv({
+      regionName: "Rừng",
+      nodes: [{ id: "a", title: "Khám phá" }, { id: "b", title: "Luyện tập 1" }],
+      rows: [
+        { id: "1", name: "Lê, An", stars: [3, null], mastery: 60 },
+        { id: "2", name: "Bình", stars: [null, null], mastery: null },
+      ],
+    });
+    expect(csv.startsWith("﻿")).toBe(true);
+    expect(csv.slice(1).split("\r\n")).toEqual(["Tên,Khám phá,Luyện tập 1,Thành thạo (%)", '"Lê, An",3,,60', "Bình,,,"]);
   });
 });

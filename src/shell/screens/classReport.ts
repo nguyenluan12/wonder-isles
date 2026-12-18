@@ -149,3 +149,12 @@ export function reviewQuestions(questions: readonly CustomQuestion[], results: r
     .filter((q): q is CustomQuestion => q !== undefined)
     .map((q, i) => ({ ...q, id: `${setId}-${i + 1}`, setId, setName }));
 }
+
+/** Bảng kết quả một vùng ra CSV (BOM + CRLF như `classCsv`): sao từng chặng (trống = chưa xong) và thành thạo. */
+export function regionResultsCsv(table: RegionResults): string {
+  const lines = [
+    ["Tên", ...table.nodes.map((n) => n.title), "Thành thạo (%)"],
+    ...table.rows.map((r) => [r.name, ...r.stars.map((s) => (s === null ? "" : s)), r.mastery ?? ""]),
+  ];
+  return "﻿" + lines.map((l) => l.map(cell).join(",")).join("\r\n");
+}

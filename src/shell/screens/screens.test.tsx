@@ -833,6 +833,16 @@ describe("assigning work", () => {
     const results = await screen.findByRole("table", { name: "Kết quả Bãi Hình Khối" });
     expect(within(results).getByText("An")).toBeInTheDocument();
     expect(within(results).queryByText("Bình")).toBeNull();
+    const created: Blob[] = [];
+    const origCreate = URL.createObjectURL;
+    URL.createObjectURL = (b: Blob) => {
+      created.push(b);
+      return "blob:x";
+    };
+    URL.revokeObjectURL = () => {};
+    fireEvent.click(screen.getByRole("button", { name: "Tải bảng này (Excel)" }));
+    URL.createObjectURL = origCreate;
+    expect(await created[0]!.text()).toContain("An,");
     expect((await store.getState().getReport(binh!))!.settings.assignedRegion ?? null).toBeNull();
   });
 });

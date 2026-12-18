@@ -8,6 +8,7 @@ import { classCsv, classInsights, classRow, type ClassInsights, type ClassRow } 
 import { ClassSheets } from "./ClassSheets";
 import { ClassCards } from "./ClassCards";
 import { RegionResultsTable } from "./RegionResultsTable";
+import { downloadText } from "../download";
 import { compareVietnameseNames } from "../../lib/names";
 
 /**
@@ -60,15 +61,7 @@ export function ClassOverview({ onOpen }: { onOpen(profileId: string): void }) {
   };
   const errorLabel = (tag: string) => t(`errorTags.${tag.replaceAll(".", "_")}`, { defaultValue: tag });
   const download = () => {
-    const blob = new Blob([classCsv(rows, errorLabel)], { type: "text/csv;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `bao-cao-lop-${new Date().toISOString().slice(0, 10)}.csv`;
-    document.body.append(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(url);
+    downloadText(`bao-cao-lop-${new Date().toISOString().slice(0, 10)}.csv`, classCsv(rows, errorLabel));
   };
   const idle = rows.filter((r) => r.weekMinutes === 0).length;
 
