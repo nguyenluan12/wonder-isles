@@ -28,4 +28,10 @@ describe("bankQuestions", () => {
   it("gives what there is when asking for more than the bank has", () => {
     expect(bankQuestions(SUBJECTS, "doi-am-thanh", "mam", 20, 1)).toHaveLength(6);
   });
+
+  it("keeps the reading passage of reading questions (Thư Viện Truyện)", () => {
+    const qs = bankQuestions(SUBJECTS, "thu-vien-truyen", "tan", 20, 1);
+    expect(qs.length).toBeGreaterThanOrEqual(6);
+    expect(qs.every((q) => q.passage && q.passage.length > 20)).toBe(true);
+  });
 });

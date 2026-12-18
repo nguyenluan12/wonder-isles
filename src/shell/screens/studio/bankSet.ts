@@ -37,6 +37,7 @@ export function bankQuestions(subjects: readonly SubjectModule[], regionId: stri
       ...(visual ? { image: visual } : {}),
       ...(images.some(Boolean) ? { answerImages: images } : {}),
       ...(pictureOnly ? { pictureOnly: true } : {}),
+      ...(p.passage ? { passage: p.passage } : {}),
     };
     })
     .filter((q) => questionProblem({ id: "check", ...q }) === null)
