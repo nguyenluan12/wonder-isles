@@ -318,7 +318,8 @@ Phản hồi chủ dự án: vai trò chưa rõ, tạo tài khoản khó, soạn
      - **Khóa lớp:** cô bỏ chọn "Lớp đang nhận bạn mới" → mã lộ cũng không ai vào thêm; phụ huynh được báo "lớp đang khóa".
      - Migration đã thử trên Postgres 14 cục bộ (cách làm: `initdb` vào scratchpad, cổng 54329, giả lập `auth.uid()` bằng `current_setting('test.uid')`, vai trò `anon`/`authenticated`). Chi tiết thiết kế: `docs/next/supabase-sync.md` mục "Lớp học trên mạng".
    - Gói chính 2026-12-18 tối: 1,50 MB / 412 KB gzip (tăng từ 367 KB do hình + nội dung). Nếu cần giảm: xem mục 1 dưới.
-1. **Giảm gói chính.** Ban đầu `dist/assets/index-*.js` nặng 1,4 MB (394 KB gzip), sau khi bỏ trùng SVG còn 367 KB. Các phần lớn:
+1. ĐÃ tách gói (2026-12-18, `vite.config.ts` → `rolldownOptions.output.codeSplitting.groups`): `index` 53 KB gzip + `vendor` 217 + `art` 147 + `content` 92, tải song song bằng modulepreload; cập nhật code không làm tải lại hình/thư viện. Supabase vẫn là chunk động. Nhóm `vendor` liệt kê đích danh thư viện — thêm thư viện lớn mới thì cân nhắc thêm vào. Ghi chú lịch sử bên dưới.
+   **Giảm gói chính (cũ).** Ban đầu `dist/assets/index-*.js` nặng 1,4 MB (394 KB gzip), sau khi bỏ trùng SVG còn 367 KB. Các phần lớn:
    - `art.generated.ts`: 373 KB thô / 121 KB gzip.
    - `english/items.json`: 226 KB thô / 18 KB gzip.
    - `physics/items.json`: 274 KB thô / 20 KB gzip.
