@@ -515,7 +515,14 @@
     "cardsIntro": "Cắt rời, dán lên bàn hoặc đeo cổ. Bé chưa đọc thạo vẫn tìm được hồ sơ nhờ hình thú đồng hành.",
     "cardOf": "Thẻ của {{name}}",
     "cardTip": "Trên máy, em chạm vào {{species}} có tên mình nhé!",
-    "cardsPrint": "In thẻ"
+    "cardsPrint": "In thẻ",
+    "insights": "Cả lớp tuần này",
+    "insPlayed": "{{played}}/{{total}} bạn đã vào học tuần này.",
+    "insWeak": "Nhiều bạn cần luyện: {{list}}.",
+    "insErrors": "Lỗi hay gặp: {{list}}.",
+    "insItem": "{{name}} ({{count}} bạn)",
+    "insTip": "Gợi ý: ôn chung trên lớp, rồi dùng “Tạo nhanh đề Toán” trong mục Soạn bài và giao cho cả lớp.",
+    "insAllGood": "Chưa thấy kỹ năng nào nhiều bạn cùng yếu — tuyệt!"
   },
   "homeTips": {
     "add_forgot-carry": "Dùng hạt đậu hoặc que tính: cứ đủ 10 thì buộc thành một bó bằng dây chun. Cùng con làm 18 + 7 — gom 2 hạt lẻ với 8 thành bó mới, thấy ngay vì sao phải \"nhớ 1\".",

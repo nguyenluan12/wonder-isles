@@ -1335,3 +1335,4 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .studio-math-preview strong { margin-left: 4px; color: #15803d; }
 .studio-math-kind label { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
 .studio-math-grid select { min-height: 40px; font: inherit; border-radius: 10px; }
+.class-insights { margin: 0 0 12px; }

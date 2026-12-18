@@ -4,7 +4,7 @@ import { getSubjects } from "../../content/registry";
 import { useGame } from "../../state/GameProvider";
 import type { ProfileReport } from "../../state/gameStore";
 import { regionsForTier } from "../hooks";
-import { classCsv, classRow, type ClassRow } from "./classReport";
+import { classCsv, classInsights, classRow, type ClassInsights, type ClassRow } from "./classReport";
 import { ClassSheets } from "./ClassSheets";
 import { ClassCards } from "./ClassCards";
 import { RegionResultsTable } from "./RegionResultsTable";
@@ -76,6 +76,7 @@ export function ClassOverview({ onOpen }: { onOpen(profileId: string): void }) {
     <section className="report class-overview">
       <p className="parent-note">{t("class.intro", { count: rows.length })}</p>
       {idle > 0 && <p className="class-idle">{t("class.idle", { count: idle })}</p>}
+      {rows.length > 1 && <ClassInsightsBox insights={classInsights(rows)} errorLabel={errorLabel} />}
       <div className="class-table-wrap">
         <table className="class-table" aria-label={t("class.title")}>
           <thead>
@@ -173,5 +174,31 @@ export function ClassOverview({ onOpen }: { onOpen(profileId: string): void }) {
       {sheets && <ClassSheets reports={ordered} onClose={() => setSheets(false)} />}
       {cards && <ClassCards reports={ordered} onClose={() => setCards(false)} />}
     </section>
+  );
+}
+
+function ClassInsightsBox({ insights, errorLabel }: { insights: ClassInsights; errorLabel(tag: string): string }) {
+  const { t } = useTranslation();
+  const list = (items: { label: string; count: number }[]) =>
+    items
+      .slice(0, 3)
+      .map((i) => t("class.insItem", { name: i.label, count: i.count }))
+      .join(", ");
+  const weak = insights.weakSkills.filter((w) => w.count > 1 || insights.total <= 3);
+  const errors = insights.errors.filter((e) => e.count > 1 || insights.total <= 3);
+  return (
+    <aside className="week-summary class-insights" aria-label={t("class.insights")}>
+      <h3>{t("class.insights")}</h3>
+      <ul>
+        <li>{t("class.insPlayed", { played: insights.played, total: insights.total })}</li>
+        {weak.length > 0 ? (
+          <li>{t("class.insWeak", { list: list(weak.map((w) => ({ label: w.name, count: w.count }))) })}</li>
+        ) : (
+          <li>{t("class.insAllGood")}</li>
+        )}
+        {errors.length > 0 && <li>{t("class.insErrors", { list: list(errors.map((e) => ({ label: errorLabel(e.tag), count: e.count }))) })}</li>}
+        {weak.length > 0 && <li>{t("class.insTip")}</li>}
+      </ul>
+    </aside>
   );
 }

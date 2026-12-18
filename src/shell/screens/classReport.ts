@@ -97,3 +97,25 @@ export function regionResults(reports: readonly ProfileReport[], regionId: strin
     });
   return { regionName: region.name, nodes: region.nodes.map((n) => ({ id: n.id, title: n.title })), rows };
 }
+
+export type ClassInsights = {
+  played: number;
+  total: number;
+  /** Kỹ năng yếu nhất (dưới 70%) của nhiều bạn nhất. */
+  weakSkills: { name: string; count: number }[];
+  /** Lỗi hay gặp nhất của nhiều bạn nhất. */
+  errors: { tag: string; count: number }[];
+};
+
+const tally = (keys: string[]) =>
+  [...keys.reduce((m, k) => m.set(k, (m.get(k) ?? 0) + 1), new Map<string, number>())].sort((a, b) => b[1] - a[1]);
+
+/** Nhìn cả lớp một lượt: bao nhiêu bạn đã chơi tuần này, kỹ năng và lỗi chung để giáo viên ôn cho cả lớp. */
+export function classInsights(rows: readonly ClassRow[]): ClassInsights {
+  return {
+    played: rows.filter((r) => r.weekMinutes > 0).length,
+    total: rows.length,
+    weakSkills: tally(rows.flatMap((r) => (r.weakest && r.weakest.mastery < 70 ? [r.weakest.name] : []))).map(([name, count]) => ({ name, count })),
+    errors: tally(rows.flatMap((r) => (r.topError ? [r.topError] : []))).map(([tag, count]) => ({ tag, count })),
+  };
+}

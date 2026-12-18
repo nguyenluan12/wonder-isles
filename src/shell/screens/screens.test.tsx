@@ -714,6 +714,7 @@ describe("class overview", () => {
     const table = await screen.findByRole("table", { name: "Tổng quan lớp" });
     expect(within(table).getByText("An")).toBeInTheDocument();
     expect(within(table).getByText("Bình")).toBeInTheDocument();
+    expect(screen.getByRole("complementary", { name: "Cả lớp tuần này" })).toHaveTextContent("0/2 bạn đã vào học tuần này.");
     const created: Blob[] = [];
     const origCreate = URL.createObjectURL;
     URL.createObjectURL = (b: Blob) => {

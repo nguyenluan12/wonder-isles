@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { SUBJECTS } from "../../content/registry";
 import { emptyProgress, type Profile } from "../../platform/storage/model";
 import type { ProfileReport } from "../../state/gameStore";
-import { classRow, classCsv, regionResults } from "./classReport";
+import { classCsv, classInsights, classRow, regionResults, type ClassRow } from "./classReport";
 
 function report(name: string, patch: Partial<ProfileReport> = {}): ProfileReport {
   const profile = { id: name, name, age: 6, tier: "choi" } as Profile;
@@ -67,5 +67,26 @@ describe("region results", () => {
     expect(table.rows[0]).toMatchObject({ name: "An", stars: [3, 2, null, null, null], mastery: 60 });
     expect(table.rows[1]).toMatchObject({ name: "Bình", stars: [null, null, null, null, null], mastery: null });
     expect(regionResults([an], "nope", SUBJECTS)).toBeNull();
+  });
+});
+
+describe("classInsights", () => {
+  const row = (over: Partial<ClassRow>): ClassRow => ({
+    id: "x", name: "x", age: 6, stars: 0, conquered: 0, regionsTotal: 3, weekMinutes: 0, weakest: null, topError: null, assigned: null, ...over,
+  });
+
+  it("counts who played this week and groups shared weak skills and slips, most common first", () => {
+    const rows = [
+      row({ weekMinutes: 12, weakest: { name: "Phép trừ", mastery: 40 }, topError: "sub.borrow" }),
+      row({ weekMinutes: 5, weakest: { name: "Phép trừ", mastery: 60 }, topError: "sub.borrow" }),
+      row({ weekMinutes: 0, weakest: { name: "Phép cộng", mastery: 55 }, topError: "add.carry" }),
+      row({ weekMinutes: 3, weakest: { name: "Phép nhân", mastery: 90 } }),
+    ];
+    expect(classInsights(rows)).toEqual({
+      played: 3,
+      total: 4,
+      weakSkills: [{ name: "Phép trừ", count: 2 }, { name: "Phép cộng", count: 1 }],
+      errors: [{ tag: "sub.borrow", count: 2 }, { tag: "add.carry", count: 1 }],
+    });
   });
 });

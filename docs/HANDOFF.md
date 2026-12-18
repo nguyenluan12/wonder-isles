@@ -278,6 +278,7 @@ Phản hồi chủ dự án: vai trò chưa rõ, tạo tài khoản khó, soạn
 - **Nối số** (`minigames/connect-dots`, `subjects/math/dots.ts`): 8 hình (lều, quà, nhà, núi, thuyền, cá, tim, sao). Mầm (cộng/trừ) đếm 1→N, số điểm theo độ khó (`DOTS_MAX`); Chồi (phép nhân) đếm thêm 2/5/10. Chỉ xuất hiện khi xin 1 câu (~15%, bộ sinh riêng `seed ^ 0x51ed2701` nên phép tính theo seed cũ không đổi), không vào phiếu in. Lỗi: `count.sequence` / `count.skip` (có mẹo ở nhà).
 - **Tạo nhanh đề Toán** (`studio/MathPanel.tsx`, `studio/mathSet.ts`): trong Soạn bài chọn phép tính (cộng/trừ/nhân/chia), 5 mức (lớp 1 → lớp 4–5, ánh xạ dải + độ khó của bộ sinh), số câu, kiểu trả lời (tự gõ số / chọn đáp án với 3 phương án sai gần đúng) → xem trước, "Đổi câu khác", thêm vào bộ đề đang mở.
 - **Thẻ tên cả lớp** (`ClassCards.tsx`, nút "In thẻ tên"): mỗi bạn một thẻ có thú đồng hành + tên để bé chưa đọc thạo tìm hồ sơ. Thêm học sinh/thêm con giờ chọn loài ít dùng nhất (`leastUsedSpecies` trong `core/companion.ts`).
+- **"Cả lớp tuần này"** (`classInsights` trong `classReport.ts`, ô trên bảng lớp): số bạn đã học tuần này, kỹ năng yếu chung (<70%) và lỗi chung, kèm gợi ý dùng "Tạo nhanh đề Toán" rồi giao cả lớp.
 - **Xếp tên kiểu lớp học Việt Nam** (`lib/names.ts`: theo chữ cuối rồi tới cả họ tên) cho bảng lớp, phiếu cả lớp, và màn chọn hồ sơ khi có hơn 6 hồ sơ (thẻ nhỏ hơn, `data-many`).
 
 ## Việc kế tiếp đề xuất (đo ngày 2026-12-18)
