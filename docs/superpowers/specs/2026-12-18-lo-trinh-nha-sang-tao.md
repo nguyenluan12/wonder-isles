@@ -10,10 +10,10 @@ Ngày 2026-12-18. Chủ dự án giao toàn quyền: tự lên kế hoạch và 
 | Giáo viên | Nhiều hồ sơ trên một máy, soạn câu hỏi "Đảo Của Em" | **Không xem được cả lớp**: cần bảng tổng quan lớp, xuất CSV (Excel), in |
 
 ## Các đợt
-- **A. Lớp học (giáo viên)** — tab "Lớp học" trong góc phụ huynh: bảng mọi hồ sơ (sao, vùng chinh phục, phút tuần, kỹ năng yếu nhất, lỗi hay gặp), xuất CSV có BOM (Excel đọc đúng tiếng Việt), nút In.
-- **B. Cùng con luyện (phụ huynh)** — mỗi lỗi hay gặp kèm 1 hoạt động 5 phút làm ở nhà, không cần thiết bị; báo cáo tuần in được (CSS print).
-- **C. Hộ Vệ vẽ tay** — rig SVG dùng chung bộ phận mắt/miệng của thú: biểu cảm khi trúng đòn (nhăn mặt), choáng (mắt xoắn), thua (cười vẫy tay).
-- **D. Kiểu chơi "Lật thẻ"** — trí nhớ + kiến thức (số ↔ chấm, từ ↔ hình, vật ↔ vật liệu), dùng lại payload cặp của drag-match.
+- **A. Lớp học (giáo viên)** ✅ — tab "Lớp học" trong góc phụ huynh: bảng mọi hồ sơ (sao, vùng chinh phục, phút tuần, kỹ năng yếu nhất, lỗi hay gặp), xuất CSV có BOM (Excel đọc đúng tiếng Việt), nút In.
+- **B. Cùng con luyện (phụ huynh)** ✅ — mỗi lỗi hay gặp kèm 1 hoạt động 5 phút làm ở nhà, không cần thiết bị; báo cáo tuần in được (CSS print).
+- **C. Hộ Vệ vẽ tay** ✅ — rig SVG dùng chung bộ phận mắt/miệng của thú: biểu cảm khi trúng đòn (nhăn mặt), choáng (mắt xoắn), thua (cười vẫy tay).
+- **D. Kiểu chơi "Lật thẻ"** ✅ — trí nhớ + kiến thức (số ↔ chấm, từ ↔ hình, vật ↔ vật liệu), dùng lại payload cặp của drag-match.
 - **E. Đánh bóng** — bóng mây trên bản đồ, màn kết quả có máy quay phóng vào thú.
 
 Mỗi đợt: test trước → `npm run verify` → commit → cập nhật HANDOFF.

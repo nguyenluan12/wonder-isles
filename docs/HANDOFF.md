@@ -116,11 +116,11 @@ Toán: Rừng Cộng Trừ, Bãi Hình Khối (Mầm/Chồi), Núi Nhân Chia (C
   - Thêm nội dung: 12–20 món mỗi phòng.
   - Sân chơi và ao cá riêng.
   - Giai đoạn 4 bạn bè: làm theo `docs/next/ban-be.md`, cần tài khoản Supabase thử.
-0. **Tiếp đợt hoạt hình/Duolingo:** vẽ Hộ Vệ thành nhân vật SVG riêng (hiện là Fluent Emoji; đã có lời thoại). Màn đảo đã có thú nói theo tình hình: sương mù → vùng đang dở → cả đảo sáng (`island.say*`).
+0. **Tiếp đợt hoạt hình/Duolingo:** ~~vẽ Hộ Vệ SVG~~ ĐÃ làm (xem mục Lộ trình "nhà sáng tạo"). Màn đảo đã có thú nói theo tình hình: sương mù → vùng đang dở → cả đảo sáng (`island.say*`).
 1. **Chạy test tích hợp Supabase** khi chủ dự án đã tạo tài khoản phụ huynh thử (hướng dẫn ở `docs/next/supabase-sync.md`). Nếu đăng ký báo lỗi email/redirect thì nhắc chủ dự án chỉnh Site URL.
 2. **Nội dung:** ĐÃ đưa Vườn Thú, Nhà Của Em, Thung Lũng Nam Châm, Xưởng Ánh Sáng lên ~30 câu mỗi dải (2026-12-18, id `en2/en3/ph2/ph3.<dải>.1NN`; thêm 18 con vật, 11 đồ vật, la bàn/kính lúp/kính râm… vào theme).
    - Đã bù: `en.numbers` mam lên 15 câu (số 1–10), `phys.materials` tan lên 10, `phys.density` tan lên 14. `en.vocab` tan lên 22 (đã sửa lỗi "a grapes"/"a orange"). Cách làm nhanh: viết script Python tạm ở scratchpad nối thêm vào `items.json` (đừng định dạng lại câu cũ), id mới không trùng, rồi chạy `npm run validate:content`.
-3. **Mốc C:** đóng gói Capacitor (`docs/next/capacitor.md`); giáo viên/lớp học (phác thảo ở cuối `docs/next/supabase-sync.md`).
+3. **Mốc C:** đóng gói Capacitor (`docs/next/capacitor.md`). Lớp học trên một máy ĐÃ có (tab "Lớp học"); lớp học qua mạng: phác thảo ở cuối `docs/next/supabase-sync.md`.
 
 ## Hoạt hình "như phim" (2026-12-18)
 Kịch bản và danh sách việc: `docs/superpowers/specs/2026-12-18-hoat-hinh-dien-anh.md`. Đã làm:
@@ -163,6 +163,27 @@ Kịch bản và danh sách việc: `docs/superpowers/specs/2026-12-18-hoat-hinh
 - `en.numbers` dải choi: thêm `en.choi.101-106` (nghe số, phân biệt số "teen" như 13/3, 17/7, 18/8).
 - Kỹ năng còn mỏng (theo kỹ năng × dải): `phys.materials` tan (10), `en.numbers` mam (15), `phys.density` tan (14), `en.sentences` tan (18). Đếm bằng cách gom `items.json` theo `(skillId, tier)`.
 
+## Lộ trình "nhà sáng tạo" (2026-12-18) — spec `docs/superpowers/specs/2026-12-18-lo-trinh-nha-sang-tao.md`
+- **A. Tab "Lớp học"** (giáo viên), ĐÃ xong:
+  - Có trong góc phụ huynh khi máy có ít nhất 1 hồ sơ. Logic thuần ở `shell/screens/classReport.ts` (`classRow`, `classCsv`); giao diện ở `ClassOverview.tsx`.
+  - Bảng gồm: sao, vùng chinh phục/tổng (theo dải tuổi), phút tuần này, kỹ năng yếu nhất (chỉ tính kỹ năng đã chơi), lỗi hay gặp nhất.
+  - Chạm tên bé thì mở báo cáo riêng. Có nút tải CSV (có BOM cho Excel) và nút In (`@media print` ẩn thanh trên/tab/nút).
+- **B. "Cùng con thử ở nhà"**, ĐÃ xong:
+  - Mỗi errorTag có 1 hoạt động 5 phút: khóa `homeTips.<tag với . → _>` trong `vi.json`. Thêm errorTag mới thì nhớ thêm tip, nếu không mục đó chỉ hiện tên lỗi.
+  - Báo cáo từng bé có nút "In báo cáo".
+- **C. Hộ Vệ vẽ tay**, ĐÃ xong:
+  - Code ở `components/character/guardians.tsx` (`GUARDIANS` theo id vùng, `GuardianArt`), bọc qua `components/GuardianFace.tsx` (không có bản vẽ thì quay về Asset emoji).
+  - 5 biểu cảm: idle, proud (đỡ đòn), hurt (mắt >< khi trúng), dizzy (mắt xoắn), happy (thua thì cười vẫy tay).
+  - Trong trận (`play/Guardian.tsx`): sau mỗi lần trúng là hurt → dizzy (0,7 s) → idle (1,7 s). Khi thua: dizzy → happy.
+  - Còn dùng ở RegionStory, đường vùng và GuardianVisit (happy). Vùng mới thì thêm mục vào `GUARDIANS`; test `guardians.test.tsx` kiểm mọi khóa `guardian-*` trong theme đều có bản vẽ.
+  - Xem đủ ở `#/dev/gallery`.
+- **D. Kiểu chơi thứ 8 "Lật thẻ" (`memory-flip`)**, ĐÃ xong:
+  - Payload giống drag-match (`pairs`, 2–6). Lúc đầu xem trước mọi thẻ trong `previewMs(n) = 1400 + 500n` ms rồi úp lại; cặp sai úp lại sau `FLIP_BACK_MS`.
+  - Chỉ tính sai (`match.wrong`) khi bạn của thẻ vừa lật đã từng lộ ra; lượt dò đầu không bị phạt.
+  - Gợi ý bậc 2 cho xem lại toàn bộ, bậc 3 phát sáng một cặp.
+  - Nội dung: `en.choi.107-108`, `en.tan.111`, `en2.choi.131-132`, `en2.tan.160`, `en3.choi.131-132`, `en3.tan.160`, `en4.choi.22`, `ph.choi.109`.
+- **E. Đánh bóng**: xem spec lộ trình.
+
 ## Việc kế tiếp đề xuất (đo ngày 2026-12-18)
 1. **Giảm gói chính.** Ban đầu `dist/assets/index-*.js` nặng 1,4 MB (394 KB gzip), sau khi bỏ trùng SVG còn 367 KB. Các phần lớn:
    - `art.generated.ts`: 373 KB thô / 121 KB gzip.
@@ -172,7 +193,7 @@ Kịch bản và danh sách việc: `docs/superpowers/specs/2026-12-18-hoat-hinh
    ĐÃ làm: `build-art.ts` ghi mỗi SVG một lần (bảng `SVG` + `KEY`), phần art gzip 121 → 96 KB. zod cần ở runtime (plugin kiểm payload) nên giữ.
    Nhận định: tách riêng hình đồ nhà ít lợi vì bản đồ (màn đầu) cần hình nhà và xe; ngân hàng câu chỉ khoảng 38 KB gzip. Nếu vẫn muốn: tách art thành chunk riêng (nạp bằng `await import` trước khi render trong `main.tsx`, hoặc tách theo nhóm khóa `hi-*` cho màn nhà); nạp ngân hàng câu theo môn khi vào đảo (`registry` cần API bất đồng bộ).
 2. ~~Ao cá~~ ĐÃ làm.
-3. **Ảnh SVG riêng** cho Hộ Vệ và đồ nội thất. Mẫu vẽ tay nằm trong `custom-art.ts` (tủ quần áo, xích đu, bập bênh).
+3. **Ảnh SVG riêng** cho đồ nội thất (Hộ Vệ ĐÃ vẽ). Mẫu vẽ tay nằm trong `custom-art.ts` (tủ quần áo, xích đu, bập bênh).
 4. **Giai đoạn 4 bạn bè:** theo `docs/next/ban-be.md`, cần tài khoản Supabase thử.
 
 ## Ghi chú kỹ thuật dễ vấp
