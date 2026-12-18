@@ -1083,3 +1083,7 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .memory-front .card-text { font-size: clamp(1.1rem, 5vw, 1.7rem); }
 .memory-front .card-assets { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; max-width: 92%; }
 .memory-front .card-assets .asset-sm { font-size: clamp(1.1rem, 5.4vw, 1.6rem); }
+/* Bạn có biết? */
+.fact-card { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; width: min(92vw, 460px); padding: 10px 14px; border-radius: 16px; background: #eff6ff; border: 2px solid #93c5fd; box-shadow: 0 4px 0 #bfdbfe; text-align: left; }
+.fact-head { grid-column: 1 / -1; display: inline-flex; align-items: center; gap: 6px; font-weight: 900; color: #1d4ed8; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.04em; }
+.fact-text { font-weight: 700; color: #1e293b; line-height: 1.35; }

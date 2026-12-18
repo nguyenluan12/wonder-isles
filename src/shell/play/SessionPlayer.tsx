@@ -33,6 +33,7 @@ import { Asset } from "../components/Asset";
 import { FeedbackSheet } from "./FeedbackSheet";
 import { ProgressBar } from "./ProgressBar";
 import { PromptBubble } from "./PromptBubble";
+import { factFor } from "../../content/facts";
 
 /** Từ mốc này, câu đúng được ăn mừng kiểu "chuỗi đúng liên tiếp". */
 const COMBO_FROM = 3;
@@ -158,6 +159,7 @@ export function SessionPlayer({ subject, region, kind, nodeId, onExit }: Props) 
         accuracy={summary.firstTryTotal > 0 ? summary.ratio : undefined}
         seconds={(finishedAt.current - startedAt) / 1000}
         evolved={stageAfter > before.current.stage}
+        fact={factFor(region.id, Object.values(progress.nodes).filter((n) => n.completed).length + Math.floor(finishedAt.current / 86_400_000))}
         onContinue={onExit}
       />
     );

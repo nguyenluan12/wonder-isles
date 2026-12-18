@@ -12,6 +12,7 @@ import { ShellFlight } from "../components/ShellFlight";
 import { homeItem } from "../../core/home";
 import { ripeFruits } from "../../core/tree";
 import { EvolutionCinematic } from "../components/EvolutionCinematic";
+import { SpeakButton } from "../components/SpeakButton";
 
 const STAR_STEP = 0.25; // giây giữa hai sao bật ra
 const MAX_FLYERS = 8;
@@ -26,6 +27,8 @@ type Props = {
   accuracy?: number;
   /** Thời gian chơi (giây), nếu có. */
   seconds?: number;
+  /** "Bạn có biết?" — điều thú vị về vùng vừa học. */
+  fact?: string | null;
   onContinue(): void;
 };
 
@@ -50,7 +53,7 @@ function StatCard({ tone, label, value, icon, index, children }: { tone: string;
   );
 }
 
-export function ResultScreen({ title, stars, lines, shells = 0, evolved = false, accuracy, seconds, onContinue }: Props) {
+export function ResultScreen({ title, stars, lines, shells = 0, evolved = false, accuracy, seconds, fact, onContinue }: Props) {
   const { t } = useTranslation();
   useEffect(() => {
     // Mỗi sao bật ra kèm một tiếng "ting" (khớp nhịp hoạt ảnh), rồi mới đến khúc mừng.
@@ -126,6 +129,22 @@ export function ResultScreen({ title, stars, lines, shells = 0, evolved = false,
           <li key={l}>{l}</li>
         ))}
       </ul>
+      {fact && (
+        <motion.aside
+          role="note"
+          aria-label={t("result.factTitle")}
+          className="fact-card"
+          initial={{ opacity: 0, y: 16, rotate: -2 }}
+          animate={{ opacity: 1, y: 0, rotate: 0 }}
+          transition={{ type: "spring", stiffness: 220, damping: 16, delay: 1.2 }}
+        >
+          <span className="fact-head">
+            <Asset k="ui-sparkles" size="sm" decorative /> {t("result.factTitle")}
+          </span>
+          <span className="fact-text">{fact}</span>
+          <SpeakButton text={fact} />
+        </motion.aside>
+      )}
       <HomeNews />
       {evolved ? (
         <motion.div

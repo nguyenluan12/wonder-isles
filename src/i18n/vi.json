@@ -107,7 +107,8 @@
     "firstTry": "Đúng ngay lần đầu: {{correct}}/{{total}}",
     "accuracy": "Chính xác",
     "time": "Thời gian",
-    "fruit": "Cây Tri Thức có {{count}} quả chín! Về nhà hái nhé."
+    "fruit": "Cây Tri Thức có {{count}} quả chín! Về nhà hái nhé.",
+    "factTitle": "Bạn có biết?"
   },
   "shop": {
     "title": "Tiệm phụ kiện",

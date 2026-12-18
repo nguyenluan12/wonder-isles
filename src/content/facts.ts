@@ -1,0 +1,78 @@
+/**
+ * "Bạn có biết?" — điều thú vị gắn với từng vùng, thú kể ở màn kết quả.
+ * Xoay vòng tất định theo tiến độ (không ngẫu nhiên). Vùng mới: thêm ít nhất 5 câu (facts.test.ts kiểm).
+ */
+export const FUN_FACTS: Record<string, readonly string[]> = {
+  "rung-cong-tru": [
+    "Số 0 rất đặc biệt: cộng một số với 0 thì số đó vẫn giữ nguyên!",
+    "Cộng theo thứ tự nào cũng được: 3 + 5 cũng bằng 5 + 3.",
+    "Hai bàn tay em có 10 ngón, vì thế chúng ta hay đếm theo từng chục.",
+    "Ngày xưa người ta đếm bằng hòn sỏi. Chữ “calculus” (tính toán) trong tiếng La-tinh nghĩa là hòn sỏi nhỏ!",
+    "Phép trừ là phép ngược của phép cộng: 7 − 3 = 4 vì 4 + 3 = 7.",
+  ],
+  "bai-hinh-khoi": [
+    "Tổ ong gồm những ô hình lục giác (6 cạnh): vừa chắc chắn vừa tốn ít sáp.",
+    "Bánh xe hình tròn nên lăn êm. Bánh xe hình vuông thì sẽ lăn xóc lắm!",
+    "Hình tam giác rất vững, nên cầu và mái nhà thường có nhiều hình tam giác.",
+    "Bông tuyết thường có 6 cánh giống nhau.",
+    "Quả bóng có dạng hình cầu: nhìn từ phía nào cũng thấy hình tròn.",
+  ],
+  "nui-nhan-chia": [
+    "Phép nhân là cộng một số nhiều lần: 3 × 4 nghĩa là 4 + 4 + 4.",
+    "Nhện có 8 chân, nên 3 con nhện có 3 × 8 = 24 cái chân!",
+    "Một tuần có 7 ngày, nên 2 tuần có 2 × 7 = 14 ngày.",
+    "Số nào nhân với 1 cũng giữ nguyên, còn nhân với 0 thì bằng 0.",
+    "Chia đều giúp ai cũng có phần bằng nhau, như khi chia bánh cho cả nhà.",
+  ],
+  "cho-cang": [
+    "Trong tiếng Anh, “orange” vừa là quả cam vừa là màu cam.",
+    "Các số từ 13 đến 19 trong tiếng Anh đều kết thúc bằng “-teen”: thirteen, fourteen…",
+    "Dâu tây (strawberry) là loại quả có hạt nằm ngay bên ngoài vỏ.",
+    "Trên thế giới có hơn một tỉ người nói hoặc học tiếng Anh.",
+    "Muốn cảm ơn bằng tiếng Anh, em nói “Thank you!”.",
+  ],
+  "vuon-thu": [
+    "Bạch tuộc (octopus) có tới 3 quả tim!",
+    "Cá voi xanh (blue whale) là con vật lớn nhất từng sống trên Trái Đất.",
+    "Chim cánh cụt (penguin) không bay được nhưng bơi rất giỏi.",
+    "Hươu cao cổ (giraffe) có cái lưỡi rất dài, màu tím sẫm.",
+    "Voi (elephant) dùng vòi để uống nước, ngửi, và cả để chào nhau.",
+  ],
+  "nha-cua-em": [
+    "“Bedroom” ghép từ “bed” (giường) và “room” (phòng): phòng ngủ!",
+    "“Toothbrush” ghép từ “tooth” (răng) và “brush” (bàn chải).",
+    "“Bathroom” là phòng tắm, vì “bath” nghĩa là tắm.",
+    "“Sunflower” ghép từ “sun” (mặt trời) và “flower” (hoa): hoa hướng dương!",
+    "Trong tiếng Anh, “house” là tòa nhà, còn “home” là tổ ấm của gia đình.",
+  ],
+  "ho-chim-noi": [
+    "Biển Chết mặn đến mức người ta nằm nổi trên mặt nước mà không cần bơi.",
+    "Tảng băng trôi nổi trên biển, nhưng phần lớn của nó lại nằm chìm dưới nước!",
+    "Tàu thủy bằng sắt rất nặng nhưng vẫn nổi, nhờ thân tàu rỗng chứa nhiều không khí.",
+    "Quả cam còn vỏ thì nổi, bóc vỏ rồi lại chìm, vì vỏ cam có rất nhiều bọt khí nhỏ.",
+    "Nhiều loài cá có một cái bong bóng khí trong bụng để nổi lên hay lặn xuống.",
+  ],
+  "thung-lung-nam-cham": [
+    "Trái Đất giống một cục nam châm khổng lồ, nhờ vậy kim la bàn luôn chỉ hướng Bắc.",
+    "Nam châm hút sắt, nhưng không hút nhôm, đồng hay vàng.",
+    "Hai cực giống nhau của nam châm thì đẩy nhau, hai cực khác nhau thì hút nhau.",
+    "Bẻ đôi một thanh nam châm, em sẽ có hai nam châm nhỏ, mỗi cái vẫn có đủ hai cực!",
+    "Các nhà khoa học cho rằng chim bồ câu cảm nhận được từ trường Trái Đất để tìm đường về nhà.",
+  ],
+  "xuong-anh-sang": [
+    "Ánh sáng đi nhanh nhất vũ trụ: chỉ mất khoảng 8 phút để đi từ Mặt Trời tới Trái Đất.",
+    "Mặt Trăng không tự phát sáng, nó sáng nhờ ánh sáng Mặt Trời chiếu vào.",
+    "Cầu vồng có 7 màu: đỏ, cam, vàng, lục, lam, chàm, tím.",
+    "Bóng của em dài nhất vào sáng sớm và chiều muộn, ngắn nhất vào buổi trưa.",
+    "Đom đóm tự phát sáng được nhờ một chất đặc biệt trong bụng.",
+  ],
+};
+
+/** Câu thứ `n` (xoay vòng) của vùng; không có thì null. */
+export function factFor(regionId: string, n: number): string | null {
+  const list = FUN_FACTS[regionId];
+  if (!list || list.length === 0) return null;
+  const fact = list[((Math.floor(n) % list.length) + list.length) % list.length]!;
+  // Không ngắt dòng giữa phép tính ("3 + 5", "2 × 7 = 14").
+  return fact.replace(/(\d) ([+−×=]) (?=\d)/g, "$1\u00a0$2\u00a0");
+}

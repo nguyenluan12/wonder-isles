@@ -19,6 +19,7 @@ import { PlayBackdrop } from "../components/PlayBackdrop";
 import { PluginBoundary } from "./PluginBoundary";
 import { ResultScreen } from "./ResultScreen";
 import { Asset } from "../components/Asset";
+import { factFor } from "../../content/facts";
 
 type Props = { subject: SubjectModule; region: Region; nodeId: string; onExit(): void };
 
@@ -84,6 +85,7 @@ export function LessonPlayer({ subject, region, nodeId, onExit }: Props) {
         lines={badgeLines(badgesBefore.current, earnedBadges(badgeInputOf(profile, progress)), t)}
         shells={earned.current}
         seconds={(finishedAt.current - startedAt) / 1000}
+        fact={factFor(region.id, Object.values(progress.nodes).filter((n) => n.completed).length)}
         onContinue={onExit}
       />
     );

@@ -79,3 +79,17 @@ describe("ResultScreen home news", () => {
     expect(screen.getByText("Còn 45 vỏ nữa là mua được Ghế sofa!")).toBeInTheDocument();
   });
 });
+
+describe("ResultScreen fun fact", () => {
+  it("lets the companion share a “did you know?” fact about the region", async () => {
+    const store = createGameStore(new MemoryRepo(), { persistent: true });
+    await store.getState().createProfile({ name: "Na", age: 6, species: "cu-meo" });
+    render(
+      <GameProvider store={store}>
+        <ResultScreen title="Xong!" stars={2} lines={[]} fact="Bạch tuộc có tới 3 quả tim!" onContinue={() => {}} />
+      </GameProvider>,
+    );
+    const card = screen.getByRole("note", { name: "Bạn có biết?" });
+    expect(card).toHaveTextContent("Bạch tuộc có tới 3 quả tim!");
+  });
+});
