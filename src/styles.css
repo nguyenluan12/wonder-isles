@@ -1366,3 +1366,9 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 @media (prefers-reduced-motion: reduce) { .slab-card[data-playing] .asset { animation: none; } }
 .slab-row { gap: 8px; flex-wrap: nowrap; }
 .slab-card { width: min(28vw, 130px); min-height: 160px; }
+.guardian-art .g-wing-l, .guardian-art .g-wing-r { transform-box: fill-box; animation: g-flap 1.1s ease-in-out infinite alternate; }
+.guardian-art .g-wing-l { transform-origin: 100% 40%; }
+.guardian-art .g-wing-r { transform-origin: 0% 40%; animation-name: g-flap-r; }
+@keyframes g-flap { to { transform: rotate(14deg) scaleX(0.9); } }
+@keyframes g-flap-r { to { transform: rotate(-14deg) scaleX(0.9); } }
+@media (prefers-reduced-motion: reduce) { .guardian-art .g-wing-l, .guardian-art .g-wing-r { animation: none; } }

@@ -20,7 +20,12 @@ type Def = {
   whiskers?: boolean;
   /** Đầu trắng (đại bàng). */
   hood?: boolean;
+  /** Cánh dơi (màng cánh có gân) sau lưng. */
+  wings?: boolean;
 };
+
+/** Cánh dơi bên trái: từ vai xòe ra, mép dưới lượn sóng ba múi. */
+const BAT_WING = "M30 60 C20 46 8 38 1 40 C4 50 3 58 0 66 C6 64 11 68 12 74 C16 70 21 72 22 78 C25 74 28 74 31 76 Z";
 
 const pal = (body: string, light: string, shade: string, line: string, belly: string, accent: string, accentLine: string, iris: string): Palette => ({
   body, light, shade, line, belly, bellyLine: shade, accent, accentLine, extra: accent, extraLight: light, cheek: "#fb7185", iris,
@@ -37,7 +42,7 @@ export const GUARDIANS: Record<string, Def> = {
   "vuon-thu": { p: pal("#facc15", "#fef08a", "#ca8a04", "#713f12", "#fef9c3", "#b45309", "#78350f", "#78350f"), ears: "point", snout: "muzzle", horn: "ossicones", spots: true },
   "bai-hinh-khoi": { p: pal("#f472b6", "#fbcfe8", "#db2777", "#6b0f3a", "#fce7f3", "#c084fc", "#7e22ce", "#7e22ce"), snout: "none", tentacles: true },
   "xuong-anh-sang": { p: pal("#4f46e5", "#a5b4fc", "#3730a3", "#1e1b4b", "#e0e7ff", "#fbbf24", "#b45309", "#fbbf24"), ears: "tuft", snout: "beak" },
-  "doi-am-thanh": { p: pal("#6d28d9", "#c4b5fd", "#4c1d95", "#1e0b3a", "#ede9fe", "#f472b6", "#9d174d", "#facc15"), ears: "point", snout: "muzzle" },
+  "doi-am-thanh": { p: pal("#6d28d9", "#c4b5fd", "#4c1d95", "#1e0b3a", "#ede9fe", "#f472b6", "#9d174d", "#facc15"), ears: "point", snout: "muzzle", wings: true },
   "nha-cua-em": { p: pal("#fb923c", "#fed7aa", "#c2410c", "#431407", "#fff7ed", "#f9a8d4", "#be185d", "#16a34a"), ears: "point", snout: "muzzle", whiskers: true },
 };
 
@@ -96,6 +101,18 @@ export function GuardianArt({ regionId, mood = "idle" }: { regionId: string; moo
       <Defs id={id} p={p} />
       <ellipse cx={60} cy={115} rx={36} ry={5} fill="#0f172a22" />
       <g className="g-body">
+        {def.wings && (
+          <g fill={p.shade} stroke={p.line} strokeWidth={S} strokeLinejoin="round">
+            <g className="g-wing-l">
+              <path d={BAT_WING} />
+              <path d="M28 60 L4 44 M27 64 L5 64 M28 68 L15 72" fill="none" strokeWidth={1.4} opacity={0.6} />
+            </g>
+            <g className="g-wing-r">
+              <path d={mirror(BAT_WING)} />
+              <path d={mirror("M28 60 L4 44 M27 64 L5 64 M28 68 L15 72")} fill="none" strokeWidth={1.4} opacity={0.6} />
+            </g>
+          </g>
+        )}
         {/* tai / mào / sừng phía sau thân */}
         {def.ears === "round" && (
           <g fill={u("body")} stroke={p.line} strokeWidth={S}>
