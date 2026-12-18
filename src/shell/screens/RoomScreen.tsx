@@ -53,6 +53,8 @@ type Pet = {
   ms: number;
   /** Đang ngồi/nằm trên một món (vẽ trước món đó). */
   on: boolean;
+  /** Điểm đặt của món đang dùng (món đó "sống" lên: tivi chớp sáng, đèn tỏa sáng…). */
+  using: string | null;
 };
 
 const ACTION_MOOD: Record<CompanionAction, Mood> = {
@@ -266,6 +268,7 @@ function Room({ room }: { room: RoomDef }) {
           room={room}
           layout={layout}
           tall={tall}
+          activeSpot={editing ? undefined : (pet.using ?? undefined)}
           wall={paintTrial && paintDef(paintTrial)?.kind === "wall" ? paintTrial : roomLayout?.wall}
           floor={paintTrial && paintDef(paintTrial)?.kind === "floor" ? paintTrial : roomLayout?.floor}
           onItem={
@@ -347,6 +350,7 @@ function Room({ room }: { room: RoomDef }) {
             style={{ left: `${pet.x}%`, top: `${viewY(pet.y, tall)}%`, zIndex: Math.round(pet.y) + (pet.on ? 6 : 1), ["--walk-ms" as string]: `${pet.ms}ms` }}
             data-flip={pet.flip || undefined}
             data-walking={pet.walking || undefined}
+            data-lying={(pet.on && pet.mood === "sleep") || undefined}
           >
             <AnimatePresence>
               {pet.say && (
@@ -590,7 +594,7 @@ function usePet(room: RoomDef, layout: Record<string, string>, wander: boolean, 
   const { t } = useTranslation();
   const floorY = isOutdoor(room.id) ? 74 : 86;
   const start: Point = { x: enter === "left" ? 4 : enter === "right" ? 96 : 50, y: floorY };
-  const [pet, setPet] = useState<Pet>({ ...start, mood: "wave", say: null, flip: enter === "right", walking: false, ms: 0, on: false });
+  const [pet, setPet] = useState<Pet>({ ...start, mood: "wave", say: null, flip: enter === "right", walking: false, ms: 0, on: false, using: null });
   const pos = useRef<Point>(start);
   const busyUntil = useRef(0);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
@@ -611,7 +615,7 @@ function usePet(room: RoomDef, layout: Record<string, string>, wander: boolean, 
     const from = pos.current;
     const ms = walkMs(from, to);
     pos.current = to;
-    setPet((p) => ({ ...p, x: to.x, y: to.y, ms, walking: true, on: opts.on ?? false, mood: "idle", say: null, flip: to.x === from.x ? p.flip : to.x < from.x }));
+    setPet((p) => ({ ...p, x: to.x, y: to.y, ms, walking: true, on: opts.on ?? false, using: null, mood: "idle", say: null, flip: to.x === from.x ? p.flip : to.x < from.x }));
     later(ms, () => {
       setPet((p) => ({ ...p, walking: false }));
       opts.then?.();
@@ -631,7 +635,7 @@ function usePet(room: RoomDef, layout: Record<string, string>, wander: boolean, 
     return walkTo(at, {
       on: at.on,
       then: () => {
-        setPet((p) => ({ ...p, mood, say, flip: at.on ? false : spot.x < at.x }));
+        setPet((p) => ({ ...p, mood, say, using: spot.id, flip: at.on ? false : spot.x < at.x }));
         later(2700, () => setPet((p) => ({ ...p, say: null })));
         // Món mới: ngạc nhiên trước rồi dùng thử luôn (spec 3.8).
         if (arrive && action) later(1100, () => setPet((p) => ({ ...p, mood: ACTION_MOOD[action] })));

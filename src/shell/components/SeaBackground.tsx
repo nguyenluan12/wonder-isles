@@ -24,6 +24,9 @@ export function SeaBackground() {
       <span className="sea-boat">
         <Asset k="boat" size="lg" decorative />
       </span>
+      {/* hải âu: hai nét cung vỗ cánh, bay ngang trời */}
+      <span className="sea-gull" style={{ top: "14%", animationDuration: "26s" }} />
+      <span className="sea-gull sea-gull-2" style={{ top: "22%", animationDuration: "34s", animationDelay: "-12s" }} />
       <span className="sea-dolphin">
         <Asset k="ui-dolphin" size="lg" decorative />
       </span>

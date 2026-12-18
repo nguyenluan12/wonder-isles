@@ -19,11 +19,13 @@ type Props = {
   onItem?: (spot: Spot, itemId: string) => void;
   /** Khung cao (điện thoại dọc): phòng trong nhà dời ranh giới tường/sàn lên để có nhiều sàn hơn. */
   tall?: boolean;
+  /** Điểm đặt của món thú đang dùng: món đó tỏa sáng theo hành động (xem tivi → chớp xanh…). */
+  activeSpot?: string;
   children?: ReactNode;
 };
 
 /** Một khung cảnh phòng/vườn; vị trí món theo % nên co giãn theo khung (container query). */
-export function RoomScene({ room, layout, wall, floor, mini = false, renderSpot, onItem, tall = false, children }: Props) {
+export function RoomScene({ room, layout, wall, floor, mini = false, renderSpot, onItem, tall = false, activeSpot, children }: Props) {
   const remap = tall && !isOutdoor(room.id);
   // Món vừa được chạm: nhún như thạch (nén – giãn) — chạy lại mỗi lần chạm nhờ `key`.
   const [jelly, setJelly] = useState<{ spot: string; k: number } | null>(null);
@@ -52,6 +54,8 @@ export function RoomScene({ room, layout, wall, floor, mini = false, renderSpot,
                 <button
                   type="button"
                   className={`room-item ${it.big ? "item-big" : ""}`}
+                  data-active={activeSpot === spot.id || undefined}
+                  data-act={activeSpot === spot.id ? it.action : undefined}
                   aria-label={it.name}
                   onClick={() => {
                     setJelly({ spot: spot.id, k: (jelly?.k ?? 0) + 1 });
