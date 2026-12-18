@@ -148,3 +148,28 @@ describe("OnlineClasses: sharing a question set", () => {
     expect(await screen.findByText(/Soạn một bộ đề \(ít nhất 6 câu\)/)).toBeInTheDocument();
   });
 });
+
+describe("OnlineClasses: inviting parents", () => {
+  it("copies a ready-to-send invitation with the code and steps, or shows it when copying is blocked", async () => {
+    const server = new MemoryClassServer();
+    const cls = await server.api("teacher").createClass("Lớp 1A");
+    const writeText = vi.fn(async () => {});
+    Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
+    render(
+      <GameProvider store={teacherStore(server)}>
+        <OnlineClasses />
+      </GameProvider>,
+    );
+    fireEvent.click(await screen.findByRole("button", { name: "Sao chép lời mời gửi phụ huynh" }));
+    expect(await screen.findByText(/Đã chép!/)).toBeInTheDocument();
+    const sent = (writeText.mock.calls[0] as unknown as [string])[0];
+    expect(sent).toContain(`Nhập mã lớp ${cls.code}`);
+    expect(sent).toContain("phụ huynh Lớp 1A");
+    expect(sent).toContain("Không cần tạo tài khoản");
+    expect(sent).toContain(`Mở ${location.origin}${location.pathname} trên máy của bé`);
+
+    writeText.mockRejectedValueOnce(new Error("blocked"));
+    fireEvent.click(screen.getByRole("button", { name: "Sao chép lời mời gửi phụ huynh" }));
+    expect(await screen.findByLabelText(/Lời mời — chép/)).toHaveValue(sent);
+  });
+});

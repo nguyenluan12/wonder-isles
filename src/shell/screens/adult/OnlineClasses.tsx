@@ -174,6 +174,7 @@ function OneClass({
         <strong>{t("online.code", { code: cls.code })}</strong>
       </p>
       <p className="parent-note">{t("online.codeHelp")}</p>
+      <InviteText cls={cls} />
       <p>{t("online.members", { count: sorted.length })}</p>
       {members && sorted.length === 0 && <p className="parent-note">{t("online.empty")}</p>}
       {reports.length > 0 && <ClassResults reports={reports} lastAssigned={cls.assignment?.regionId ?? ""} />}
@@ -299,5 +300,36 @@ function ShareSets({ shared, onShare }: { shared: CustomQuestion[]; onShare(sets
         </span>
       )}
     </fieldset>
+  );
+}
+
+/** Lời mời gửi phụ huynh (Zalo, tin nhắn): chép một chạm; trình duyệt không cho chép thì hiện chữ để tự chép. */
+function InviteText({ cls }: { cls: ClassInfo }) {
+  const { t } = useTranslation();
+  const [state, setState] = useState<"idle" | "copied" | "manual">("idle");
+  const text = t("online.invite", { name: cls.name, code: cls.code, url: `${location.origin}${location.pathname}` });
+  return (
+    <div className="online-invite">
+      <button
+        type="button"
+        className="btn btn-small"
+        onClick={async () => {
+          try {
+            await navigator.clipboard.writeText(text);
+            setState("copied");
+          } catch {
+            setState("manual");
+          }
+        }}
+      >
+        {t("online.inviteCopy")}
+      </button>
+      {state === "copied" && (
+        <span className="assign-saved" role="status">
+          {t("online.inviteCopied")}
+        </span>
+      )}
+      {state === "manual" && <textarea readOnly rows={5} value={text} aria-label={t("online.inviteManual")} onFocus={(e) => e.target.select()} />}
+    </div>
   );
 }

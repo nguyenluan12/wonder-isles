@@ -806,6 +806,10 @@
     "setsSave": "Lưu bộ đề cho lớp",
     "setsSaved": "Đã lưu! Bộ đề hiện ở “Đảo Của Em” trên máy các bé ở lần mở game tiếp theo.",
     "noSets": "Muốn lớp chơi đề của thầy cô? Soạn một bộ đề (ít nhất 6 câu) ở mục Soạn đề, rồi quay lại đây để chia sẻ.",
-    "sharedGroup": "Bộ đề của lớp"
+    "sharedGroup": "Bộ đề của lớp",
+    "inviteCopy": "Sao chép lời mời gửi phụ huynh",
+    "inviteCopied": "Đã chép! Dán vào Zalo hoặc tin nhắn gửi phụ huynh.",
+    "inviteManual": "Lời mời — chép và gửi cho phụ huynh",
+    "invite": "Kính gửi phụ huynh {{name}}: mời bé vào lớp học trên Quần Đảo Tri Thức để thầy cô theo dõi việc học và giao bài.\n1. Mở {{url}} trên máy của bé.\n2. Chọn Góc phụ huynh → chọn bé → Bài tập.\n3. Nhập mã lớp {{code}} → bấm Vào lớp.\nKhông cần tạo tài khoản. Thầy cô chỉ thấy kết quả học tập (sao, kỹ năng, lỗi hay gặp, thời gian học)."
   }
 }
