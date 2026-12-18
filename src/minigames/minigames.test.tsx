@@ -5,6 +5,7 @@ import { REVEAL_MS } from "./float-sink-lab";
 import { FLIP_BACK_MS, previewMs } from "./memory-flip";
 import { PULL_MS } from "./magnet-lab";
 import { SHINE_MS } from "./light-lab";
+import { DOTS_REVEAL_MS } from "./connect-dots";
 import { getPlugin } from "./registry";
 import type { HintLevel } from "./types";
 
@@ -23,7 +24,7 @@ afterEach(() => vi.useRealTimers());
 
 describe("registry", () => {
   it("has a plugin for every minigame type whose schema accepts its payloads", () => {
-    for (const type of ["multiple-choice", "number-input", "drag-match", "order-sequence", "listen-choose", "float-sink-lab", "sort-bins", "memory-flip", "magnet-lab", "light-lab"] as const) {
+    for (const type of ["multiple-choice", "number-input", "drag-match", "order-sequence", "listen-choose", "float-sink-lab", "sort-bins", "memory-flip", "magnet-lab", "light-lab", "connect-dots"] as const) {
       expect(getPlugin(type).type).toBe(type);
     }
   });
@@ -363,6 +364,43 @@ describe("light-lab", () => {
   it("highlights the right button at hint level 3", () => {
     renderPlugin(makeItem("light-lab", book), 3);
     expect(screen.getByRole("button", { name: /Chắn ánh sáng/ })).toHaveAttribute("data-hint", "true");
+  });
+});
+
+describe("connect-dots", () => {
+  const tent = { points: [{ x: 50, y: 15 }, { x: 88, y: 82 }, { x: 12, y: 82 }], picture: "obj-tent", name: "cái lều" };
+
+  it("connects the numbers in order, then reveals the picture and reports success", () => {
+    vi.useFakeTimers();
+    const { onAnswer, container } = renderPlugin(makeItem("connect-dots", tent));
+    for (const n of ["1", "2", "3"]) fireEvent.click(screen.getByRole("button", { name: n }));
+    expect(screen.getByRole("button", { name: "1" })).toBeDisabled();
+    expect(container.querySelector(".dots")).toHaveAttribute("data-done", "true");
+    expect(onAnswer).not.toHaveBeenCalled();
+    act(() => vi.advanceTimersByTime(DOTS_REVEAL_MS));
+    expect(onAnswer).toHaveBeenCalledWith({ correct: true });
+    expect(screen.getByRole("status")).toHaveTextContent("Cái lều!");
+  });
+
+  it("reports a counting slip when a number is skipped, and keeps the path so far", () => {
+    const { onAnswer } = renderPlugin(makeItem("connect-dots", tent));
+    fireEvent.click(screen.getByRole("button", { name: "1" }));
+    fireEvent.click(screen.getByRole("button", { name: "3" }));
+    expect(onAnswer).toHaveBeenCalledWith({ correct: false, errorTag: "count.sequence" });
+    expect(screen.getByRole("button", { name: "1" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "2" })).toBeEnabled();
+  });
+
+  it("labels skip-counting dots by the step and tags slips as skip-counting", () => {
+    const { onAnswer } = renderPlugin(makeItem("connect-dots", { ...tent, start: 5, step: 5 }));
+    expect(screen.getAllByRole("button").map((b) => b.getAttribute("aria-label"))).toEqual(["5", "10", "15"]);
+    fireEvent.click(screen.getByRole("button", { name: "10" }));
+    expect(onAnswer).toHaveBeenCalledWith({ correct: false, errorTag: "count.skip" });
+  });
+
+  it("makes the next number glow at hint level 3", () => {
+    renderPlugin(makeItem("connect-dots", tent), 3);
+    expect(screen.getByRole("button", { name: "1" })).toHaveAttribute("data-hint", "true");
   });
 });
 

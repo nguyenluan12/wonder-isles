@@ -10,7 +10,7 @@ import type {
 } from "../../content/types";
 import { mulberry32 } from "../../lib/random";
 import { hasBorrow, hasCarry } from "./arithmetic";
-import { generateMath, generateProblem, MATH_SKILL_OPS, PROBLEM_SPECS, problemToItem } from "./generator";
+import { DOTS_MAX, dotsItem, generateMath, generateProblem, MATH_SKILL_OPS, PROBLEM_SPECS, problemToItem, skipDotsItem } from "./generator";
 
 const tierArb = fc.constantFrom<Tier>("mam", "choi", "tan");
 const diffArb = fc.constantFrom<Difficulty>(1, 2, 3, 4, 5);
@@ -58,7 +58,8 @@ describe("generateMath", () => {
   });
 
   it("uses picture multiple-choice for Mầm and number input otherwise", () => {
-    const [mam] = generateMath({ skillId: "math.add", tier: "mam", difficulty: 1, count: 1, seed: 1 });
+    // count 2: chỉ phép tính thường (không lật thẻ, không nối số).
+    const [mam] = generateMath({ skillId: "math.add", tier: "mam", difficulty: 1, count: 2, seed: 1 });
     expect(mam.minigame).toBe("multiple-choice");
     const mc = mam.payload as MultipleChoicePayload;
     expect(mc.visuals?.length).toBeGreaterThan(0);
@@ -157,5 +158,49 @@ describe("generateMath", () => {
 
   it("throws for unknown skills", () => {
     expect(() => generateMath({ skillId: "math.pow", tier: "tan", difficulty: 1, count: 1, seed: 1 })).toThrow();
+  });
+});
+
+describe("connect-the-dots", () => {
+  const labels = (item: { payload: unknown }) => {
+    const p = item.payload as { points: unknown[]; start?: number; step?: number };
+    return p.points.map((_, i) => (p.start ?? 1) + i * (p.step ?? 1));
+  };
+
+  it("gives Mầm counting pictures that grow with difficulty", () => {
+    for (const d of [1, 2, 3] as const) {
+      for (let seed = 0; seed < 30; seed++) {
+        const item = dotsItem("math.add", d, mulberry32(seed));
+        const r = validateItem(item);
+        expect(r.ok, r.ok ? "" : r.error).toBe(true);
+        const ls = labels(item);
+        expect(ls[0]).toBe(1);
+        expect(ls.length).toBeLessThanOrEqual(DOTS_MAX[d]);
+      }
+    }
+  });
+
+  it("gives Chồi skip-counting by 2, 5 or 10 for multiplication", () => {
+    const steps = new Set<number>();
+    for (const d of [1, 2, 3, 4, 5] as const) {
+      const item = skipDotsItem("math.mul", d, mulberry32(d));
+      const r = validateItem(item);
+      expect(r.ok, r.ok ? "" : r.error).toBe(true);
+      const ls = labels(item);
+      steps.add(ls[1]! - ls[0]!);
+      expect(ls[0]).toBe(ls[1]! - ls[0]!);
+    }
+    expect([...steps].every((s) => [2, 5, 10].includes(s))).toBe(true);
+  });
+
+  it("shows up now and then in single-question requests only (never on printed worksheets)", () => {
+    const kinds = (req: Omit<Parameters<typeof generateMath>[0], "seed">, n = 300) =>
+      Array.from({ length: n }, (_, seed) => generateMath({ ...req, seed })[0]!.minigame);
+    const mam = kinds({ skillId: "math.add", tier: "mam", difficulty: 2, count: 1 });
+    expect(mam.filter((k) => k === "connect-dots").length).toBeGreaterThan(15);
+    const mul = kinds({ skillId: "math.mul", tier: "choi", difficulty: 2, count: 1 });
+    expect(mul.filter((k) => k === "connect-dots").length).toBeGreaterThan(15);
+    expect(kinds({ skillId: "math.add", tier: "mam", difficulty: 2, count: 2 })).not.toContain("connect-dots");
+    expect(kinds({ skillId: "math.add", tier: "tan", difficulty: 2, count: 1 })).not.toContain("connect-dots");
   });
 });

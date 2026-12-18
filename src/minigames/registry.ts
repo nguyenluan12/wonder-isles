@@ -5,6 +5,7 @@ import { listenChoosePlugin } from "./listen-choose";
 import { memoryFlipPlugin } from "./memory-flip";
 import { magnetLabPlugin } from "./magnet-lab";
 import { lightLabPlugin } from "./light-lab";
+import { connectDotsPlugin } from "./connect-dots";
 import { multipleChoicePlugin } from "./multiple-choice";
 import { numberInputPlugin } from "./number-input";
 import { orderSequencePlugin } from "./order-sequence";
@@ -23,6 +24,7 @@ const PLUGINS = {
   "memory-flip": memoryFlipPlugin,
   "magnet-lab": magnetLabPlugin,
   "light-lab": lightLabPlugin,
+  "connect-dots": connectDotsPlugin,
 } satisfies { [K in MiniGameType]: MiniGamePlugin<never> | MiniGamePlugin<any> };
 
 export function getPlugin(type: MiniGameType): MiniGamePlugin<unknown> {

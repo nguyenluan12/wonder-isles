@@ -1300,3 +1300,17 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .profile-grid[data-many] .profile-name { font-size: 0.95rem; }
 .region-results { display: grid; gap: 8px; margin: 12px 0; }
 .region-results td { white-space: nowrap; color: #ca8a04; }
+/* Nối số */
+.dots { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; }
+.dots-board { position: relative; width: min(86vw, 380px); aspect-ratio: 1; background: #fff; border-radius: 24px; box-shadow: 0 5px 0 #0001, inset 0 0 0 3px #e2e8f0; }
+.dots-area { position: absolute; inset: 8%; }
+.dots-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.dots-line { fill: none; stroke: #2563eb; stroke-width: 5px; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.dots-shape { fill: #fde68a; stroke: #2563eb; stroke-width: 5px; vector-effect: non-scaling-stroke; stroke-linejoin: round; animation: dots-fill 0.6s ease-out; }
+@keyframes dots-fill { from { fill: #fde68a00; } }
+.dots-picture { position: absolute; left: 50%; top: 52%; translate: -50% -50%; z-index: 1; filter: drop-shadow(0 4px 0 #0002); }
+.dots-area .dot { position: absolute; z-index: 2; width: 44px; height: 44px; min-height: 0; margin: 0; padding: 0; translate: -50% -50%; border-radius: 50%; border: 3px solid #1e3a8a; background: #fff; color: #1e3a8a; font: inherit; font-weight: 900; font-size: 1.05rem; display: grid; place-items: center; box-shadow: 0 3px 0 #1e3a8a55; }
+.dots-area .dot-on { background: #2563eb; color: #fff; }
+.dot-next { animation: dot-pulse 0.9s ease-in-out infinite; }
+@keyframes dot-pulse { 50% { scale: 1.18; } }
+@media (prefers-reduced-motion: reduce) { .dot-next, .dots-shape { animation: none; } }

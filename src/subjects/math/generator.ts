@@ -10,6 +10,8 @@ import type {
 import { mulberry32, randInt, shuffle, type Rng } from "../../lib/random";
 import { addWithoutCarry, hasBorrow, hasCarry, subtractSmallerFromLarger } from "./arithmetic";
 import { generateMulDiv } from "./muldiv";
+import { DOTS_SHARE, dotsItem, skipDotsItem } from "./dots";
+export { DOTS_MAX, dotsItem, skipDotsItem } from "./dots";
 import { generateShapes } from "./shapes";
 
 export type MathOp = "+" | "-";
@@ -217,6 +219,14 @@ export function countingMemoryItem(skillId: string, difficulty: Difficulty, rng:
 }
 
 export function generateMath(req: GenerateRequest): Item[] {
+  // "Nối số" chỉ khi xin một câu (phiếu in xin nhiều câu); bộ sinh riêng để phép tính theo seed cũ giữ nguyên.
+  if (req.count === 1) {
+    const dots = mulberry32(req.seed ^ 0x51ed2701);
+    if (req.tier === "choi" && req.skillId === "math.mul" && dots() < DOTS_SHARE) return [skipDotsItem(req.skillId, req.difficulty, dots)];
+    if (req.tier === "mam" && (req.skillId === "math.add" || req.skillId === "math.sub") && dots() < DOTS_SHARE) {
+      return [dotsItem(req.skillId, req.difficulty, dots)];
+    }
+  }
   if (req.skillId === "math.mul" || req.skillId === "math.div") return generateMulDiv(req);
   if (req.skillId === "math.shapes") return generateShapes(req);
   const op = MATH_SKILL_OPS[req.skillId];

@@ -20,6 +20,7 @@ export const MiniGameTypeSchema = z.enum([
   "memory-flip",
   "magnet-lab",
   "light-lab",
+  "connect-dots",
 ]);
 
 /** Một nhóm hình lặp lại, vd. 3 quả táo. */

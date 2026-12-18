@@ -274,6 +274,8 @@ Phản hồi chủ dự án: vai trò chưa rõ, tạo tài khoản khó, soạn
 - **Sao lưu bằng file** (`state/backup.ts`, `adult/BackupPanel.tsx`, mục Tài khoản): tải toàn bộ dữ liệu thành file `qdtt-backup` v1; khôi phục bằng cách gộp (`mergeProfile`/`mergeProgress`). Hồ sơ đã có thì giữ cài đặt trên máy; thời gian chơi lấy số lớn hơn mỗi ngày; bộ đề thêm câu chưa có.
 - **"Tuần này của bé"** (`screens/weekSummary.ts`, i18n `summary.*`): vài câu nhận xét ở đầu mục Tổng quan (thời gian, sao/vùng, kỹ năng vững nhất, kỹ năng cần luyện, bài được giao hoặc gợi ý giao bài).
 - **In phiếu cho cả lớp** (`screens/ClassSheets.tsx`): mỗi bạn một phiếu Toán theo kỹ năng yếu nhất (`worksheetSkills` trong `worksheet.ts`); trang cuối là đáp án cả lớp. Đã sửa lỗi tờ in dài bị cắt còn 1 trang (`body:has(.print-sheet) .screen { overflow: visible; position: static }`).
+- **Kết quả theo vùng / bộ đề** (`classReport.ts` `regionResults`, `RegionResultsTable.tsx`): trong mục Lớp học, chọn một vùng → bảng sao từng chặng + thành thạo của từng bạn; tự chuyển sang vùng vừa giao cho cả lớp.
+- **Nối số** (`minigames/connect-dots`, `subjects/math/dots.ts`): 8 hình (lều, quà, nhà, núi, thuyền, cá, tim, sao). Mầm (cộng/trừ) đếm 1→N, số điểm theo độ khó (`DOTS_MAX`); Chồi (phép nhân) đếm thêm 2/5/10. Chỉ xuất hiện khi xin 1 câu (~15%, bộ sinh riêng `seed ^ 0x51ed2701` nên phép tính theo seed cũ không đổi), không vào phiếu in. Lỗi: `count.sequence` / `count.skip` (có mẹo ở nhà).
 - **Xếp tên kiểu lớp học Việt Nam** (`lib/names.ts`: theo chữ cuối rồi tới cả họ tên) cho bảng lớp, phiếu cả lớp, và màn chọn hồ sơ khi có hơn 6 hồ sơ (thẻ nhỏ hơn, `data-many`).
 
 ## Việc kế tiếp đề xuất (đo ngày 2026-12-18)

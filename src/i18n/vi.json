@@ -192,7 +192,9 @@
     "physics_all-metals-magnetic": "Nghĩ rằng mọi kim loại đều bị nam châm hút",
     "sort_wrong": "Xếp nhầm nhóm",
     "shapes_counted-all": "Đếm tất cả các hình thay vì một loại hình",
-    "physics_moon-glows": "Nghĩ rằng mặt trăng tự phát sáng"
+    "physics_moon-glows": "Nghĩ rằng mặt trăng tự phát sáng",
+    "count_sequence": "Nhầm thứ tự khi đếm số",
+    "count_skip": "Đếm thêm 2, 5, 10 còn nhầm"
   },
   "minigame": {
     "listenAgain": "Nghe lại",
@@ -212,7 +214,8 @@
     "lightThrough": "Cho ánh sáng đi qua",
     "lightBlocked": "Chắn ánh sáng",
     "resultThrough": "Ánh sáng đi qua {{name}}!",
-    "resultBlocked": "{{name}} chắn ánh sáng, tạo ra cái bóng."
+    "resultBlocked": "{{name}} chắn ánh sáng, tạo ra cái bóng.",
+    "dotsReveal": "{{name}}!"
   },
   "placement": {
     "title": "Kiểm tra hành trang!",
@@ -508,7 +511,9 @@
     "physics_all-metals-magnetic": "Lấy nam châm tủ lạnh đi thử: chìa khóa, thìa inox, lon nhôm, đồng xu… Không phải kim loại nào cũng bị hút!",
     "sort_wrong": "Cùng con xếp đồ chơi vào hai hộp theo một quy tắc (nổi/chìm, kim loại/không phải), rồi đổi quy tắc và xếp lại.",
     "shapes_counted-all": "Đi quanh nhà chỉ tìm một loại hình, ví dụ hình tròn (đồng hồ, đĩa, nắp nồi). Lần sau đổi sang hình vuông.",
-    "physics_moon-glows": "Trong phòng tối, dùng đèn pin chiếu vào quả bóng: bóng sáng lên nhờ đèn — Mặt Trăng cũng sáng nhờ Mặt Trời chiếu vào."
+    "physics_moon-glows": "Trong phòng tối, dùng đèn pin chiếu vào quả bóng: bóng sáng lên nhờ đèn — Mặt Trăng cũng sáng nhờ Mặt Trời chiếu vào.",
+    "count_sequence": "Đếm bậc cầu thang cùng con: mỗi bậc một số, đi lên đếm xuôi 1, 2, 3…, đi xuống đếm ngược.",
+    "count_skip": "Đếm đôi tất theo cặp (2, 4, 6…), đếm ngón tay theo bàn tay (5, 10, 15…), xếp que thành bó 10 rồi đếm bó."
   },
   "assign": {
     "title": "Giao bài",

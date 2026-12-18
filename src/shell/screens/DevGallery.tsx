@@ -1,3 +1,4 @@
+import { DOTS_SHAPES } from "../../subjects/math/dots";
 import { LighthouseCinematic } from "../components/LighthouseCinematic";
 import { countingMemoryItem } from "../../subjects/math/generator";
 import { mulberry32 } from "../../lib/random";
@@ -31,6 +32,12 @@ export function DevGallery() {
         <h2>Nam châm</h2>
         <MagnetDemo />
         <LightDemo />
+      </section>
+      <section className="dev-dots">
+        <h2>Nối số</h2>
+        {DOTS_SHAPES.map((sh) => (
+          <DotsDemo key={sh.picture} shape={sh} />
+        ))}
       </section>
       <section className="dev-memory">
         <h2>Lật thẻ</h2>
@@ -96,4 +103,10 @@ function LightDemo() {
   const { Component } = getPlugin("light-lab");
   const item = { id: "dev.light", skillId: "phys.light", tier: "choi", difficulty: 2, minigame: "light-lab", prompt: "?", hints: ["", "", ""], payload: { object: { asset: "teddy", name: "Gấu bông" }, transparent: false } };
   return <Component item={item as never} tier="choi" hintLevel={0} onAnswer={() => undefined} />;
+}
+
+function DotsDemo({ shape }: { shape: (typeof DOTS_SHAPES)[number] }) {
+  const { Component } = getPlugin("connect-dots");
+  const item = { id: `dev.dots.${shape.picture}`, skillId: "math.add", tier: "mam", difficulty: 1, minigame: "connect-dots", prompt: "?", hints: ["", "", ""], payload: { points: shape.points, picture: shape.picture, name: shape.name } };
+  return <Component item={item as never} tier="mam" hintLevel={0} onAnswer={() => undefined} />;
 }

@@ -92,6 +92,16 @@ export const LightLabPayloadSchema = z.object({
   misconceptionTag: z.string().min(1).optional(),
 });
 
+/** Nối số: các điểm (tọa độ 0–100) theo thứ tự; nhãn = start + i·step (đếm thêm 2, 5, 10…). */
+export const ConnectDotsPayloadSchema = z.object({
+  points: z.array(z.object({ x: z.number().min(0).max(100), y: z.number().min(0).max(100) })).min(3).max(20),
+  start: z.number().int().min(0).max(100).optional(),
+  step: z.number().int().min(1).max(10).optional(),
+  /** Hình hiện ra khi nối xong, và tên của nó. */
+  picture: z.string().min(1).optional(),
+  name: z.string().min(1).optional(),
+});
+
 export const SortBinsPayloadSchema = z
   .object({
     bins: z
@@ -116,4 +126,5 @@ export const PAYLOAD_SCHEMAS: Record<MiniGameType, z.ZodType> = {
   "memory-flip": MemoryFlipPayloadSchema,
   "magnet-lab": MagnetLabPayloadSchema,
   "light-lab": LightLabPayloadSchema,
+  "connect-dots": ConnectDotsPayloadSchema,
 };
