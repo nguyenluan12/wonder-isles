@@ -32,6 +32,8 @@ Trước khi commit: `npm run verify` (typecheck → unit → E2E, dừng ở l�
 
 Router: HashRouter (`src/App.tsx`, các màn lazy-load). Luồng: `/` hồ sơ → `/new` (tên → tuổi → trứng → nở → kiểm tra hành trang) → `/map` → `/island/:id` (nếu đảo có >1 vùng cho dải tuổi) → `/region/:id` → `/play/:regionId/:nodeId` | `/patrol/:regionId`; `/shop`, `/home` → `/home/:roomId`, `/parent`.
 
+Thú đồng hành: 7 loài (thêm loài: xem HANDOFF mục "Linh vật"). Khu nhà kiểu Avatar: chạm sàn để đi, cửa sang phòng bên (`shell/components/home/walk.ts`).
+
 Mini-game hiện có (7): multiple-choice, number-input, drag-match (chạm-để-ghép), order-sequence, listen-choose, float-sink-lab, sort-bins.
 
 ## Bí mật / cấu hình

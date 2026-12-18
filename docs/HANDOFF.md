@@ -122,6 +122,23 @@ Toán: Rừng Cộng Trừ, Bãi Hình Khối (Mầm/Chồi), Núi Nhân Chia (C
    - Đã bù: `en.numbers` mam lên 15 câu (số 1–10), `phys.materials` tan lên 10, `phys.density` tan lên 14. `en.vocab` tan lên 22 (đã sửa lỗi "a grapes"/"a orange"). Cách làm nhanh: viết script Python tạm ở scratchpad nối thêm vào `items.json` (đừng định dạng lại câu cũ), id mới không trùng, rồi chạy `npm run validate:content`.
 3. **Mốc C:** đóng gói Capacitor (`docs/next/capacitor.md`); giáo viên/lớp học (phác thảo ở cuối `docs/next/supabase-sync.md`).
 
+## Linh vật, đòn đánh Hộ Vệ, nhà kiểu Avatar (2026-12-18)
+- **7 loài thú** (`core/companion.ts`): rong-lua, cu-meo, rua-bien, cùng 4 loài mới tho-ngoc, gau-truc, cao-nho, chim-canh-cut.
+  - Hình vẽ của 4 loài mới nằm ở `shell/components/character/species2.tsx`.
+  - Thêm loài: kiểu và `COMPANION_SPECIES`, `PALETTES`, `ANCHORS`, `SPECIES_ART` (species.tsx), `SPECIES_NAMES` (Companion.tsx), `SPECIES` (snapshot.ts), `EGG_COLORS` (CreateProfileScreen), chiêu trong `play/attacks.tsx` (`SHOT`, `GLOW`), và khóa i18n `play.attack.<loài>`.
+  - Xem mọi loài tại `#/dev/gallery`.
+- **Đòn đánh Hộ Vệ** (`play/attacks.tsx`, `Guardian` nhận `attacker`):
+  - Đạn bay vòng cung từ `.prompt-row .companion-body` tới thân Hộ Vệ trong `ATTACK_MS` = 520 ms. Lúc đó Hộ Vệ mới giật lùi, hiện −1 và mất tim (state `landed`).
+  - Khi Hộ Vệ dựng khiên, đạn bật ra. Bật giảm chuyển động thì không vẽ đạn.
+- **Nhà kiểu Avatar** (`RoomScreen` → `usePet`, hình học thuần ở `components/home/walk.ts`):
+  - `.room-walk` phủ phần sàn: chạm sàn → `walkTarget` → thú đi, thời gian `walkMs` tỉ lệ quãng đường.
+  - `standAt`: món `sit`/`sleep` đặt trên sàn thì thú ngồi/nằm lên món, các món khác thì đứng cạnh.
+  - z-index của thú = round(y) để có chiều sâu với đồ đạc.
+  - Cửa hai bên theo `WALK_ORDER` (ao → sân chơi → vườn → phòng khách → ngủ → bếp → tắm → học → phòng thú → gác mái; phòng chưa mở bị bỏ qua). Đi qua cửa: `navigate(..., { replace: true, state: { enter } })`; `<Room key={room.id}>` remount.
+  - Chạm thú → `poke` (nói `home.petSay0-3`). Sau một lệnh của bé, thú không tự đi dạo trong 12 giây.
+  - Điện thoại dọc (`useTallRoom`, cùng media query với CSS): khung 4:5. Phòng trong nhà đổi tọa độ dọc bằng `viewY`/`logicalY` (tường 59% → 40%), CSS dùng biến `--wh`/`--fh`.
+- Ý tưởng tiếp: thú nằm hẳn khi ngủ (xoay hình); nhiều thú cùng phòng khi có bạn bè (giai đoạn 4); hoạt ảnh dùng đồ riêng (bật tivi, mở tủ lạnh).
+
 ## Nội dung bổ sung gần nhất (2026-12-18)
 - `phys.materials` dải choi: thêm `ph.choi.101-108` (đồng xu, đinh, gương, ô kính, núi, nĩa, cùng 2 câu ghép).
 - `en.numbers` dải choi: thêm `en.choi.101-106` (nghe số, phân biệt số "teen" như 13/3, 17/7, 18/8).
@@ -140,6 +157,7 @@ Toán: Rừng Cộng Trừ, Bãi Hình Khối (Mầm/Chồi), Núi Nhân Chia (C
 4. **Giai đoạn 4 bạn bè:** theo `docs/next/ban-be.md`, cần tài khoản Supabase thử.
 
 ## Ghi chú kỹ thuật dễ vấp
+- Máy chủ dev thứ hai (khi người dùng đang chạy 5173): `npx vite --port 5188 --strictPort --bypass-lock`.
 - Script chụp màn hình bằng Playwright: tải lại trang hoặc `goto` sang hash khác sẽ mất hồ sơ đang chọn (về `/`). Hãy chọn lại hồ sơ rồi đi bằng cách bấm giao diện. Script tạm đặt trong `scripts/.tmp-*.mjs` (để tìm được `playwright`), chạy xong thì xóa.
 - **E2E dùng giọng đọc giả** (`test.beforeEach` + `addInitScript` trong `e2e/smoke.spec.ts`). Trên macOS, Chromium headless có thể treo khoảng 15 giây ở `speechSynthesis.cancel()` khi đang đọc bằng giọng hệ thống, làm test hết giờ. Nên thử trên iPad/Safari thật xem việc đổi câu nhanh có bị khựng không.
 - Màn hình (trừ ProfilesScreen) được lazy-load → trong test dùng `findBy…` cho phần tử đầu tiên của màn mới.
