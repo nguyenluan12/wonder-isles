@@ -192,6 +192,26 @@ describe("memory-flip", () => {
     expect(onAnswer).toHaveBeenCalledWith({ correct: false, errorTag: "match.wrong" });
   });
 
+  it("says the word aloud when a picture card is turned over (for children who cannot read yet)", () => {
+    vi.useFakeTimers();
+    const said: string[] = [];
+    vi.stubGlobal("SpeechSynthesisUtterance", class { constructor(public text: string) {} });
+    vi.stubGlobal("speechSynthesis", { speak: (u: { text: string }) => said.push(u.text), cancel() {}, getVoices: () => [] });
+    const pictures = {
+      lang: "en-US",
+      pairs: [
+        { left: { asset: "apple" }, right: { asset: "apple", text: "apple" }, say: "apple" },
+        { left: { asset: "banana" }, right: { asset: "banana", text: "banana" }, say: "banana" },
+      ],
+    };
+    renderPlugin(makeItem("memory-flip", pictures));
+    act(() => vi.advanceTimersByTime(previewMs(2)));
+    tap(0);
+    expect(said).toHaveLength(1);
+    expect(["apple", "banana"]).toContain(said[0]);
+    vi.unstubAllGlobals();
+  });
+
   it("glows a matching pair at hint level 3", () => {
     vi.useFakeTimers();
     renderPlugin(makeItem("memory-flip", payload), 3);

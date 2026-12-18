@@ -10998,5 +10998,299 @@
         }
       ]
     }
+  },
+  {
+    "id": "en.mam.111",
+    "skillId": "en.vocab",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "memory-flip",
+    "prompt": "Lật thẻ: tìm hai hình giống nhau! Nghe tiếng Anh nhé.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Lúc đầu nhìn thật kỹ chỗ của từng hình nhé.",
+      "Lật một hình, nghe tên tiếng Anh, rồi tìm hình giống nó.",
+      "apple · banana · orange"
+    ],
+    "payload": {
+      "lang": "en-US",
+      "pairs": [
+        {
+          "left": {
+            "asset": "apple"
+          },
+          "right": {
+            "asset": "apple",
+            "text": "apple"
+          },
+          "say": "apple"
+        },
+        {
+          "left": {
+            "asset": "banana"
+          },
+          "right": {
+            "asset": "banana",
+            "text": "banana"
+          },
+          "say": "banana"
+        },
+        {
+          "left": {
+            "asset": "orange"
+          },
+          "right": {
+            "asset": "orange",
+            "text": "orange"
+          },
+          "say": "orange"
+        }
+      ]
+    }
+  },
+  {
+    "id": "en.mam.112",
+    "skillId": "en.vocab",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "memory-flip",
+    "prompt": "Lật thẻ: tìm hai hình giống nhau! Nghe tiếng Anh nhé.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Lúc đầu nhìn thật kỹ chỗ của từng hình nhé.",
+      "Lật một hình, nghe tên tiếng Anh, rồi tìm hình giống nó.",
+      "grapes · lemon · strawberry"
+    ],
+    "payload": {
+      "lang": "en-US",
+      "pairs": [
+        {
+          "left": {
+            "asset": "grapes"
+          },
+          "right": {
+            "asset": "grapes",
+            "text": "grapes"
+          },
+          "say": "grapes"
+        },
+        {
+          "left": {
+            "asset": "lemon"
+          },
+          "right": {
+            "asset": "lemon",
+            "text": "lemon"
+          },
+          "say": "lemon"
+        },
+        {
+          "left": {
+            "asset": "strawberry"
+          },
+          "right": {
+            "asset": "strawberry",
+            "text": "strawberry"
+          },
+          "say": "strawberry"
+        }
+      ]
+    }
+  },
+  {
+    "id": "en2.mam.117",
+    "skillId": "en.animals",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "memory-flip",
+    "prompt": "Lật thẻ: tìm hai hình giống nhau! Nghe tiếng Anh nhé.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Lúc đầu nhìn thật kỹ chỗ của từng hình nhé.",
+      "Lật một hình, nghe tên tiếng Anh, rồi tìm hình giống nó.",
+      "cat · dog · fish"
+    ],
+    "payload": {
+      "lang": "en-US",
+      "pairs": [
+        {
+          "left": {
+            "asset": "cat"
+          },
+          "right": {
+            "asset": "cat",
+            "text": "cat"
+          },
+          "say": "cat"
+        },
+        {
+          "left": {
+            "asset": "dog"
+          },
+          "right": {
+            "asset": "dog",
+            "text": "dog"
+          },
+          "say": "dog"
+        },
+        {
+          "left": {
+            "asset": "fish"
+          },
+          "right": {
+            "asset": "fish",
+            "text": "fish"
+          },
+          "say": "fish"
+        }
+      ]
+    }
+  },
+  {
+    "id": "en2.mam.118",
+    "skillId": "en.animals",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "memory-flip",
+    "prompt": "Lật thẻ: tìm hai hình giống nhau! Nghe tiếng Anh nhé.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Lúc đầu nhìn thật kỹ chỗ của từng hình nhé.",
+      "Lật một hình, nghe tên tiếng Anh, rồi tìm hình giống nó.",
+      "duck · pig · cow"
+    ],
+    "payload": {
+      "lang": "en-US",
+      "pairs": [
+        {
+          "left": {
+            "asset": "duckling"
+          },
+          "right": {
+            "asset": "duckling",
+            "text": "duck"
+          },
+          "say": "duck"
+        },
+        {
+          "left": {
+            "asset": "pig"
+          },
+          "right": {
+            "asset": "pig",
+            "text": "pig"
+          },
+          "say": "pig"
+        },
+        {
+          "left": {
+            "asset": "cow"
+          },
+          "right": {
+            "asset": "cow",
+            "text": "cow"
+          },
+          "say": "cow"
+        }
+      ]
+    }
+  },
+  {
+    "id": "en3.mam.117",
+    "skillId": "en.house",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "memory-flip",
+    "prompt": "Lật thẻ: tìm hai hình giống nhau! Nghe tiếng Anh nhé.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Lúc đầu nhìn thật kỹ chỗ của từng hình nhé.",
+      "Lật một hình, nghe tên tiếng Anh, rồi tìm hình giống nó.",
+      "bed · cup · chair"
+    ],
+    "payload": {
+      "lang": "en-US",
+      "pairs": [
+        {
+          "left": {
+            "asset": "bed"
+          },
+          "right": {
+            "asset": "bed",
+            "text": "bed"
+          },
+          "say": "bed"
+        },
+        {
+          "left": {
+            "asset": "cup"
+          },
+          "right": {
+            "asset": "cup",
+            "text": "cup"
+          },
+          "say": "cup"
+        },
+        {
+          "left": {
+            "asset": "chair"
+          },
+          "right": {
+            "asset": "chair",
+            "text": "chair"
+          },
+          "say": "chair"
+        }
+      ]
+    }
+  },
+  {
+    "id": "en4.mam.12",
+    "skillId": "en.vocab",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "memory-flip",
+    "prompt": "Lật thẻ: tìm hai hình giống nhau! Nghe tiếng Anh nhé.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Lúc đầu nhìn thật kỹ chỗ của từng hình nhé.",
+      "Lật một hình, nghe tên tiếng Anh, rồi tìm hình giống nó.",
+      "bread · milk · egg"
+    ],
+    "payload": {
+      "lang": "en-US",
+      "pairs": [
+        {
+          "left": {
+            "asset": "bread"
+          },
+          "right": {
+            "asset": "bread",
+            "text": "bread"
+          },
+          "say": "bread"
+        },
+        {
+          "left": {
+            "asset": "milk"
+          },
+          "right": {
+            "asset": "milk",
+            "text": "milk"
+          },
+          "say": "milk"
+        },
+        {
+          "left": {
+            "asset": "egg"
+          },
+          "right": {
+            "asset": "egg",
+            "text": "egg"
+          },
+          "say": "egg"
+        }
+      ]
+    }
   }
 ]

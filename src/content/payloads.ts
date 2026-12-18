@@ -48,7 +48,9 @@ export const DragMatchPayloadSchema = z.object({
 
 /** Lật thẻ tìm cặp: cùng dạng cặp với drag-match, nhưng các thẻ úp và trộn chung một lưới. */
 export const MemoryFlipPayloadSchema = z.object({
-  pairs: z.array(z.object({ left: CardSchema, right: CardSchema })).min(2).max(6),
+  /** `say`: đọc to khi lật thẻ của cặp này (cho bé chưa biết đọc), bằng ngôn ngữ `lang` (mặc định en-US). */
+  pairs: z.array(z.object({ left: CardSchema, right: CardSchema, say: z.string().min(1).optional() })).min(2).max(6),
+  lang: SpeechLangSchema.optional(),
 });
 
 export const OrderSequencePayloadSchema = z.object({

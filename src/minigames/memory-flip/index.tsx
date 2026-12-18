@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { MemoryFlipPayloadSchema } from "../../content/payloads";
 import type { MemoryFlipPayload } from "../../content/types";
 import { hashString, mulberry32, shuffle } from "../../lib/random";
+import { canSpeak, speak } from "../../platform/audio";
 import { playSfx } from "../../platform/sfx";
 import { CardContent } from "../shared/Card";
 import type { MiniGamePlugin, MiniGameProps } from "../types";
@@ -19,7 +20,11 @@ export const FLIP_BACK_MS = 1000;
  */
 function MemoryFlip({ item, hintLevel, onAnswer }: MiniGameProps<MemoryFlipPayload>) {
   const { t } = useTranslation();
-  const { pairs } = item.payload;
+  const { pairs, lang = "en-US" } = item.payload;
+  const say = (pair: number) => {
+    const word = pairs[pair]?.say;
+    if (word && canSpeak(lang)) speak(word, lang);
+  };
   const cards = useMemo(
     () => shuffle(mulberry32(hashString(item.id)), pairs.flatMap((p, pair) => [{ card: p.left, pair }, { card: p.right, pair }])),
     [item.id, pairs],
@@ -55,12 +60,14 @@ function MemoryFlip({ item, hintLevel, onAnswer }: MiniGameProps<MemoryFlipPaylo
     if (peek || open.length >= 2 || open.includes(slot) || matched.includes(card.pair)) return;
     if (open.length === 0) {
       playSfx("pop");
+      say(card.pair);
       setOpen([slot]);
       seen.current.add(slot);
       return;
     }
     const first = open[0]!;
     const firstCard = cards[first]!;
+    say(card.pair);
     if (firstCard.pair === card.pair) {
       const next = [...matched, card.pair];
       setMatched(next);
