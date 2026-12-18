@@ -122,6 +122,25 @@ Toán: Rừng Cộng Trừ, Bãi Hình Khối (Mầm/Chồi), Núi Nhân Chia (C
    - Đã bù: `en.numbers` mam lên 15 câu (số 1–10), `phys.materials` tan lên 10, `phys.density` tan lên 14. `en.vocab` tan lên 22 (đã sửa lỗi "a grapes"/"a orange"). Cách làm nhanh: viết script Python tạm ở scratchpad nối thêm vào `items.json` (đừng định dạng lại câu cũ), id mới không trùng, rồi chạy `npm run validate:content`.
 3. **Mốc C:** đóng gói Capacitor (`docs/next/capacitor.md`); giáo viên/lớp học (phác thảo ở cuối `docs/next/supabase-sync.md`).
 
+## Hoạt hình "như phim" (2026-12-18)
+Kịch bản và danh sách việc: `docs/superpowers/specs/2026-12-18-hoat-hinh-dien-anh.md`. Đã làm:
+- **Âm thanh hoạt hình** (`platform/sfx.ts`): `whoosh`, `boing`, `pop`, `poof`. Nốt thứ 4 trong mảng là tần số trượt tới.
+- **Nhân vật:**
+  - Biểu cảm `cast` (lấy đà rồi tung chiêu, lông mày quyết tâm).
+  - Chân có class `char-foot-l/r`, bước luân phiên khi khung chứa có `data-walking`.
+- **Trận Hộ Vệ:**
+  - Thú `cast` trong `ATTACK_MS` (SessionPlayer).
+  - Lúc đạn tới: chữ tượng thanh (`COMIC`), Hộ Vệ bẹp rồi giãn, sao choáng (`.dizzy`), rung `.play-body`, tiếng `boing`/`pop`/`poof`.
+  - Thua thì ngồi choáng, không ngã.
+- **Chuyển cảnh iris** (`components/Iris.tsx`, `IrisLayer` trong App): `irisTo(go, origin)` dùng khi đi qua cửa trong nhà và khi bắt đầu bài ở RegionScreen.
+- **Cảnh có sự sống** (`components/home/Ambient.tsx`): nắng và bụi trong nhà; mây và bướm ở vườn, sân chơi; cá nhảy ở ao.
+- **Đồ đạc:**
+  - Nhún thạch khi chạm, kèm tiếng `boing`.
+  - Món đang dùng tỏa sáng (tivi chớp xanh).
+  - Thú nằm hẳn trên giường khi ngủ.
+- **Hướng dẫn lần đầu vào phòng:** bàn tay và dòng chữ, nhớ bằng localStorage `qdtt-walk-tip`.
+- **Cảnh phim tiến hóa** trên màn kết quả (`EvolutionCinematic`).
+
 ## Linh vật, đòn đánh Hộ Vệ, nhà kiểu Avatar (2026-12-18)
 - **7 loài thú** (`core/companion.ts`): rong-lua, cu-meo, rua-bien, cùng 4 loài mới tho-ngoc, gau-truc, cao-nho, chim-canh-cut.
   - Hình vẽ của 4 loài mới nằm ở `shell/components/character/species2.tsx`.

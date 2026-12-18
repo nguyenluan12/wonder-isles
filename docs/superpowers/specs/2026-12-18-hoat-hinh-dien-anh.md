@@ -16,7 +16,7 @@ Ngày 2026-12-18. Yêu cầu chủ dự án: hiệu ứng và hoạt ảnh phả
 
 Luôn tôn trọng "giảm chuyển động" (CSS media + `MotionConfig reducedMotion="user"`), không nhấp nháy mạnh, không gây sợ: Hộ Vệ thua thì ngồi choáng, có sao xoay, rồi vẫy tay chứ không "chết".
 
-## Đợt 1 (làm ngay)
+## Đợt 1 — ĐÃ LÀM (2026-12-18)
 1. Bộ âm thanh hoạt hình: thêm `whoosh`, `boing`, `pop`, `poof` (nốt có trượt tần số).
 2. Nhân vật: chân bước luân phiên khi đi trong nhà (`char-foot-l/r`); biểu cảm mới `cast` (lấy đà → tung chiêu).
 3. Trận Hộ Vệ: thú lấy đà trước khi bắn; trúng đòn → chữ tượng thanh, Hộ Vệ bẹp-giãn, sao choáng, rung màn hình nhẹ; thua → ngồi choáng + sao xoay.
@@ -25,10 +25,16 @@ Luôn tôn trọng "giảm chuyển động" (CSS media + `MotionConfig reducedM
 6. Đồ đạc nhún thạch + "boing" khi thú dùng.
 7. Bàn tay hướng dẫn lần đầu vào phòng: "Chạm sàn để dắt bạn đi!".
 
+## Đợt 2 — ĐÃ LÀM
+- Thú nằm hẳn xuống khi ngủ trên giường (`.room-pet[data-lying]`).
+- Món đang dùng "sống" lên: tivi chớp sáng xanh, món khác tỏa sáng ấm (`RoomScene activeSpot`, `data-act`).
+- Hải âu vỗ cánh bay ngang bản đồ (`SeaBackground`).
+- Cảnh phim tiến hóa (`components/EvolutionCinematic.tsx`): bóng trắng nhấp nháy cũ/mới nhanh dần → chớp trắng → thú mới nhảy múa. Xem thử ở `#/dev/gallery` (nút "Xem cảnh tiến hóa").
+
 ## Đợt sau (đề xuất)
-- Bản đồ: hải âu bay, thuyền lắc theo sóng, mây đổ bóng trôi qua đảo; đảo "thở" nhẹ.
+- Bản đồ: mây đổ bóng trôi qua đảo; đảo "thở" nhẹ.
 - Màn kết quả kiểu phim: máy quay phóng vào thú nhảy múa, sao bay vào từng ô.
-- Thú nằm hẳn khi ngủ (xoay hình + chăn đắp), hoạt ảnh dùng đồ riêng (tivi bật sáng, tủ lạnh mở cửa).
+- Chăn đắp khi ngủ; hoạt ảnh dùng đồ riêng hơn nữa (tủ lạnh mở cửa, bếp bốc khói).
 - Hộ Vệ vẽ tay (SVG có khớp) thay emoji để có biểu cảm mặt khi trúng đòn.
 - Nhép miệng theo giọng đọc (đã có `talk`) + chớp mắt ngẫu nhiên theo nhịp nói.
 - Rung nhẹ thiết bị (`navigator.vibrate`) khi trúng đòn — chỉ khi phụ huynh bật.
