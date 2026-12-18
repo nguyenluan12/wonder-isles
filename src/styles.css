@@ -955,3 +955,21 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .evolve-sparkles { position: absolute; left: -10%; right: -10%; top: -6%; display: flex; justify-content: space-between; animation: evolve-twinkle 1.2s ease-in-out infinite alternate; }
 @keyframes evolve-twinkle { from { transform: scale(0.85); opacity: 0.7; } to { transform: scale(1.15); opacity: 1; } }
 .evolve-text { position: relative; margin: 0; font-size: 1.6rem; font-weight: 900; text-shadow: 0 3px 0 #0006; }
+/* Tab Lớp học */
+.class-table-wrap { overflow-x: auto; background: #fff; border-radius: 16px; box-shadow: 0 3px 0 #0001; }
+.class-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.class-table th, .class-table td { padding: 8px 10px; text-align: left; border-bottom: 1px solid #e2e8f0; white-space: nowrap; }
+.class-table thead th { background: #f1f5f9; font-size: 0.85rem; color: #475569; }
+.class-table tbody th { font-weight: 800; }
+.class-age { display: block; font-weight: 600; font-size: 0.8rem; color: #64748b; }
+.link-btn { padding: 0; border: none; background: none; color: #2563eb; font: inherit; font-weight: 800; text-decoration: underline; cursor: pointer; }
+.class-zero { color: #dc2626; font-weight: 800; }
+.class-low { color: #dc2626; font-weight: 800; }
+.class-mid { color: #d97706; font-weight: 800; }
+.class-idle { margin: 0 0 8px; font-weight: 700; color: #b45309; }
+.class-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+@media print {
+  .topbar, .tabs, .class-actions, .banner { display: none !important; }
+  .screen { background: #fff !important; padding: 0 !important; }
+  .class-table-wrap, .report { box-shadow: none !important; }
+}

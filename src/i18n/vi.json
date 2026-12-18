@@ -375,5 +375,22 @@
   "evolve": {
     "title": "Tiến hóa",
     "grown": "{{name}} đã lớn lên!"
+  },
+  "class": {
+    "tab": "Lớp học",
+    "title": "Tổng quan lớp",
+    "intro": "{{count}} bạn nhỏ trên máy này. Chạm tên một bạn để xem báo cáo chi tiết.",
+    "idle_one": "{{count}} bạn chưa chơi tuần này.",
+    "idle_other": "{{count}} bạn chưa chơi tuần này.",
+    "name": "Tên",
+    "stars": "Sao",
+    "regions": "Vùng",
+    "minutes": "Phút/tuần",
+    "weakest": "Cần luyện",
+    "error": "Lỗi hay gặp",
+    "age_one": "{{count}} tuổi",
+    "age_other": "{{count}} tuổi",
+    "csv": "Tải về Excel (CSV)",
+    "print": "In báo cáo"
   }
 }

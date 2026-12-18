@@ -9,6 +9,7 @@ import { TopBar } from "../components/TopBar";
 import { WeekChart } from "../components/WeekChart";
 import { QuestionStudio } from "./QuestionStudio";
 import { SyncPanel } from "./SyncPanel";
+import { ClassOverview } from "./ClassOverview";
 import { skillsForTier } from "../hooks";
 import { houseLevel, levelDef } from "../../core/home";
 import { earnedByReason, totalSpent } from "../../core/wallet";
@@ -231,7 +232,7 @@ export function ParentScreen() {
   const profiles = useGame((s) => s.profiles);
   const [unlocked, setUnlocked] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
-  const [tab, setTab] = useState<"report" | "studio" | "sync">("report");
+  const [tab, setTab] = useState<"report" | "class" | "studio" | "sync">("report");
   const studio = tab === "studio";
   const current = selected && profiles.some((p) => p.id === selected) ? selected : (profiles[0]?.id ?? null);
 
@@ -258,6 +259,11 @@ export function ParentScreen() {
                 {p.name}
               </button>
             ))}
+            {profiles.length > 0 && (
+              <button type="button" role="tab" aria-selected={tab === "class"} className="tab" onClick={() => setTab("class")}>
+                {t("class.tab")}
+              </button>
+            )}
             <button type="button" role="tab" aria-selected={studio} className="tab" onClick={() => setTab("studio")}>
               {t("studio.tab")}
             </button>
@@ -265,7 +271,14 @@ export function ParentScreen() {
               {t("sync.tab")}
             </button>
           </div>
-          {tab === "sync" ? <SyncPanel /> : studio ? <QuestionStudio /> : current ? <Report key={current} profileId={current} /> : <p>{t("parent.noProfiles")}</p>}
+          {tab === "class" ? (
+            <ClassOverview
+              onOpen={(id) => {
+                setSelected(id);
+                setTab("report");
+              }}
+            />
+          ) : tab === "sync" ? <SyncPanel /> : studio ? <QuestionStudio /> : current ? <Report key={current} profileId={current} /> : <p>{t("parent.noProfiles")}</p>}
         </>
       )}
     </main>

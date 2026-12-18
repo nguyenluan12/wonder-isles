@@ -557,6 +557,36 @@ describe("question studio", () => {
   });
 });
 
+describe("class overview", () => {
+  it("shows every child in one table for teachers, downloads a CSV, and opens a child's report", async () => {
+    await renderApp("#/parent", async (s) => {
+      await s.getState().createProfile({ name: "An", age: 6, species: "cu-meo" });
+      await s.getState().createProfile({ name: "Bình", age: 8, species: "cao-nho" });
+    });
+    await screen.findByText(/Để vào, hãy tính/);
+    const label = screen.getByText(/Để vào, hãy tính/).textContent!.match(/(\d+) × (\d+)/)!;
+    fireEvent.change(screen.getByLabelText(/Để vào, hãy tính/), { target: { value: String(Number(label[1]) * Number(label[2])) } });
+    fireEvent.click(screen.getByRole("button", { name: "Vào" }));
+    fireEvent.click(await screen.findByRole("tab", { name: /Lớp học/ }));
+    const table = await screen.findByRole("table", { name: "Tổng quan lớp" });
+    expect(within(table).getByText("An")).toBeInTheDocument();
+    expect(within(table).getByText("Bình")).toBeInTheDocument();
+    const created: Blob[] = [];
+    const origCreate = URL.createObjectURL;
+    URL.createObjectURL = (b: Blob) => {
+      created.push(b);
+      return "blob:x";
+    };
+    URL.revokeObjectURL = () => {};
+    fireEvent.click(screen.getByRole("button", { name: /Tải về Excel/ }));
+    expect(created).toHaveLength(1);
+    expect(await created[0].text()).toContain("Bình");
+    URL.createObjectURL = origCreate;
+    fireEvent.click(within(table).getByRole("button", { name: "Bình" }));
+    expect(await screen.findByRole("tab", { name: /Bình/, selected: true })).toBeInTheDocument();
+  });
+});
+
 describe("Đảo Của Em", () => {
   it("appears on the map and plays the parent's questions", async () => {
     await renderApp("#/map", async (store) => {
