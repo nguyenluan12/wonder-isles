@@ -73,6 +73,7 @@ export const THEME: Record<string, AssetDef> = {
   camel: { emoji: "🐪", label: "lạc đà" },
   "polar-bear": { emoji: "🐻‍❄️", label: "gấu Bắc Cực" },
   deer: { emoji: "🦌", label: "con nai" },
+  lizard: { emoji: "🦎", label: "tắc kè hoa" },
   earth: { emoji: "🌏", label: "Trái Đất" },
   "guardian-rung-thien-nhien": { emoji: "🐿️", label: "Sóc Hộ Vệ" },
   "badge-life": { emoji: "🏅", label: "huy hiệu bậc thầy cuộc sống" },
