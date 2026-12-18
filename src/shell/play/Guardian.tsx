@@ -4,6 +4,8 @@ import { useTranslation } from "react-i18next";
 import type { CompanionSpecies } from "../../core/companion";
 import type { SessionEvent } from "../../core/session";
 import { Asset } from "../components/Asset";
+import { GuardianFace } from "../components/GuardianFace";
+import type { GuardianMood } from "../components/character/guardians";
 import { playSfx } from "../../platform/sfx";
 import { ATTACK_MS, AttackShot } from "./attacks";
 
@@ -48,6 +50,24 @@ export function Guardian({ regionId, hp: liveHp, maxHp, lastEvent: liveEvent, ti
   const { hp, event: lastEvent, tick } = landed;
   const hit = lastEvent === "boss-hit";
   const defeated = hp === 0;
+  // Biểu cảm theo thời gian sau mỗi lần trúng: nhăn mặt → choáng → bình thường; thua: choáng → cười vẫy tay.
+  const [beat, setBeat] = useState(0);
+  useEffect(() => {
+    setBeat(0);
+    const a = setTimeout(() => setBeat(1), 700);
+    const b = setTimeout(() => setBeat(2), 1700);
+    return () => {
+      clearTimeout(a);
+      clearTimeout(b);
+    };
+  }, [tick]);
+  const face: GuardianMood = defeated
+    ? beat < 2 ? "dizzy" : "happy"
+    : hit
+      ? beat === 0 ? "hurt" : beat === 1 ? "dizzy" : "idle"
+      : lastEvent === "boss-shield"
+        ? "proud"
+        : "idle";
   // Lúc đạn tới: tiếng + rung màn hình (chỉ khi có thú tấn công — tránh kêu hai lần ở chế độ cũ).
   const rootRef = useRef<HTMLDivElement>(null);
   const firstLanding = useRef(true);
@@ -113,7 +133,7 @@ export function Guardian({ regionId, hp: liveHp, maxHp, lastEvent: liveEvent, ti
           transition={{ duration: 0.6 }}
           style={{ transformOrigin: "50% 100%" }}
         >
-          <Asset k={`guardian-${regionId}`} size="xxl" />
+          <GuardianFace regionId={regionId} size="xxl" mood={face} />
           <AnimatePresence>
             {hit && (
               <motion.span

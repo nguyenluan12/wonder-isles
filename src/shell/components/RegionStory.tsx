@@ -6,6 +6,7 @@ import { playSfx } from "../../platform/sfx";
 import { companionOf, useActive, useAutoSpeak } from "../hooks";
 import { Asset } from "./Asset";
 import { Companion } from "./Companion";
+import { GuardianFace } from "./GuardianFace";
 
 const key = (profileId: string, regionId: string) => `qdtt-story-${profileId}-${regionId}`;
 
@@ -46,7 +47,7 @@ export function RegionStory({ regionId, regionName, onDone }: { regionId: string
         <div className={`story-stage story-${step}`} aria-hidden>
           <span className="story-fog" />
           <motion.span className="story-guardian" animate={{ opacity: step === 0 ? 0.25 : 1, scale: step === 1 ? 1.12 : 1, filter: step === 0 ? "blur(3px)" : "blur(0px)" }}>
-            <Asset k={`guardian-${regionId}`} size="xxl" decorative />
+            <GuardianFace regionId={regionId} size="xxl" mood={step === 1 ? "proud" : "idle"} decorative />
           </motion.span>
           {last && (
             <motion.span className="story-light" initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}>

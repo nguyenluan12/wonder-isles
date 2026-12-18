@@ -978,3 +978,21 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .home-tip { display: block; margin-top: 4px; padding: 8px 12px; border-radius: 12px; background: #ecfdf5; border-left: 4px solid #10b981; font-size: 0.92rem; }
 .print-btn { align-self: flex-start; }
 @media print { .report button, .report .print-btn { display: none !important; } .home-tip { break-inside: avoid; } }
+/* Hộ Vệ vẽ tay */
+.guardian-face svg { width: 1.15em; height: 1.2em; overflow: visible; display: block; }
+.guardian-art .g-body { transform-box: fill-box; transform-origin: 50% 100%; animation: g-breathe 2.6s ease-in-out infinite; }
+.guardian-art .g-arm-l, .guardian-art .g-arm-r { transform-box: fill-box; transition: transform 0.3s; }
+.guardian-art .g-arm-l { transform-origin: 90% 20%; }
+.guardian-art .g-arm-r { transform-origin: 10% 20%; }
+.guardian-art[data-mood="happy"] .g-arm-r { animation: g-wave 0.5s ease-in-out infinite alternate; }
+.guardian-art[data-mood="proud"] .g-arm-l { transform: rotate(-30deg); }
+.guardian-art[data-mood="proud"] .g-arm-r { transform: rotate(30deg); }
+.guardian-art[data-mood="hurt"] .g-body { animation: none; }
+.guardian-art[data-mood="dizzy"] .g-body { animation: g-wobble 0.8s ease-in-out infinite; }
+.guardian-art .g-tentacle { transform-box: fill-box; transform-origin: 50% 0%; animation: g-tentacle 1.4s ease-in-out infinite alternate; }
+.guardian-art .g-antenna { animation: g-blink 1.2s steps(2, jump-none) infinite; }
+@keyframes g-breathe { 50% { transform: scale(1.03, 0.97); } }
+@keyframes g-wave { from { transform: rotate(10deg); } to { transform: rotate(120deg); } }
+@keyframes g-wobble { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+@keyframes g-tentacle { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
+@keyframes g-blink { 0% { fill: #ef4444; } 100% { fill: #fde047; } }

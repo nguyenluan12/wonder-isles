@@ -1,0 +1,235 @@
+/**
+ * Hộ Vệ vẽ tay: một khung linh vật thân tròn (khung 120×120, đất y≈114) + đặc điểm riêng từng con
+ * (tai, mõm/mỏ, sừng, hoa văn, xúc tu, thân rô-bốt). Mắt/miệng dùng chung parts.tsx với thú đồng hành.
+ * Biểu cảm theo trận: idle (tự tin), proud (đỡ được đòn), hurt (nhăn tịt khi trúng), dizzy (mắt xoắn),
+ * happy (chịu thua, cười vẫy tay).
+ */
+import { useId, type ReactNode } from "react";
+import { Brows, Defs, Eye, mirror, Mouth, paint, Shine, type Palette } from "./parts";
+
+export type GuardianMood = "idle" | "proud" | "hurt" | "dizzy" | "happy";
+
+type Def = {
+  p: Palette;
+  ears?: "round" | "point" | "tuft" | "crest";
+  snout?: "muzzle" | "beak" | "long" | "none";
+  horn?: "unicorn" | "ossicones" | "antenna";
+  spots?: boolean;
+  tentacles?: boolean;
+  robot?: boolean;
+  whiskers?: boolean;
+  /** Đầu trắng (đại bàng). */
+  hood?: boolean;
+};
+
+const pal = (body: string, light: string, shade: string, line: string, belly: string, accent: string, accentLine: string, iris: string): Palette => ({
+  body, light, shade, line, belly, bellyLine: shade, accent, accentLine, extra: accent, extraLight: light, cheek: "#fb7185", iris,
+});
+
+/** Theo id vùng (khóa `guardian-<vùng>` trong theme). */
+export const GUARDIANS: Record<string, Def> = {
+  "rung-cong-tru": { p: pal("#b7793f", "#e6b07a", "#7c4a1e", "#3b1f0b", "#fde7c2", "#f4a3a8", "#9f4d55", "#7c2d12"), ears: "round", snout: "muzzle" },
+  "bo-cau-hoi": { p: pal("#f5f0ff", "#ffffff", "#c9b8f5", "#4c3a85", "#fff7fb", "#f9a8d4", "#be185d", "#8b5cf6"), ears: "point", snout: "muzzle", horn: "unicorn" },
+  "cho-cang": { p: pal("#22c55e", "#86efac", "#15803d", "#14532d", "#fef08a", "#fb923c", "#c2410c", "#0f172a"), ears: "crest", snout: "beak" },
+  "ho-chim-noi": { p: pal("#65a30d", "#a3e635", "#3f6212", "#1a2e05", "#ecfccb", "#fef9c3", "#a16207", "#ca8a04"), snout: "long" },
+  "nui-nhan-chia": { p: pal("#92400e", "#d97706", "#5b2a08", "#2b1404", "#fde68a", "#facc15", "#a16207", "#b45309"), snout: "beak", hood: true },
+  "thung-lung-nam-cham": { p: pal("#94a3b8", "#e2e8f0", "#64748b", "#1e293b", "#cbd5e1", "#ef4444", "#991b1b", "#22d3ee"), snout: "none", horn: "antenna", robot: true },
+  "vuon-thu": { p: pal("#facc15", "#fef08a", "#ca8a04", "#713f12", "#fef9c3", "#b45309", "#78350f", "#78350f"), ears: "point", snout: "muzzle", horn: "ossicones", spots: true },
+  "bai-hinh-khoi": { p: pal("#f472b6", "#fbcfe8", "#db2777", "#6b0f3a", "#fce7f3", "#c084fc", "#7e22ce", "#7e22ce"), snout: "none", tentacles: true },
+  "xuong-anh-sang": { p: pal("#4f46e5", "#a5b4fc", "#3730a3", "#1e1b4b", "#e0e7ff", "#fbbf24", "#b45309", "#fbbf24"), ears: "tuft", snout: "beak" },
+  "nha-cua-em": { p: pal("#fb923c", "#fed7aa", "#c2410c", "#431407", "#fff7ed", "#f9a8d4", "#be185d", "#16a34a"), ears: "point", snout: "muzzle", whiskers: true },
+};
+
+export const hasGuardianArt = (regionId: string) => regionId in GUARDIANS;
+
+const S = 2.6;
+const BODY = "M60 20 C88 20 104 40 104 66 C104 94 86 112 60 112 C34 112 16 94 16 66 C16 40 32 20 60 20 Z";
+const ROBOT = "M26 24 L94 24 Q106 24 106 36 L106 100 Q106 112 94 112 L26 112 Q14 112 14 100 L14 36 Q14 24 26 24 Z";
+const EAR_POINT = "M26 44 L28 10 L52 28 Z";
+const EAR_TUFT = "M32 34 L22 6 L48 26 Z";
+const ARM = "M20 74 C10 76 6 86 10 92 C14 96 20 92 24 86 Z";
+
+function HurtEyes({ p, x1, x2, y }: { p: Palette; x1: number; x2: number; y: number }) {
+  const d = (x: number, dir: number) => `M${x - 7 * dir} ${y - 6} L${x + 5 * dir} ${y} L${x - 7 * dir} ${y + 6}`;
+  return <path className="g-eyes-hurt" d={`${d(x1, 1)} ${d(x2, -1)}`} stroke={p.line} strokeWidth={3.4} fill="none" strokeLinecap="round" strokeLinejoin="round" />;
+}
+
+function DizzyEyes({ p, x1, x2, y }: { p: Palette; x1: number; x2: number; y: number }) {
+  const spiral = (x: number) => `M${x - 1} ${y} a1.5 1.5 0 1 1 3 0 a3 3 0 1 1 -6 0 a4.5 4.5 0 1 1 9 0 a6 6 0 1 1 -12 0`;
+  return (
+    <g className="g-eyes-dizzy" stroke={p.line} strokeWidth={2.2} fill="#fff" strokeLinecap="round">
+      <circle cx={x1} cy={y} r={9} />
+      <circle cx={x2} cy={y} r={9} />
+      <path d={`${spiral(x1)} ${spiral(x2)}`} fill="none" />
+    </g>
+  );
+}
+
+export function GuardianArt({ regionId, mood = "idle" }: { regionId: string; mood?: GuardianMood }) {
+  const raw = useId().replace(/[^a-zA-Z0-9]/g, "");
+  const id = `g${raw}`;
+  const def = GUARDIANS[regionId];
+  if (!def) return null;
+  const { p } = def;
+  const u = paint(id);
+  const eyeY = def.robot ? 58 : 56;
+  const [x1, x2] = def.robot ? [44, 76] : [45, 75];
+  const face = mood === "hurt" ? "wow" : mood === "dizzy" ? "sad" : mood === "happy" ? "cheer" : mood === "proud" ? "cheer" : "idle";
+  let eyes: ReactNode;
+  if (mood === "hurt") eyes = <HurtEyes p={p} x1={x1} x2={x2} y={eyeY} />;
+  else if (mood === "dizzy") eyes = <DizzyEyes p={p} x1={x1} x2={x2} y={eyeY} />;
+  else
+    eyes = (
+      <>
+        <Eye id={id} p={p} cx={x1} cy={eyeY} r={9.5} mood={mood === "happy" ? "cheer" : "idle"} />
+        <Eye id={id} p={p} cx={x2} cy={eyeY} r={9.5} mood={mood === "happy" ? "cheer" : "idle"} />
+        <Brows p={p} x1={x1} x2={x2} y={eyeY} r={9.5} mood={mood === "proud" ? "cast" : "idle"} />
+      </>
+    );
+  const mouthY = def.snout === "muzzle" ? 80 : def.robot ? 84 : 82;
+
+  return (
+    <svg viewBox="0 -6 120 126" className="guardian-art" data-mood={mood} aria-hidden="true">
+      <Defs id={id} p={p} />
+      <ellipse cx={60} cy={115} rx={36} ry={5} fill="#0f172a22" />
+      <g className="g-body">
+        {/* tai / mào / sừng phía sau thân */}
+        {def.ears === "round" && (
+          <g fill={u("body")} stroke={p.line} strokeWidth={S}>
+            <circle cx={30} cy={30} r={13} />
+            <circle cx={90} cy={30} r={13} />
+            <circle cx={30} cy={30} r={6.5} fill={u("accent")} stroke="none" />
+            <circle cx={90} cy={30} r={6.5} fill={u("accent")} stroke="none" />
+          </g>
+        )}
+        {(def.ears === "point" || def.ears === "tuft") && (
+          <g fill={u("body")} stroke={p.line} strokeWidth={S} strokeLinejoin="round">
+            <path d={def.ears === "point" ? EAR_POINT : EAR_TUFT} />
+            <path d={mirror(def.ears === "point" ? EAR_POINT : EAR_TUFT)} />
+            {def.ears === "point" && (
+              <g fill={u("accent")} stroke="none">
+                <path d="M31 38 L32 18 L46 29 Z" />
+                <path d={mirror("M31 38 L32 18 L46 29 Z")} />
+              </g>
+            )}
+          </g>
+        )}
+        {def.ears === "crest" && (
+          <g fill="#ef4444" stroke={p.line} strokeWidth={2} strokeLinejoin="round">
+            <path d="M56 24 C50 12 50 4 54 -2 C58 6 60 14 60 22 Z" />
+            <path d="M60 22 C62 10 66 2 72 0 C70 8 66 16 64 24 Z" />
+            <path d="M52 26 C44 18 40 12 40 6 C48 10 52 16 56 24 Z" />
+          </g>
+        )}
+        {def.horn === "ossicones" && (
+          <g stroke={p.line} strokeWidth={S}>
+            <path d="M46 26 L42 6 M74 26 L78 6" strokeLinecap="round" />
+            <circle cx={42} cy={5} r={5} fill={p.accent} />
+            <circle cx={78} cy={5} r={5} fill={p.accent} />
+          </g>
+        )}
+        {def.horn === "antenna" && (
+          <g stroke={p.line} strokeWidth={S}>
+            <path d="M60 24 L60 6" />
+            <circle className="g-antenna" cx={60} cy={4} r={6} fill={u("accent")} />
+          </g>
+        )}
+        {/* xúc tu bạch tuộc */}
+        {def.tentacles &&
+          [24, 40, 60, 80, 96].map((x, i) => (
+            <path
+              key={x}
+              className="g-tentacle"
+              style={{ animationDelay: `${i * -0.25}s` }}
+              d={`M${x - 7} 96 C${x - 8} 108 ${x - 2} 116 ${x + 6} 114 C${x + 2} 110 ${x + 2} 104 ${x + 7} 96 Z`}
+              fill={u("body")}
+              stroke={p.line}
+              strokeWidth={2.2}
+              strokeLinejoin="round"
+            />
+          ))}
+        {/* chân */}
+        {!def.tentacles &&
+          [42, 78].map((x) => <ellipse key={x} cx={x} cy={111} rx={11} ry={5.5} fill={u("body")} stroke={p.line} strokeWidth={S} />)}
+        {/* tay (tay phải vẫy khi chịu thua) */}
+        <g className="g-arm-l">
+          <path d={ARM} fill={u("body")} stroke={p.line} strokeWidth={S} strokeLinejoin="round" />
+        </g>
+        <g className="g-arm-r">
+          <path d={mirror(ARM)} fill={u("body")} stroke={p.line} strokeWidth={S} strokeLinejoin="round" />
+        </g>
+        {/* thân */}
+        <path d={def.robot ? ROBOT : BODY} fill={u("body")} stroke={p.line} strokeWidth={S} strokeLinejoin="round" />
+        {!def.robot && <ellipse cx={60} cy={90} rx={27} ry={19} fill={u("belly")} opacity={0.9} />}
+        <Shine x={40} y={36} rx={10} ry={5} />
+        {def.hood && (
+          <path d="M17 72 C14 36 36 21 60 21 C84 21 106 36 103 72 C94 62 84 60 74 66 L60 58 L46 66 C36 60 26 62 17 72 Z" fill="#f8fafc" stroke={p.line} strokeWidth={1.6} strokeLinejoin="round" />
+        )}
+        {def.spots && (
+          <g fill={p.accent} opacity={0.75}>
+            <ellipse cx={30} cy={70} rx={6} ry={5} />
+            <ellipse cx={92} cy={62} rx={5} ry={6} />
+            <ellipse cx={86} cy={88} rx={6} ry={4.5} />
+            <ellipse cx={36} cy={94} rx={5} ry={4} />
+            <ellipse cx={72} cy={34} rx={4.5} ry={3.5} />
+          </g>
+        )}
+        {def.horn === "unicorn" && (
+          <>
+            <path d="M28 40 C22 26 32 14 46 18 C40 24 38 32 40 40 Z" fill="#f9a8d4" stroke={p.line} strokeWidth={2} />
+            <path d="M54 24 L60 -4 L66 24 Z" fill="#fde047" stroke="#a16207" strokeWidth={2} strokeLinejoin="round" />
+            <path d="M56 16 L64 13 M57 9 L63 6" stroke="#a16207" strokeWidth={1.6} />
+          </>
+        )}
+        {def.robot && <rect x={28} y={40} width={64} height={52} rx={12} fill="#0f172a" stroke={p.line} strokeWidth={2} />}
+        {/* mõm / mỏ */}
+        {def.snout === "muzzle" && (
+          <>
+            <ellipse cx={60} cy={76} rx={16} ry={12} fill={u("belly")} stroke={p.shade} strokeWidth={1.6} />
+            <ellipse cx={60} cy={70} rx={5} ry={3.6} fill={p.line} />
+          </>
+        )}
+        {def.snout === "long" && (
+          <>
+            <path d="M30 72 C30 62 90 62 90 72 C90 86 30 86 30 72 Z" fill={u("belly")} stroke={p.line} strokeWidth={S} />
+            <g fill={p.line}>
+              <ellipse cx={52} cy={67} rx={2} ry={1.4} />
+              <ellipse cx={68} cy={67} rx={2} ry={1.4} />
+            </g>
+            <path d="M36 78 L40 83 L44 78 L48 83 L52 78 L56 83 L60 78 L64 83 L68 78 L72 83 L76 78 L80 83 L84 78" fill="#fff" stroke={p.line} strokeWidth={1.4} strokeLinejoin="round" />
+          </>
+        )}
+        {def.whiskers && (
+          <path d="M40 76 L22 72 M40 80 L22 82 M80 76 L98 72 M80 80 L98 82" stroke={p.line} strokeWidth={1.6} strokeLinecap="round" />
+        )}
+        {/* mắt + miệng */}
+        <g className="g-face">
+          {def.robot && mood !== "hurt" && mood !== "dizzy" ? (
+            <g fill="#22d3ee">
+              {mood === "happy" ? (
+                <path d="M36 60 Q44 50 52 60 M68 60 Q76 50 84 60" stroke="#22d3ee" strokeWidth={4} fill="none" strokeLinecap="round" />
+              ) : (
+                <>
+                  <rect x={36} y={50} width={16} height={14} rx={4} />
+                  <rect x={68} y={50} width={16} height={14} rx={4} />
+                </>
+              )}
+            </g>
+          ) : (
+            eyes
+          )}
+          {def.snout === "beak" ? (
+            <g className="g-beak" data-open={mood === "hurt" || mood === "happy" || mood === "proud" || undefined}>
+              <path d="M52 70 Q60 64 68 70 Q66 80 60 86 Q54 80 52 70 Z" fill={u("accent")} stroke={p.line} strokeWidth={2} strokeLinejoin="round" />
+              {(mood === "hurt" || mood === "happy" || mood === "proud") && <path d="M54 76 Q60 80 66 76" stroke={p.line} strokeWidth={1.8} fill="none" />}
+            </g>
+          ) : def.robot ? (
+            <rect x={44} y={74} width={32} height={mood === "hurt" ? 12 : 6} rx={3} fill="#22d3ee" opacity={0.9} />
+          ) : def.snout === "long" ? null : (
+            <Mouth p={p} x={60} y={mouthY} mood={face} />
+          )}
+        </g>
+      </g>
+    </svg>
+  );
+}

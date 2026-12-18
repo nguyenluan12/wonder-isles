@@ -1,3 +1,5 @@
+import { GUARDIANS } from "../components/character/guardians";
+import { GuardianFace } from "../components/GuardianFace";
 import { useState } from "react";
 import { EvolutionCinematic } from "../components/EvolutionCinematic";
 import { COMPANION_SPECIES } from "../../core/companion";
@@ -16,6 +18,20 @@ export function DevGallery() {
         Xem cảnh tiến hóa
       </button>
       {film && <EvolutionCinematic species="cao-nho" stage={3} onDone={() => setFilm(false)} />}
+      <section className="dev-guardians">
+        <h2>Hộ Vệ</h2>
+        {Object.keys(GUARDIANS).map((id) => (
+          <div key={id} className="dev-row">
+            <strong style={{ width: 160 }}>{id}</strong>
+            {(["idle", "proud", "hurt", "dizzy", "happy"] as const).map((m) => (
+              <figure key={m}>
+                <GuardianFace regionId={id} size="xl" mood={m} />
+                <figcaption>{m}</figcaption>
+              </figure>
+            ))}
+          </div>
+        ))}
+      </section>
       {COMPANION_SPECIES.map((species) => (
         <section key={species}>
           <h2>{species}</h2>

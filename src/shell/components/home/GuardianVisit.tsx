@@ -14,6 +14,7 @@ import { PluginBoundary } from "../../play/PluginBoundary";
 import { skillsForTier, useAutoSpeak } from "../../hooks";
 import { Asset } from "../Asset";
 import { SpeakButton } from "../SpeakButton";
+import { GuardianFace } from "../GuardianFace";
 
 type Outcome = "paid" | "correct" | "wrong" | null;
 
@@ -77,7 +78,7 @@ export function GuardianVisit({ regionId, tier }: { regionId: string; tier: Tier
           {t("home.visitorSay")}
         </span>
         <motion.span className="visitor-body" animate={{ y: [0, -6, 0] }} transition={{ duration: 1.6, repeat: Infinity }}>
-          <Asset k={asset} size="xl" decorative />
+          <GuardianFace regionId={regionId} size="xl" mood="happy" decorative />
         </motion.span>
       </motion.button>
       {createPortal(
@@ -94,7 +95,7 @@ export function GuardianVisit({ regionId, tier }: { regionId: string; tier: Tier
             >
               <div className="build-card visit-card">
                 <div className="visit-head">
-                  <Asset k={asset} size="xl" decorative />
+                  <GuardianFace regionId={regionId} size="xl" mood="happy" decorative />
                   <div className="bubble">
                     {outcome === null && item && (
                       <>

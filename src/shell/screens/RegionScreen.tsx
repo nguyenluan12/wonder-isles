@@ -9,6 +9,7 @@ import { RegionStory, storySeen } from "../components/RegionStory";
 import { TopBar } from "../components/TopBar";
 import { companionOf, findRegion, regionStatus, regionsForTier, useActive } from "../hooks";
 import { irisTo } from "../components/Iris";
+import { GuardianFace } from "../components/GuardianFace";
 
 const NODE_ICON = { lesson: "ui-lesson", practice: "ui-practice" } as const;
 const STEP_PX = 175;
@@ -52,7 +53,7 @@ export function RegionScreen() {
           </span>
         </div>
         <span className="unit-guardian">
-          <Asset k={`guardian-${region.id}`} size="xxl" decorative />
+          <GuardianFace regionId={region.id} size="xxl" decorative />
         </span>
       </section>
 
@@ -136,7 +137,7 @@ export function RegionScreen() {
                       {!unlocked ? (
                         <Asset k="lock" size="lg" decorative />
                       ) : node.kind === "challenge" ? (
-                        <Asset k={`guardian-${region.id}`} size="lg" />
+                        <GuardianFace regionId={region.id} size="lg" />
                       ) : (
                         <Asset k={NODE_ICON[node.kind]} size="lg" decorative />
                       )}
