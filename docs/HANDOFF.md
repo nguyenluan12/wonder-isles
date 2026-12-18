@@ -238,6 +238,10 @@ Kịch bản và danh sách việc: `docs/superpowers/specs/2026-12-18-hoat-hinh
   - Component `components/LighthouseCinematic.tsx`, 3 pha `dark` → `light` (1,1 s) → `friend` (2,7 s).
   - Chạy khi chinh phục vùng lần đầu: `SessionPlayer` truyền `lighthouse={region.id}` cho ResultScreen. Phim này chạy trước phim tiến hóa (`film` = "lighthouse" | "evolve").
   - Xem ở `#/dev/gallery` (nút "Xem cảnh hải đăng").
+- **R. Kiểu chơi thứ 9 "Phòng thí nghiệm nam châm" (`magnet-lab`)**, ĐÃ xong:
+  - Payload `{ object: {asset, name}, magnetic, misconceptionTag? }`, giống float-sink-lab. Nam châm trượt tới trong `PULL_MS`; vật sắt bật dính vào.
+  - Nội dung `ph2.mam.117-121`, `ph2.choi.133-137`, `ph2.tan.159-163`. Nhẫn vàng gắn tag `physics.all-metals-magnetic`.
+  - Xem ở `#/dev/gallery`.
 
 ## Việc kế tiếp đề xuất (đo ngày 2026-12-18)
 1. **Giảm gói chính.** Ban đầu `dist/assets/index-*.js` nặng 1,4 MB (394 KB gzip), sau khi bỏ trùng SVG còn 367 KB. Các phần lớn:

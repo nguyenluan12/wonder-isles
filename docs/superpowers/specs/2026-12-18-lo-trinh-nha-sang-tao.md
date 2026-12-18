@@ -19,7 +19,7 @@ Ngày 2026-12-18. Chủ dự án giao toàn quyền: tự lên kế hoạch và 
 - **G. Hiệu ứng dùng đồ** ✅ (chăn khi ngủ, ký hiệu bay theo hành động).
 - **H. Lật thẻ có giọng đọc cho Mầm** ✅.
 - **I. Giấy khen in được** ✅.
-- **J. Lật thẻ đếm cho Toán Mầm** ✅ · **K. "Bạn có biết?"** ✅ (điều thú vị theo vùng ở màn kết quả) · **L. Phiếu luyện tập in được** ✅ · **M. Hướng dẫn góc phụ huynh** ✅ · **N. Bầu trời theo giờ + nhắc ngủ sớm** ✅ · **O. Nhà ban đêm (đom đóm, đèn sáng)** ✅ · **P. Thú tự đi ngủ ban đêm** ✅ · **Q. Phim hải đăng sáng** ✅.
+- **J. Lật thẻ đếm cho Toán Mầm** ✅ · **K. "Bạn có biết?"** ✅ (điều thú vị theo vùng ở màn kết quả) · **L. Phiếu luyện tập in được** ✅ · **M. Hướng dẫn góc phụ huynh** ✅ · **N. Bầu trời theo giờ + nhắc ngủ sớm** ✅ · **O. Nhà ban đêm (đom đóm, đèn sáng)** ✅ · **P. Thú tự đi ngủ ban đêm** ✅ · **Q. Phim hải đăng sáng** ✅ · **R. Thí nghiệm nam châm** ✅.
 - **Đề xuất tiếp:**
   - "Lớp học trên mạng" (Supabase, xem `docs/next/supabase-sync.md`), để giáo viên xem lớp trên máy của mình.
   - Phần thưởng giữa chừng trên đường vùng (rương chỉ mở bằng sao, không ngẫu nhiên).
