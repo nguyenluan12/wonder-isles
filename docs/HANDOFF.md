@@ -221,6 +221,12 @@ Kịch bản và danh sách việc: `docs/superpowers/specs/2026-12-18-hoat-hinh
   - Giao diện `WorksheetPanel.tsx` nằm trong báo cáo từng bé: chọn kỹ năng, "Đổi đề khác", In.
   - Khi in: lớp chung `.print-sheet` (giấy khen cũng dùng). Named page `@page worksheet` khổ A4 dọc, `@page cert` khổ A4 ngang. Đáp án in sang trang 2 (`break-before`). Đã kiểm bằng `page.pdf`.
   - E2E nhà: chờ món đặt được ghi xuống IndexedDB rồi mới reload (trước đây thỉnh thoảng lỗi do chạy đua).
+- **M. Thẻ "Góc phụ huynh có gì?"**, ĐÃ xong: `ParentGuide` trong `ParentScreen.tsx`, khóa i18n `guide.*`. Bấm ẩn thì nhớ bằng localStorage `qdtt-parent-guide`. Có tính năng mới cho phụ huynh thì thêm một dòng vào `GUIDE_ITEMS`.
+- **N. Bầu trời theo giờ thật**, ĐÃ xong:
+  - Hàm `shell/daypart.ts`: sáng 5–10 giờ, ngày 10–17 giờ, chiều 17–19 giờ, đêm 19–5 giờ.
+  - MapScreen có `data-daypart` và lớp `.sky-tint` (trăng, sao, mặt trời).
+  - Ban đêm thú thêm câu `map.lateNudge` nhắc đi ngủ sớm.
+  - Test cố định giờ bằng `vi.useFakeTimers({ toFake: ["Date"] })`. Khi chụp màn hình thì dùng `page.clock.setFixedTime`.
 
 ## Việc kế tiếp đề xuất (đo ngày 2026-12-18)
 1. **Giảm gói chính.** Ban đầu `dist/assets/index-*.js` nặng 1,4 MB (394 KB gzip), sau khi bỏ trùng SVG còn 367 KB. Các phần lớn:
