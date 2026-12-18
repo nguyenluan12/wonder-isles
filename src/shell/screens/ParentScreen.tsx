@@ -11,6 +11,7 @@ import { QuestionStudio } from "./QuestionStudio";
 import { SyncPanel } from "./SyncPanel";
 import { ClassOverview } from "./ClassOverview";
 import { AssignPanel } from "./AssignPanel";
+import { Certificate } from "../components/Certificate";
 import { skillsForTier } from "../hooks";
 import { houseLevel, levelDef } from "../../core/home";
 import { earnedByReason, totalSpent } from "../../core/wallet";
@@ -69,6 +70,7 @@ function Report({ profileId }: { profileId: string }) {
   const deleteProfile = useGame((s) => s.deleteProfile);
   const setTier = useGame((s) => s.setTier);
   const [report, setReport] = useState<ProfileReport | null>(null);
+  const [cert, setCert] = useState<string | null>(null);
 
   useEffect(() => {
     let alive = true;
@@ -107,6 +109,32 @@ function Report({ profileId }: { profileId: string }) {
           setReport({ ...report, settings: next });
         }}
       />
+
+      {regions.some((r) => isRegionConquered(r, progress.nodes)) && (
+        <div className="cert-list">
+          <h3>{t("cert.listTitle")}</h3>
+          {regions
+            .filter((r) => isRegionConquered(r, progress.nodes))
+            .map((r) => (
+              <button key={r.id} type="button" className="btn" onClick={() => setCert(r.id)}>
+                {t("cert.openFor", { region: r.name })}
+              </button>
+            ))}
+        </div>
+      )}
+      {cert && (
+        <div className="cert-overlay" role="dialog" aria-modal="true" aria-label={t("cert.title")}>
+          <Certificate profile={profile} progress={progress} regionId={cert} />
+          <div className="cert-actions">
+            <button type="button" className="btn" onClick={() => setCert(null)}>
+              {t("common.back")}
+            </button>
+            <button type="button" className="btn btn-primary" onClick={() => window.print()}>
+              {t("cert.print")}
+            </button>
+          </div>
+        </div>
+      )}
 
       <h3>{t("parent.week")}</h3>
       <WeekChart week={week} limitMinutes={settings.dailyLimitMinutes} />

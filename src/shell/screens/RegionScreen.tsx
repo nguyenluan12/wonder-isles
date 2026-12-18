@@ -70,6 +70,11 @@ export function RegionScreen() {
         </div>
       )}
       {status.conquered && !status.foggy && <p className="lit-banner"><Asset k="lighthouse" size="md" decorative /> {t("region.lit")}</p>}
+      {status.conquered && (
+        <button type="button" className="btn cert-open" onClick={() => navigate(`/certificate/${region.id}`)}>
+          <Asset k="ui-trophy" size="sm" decorative /> {t("cert.open")}
+        </button>
+      )}
 
       <div className="trail" style={{ height }}>
         <svg className="trail-path" viewBox={`0 0 100 ${height}`} preserveAspectRatio="none" aria-hidden>

@@ -9,6 +9,7 @@ import { IrisLayer } from "./shell/components/Iris";
 
 // Màn hồ sơ tải ngay; các màn khác tải khi cần để mở app nhanh hơn.
 const DevGallery = lazy(() => import("./shell/screens/DevGallery").then((m) => ({ default: m.DevGallery })));
+const CertificateScreen = lazy(() => import("./shell/screens/CertificateScreen").then((m) => ({ default: m.CertificateScreen })));
 const BadgesScreen = lazy(() => import("./shell/screens/BadgesScreen").then((m) => ({ default: m.BadgesScreen })));
 const CreateProfileScreen = lazy(() =>
   import("./shell/screens/CreateProfileScreen").then((m) => ({ default: m.CreateProfileScreen })),
@@ -75,6 +76,7 @@ function AnimatedRoutes() {
             <Route path="/home" element={<HomeScreen />} />
             <Route path="/home/:roomId" element={<RoomScreen />} />
             <Route path="/badges" element={<BadgesScreen />} />
+            <Route path="/certificate/:regionId" element={<CertificateScreen />} />
           </Route>
           {import.meta.env.DEV && <Route path="/dev/gallery" element={<DevGallery />} />}
           <Route path="*" element={<Navigate to="/" replace />} />

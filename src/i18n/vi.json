@@ -439,5 +439,19 @@
     "classSaved_other": "Đã giao cho {{count}} bạn.",
     "classSkipped_one": "{{count}} bạn ở dải tuổi không có vùng này nên giữ nguyên.",
     "classSkipped_other": "{{count}} bạn ở dải tuổi không có vùng này nên giữ nguyên."
+  },
+  "cert": {
+    "title": "Giấy khen",
+    "org": "Quần Đảo Tri Thức",
+    "to": "Trân trọng trao tặng bạn nhỏ",
+    "for": "đã vượt qua {{guardian}} và thắp sáng Hải Đăng {{region}} trên {{island}}.",
+    "stars_one": "{{count}} trên {{total}} sao",
+    "stars_other": "{{count}} trên {{total}} sao",
+    "date": "Ngày {{date}}",
+    "sign": "Bạn đồng hành: {{name}}",
+    "print": "In giấy khen",
+    "open": "Giấy khen của em",
+    "listTitle": "Giấy khen",
+    "openFor": "Giấy khen: {{region}}"
   }
 }

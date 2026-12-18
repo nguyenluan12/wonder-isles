@@ -656,6 +656,42 @@ describe("assigning work", () => {
   });
 });
 
+describe("certificate", () => {
+  async function withConquered(hash: string) {
+    const repo = new MemoryRepo();
+    const store = createGameStore(repo, { persistent: true });
+    await store.getState().loadProfiles();
+    await store.getState().createProfile({ name: "Na", age: 6, species: "tho-ngoc" });
+    const id = store.getState().profile!.id;
+    const nodes = Object.fromEntries(
+      ["lesson", "practice-1", "practice-2", "practice-3", "challenge"].map((n) => [`rung-cong-tru.${n}`, { completed: true, stars: 3 as const }]),
+    );
+    await repo.saveProgress({ ...(await repo.getProgress(id)), nodes });
+    await store.getState().selectProfile(id);
+    window.location.hash = hash;
+    render(
+      <GameProvider store={store}>
+        <App />
+      </GameProvider>,
+    );
+  }
+
+  it("opens a printable certificate from a conquered region", async () => {
+    await withConquered("#/region/rung-cong-tru");
+    fireEvent.click(await screen.findByRole("button", { name: /Giấy khen của em/ }));
+    const cert = await screen.findByRole("article", { name: "Giấy khen" });
+    expect(within(cert).getByText("Na")).toBeInTheDocument();
+    expect(within(cert).getByText(/thắp sáng Hải Đăng Rừng Cộng Trừ/)).toBeInTheDocument();
+    expect(within(cert).getByLabelText("15 trên 15 sao")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "In giấy khen" })).toBeInTheDocument();
+  });
+
+  it("is not available for a region that is not conquered yet", async () => {
+    await withConquered("#/certificate/bai-hinh-khoi");
+    await waitFor(() => expect(window.location.hash).toBe("#/map"));
+  });
+});
+
 describe("Đảo Của Em", () => {
   it("appears on the map and plays the parent's questions", async () => {
     await renderApp("#/map", async (store) => {
