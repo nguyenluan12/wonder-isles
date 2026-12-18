@@ -602,6 +602,9 @@ describe("question studio", () => {
 
     fireEvent.click(screen.getByRole("button", { name: /Sửa câu: Chú mèo tên là gì/ }));
     expect(screen.getByLabelText(/Đoạn văn đọc hiểu/)).toHaveValue(story);
+    fireEvent.click(screen.getByRole("checkbox", { name: /Câu bằng tiếng Anh/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Lưu thay đổi" }));
+    await waitFor(() => expect(store.getState().customQuestions[0]).toMatchObject({ passage: story, lang: "en-US" }));
 
     await act(() => store.getState().saveCustomQuestions([
       ...store.getState().customQuestions,

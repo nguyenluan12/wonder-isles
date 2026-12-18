@@ -12,7 +12,7 @@ export function PastePanel({ set, onAdd }: { set: { setId: string; setName: stri
       <summary>{t("studio.paste")}</summary>
       <p>{t("studio.pasteHelp")}</p>
       <ul className="paste-examples">
-        {[...CUSTOM_KINDS, "passage"].map((k) => (
+        {[...CUSTOM_KINDS, "passage", "lang"].map((k) => (
           <li key={k}>
             <code>{t(`studio.pasteEx_${k}`)}</code>
           </li>

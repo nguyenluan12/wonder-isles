@@ -19,6 +19,8 @@ export type Draft = {
   pictureOnly: boolean;
   /** Đoạn văn đọc hiểu (trắc nghiệm, đúng/sai). */
   passage: string;
+  /** Câu bằng tiếng Anh (đọc giọng Anh). */
+  english: boolean;
 };
 
 export const emptyDraft = (kind: CustomKind = "choice"): Draft => ({
@@ -34,12 +36,18 @@ export const emptyDraft = (kind: CustomKind = "choice"): Draft => ({
   answerImages: [null, null, null, null],
   pictureOnly: false,
   passage: "",
+  english: false,
 });
 
 export const KIND_HAS_PICTURE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: true, order: false, pairs: false };
 
 /** Form → câu hỏi (chưa gắn id/bộ đề). */
 export function draftToQuestion(d: Draft): Omit<CustomQuestion, "id"> {
+  const q = draftToQuestionText(d);
+  return d.english ? { ...q, lang: "en-US" } : q;
+}
+
+function draftToQuestionText(d: Draft): Omit<CustomQuestion, "id"> {
   const prompt = d.prompt.trim();
   const passage = KIND_HAS_PASSAGE[d.kind] && d.passage.trim() ? { passage: d.passage.trim() } : {};
   const image = { ...(KIND_HAS_PICTURE[d.kind] && d.image ? { image: d.image } : {}), ...passage };
@@ -71,6 +79,7 @@ export function questionToDraft(q: CustomQuestion): Draft {
   d.prompt = q.prompt;
   d.image = q.image ?? null;
   d.passage = q.passage ?? "";
+  d.english = q.lang === "en-US";
   switch (d.kind) {
     case "choice":
       d.correct = q.answers[0] ?? "";

@@ -259,3 +259,29 @@ describe("reading passages", () => {
     expect(SAMPLE_SETS.some((set) => set.questions.filter((x) => x.passage).length >= CUSTOM_MIN)).toBe(true);
   });
 });
+
+describe("English questions", () => {
+  const en: CustomQuestion = { id: "e1", kind: "choice", prompt: "What color is the dog?", answers: ["brown", "black"], passage: "Tom has a brown dog.", lang: "en-US" };
+
+  it("are read aloud in English: the question, the passage and the words to put in order", () => {
+    const item = previewItem(en)!;
+    expect(item.promptLang).toBe("en-US");
+    expect((item.payload as MultipleChoicePayload).passageLang).toBe("en-US");
+    const order = previewItem({ id: "e2", kind: "order", prompt: "Make a sentence", answers: ["I", "like", "cats"], lang: "en-US" })!;
+    expect(order.promptLang).toBe("en-US");
+    expect(order.payload).toMatchObject({ lang: "en-US" });
+    expect(previewItem(q(1))!.promptLang).toBe("vi-VN");
+  });
+
+  it("keep their language in question files and class sets", () => {
+    const back = parseQuestionsFile(exportQuestions([en]));
+    expect(back.ok && back.value[0]?.lang).toBe("en-US");
+    expect(parseSharedQuestions([{ ...en, lang: "fr-FR" }])).toEqual([]);
+  });
+
+  it("can be pasted after a line @en (and @vi switches back)", () => {
+    const r = parsePastedQuestions(["@en", "What is this? | a cat | a dog", "@vi", "Đây là gì? | con mèo | con chó"].join("\n"));
+    expect(r.errors).toEqual([]);
+    expect(r.questions.map((x) => x.lang)).toEqual(["en-US", undefined]);
+  });
+});

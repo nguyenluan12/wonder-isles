@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { hashString, mulberry32, shuffle } from "../lib/random";
-import { TIERS, type Item, type Region, type SubjectModule, type Tier } from "./types";
+import { TIERS, type Item, type Region, type SpeechLang, type SubjectModule, type Tier } from "./types";
 
 /** Dạng câu tự soạn, mỗi dạng ứng với một mini-game có sẵn. */
 export const CUSTOM_KINDS = ["choice", "truefalse", "number", "order", "pairs"] as const;
@@ -31,6 +31,8 @@ export type CustomQuestion = {
   pictureOnly?: boolean;
   /** Đoạn văn đọc hiểu hiện trên câu hỏi (trắc nghiệm, đúng/sai). */
   passage?: string;
+  /** Câu bằng tiếng Anh: đọc đề, đoạn văn, các bước sắp xếp bằng giọng Anh (không có = tiếng Việt). */
+  lang?: "en-US";
 };
 
 export const CUSTOM_MIN = 6;
@@ -83,9 +85,10 @@ function toItem(q: CustomQuestion, tier: Tier, skillId: string): Item | null {
   if (questionProblem(q) !== null) return null;
   const answers = clean(q.answers);
   const prompt = q.prompt.trim();
-  const base = { id: `custom:${tier}:${q.id}`, skillId, tier, difficulty: 1 as const, prompt, promptLang: "vi-VN" as const };
+  const lang: SpeechLang = q.lang ?? "vi-VN";
+  const base = { id: `custom:${tier}:${q.id}`, skillId, tier, difficulty: 1 as const, prompt, promptLang: lang };
   const passageText = q.passage?.trim().slice(0, PASSAGE_MAX);
-  const visuals = { ...(q.image ? { visuals: [{ asset: q.image, count: 1 }] } : {}), ...(passageText ? { passage: passageText } : {}) };
+  const visuals = { ...(q.image ? { visuals: [{ asset: q.image, count: 1 }] } : {}), ...(passageText ? { passage: passageText, passageLang: lang } : {}) };
   switch (q.kind ?? "choice") {
     case "choice": {
       const images = q.answers.map((a, i) => ({ text: a.trim(), image: q.answerImages?.[i] ?? null })).filter((x) => x.text);
@@ -121,7 +124,7 @@ function toItem(q: CustomQuestion, tier: Tier, skillId: string): Item | null {
         ...base,
         minigame: "order-sequence",
         hints: ["Cái gì đến trước nhỉ?", `Đầu tiên là: ${answers[0]}`, `Thứ tự đúng: ${answers.join(" → ")}`],
-        payload: { tokens: answers, lang: "vi-VN" },
+        payload: { tokens: answers, lang },
       };
     case "pairs": {
       const pairs = (q.pairs ?? []).filter((p) => p.left.trim() || p.right.trim()).map((p) => ({ left: p.left.trim(), right: p.right.trim() }));
@@ -198,14 +201,20 @@ const ORDER_SPLIT = /\s*(?:->|→)\s*/;
  * - `Câu hỏi | bước 1 -> bước 2 -> bước 3` → sắp xếp
  * - `Câu hỏi | mèo = cat | chó = dog` → nối cặp
  * - `> Đoạn văn…` → đoạn văn đọc hiểu cho các câu trắc nghiệm/đúng-sai bên dưới; `>` trống để thôi
+ * - `@en` → các câu bên dưới bằng tiếng Anh (đọc giọng Anh); `@vi` để trở lại tiếng Việt
  */
 export function parsePastedQuestions(text: string, set?: { setId: string; setName: string }): PasteResult {
   const questions: CustomQuestion[] = [];
   const errors: PasteResult["errors"] = [];
   let passage = "";
+  let english = false;
   text.split(/\r?\n/).forEach((raw, i) => {
     const line = raw.trim();
     if (!line || line.startsWith("#")) return;
+    if (/^@(en|vi)$/i.test(line)) {
+      english = line.toLowerCase() === "@en";
+      return;
+    }
     if (line.startsWith(">")) {
       passage = line.slice(1).trim().slice(0, PASSAGE_MAX);
       return;
@@ -227,6 +236,7 @@ export function parsePastedQuestions(text: string, set?: { setId: string; setNam
       q = { ...base, kind: "choice", answers: rest.slice(0, 4) };
     }
     if (q && passage && KIND_HAS_PASSAGE[q.kind ?? "choice"]) q.passage = passage;
+    if (q && english) q.lang = "en-US";
     if (q && questionProblem(q) === null) questions.push(q);
     else errors.push({ line: i + 1, text: line });
   });
@@ -288,6 +298,7 @@ const SharedQuestionSchema = z.object({
   answerImages: z.array(z.string().min(1).max(40).nullable()).max(6).optional(),
   pictureOnly: z.boolean().optional(),
   passage: z.string().max(PASSAGE_MAX).optional(),
+  lang: z.literal("en-US").optional(),
   setName: z.string().min(1).max(60).optional(),
 });
 

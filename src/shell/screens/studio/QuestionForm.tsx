@@ -333,6 +333,15 @@ export function QuestionForm({
           </fieldset>
         )}
 
+        <label className="studio-check">
+          <input
+            type="checkbox"
+            checked={draft.english}
+            onChange={(e) => setDraft({ ...draft, english: e.target.checked })}
+          />
+          {t("studio.english")}
+        </label>
+
         {touched && problem !== null && (
           <p className="studio-problem">{t(`studio.problem_${problem}`)}</p>
         )}
