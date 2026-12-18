@@ -656,6 +656,21 @@ describe("assigning work", () => {
   });
 });
 
+describe("sky by the clock", () => {
+  it("turns the map to night with stars, and the companion suggests going to bed early", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date(2026, 11, 18, 21, 0));
+    try {
+      const { container } = await renderAppWithContainer("#/map", withChild(6));
+      expect(await screen.findByText(/đi ngủ sớm nhé/)).toBeInTheDocument();
+      expect(container.querySelector(".map-screen")).toHaveAttribute("data-daypart", "night");
+      expect(container.querySelectorAll(".sky-star").length).toBeGreaterThan(5);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});
+
 describe("parent guide", () => {
   it("explains what the parent corner offers and can be hidden for good", async () => {
     localStorage.removeItem("qdtt-parent-guide");

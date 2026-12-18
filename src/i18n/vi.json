@@ -49,7 +49,8 @@
     "goalNudge": "Còn {{count}} vỏ nữa là đủ mua {{name}} đó!",
     "suggestAssigned": "Chào {{name}}! Có bài được giao nè: {{region}}. Mình cùng làm nhé?",
     "assignedNote": "Lời nhắn: “{{note}}”",
-    "assigned": "Bài được giao"
+    "assigned": "Bài được giao",
+    "lateNudge": "Trời tối rồi, mình học một chút rồi đi ngủ sớm nhé!"
   },
   "region": {
     "patrolTitle": "Sương mù đang phủ {{region}}!",

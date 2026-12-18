@@ -1114,3 +1114,17 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .parent-guide h2 { margin: 0 0 6px; font-size: 1.1rem; color: #0e7490; }
 .parent-guide ul { margin: 0 0 10px; padding-left: 0; list-style: none; display: grid; gap: 4px; font-weight: 600; }
 @media print { .parent-guide { display: none !important; } }
+/* Bầu trời theo giờ thật */
+.sky-tint { position: absolute; inset: 0; pointer-events: none; z-index: 0; transition: background 1s; }
+[data-daypart="morning"] .sky-tint { background: linear-gradient(180deg, #fde68a55, transparent 45%); }
+[data-daypart="evening"] .sky-tint { background: linear-gradient(180deg, #fb923c77, #f472b633 45%, #7c3aed22); }
+[data-daypart="night"] .sky-tint { background: linear-gradient(180deg, #1e1b4bcc, #1e3a8a88 55%, #0f172a77); }
+[data-daypart="night"] .map-companion .companion-say, [data-daypart="night"] .island-name { box-shadow: 0 0 0 3px #fde04755, 0 3px 0 #0002; }
+.sky-moon { position: absolute; right: 9%; top: 5%; width: 44px; height: 44px; border-radius: 50%; background: #fef9c3; box-shadow: 0 0 24px 8px #fef08a88, inset -10px -4px 0 #fde68a; }
+.sky-star { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #fff; box-shadow: 0 0 6px 2px #fff8; animation: sky-twinkle 2.4s ease-in-out infinite; }
+.sky-sun { position: absolute; left: 8%; top: 4%; width: 70px; height: 70px; border-radius: 50%; background: radial-gradient(circle, #fde047 40%, #fb923c00 72%); }
+[data-daypart="evening"] .sky-sun { left: auto; right: 6%; top: 10%; background: radial-gradient(circle, #fb923c 38%, #f43f5e00 72%); }
+@keyframes sky-twinkle { 50% { opacity: 0.3; transform: scale(0.6); } }
+@media (prefers-reduced-motion: reduce) { .sky-star { animation: none; } }
+.map-screen[data-daypart="night"] { background: linear-gradient(180deg, #312e81, #1e3a8a 60%, #1e40af); }
+.map-screen[data-daypart="evening"] { background: linear-gradient(180deg, #fdba74, #f9a8d4 40%, #93c5fd); }

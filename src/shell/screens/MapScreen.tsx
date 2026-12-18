@@ -13,6 +13,7 @@ import { SeaBackground } from "../components/SeaBackground";
 import { Companion } from "../components/Companion";
 import { Counter, TopBar } from "../components/TopBar";
 import { assignmentStatus, suggestNext } from "../suggest";
+import { dayPart } from "../daypart";
 import { GoalCard } from "../components/home/GoalCard";
 import { homeItem, houseLevel, levelDef } from "../../core/home";
 import { vehicleDef } from "../../core/vehicles";
@@ -54,10 +55,13 @@ export function MapScreen() {
   // Nối việc học với món bé đang để dành (heo đất).
   const goal = profile.home.goal ? homeItem(profile.home.goal) : undefined;
   const goalMissing = goal ? goal.price - profile.shells : 0;
-  const nudge = goal && goalMissing > 0 && suggestion.kind !== "done" ? ` ${t("map.goalNudge", { count: goalMissing, name: goal.name })}` : "";
+  const part = dayPart(new Date());
+  const nudge =
+    (goal && goalMissing > 0 && suggestion.kind !== "done" ? ` ${t("map.goalNudge", { count: goalMissing, name: goal.name })}` : "") +
+    (part === "night" ? ` ${t("map.lateNudge")}` : "");
 
   return (
-    <main className="screen sea map-screen">
+    <main className="screen sea map-screen" data-daypart={part}>
       <TopBar>
         <Counter icon="star" value={totalStars(progress.nodes)} label={t("common.stars")} />
         <Counter icon="shell" value={profile.shells} label={t("common.shells")} />
@@ -107,6 +111,17 @@ export function MapScreen() {
 
       <div className="map">
         <SeaBackground />
+        <span className="sky-tint" aria-hidden>
+          {part === "night" && (
+            <>
+              <span className="sky-moon" />
+              {[8, 22, 37, 55, 68, 81, 92, 15, 47, 74].map((x, i) => (
+                <span key={x} className="sky-star" style={{ left: `${x}%`, top: `${4 + ((i * 17) % 38)}%`, animationDelay: `${(i % 5) * 0.6}s` }} />
+              ))}
+            </>
+          )}
+          {(part === "evening" || part === "morning") && <span className="sky-sun" />}
+        </span>
         {getSubjects().map((subject, index) => {
           const regions = regionsForTier(subject, profile.tier);
           if (regions.length === 0) return null;
