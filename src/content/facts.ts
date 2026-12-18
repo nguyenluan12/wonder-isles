@@ -61,7 +61,7 @@ export const FUN_FACTS: Record<string, readonly string[]> = {
   ],
   "lang-chu-cai": [
     "Bảng chữ cái tiếng Việt có 29 chữ cái, từ a đến y.",
-    "Tiếng Việt có 6 thanh: ngang, sắc, huyền, hỏi, ngã, nặng — cùng là “ma” mà đổi dấu là đổi nghĩa!",
+    "Tiếng Việt có 6 thanh: ngang, huyền, sắc, hỏi, ngã, nặng — cùng là “ma” mà đổi dấu là đổi nghĩa!",
     "Các chữ ă, â, ê, ô, ơ, ư là chữ a, e, o, u đội thêm mũ, móc hoặc trăng để thành âm mới.",
     "Chữ Quốc ngữ em đang học dùng chữ cái La-tinh, đã có từ khoảng 400 năm trước.",
     "Thần chú nhớ dấu: “Chị Huyền mang Nặng Ngã đau, anh Ngang Sắc thuốc Hỏi đâu mà làm.”",

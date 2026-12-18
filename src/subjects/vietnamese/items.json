@@ -2117,18 +2117,18 @@
     "tier": "tan",
     "difficulty": 5,
     "minigame": "order-sequence",
-    "prompt": "Xếp theo thứ tự các thanh: ngang, sắc, huyền, hỏi, ngã, nặng",
+    "prompt": "Xếp theo thứ tự các thanh: ngang, huyền, sắc, hỏi, ngã, nặng",
     "promptLang": "vi-VN",
     "hints": [
       "Bắt đầu bằng tiếng không có dấu.",
-      "Sau thanh ngang là sắc, rồi huyền.",
-      "ma · má · mà · mả · mã · mạ"
+      "Sau thanh ngang là huyền, rồi sắc.",
+      "ma · mà · má · mả · mã · mạ"
     ],
     "payload": {
       "tokens": [
         "ma",
-        "má",
         "mà",
+        "má",
         "mả",
         "mã",
         "mạ"
