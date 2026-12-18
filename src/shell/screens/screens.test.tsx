@@ -961,3 +961,16 @@ describe("class worksheets", () => {
     expect(key).toHaveTextContent(/Bình:/);
   });
 });
+
+describe("profile list for a class", () => {
+  it("orders many profiles like a class list (by given name) so each child finds their card", async () => {
+    await renderApp("#/", async (s) => {
+      for (const name of ["Trần Bình", "Lê Chi", "Nguyễn An", "Phạm Dũng", "Vũ Em", "Hồ Giang", "Mai Hoa"]) {
+        await s.getState().createProfile({ name, age: 6, species: "cu-meo", select: false });
+      }
+    });
+    await screen.findByText("Nguyễn An");
+    const names = [...document.querySelectorAll(".profile-card .profile-name")].map((n) => n.textContent);
+    expect(names.slice(0, 7)).toEqual(["Nguyễn An", "Trần Bình", "Lê Chi", "Phạm Dũng", "Vũ Em", "Hồ Giang", "Mai Hoa"]);
+  });
+});

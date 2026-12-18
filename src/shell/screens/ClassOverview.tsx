@@ -6,6 +6,7 @@ import type { ProfileReport } from "../../state/gameStore";
 import { regionsForTier } from "../hooks";
 import { classCsv, classRow, type ClassRow } from "./classReport";
 import { ClassSheets } from "./ClassSheets";
+import { compareVietnameseNames } from "../../lib/names";
 
 /**
  * Tab "Lớp học": mọi hồ sơ trên máy trong một bảng (giáo viên / gia đình nhiều con),
@@ -33,7 +34,7 @@ export function ClassOverview({ onOpen }: { onOpen(profileId: string): void }) {
 
   if (!reports) return null;
   const subjects = getSubjects();
-  const rows: ClassRow[] = reports.map((r) => classRow(r, subjects)).sort((a, b) => a.name.localeCompare(b.name, "vi"));
+  const rows: ClassRow[] = reports.map((r) => classRow(r, subjects)).sort((a, b) => compareVietnameseNames(a.name, b.name));
   /** Giao một vùng cho mọi bé có vùng đó trong dải tuổi của mình; bé khác giữ nguyên. */
   const assignAll = async () => {
     const fits = (r: ProfileReport) => !bulk || subjects.some((s) => regionsForTier(s, r.profile.tier).some((x) => x.id === bulk));
@@ -159,7 +160,7 @@ export function ClassOverview({ onOpen }: { onOpen(profileId: string): void }) {
           {t("class.sheets")}
         </button>
       </div>
-      {sheets && <ClassSheets reports={reports} onClose={() => setSheets(false)} />}
+      {sheets && <ClassSheets reports={[...reports].sort((a, b) => compareVietnameseNames(a.profile.name, b.profile.name))} onClose={() => setSheets(false)} />}
     </section>
   );
 }

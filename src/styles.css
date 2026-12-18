@@ -1294,3 +1294,7 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 }
 /* Tờ in dài (phiếu cả lớp, bộ đề dài): .screen không được cắt hay làm mốc định vị cho tờ in. */
 @media print { body:has(.print-sheet) .screen { overflow: visible !important; position: static !important; height: auto !important; } }
+.profile-grid[data-many] { gap: 10px; }
+.profile-grid[data-many] .profile-card { width: 104px; min-height: 0; padding: 8px; }
+.profile-grid[data-many] .profile-avatar { width: 64px; height: 64px; }
+.profile-grid[data-many] .profile-name { font-size: 0.95rem; }

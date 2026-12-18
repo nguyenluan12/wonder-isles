@@ -5,11 +5,16 @@ import { useGame } from "../../state/GameProvider";
 import { SeaBackground } from "../components/SeaBackground";
 import { CompanionArt } from "../components/CompanionArt";
 import { Asset } from "../components/Asset";
+import { compareVietnameseNames } from "../../lib/names";
+
+const CLASS_SIZE = 6;
 
 export function ProfilesScreen() {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const profiles = useGame((s) => s.profiles);
+  const all = useGame((s) => s.profiles);
+  // Nhiều hồ sơ (lớp học): xếp theo tên như danh sách lớp để bé dễ tìm mình; ít hồ sơ (gia đình): giữ thứ tự tạo.
+  const profiles = all.length > CLASS_SIZE ? [...all].sort((a, b) => compareVietnameseNames(a.name, b.name)) : all;
   const selectProfile = useGame((s) => s.selectProfile);
 
   const open = async (id: string) => {
@@ -39,7 +44,7 @@ export function ProfilesScreen() {
       </h1>
       <p className="tagline">{t("app.tagline")}</p>
       {profiles.length > 0 && <h2>{t("profiles.whoIsPlaying")}</h2>}
-      <div className="profile-grid">
+      <div className="profile-grid" data-many={profiles.length > CLASS_SIZE ? "true" : undefined}>
         {profiles.map((p) => (
           <motion.button
             type="button"
