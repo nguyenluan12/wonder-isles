@@ -30,7 +30,7 @@ Trước khi commit: `npm run verify` (typecheck → unit → E2E, dừng ở l�
 | `assets/theme.ts` | Theme pack: khóa tài nguyên → emoji tạm | — |
 | `i18n/vi.json` | Mọi chuỗi UI. Khóa chứa `.` thì thay bằng `_` (vd. errorTags) | — |
 
-Router: HashRouter (`src/App.tsx`, các màn lazy-load). Luồng: `/` hồ sơ → `/new` (tên → tuổi → trứng → nở → kiểm tra hành trang) → `/map` → `/island/:id` (nếu đảo có >1 vùng cho dải tuổi) → `/region/:id` → `/play/:regionId/:nodeId` | `/patrol/:regionId`; `/shop`, `/home` → `/home/:roomId`, `/parent`.
+Router: HashRouter (`src/App.tsx`, các màn lazy-load). Luồng: `/` hồ sơ → `/new` (tên → tuổi → trứng → nở → kiểm tra hành trang) → `/map` → `/island/:id` (nếu đảo có >1 vùng cho dải tuổi) → `/region/:id` → `/play/:regionId/:nodeId` | `/patrol/:regionId`; `/shop`, `/home` → `/home/:roomId`, `/parent` (cổng phép nhân → chọn vai trò Phụ huynh/Giáo viên → các mục; code ở `shell/screens/adult/`, soạn đề ở `shell/screens/studio/`).
 
 Thú đồng hành: 7 loài (thêm loài: xem HANDOFF mục "Linh vật"). Khu nhà kiểu Avatar: chạm sàn để đi, cửa sang phòng bên (`shell/components/home/walk.ts`).
 

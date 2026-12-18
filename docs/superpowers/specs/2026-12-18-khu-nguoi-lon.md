@@ -1,5 +1,7 @@
 # Khu người lớn — phụ huynh & giáo viên (spec 2026-12-18)
 
+> Trạng thái: mục 1, 2, 3 ĐÃ xong (commit 03e6d03, 98f58fb). Chi tiết kỹ thuật ở HANDOFF.
+
 Phản hồi chủ dự án: vai trò phụ huynh/giáo viên chưa rõ; tạo tài khoản khó; soạn đề/bài tập hạn chế, "chưa sử dụng được".
 
 ## Chẩn đoán

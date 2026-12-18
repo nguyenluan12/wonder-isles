@@ -252,6 +252,26 @@ Kịch bản và danh sách việc: `docs/superpowers/specs/2026-12-18-hoat-hinh
   - Kiểu chơi "nối số" cho Toán Mầm.
   - Thí nghiệm âm thanh cho vùng mới.
 
+## Khu người lớn: phụ huynh & giáo viên (2026-12-18) — spec `docs/superpowers/specs/2026-12-18-khu-nguoi-lon.md`
+Phản hồi chủ dự án: vai trò chưa rõ, tạo tài khoản khó, soạn đề "chưa dùng được". Đã làm:
+- **Bộ đề v2** (`content/custom.ts`, giao diện `screens/QuestionStudio.tsx` + `screens/studio/*`):
+  - 5 dạng câu, chạy trên mini-game có sẵn: trắc nghiệm, đúng/sai, điền số (number-input), sắp xếp (order-sequence, đọc tiếng Việt), nối cặp (drag-match).
+  - Thêm trường tùy chọn vào `CustomQuestion` (`kind`, `pairs`, `setId`, `setName`), nên không phải đổi lưu trữ hay đồng bộ.
+  - Mỗi bộ đủ `CUSTOM_MIN` = 6 câu thành một vùng `open: true` trên Đảo Của Em (`Region.open` bỏ khóa theo thứ tự). Bộ mặc định giữ id `bo-cau-hoi`; bộ khác là `bo-de-<setId>` và dùng chung Hộ Vệ Kỳ Lân (`guardianKey()` trong `assets/theme.ts`).
+  - Giao diện: sửa câu, "Chơi thử" (`QuestionPreview`), dán nhiều dòng (`parsePastedQuestions`, ngăn bằng `|` hoặc Tab), bộ mẫu `SAMPLE_SETS`, in phiếu có đáp án (`SetSheet`), file chia sẻ v2 (vẫn đọc được v1).
+  - Vùng tự soạn tự xuất hiện trong "Giao bài" và "Giao cho cả lớp".
+- **Vai trò** (`screens/adult/role.ts`, localStorage `qdtt-adult-role`):
+  - Sau cổng phép nhân, `RolePicker` hỏi "Bạn là…". Phụ huynh thấy: Các con · Soạn bài · Tài khoản. Giáo viên thấy: Lớp học · Soạn bài · Tài khoản.
+  - Hướng dẫn riêng theo vai trò (`qdtt-parent-guide` / `qdtt-teacher-guide`).
+  - Báo cáo một bé chia 3 mục con: Tổng quan, Bài tập (giao bài, phiếu), Cài đặt (dải học, giới hạn giờ, xem trước bạn bè, xóa).
+- **Thêm hồ sơ không qua ấp trứng** (`adult/AddChildren.tsx`): phụ huynh nhập tên + tuổi; giáo viên dán danh sách tên (bỏ số thứ tự, bỏ trùng, bỏ tên đã có), chọn lớp → tuổi. `createProfile({ select: false })`, thú chọn ngẫu nhiên.
+- **Tài khoản** (`adult/AccountPanel.tsx`, thay cho SyncPanel):
+  - Nói rõ tài khoản để làm gì và rằng không bắt buộc.
+  - Tab "Tạo tài khoản mới" / "Tôi đã có tài khoản"; nhập lại mật khẩu, hiện/ẩn mật khẩu; bước "Gần xong rồi!" chờ xác nhận email.
+  - Quên mật khẩu → đặt mật khẩu mới. Lỗi Supabase được dịch sang tiếng Việt ở `adult/authErrors.ts`.
+  - `syncService` chuyển sang `flowType: "pkce"`. Liên kết trong email quay về `?auth=confirm|reset#/parent`; khi khởi động, app đổi `code` lấy phiên đăng nhập và đặt `status.recovery` / `status.notice`.
+  - **Việc chủ dự án cần làm trên Supabase:** vào Authentication → URL Configuration → Redirect URLs, thêm `http://localhost:5173/**` và địa chỉ bản chạy thật. Nếu không, liên kết xác nhận/đặt lại mật khẩu sẽ về Site URL mặc định. Phần này chưa thử được với máy chủ thật.
+
 ## Việc kế tiếp đề xuất (đo ngày 2026-12-18)
 1. **Giảm gói chính.** Ban đầu `dist/assets/index-*.js` nặng 1,4 MB (394 KB gzip), sau khi bỏ trùng SVG còn 367 KB. Các phần lớn:
    - `art.generated.ts`: 373 KB thô / 121 KB gzip.
