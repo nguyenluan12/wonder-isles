@@ -13,6 +13,7 @@ npm run typecheck      # tsc --noEmit (TypeScript 7)
 npm run build
 npm run test:e2e       # Playwright (cổng 5199, --bypass-lock vì có thể có dev server khác)
 npm run validate:content  # chỉ test nội dung (src/content)
+npm run test:supabase  # thử thật với Supabase (cần tài khoản thử QDTT_IT_EMAIL/PASSWORD trong .env.local)
 ```
 Trước khi commit: `npm run verify` (typecheck → unit → E2E, dừng ở lỗi đầu tiên). Không lọc output bằng `| grep` trong chuỗi `&&`.
 
