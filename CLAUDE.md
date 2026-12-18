@@ -48,7 +48,7 @@ Mastery `round(0.8m + 0.2·(đúng?100:0))` chỉ lần thử đầu · độ kh
 **Danh sách đảo lúc chạy:** giao diện dùng `getSubjects()` (môn cố định `SUBJECTS` + "Đảo Của Em" tự soạn), không dùng thẳng `SUBJECTS`. `registry.test.ts` chỉ kiểm `SUBJECTS`.
 
 ## Cách mở rộng
-- **Môn mới:** `src/subjects/<mon>/index.ts` (+ JSON) → thêm vào `SUBJECTS` trong `content/registry.ts`. `registry.test.ts` tự kiểm: schema, mỗi vùng×dải có 1 bài Khám phá, ≥14 câu/vùng/dải nếu dùng ngân hàng.
+- **Môn mới:** `src/subjects/<mon>/index.ts` (+ JSON) → thêm vào `SUBJECTS` trong `content/registry.ts`. Thêm id đảo vào `PORTRAIT_ORDER` (`shell/screens/mapLayout.ts`, bản đồ điện thoại dọc), Hộ Vệ cho từng vùng (`components/character/guardians.tsx` + khóa `guardian-<vùng>`), huy hiệu đảo (`core/badges.ts`), `facts.ts`, GLYPHS trong `PlayBackdrop.tsx`. `registry.test.ts` tự kiểm: schema, mỗi vùng×dải có 1 bài Khám phá, ≥14 câu/vùng/dải nếu dùng ngân hàng.
 - **Kiểu chơi mới:** schema payload ở `content/payloads.ts` + `MiniGameTypeSchema` trong `schema.ts`, plugin ở `minigames/<type>/index.tsx`, đăng ký `minigames/registry.ts`, test trong `minigames/minigames.test.tsx`.
 - **Đổi cấu trúc IndexedDB:** thêm `this.version(N+1).stores({...})` trong `dexieRepo.ts` (đang ở version 2), không sửa version cũ; trường mới của Profile/Progress thì bổ sung mặc định trong `normalizeProfile`/`emptyProgress`.
 - **Tài nguyên mới:** thêm khóa vào `assets/theme.ts`.
