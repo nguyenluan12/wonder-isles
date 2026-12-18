@@ -554,6 +554,32 @@ describe("question studio", () => {
     fireEvent.click(await screen.findByRole("tab", { name: /Soạn bài/ }));
   };
 
+  it("makes a ready Math set in one go: pick the operation, level and how many, preview, then add", async () => {
+    const store = await renderApp("#/parent", withChild());
+    await enterStudio();
+    fireEvent.click(await screen.findByRole("button", { name: "Tạo bộ đề mới" }));
+    fireEvent.change(screen.getByLabelText("Tên bộ đề mới"), { target: { value: "Cộng trong phạm vi 10" } });
+    fireEvent.click(screen.getByRole("button", { name: "Tạo" }));
+    await screen.findByText(/Bộ “Cộng trong phạm vi 10” có 0 câu/);
+
+    fireEvent.click(screen.getByText("Tạo nhanh đề Toán"));
+    fireEvent.change(screen.getByLabelText("Phép tính"), { target: { value: "math.add" } });
+    fireEvent.change(screen.getByLabelText("Mức"), { target: { value: "0" } });
+    fireEvent.change(screen.getByLabelText("Số câu"), { target: { value: "10" } });
+    fireEvent.click(screen.getByRole("radio", { name: "Chọn đáp án" }));
+    const preview = screen.getByRole("list", { name: "Câu sẽ thêm" });
+    expect(within(preview).getAllByRole("listitem")).toHaveLength(10);
+    const first = within(preview).getAllByRole("listitem")[0]!.textContent;
+    fireEvent.click(screen.getByRole("button", { name: "Đổi câu khác" }));
+    expect(within(screen.getByRole("list", { name: "Câu sẽ thêm" })).getAllByRole("listitem")[0]!.textContent).not.toBe(first);
+
+    fireEvent.click(screen.getByRole("button", { name: "Thêm 10 câu Toán" }));
+    expect(await screen.findByText(/Bộ “Cộng trong phạm vi 10” đang mở trên Đảo Của Em với 10 câu/)).toBeInTheDocument();
+    const saved = store.getState().customQuestions;
+    expect(saved).toHaveLength(10);
+    expect(saved.every((q) => q.kind === "choice" && q.setName === "Cộng trong phạm vi 10" && q.answers.length === 4)).toBe(true);
+  });
+
   it("lets a grown-up write every kind of question into a named set until it opens on Đảo Của Em", async () => {
     const store = await renderApp("#/parent", withChild());
     await enterStudio();

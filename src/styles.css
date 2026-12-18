@@ -1325,3 +1325,13 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
   .class-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; page: worksheet; }
   .name-card { border-color: #64748b; }
 }
+/* Tạo nhanh đề Toán */
+.studio-math-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.studio-math-grid label { display: grid; gap: 4px; font-weight: 700; }
+.studio-math-kind { display: flex; flex-wrap: wrap; gap: 6px 16px; border: none; padding: 0; margin: 8px 0; }
+.studio-math-kind legend { font-weight: 700; padding: 0; margin-bottom: 4px; }
+.studio-math-preview { columns: 2 160px; margin: 6px 0; padding-left: 26px; font-variant-numeric: tabular-nums; font-weight: 600; }
+.studio-math-preview li { break-inside: avoid; }
+.studio-math-preview strong { margin-left: 4px; color: #15803d; }
+.studio-math-kind label { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+.studio-math-grid select { min-height: 40px; font: inherit; border-radius: 10px; }

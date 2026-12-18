@@ -1,0 +1,100 @@
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import type { CustomQuestion } from "../../../content/custom";
+import { getSubjects } from "../../../content/registry";
+import { WORKSHEET_SKILLS } from "../worksheet";
+import { MATH_LEVELS, mathQuestions } from "./mathSet";
+
+const COUNTS = [6, 10, 15, 20];
+
+/** Tạo nhanh đề Toán: chọn phép tính, mức, số câu và cách trả lời → xem trước → thêm cả loạt vào bộ đề đang mở. */
+export function MathPanel({ onAdd }: { onAdd(qs: Omit<CustomQuestion, "id">[]): Promise<void> }) {
+  const { t } = useTranslation();
+  const skills = (getSubjects().find((s) => s.id === "math")?.skills ?? []).filter((k) => (WORKSHEET_SKILLS as readonly string[]).includes(k.id));
+  const [skillId, setSkillId] = useState<string>(WORKSHEET_SKILLS[0]);
+  const [level, setLevel] = useState(0);
+  const [count, setCount] = useState(10);
+  const [kind, setKind] = useState<"number" | "choice">("number");
+  const [seed, setSeed] = useState(() => Math.floor(Date.now() / 1000) % 100000);
+  const [note, setNote] = useState<string | null>(null);
+  const questions = mathQuestions({ skillId, level, count, kind, seed });
+
+  return (
+    <>
+      <details className="studio-paste studio-math">
+        <summary>{t("studio.math")}</summary>
+        <p>{t("studio.mathHelp")}</p>
+        <div className="studio-math-grid">
+          <label>
+            {t("studio.mathSkill")}
+            <select value={skillId} onChange={(e) => setSkillId(e.target.value)}>
+              {skills.map((k) => (
+                <option key={k.id} value={k.id}>
+                  {k.name}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            {t("studio.mathLevel")}
+            <select value={level} onChange={(e) => setLevel(Number(e.target.value))}>
+              {MATH_LEVELS.map((l, i) => (
+                <option key={l.key} value={i}>
+                  {t(`studio.mathLevel_${l.key}`)}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            {t("studio.mathCount")}
+            <select value={count} onChange={(e) => setCount(Number(e.target.value))}>
+              {COUNTS.map((c) => (
+                <option key={c} value={c}>
+                  {c}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+        <fieldset className="studio-math-kind">
+          <legend>{t("studio.mathKind")}</legend>
+          {(["number", "choice"] as const).map((k) => (
+            <label key={k}>
+              <input type="radio" name="math-kind" checked={kind === k} onChange={() => setKind(k)} /> {t(`studio.mathKind_${k}`)}
+            </label>
+          ))}
+        </fieldset>
+        <ol className="studio-math-preview" aria-label={t("studio.mathPreview")}>
+          {questions.map((q) => (
+            <li key={q.prompt}>
+              {q.prompt.replace(/\?$/, "")}
+              <strong>{q.answers[0]}</strong>
+            </li>
+          ))}
+        </ol>
+        <div className="studio-row">
+          <button type="button" className="btn" onClick={() => setSeed((s) => s + 1)}>
+            {t("studio.mathAnother")}
+          </button>
+          <button
+            type="button"
+            className="btn btn-primary"
+            disabled={questions.length === 0}
+            onClick={async () => {
+              await onAdd(questions);
+              setNote(t("studio.mathAdded", { count: questions.length }));
+              setSeed((s) => s + 1);
+            }}
+          >
+            {t("studio.mathAdd", { count: questions.length })}
+          </button>
+        </div>
+      </details>
+      {note && (
+        <p role="status" className="paste-status">
+          {note}
+        </p>
+      )}
+    </>
+  );
+}
