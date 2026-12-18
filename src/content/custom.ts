@@ -216,7 +216,7 @@ const sample = (setId: string, setName: string, qs: Omit<CustomQuestion, "id" | 
 
 /** Bộ đề mẫu để phụ huynh/giáo viên bắt đầu nhanh (thêm vào rồi sửa tùy ý). */
 export const SAMPLE_SETS = [
-  sample("mau-the-gioi", "Mẫu: Thế giới quanh em", [
+  sample("mau-the-gioi", "Thế giới quanh em", [
     { kind: "choice", prompt: "Con vật nào biết bay?", answers: ["Con chim", "Con cá", "Con mèo"], image: "bird" },
     { kind: "truefalse", prompt: "Cá sống dưới nước.", answers: [TRUE], image: "fish" },
     { kind: "truefalse", prompt: "Mặt Trời mọc vào ban đêm.", answers: [FALSE], image: "sun" },
@@ -226,7 +226,7 @@ export const SAMPLE_SETS = [
     { kind: "choice", prompt: "Quả nào có màu vàng?", answers: ["Quả chuối", "Quả dưa hấu", "Quả táo đỏ"], image: "banana" },
     { kind: "number", prompt: "Con mèo có mấy chân?", answers: ["4"], image: "cat" },
   ]),
-  sample("mau-tieng-viet", "Mẫu: Tiếng Việt lớp 1", [
+  sample("mau-tieng-viet", "Tiếng Việt lớp 1", [
     { kind: "choice", prompt: "Từ nào viết đúng chính tả?", answers: ["con nghé", "con ngé", "con nghẹ"] },
     { kind: "choice", prompt: "Chữ nào đứng đầu từ “bóng”?", answers: ["b", "d", "p"], image: "ball" },
     { kind: "truefalse", prompt: "“Mẹ” có dấu nặng.", answers: [TRUE] },

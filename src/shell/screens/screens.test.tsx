@@ -622,7 +622,7 @@ describe("question studio", () => {
   it("edits, previews, deletes, prints and shares questions; sample sets get a grown-up started", async () => {
     const store = await renderApp("#/parent", withChild());
     await enterStudio();
-    fireEvent.click(await screen.findByRole("button", { name: /Dùng bộ mẫu “Mẫu: Thế giới quanh em”/ }));
+    fireEvent.click(await screen.findByRole("button", { name: /Dùng bộ mẫu “Thế giới quanh em”/ }));
     expect(await screen.findByText(/đang mở trên Đảo Của Em với 8 câu/)).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Sửa câu: Một tuần có mấy ngày?" }));
@@ -641,7 +641,7 @@ describe("question studio", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "In phiếu bài tập" }));
     const sheet = await screen.findByRole("dialog", { name: "Phiếu bài tập" });
-    expect(within(sheet).getByText("Mẫu: Thế giới quanh em")).toBeInTheDocument();
+    expect(within(sheet).getByText("Thế giới quanh em")).toBeInTheDocument();
     expect(within(sheet).getAllByText(/Mặt Trời mọc vào ban đêm/).length).toBeGreaterThan(0);
     expect(within(sheet).getByRole("region", { name: "Đáp án" })).toHaveTextContent("Thức dậy → Đánh răng → Ăn sáng → Đi học");
     fireEvent.click(within(sheet).getByRole("button", { name: "Quay lại" }));
