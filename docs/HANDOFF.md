@@ -226,7 +226,11 @@ Kịch bản và danh sách việc: `docs/superpowers/specs/2026-12-18-hoat-hinh
   - Hàm `shell/daypart.ts`: sáng 5–10 giờ, ngày 10–17 giờ, chiều 17–19 giờ, đêm 19–5 giờ.
   - MapScreen có `data-daypart` và lớp `.sky-tint` (trăng, sao, mặt trời).
   - Ban đêm thú thêm câu `map.lateNudge` nhắc đi ngủ sớm.
-  - Test cố định giờ bằng `vi.useFakeTimers({ toFake: ["Date"] })`. Khi chụp màn hình thì dùng `page.clock.setFixedTime`.
+  - Test cố định giờ bằng `vi.useFakeTimers({ toFake: ["Date"] })`. Khi chụp màn hình thì dùng `page.clock.setFixedTime` và chờ khoảng 7 giây sau mỗi lần đổi trang: hiệu ứng chuyển trang chạy chậm khi đồng hồ bị cố định, chụp sớm sẽ ra trang trống.
+- **O. Nhà ban đêm**, ĐÃ xong:
+  - `RoomScene` tính `night` (trừ ảnh thu nhỏ `mini`) và truyền vào `Ambient`.
+  - Ban đêm: lớp tối `.amb-dark`. Trong nhà có ánh trăng thay tia nắng. Vườn và sân chơi có sao `.amb-star` và đom đóm `.amb-firefly` thay cho bướm.
+  - Đồ phát sáng (`LIGHTS` trong RoomScene: đèn ngủ, đèn ngôi sao, đèn lồng, tivi) có `data-light` và tỏa sáng ban đêm. Test ở `RoomScene.test.tsx`.
 
 ## Việc kế tiếp đề xuất (đo ngày 2026-12-18)
 1. **Giảm gói chính.** Ban đầu `dist/assets/index-*.js` nặng 1,4 MB (394 KB gzip), sau khi bỏ trùng SVG còn 367 KB. Các phần lớn:
