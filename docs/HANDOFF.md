@@ -283,6 +283,12 @@ Phản hồi chủ dự án: vai trò chưa rõ, tạo tài khoản khó, soạn
 - **Xếp tên kiểu lớp học Việt Nam** (`lib/names.ts`: theo chữ cuối rồi tới cả họ tên) cho bảng lớp, phiếu cả lớp, và màn chọn hồ sơ khi có hơn 6 hồ sơ (thẻ nhỏ hơn, `data-many`).
 
 ## Việc kế tiếp đề xuất (đo ngày 2026-12-18)
+0. **Ưu tiên phiên sau** (sau đợt phụ huynh/giáo viên + Đồi Âm Thanh):
+   - Thử thật với Supabase: đăng ký → email xác nhận → đăng nhập máy thứ hai → đồng bộ lớp + bộ đề + `progress.questions` (cần chủ dự án thêm Redirect URLs, xem mục "Khu người lớn").
+   - Lớp học qua mạng (mã lớp, học sinh vào bằng thẻ tên) — phác thảo cuối `docs/next/supabase-sync.md`.
+   - Thêm "Tạo nhanh đề" cho Tiếng Anh (từ vựng có hình → trắc nghiệm có hình; cần thêm `asset` cho phương án của câu tự soạn).
+   - Hộ Vệ Dơi: thêm đôi cánh vào `character/guardians.tsx` (hiện dùng tai nhọn).
+   - Gói chính 2026-12-18 tối: 1,50 MB / 412 KB gzip (tăng từ 367 KB do hình + nội dung). Nếu cần giảm: xem mục 1 dưới.
 1. **Giảm gói chính.** Ban đầu `dist/assets/index-*.js` nặng 1,4 MB (394 KB gzip), sau khi bỏ trùng SVG còn 367 KB. Các phần lớn:
    - `art.generated.ts`: 373 KB thô / 121 KB gzip.
    - `english/items.json`: 226 KB thô / 18 KB gzip.
