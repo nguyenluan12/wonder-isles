@@ -245,7 +245,8 @@
     "life_plants": "Chưa nắm bộ phận và nhu cầu của cây",
     "life_animals": "Chưa phân biệt đặc điểm các con vật",
     "life_weather": "Chưa nhận ra hiện tượng thời tiết",
-    "life_seasons": "Nhầm các mùa trong năm"
+    "life_seasons": "Nhầm các mùa trong năm",
+    "hazard_safe": "Chạm nhầm vật an toàn khi tìm chỗ nguy hiểm"
   },
   "minigame": {
     "listenAgain": "Nghe lại",
@@ -268,7 +269,9 @@
     "resultBlocked": "{{name}} chắn ánh sáng, tạo ra cái bóng.",
     "dotsReveal": "{{name}}!",
     "soundPick": "Là cái này!",
-    "readPassage": "Đọc cho em nghe"
+    "readPassage": "Đọc cho em nghe",
+    "hazardsLeft": "Còn {{left}} chỗ nguy hiểm — tìm tiếp nhé!",
+    "hazardDone": "Giỏi quá! Em đã tìm ra hết chỗ nguy hiểm."
   },
   "placement": {
     "title": "Kiểm tra hành trang!",
@@ -667,7 +670,8 @@
     "life_plants": "Cùng con gieo vài hạt đậu xanh trong cốc có bông ẩm, đặt nơi có nắng; mỗi ngày con tưới nước và kể cây đã lớn thế nào.",
     "life_animals": "Xem tranh hoặc đi sở thú cùng con, hỏi: con này đẻ trứng hay đẻ con? ăn cỏ hay ăn thịt? sống ở đâu?",
     "life_weather": "Mỗi sáng cùng con nhìn trời, đoán hôm nay nắng hay mưa và chọn quần áo, ô, mũ cho phù hợp.",
-    "life_seasons": "Xem lại ảnh gia đình theo các tháng, cùng con nói: lúc đó trời nóng hay lạnh, là mùa nào?"
+    "life_seasons": "Xem lại ảnh gia đình theo các tháng, cùng con nói: lúc đó trời nóng hay lạnh, là mùa nào?",
+    "hazard_safe": "Cùng con đi một vòng trong nhà, chơi “chỉ ra chỗ nguy hiểm”: con chỉ, bố mẹ hỏi “vì sao?” để con nói được lý do."
   },
   "assign": {
     "title": "Giao bài",

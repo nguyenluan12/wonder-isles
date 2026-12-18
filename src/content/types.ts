@@ -23,6 +23,7 @@ import type {
   LightLabPayloadSchema,
   ConnectDotsPayloadSchema,
   SoundLabPayloadSchema,
+  SpotHazardPayloadSchema,
   FloatSinkPayloadSchema,
   ListenChoosePayloadSchema,
   MultipleChoicePayloadSchema,
@@ -56,6 +57,7 @@ export type MagnetLabPayload = z.infer<typeof MagnetLabPayloadSchema>;
 export type LightLabPayload = z.infer<typeof LightLabPayloadSchema>;
 export type ConnectDotsPayload = z.infer<typeof ConnectDotsPayloadSchema>;
 export type SoundLabPayload = z.infer<typeof SoundLabPayloadSchema>;
+export type SpotHazardPayload = z.infer<typeof SpotHazardPayloadSchema>;
 export type OrderSequencePayload = z.infer<typeof OrderSequencePayloadSchema>;
 export type ListenChoosePayload = z.infer<typeof ListenChoosePayloadSchema>;
 export type FloatSinkPayload = z.infer<typeof FloatSinkPayloadSchema>;

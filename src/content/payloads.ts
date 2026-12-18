@@ -128,6 +128,35 @@ export const ConnectDotsPayloadSchema = z.object({
   name: z.string().min(1).optional(),
 });
 
+/** Tìm chỗ nguy hiểm: đồ vật đặt trên một cảnh (x, y theo % khung), bé chạm vào hết những thứ nguy hiểm. */
+export const SpotHazardPayloadSchema = z
+  .object({
+    scene: z.enum(["home", "kitchen", "street", "water", "park"]),
+    spots: z
+      .array(
+        z.object({
+          asset: z.string().min(1),
+          label: z.string().min(1),
+          x: z.number().min(8).max(92),
+          y: z.number().min(10).max(90),
+          danger: z.boolean(),
+          /** Lời giải thích ngắn hiện khi bé tìm thấy (chỉ cho vật nguy hiểm). */
+          why: z.string().min(1).max(90).optional(),
+          /** Nhãn lỗi khi bé chạm nhầm vật an toàn này. */
+          errorTag: z.string().min(1).optional(),
+        }),
+      )
+      .min(3)
+      .max(8),
+  })
+  .refine((p) => p.spots.some((s) => s.danger), "at least one hazard")
+  .refine((p) => p.spots.some((s) => !s.danger), "at least one safe thing")
+  // Mỗi vật có nhãn chữ bên dưới: hai vật phải cách nhau đủ xa để hình và nhãn không chồng lên nhau.
+  .refine(
+    (p) => p.spots.every((a, i) => p.spots.every((b, j) => j <= i || Math.abs(a.x - b.x) >= 24 || Math.abs(a.y - b.y) >= 30)),
+    "spots too close together",
+  );
+
 export const SortBinsPayloadSchema = z
   .object({
     bins: z
@@ -154,4 +183,5 @@ export const PAYLOAD_SCHEMAS: Record<MiniGameType, z.ZodType> = {
   "light-lab": LightLabPayloadSchema,
   "connect-dots": ConnectDotsPayloadSchema,
   "sound-lab": SoundLabPayloadSchema,
+  "spot-hazard": SpotHazardPayloadSchema,
 };

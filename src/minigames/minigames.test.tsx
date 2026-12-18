@@ -24,7 +24,7 @@ afterEach(() => vi.useRealTimers());
 
 describe("registry", () => {
   it("has a plugin for every minigame type whose schema accepts its payloads", () => {
-    for (const type of ["multiple-choice", "number-input", "drag-match", "order-sequence", "listen-choose", "float-sink-lab", "sort-bins", "memory-flip", "magnet-lab", "light-lab", "connect-dots", "sound-lab"] as const) {
+    for (const type of ["multiple-choice", "number-input", "drag-match", "order-sequence", "listen-choose", "float-sink-lab", "sort-bins", "memory-flip", "magnet-lab", "light-lab", "connect-dots", "sound-lab", "spot-hazard"] as const) {
       expect(getPlugin(type).type).toBe(type);
     }
   });
@@ -460,6 +460,60 @@ describe("connect-dots", () => {
   it("makes the next number glow at hint level 3", () => {
     renderPlugin(makeItem("connect-dots", tent), 3);
     expect(screen.getByRole("button", { name: "1" })).toHaveAttribute("data-hint", "true");
+  });
+});
+
+describe("spot-hazard", () => {
+  const payload = {
+    scene: "home",
+    spots: [
+      { asset: "knife", label: "con dao", x: 20, y: 30, danger: true, why: "Dao sắc làm đứt tay." },
+      { asset: "teddy", label: "gấu bông", x: 50, y: 60, danger: false },
+      { asset: "plug", label: "ổ cắm điện", x: 80, y: 40, danger: true },
+      { asset: "ball", label: "quả bóng", x: 82, y: 82, danger: false, errorTag: "life.danger" },
+    ],
+  };
+  const spot = (name: string) => screen.getByRole("button", { name: new RegExp(name) });
+
+  it("reports correct once every dangerous thing is found, and explains why", () => {
+    const { onAnswer } = renderPlugin(makeItem("spot-hazard", payload));
+    expect(screen.getByText(/Còn 2 chỗ nguy hiểm/)).toBeInTheDocument();
+    fireEvent.click(spot("con dao"));
+    expect(screen.getByText("Dao sắc làm đứt tay.")).toBeInTheDocument();
+    expect(spot("con dao")).toHaveAttribute("data-found", "true");
+    expect(onAnswer).not.toHaveBeenCalled();
+    fireEvent.click(spot("ổ cắm điện"));
+    expect(onAnswer).toHaveBeenCalledWith({ correct: true });
+  });
+
+  it("reports a safe thing as a mistake with its tag (or the default) and locks it", () => {
+    const { onAnswer } = renderPlugin(makeItem("spot-hazard", payload));
+    fireEvent.click(spot("quả bóng"));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "life.danger" });
+    expect(spot("quả bóng")).toBeDisabled();
+    fireEvent.click(spot("gấu bông"));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "hazard.safe" });
+  });
+
+  it("fades a safe thing at hint level 2 and highlights a hazard at level 3", () => {
+    const { rerender } = renderPlugin(makeItem("spot-hazard", payload), 2);
+    expect(document.querySelectorAll("[data-eliminated]")).toHaveLength(1);
+    const { Component } = getPlugin("spot-hazard");
+    rerender(<Component item={makeItem("spot-hazard", payload)} tier="choi" hintLevel={3} onAnswer={() => {}} />);
+    const hinted = document.querySelector('[data-hint="true"]');
+    expect(hinted?.getAttribute("aria-label")).toMatch(/con dao|ổ cắm điện/);
+  });
+
+  it("rejects payloads without any hazard", () => {
+    const schema = getPlugin("spot-hazard").payloadSchema;
+    expect(schema.safeParse({ ...payload, spots: payload.spots.map((s) => ({ ...s, danger: false })) }).success).toBe(false);
+    expect(schema.safeParse(payload).success).toBe(true);
+  });
+
+  it("rejects spots placed on top of each other", () => {
+    const schema = getPlugin("spot-hazard").payloadSchema;
+    const crowded = { ...payload, spots: payload.spots.map((s, i) => (i === 1 ? { ...s, x: 30, y: 40 } : s)) };
+    expect(schema.safeParse(crowded).success).toBe(false);
   });
 });
 

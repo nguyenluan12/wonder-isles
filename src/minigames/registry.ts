@@ -11,6 +11,7 @@ import { multipleChoicePlugin } from "./multiple-choice";
 import { numberInputPlugin } from "./number-input";
 import { orderSequencePlugin } from "./order-sequence";
 import { sortBinsPlugin } from "./sort-bins";
+import { spotHazardPlugin } from "./spot-hazard";
 import type { MiniGamePlugin } from "./types";
 
 /** Thêm kiểu chơi mới: tạo thư mục plugin và thêm một dòng ở đây. */
@@ -27,6 +28,7 @@ const PLUGINS = {
   "light-lab": lightLabPlugin,
   "connect-dots": connectDotsPlugin,
   "sound-lab": soundLabPlugin,
+  "spot-hazard": spotHazardPlugin,
 } satisfies { [K in MiniGameType]: MiniGamePlugin<never> | MiniGamePlugin<any> };
 
 export function getPlugin(type: MiniGameType): MiniGamePlugin<unknown> {

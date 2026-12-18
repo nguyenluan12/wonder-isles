@@ -5578,5 +5578,456 @@
         }
       ]
     }
+  },
+  {
+    "id": "life.mam.051",
+    "skillId": "life.safety",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "spot-hazard",
+    "prompt": "Chạm vào những thứ nguy hiểm trong phòng!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Cái gì có thể làm em đau?",
+      "Có một thứ có điện, một thứ trông giống kẹo.",
+      "Ổ cắm điện và vỉ thuốc."
+    ],
+    "payload": {
+      "scene": "home",
+      "spots": [
+        {
+          "asset": "plug",
+          "label": "ổ cắm điện",
+          "x": 18,
+          "y": 70,
+          "danger": true,
+          "why": "Ổ điện có thể giật — không cho tay vào."
+        },
+        {
+          "asset": "teddy",
+          "label": "gấu bông",
+          "x": 45,
+          "y": 40,
+          "danger": false
+        },
+        {
+          "asset": "pill",
+          "label": "vỉ thuốc",
+          "x": 75,
+          "y": 30,
+          "danger": true,
+          "why": "Thuốc không phải là kẹo."
+        },
+        {
+          "asset": "book",
+          "label": "quyển sách",
+          "x": 72,
+          "y": 76,
+          "danger": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.mam.052",
+    "skillId": "life.safety",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "spot-hazard",
+    "prompt": "Trong bếp có gì nguy hiểm? Chạm vào nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Cái gì sắc, cái gì nóng?",
+      "Có hai thứ em không được chạm vào.",
+      "Con dao và bếp lửa."
+    ],
+    "payload": {
+      "scene": "kitchen",
+      "spots": [
+        {
+          "asset": "knife",
+          "label": "con dao",
+          "x": 20,
+          "y": 72,
+          "danger": true,
+          "why": "Dao sắc làm đứt tay."
+        },
+        {
+          "asset": "apple",
+          "label": "quả táo",
+          "x": 48,
+          "y": 75,
+          "danger": false
+        },
+        {
+          "asset": "fire",
+          "label": "bếp lửa",
+          "x": 78,
+          "y": 70,
+          "danger": true,
+          "why": "Lửa bếp rất nóng, làm bỏng."
+        },
+        {
+          "asset": "spoon",
+          "label": "cái thìa",
+          "x": 50,
+          "y": 30,
+          "danger": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.choi.051",
+    "skillId": "life.safety",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "spot-hazard",
+    "prompt": "Trên phố, chỗ nào nguy hiểm? Chạm vào hết nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem chỗ nào có thể làm em bị thương.",
+      "Lòng đường không phải chỗ chơi; điện rất nguy hiểm.",
+      "Quả bóng dưới lòng đường và dây điện đứt."
+    ],
+    "payload": {
+      "scene": "street",
+      "spots": [
+        {
+          "asset": "ball",
+          "label": "quả bóng dưới lòng đường",
+          "x": 18,
+          "y": 72,
+          "danger": true,
+          "why": "Không chơi bóng dưới lòng đường."
+        },
+        {
+          "asset": "traffic-light",
+          "label": "đèn giao thông",
+          "x": 18,
+          "y": 30,
+          "danger": false
+        },
+        {
+          "asset": "children-crossing",
+          "label": "biển trẻ em qua đường",
+          "x": 50,
+          "y": 30,
+          "danger": false
+        },
+        {
+          "asset": "lightning",
+          "label": "dây điện đứt",
+          "x": 82,
+          "y": 30,
+          "danger": true,
+          "why": "Dây điện đứt có thể còn điện — tránh xa."
+        },
+        {
+          "asset": "helmet",
+          "label": "mũ bảo hiểm",
+          "x": 82,
+          "y": 72,
+          "danger": false,
+          "errorTag": "life.helmet"
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.choi.052",
+    "skillId": "life.safety",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "spot-hazard",
+    "prompt": "Tìm những thứ nguy hiểm trong nhà!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Có ba thứ nguy hiểm.",
+      "Lửa, vật nhọn và hóa chất.",
+      "Cây nến, cái kéo và chai nước tẩy."
+    ],
+    "payload": {
+      "scene": "home",
+      "spots": [
+        {
+          "asset": "candle",
+          "label": "cây nến đang cháy",
+          "x": 18,
+          "y": 30,
+          "danger": true,
+          "why": "Lửa nến có thể gây cháy."
+        },
+        {
+          "asset": "scissors",
+          "label": "cái kéo nhọn",
+          "x": 50,
+          "y": 72,
+          "danger": true,
+          "why": "Kéo nhọn — không cầm chạy nhảy."
+        },
+        {
+          "asset": "bed",
+          "label": "cái giường",
+          "x": 82,
+          "y": 72,
+          "danger": false
+        },
+        {
+          "asset": "bottle",
+          "label": "chai nước tẩy",
+          "x": 82,
+          "y": 30,
+          "danger": true,
+          "why": "Hóa chất độc, không được uống."
+        },
+        {
+          "asset": "book",
+          "label": "quyển truyện",
+          "x": 50,
+          "y": 30,
+          "danger": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.choi.053",
+    "skillId": "life.safety",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "spot-hazard",
+    "prompt": "Đi chơi gần nước: chỗ nào nguy hiểm?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nước sâu và thời tiết xấu đều nguy hiểm.",
+      "Phao và áo phao giúp em an toàn.",
+      "Ao sâu không rào và trời giông sét."
+    ],
+    "payload": {
+      "scene": "water",
+      "spots": [
+        {
+          "asset": "water",
+          "label": "ao sâu không có rào",
+          "x": 18,
+          "y": 72,
+          "danger": true,
+          "why": "Ao sâu — không chơi gần khi không có người lớn."
+        },
+        {
+          "asset": "lifebuoy",
+          "label": "phao cứu sinh",
+          "x": 50,
+          "y": 72,
+          "danger": false,
+          "errorTag": "life.water"
+        },
+        {
+          "asset": "thunder",
+          "label": "trời giông sét",
+          "x": 82,
+          "y": 30,
+          "danger": true,
+          "why": "Có giông sét thì lên bờ, vào nhà ngay."
+        },
+        {
+          "asset": "safety-vest",
+          "label": "áo phao",
+          "x": 82,
+          "y": 72,
+          "danger": false,
+          "errorTag": "life.water"
+        },
+        {
+          "asset": "umbrella",
+          "label": "ô che nắng",
+          "x": 18,
+          "y": 30,
+          "danger": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.tan.049",
+    "skillId": "life.safety",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "spot-hazard",
+    "prompt": "Căn bếp này có những nguy hiểm nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Có ba nguy hiểm: nóng, điện và hóa chất.",
+      "Nước gần điện rất nguy hiểm.",
+      "Chảo dầu nóng, ổ điện cạnh bồn nước, chai hóa chất dưới đất."
+    ],
+    "payload": {
+      "scene": "kitchen",
+      "spots": [
+        {
+          "asset": "pan",
+          "label": "chảo dầu đang nóng",
+          "x": 18,
+          "y": 72,
+          "danger": true,
+          "why": "Dầu nóng bắn ra gây bỏng — tránh xa bếp."
+        },
+        {
+          "asset": "plug",
+          "label": "ổ điện cạnh bồn nước",
+          "x": 50,
+          "y": 30,
+          "danger": true,
+          "why": "Nước dẫn điện — ổ điện không được để gần nước."
+        },
+        {
+          "asset": "bottle",
+          "label": "chai hóa chất để dưới đất",
+          "x": 82,
+          "y": 72,
+          "danger": true,
+          "why": "Hóa chất phải cất cao, xa tầm tay trẻ."
+        },
+        {
+          "asset": "apple",
+          "label": "đĩa táo",
+          "x": 50,
+          "y": 72,
+          "danger": false
+        },
+        {
+          "asset": "cup",
+          "label": "cốc nước",
+          "x": 82,
+          "y": 30,
+          "danger": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.tan.050",
+    "skillId": "life.safety",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "spot-hazard",
+    "prompt": "Tìm những việc làm sai luật, nguy hiểm trên đường!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Có ba việc làm nguy hiểm.",
+      "Vạch kẻ đường, mũ bảo hiểm, đèn đỏ là việc làm đúng.",
+      "Đi hàng ba, chạy qua đầu xe buýt, đá bóng sát đường."
+    ],
+    "payload": {
+      "scene": "street",
+      "spots": [
+        {
+          "asset": "veh-xe-dap",
+          "label": "ba bạn đi xe đạp hàng ba",
+          "x": 22,
+          "y": 72,
+          "danger": true,
+          "why": "Đi hàng ba chiếm đường, dễ bị xe va."
+        },
+        {
+          "asset": "bus",
+          "label": "chạy qua đầu xe buýt đang dừng",
+          "x": 58,
+          "y": 68,
+          "danger": true,
+          "why": "Đầu xe buýt che khuất, xe khác không thấy em."
+        },
+        {
+          "asset": "children-crossing",
+          "label": "qua đường ở vạch kẻ",
+          "x": 84,
+          "y": 74,
+          "danger": false,
+          "errorTag": "life.crossing"
+        },
+        {
+          "asset": "traffic-light",
+          "label": "dừng chờ đèn đỏ",
+          "x": 16,
+          "y": 24,
+          "danger": false,
+          "errorTag": "life.traffic-light"
+        },
+        {
+          "asset": "helmet",
+          "label": "đội mũ bảo hiểm cài quai",
+          "x": 50,
+          "y": 24,
+          "danger": false,
+          "errorTag": "life.helmet"
+        },
+        {
+          "asset": "ball",
+          "label": "đá bóng trên vỉa hè sát đường",
+          "x": 84,
+          "y": 30,
+          "danger": true,
+          "why": "Bóng lăn xuống đường, em chạy theo rất nguy hiểm."
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.tan.051",
+    "skillId": "life.safety",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "spot-hazard",
+    "prompt": "Đi dã ngoại ở công viên: chỗ nào nguy hiểm?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Có ba chỗ nguy hiểm.",
+      "Điện, sét và đồ ăn lạ.",
+      "Thả diều gần dây điện, trú dưới cây to khi có sét, hái nấm lạ."
+    ],
+    "payload": {
+      "scene": "park",
+      "spots": [
+        {
+          "asset": "hi-dieu",
+          "label": "thả diều gần dây điện",
+          "x": 18,
+          "y": 30,
+          "danger": true,
+          "why": "Diều mắc dây điện có thể gây điện giật."
+        },
+        {
+          "asset": "tree",
+          "label": "trú mưa dưới gốc cây to khi có sét",
+          "x": 82,
+          "y": 30,
+          "danger": true,
+          "why": "Sét hay đánh vào cây cao — vào nhà trú."
+        },
+        {
+          "asset": "deco-mushroom",
+          "label": "hái nấm lạ để ăn",
+          "x": 18,
+          "y": 72,
+          "danger": true,
+          "why": "Nấm lạ có thể độc — không hái ăn."
+        },
+        {
+          "asset": "apple",
+          "label": "ăn táo đã rửa sạch",
+          "x": 82,
+          "y": 72,
+          "danger": false
+        },
+        {
+          "asset": "ball",
+          "label": "chơi bóng trên bãi cỏ",
+          "x": 50,
+          "y": 72,
+          "danger": false
+        }
+      ]
+    }
   }
 ]

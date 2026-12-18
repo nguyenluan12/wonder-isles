@@ -1438,3 +1438,40 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
   .island { width: clamp(108px, 31vw, 140px); }
   .island-name { font-size: 0.85rem; padding: 3px 10px; max-width: 40vw; }
 }
+
+/* ---- Tìm chỗ nguy hiểm (spot-hazard) ---- */
+.hazard { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; }
+.hazard-scene {
+  position: relative; width: min(100%, 560px); aspect-ratio: 4 / 3; border-radius: 22px; overflow: hidden;
+  border: 3px solid rgba(15, 23, 42, 0.12); box-shadow: inset 0 -40px 60px rgba(0, 0, 0, 0.06);
+}
+.hazard-home { background: linear-gradient(#fde68a 0 58%, #d97706 58% 60%, #fbbf24 60%); }
+.hazard-kitchen { background: linear-gradient(#e0f2fe 0 55%, #94a3b8 55% 57%, #f1f5f9 57%); }
+.hazard-street {
+  background:
+    repeating-linear-gradient(90deg, #f8fafc 0 26px, transparent 26px 52px) 0 72% / 100% 8px no-repeat,
+    linear-gradient(#bae6fd 0 38%, #d1d5db 38% 48%, #475569 48%);
+}
+.hazard-water { background: linear-gradient(#bae6fd 0 30%, #fde68a 30% 50%, #38bdf8 50%); }
+.hazard-park { background: linear-gradient(#bae6fd 0 40%, #86efac 40%); }
+.hazard-spot {
+  position: absolute; transform: translate(-50%, -75%); background: rgba(255, 255, 255, 0.55);
+  border: 3px solid transparent; border-radius: 50%; padding: 6px; cursor: pointer; line-height: 0;
+  transition: opacity 0.3s, border-color 0.2s;
+}
+.hazard-spot:active { transform: translate(-50%, -75%) scale(0.94); }
+.hazard-label {
+  position: absolute; top: calc(100% + 2px); left: 50%; transform: translateX(-50%); width: max-content; max-width: 108px;
+  padding: 2px 7px; border-radius: 10px; background: rgba(255, 255, 255, 0.92); color: #0f172a;
+  font-size: 11.5px; font-weight: 700; line-height: 1.25; text-align: center; pointer-events: none;
+}
+.hazard-found .hazard-label { background: #fee2e2; color: #991b1b; }
+.hazard-found { border-color: #ef4444; background: rgba(254, 226, 226, 0.9); box-shadow: 0 0 0 6px rgba(239, 68, 68, 0.25); }
+.hazard-wrong { opacity: 0.45; }
+.hazard-spot[data-eliminated] { opacity: 0.25; }
+.hazard-mark {
+  position: absolute; top: -6px; right: -6px; width: 24px; height: 24px; border-radius: 50%;
+  background: #ef4444; color: #fff; font: 900 16px/24px var(--font-display, inherit); text-align: center;
+}
+.hazard-status { font-weight: 800; margin: 0; }
+.hazard-why { margin: 0; padding: 8px 14px; border-radius: 14px; background: #fef2f2; color: #991b1b; font-weight: 700; text-align: center; }
