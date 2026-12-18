@@ -19,9 +19,9 @@ const base: BadgeInput = { regions, nodes: {}, fog: {}, homeItems: 0, companionS
 const done = (stars: 0 | 1 | 2 | 3) => ({ completed: true, stars });
 
 describe("badges", () => {
-  it("has a catalogue of 12 badges (one master badge per island) with unique ids", () => {
-    expect(BADGES).toHaveLength(12);
-    expect(new Set(BADGES.map((b) => b.id)).size).toBe(12);
+  it("has a catalogue of 13 badges (one master badge per island) with unique ids", () => {
+    expect(BADGES).toHaveLength(13);
+    expect(new Set(BADGES.map((b) => b.id)).size).toBe(13);
   });
 
   it("awards an island master badge when every region of that island is conquered", () => {

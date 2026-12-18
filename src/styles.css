@@ -1437,6 +1437,4 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 @media (max-width: 520px) {
   .island { width: clamp(108px, 31vw, 140px); }
   .island-name { font-size: 0.85rem; padding: 3px 10px; max-width: 40vw; }
-  /* nhãn "Đảo Nhà Của Em" dài hơn đảo: dời vào để khỏi chạm mép */
-  .island.island-home { left: 78% !important; }
 }

@@ -297,6 +297,14 @@ Phản hồi chủ dự án: vai trò chưa rõ, tạo tài khoản khó, soạn
 - Xưởng câu hỏi: câu trắc nghiệm/đúng-sai có ô **Đoạn văn đọc hiểu** (`CustomQuestion.passage`, `KIND_HAS_PASSAGE`); dán hàng loạt dùng dòng `> đoạn văn` cho các câu bên dưới; phiếu in hiện đoạn văn một lần cho nhóm câu liền nhau; bộ mẫu "Đọc hiểu: Chú mèo Mướp". Đi qua file chia sẻ và bộ đề của lớp trên mạng. Câu có thể đánh dấu **tiếng Anh** (`CustomQuestion.lang = "en-US"`, dán bằng dòng `@en`/`@vi`): đề, đoạn văn, các bước sắp xếp đọc bằng giọng Anh.
 - Nên mở rộng: thêm đoạn truyện (mỗi đoạn 2–4 câu hỏi), thêm câu dải chồi cho `vi.words` (đang 8 câu).
 
+## Đảo Cuộc Sống (2026-12-18)
+- Môn thứ 5 `src/subjects/life/` (đứng cuối `SUBJECTS`): Tự nhiên & Xã hội và kỹ năng an toàn, đảo `cuoc-song` 🌱, mọi dải tuổi, 2 vùng:
+  - **Vườn Cơ Thể** (`life.body`, `life.health`): giác quan, cơ quan (tim/phổi/não/dạ dày), rửa tay 5 bước, đánh răng, ăn uống đủ chất / tháp dinh dưỡng, ngủ đủ, sơ cứu đứt tay. Hộ Vệ: Gấu Trúc (`panda: true` — tai sẫm + quầng mắt).
+  - **Phố An Toàn** (`life.traffic`, `life.safety`): đèn giao thông, qua đường, mũ bảo hiểm/dây an toàn, 4 loại biển báo, số khẩn cấp 113/114/115, cháy (bò thấp, khăn ướt, không đi thang máy), bỏng (xả nước mát ~20 phút), đuối nước (không nhảy xuống cứu), người lạ, bí mật làm em sợ, mạng. Hộ Vệ: Rô-bốt vàng.
+- 97 câu (`life.<dải>.NNN`, 16–17 câu mỗi vùng × dải) + 6 bài Khám phá. Sinh bằng script tạm, giờ JSON là bản gốc. 12 nhãn lỗi `life.*` kèm gợi ý cho phụ huynh, huy hiệu "Bậc Thầy Cuộc Sống" (13 huy hiệu).
+- **Bản đồ trên điện thoại dọc** (`shell/screens/mapLayout.ts`, `useMediaQuery` trong `hooks.ts`): khung ≤520px dọc thì xếp đảo zíc-zắc hai cột theo thứ tự cố định `PORTRAIT_ORDER`, cách đều — thêm đảo không còn chồng nhau. Màn rộng vẫn dùng `mapPosition`. Đảo mới nên thêm id vào `PORTRAIT_ORDER`.
+- Nên mở rộng: vùng thứ ba "Rừng Thiên Nhiên" (cây, con vật, mùa, thời tiết) cho Đảo Cuộc Sống.
+
 ## Việc kế tiếp đề xuất (đo ngày 2026-12-18)
 0. **Ưu tiên phiên sau** (sau đợt phụ huynh/giáo viên + Đồi Âm Thanh):
    - ĐÃ thử thật với Supabase (2026-12-18): `npm run test:supabase` (cần `QDTT_IT_EMAIL`/`QDTT_IT_PASSWORD` của tài khoản thử trong `.env.local`, không commit) chạy test tích hợp (đồng bộ hồ sơ/tiến độ/cài đặt/giờ chơi/bộ đề/`progress.questions` giữa 2 máy + RLS) và E2E `e2e/supabase.spec.ts` (đăng nhập 2 trình duyệt, lớp đi theo). Cả hai tự bỏ qua nếu thiếu `QDTT_IT=1`, nên `npm run verify` không cần mạng. Dữ liệu thử tự dọn. Redirect URLs localhost đã thêm; còn thiếu địa chỉ bản chạy thật khi triển khai.

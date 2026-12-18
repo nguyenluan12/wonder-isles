@@ -78,6 +78,7 @@ export const BADGES: readonly Badge[] = [
     { islandId: "so-hoc", id: "bac-thay-so-hoc", asset: "badge-math", name: "Bậc Thầy Số Học" },
     { islandId: "ngon-tu", id: "bac-thay-ngon-tu", asset: "badge-english", name: "Bậc Thầy Ngôn Từ" },
     { islandId: "chu-viet", id: "bac-thay-chu-viet", asset: "badge-vietnamese", name: "Bậc Thầy Chữ Việt" },
+    { islandId: "cuoc-song", id: "bac-thay-cuoc-song", asset: "badge-life", name: "Bậc Thầy Cuộc Sống" },
     { islandId: "nang-luong", id: "bac-thay-nang-luong", asset: "badge-physics", name: "Bậc Thầy Năng Lượng" },
   ].map(
     ({ islandId, ...b }): Badge => ({

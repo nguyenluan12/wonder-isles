@@ -1,0 +1,475 @@
+[
+  {
+    "id": "lesson.vuon-co-the.mam",
+    "regionId": "vuon-co-the",
+    "tier": "mam",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Chào mừng đến Vườn Cơ Thể! Cơ thể em thật tài giỏi."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "eye",
+            "count": 1
+          }
+        ],
+        "caption": "Đôi mắt để nhìn"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "ear",
+            "count": 1
+          }
+        ],
+        "caption": "Cái tai để nghe"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "nose",
+            "count": 1
+          }
+        ],
+        "caption": "Cái mũi để ngửi"
+      },
+      {
+        "type": "say",
+        "text": "Rửa tay trước khi ăn để luôn khỏe mạnh nhé! Mình thử nào."
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.vuon-co-the.mam.1",
+          "skillId": "life.body",
+          "tier": "mam",
+          "difficulty": 1,
+          "minigame": "listen-choose",
+          "prompt": "Nghe và chạm vào hình đúng nhé!",
+          "hints": [
+            "Nghe lại thật kỹ nhé!",
+            "Bộ phận này giúp em nhìn thấy mọi thứ.",
+            "“đôi mắt” là hình này nè!"
+          ],
+          "payload": {
+            "say": "đôi mắt",
+            "lang": "vi-VN",
+            "choices": [
+              {
+                "id": "eye",
+                "asset": "eye"
+              },
+              {
+                "id": "ear",
+                "asset": "ear"
+              },
+              {
+                "id": "nose",
+                "asset": "nose"
+              }
+            ],
+            "answerId": "eye"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "lesson.vuon-co-the.choi",
+    "regionId": "vuon-co-the",
+    "tier": "choi",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Cơ thể em có 5 giác quan: nhìn, nghe, ngửi, nếm và sờ."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "eye",
+            "count": 1
+          }
+        ],
+        "caption": "Mắt nhìn — tai nghe — mũi ngửi — lưỡi nếm — da cảm nhận"
+      },
+      {
+        "type": "say",
+        "text": "Rửa tay với xà phòng khoảng 20 giây trước khi ăn và sau khi đi vệ sinh."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "soap",
+            "count": 1
+          }
+        ],
+        "caption": "Rửa tay đúng cách"
+      },
+      {
+        "type": "say",
+        "text": "Em thử nhé!"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.vuon-co-the.choi.1",
+          "skillId": "life.body",
+          "tier": "choi",
+          "difficulty": 1,
+          "minigame": "multiple-choice",
+          "prompt": "Cơ thể em có mấy giác quan?",
+          "hints": [
+            "Đếm: nhìn, nghe, ngửi, nếm, sờ.",
+            "Mắt, tai, mũi, lưỡi, da.",
+            "Có 5 giác quan."
+          ],
+          "payload": {
+            "choices": [
+              {
+                "id": "w0",
+                "text": "3",
+                "errorTag": "life.senses"
+              },
+              {
+                "id": "w1",
+                "text": "7",
+                "errorTag": "life.senses"
+              },
+              {
+                "id": "a",
+                "text": "5"
+              }
+            ],
+            "answerId": "a"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "lesson.vuon-co-the.tan",
+    "regionId": "vuon-co-the",
+    "tier": "tan",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Bên trong cơ thể có những cơ quan làm việc không nghỉ."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "lungs",
+            "count": 1
+          }
+        ],
+        "caption": "Phổi giúp em thở"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "brain",
+            "count": 1
+          }
+        ],
+        "caption": "Não giúp em suy nghĩ, ghi nhớ"
+      },
+      {
+        "type": "say",
+        "text": "Tim bơm máu, dạ dày và ruột tiêu hóa thức ăn. Ăn đủ chất, ngủ đủ giấc, tập thể dục giúp các cơ quan khỏe mạnh."
+      },
+      {
+        "type": "say",
+        "text": "Em thử ghép cơ quan với nhiệm vụ nhé!"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.vuon-co-the.tan.1",
+          "skillId": "life.body",
+          "tier": "tan",
+          "difficulty": 3,
+          "minigame": "drag-match",
+          "prompt": "Ghép mỗi cơ quan với nhiệm vụ của nó!",
+          "hints": [
+            "Mỗi cơ quan làm một việc quan trọng.",
+            "Phổi giúp thở, não giúp nghĩ.",
+            "tim–bơm máu · phổi–thở · não–suy nghĩ · dạ dày–tiêu hóa"
+          ],
+          "payload": {
+            "pairs": [
+              {
+                "left": {
+                  "text": "Tim"
+                },
+                "right": {
+                  "text": "bơm máu"
+                }
+              },
+              {
+                "left": {
+                  "text": "Phổi"
+                },
+                "right": {
+                  "text": "hít thở"
+                }
+              },
+              {
+                "left": {
+                  "text": "Não"
+                },
+                "right": {
+                  "text": "suy nghĩ"
+                }
+              },
+              {
+                "left": {
+                  "text": "Dạ dày"
+                },
+                "right": {
+                  "text": "tiêu hóa thức ăn"
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "lesson.pho-an-toan.mam",
+    "regionId": "pho-an-toan",
+    "tier": "mam",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Chào mừng đến Phố An Toàn! Ở đây có đèn giao thông."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "traffic-light",
+            "count": 1
+          }
+        ],
+        "caption": "Đèn đỏ: dừng lại. Đèn xanh: được đi."
+      },
+      {
+        "type": "say",
+        "text": "Khi qua đường, em luôn nắm tay người lớn."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "helmet",
+            "count": 1
+          }
+        ],
+        "caption": "Ngồi xe máy phải đội mũ bảo hiểm"
+      },
+      {
+        "type": "say",
+        "text": "Mình thử nào!"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.pho-an-toan.mam.1",
+          "skillId": "life.traffic",
+          "tier": "mam",
+          "difficulty": 1,
+          "minigame": "multiple-choice",
+          "prompt": "Đèn giao thông màu gì thì phải DỪNG lại?",
+          "hints": [
+            "Nhìn đèn trên cùng.",
+            "Đỏ là dừng, xanh là đi.",
+            "Đèn đỏ thì dừng lại."
+          ],
+          "payload": {
+            "visuals": [
+              {
+                "asset": "traffic-light",
+                "count": 1
+              }
+            ],
+            "choices": [
+              {
+                "id": "w0",
+                "text": "Màu xanh",
+                "errorTag": "life.traffic-light"
+              },
+              {
+                "id": "w1",
+                "text": "Màu vàng",
+                "errorTag": "life.traffic-light"
+              },
+              {
+                "id": "a",
+                "text": "Màu đỏ"
+              }
+            ],
+            "answerId": "a"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "lesson.pho-an-toan.choi",
+    "regionId": "pho-an-toan",
+    "tier": "choi",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Trước khi qua đường: dừng lại, nhìn trái, nhìn phải, rồi đi ở vạch kẻ đường."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "children-crossing",
+            "count": 1
+          }
+        ],
+        "caption": "Qua đường ở vạch kẻ cho người đi bộ"
+      },
+      {
+        "type": "say",
+        "text": "Nhớ ba số khẩn cấp: 113 gọi công an, 114 gọi cứu hỏa, 115 gọi cấp cứu."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "ambulance",
+            "count": 1
+          }
+        ],
+        "caption": "115 — xe cứu thương"
+      },
+      {
+        "type": "say",
+        "text": "Em thử nhé!"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.pho-an-toan.choi.1",
+          "skillId": "life.traffic",
+          "tier": "choi",
+          "difficulty": 1,
+          "minigame": "multiple-choice",
+          "prompt": "Đèn vàng bật lên nghĩa là gì?",
+          "hints": [
+            "Đèn vàng ở giữa đèn xanh và đèn đỏ.",
+            "Sắp tới đèn đỏ rồi.",
+            "Đi chậm lại, chuẩn bị dừng."
+          ],
+          "payload": {
+            "visuals": [
+              {
+                "asset": "traffic-light",
+                "count": 1
+              }
+            ],
+            "choices": [
+              {
+                "id": "w0",
+                "text": "Đi thật nhanh",
+                "errorTag": "life.traffic-light"
+              },
+              {
+                "id": "w1",
+                "text": "Được quay đầu xe",
+                "errorTag": "life.traffic-light"
+              },
+              {
+                "id": "a",
+                "text": "Đi chậm lại, chuẩn bị dừng"
+              }
+            ],
+            "answerId": "a"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "lesson.pho-an-toan.tan",
+    "regionId": "pho-an-toan",
+    "tier": "tan",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Biển báo giao thông nói chuyện bằng hình dạng và màu sắc."
+      },
+      {
+        "type": "say",
+        "text": "Tròn viền đỏ là biển cấm. Tam giác viền đỏ, nền vàng là biển báo nguy hiểm."
+      },
+      {
+        "type": "say",
+        "text": "Tròn nền xanh là biển hiệu lệnh, vuông nền xanh là biển chỉ dẫn."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "traffic-light",
+            "count": 1
+          }
+        ],
+        "caption": "Tuân thủ luật giao thông để an toàn"
+      },
+      {
+        "type": "say",
+        "text": "Em thử đoán biển báo nhé!"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.pho-an-toan.tan.1",
+          "skillId": "life.traffic",
+          "tier": "tan",
+          "difficulty": 2,
+          "minigame": "multiple-choice",
+          "prompt": "Biển báo hình tròn, viền đỏ thường có ý nghĩa gì?",
+          "hints": [
+            "Biển báo có nhiều hình dạng khác nhau.",
+            "Tròn viền đỏ: không được làm điều gì đó.",
+            "Biển cấm."
+          ],
+          "payload": {
+            "choices": [
+              {
+                "id": "w0",
+                "text": "Biển chỉ dẫn",
+                "errorTag": "life.signs"
+              },
+              {
+                "id": "w1",
+                "text": "Biển báo nguy hiểm",
+                "errorTag": "life.signs"
+              },
+              {
+                "id": "a",
+                "text": "Biển cấm"
+              }
+            ],
+            "answerId": "a"
+          }
+        }
+      }
+    ]
+  }
+]

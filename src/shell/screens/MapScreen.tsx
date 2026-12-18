@@ -18,7 +18,8 @@ import { GoalCard } from "../components/home/GoalCard";
 import { homeItem, houseLevel, levelDef } from "../../core/home";
 import { vehicleDef } from "../../core/vehicles";
 import { playSfx } from "../../platform/sfx";
-import { companionOf, islandPath, regionStatus, regionsForTier, getSubjects, useActive } from "../hooks";
+import { companionOf, islandPath, regionStatus, regionsForTier, getSubjects, useActive, useMediaQuery } from "../hooks";
+import { HOME_ID, islandLayout } from "./mapLayout";
 
 export function MapScreen() {
   const { t } = useTranslation();
@@ -39,6 +40,12 @@ export function MapScreen() {
     playSfx("tap");
     setTravel({ x, y, to });
   };
+  const portrait = useMediaQuery("(max-width: 520px) and (orientation: portrait)");
+  const visibleSubjects = getSubjects().filter((s) => regionsForTier(s, profile.tier).length > 0);
+  const layout = islandLayout(
+    Object.fromEntries([...visibleSubjects.map((s) => [s.island.id, s.island.mapPosition]), [HOME_ID, { x: 84, y: 66 }]]),
+    portrait,
+  );
   const settings = useGame((s) => s.settings);
   const suggestion = suggestNext(getSubjects(), profile.tier, progress, Date.now(), settings.assignedRegion);
   const assigned = assignmentStatus(getSubjects(), profile.tier, progress, settings.assignedRegion);
@@ -132,13 +139,13 @@ export function MapScreen() {
               type="button"
               key={subject.id}
               className="island"
-              style={{ left: `${subject.island.mapPosition.x}%`, top: `${subject.island.mapPosition.y}%` }}
+              style={{ left: `${layout[subject.island.id]!.x}%`, top: `${layout[subject.island.id]!.y}%` }}
               initial={{ scale: 0.6, opacity: 0, y: 20 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               transition={{ type: "spring", stiffness: 180, damping: 14, delay: 0.08 * index }}
               whileHover={{ y: -6 }}
               whileTap={{ scale: 0.94 }}
-              onClick={() => go(islandPath(subject, profile.tier), subject.island.mapPosition.x, subject.island.mapPosition.y)}
+              onClick={() => go(islandPath(subject, profile.tier), layout[subject.island.id]!.x, layout[subject.island.id]!.y)}
             >
               <IslandArt color={subject.island.color} icon={subject.island.icon} conquered={status.conquered} foggy={status.foggy} />
               {assignedSubject === subject.id && (
@@ -158,13 +165,13 @@ export function MapScreen() {
         <motion.button
           type="button"
           className="island island-home"
-          style={{ left: "84%", top: "66%" }}
+          style={{ left: `${layout[HOME_ID]!.x}%`, top: `${layout[HOME_ID]!.y}%` }}
           initial={{ scale: 0.6, opacity: 0, y: 20 }}
           animate={{ scale: 1, opacity: 1, y: 0 }}
           transition={{ type: "spring", stiffness: 180, damping: 14, delay: 0.3 }}
           whileHover={{ y: -6 }}
           whileTap={{ scale: 0.94 }}
-          onClick={() => go("/home", 84, 66)}
+          onClick={() => go("/home", layout[HOME_ID]!.x, layout[HOME_ID]!.y)}
         >
           <IslandArt color="#f59e0b" icon={levelDef(houseLevel(profile.ledger)).asset} conquered={false} foggy={false} />
           <span className="island-name">{t("home.island")}</span>

@@ -1,5 +1,5 @@
 import { placedTotal } from "../core/home";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { findRegion, getSubjects } from "../content/registry";
 import type { Region, SpeechLang, SubjectModule, Tier } from "../content/types";
 import type { BadgeInput } from "../core/badges";
@@ -68,4 +68,19 @@ export function useAutoSpeak(text: string | null | undefined, lang: SpeechLang, 
     if (text && canSpeak(lang)) speak(text, lang);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
+}
+
+/** Khớp media query (vd. điện thoại dọc), cập nhật khi xoay máy. Không có matchMedia (test) → false. */
+export function useMediaQuery(query: string): boolean {
+  const mq = typeof window !== "undefined" && typeof window.matchMedia === "function" ? window.matchMedia(query) : null;
+  const [matches, setMatches] = useState(() => mq?.matches ?? false);
+  useEffect(() => {
+    if (!mq) return;
+    const on = () => setMatches(mq.matches);
+    on();
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [query]);
+  return matches;
 }

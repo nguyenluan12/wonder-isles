@@ -117,8 +117,8 @@ describe("registry", () => {
     expect(new Set(nodes).size).toBe(nodes.length);
   });
 
-  it("registers the four islands", () => {
-    expect(SUBJECTS.map((s) => s.id)).toEqual(["math", "vietnamese", "english", "physics"]);
+  it("registers the five islands", () => {
+    expect(SUBJECTS.map((s) => s.id)).toEqual(["math", "vietnamese", "english", "physics", "life"]);
   });
 
   it("finds a region with its subject", () => {

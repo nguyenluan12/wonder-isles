@@ -26,6 +26,8 @@ type Def = {
   glasses?: boolean;
   /** Mũ tốt nghiệp có tua (Cáo Học Giả). */
   cap?: boolean;
+  /** Tai màu sẫm và quầng mắt (Gấu Trúc). */
+  panda?: boolean;
 };
 
 /** Cánh dơi bên trái: từ vai xòe ra, mép dưới lượn sóng ba múi. */
@@ -53,6 +55,9 @@ export const GUARDIANS: Record<string, Def> = {
   // Ong Vần Vè (vàng, đốm nâu, râu) và Gấu Thủ Thư đeo kính.
   "vuon-van": { p: pal("#eab308", "#fde047", "#a16207", "#3f2a04", "#fef9c3", "#78350f", "#451a03", "#f97316"), horn: "antenna", snout: "muzzle", spots: true },
   "thu-vien-truyen": { p: pal("#92400e", "#d6a06b", "#78350f", "#2b1405", "#fde7c8", "#f472b6", "#9d174d", "#16a34a"), ears: "round", snout: "muzzle", glasses: true },
+  // Gấu Trúc Bác Sĩ (Vườn Cơ Thể) và Rô-bốt Đèn Giao Thông (Phố An Toàn).
+  "vuon-co-the": { p: pal("#f8fafc", "#ffffff", "#cbd5e1", "#1e293b", "#ffffff", "#334155", "#0f172a", "#7c2d12"), ears: "round", snout: "muzzle", panda: true },
+  "pho-an-toan": { p: pal("#facc15", "#fef08a", "#ca8a04", "#422006", "#fef9c3", "#ef4444", "#991b1b", "#22c55e"), snout: "none", horn: "antenna", robot: true },
   // Ếch Kể Chuyện đội mũ tốt nghiệp (Góc Truyện Tranh).
   "goc-truyen": { p: pal("#22c55e", "#bbf7d0", "#15803d", "#052e16", "#f0fdf4", "#f472b6", "#9d174d", "#facc15"), spots: true, cap: true },
   "nha-cua-em": { p: pal("#fb923c", "#fed7aa", "#c2410c", "#431407", "#fff7ed", "#f9a8d4", "#be185d", "#16a34a"), ears: "point", snout: "muzzle", whiskers: true },
@@ -127,7 +132,7 @@ export function GuardianArt({ regionId, mood = "idle" }: { regionId: string; moo
         )}
         {/* tai / mào / sừng phía sau thân */}
         {def.ears === "round" && (
-          <g fill={u("body")} stroke={p.line} strokeWidth={S}>
+          <g fill={def.panda ? p.accent : u("body")} stroke={p.line} strokeWidth={S}>
             <circle cx={30} cy={30} r={13} />
             <circle cx={90} cy={30} r={13} />
             <circle cx={30} cy={30} r={6.5} fill={u("accent")} stroke="none" />
@@ -258,7 +263,15 @@ export function GuardianArt({ regionId, mood = "idle" }: { regionId: string; moo
               )}
             </g>
           ) : (
-            eyes
+            <>
+              {def.panda && (
+                <g fill={p.accent}>
+                  <ellipse cx={x1} cy={eyeY + 1} rx={13} ry={15} transform={`rotate(25 ${x1} ${eyeY + 1})`} />
+                  <ellipse cx={x2} cy={eyeY + 1} rx={13} ry={15} transform={`rotate(-25 ${x2} ${eyeY + 1})`} />
+                </g>
+              )}
+              {eyes}
+            </>
           )}
           {def.glasses && (
             <g className="g-glasses" fill="#ffffff22" stroke={p.line} strokeWidth={2.4}>

@@ -229,7 +229,19 @@
     "viet_reading-detail": "Chưa tìm đúng chi tiết trong bài đọc",
     "viet_reading-meaning": "Chưa hiểu ý nghĩa của truyện hoặc của từ",
     "en_reading-detail": "Chưa tìm đúng chi tiết trong truyện tiếng Anh",
-    "en_reading-meaning": "Chưa hiểu ý của truyện tiếng Anh"
+    "en_reading-meaning": "Chưa hiểu ý của truyện tiếng Anh",
+    "life_senses": "Chưa nhớ giác quan và bộ phận cơ thể",
+    "life_body": "Chưa nhớ nhiệm vụ các cơ quan trong cơ thể",
+    "life_hygiene": "Chưa nắm thói quen vệ sinh",
+    "life_nutrition": "Chưa chọn đúng thức ăn, đồ uống tốt",
+    "life_traffic-light": "Nhầm ý nghĩa đèn giao thông",
+    "life_crossing": "Chưa nắm cách đi bộ, qua đường an toàn",
+    "life_helmet": "Chưa nhớ đội mũ bảo hiểm, thắt dây an toàn",
+    "life_danger": "Chưa nhận ra vật, nơi nguy hiểm",
+    "life_emergency": "Chưa nhớ số khẩn cấp và cách thoát hiểm",
+    "life_water": "Chưa nắm an toàn khi bơi, gần nước",
+    "life_stranger": "Chưa biết cách ứng xử với người lạ",
+    "life_signs": "Nhầm các loại biển báo giao thông"
   },
   "minigame": {
     "listenAgain": "Nghe lại",
@@ -635,7 +647,19 @@
     "viet_reading-detail": "Khi đọc truyện cùng con, dừng sau mỗi đoạn và hỏi: Ai? Ở đâu? Khi nào? Con lấy ngón tay chỉ vào câu có câu trả lời.",
     "viet_reading-meaning": "Đọc xong truyện, hỏi con: Vì sao nhân vật làm vậy? Con thấy bạn ấy thế nào? Gặp từ lạ, hai mẹ con đoán nghĩa dựa vào câu xung quanh.",
     "en_reading-detail": "Đọc to từng câu tiếng Anh cùng con, con chỉ tay theo chữ. Hỏi bằng tiếng Việt (con chó màu gì?) rồi để con tìm từ tiếng Anh trả lời (brown).",
-    "en_reading-meaning": "Sau mỗi truyện, con kể lại bằng tiếng Việt trong 2–3 câu. Từ nào chưa biết thì cùng đoán qua tranh, rồi mới tra nghĩa."
+    "en_reading-meaning": "Sau mỗi truyện, con kể lại bằng tiếng Việt trong 2–3 câu. Từ nào chưa biết thì cùng đoán qua tranh, rồi mới tra nghĩa.",
+    "life_senses": "Chơi “Bịt mắt đoán đồ”: con nhắm mắt, sờ, ngửi, nếm (an toàn) để đoán đồ vật, rồi nói giác quan nào đã giúp con.",
+    "life_body": "Cùng con đặt tay lên ngực nghe tim đập trước và sau khi nhảy 20 cái; hít thật sâu để thấy phổi phồng lên. Hỏi: cơ quan nào đang làm việc?",
+    "life_hygiene": "Dán tờ “5 bước rửa tay” cạnh bồn rửa; mỗi lần rửa tay cùng con hát một bài ngắn khoảng 20 giây.",
+    "life_nutrition": "Đi chợ cùng con, để con chọn một món rau và một loại quả cho bữa tối. Kể cho con nghe vì sao nước lọc tốt hơn nước ngọt.",
+    "life_traffic-light": "Mỗi lần dừng đèn đỏ, hỏi con: đèn màu gì, mình phải làm gì? Để con “báo đèn” trên đường đi học.",
+    "life_crossing": "Tập cùng con trên vỉa hè gần nhà: dừng lại, nhìn trái, nhìn phải, nắm tay người lớn, đi ở vạch kẻ đường.",
+    "life_helmet": "Để con tự đội mũ bảo hiểm và tự cài quai mỗi lần lên xe; bố mẹ kiểm tra lại cho con.",
+    "life_danger": "Cùng con đi một vòng quanh nhà, chỉ ra ổ điện, bếp, dao kéo, thuốc; dán nhãn đỏ “không chạm” do con tự vẽ.",
+    "life_emergency": "Đọc to cùng con 113 – 114 – 115 và chơi “gọi điện giả” bằng điện thoại đồ chơi. Chỉ cho con lối thoát hiểm trong nhà, chung cư.",
+    "life_water": "Nhắc con: chỉ xuống nước khi có người lớn trông. Nếu có thể, cho con học bơi ở nơi có huấn luyện viên.",
+    "life_stranger": "Đóng vai cùng con: người lạ cho quà, gõ cửa, nhắn tin hỏi địa chỉ — con tập nói “Không” và chạy đi báo bố mẹ.",
+    "life_signs": "Trên đường đi, cùng con tìm và gọi tên biển báo: hình tròn viền đỏ là cấm, tam giác là nguy hiểm."
   },
   "assign": {
     "title": "Giao bài",

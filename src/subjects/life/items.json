@@ -1,0 +1,3633 @@
+[
+  {
+    "id": "life.mam.001",
+    "skillId": "life.body",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Bộ phận này giúp em nhìn thấy mọi thứ.",
+      "“đôi mắt” là hình này nè!"
+    ],
+    "payload": {
+      "say": "đôi mắt",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "eye",
+          "asset": "eye"
+        },
+        {
+          "id": "ear",
+          "asset": "ear"
+        },
+        {
+          "id": "nose",
+          "asset": "nose"
+        }
+      ],
+      "answerId": "eye"
+    }
+  },
+  {
+    "id": "life.mam.002",
+    "skillId": "life.body",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Bộ phận này giúp em nghe tiếng hát.",
+      "“cái tai” là hình này nè!"
+    ],
+    "payload": {
+      "say": "cái tai",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "eye",
+          "asset": "eye"
+        },
+        {
+          "id": "mouth",
+          "asset": "mouth"
+        },
+        {
+          "id": "ear",
+          "asset": "ear"
+        }
+      ],
+      "answerId": "ear"
+    }
+  },
+  {
+    "id": "life.mam.003",
+    "skillId": "life.body",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Bộ phận này giúp em ngửi mùi hoa thơm.",
+      "“cái mũi” là hình này nè!"
+    ],
+    "payload": {
+      "say": "cái mũi",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "foot",
+          "asset": "foot"
+        },
+        {
+          "id": "nose",
+          "asset": "nose"
+        },
+        {
+          "id": "mouth",
+          "asset": "mouth"
+        }
+      ],
+      "answerId": "nose"
+    }
+  },
+  {
+    "id": "life.mam.004",
+    "skillId": "life.body",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Bộ phận này giúp em đi và chạy.",
+      "“bàn chân” là hình này nè!"
+    ],
+    "payload": {
+      "say": "bàn chân",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "foot",
+          "asset": "foot"
+        },
+        {
+          "id": "ui-hand",
+          "asset": "ui-hand"
+        },
+        {
+          "id": "ear",
+          "asset": "ear"
+        }
+      ],
+      "answerId": "foot"
+    }
+  },
+  {
+    "id": "life.mam.005",
+    "skillId": "life.body",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Em nhìn bằng bộ phận nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chỉ vào từng bộ phận trên người em nhé.",
+      "Nhắm lại thì em không thấy gì.",
+      "Đáp án là hình này nè!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "asset": "eye"
+        },
+        {
+          "id": "w0",
+          "asset": "ear",
+          "errorTag": "life.senses"
+        },
+        {
+          "id": "w1",
+          "asset": "foot",
+          "errorTag": "life.senses"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.006",
+    "skillId": "life.body",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Em nghe bằng bộ phận nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chỉ vào từng bộ phận trên người em nhé.",
+      "Bịt lại thì em nghe nhỏ đi.",
+      "Đáp án là hình này nè!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "asset": "nose",
+          "errorTag": "life.senses"
+        },
+        {
+          "id": "w1",
+          "asset": "eye",
+          "errorTag": "life.senses"
+        },
+        {
+          "id": "a",
+          "asset": "ear"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.007",
+    "skillId": "life.body",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Em ngửi hoa bằng bộ phận nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chỉ vào từng bộ phận trên người em nhé.",
+      "Nó ở giữa khuôn mặt em.",
+      "Đáp án là hình này nè!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w1",
+          "asset": "ui-hand",
+          "errorTag": "life.senses"
+        },
+        {
+          "id": "a",
+          "asset": "nose"
+        },
+        {
+          "id": "w0",
+          "asset": "ear",
+          "errorTag": "life.senses"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.008",
+    "skillId": "life.body",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Em đá bóng bằng bộ phận nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chỉ vào từng bộ phận trên người em nhé.",
+      "Em đi giày vào bộ phận này.",
+      "Đáp án là hình này nè!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "asset": "foot"
+        },
+        {
+          "id": "w0",
+          "asset": "eye",
+          "errorTag": "life.senses"
+        },
+        {
+          "id": "w1",
+          "asset": "mouth",
+          "errorTag": "life.senses"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.009",
+    "skillId": "life.body",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "drag-match",
+    "prompt": "Ghép mỗi bộ phận với việc nó làm!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Mắt nhìn, tai nghe, mũi ngửi.",
+      "Tai nghe tiếng chuông reng reng.",
+      "mắt — nhìn mặt trời · tai — nghe chuông · mũi — ngửi hoa"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "asset": "eye"
+          },
+          "right": {
+            "asset": "sun"
+          }
+        },
+        {
+          "left": {
+            "asset": "ear"
+          },
+          "right": {
+            "asset": "bell"
+          }
+        },
+        {
+          "left": {
+            "asset": "nose"
+          },
+          "right": {
+            "asset": "deco-flower"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.mam.010",
+    "skillId": "life.health",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Trước khi ăn, em phải làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Tay em chạm vào rất nhiều thứ.",
+      "Tay bẩn có vi khuẩn, ăn vào sẽ đau bụng.",
+      "Rửa tay với xà phòng trước khi ăn."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Xem tivi",
+          "errorTag": "life.hygiene"
+        },
+        {
+          "id": "w1",
+          "text": "Chơi đồ chơi",
+          "asset": "teddy",
+          "errorTag": "life.hygiene"
+        },
+        {
+          "id": "a",
+          "text": "Rửa tay với xà phòng",
+          "asset": "soap"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.011",
+    "skillId": "life.health",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Em dùng gì để đánh răng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Em dùng nó mỗi sáng và tối.",
+      "Nó có lông nhỏ, đi cùng kem đánh răng.",
+      "Bàn chải đánh răng."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w1",
+          "asset": "spoon",
+          "errorTag": "life.hygiene"
+        },
+        {
+          "id": "a",
+          "asset": "toothbrush"
+        },
+        {
+          "id": "w0",
+          "asset": "pencil",
+          "errorTag": "life.hygiene"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.012",
+    "skillId": "life.health",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Món nào tốt cho răng và cơ thể?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Món nào là rau củ?",
+      "Kẹo và nước ngọt có nhiều đường, hại răng.",
+      "Củ cà rốt tốt cho cơ thể."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "asset": "carrot"
+        },
+        {
+          "id": "w0",
+          "asset": "candy",
+          "errorTag": "life.nutrition"
+        },
+        {
+          "id": "w1",
+          "asset": "soda",
+          "errorTag": "life.nutrition"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.013",
+    "skillId": "life.health",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Bé bị ho, hắt hơi. Bé nên làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Khi hắt hơi, vi khuẩn bay ra ngoài.",
+      "Che lại để bạn bè không bị lây ốm.",
+      "Che miệng bằng khăn hoặc khuỷu tay."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "sneeze",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w1",
+          "text": "Không cần che",
+          "errorTag": "life.hygiene"
+        },
+        {
+          "id": "a",
+          "text": "Che miệng bằng khăn hoặc khuỷu tay"
+        },
+        {
+          "id": "w0",
+          "text": "Hắt hơi vào bạn",
+          "errorTag": "life.hygiene"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.014",
+    "skillId": "life.health",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Món nào nên ăn nhiều, món nào nên ăn ít?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Rau và trái cây giúp em khỏe.",
+      "Kẹo, khoai tây chiên chỉ nên ăn ít.",
+      "Ăn nhiều: rau, táo · Ăn ít: kẹo, khoai chiên"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "nhieu",
+          "label": "Ăn nhiều",
+          "asset": "ui-check"
+        },
+        {
+          "id": "it",
+          "label": "Ăn ít thôi",
+          "asset": "ui-cross"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "broccoli"
+          },
+          "bin": "nhieu"
+        },
+        {
+          "card": {
+            "asset": "candy"
+          },
+          "bin": "it"
+        },
+        {
+          "card": {
+            "asset": "apple"
+          },
+          "bin": "nhieu"
+        },
+        {
+          "card": {
+            "asset": "fries"
+          },
+          "bin": "it"
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.mam.015",
+    "skillId": "life.health",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Buổi tối, bé làm gì để khỏe mạnh?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Cơ thể cần nghỉ ngơi.",
+      "Ngủ đủ giấc giúp em lớn nhanh.",
+      "Đi ngủ sớm."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Xem điện thoại thật khuya",
+          "errorTag": "life.hygiene"
+        },
+        {
+          "id": "w1",
+          "text": "Ăn thật nhiều kẹo",
+          "asset": "candy",
+          "errorTag": "life.hygiene"
+        },
+        {
+          "id": "a",
+          "text": "Đi ngủ sớm",
+          "asset": "sleep"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.016",
+    "skillId": "life.body",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "memory-flip",
+    "prompt": "Lật thẻ: tìm tên và hình đi cùng nhau!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhớ chỗ của từng thẻ nhé.",
+      "Lật một thẻ chữ, nghe tên rồi tìm hình.",
+      "mắt · tai · mũi"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "mắt"
+          },
+          "right": {
+            "asset": "eye"
+          },
+          "say": "đôi mắt"
+        },
+        {
+          "left": {
+            "text": "tai"
+          },
+          "right": {
+            "asset": "ear"
+          },
+          "say": "cái tai"
+        },
+        {
+          "left": {
+            "text": "mũi"
+          },
+          "right": {
+            "asset": "nose"
+          },
+          "say": "cái mũi"
+        }
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "life.mam.017",
+    "skillId": "life.health",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Uống gì thì tốt cho cơ thể nhất?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Cơ thể em cần thứ này mỗi ngày.",
+      "Nước ngọt có nhiều đường.",
+      "Nước lọc tốt nhất."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "asset": "soda",
+          "errorTag": "life.nutrition"
+        },
+        {
+          "id": "w1",
+          "asset": "candy",
+          "errorTag": "life.nutrition"
+        },
+        {
+          "id": "a",
+          "asset": "water"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.001",
+    "skillId": "life.body",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Cơ thể em có mấy giác quan?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đếm: nhìn, nghe, ngửi, nếm, sờ.",
+      "Mắt, tai, mũi, lưỡi, da.",
+      "Có 5 giác quan."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "3",
+          "errorTag": "life.senses"
+        },
+        {
+          "id": "w1",
+          "text": "7",
+          "errorTag": "life.senses"
+        },
+        {
+          "id": "a",
+          "text": "5"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.002",
+    "skillId": "life.body",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Lưỡi giúp em nhận biết điều gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Khi ăn, em biết món ăn ngọt hay mặn nhờ đâu?",
+      "Lưỡi dùng để nếm.",
+      "Lưỡi nhận biết các vị."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w1",
+          "text": "Màu sắc",
+          "errorTag": "life.senses"
+        },
+        {
+          "id": "a",
+          "text": "Vị ngọt, mặn, chua, đắng"
+        },
+        {
+          "id": "w0",
+          "text": "Âm thanh to hay nhỏ",
+          "errorTag": "life.senses"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.003",
+    "skillId": "life.body",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Bộ phận nào giúp em biết nóng, lạnh, mềm, cứng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chạm tay vào cốc nước nóng, em thấy nóng nhờ đâu?",
+      "Da bao bọc khắp cơ thể.",
+      "Da giúp em cảm nhận khi sờ."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "Da"
+        },
+        {
+          "id": "w0",
+          "text": "Mắt",
+          "errorTag": "life.senses"
+        },
+        {
+          "id": "w1",
+          "text": "Tai",
+          "errorTag": "life.senses"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.004",
+    "skillId": "life.body",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "drag-match",
+    "prompt": "Ghép mỗi giác quan với việc nó làm!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Mỗi bộ phận làm một việc.",
+      "Mũi ngửi, lưỡi nếm.",
+      "mắt–nhìn · tai–nghe · mũi–ngửi · lưỡi–nếm"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "Mắt"
+          },
+          "right": {
+            "text": "nhìn màu sắc"
+          }
+        },
+        {
+          "left": {
+            "text": "Tai"
+          },
+          "right": {
+            "text": "nghe âm thanh"
+          }
+        },
+        {
+          "left": {
+            "text": "Mũi"
+          },
+          "right": {
+            "text": "ngửi mùi"
+          }
+        },
+        {
+          "left": {
+            "text": "Lưỡi"
+          },
+          "right": {
+            "text": "nếm vị"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.choi.005",
+    "skillId": "life.body",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc sách thế nào để bảo vệ mắt?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Mắt cần đủ ánh sáng.",
+      "Đọc quá gần làm mắt mỏi, dễ cận thị.",
+      "Ngồi thẳng, đủ sáng, sách cách mắt khoảng 30 cm."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Nằm đọc trong chỗ tối",
+          "errorTag": "life.senses"
+        },
+        {
+          "id": "w1",
+          "text": "Dí sát mắt vào trang sách",
+          "errorTag": "life.senses"
+        },
+        {
+          "id": "a",
+          "text": "Ngồi thẳng, đủ ánh sáng, sách cách mắt khoảng 30 cm"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.006",
+    "skillId": "life.body",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Việc làm nào CÓ HẠI cho tai?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Tai rất dễ bị thương ở bên trong.",
+      "Vật nhọn có thể làm thủng màng nhĩ.",
+      "Ngoáy tai bằng vật nhọn là có hại."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w1",
+          "text": "Nghe nhạc vừa đủ nhỏ",
+          "errorTag": "life.senses"
+        },
+        {
+          "id": "a",
+          "text": "Ngoáy tai bằng vật nhọn"
+        },
+        {
+          "id": "w0",
+          "text": "Rửa mặt sạch sẽ",
+          "errorTag": "life.senses"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.007",
+    "skillId": "life.body",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Bộ phận nào giúp em nhai thức ăn?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nó ở trong miệng.",
+      "Em đánh răng để giữ nó sạch.",
+      "Răng giúp em nhai."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "asset": "eye",
+          "errorTag": "life.body"
+        },
+        {
+          "id": "w1",
+          "asset": "ear",
+          "errorTag": "life.body"
+        },
+        {
+          "id": "a",
+          "asset": "tooth"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.008",
+    "skillId": "life.body",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Việc nào tốt cho mắt, việc nào hại mắt?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Mắt cần ánh sáng và được nghỉ ngơi.",
+      "Tay bẩn mang vi khuẩn vào mắt.",
+      "Tốt: đọc nơi đủ sáng, nhìn xa · Hại: xem tivi gần, dụi mắt"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "tot",
+          "label": "Tốt cho mắt",
+          "asset": "ui-check"
+        },
+        {
+          "id": "hai",
+          "label": "Hại mắt",
+          "asset": "ui-cross"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "text": "Đọc sách nơi đủ sáng"
+          },
+          "bin": "tot"
+        },
+        {
+          "card": {
+            "text": "Xem tivi thật gần"
+          },
+          "bin": "hai"
+        },
+        {
+          "card": {
+            "text": "Nhìn ra xa ngắm cây xanh"
+          },
+          "bin": "tot"
+        },
+        {
+          "card": {
+            "text": "Dụi mắt bằng tay bẩn"
+          },
+          "bin": "hai"
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.choi.009",
+    "skillId": "life.health",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Em nên rửa tay vào lúc nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Tay sạch thì không đưa vi khuẩn vào miệng.",
+      "Có những lúc tay trông sạch mà vẫn có vi khuẩn.",
+      "Trước khi ăn và sau khi đi vệ sinh."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Chỉ khi tay dính bùn",
+          "errorTag": "life.hygiene"
+        },
+        {
+          "id": "w1",
+          "text": "Một tuần một lần",
+          "errorTag": "life.hygiene"
+        },
+        {
+          "id": "a",
+          "text": "Trước khi ăn và sau khi đi vệ sinh"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.010",
+    "skillId": "life.health",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Rửa tay đúng cách cần bao lâu?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Hát bài “Happy Birthday” hai lần là vừa đủ.",
+      "Vi khuẩn cần xà phòng và thời gian mới trôi đi.",
+      "Khoảng 20 giây với xà phòng."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "soap",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w1",
+          "text": "Chỉ cần nhúng tay vào nước",
+          "errorTag": "life.hygiene"
+        },
+        {
+          "id": "a",
+          "text": "Khoảng 20 giây, xoa kỹ với xà phòng"
+        },
+        {
+          "id": "w0",
+          "text": "Chỉ 1 giây",
+          "errorTag": "life.hygiene"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.011",
+    "skillId": "life.health",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Xếp các bước rửa tay cho đúng:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bước đầu tiên là làm ướt tay.",
+      "Xoa xà phòng rồi chà kỹ, sau đó mới xả nước.",
+      "Ướt tay → xà phòng → chà kỹ → xả nước → lau khô"
+    ],
+    "payload": {
+      "tokens": [
+        "Làm ướt tay",
+        "Xoa xà phòng",
+        "Chà kỹ các ngón tay",
+        "Xả sạch bằng nước",
+        "Lau khô tay"
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "life.choi.012",
+    "skillId": "life.health",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Vì sao phải đánh răng mỗi ngày?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Thức ăn còn dính lại trên răng.",
+      "Vi khuẩn ăn đường trên răng làm răng bị sâu.",
+      "Đánh răng để răng sạch, không sâu."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "toothbrush",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Để răng sạch, không bị sâu"
+        },
+        {
+          "id": "w0",
+          "text": "Để răng dài ra",
+          "errorTag": "life.hygiene"
+        },
+        {
+          "id": "w1",
+          "text": "Để khỏi phải ăn cơm",
+          "errorTag": "life.hygiene"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.013",
+    "skillId": "life.health",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Bữa ăn nào đủ chất?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Cơ thể cần nhiều loại thức ăn khác nhau.",
+      "Có tinh bột, có đạm, có rau quả.",
+      "Cơm, cá, rau xanh và trái cây."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Chỉ ăn bánh kẹo",
+          "errorTag": "life.nutrition"
+        },
+        {
+          "id": "w1",
+          "text": "Chỉ uống nước ngọt",
+          "errorTag": "life.nutrition"
+        },
+        {
+          "id": "a",
+          "text": "Cơm, cá, rau xanh và trái cây"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.014",
+    "skillId": "life.health",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Đồ uống nào tốt, đồ uống nào nên hạn chế?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đồ uống nhiều đường hại răng.",
+      "Nước lọc và sữa tốt cho em.",
+      "Tốt: sữa, nước lọc · Hạn chế: nước ngọt, trà sữa"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "tot",
+          "label": "Tốt",
+          "asset": "ui-check"
+        },
+        {
+          "id": "it",
+          "label": "Nên hạn chế",
+          "asset": "ui-cross"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "milk"
+          },
+          "bin": "tot"
+        },
+        {
+          "card": {
+            "asset": "soda"
+          },
+          "bin": "it"
+        },
+        {
+          "card": {
+            "asset": "water"
+          },
+          "bin": "tot"
+        },
+        {
+          "card": {
+            "text": "Trà sữa nhiều đường"
+          },
+          "bin": "it"
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.choi.015",
+    "skillId": "life.health",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Một đêm, bạn nhỏ tuổi em nên ngủ khoảng bao lâu?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Trẻ em cần ngủ nhiều hơn người lớn.",
+      "Đi ngủ lúc 9 giờ tối, dậy lúc 6–7 giờ sáng.",
+      "Khoảng 10 tiếng."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "sleep",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w1",
+          "text": "Khoảng 18 tiếng",
+          "errorTag": "life.hygiene"
+        },
+        {
+          "id": "a",
+          "text": "Khoảng 10 tiếng"
+        },
+        {
+          "id": "w0",
+          "text": "Khoảng 4 tiếng",
+          "errorTag": "life.hygiene"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.016",
+    "skillId": "life.health",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Khi bị sốt, em nên làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Người lớn sẽ biết cách chăm sóc em.",
+      "Tự uống thuốc có thể rất nguy hiểm.",
+      "Báo ngay bố mẹ hoặc thầy cô."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "thermometer",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Tự lấy thuốc trong tủ uống",
+          "errorTag": "life.hygiene"
+        },
+        {
+          "id": "w1",
+          "text": "Giấu không nói với ai",
+          "errorTag": "life.hygiene"
+        },
+        {
+          "id": "a",
+          "text": "Báo ngay bố mẹ hoặc thầy cô"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.001",
+    "skillId": "life.body",
+    "tier": "tan",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Bộ phận nào giúp em thở?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Hít vào, ngực em phồng lên.",
+      "Không khí đi vào hai lá phổi.",
+      "Phổi giúp em thở."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "lungs",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Dạ dày",
+          "errorTag": "life.body"
+        },
+        {
+          "id": "w1",
+          "text": "Xương",
+          "errorTag": "life.body"
+        },
+        {
+          "id": "a",
+          "text": "Phổi"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.002",
+    "skillId": "life.body",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Tim có nhiệm vụ gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đặt tay lên ngực trái, em thấy gì đập thình thịch?",
+      "Máu mang thức ăn và khí đi nuôi cơ thể.",
+      "Tim bơm máu đi khắp cơ thể."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w1",
+          "text": "Giúp em nghe",
+          "errorTag": "life.body"
+        },
+        {
+          "id": "a",
+          "text": "Bơm máu đi khắp cơ thể"
+        },
+        {
+          "id": "w0",
+          "text": "Tiêu hóa thức ăn",
+          "errorTag": "life.body"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.003",
+    "skillId": "life.body",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Bộ não giúp em làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Khi giải toán, em dùng bộ phận nào?",
+      "Não như “người chỉ huy” của cơ thể.",
+      "Não giúp suy nghĩ, ghi nhớ, điều khiển cơ thể."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "brain",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Suy nghĩ, ghi nhớ và điều khiển cơ thể"
+        },
+        {
+          "id": "w0",
+          "text": "Bơm máu",
+          "errorTag": "life.body"
+        },
+        {
+          "id": "w1",
+          "text": "Tiêu hóa thức ăn",
+          "errorTag": "life.body"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.004",
+    "skillId": "life.body",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Thức ăn được tiêu hóa chủ yếu ở đâu?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Thức ăn đi từ miệng xuống bụng.",
+      "Miệng → thực quản → dạ dày → ruột.",
+      "Dạ dày và ruột."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Phổi",
+          "errorTag": "life.body"
+        },
+        {
+          "id": "w1",
+          "text": "Tim",
+          "errorTag": "life.body"
+        },
+        {
+          "id": "a",
+          "text": "Dạ dày và ruột"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.005",
+    "skillId": "life.body",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "drag-match",
+    "prompt": "Ghép mỗi cơ quan với nhiệm vụ của nó!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Mỗi cơ quan làm một việc quan trọng.",
+      "Phổi giúp thở, não giúp nghĩ.",
+      "tim–bơm máu · phổi–thở · não–suy nghĩ · dạ dày–tiêu hóa"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "Tim"
+          },
+          "right": {
+            "text": "bơm máu"
+          }
+        },
+        {
+          "left": {
+            "text": "Phổi"
+          },
+          "right": {
+            "text": "hít thở"
+          }
+        },
+        {
+          "left": {
+            "text": "Não"
+          },
+          "right": {
+            "text": "suy nghĩ"
+          }
+        },
+        {
+          "left": {
+            "text": "Dạ dày"
+          },
+          "right": {
+            "text": "tiêu hóa thức ăn"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.tan.006",
+    "skillId": "life.body",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Xương và cơ giúp cơ thể làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Không có xương, em có đứng được không?",
+      "Cơ co duỗi giúp tay chân cử động.",
+      "Xương và cơ giúp đứng thẳng, cử động."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "muscle",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w1",
+          "text": "Nếm vị",
+          "errorTag": "life.body"
+        },
+        {
+          "id": "a",
+          "text": "Đứng thẳng và cử động"
+        },
+        {
+          "id": "w0",
+          "text": "Nhìn và nghe",
+          "errorTag": "life.body"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.007",
+    "skillId": "life.body",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Vì sao nên tập thể dục đều đặn?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Khi chạy, tim và phổi làm việc chăm hơn.",
+      "Tập đều đặn giúp các cơ quan khỏe lên.",
+      "Tim, phổi, cơ bắp khỏe hơn."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Để khỏi phải ăn",
+          "errorTag": "life.body"
+        },
+        {
+          "id": "w1",
+          "text": "Để ngủ ít đi",
+          "errorTag": "life.body"
+        },
+        {
+          "id": "a",
+          "text": "Giúp tim, phổi, cơ bắp khỏe hơn"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.008",
+    "skillId": "life.health",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Vi khuẩn gây bệnh thường lây qua đâu?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vi khuẩn nhỏ đến mức mắt không nhìn thấy.",
+      "Chúng bám vào tay, bay theo giọt bắn khi hắt hơi.",
+      "Tay bẩn, ho hắt hơi, thức ăn ôi thiu."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "microbe",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w1",
+          "text": "Đọc sách",
+          "errorTag": "life.hygiene"
+        },
+        {
+          "id": "a",
+          "text": "Tay bẩn, ho hắt hơi, thức ăn ôi thiu"
+        },
+        {
+          "id": "w0",
+          "text": "Ánh nắng mặt trời",
+          "errorTag": "life.hygiene"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.009",
+    "skillId": "life.health",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Nên ăn ÍT nhất nhóm thức ăn nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Tháp dinh dưỡng: đáy tháp ăn nhiều, đỉnh tháp ăn ít.",
+      "Đỉnh tháp là những thứ ngon miệng nhưng hại nếu ăn nhiều.",
+      "Muối, đường, đồ chiên rán."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "Muối, đường, đồ chiên rán"
+        },
+        {
+          "id": "w0",
+          "text": "Rau củ, trái cây",
+          "errorTag": "life.nutrition"
+        },
+        {
+          "id": "w1",
+          "text": "Cơm, bánh mì",
+          "errorTag": "life.nutrition"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.010",
+    "skillId": "life.health",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "sort-bins",
+    "prompt": "Xếp thức ăn vào đúng nhóm chất!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bột đường cho năng lượng, đạm giúp lớn, vitamin giúp khỏe.",
+      "Cá và trứng có nhiều đạm.",
+      "Bột đường: cơm, bánh mì · Đạm: cá, trứng · Vitamin: rau, cam"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "bot",
+          "label": "Bột đường"
+        },
+        {
+          "id": "dam",
+          "label": "Chất đạm"
+        },
+        {
+          "id": "vita",
+          "label": "Vitamin & chất khoáng"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "rice"
+          },
+          "bin": "bot"
+        },
+        {
+          "card": {
+            "asset": "bread"
+          },
+          "bin": "bot"
+        },
+        {
+          "card": {
+            "asset": "fish"
+          },
+          "bin": "dam"
+        },
+        {
+          "card": {
+            "asset": "egg"
+          },
+          "bin": "dam"
+        },
+        {
+          "card": {
+            "asset": "broccoli"
+          },
+          "bin": "vita"
+        },
+        {
+          "card": {
+            "asset": "orange"
+          },
+          "bin": "vita"
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.tan.011",
+    "skillId": "life.health",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Uống đủ nước mỗi ngày giúp gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Phần lớn cơ thể em là nước.",
+      "Thiếu nước, em thấy mệt và khó tập trung.",
+      "Giúp cơ thể hoạt động tốt, đỡ mệt."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "water",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Em cao vút ngay lập tức",
+          "errorTag": "life.nutrition"
+        },
+        {
+          "id": "w1",
+          "text": "Thay được bữa cơm",
+          "errorTag": "life.nutrition"
+        },
+        {
+          "id": "a",
+          "text": "Cơ thể hoạt động tốt, đỡ mệt"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.012",
+    "skillId": "life.health",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Bị đứt tay chảy máu nhẹ, em làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vết thương bẩn dễ bị nhiễm trùng.",
+      "Rửa sạch rồi che lại.",
+      "Báo người lớn, rửa sạch, dán băng cá nhân."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "bandage",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w1",
+          "text": "Mặc kệ, chơi tiếp",
+          "errorTag": "life.hygiene"
+        },
+        {
+          "id": "a",
+          "text": "Báo người lớn, rửa nước sạch rồi dán băng cá nhân"
+        },
+        {
+          "id": "w0",
+          "text": "Bôi đất lên vết thương",
+          "errorTag": "life.hygiene"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.013",
+    "skillId": "life.health",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Xếp các bước khi bị đứt tay nhẹ:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Việc đầu tiên là cho người lớn biết.",
+      "Rửa sạch trước, dán băng sau cùng.",
+      "Báo người lớn → rửa sạch → lau khô → dán băng"
+    ],
+    "payload": {
+      "tokens": [
+        "Báo người lớn",
+        "Rửa sạch bằng nước",
+        "Lau khô nhẹ nhàng",
+        "Dán băng cá nhân"
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "life.tan.014",
+    "skillId": "life.health",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Vì sao không nên dùng chung khăn mặt, bàn chải?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Khăn, bàn chải chạm vào mặt và miệng.",
+      "Vi khuẩn của người này bám sang người kia.",
+      "Vì dễ lây bệnh."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "Dễ lây bệnh từ người này sang người khác"
+        },
+        {
+          "id": "w0",
+          "text": "Vì sẽ hết khăn",
+          "errorTag": "life.hygiene"
+        },
+        {
+          "id": "w1",
+          "text": "Vì khăn bị đổi màu",
+          "errorTag": "life.hygiene"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.015",
+    "skillId": "life.health",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Ngồi chơi điện thoại, máy tính quá lâu có hại gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhìn màn hình lâu, mắt làm việc rất vất vả.",
+      "Ngồi một chỗ lâu thì cơ thể ít vận động.",
+      "Mỏi mắt, cong lưng, ít vận động."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Làm em giỏi thể thao hơn",
+          "errorTag": "life.hygiene"
+        },
+        {
+          "id": "w1",
+          "text": "Không có hại gì",
+          "errorTag": "life.hygiene"
+        },
+        {
+          "id": "a",
+          "text": "Mỏi mắt, cong lưng, ít vận động"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.016",
+    "skillId": "life.health",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Dấu hiệu nào cho biết thức ăn đã ôi thiu?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Thức ăn hỏng thường có mùi khó chịu.",
+      "Mốc là những đốm xanh, trắng, đen trên thức ăn.",
+      "Có mùi lạ, đổi màu hoặc bị mốc."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w1",
+          "text": "Rau vừa rửa sạch",
+          "errorTag": "life.nutrition"
+        },
+        {
+          "id": "a",
+          "text": "Có mùi lạ, đổi màu hoặc bị mốc"
+        },
+        {
+          "id": "w0",
+          "text": "Vừa nấu xong còn nóng",
+          "errorTag": "life.nutrition"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.018",
+    "skillId": "life.traffic",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Đèn giao thông màu gì thì phải DỪNG lại?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhìn đèn trên cùng.",
+      "Đỏ là dừng, xanh là đi.",
+      "Đèn đỏ thì dừng lại."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "traffic-light",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Màu xanh",
+          "errorTag": "life.traffic-light"
+        },
+        {
+          "id": "w1",
+          "text": "Màu vàng",
+          "errorTag": "life.traffic-light"
+        },
+        {
+          "id": "a",
+          "text": "Màu đỏ"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.019",
+    "skillId": "life.traffic",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Đèn giao thông màu gì thì được ĐI?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhìn đèn dưới cùng.",
+      "Đỏ là dừng, xanh là đi.",
+      "Đèn xanh thì được đi."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "traffic-light",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w1",
+          "text": "Màu vàng",
+          "errorTag": "life.traffic-light"
+        },
+        {
+          "id": "a",
+          "text": "Màu xanh"
+        },
+        {
+          "id": "w0",
+          "text": "Màu đỏ",
+          "errorTag": "life.traffic-light"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.020",
+    "skillId": "life.traffic",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Ngồi trên xe máy, bé phải đội gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nó bảo vệ cái đầu của em.",
+      "Nó cứng và có quai cài dưới cằm.",
+      "Mũ bảo hiểm."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Cái ô",
+          "asset": "umbrella",
+          "errorTag": "life.helmet"
+        },
+        {
+          "id": "w1",
+          "text": "Cái giỏ",
+          "asset": "basket",
+          "errorTag": "life.helmet"
+        },
+        {
+          "id": "a",
+          "text": "Mũ bảo hiểm",
+          "asset": "helmet"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.021",
+    "skillId": "life.traffic",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Khi đi qua đường, bé phải làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Trên đường có rất nhiều xe.",
+      "Người lớn sẽ dắt em qua đường an toàn.",
+      "Nắm tay người lớn."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "children-crossing",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w1",
+          "text": "Vừa đi vừa chơi",
+          "errorTag": "life.crossing"
+        },
+        {
+          "id": "a",
+          "text": "Nắm tay người lớn"
+        },
+        {
+          "id": "w0",
+          "text": "Chạy thật nhanh một mình",
+          "errorTag": "life.crossing"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.022",
+    "skillId": "life.traffic",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Bé nên chơi ở đâu?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chỗ nào không có xe chạy?",
+      "Lòng đường và đường tàu có xe chạy rất nhanh.",
+      "Trong sân nhà, công viên."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "Trong sân nhà, công viên"
+        },
+        {
+          "id": "w0",
+          "text": "Dưới lòng đường",
+          "errorTag": "life.danger"
+        },
+        {
+          "id": "w1",
+          "text": "Gần đường tàu",
+          "errorTag": "life.danger"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.023",
+    "skillId": "life.traffic",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Nó có ba màu đỏ, vàng, xanh.",
+      "Đèn giao thông là hình này!"
+    ],
+    "payload": {
+      "say": "đèn giao thông",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "veh-o-to",
+          "asset": "veh-o-to"
+        },
+        {
+          "id": "veh-xe-dap",
+          "asset": "veh-xe-dap"
+        },
+        {
+          "id": "traffic-light",
+          "asset": "traffic-light"
+        }
+      ],
+      "answerId": "traffic-light"
+    }
+  },
+  {
+    "id": "life.mam.024",
+    "skillId": "life.traffic",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Em đội nó khi ngồi xe máy.",
+      "Mũ bảo hiểm là hình này!"
+    ],
+    "payload": {
+      "say": "mũ bảo hiểm",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "basket",
+          "asset": "basket"
+        },
+        {
+          "id": "helmet",
+          "asset": "helmet"
+        },
+        {
+          "id": "umbrella",
+          "asset": "umbrella"
+        }
+      ],
+      "answerId": "helmet"
+    }
+  },
+  {
+    "id": "life.mam.025",
+    "skillId": "life.safety",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Xe này chở người ốm đến bệnh viện.",
+      "Xe cứu thương là hình này!"
+    ],
+    "payload": {
+      "say": "xe cứu thương",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "ambulance",
+          "asset": "ambulance"
+        },
+        {
+          "id": "police-car",
+          "asset": "police-car"
+        },
+        {
+          "id": "fire-engine",
+          "asset": "fire-engine"
+        }
+      ],
+      "answerId": "ambulance"
+    }
+  },
+  {
+    "id": "life.mam.026",
+    "skillId": "life.safety",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "sort-bins",
+    "prompt": "Cái nào an toàn, cái nào nguy hiểm?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Cái nào có thể làm em đau?",
+      "Lửa làm bỏng, dao làm đứt tay.",
+      "An toàn: gấu bông, quả bóng · Nguy hiểm: lửa, dao"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "an-toan",
+          "label": "An toàn",
+          "asset": "ui-check"
+        },
+        {
+          "id": "nguy-hiem",
+          "label": "Nguy hiểm",
+          "asset": "ui-cross"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "teddy"
+          },
+          "bin": "an-toan"
+        },
+        {
+          "card": {
+            "asset": "fire"
+          },
+          "bin": "nguy-hiem"
+        },
+        {
+          "card": {
+            "asset": "ball"
+          },
+          "bin": "an-toan"
+        },
+        {
+          "card": {
+            "asset": "knife"
+          },
+          "bin": "nguy-hiem"
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.mam.027",
+    "skillId": "life.safety",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Vật nào bé KHÔNG được tự cầm chơi?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật nào sắc, có thể làm đứt tay?",
+      "Dao rất sắc.",
+      "Con dao."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "asset": "teddy",
+          "errorTag": "life.danger"
+        },
+        {
+          "id": "w1",
+          "asset": "ball",
+          "errorTag": "life.danger"
+        },
+        {
+          "id": "a",
+          "asset": "knife"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.028",
+    "skillId": "life.safety",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Cái gì nóng, có thể làm bé bị bỏng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Cái gì nóng rực?",
+      "Lửa rất nóng.",
+      "Ngọn lửa."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w1",
+          "asset": "apple",
+          "errorTag": "life.danger"
+        },
+        {
+          "id": "a",
+          "asset": "fire"
+        },
+        {
+          "id": "w0",
+          "asset": "water",
+          "errorTag": "life.danger"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.029",
+    "skillId": "life.safety",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Bé KHÔNG được cho tay vào đâu?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Điện rất nguy hiểm.",
+      "Điện giật có thể làm em bị thương nặng.",
+      "Ổ cắm điện."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "Ổ cắm điện",
+          "asset": "plug"
+        },
+        {
+          "id": "w0",
+          "text": "Hộp đồ chơi",
+          "asset": "teddy",
+          "errorTag": "life.danger"
+        },
+        {
+          "id": "w1",
+          "text": "Chậu nước rửa tay",
+          "asset": "water",
+          "errorTag": "life.danger"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.030",
+    "skillId": "life.safety",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Thấy thuốc trong tủ, bé làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Thuốc không phải là kẹo.",
+      "Uống nhầm thuốc rất nguy hiểm.",
+      "Không tự lấy, gọi bố mẹ."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "pill",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Lấy ăn như kẹo",
+          "errorTag": "life.danger"
+        },
+        {
+          "id": "w1",
+          "text": "Mang cho bạn",
+          "errorTag": "life.danger"
+        },
+        {
+          "id": "a",
+          "text": "Không tự lấy uống, gọi bố mẹ"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.031",
+    "skillId": "life.safety",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Đi bơi, bé cần gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nước sâu rất nguy hiểm.",
+      "Phao giúp em nổi trên nước.",
+      "Phao bơi và người lớn trông."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w1",
+          "text": "Quyển sách",
+          "asset": "book",
+          "errorTag": "life.water"
+        },
+        {
+          "id": "a",
+          "text": "Phao bơi và có người lớn trông",
+          "asset": "lifebuoy"
+        },
+        {
+          "id": "w0",
+          "text": "Cái ô",
+          "asset": "umbrella",
+          "errorTag": "life.water"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.032",
+    "skillId": "life.safety",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Người lạ cho kẹo, rủ đi chơi. Bé làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Người lạ là người em không quen.",
+      "Chỉ đi với người bố mẹ cho phép.",
+      "Không đi theo, báo bố mẹ."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "candy",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Đi theo ngay",
+          "errorTag": "life.stranger"
+        },
+        {
+          "id": "w1",
+          "text": "Nhận kẹo rồi đi cùng",
+          "errorTag": "life.stranger"
+        },
+        {
+          "id": "a",
+          "text": "Không đi theo, chạy về báo bố mẹ"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.033",
+    "skillId": "life.safety",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Bị lạc mẹ ở chợ, bé làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chạy lung tung thì mẹ càng khó tìm.",
+      "Người bán hàng, bảo vệ sẽ giúp em gọi mẹ.",
+      "Đứng yên, nhờ người bán hàng hoặc bảo vệ."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w1",
+          "text": "Đi theo người lạ",
+          "errorTag": "life.stranger"
+        },
+        {
+          "id": "a",
+          "text": "Đứng yên, nhờ cô bán hàng hoặc chú bảo vệ giúp"
+        },
+        {
+          "id": "w0",
+          "text": "Chạy đi tìm khắp nơi",
+          "errorTag": "life.stranger"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.017",
+    "skillId": "life.traffic",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Đèn vàng bật lên nghĩa là gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đèn vàng ở giữa đèn xanh và đèn đỏ.",
+      "Sắp tới đèn đỏ rồi.",
+      "Đi chậm lại, chuẩn bị dừng."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "traffic-light",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Đi thật nhanh",
+          "errorTag": "life.traffic-light"
+        },
+        {
+          "id": "w1",
+          "text": "Được quay đầu xe",
+          "errorTag": "life.traffic-light"
+        },
+        {
+          "id": "a",
+          "text": "Đi chậm lại, chuẩn bị dừng"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.018",
+    "skillId": "life.traffic",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "drag-match",
+    "prompt": "Ghép mỗi màu đèn với ý nghĩa của nó!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đỏ là dừng.",
+      "Vàng là chuẩn bị dừng.",
+      "đỏ–dừng · vàng–chậm lại · xanh–được đi"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "Đèn đỏ"
+          },
+          "right": {
+            "text": "Dừng lại"
+          }
+        },
+        {
+          "left": {
+            "text": "Đèn vàng"
+          },
+          "right": {
+            "text": "Chậm lại, chuẩn bị dừng"
+          }
+        },
+        {
+          "left": {
+            "text": "Đèn xanh"
+          },
+          "right": {
+            "text": "Được đi"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.choi.019",
+    "skillId": "life.traffic",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Đi bộ qua đường ở đâu là an toàn nhất?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Có những vạch trắng kẻ ngang đường.",
+      "Giữa hai ô tô, người lái không nhìn thấy em.",
+      "Ở vạch kẻ đường cho người đi bộ."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "children-crossing",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w1",
+          "text": "Giữa hai ô tô đang đỗ",
+          "errorTag": "life.crossing"
+        },
+        {
+          "id": "a",
+          "text": "Ở vạch kẻ đường dành cho người đi bộ"
+        },
+        {
+          "id": "w0",
+          "text": "Chỗ có nhiều xe đang chạy",
+          "errorTag": "life.crossing"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.020",
+    "skillId": "life.traffic",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Trước khi qua đường, em cần làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Phải biết có xe nào đang tới không.",
+      "Nhìn cả hai phía.",
+      "Dừng lại, nhìn trái, nhìn phải rồi mới đi."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "Dừng lại, nhìn trái, nhìn phải rồi mới đi"
+        },
+        {
+          "id": "w0",
+          "text": "Nhắm mắt chạy qua",
+          "errorTag": "life.crossing"
+        },
+        {
+          "id": "w1",
+          "text": "Vừa đi vừa xem điện thoại",
+          "errorTag": "life.crossing"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.021",
+    "skillId": "life.traffic",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Ngồi sau xe máy, em phải làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Mũ bảo hiểm phải cài quai mới giữ chặt được.",
+      "Ngồi yên, bám chắc người lái.",
+      "Đội mũ, cài quai, ngồi yên."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "helmet",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Đứng lên yên xe",
+          "errorTag": "life.helmet"
+        },
+        {
+          "id": "w1",
+          "text": "Buông tay khỏi người lái",
+          "errorTag": "life.helmet"
+        },
+        {
+          "id": "a",
+          "text": "Đội mũ bảo hiểm, cài quai, ngồi yên"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.022",
+    "skillId": "life.traffic",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Đi bộ trên phố, em đi ở đâu?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Lòng đường dành cho xe.",
+      "Vỉa hè dành cho người đi bộ.",
+      "Trên vỉa hè."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w1",
+          "text": "Trên đường ray",
+          "errorTag": "life.crossing"
+        },
+        {
+          "id": "a",
+          "text": "Trên vỉa hè"
+        },
+        {
+          "id": "w0",
+          "text": "Giữa lòng đường",
+          "errorTag": "life.crossing"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.023",
+    "skillId": "life.traffic",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Việc nào an toàn, việc nào nguy hiểm khi ra đường?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem việc nào có thể bị xe va vào.",
+      "Lòng đường không phải chỗ chơi.",
+      "An toàn: đội mũ, đi vỉa hè · Nguy hiểm: đá bóng dưới đường, thò tay ra cửa xe"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "an-toan",
+          "label": "An toàn",
+          "asset": "ui-check"
+        },
+        {
+          "id": "nguy-hiem",
+          "label": "Nguy hiểm",
+          "asset": "ui-cross"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "text": "Đội mũ bảo hiểm"
+          },
+          "bin": "an-toan"
+        },
+        {
+          "card": {
+            "text": "Đá bóng dưới lòng đường"
+          },
+          "bin": "nguy-hiem"
+        },
+        {
+          "card": {
+            "text": "Đi trên vỉa hè"
+          },
+          "bin": "an-toan"
+        },
+        {
+          "card": {
+            "text": "Thò tay ra cửa sổ ô tô"
+          },
+          "bin": "nguy-hiem"
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.choi.024",
+    "skillId": "life.traffic",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Ngồi ô tô, em cần làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Khi xe phanh gấp, người bị đẩy về phía trước.",
+      "Dây an toàn giữ em lại.",
+      "Thắt dây an toàn."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "veh-o-to",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Thắt dây an toàn"
+        },
+        {
+          "id": "w0",
+          "text": "Thò đầu ra cửa sổ",
+          "errorTag": "life.helmet"
+        },
+        {
+          "id": "w1",
+          "text": "Đứng trên ghế",
+          "errorTag": "life.helmet"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.025",
+    "skillId": "life.safety",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Gọi cứu hỏa thì bấm số nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Ba số khẩn cấp: 113, 114, 115.",
+      "113 công an, 115 cấp cứu.",
+      "Cứu hỏa là 114."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "fire-engine",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "113",
+          "errorTag": "life.emergency"
+        },
+        {
+          "id": "w1",
+          "text": "115",
+          "errorTag": "life.emergency"
+        },
+        {
+          "id": "a",
+          "text": "114"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.026",
+    "skillId": "life.safety",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Gọi xe cấp cứu thì bấm số nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Ba số khẩn cấp: 113, 114, 115.",
+      "113 công an, 114 cứu hỏa.",
+      "Cấp cứu là 115."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "ambulance",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w1",
+          "text": "114",
+          "errorTag": "life.emergency"
+        },
+        {
+          "id": "a",
+          "text": "115"
+        },
+        {
+          "id": "w0",
+          "text": "113",
+          "errorTag": "life.emergency"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.027",
+    "skillId": "life.safety",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "drag-match",
+    "prompt": "Ghép mỗi số điện thoại khẩn cấp với nơi nhận cuộc gọi!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Ba số liền nhau: 113, 114, 115.",
+      "114 là cứu hỏa.",
+      "113–công an · 114–cứu hỏa · 115–cấp cứu"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "113"
+          },
+          "right": {
+            "text": "Công an"
+          }
+        },
+        {
+          "left": {
+            "text": "114"
+          },
+          "right": {
+            "text": "Cứu hỏa"
+          }
+        },
+        {
+          "left": {
+            "text": "115"
+          },
+          "right": {
+            "text": "Cấp cứu y tế"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.choi.028",
+    "skillId": "life.safety",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Thấy dây điện đứt rơi xuống đất, em làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Dây điện đứt vẫn có thể có điện.",
+      "Điện giật rất nguy hiểm.",
+      "Tránh xa và báo người lớn."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "lightning",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Nhặt lên cất đi",
+          "errorTag": "life.danger"
+        },
+        {
+          "id": "w1",
+          "text": "Lấy que khều thử",
+          "errorTag": "life.danger"
+        },
+        {
+          "id": "a",
+          "text": "Tránh xa và báo người lớn"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.029",
+    "skillId": "life.safety",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Em chỉ được đi bơi khi nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đuối nước xảy ra rất nhanh.",
+      "Ao hồ có chỗ sâu, đáy trơn.",
+      "Có người lớn trông, ở nơi an toàn."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "lifebuoy",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w1",
+          "text": "Khi trời mưa giông",
+          "errorTag": "life.water"
+        },
+        {
+          "id": "a",
+          "text": "Có người lớn trông và ở nơi an toàn"
+        },
+        {
+          "id": "w0",
+          "text": "Một mình ở ao hồ",
+          "errorTag": "life.water"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.030",
+    "skillId": "life.safety",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Ở nhà một mình, người lạ gõ cửa. Em làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Em không biết người đó là ai.",
+      "Đừng để người lạ biết em ở nhà một mình.",
+      "Không mở cửa, gọi cho bố mẹ."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "Không mở cửa, gọi điện cho bố mẹ"
+        },
+        {
+          "id": "w0",
+          "text": "Mở cửa mời vào",
+          "errorTag": "life.stranger"
+        },
+        {
+          "id": "w1",
+          "text": "Nói cho người đó biết nhà không có ai",
+          "errorTag": "life.stranger"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.031",
+    "skillId": "life.safety",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Chơi cầu trượt thế nào cho an toàn?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chen lấn dễ làm bạn ngã.",
+      "Ngồi trượt, chân xuống trước.",
+      "Xếp hàng, ngồi trượt, không chen lấn."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Trượt đầu xuống trước",
+          "errorTag": "life.danger"
+        },
+        {
+          "id": "w1",
+          "text": "Đẩy bạn để lên trước",
+          "errorTag": "life.danger"
+        },
+        {
+          "id": "a",
+          "text": "Xếp hàng, ngồi trượt, không chen lấn"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.032",
+    "skillId": "life.safety",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Thấy bạn rơi xuống nước, em làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhảy xuống khi không biết bơi thì cả hai đều gặp nguy.",
+      "Gọi người lớn và đưa vật để bạn bám.",
+      "Hô to, ném phao hoặc đưa cây dài."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "lifebuoy",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w1",
+          "text": "Bỏ chạy về nhà",
+          "errorTag": "life.water"
+        },
+        {
+          "id": "a",
+          "text": "Hô to gọi người lớn, ném phao hoặc đưa cây dài"
+        },
+        {
+          "id": "w0",
+          "text": "Nhảy xuống cứu dù không biết bơi",
+          "errorTag": "life.water"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.017",
+    "skillId": "life.traffic",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Biển báo hình tròn, viền đỏ thường có ý nghĩa gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Biển báo có nhiều hình dạng khác nhau.",
+      "Tròn viền đỏ: không được làm điều gì đó.",
+      "Biển cấm."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Biển chỉ dẫn",
+          "errorTag": "life.signs"
+        },
+        {
+          "id": "w1",
+          "text": "Biển báo nguy hiểm",
+          "errorTag": "life.signs"
+        },
+        {
+          "id": "a",
+          "text": "Biển cấm"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.018",
+    "skillId": "life.traffic",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Biển hình tam giác, viền đỏ, nền vàng là biển gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Biển này nhắc người đi đường cẩn thận.",
+      "Phía trước có thể có khúc cua, trường học, đường trơn…",
+      "Biển báo nguy hiểm."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w1",
+          "text": "Biển chỉ dẫn",
+          "errorTag": "life.signs"
+        },
+        {
+          "id": "a",
+          "text": "Biển báo nguy hiểm"
+        },
+        {
+          "id": "w0",
+          "text": "Biển cấm",
+          "errorTag": "life.signs"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.019",
+    "skillId": "life.traffic",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "drag-match",
+    "prompt": "Ghép hình dạng biển báo với loại biển!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Viền đỏ là cấm hoặc nguy hiểm.",
+      "Tròn viền đỏ là cấm, tam giác là nguy hiểm.",
+      "tròn đỏ–cấm · tam giác–nguy hiểm · tròn xanh–hiệu lệnh · vuông xanh–chỉ dẫn"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "Tròn, viền đỏ"
+          },
+          "right": {
+            "text": "Biển cấm"
+          }
+        },
+        {
+          "left": {
+            "text": "Tam giác, viền đỏ"
+          },
+          "right": {
+            "text": "Biển nguy hiểm"
+          }
+        },
+        {
+          "left": {
+            "text": "Tròn, nền xanh"
+          },
+          "right": {
+            "text": "Biển hiệu lệnh"
+          }
+        },
+        {
+          "left": {
+            "text": "Vuông, nền xanh"
+          },
+          "right": {
+            "text": "Biển chỉ dẫn"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.tan.020",
+    "skillId": "life.traffic",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Đi xe đạp đến trường, em cần chú ý gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Xe đạp đi ở phần đường bên phải.",
+      "Dàn hàng ngang chiếm đường của xe khác.",
+      "Sát lề phải, không dàn hàng, không buông tay."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "veh-xe-dap",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Đi sát lề phải, không dàn hàng ngang, không buông tay"
+        },
+        {
+          "id": "w0",
+          "text": "Đạp vào giữa đường cho nhanh",
+          "errorTag": "life.crossing"
+        },
+        {
+          "id": "w1",
+          "text": "Chở ba bạn cùng lúc",
+          "errorTag": "life.crossing"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.021",
+    "skillId": "life.traffic",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Xuống xe buýt thế nào cho an toàn?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Xe còn chạy thì rất dễ ngã.",
+      "Trước đầu xe buýt, xe khác không nhìn thấy em.",
+      "Chờ xe dừng hẳn, xuống phía vỉa hè."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "bus",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Nhảy xuống khi xe còn chạy",
+          "errorTag": "life.crossing"
+        },
+        {
+          "id": "w1",
+          "text": "Chạy ngay ra trước đầu xe",
+          "errorTag": "life.crossing"
+        },
+        {
+          "id": "a",
+          "text": "Chờ xe dừng hẳn, xuống phía vỉa hè, không chạy qua đầu xe"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.022",
+    "skillId": "life.traffic",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Vì sao không được chơi gần đường tàu?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Tàu hỏa rất dài và nặng.",
+      "Khi thấy người, tàu cần rất xa mới dừng được.",
+      "Tàu nhanh, không dừng gấp được."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w1",
+          "text": "Vì tàu chạy rất chậm",
+          "errorTag": "life.danger"
+        },
+        {
+          "id": "a",
+          "text": "Tàu chạy rất nhanh, không thể dừng gấp"
+        },
+        {
+          "id": "w0",
+          "text": "Vì đường tàu rất bẩn",
+          "errorTag": "life.danger"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.023",
+    "skillId": "life.traffic",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Việc nào đúng luật, việc nào sai luật?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Luật giao thông giúp mọi người an toàn.",
+      "Đèn đỏ thì phải dừng.",
+      "Đúng: dừng đèn đỏ, đội mũ · Sai: vượt đèn đỏ, đi hàng ba"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "dung",
+          "label": "Đúng luật",
+          "asset": "ui-check"
+        },
+        {
+          "id": "sai",
+          "label": "Sai luật",
+          "asset": "ui-cross"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "text": "Dừng xe khi đèn đỏ"
+          },
+          "bin": "dung"
+        },
+        {
+          "card": {
+            "text": "Vượt đèn đỏ"
+          },
+          "bin": "sai"
+        },
+        {
+          "card": {
+            "text": "Đội mũ bảo hiểm, cài quai"
+          },
+          "bin": "dung"
+        },
+        {
+          "card": {
+            "text": "Đi xe đạp hàng ba"
+          },
+          "bin": "sai"
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.tan.024",
+    "skillId": "life.traffic",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "order-sequence",
+    "prompt": "Xếp các bước qua đường an toàn:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đầu tiên tìm chỗ dành cho người đi bộ.",
+      "Dừng lại quan sát rồi mới đi.",
+      "Tìm vạch → dừng lại → nhìn hai bên → giơ tay, đi thẳng"
+    ],
+    "payload": {
+      "tokens": [
+        "Tìm vạch kẻ đường",
+        "Dừng lại trên vỉa hè",
+        "Nhìn trái, nhìn phải",
+        "Giơ tay xin đường rồi đi thẳng qua"
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "life.tan.025",
+    "skillId": "life.safety",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Khi có cháy trong nhà, em làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Khói bốc lên cao, sát sàn ít khói hơn.",
+      "Trốn trong nhà thì không ai tìm thấy em.",
+      "Bò thấp, che mũi, thoát ra, gọi 114."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "fire-engine",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Trốn vào gầm giường",
+          "errorTag": "life.emergency"
+        },
+        {
+          "id": "w1",
+          "text": "Đi thang máy xuống",
+          "errorTag": "life.emergency"
+        },
+        {
+          "id": "a",
+          "text": "Bò thấp, che mũi bằng khăn ướt, thoát ra ngoài, gọi 114"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.026",
+    "skillId": "life.safety",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Vì sao không được đi thang máy khi có cháy?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Khi cháy, điện thường bị cắt.",
+      "Bị kẹt trong thang máy đầy khói rất nguy hiểm.",
+      "Có thể mất điện, kẹt, đầy khói — hãy đi thang bộ."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w1",
+          "text": "Vì thang máy chỉ dành cho người lớn",
+          "errorTag": "life.emergency"
+        },
+        {
+          "id": "a",
+          "text": "Thang máy có thể mất điện, bị kẹt và đầy khói"
+        },
+        {
+          "id": "w0",
+          "text": "Vì thang máy chạy chậm",
+          "errorTag": "life.emergency"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.027",
+    "skillId": "life.safety",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Bị bỏng nhẹ do nước nóng, em làm gì trước tiên?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Cần làm chỗ bỏng mát đi.",
+      "Kem đánh răng, nước mắm… không chữa bỏng mà còn gây nhiễm trùng.",
+      "Xả nước mát khoảng 20 phút, báo người lớn."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "Xả nước mát sạch lên chỗ bỏng khoảng 20 phút, báo người lớn"
+        },
+        {
+          "id": "w0",
+          "text": "Bôi kem đánh răng",
+          "errorTag": "life.danger"
+        },
+        {
+          "id": "w1",
+          "text": "Chọc vỡ chỗ phồng",
+          "errorTag": "life.danger"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.028",
+    "skillId": "life.safety",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Chuyện nào em cần kể ngay với bố mẹ hoặc thầy cô?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Cơ thể em là của em.",
+      "Bí mật làm em sợ là bí mật không được giữ.",
+      "Kể ngay với người lớn em tin tưởng."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Em được bạn tặng nhãn vở",
+          "errorTag": "life.stranger"
+        },
+        {
+          "id": "w1",
+          "text": "Em vừa đọc xong một cuốn truyện",
+          "errorTag": "life.stranger"
+        },
+        {
+          "id": "a",
+          "text": "Có người chạm vào vùng riêng tư hoặc bắt em giữ bí mật làm em sợ"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.029",
+    "skillId": "life.safety",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Trên mạng có người lạ hỏi địa chỉ nhà, trường của em. Em làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Em không biết người đó thật sự là ai.",
+      "Địa chỉ, trường học là thông tin riêng tư.",
+      "Không trả lời, báo bố mẹ."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w1",
+          "text": "Gửi ảnh nhà mình",
+          "errorTag": "life.stranger"
+        },
+        {
+          "id": "a",
+          "text": "Không trả lời, báo bố mẹ"
+        },
+        {
+          "id": "w0",
+          "text": "Trả lời đầy đủ",
+          "errorTag": "life.stranger"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.030",
+    "skillId": "life.safety",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Đi tắm biển, em cần nhớ điều gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Biển có sóng và dòng chảy mạnh.",
+      "Cứu hộ và áo phao giúp em an toàn.",
+      "Khu có cứu hộ, áo phao, người lớn đi cùng."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "safety-vest",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Tắm ở khu có cứu hộ, mặc áo phao, có người lớn đi cùng"
+        },
+        {
+          "id": "w0",
+          "text": "Bơi ra thật xa một mình",
+          "errorTag": "life.water"
+        },
+        {
+          "id": "w1",
+          "text": "Tắm khi biển có sóng to",
+          "errorTag": "life.water"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.031",
+    "skillId": "life.safety",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "sort-bins",
+    "prompt": "Mỗi tình huống, em gọi số nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Cháy gọi cứu hỏa, ốm đau gọi cấp cứu.",
+      "Kẻ trộm thì gọi công an.",
+      "Cháy–114 · ngất–115 · trộm–113"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "113",
+          "label": "113 — Công an",
+          "asset": "police-car"
+        },
+        {
+          "id": "114",
+          "label": "114 — Cứu hỏa",
+          "asset": "fire-engine"
+        },
+        {
+          "id": "115",
+          "label": "115 — Cấp cứu",
+          "asset": "ambulance"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "text": "Nhà hàng xóm bốc cháy"
+          },
+          "bin": "114"
+        },
+        {
+          "card": {
+            "text": "Ông bị ngất xỉu"
+          },
+          "bin": "115"
+        },
+        {
+          "card": {
+            "text": "Thấy kẻ trộm vào nhà"
+          },
+          "bin": "113"
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.tan.032",
+    "skillId": "life.safety",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Khi có bão lũ, em nên làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nước lũ chảy rất xiết.",
+      "Cây đổ, dây điện đứt khi bão rất nguy hiểm.",
+      "Ở trong nhà, tránh xa sông suối, nghe người lớn."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Ra suối bắt cá",
+          "errorTag": "life.danger"
+        },
+        {
+          "id": "w1",
+          "text": "Đi chơi ngoài trời mưa",
+          "errorTag": "life.danger"
+        },
+        {
+          "id": "a",
+          "text": "Ở trong nhà an toàn, tránh xa sông suối, nghe theo người lớn"
+        }
+      ],
+      "answerId": "a"
+    }
+  }
+]

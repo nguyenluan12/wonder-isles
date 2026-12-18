@@ -94,6 +94,20 @@ export const FUN_FACTS: Record<string, readonly string[]> = {
     "Tên người và tên nơi chốn trong tiếng Anh luôn viết hoa chữ cái đầu: Tom, Lan, Ha Noi.",
     "Đọc một truyện ngắn ba lần: lần một hiểu ý chính, lần hai tìm chi tiết, lần ba đọc to thật hay.",
   ],
+  "vuon-co-the": [
+    "Trái tim của em to cỡ nắm tay em và đập khoảng 100 lần mỗi phút.",
+    "Cơ thể em có hơn 200 cái xương — nhỏ nhất nằm trong tai!",
+    "Mỗi ngày em chớp mắt hơn 10 nghìn lần để giữ mắt sạch và ướt.",
+    "Rửa tay với xà phòng khoảng 20 giây là đủ để trôi đi phần lớn vi khuẩn.",
+    "Trẻ em lớn nhanh nhất khi đang ngủ — vì vậy ngủ đủ giấc rất quan trọng.",
+  ],
+  "pho-an-toan": [
+    "Đèn giao thông đầu tiên ở Việt Nam có từ hơn 100 năm trước, ở Hà Nội.",
+    "Ba số khẩn cấp miễn phí: 113 công an, 114 cứu hỏa, 115 cấp cứu.",
+    "Đội mũ bảo hiểm đúng cách giảm rất nhiều nguy cơ chấn thương đầu khi ngã xe.",
+    "Vạch kẻ trắng cho người đi bộ qua đường còn được gọi là “vạch ngựa vằn”.",
+    "Khi có khói, lớp không khí sát sàn nhà sạch hơn — vì vậy hãy cúi thấp mà thoát ra.",
+  ],
   "doi-am-thanh": [
     "Dơi kêu những tiếng rất cao mà tai người không nghe được, rồi nghe tiếng vang để “nhìn” đường trong đêm.",
     "Âm thanh đi trong nước nhanh gấp khoảng 4 lần trong không khí — cá voi gọi nhau được từ rất xa.",
