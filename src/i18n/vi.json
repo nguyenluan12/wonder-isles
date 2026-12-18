@@ -654,5 +654,27 @@
     "skipped": "Bỏ qua {{count}} tên đã có.",
     "noStudents": "Lớp chưa có học sinh. Dán danh sách tên vào ô dưới đây để thêm nhanh cả lớp.",
     "studentsHelp": "Mỗi bạn được tạo một hồ sơ với thú đồng hành ngẫu nhiên (bé tự đổi phụ kiện trong game)."
+  },
+  "backup": {
+    "title": "Sao lưu bằng file",
+    "intro": "Chuyển sang máy khác mà không cần tài khoản: tải file sao lưu ở máy này, rồi trên máy mới vào Tài khoản → “Khôi phục từ file”. Dữ liệu được gộp, không mất sao hay vỏ sò đã có.",
+    "download": "Tải file sao lưu",
+    "restore": "Khôi phục từ file",
+    "restored": "Đã khôi phục: thêm {{added}} hồ sơ, gộp {{merged}} hồ sơ, {{questions}} câu hỏi mới.",
+    "invalid": "File này không phải file sao lưu của Quần Đảo Tri Thức.",
+    "privacy": "File chứa tên và kết quả học của các bé, hãy giữ riêng, đừng đăng lên mạng."
+  },
+  "summary": {
+    "title": "Tuần này của {{name}}",
+    "new": "{{name}} chưa bắt đầu. Hãy cùng bé chơi bài Khám phá đầu tiên nhé!",
+    "idle": "Tuần này {{name}} chưa vào học. Mỗi ngày 10–15 phút là đủ để tiến bộ.",
+    "time": "{{name}} học {{minutes}} phút trong {{days}} ngày.",
+    "timeSteady": "{{name}} học {{minutes}} phút trong {{days}} ngày — rất đều đặn!",
+    "progress": "Đã có {{stars}} sao, chinh phục {{done}}/{{total}} vùng.",
+    "strong": "Vững nhất: {{skill}} ({{mastery}}%).",
+    "weak": "Nên luyện thêm: {{skill}} ({{mastery}}%).",
+    "assigned": "Bài được giao: {{region}} — đã xong {{done}}/{{total}} chặng.",
+    "assignedDone": "Đã hoàn thành bài được giao: {{region}}. Có thể giao bài mới ở mục “Bài tập”.",
+    "tipAssign": "Gợi ý: vào mục “Bài tập” để giao vùng cần luyện, thú đồng hành sẽ rủ bé học phần đó trước."
   }
 }

@@ -527,6 +527,8 @@ describe("parent corner", () => {
     fireEvent.click(screen.getByRole("button", { name: /Tôi là phụ huynh/ }));
     expect(await screen.findByRole("tab", { name: "Na", selected: true })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Na" })).toBeInTheDocument();
+    const summary = screen.getByRole("complementary", { name: "Tuần này của Na" });
+    expect(within(summary).getByText(/Na học 3 phút trong 1 ngày/)).toBeInTheDocument();
     expect(await screen.findByText("Phép cộng")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Phần thưởng & khu nhà" })).toBeInTheDocument();
     expect(screen.getByText(/Nhà: Lều nhỏ/)).toBeInTheDocument();
@@ -908,5 +910,35 @@ describe("grown-up roles", () => {
     ]);
     const table = await screen.findByRole("table", { name: "Tổng quan lớp" });
     expect(within(table).getByText("Chi")).toBeInTheDocument();
+  });
+});
+
+describe("backup by file", () => {
+  it("downloads everything as a file and restores it on another device", async () => {
+    const source = createGameStore(new MemoryRepo(), { persistent: true });
+    await source.getState().loadProfiles();
+    await source.getState().createProfile({ name: "Na", age: 6, species: "cu-meo" });
+    const text = JSON.stringify(await source.getState().exportData());
+
+    const store = await renderApp("#/parent");
+    await enterAdult();
+    fireEvent.click(await screen.findByRole("tab", { name: /Tài khoản/ }));
+    const created: Blob[] = [];
+    const origCreate = URL.createObjectURL;
+    URL.createObjectURL = (b: Blob) => {
+      created.push(b);
+      return "blob:x";
+    };
+    URL.revokeObjectURL = () => {};
+    fireEvent.click(await screen.findByRole("button", { name: /Tải file sao lưu/ }));
+    await waitFor(() => expect(created).toHaveLength(1));
+    expect(await created[0]!.text()).toContain('"format":"qdtt-backup"');
+    URL.createObjectURL = origCreate;
+
+    fireEvent.change(screen.getByLabelText(/Khôi phục từ file/), { target: { files: [new File([text], "sao-luu.json")] } });
+    expect(await screen.findByText("Đã khôi phục: thêm 1 hồ sơ, gộp 0 hồ sơ, 0 câu hỏi mới.")).toBeInTheDocument();
+    expect(store.getState().profiles.map((p) => p.name)).toEqual(["Na"]);
+    fireEvent.change(screen.getByLabelText(/Khôi phục từ file/), { target: { files: [new File(["{}"], "x.json")] } });
+    expect(await screen.findByText(/không phải file sao lưu/)).toBeInTheDocument();
   });
 });

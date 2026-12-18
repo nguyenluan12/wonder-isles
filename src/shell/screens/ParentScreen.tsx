@@ -9,6 +9,7 @@ import { TopBar } from "../components/TopBar";
 import { WeekChart } from "../components/WeekChart";
 import { QuestionStudio } from "./QuestionStudio";
 import { AccountPanel } from "./adult/AccountPanel";
+import { BackupPanel } from "./adult/BackupPanel";
 import { AddChild, AddStudents } from "./adult/AddChildren";
 import { RolePicker } from "./adult/RolePicker";
 import { useAdultRole, type AdultRole } from "./adult/role";
@@ -17,6 +18,7 @@ import { ClassOverview } from "./ClassOverview";
 import { AssignPanel } from "./AssignPanel";
 import { Certificate } from "../components/Certificate";
 import { WorksheetPanel } from "./WorksheetPanel";
+import { weekSummary } from "./weekSummary";
 import { skillsForTier } from "../hooks";
 import { houseLevel, levelDef } from "../../core/home";
 import { earnedByReason, totalSpent } from "../../core/wallet";
@@ -120,6 +122,14 @@ function Report({ profileId }: { profileId: string }) {
 
       {part === "overview" && (
         <>
+          <aside className="week-summary" aria-label={t("summary.title", { name: profile.name })}>
+            <h3>{t("summary.title", { name: profile.name })}</h3>
+            <ul>
+              {weekSummary(report, getSubjects()).map((l) => (
+                <li key={l.key}>{t(`summary.${l.key}`, l.values)}</li>
+              ))}
+            </ul>
+          </aside>
       <h3>{t("parent.week")}</h3>
       <WeekChart week={week} limitMinutes={settings.dailyLimitMinutes} />
       {weekTotal > 0 && (
@@ -432,7 +442,12 @@ function AdultArea({ role, onSwitch }: { role: AdultRole; onSwitch(): void }) {
         ))}
 
       {section === "studio" && <QuestionStudio />}
-      {section === "account" && <AccountPanel />}
+      {section === "account" && (
+        <>
+          <AccountPanel />
+          <BackupPanel />
+        </>
+      )}
     </>
   );
 }

@@ -39,6 +39,7 @@ import {
 } from "../platform/storage/model";
 import { UNCONFIGURED, type SyncService, type SyncStatus } from "../platform/remote/syncService";
 import { applyLessonComplete, applySessionSummary } from "./apply";
+import { exportBackup, parseBackup, restoreBackup, type Backup, type RestoreResult } from "./backup";
 import { earn, EMPTY_LEDGER, spend } from "../core/wallet";
 
 export type ProfileReport = {
@@ -71,6 +72,10 @@ export type GameState = {
   loadCustomQuestions(): Promise<void>;
   /** Nạp lại mọi thứ từ kho (sau khi dữ liệu máy chủ được gộp vào). */
   reloadFromRepo(): Promise<void>;
+  /** Toàn bộ dữ liệu trên máy, để lưu thành file. */
+  exportData(): Promise<Backup>;
+  /** Khôi phục (gộp) từ nội dung file sao lưu; null nếu file không hợp lệ. */
+  restoreData(text: string): Promise<RestoreResult | null>;
   attachSync(service: SyncService): void;
   signInParent(email: string, password: string): Promise<void>;
   signUpParent(email: string, password: string): Promise<"signed-in" | "check-email">;
@@ -172,6 +177,17 @@ export function createGameStore(repo: ProgressRepo, opts: Options): GameStore {
 
       async loadProfiles() {
         set({ profiles: await repo.listProfiles() });
+      },
+
+      exportData: () => exportBackup(repo),
+
+      async restoreData(text) {
+        const parsed = parseBackup(text);
+        if (!parsed.ok) return null;
+        const result = await restoreBackup(repo, parsed.value);
+        await get().reloadFromRepo();
+        await get().loadCustomQuestions();
+        return result;
       },
 
       async reloadFromRepo() {
