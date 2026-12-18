@@ -246,6 +246,13 @@ export const HOME_ITEMS: readonly HomeItem[] = [
   item("giay-patin", "Giày patin", 18, "yard", ["playground"], { action: "play" }),
   item("bong-bay", "Quả bóng bay", 6, "yard", ["playground", "garden"], { action: "play" }),
   item("dai-phun-nuoc", "Đài phun nước", 90, "yard", ["garden"], { action: "watch", big: true }),
+  // Vườn rau nhỏ (đi cùng Đảo Cuộc Sống): bé trồng, tưới, ngắm bọ rùa và sóc.
+  item("luong-ca-rot", "Luống cà rốt", 7, "yard", ["garden"], { action: "water" }),
+  item("bap-cai", "Cây cải xanh", 7, "yard", ["garden"], { action: "water" }),
+  item("ca-chua", "Giàn cà chua", 9, "yard", ["garden"], { action: "water" }),
+  item("bap-ngo", "Cây ngô", 9, "yard", ["garden"], { action: "water" }),
+  item("bo-rua", "Bọ rùa", 6, "yard", ["garden"], { action: "watch" }),
+  item("soc-nho", "Sóc nhỏ", 14, "yard", ["garden"], { action: "watch" }),
   // Đồ thành tích: mỗi huy hiệu đạt được thành một món treo tường (không bán).
   ...BADGES.map((b): HomeItem => ({ id: `huy-hieu-${b.id}`, asset: b.asset, name: b.name, price: 0, kind: "wall", rooms: ALL_IN, award: b.id })),
 ];
@@ -271,6 +278,7 @@ export const THEMES: readonly ThemeDef[] = [
   { id: "ban-cua-ao", name: "Bạn Của Ao", items: ["vit-con", "rua-con", "cua", "ca-ro", "thien-nga", "hong-hac"] },
   { id: "goc-thu-cung", name: "Góc Thú Cưng", items: ["gio-ngu", "bat-an", "xuong", "cuon-len", "long-vu", "dau-chan"] },
   { id: "the-thao", name: "Góc Thể Thao", items: ["bong-da", "cau-long", "giay-patin", "bong-ro", "dia-nem", "van-truot"] },
+  { id: "vuon-rau", name: "Vườn Rau Nhỏ", items: ["luong-ca-rot", "bap-cai", "ca-chua", "bap-ngo", "bo-rua", "soc-nho"] },
   { id: "goc-doc-sach", name: "Góc Đọc Sách", items: ["ke-sach", "truyen-co-tich", "so-tay", "but-long", "bang-chu-cai", "cuon-thu", "den-dau"] },
   { id: "tham-hiem", name: "Góc Nhà Thám Hiểm", items: ["vali", "ban-do", "may-anh", "kinh-thien-van", "dong-ho-cat", "qua-dia-cau"] },
   { id: "thanh-tich", name: "Phòng Truyền Thống", items: BADGES.map((b) => `huy-hieu-${b.id}`) },

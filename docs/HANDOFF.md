@@ -303,6 +303,7 @@ Phản hồi chủ dự án: vai trò chưa rõ, tạo tài khoản khó, soạn
   - **Phố An Toàn** (`life.traffic`, `life.safety`): đèn giao thông, qua đường, mũ bảo hiểm/dây an toàn, 4 loại biển báo, số khẩn cấp 113/114/115, cháy (bò thấp, khăn ướt, không đi thang máy), bỏng (xả nước mát ~20 phút), đuối nước (không nhảy xuống cứu), người lạ, bí mật làm em sợ, mạng. Hộ Vệ: Rô-bốt vàng.
   - **Rừng Thiên Nhiên** (`life.nature`, `life.weather`): tên/tiếng con vật, đẻ trứng/đẻ con, ăn cỏ/ăn thịt, thú–chim–cá, bộ phận và nhu cầu của cây, vòng đời bướm/ếch/cây đậu, chuỗi thức ăn, thích nghi (lạc đà, gấu Bắc Cực), 4 mùa miền Bắc / 2 mùa miền Nam, sấm sét, cầu vồng, vòng tuần hoàn nước, ngày và đêm. Hộ Vệ: Sóc.
 - 148 câu (`life.<dải>.NNN`, 16–18 câu mỗi vùng × dải) + 9 bài Khám phá. Sinh bằng script tạm, giờ JSON là bản gốc. 16 nhãn lỗi `life.*` kèm gợi ý cho phụ huynh, huy hiệu "Bậc Thầy Cuộc Sống" (13 huy hiệu).
+- Khu nhà: 6 món vườn (luống cà rốt, cải xanh, cà chua, ngô, bọ rùa, sóc nhỏ) + bộ sưu tập **Vườn Rau Nhỏ**.
 - **Bản đồ trên điện thoại dọc** (`shell/screens/mapLayout.ts`, `useMediaQuery` trong `hooks.ts`): khung ≤520px dọc thì xếp đảo zíc-zắc hai cột theo thứ tự cố định `PORTRAIT_ORDER`, cách đều — thêm đảo không còn chồng nhau. Màn rộng vẫn dùng `mapPosition`. Đảo mới nên thêm id vào `PORTRAIT_ORDER`.
 
 ## Việc kế tiếp đề xuất (đo ngày 2026-12-18)
