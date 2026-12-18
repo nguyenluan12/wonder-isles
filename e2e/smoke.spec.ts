@@ -102,6 +102,31 @@ test("a 4-year-old hatches a companion, finishes Khám phá and earns stars in p
   await expect(page.getByLabel(/Vỏ sò: \d+/)).not.toHaveText("🐚 0");
 });
 
+test("a 5-year-old explores Làng Chữ Cái on Đảo Chữ Việt and meets the owl guardian", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /Thêm nhà thám hiểm/ }).click();
+  await page.getByRole("textbox", { name: "Nhập tên" }).fill("Bé Mai");
+  await page.getByRole("button", { name: /Tiếp/ }).click();
+  await page.getByRole("button", { name: "5 tuổi" }).click();
+  await page.getByRole("button", { name: "Rồng Lửa" }).click();
+  await page.getByRole("button", { name: /Bắt đầu phiêu lưu/ }).click();
+  await page.getByRole("button", { name: /Bỏ qua/ }).click();
+
+  await page.getByRole("button", { name: /Đảo Chữ Việt/ }).click();
+  await page.getByRole("button", { name: /Làng Chữ Cái/ }).click();
+  await expect(page.getByText(/Hộ Vệ Làng Chữ Cái|Cú Hộ Vệ/).first()).toBeVisible();
+  await page.getByRole("button", { name: "Nghe tiếp" }).click();
+  await page.getByRole("button", { name: "Nghe tiếp" }).click();
+  await page.getByRole("button", { name: "Lên đường!" }).click();
+  await page.getByRole("button", { name: "Khám phá" }).click();
+
+  await expect(page.getByText(/Chào mừng đến Làng Chữ Cái/)).toBeVisible();
+  const next = page.getByRole("button", { name: /^Tiếp ▶/ });
+  while (await next.isVisible()) await next.click();
+  const lessonDone = page.getByRole("heading", { name: "Khám phá xong!" });
+  await answerUntil(page, () => lessonDone.isVisible());
+});
+
 test("the child opens the home island, gets the welcome gift and places it in the garden", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: /Thêm nhà thám hiểm/ }).click();
