@@ -1074,12 +1074,18 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .cert-list { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
 .cert-list h3 { width: 100%; margin: 0; }
 .cert-overlay { position: fixed; inset: 0; z-index: 900; background: #0f172acc; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 12px; }
+/* In riêng một tờ (giấy khen, phiếu luyện tập) khi nó đang mở */
 @media print {
-  body:has(.cert-sheet) * { visibility: hidden !important; }
-  body:has(.cert-sheet) .cert-sheet, body:has(.cert-sheet) .cert-sheet * { visibility: visible !important; }
-  body:has(.cert-sheet) .cert-sheet { position: fixed; inset: 0; margin: auto; width: 100%; max-height: none; box-shadow: none; }
-  @page { size: A4 landscape; margin: 10mm; }
+  body:has(.print-sheet) * { visibility: hidden !important; }
+  body:has(.print-sheet) .print-sheet, body:has(.print-sheet) .print-sheet * { visibility: visible !important; }
+  body:has(.print-sheet) .print-sheet { position: absolute; left: 0; top: 0; margin: 0; width: 100%; max-height: none; box-shadow: none; overflow: visible; }
+  body:has(.print-sheet) .cert-overlay { position: static; background: none; }
+  .cert-sheet { page: cert; aspect-ratio: auto; height: 180mm; }
+  .ws-sheet { page: worksheet; }
+  .ws-answers { break-before: page; }
 }
+@page cert { size: A4 landscape; margin: 10mm; }
+@page worksheet { size: A4 portrait; margin: 14mm; }
 .memory-front .card-text { font-size: clamp(1.1rem, 5vw, 1.7rem); }
 .memory-front .card-assets { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; max-width: 92%; }
 .memory-front .card-assets .asset-sm { font-size: clamp(1.1rem, 5.4vw, 1.6rem); }
@@ -1087,3 +1093,20 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .fact-card { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; width: min(92vw, 460px); padding: 10px 14px; border-radius: 16px; background: #eff6ff; border: 2px solid #93c5fd; box-shadow: 0 4px 0 #bfdbfe; text-align: left; }
 .fact-head { grid-column: 1 / -1; display: inline-flex; align-items: center; gap: 6px; font-weight: 900; color: #1d4ed8; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.04em; }
 .fact-text { font-weight: 700; color: #1e293b; line-height: 1.35; }
+/* Phiếu luyện tập */
+.report-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.ws-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-weight: 700; }
+.ws-controls label { color: #fff; }
+.ws-sheet { width: min(94vw, 640px); max-height: 66vh; overflow: auto; background: #fff; color: #0f172a; border-radius: 14px; padding: 18px 22px; box-shadow: 0 8px 0 #0003; }
+.ws-head h2 { margin: 0; font-size: 1.5rem; color: #1d4ed8; }
+.ws-head p { margin: 2px 0; font-weight: 700; }
+.ws-meta { color: #64748b; font-weight: 600 !important; }
+.ws-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 28px; margin: 16px 0; padding-left: 1.6em; font-size: 1.35rem; font-weight: 800; }
+.ws-list li { display: flex; align-items: baseline; gap: 8px; }
+.ws-blank { flex: 1; min-width: 60px; border-bottom: 2px dotted #94a3b8; height: 1.2em; }
+.ws-cheer { font-weight: 700; color: #b45309; }
+.ws-answers { margin-top: 18px; padding-top: 10px; border-top: 2px dashed #cbd5e1; font-size: 0.95rem; color: #475569; }
+.ws-answers h3 { margin: 0 0 4px; font-size: 1rem; }
+.ws-answers ol { display: grid; grid-template-columns: repeat(6, auto); gap: 2px 18px; margin: 0; padding-left: 1.6em; }
+.ws-q { white-space: nowrap; }
+@media (max-width: 520px) { .ws-list { font-size: 1.1rem; gap: 14px 16px; } .ws-blank { min-width: 28px; } }

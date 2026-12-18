@@ -12,6 +12,7 @@ import { SyncPanel } from "./SyncPanel";
 import { ClassOverview } from "./ClassOverview";
 import { AssignPanel } from "./AssignPanel";
 import { Certificate } from "../components/Certificate";
+import { WorksheetPanel } from "./WorksheetPanel";
 import { skillsForTier } from "../hooks";
 import { houseLevel, levelDef } from "../../core/home";
 import { earnedByReason, totalSpent } from "../../core/wallet";
@@ -96,9 +97,12 @@ function Report({ profileId }: { profileId: string }) {
         {t("parent.conquered", { done: conquered, total: regions.length })}
       </p>
 
-      <button type="button" className="btn print-btn" onClick={() => window.print()}>
-        {t("class.print")}
-      </button>
+      <div className="report-actions">
+        <button type="button" className="btn print-btn" onClick={() => window.print()}>
+          {t("class.print")}
+        </button>
+        <WorksheetPanel profile={profile} progress={progress} />
+      </div>
 
       <AssignPanel
         tier={profile.tier}

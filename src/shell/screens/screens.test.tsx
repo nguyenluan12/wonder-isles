@@ -656,6 +656,28 @@ describe("assigning work", () => {
   });
 });
 
+describe("printable worksheet", () => {
+  it("prints 12 written sums at the child's level with an answer key, and can make another one", async () => {
+    await renderApp("#/parent", withChild(7));
+    await screen.findByText(/Để vào, hãy tính/);
+    const label = screen.getByText(/Để vào, hãy tính/).textContent!.match(/(\d+) × (\d+)/)!;
+    fireEvent.change(screen.getByLabelText(/Để vào, hãy tính/), { target: { value: String(Number(label[1]) * Number(label[2])) } });
+    fireEvent.click(screen.getByRole("button", { name: "Vào" }));
+    fireEvent.click(await screen.findByRole("button", { name: "In phiếu luyện tập" }));
+    const sheet = screen.getByRole("article", { name: "Phiếu luyện tập" });
+    const list = within(sheet).getAllByRole("list")[0]!;
+    const first = within(list).getAllByRole("listitem");
+    expect(first).toHaveLength(12);
+    expect(within(sheet).getByRole("region", { name: /Đáp án/ })).toBeInTheDocument();
+    const before = first.map((li) => li.textContent).join("|");
+    fireEvent.click(screen.getByRole("button", { name: "Đổi đề khác" }));
+    const after = within(within(screen.getByRole("article", { name: "Phiếu luyện tập" })).getAllByRole("list")[0]!).getAllByRole("listitem").map((li) => li.textContent).join("|");
+    expect(after).not.toBe(before);
+    fireEvent.change(screen.getByLabelText(/Kỹ năng:/), { target: { value: "math.mul" } });
+    expect(within(screen.getByRole("article", { name: "Phiếu luyện tập" })).getAllByText(/×/).length).toBeGreaterThan(5);
+  });
+});
+
 describe("certificate", () => {
   async function withConquered(hash: string) {
     const repo = new MemoryRepo();

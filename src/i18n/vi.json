@@ -454,5 +454,17 @@
     "open": "Giấy khen của em",
     "listTitle": "Giấy khen",
     "openFor": "Giấy khen: {{region}}"
+  },
+  "worksheet": {
+    "open": "In phiếu luyện tập",
+    "title": "Phiếu luyện tập",
+    "for": "Bạn {{name}}",
+    "level": "mức {{level}}",
+    "dateLine": "Ngày: ........ / ........ / ............",
+    "skill": "Kỹ năng:",
+    "another": "Đổi đề khác",
+    "print": "In phiếu",
+    "answers": "Đáp án (để người lớn chấm)",
+    "cheer": "Làm xong, nhờ bố mẹ hoặc thầy cô chấm, rồi kể cho thú đồng hành nghe nhé!"
   }
 }

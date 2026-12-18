@@ -1,0 +1,28 @@
+/**
+ * Phiếu luyện tập in được: phép tính viết (không lời văn, không trò chơi) theo kỹ năng + độ khó của bé.
+ * Thuần — test ở worksheet.test.ts.
+ */
+import type { Difficulty, NumberInputPayload, Tier } from "../../content/types";
+import { generateMath } from "../../subjects/math/generator";
+
+export type WorksheetProblem = { question: string; answer: number };
+export const WORKSHEET_SKILLS = ["math.add", "math.sub", "math.mul", "math.div"] as const;
+
+export function worksheetProblems(skillId: string, tier: Tier, difficulty: Difficulty, seed: number, count = 12): WorksheetProblem[] {
+  const out: WorksheetProblem[] = [];
+  const seen = new Set<string>();
+  // Mầm làm bằng hình, không viết phép tính: phiếu dùng mức dễ nhất của Chồi.
+  const writtenTier: Tier = tier === "mam" ? "choi" : tier;
+  for (let i = 0; i < count * 40 && out.length < count; i++) {
+    // count 2: bộ sinh chỉ đổi sang "lật thẻ" khi xin đúng 1 câu.
+    const [item] = generateMath({ skillId, tier: writtenTier, difficulty: tier === "mam" ? 1 : difficulty, count: 2, seed: seed * 7919 + i });
+    if (!item || item.minigame !== "number-input") continue;
+    const p = item.payload as NumberInputPayload;
+    if (!p.expression) continue;
+    const question = p.expression.replace(/\s*\?\s*$/, "").trim();
+    if (seen.has(question)) continue;
+    seen.add(question);
+    out.push({ question, answer: p.answer });
+  }
+  return out;
+}

@@ -26,7 +26,7 @@ export function Certificate({ profile, progress, regionId, date = new Date() }: 
   const stars = region.nodes.reduce((sum, n) => sum + (progress.nodes[n.id]?.stars ?? 0), 0);
   const me = companionOf(profile, progress);
   return (
-    <article className="cert-sheet" aria-label={t("cert.title")} style={{ ["--island" as string]: subject.island.color }}>
+    <article className="cert-sheet print-sheet" aria-label={t("cert.title")} style={{ ["--island" as string]: subject.island.color }}>
       <div className="cert-frame">
         <p className="cert-org">{t("cert.org")}</p>
         <h2 className="cert-title">{t("cert.title")}</h2>

@@ -121,7 +121,21 @@ test("the child opens the home island, gets the welcome gift and places it in th
   await page.getByRole("button", { name: "Chỗ đặt 3" }).click();
   await expect(page.getByRole("button", { name: "Đèn lồng (chỗ 3)" })).toBeVisible();
 
-  // Còn nguyên sau khi tải lại (IndexedDB).
+  // Còn nguyên sau khi tải lại (IndexedDB). Chờ bản ghi xuống đĩa trước khi tải lại.
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          new Promise<string>((resolve) => {
+            const q = indexedDB.open("quan-dao-tri-thuc");
+            q.onsuccess = () => {
+              const r = q.result.transaction("profiles").objectStore("profiles").getAll();
+              r.onsuccess = () => resolve(JSON.stringify(r.result.map((p: { home?: unknown }) => p.home)));
+            };
+          }),
+      ),
+    )
+    .toContain("den-long");
   await page.reload();
   await page.getByRole("button", { name: /Bin/ }).click();
   await page.getByRole("button", { name: /Đảo Nhà Của Em/ }).click();
