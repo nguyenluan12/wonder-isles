@@ -742,7 +742,7 @@
     "addedStudents": "Đã thêm {{count}} bạn. Mỗi bạn chạm tên mình ở màn hình đầu để vào chơi.",
     "skipped": "Bỏ qua {{count}} tên đã có.",
     "noStudents": "Lớp chưa có học sinh. Dán danh sách tên vào ô dưới đây để thêm nhanh cả lớp.",
-    "studentsHelp": "Mỗi bạn được tạo một hồ sơ với thú đồng hành ngẫu nhiên (bé tự đổi phụ kiện trong game)."
+    "studentsHelp": "Mỗi bạn được tạo một hồ sơ, máy chọn thú đồng hành sao cho ít bạn trùng nhau (in “Thẻ tên” để bé dễ tìm mình)."
   },
   "backup": {
     "title": "Sao lưu bằng file",

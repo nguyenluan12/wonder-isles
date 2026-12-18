@@ -68,7 +68,7 @@ export function ClassOverview({ onOpen }: { onOpen(profileId: string): void }) {
   return (
     <section className="report class-overview">
       <p className="parent-note">{t("class.intro", { count: rows.length })}</p>
-      {idle > 0 && <p className="class-idle">{t("class.idle", { count: idle })}</p>}
+      {idle > 0 && rows.length <= 1 && <p className="class-idle">{t("class.idle", { count: idle })}</p>}
       {rows.length > 1 && <ClassInsightsBox insights={classInsights(rows)} errorLabel={errorLabel} />}
       <div className="class-table-wrap">
         <table className="class-table" aria-label={t("class.title")}>
