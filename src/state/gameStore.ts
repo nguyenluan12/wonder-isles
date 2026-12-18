@@ -154,6 +154,8 @@ export type HomeBuyError = "not-enough-shells" | "unknown";
 
 type Options = { persistent: boolean; now?: () => number; newId?: () => string };
 
+const CLASS_REPORT_DELAY_MS = 3000;
+
 /** Hết thời gian ở khu nhà trong ngày (phụ huynh đặt) — các đảo học vẫn mở. */
 export function isHomeResting(s: Pick<GameState, "homeToday" | "settings">): boolean {
   return isOverLimit(s.homeToday, s.settings.homeLimitMinutes ?? null);
@@ -207,6 +209,18 @@ export function createGameStore(repo: ProgressRepo, opts: Options): GameStore {
         profiles: s.profiles.map((p) => (p.id === profile.id ? profile : p)),
       }));
       await Promise.all([repo.saveProfile(profile), repo.saveProgress(progress)]);
+      scheduleClassReport(profile.id);
+    };
+
+    /** Bé ở lớp trên mạng: gom các thay đổi (bài học, đồ trong nhà…) rồi gửi một lần sau vài giây. */
+    let reportTimer: ReturnType<typeof setTimeout> | null = null;
+    const scheduleClassReport = (profileId: string) => {
+      if (!classApi || !get().settings.classLink) return;
+      if (reportTimer) clearTimeout(reportTimer);
+      reportTimer = setTimeout(() => {
+        reportTimer = null;
+        void get().reportClass(profileId);
+      }, CLASS_REPORT_DELAY_MS);
     };
 
     return {
@@ -408,7 +422,6 @@ export function createGameStore(repo: ProgressRepo, opts: Options): GameStore {
         const { profile, progress } = active();
         const r = applyLessonComplete(progress, profile, nodeId, { id: `lesson:${newId()}`, at: now() });
         await commit(r.profile, r.progress);
-        void get().reportClass(profile.id);
         return r.earned;
       },
 
@@ -418,7 +431,6 @@ export function createGameStore(repo: ProgressRepo, opts: Options): GameStore {
         const { profile, progress } = active();
         const r = applySessionSummary(progress, profile, found.region, nodeId, summary, now(), `session:${newId()}`);
         await commit(r.profile, r.progress);
-        void get().reportClass(profile.id);
         return r.earned;
       },
 

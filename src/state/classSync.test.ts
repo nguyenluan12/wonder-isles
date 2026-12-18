@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { emptyProgress, normalizeProfile } from "../platform/storage/model";
 import type { ProfileReport } from "./gameStore";
 import { memberReport, memberToReport } from "./classSync";
@@ -282,5 +282,35 @@ describe("store: visiting classmates' houses", () => {
     const p = await store.getState().createProfile({ name: "An", age: 6, species: "cu-meo" });
     await store.getState().joinClass(p.id, cls.code);
     expect(await store.getState().loadClassHomes(p.id)).toBeNull();
+  });
+});
+
+describe("store: classmates see home changes soon", () => {
+  it("reports a few seconds after the child changes the house, once for a burst of changes", async () => {
+    vi.useFakeTimers();
+    try {
+      const { createGameStore } = await import("./gameStore");
+      const { MemoryRepo } = await import("../platform/storage/memoryRepo");
+      const server = new MemoryClassServer();
+      const cls = await server.api("t1").createClass("Lớp 1A");
+      const api = server.api(null);
+      const report = vi.fn(api.report);
+      const store = createGameStore(new MemoryRepo(), { persistent: true });
+      store.getState().attachClasses({ ...api, report });
+      await store.getState().loadProfiles();
+      const an = await store.getState().createProfile({ name: "An", age: 6, species: "cu-meo" });
+      await store.getState().joinClass(an.id, cls.code);
+      await vi.runAllTimersAsync();
+      report.mockClear();
+
+      await store.getState().finishHomeIntro();
+      await store.getState().placeHomeItem("garden", "y1", "den-long");
+      await store.getState().moveHomeItem("garden", "y1", "y2");
+      expect(report).not.toHaveBeenCalled();
+      await vi.advanceTimersByTimeAsync(3500);
+      expect(report).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
