@@ -11890,5 +11890,370 @@
       ],
       "lang": "en-US"
     }
+  },
+  {
+    "id": "en.tan.178",
+    "skillId": "en.reading",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Em gái của Hoa tên là gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại truyện thật chậm, bấm loa để nghe nếu cần.",
+      "Tìm câu trong truyện có từ khóa của câu hỏi.",
+      "“Her name is Mai.”"
+    ],
+    "payload": {
+      "passage": "My name is Hoa. I have a little sister. Her name is Mai. She is five. We like to draw pictures. Mai draws a big yellow sun.",
+      "passageLang": "en-US",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Mai"
+        },
+        {
+          "id": "w0",
+          "text": "Hoa",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "w1",
+          "text": "Lan",
+          "errorTag": "en.reading-detail"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "en.tan.179",
+    "skillId": "en.reading",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Mai bao nhiêu tuổi?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại truyện thật chậm, bấm loa để nghe nếu cần.",
+      "Tìm câu trong truyện có từ khóa của câu hỏi.",
+      "“She is five.”"
+    ],
+    "payload": {
+      "passage": "My name is Hoa. I have a little sister. Her name is Mai. She is five. We like to draw pictures. Mai draws a big yellow sun.",
+      "passageLang": "en-US",
+      "choices": [
+        {
+          "id": "w0",
+          "text": "four",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "w1",
+          "text": "six",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "a",
+          "text": "five"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "en.tan.180",
+    "skillId": "en.reading",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Hai chị em thích làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại truyện thật chậm, bấm loa để nghe nếu cần.",
+      "Tìm câu trong truyện có từ khóa của câu hỏi.",
+      "“We like to draw pictures.” — vẽ tranh."
+    ],
+    "payload": {
+      "passage": "My name is Hoa. I have a little sister. Her name is Mai. She is five. We like to draw pictures. Mai draws a big yellow sun.",
+      "passageLang": "en-US",
+      "choices": [
+        {
+          "id": "w1",
+          "text": "sing songs",
+          "errorTag": "en.reading-meaning"
+        },
+        {
+          "id": "a",
+          "text": "draw pictures"
+        },
+        {
+          "id": "w0",
+          "text": "play football",
+          "errorTag": "en.reading-meaning"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "en.tan.181",
+    "skillId": "en.reading",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Mai vẽ gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại truyện thật chậm, bấm loa để nghe nếu cần.",
+      "Tìm câu trong truyện có từ khóa của câu hỏi.",
+      "“Mai draws a big yellow sun.”"
+    ],
+    "payload": {
+      "passage": "My name is Hoa. I have a little sister. Her name is Mai. She is five. We like to draw pictures. Mai draws a big yellow sun.",
+      "passageLang": "en-US",
+      "choices": [
+        {
+          "id": "a",
+          "text": "a big yellow sun"
+        },
+        {
+          "id": "w0",
+          "text": "a small red ball",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "w1",
+          "text": "a green tree",
+          "errorTag": "en.reading-detail"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "en.tan.182",
+    "skillId": "en.reading",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Ben đi sở thú vào ngày nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại truyện thật chậm, bấm loa để nghe nếu cần.",
+      "Tìm câu trong truyện có từ khóa của câu hỏi.",
+      "Câu đầu: “On Monday…”"
+    ],
+    "payload": {
+      "passage": "On Monday, Ben goes to the zoo with his class. He sees a tall giraffe and two lions. The giraffe eats leaves. Ben likes the elephant best because it is very big.",
+      "passageLang": "en-US",
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Sunday",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "w1",
+          "text": "Friday",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "a",
+          "text": "Monday"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "en.tan.183",
+    "skillId": "en.reading",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Ben đi sở thú với ai?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại truyện thật chậm, bấm loa để nghe nếu cần.",
+      "Tìm câu trong truyện có từ khóa của câu hỏi.",
+      "“…goes to the zoo with his class.” — cả lớp."
+    ],
+    "payload": {
+      "passage": "On Monday, Ben goes to the zoo with his class. He sees a tall giraffe and two lions. The giraffe eats leaves. Ben likes the elephant best because it is very big.",
+      "passageLang": "en-US",
+      "choices": [
+        {
+          "id": "w1",
+          "text": "his dog",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "a",
+          "text": "his class"
+        },
+        {
+          "id": "w0",
+          "text": "his mum",
+          "errorTag": "en.reading-detail"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "en.tan.184",
+    "skillId": "en.reading",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Ben thấy mấy con sư tử?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại truyện thật chậm, bấm loa để nghe nếu cần.",
+      "Tìm câu trong truyện có từ khóa của câu hỏi.",
+      "“…and two lions.”"
+    ],
+    "payload": {
+      "passage": "On Monday, Ben goes to the zoo with his class. He sees a tall giraffe and two lions. The giraffe eats leaves. Ben likes the elephant best because it is very big.",
+      "passageLang": "en-US",
+      "choices": [
+        {
+          "id": "a",
+          "text": "two"
+        },
+        {
+          "id": "w0",
+          "text": "one",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "w1",
+          "text": "three",
+          "errorTag": "en.reading-detail"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "en.tan.185",
+    "skillId": "en.reading",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Con hươu cao cổ ăn gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại truyện thật chậm, bấm loa để nghe nếu cần.",
+      "Tìm câu trong truyện có từ khóa của câu hỏi.",
+      "“The giraffe eats leaves.” — lá cây."
+    ],
+    "payload": {
+      "passage": "On Monday, Ben goes to the zoo with his class. He sees a tall giraffe and two lions. The giraffe eats leaves. Ben likes the elephant best because it is very big.",
+      "passageLang": "en-US",
+      "choices": [
+        {
+          "id": "w0",
+          "text": "bananas",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "w1",
+          "text": "fish",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "a",
+          "text": "leaves"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "en.tan.186",
+    "skillId": "en.reading",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Vì sao Ben thích con voi nhất?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại truyện thật chậm, bấm loa để nghe nếu cần.",
+      "Tìm câu trong truyện có từ khóa của câu hỏi.",
+      "“…because it is very big.” — vì nó rất to."
+    ],
+    "payload": {
+      "passage": "On Monday, Ben goes to the zoo with his class. He sees a tall giraffe and two lions. The giraffe eats leaves. Ben likes the elephant best because it is very big.",
+      "passageLang": "en-US",
+      "choices": [
+        {
+          "id": "w1",
+          "text": "because it is small",
+          "errorTag": "en.reading-meaning"
+        },
+        {
+          "id": "a",
+          "text": "because it is very big"
+        },
+        {
+          "id": "w0",
+          "text": "because it can fly",
+          "errorTag": "en.reading-meaning"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "en.tan.187",
+    "skillId": "en.reading",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "drag-match",
+    "prompt": "Ghép từ tiếng Anh với nghĩa tiếng Việt!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhớ lại truyện về Hoa và Ben.",
+      "sister là chị em gái.",
+      "sister–em gái · draw–vẽ · zoo–sở thú · tall–cao"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "sister"
+          },
+          "right": {
+            "text": "em gái"
+          }
+        },
+        {
+          "left": {
+            "text": "draw"
+          },
+          "right": {
+            "text": "vẽ"
+          }
+        },
+        {
+          "left": {
+            "text": "zoo"
+          },
+          "right": {
+            "text": "sở thú"
+          }
+        },
+        {
+          "left": {
+            "text": "tall"
+          },
+          "right": {
+            "text": "cao"
+          }
+        }
+      ]
+    }
   }
 ]
