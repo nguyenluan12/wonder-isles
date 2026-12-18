@@ -227,7 +227,9 @@
     "viet_rhyme": "Nhầm vần của tiếng",
     "viet_final": "Nhầm âm cuối (n/ng, t/c)",
     "viet_reading-detail": "Chưa tìm đúng chi tiết trong bài đọc",
-    "viet_reading-meaning": "Chưa hiểu ý nghĩa của truyện hoặc của từ"
+    "viet_reading-meaning": "Chưa hiểu ý nghĩa của truyện hoặc của từ",
+    "en_reading-detail": "Chưa tìm đúng chi tiết trong truyện tiếng Anh",
+    "en_reading-meaning": "Chưa hiểu ý của truyện tiếng Anh"
   },
   "minigame": {
     "listenAgain": "Nghe lại",
@@ -628,7 +630,9 @@
     "viet_rhyme": "Chơi “Tìm bạn cùng vần”: mẹ nói “mèo”, con tìm tiếng cùng vần (kẹo, trèo, bèo). Đọc đồng dao cùng con và vỗ tay ở những tiếng cùng vần.",
     "viet_final": "Viết 4 cặp từ lên giấy: bàn/bàng, lươn/lương, bát/bác, hạt/hạc. Con đọc từng từ và nói nghĩa — hiểu nghĩa sẽ nhớ cách viết.",
     "viet_reading-detail": "Khi đọc truyện cùng con, dừng sau mỗi đoạn và hỏi: Ai? Ở đâu? Khi nào? Con lấy ngón tay chỉ vào câu có câu trả lời.",
-    "viet_reading-meaning": "Đọc xong truyện, hỏi con: Vì sao nhân vật làm vậy? Con thấy bạn ấy thế nào? Gặp từ lạ, hai mẹ con đoán nghĩa dựa vào câu xung quanh."
+    "viet_reading-meaning": "Đọc xong truyện, hỏi con: Vì sao nhân vật làm vậy? Con thấy bạn ấy thế nào? Gặp từ lạ, hai mẹ con đoán nghĩa dựa vào câu xung quanh.",
+    "en_reading-detail": "Đọc to từng câu tiếng Anh cùng con, con chỉ tay theo chữ. Hỏi bằng tiếng Việt (con chó màu gì?) rồi để con tìm từ tiếng Anh trả lời (brown).",
+    "en_reading-meaning": "Sau mỗi truyện, con kể lại bằng tiếng Việt trong 2–3 câu. Từ nào chưa biết thì cùng đoán qua tranh, rồi mới tra nghĩa."
   },
   "assign": {
     "title": "Giao bài",

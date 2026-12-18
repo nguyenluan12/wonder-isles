@@ -636,5 +636,77 @@
         }
       }
     ]
+  },
+  {
+    "id": "lesson.goc-truyen.tan",
+    "regionId": "goc-truyen",
+    "tier": "tan",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Chào mừng đến Góc Truyện Tranh! Ở đây em đọc những truyện tiếng Anh thật ngắn."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "dog",
+            "count": 1
+          }
+        ],
+        "caption": "Tom has a dog."
+      },
+      {
+        "type": "say",
+        "text": "Tom has a dog. The dog is brown.",
+        "lang": "en-US"
+      },
+      {
+        "type": "say",
+        "text": "Câu hỏi viết bằng tiếng Việt. Em tìm từ tiếng Anh trong truyện để trả lời: brown là màu nâu."
+      },
+      {
+        "type": "say",
+        "text": "Không chắc thì bấm loa để nghe đọc truyện nhé. Mình thử nào!"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.goc-truyen.tan.1",
+          "skillId": "en.reading",
+          "tier": "tan",
+          "difficulty": 2,
+          "minigame": "multiple-choice",
+          "prompt": "Đọc truyện rồi trả lời: Con chó của Tom màu gì?",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Đọc lại truyện thật chậm, bấm loa để nghe nếu cần.",
+            "Tìm câu trong truyện có từ khóa của câu hỏi.",
+            "“The dog is brown.” — brown là màu nâu."
+          ],
+          "payload": {
+            "passage": "Tom has a dog. The dog is brown. Its name is Max. Max likes to run in the park.",
+            "passageLang": "en-US",
+            "choices": [
+              {
+                "id": "a",
+                "text": "brown"
+              },
+              {
+                "id": "w0",
+                "text": "black",
+                "errorTag": "en.reading-detail"
+              },
+              {
+                "id": "w1",
+                "text": "white",
+                "errorTag": "en.reading-detail"
+              }
+            ],
+            "answerId": "a"
+          }
+        }
+      }
+    ]
   }
 ]

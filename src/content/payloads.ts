@@ -34,6 +34,8 @@ export const MultipleChoicePayloadSchema = z
     visuals: z.array(VisualSchema).optional(),
     /** Đoạn văn ngắn để đọc hiểu (hiện trên câu hỏi, có nút đọc to). */
     passage: z.string().min(1).max(500).optional(),
+    /** Ngôn ngữ đoạn văn nếu khác câu hỏi (truyện tiếng Anh, câu hỏi tiếng Việt). */
+    passageLang: SpeechLangSchema.optional(),
     choices: z.array(ChoiceSchema).min(2).max(6),
     answerId: z.string().min(1),
   })

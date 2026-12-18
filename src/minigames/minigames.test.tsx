@@ -71,6 +71,12 @@ describe("multiple-choice", () => {
     expect(screen.getByTestId("mc-passage")).toHaveTextContent(passage);
   });
 
+  it("marks the passage language separately from the question (English story, Vietnamese question)", () => {
+    const item = { ...makeItem("multiple-choice", { ...mcPayload, passage: "Tom has a red ball.", passageLang: "en-US" }), promptLang: "vi-VN" as const };
+    renderPlugin(item);
+    expect(screen.getByTestId("mc-passage").querySelector("p")).toHaveAttribute("lang", "en");
+  });
+
   it("accepts a passage only up to a few short sentences", () => {
     const { payloadSchema } = getPlugin("multiple-choice");
     expect(payloadSchema.safeParse({ ...mcPayload, passage: "Ngắn." }).success).toBe(true);

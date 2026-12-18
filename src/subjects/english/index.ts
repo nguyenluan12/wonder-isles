@@ -37,6 +37,7 @@ export const englishSubject: SubjectModule = {
       gdptRef: "GDPT 2018 – Tiếng Anh tiểu học: hỏi đáp mua bán",
       tiers: ["tan"],
     },
+    { id: "en.reading", name: "Đọc truyện tiếng Anh", gdptRef: "GDPT 2018 – Tiếng Anh lớp 3: đọc hiểu đoạn văn ngắn", tiers: ["tan"] },
   ],
   regions: [
     {
@@ -76,6 +77,19 @@ export const englishSubject: SubjectModule = {
         { id: "nha-cua-em.practice-2", kind: "practice", title: "Luyện tập 2" },
         { id: "nha-cua-em.practice-3", kind: "practice", title: "Luyện tập 3" },
         { id: "nha-cua-em.challenge", kind: "challenge", title: "Hộ Vệ Ngôi Nhà" },
+      ],
+    },
+    {
+      id: "goc-truyen",
+      islandId: "ngon-tu",
+      name: "Góc Truyện Tranh",
+      skills: ["en.reading"],
+      nodes: [
+        { id: "goc-truyen.lesson", kind: "lesson", title: "Khám phá" },
+        { id: "goc-truyen.practice-1", kind: "practice", title: "Luyện tập 1" },
+        { id: "goc-truyen.practice-2", kind: "practice", title: "Luyện tập 2" },
+        { id: "goc-truyen.practice-3", kind: "practice", title: "Luyện tập 3" },
+        { id: "goc-truyen.challenge", kind: "challenge", title: "Hộ Vệ Góc Truyện" },
       ],
     },
   ],

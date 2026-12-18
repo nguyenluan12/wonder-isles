@@ -87,6 +87,13 @@ export const FUN_FACTS: Record<string, readonly string[]> = {
     "Đọc xong một truyện, thử kể lại bằng lời của em: đó là cách nhớ truyện lâu nhất.",
     "Thư viện là nơi ai cũng được đọc sách miễn phí — hỏi bố mẹ đưa em tới thư viện gần nhà nhé!",
   ],
+  "goc-truyen": [
+    "Truyện tranh tiếng Anh gọi là “comic”, còn sách có tranh cho bé là “picture book”.",
+    "Gặp từ mới, em đoán nghĩa nhờ tranh và các câu xung quanh — người đọc giỏi cũng làm vậy!",
+    "Trong tiếng Anh, “Then” nghĩa là “sau đó” — dấu hiệu chuyện đang chuyển sang việc tiếp theo.",
+    "Tên người và tên nơi chốn trong tiếng Anh luôn viết hoa chữ cái đầu: Tom, Lan, Ha Noi.",
+    "Đọc một truyện ngắn ba lần: lần một hiểu ý chính, lần hai tìm chi tiết, lần ba đọc to thật hay.",
+  ],
   "doi-am-thanh": [
     "Dơi kêu những tiếng rất cao mà tai người không nghe được, rồi nghe tiếng vang để “nhìn” đường trong đêm.",
     "Âm thanh đi trong nước nhanh gấp khoảng 4 lần trong không khí — cá voi gọi nhau được từ rất xa.",

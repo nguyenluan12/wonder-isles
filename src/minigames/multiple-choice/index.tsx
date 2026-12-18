@@ -9,8 +9,8 @@ import type { MiniGamePlugin, MiniGameProps } from "../types";
 
 function MultipleChoice({ item, hintLevel, onAnswer }: MiniGameProps<MultipleChoicePayload>) {
   const { t } = useTranslation();
-  const { visuals, passage, choices, answerId } = item.payload;
-  const lang = item.promptLang ?? "vi-VN";
+  const { visuals, passage, passageLang, choices, answerId } = item.payload;
+  const lang = passageLang ?? item.promptLang ?? "vi-VN";
   return (
     <div className="minigame">
       {passage && (

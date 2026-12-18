@@ -53,6 +53,8 @@ export const GUARDIANS: Record<string, Def> = {
   // Ong Vần Vè (vàng, đốm nâu, râu) và Gấu Thủ Thư đeo kính.
   "vuon-van": { p: pal("#eab308", "#fde047", "#a16207", "#3f2a04", "#fef9c3", "#78350f", "#451a03", "#f97316"), horn: "antenna", snout: "muzzle", spots: true },
   "thu-vien-truyen": { p: pal("#92400e", "#d6a06b", "#78350f", "#2b1405", "#fde7c8", "#f472b6", "#9d174d", "#16a34a"), ears: "round", snout: "muzzle", glasses: true },
+  // Ếch Kể Chuyện đội mũ tốt nghiệp (Góc Truyện Tranh).
+  "goc-truyen": { p: pal("#22c55e", "#bbf7d0", "#15803d", "#052e16", "#f0fdf4", "#f472b6", "#9d174d", "#facc15"), spots: true, cap: true },
   "nha-cua-em": { p: pal("#fb923c", "#fed7aa", "#c2410c", "#431407", "#fff7ed", "#f9a8d4", "#be185d", "#16a34a"), ears: "point", snout: "muzzle", whiskers: true },
 };
 

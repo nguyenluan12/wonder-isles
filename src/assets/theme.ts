@@ -230,6 +230,7 @@ export const THEME: Record<string, AssetDef> = {
   "no-sound": { emoji: "🔇", label: "im lặng" },
   "glass-water": { emoji: "🥛", label: "cốc nước" },
   "guardian-nha-cua-em": { emoji: "🐈", label: "Mèo Hộ Vệ" },
+  "guardian-goc-truyen": { emoji: "🐸", label: "Ếch Hộ Vệ" },
   // Giao diện
   star: { emoji: "⭐", label: "sao" },
   shell: { emoji: "🐚", label: "vỏ sò" },

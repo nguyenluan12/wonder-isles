@@ -11292,5 +11292,603 @@
         }
       ]
     }
+  },
+  {
+    "id": "en.tan.161",
+    "skillId": "en.reading",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Con chó của Tom màu gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại truyện thật chậm, bấm loa để nghe nếu cần.",
+      "Tìm câu trong truyện có từ khóa của câu hỏi.",
+      "“The dog is brown.” — brown là màu nâu."
+    ],
+    "payload": {
+      "passage": "Tom has a dog. The dog is brown. Its name is Max. Max likes to run in the park.",
+      "passageLang": "en-US",
+      "choices": [
+        {
+          "id": "a",
+          "text": "brown"
+        },
+        {
+          "id": "w0",
+          "text": "black",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "w1",
+          "text": "white",
+          "errorTag": "en.reading-detail"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "en.tan.162",
+    "skillId": "en.reading",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Con chó tên là gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại truyện thật chậm, bấm loa để nghe nếu cần.",
+      "Tìm câu trong truyện có từ khóa của câu hỏi.",
+      "“Its name is Max.”"
+    ],
+    "payload": {
+      "passage": "Tom has a dog. The dog is brown. Its name is Max. Max likes to run in the park.",
+      "passageLang": "en-US",
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Tom",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "w1",
+          "text": "Sam",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "a",
+          "text": "Max"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "en.tan.163",
+    "skillId": "en.reading",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Max thích làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại truyện thật chậm, bấm loa để nghe nếu cần.",
+      "Tìm câu trong truyện có từ khóa của câu hỏi.",
+      "“Max likes to run in the park.” — chạy trong công viên."
+    ],
+    "payload": {
+      "passage": "Tom has a dog. The dog is brown. Its name is Max. Max likes to run in the park.",
+      "passageLang": "en-US",
+      "choices": [
+        {
+          "id": "w1",
+          "text": "sleep on the bed",
+          "errorTag": "en.reading-meaning"
+        },
+        {
+          "id": "a",
+          "text": "run in the park"
+        },
+        {
+          "id": "w0",
+          "text": "swim in the sea",
+          "errorTag": "en.reading-meaning"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "en.tan.164",
+    "skillId": "en.reading",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Cánh cửa của ngôi nhà màu gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại truyện thật chậm, bấm loa để nghe nếu cần.",
+      "Tìm câu trong truyện có từ khóa của câu hỏi.",
+      "“It has a red door…” — red là màu đỏ."
+    ],
+    "payload": {
+      "passage": "This is my house. It has a red door and two windows. My cat sleeps on the sofa.",
+      "passageLang": "en-US",
+      "choices": [
+        {
+          "id": "a",
+          "text": "red"
+        },
+        {
+          "id": "w0",
+          "text": "blue",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "w1",
+          "text": "yellow",
+          "errorTag": "en.reading-detail"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "en.tan.165",
+    "skillId": "en.reading",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Ngôi nhà có mấy cửa sổ?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại truyện thật chậm, bấm loa để nghe nếu cần.",
+      "Tìm câu trong truyện có từ khóa của câu hỏi.",
+      "“…and two windows.”"
+    ],
+    "payload": {
+      "passage": "This is my house. It has a red door and two windows. My cat sleeps on the sofa.",
+      "passageLang": "en-US",
+      "choices": [
+        {
+          "id": "w0",
+          "text": "one",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "w1",
+          "text": "three",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "a",
+          "text": "two"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "en.tan.166",
+    "skillId": "en.reading",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Con mèo ngủ ở đâu?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại truyện thật chậm, bấm loa để nghe nếu cần.",
+      "Tìm câu trong truyện có từ khóa của câu hỏi.",
+      "“My cat sleeps on the sofa.” — trên ghế sofa."
+    ],
+    "payload": {
+      "passage": "This is my house. It has a red door and two windows. My cat sleeps on the sofa.",
+      "passageLang": "en-US",
+      "choices": [
+        {
+          "id": "w1",
+          "text": "in the box",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "a",
+          "text": "on the sofa"
+        },
+        {
+          "id": "w0",
+          "text": "on the bed",
+          "errorTag": "en.reading-detail"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "en.tan.167",
+    "skillId": "en.reading",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Lan đi chợ với ai?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại truyện thật chậm, bấm loa để nghe nếu cần.",
+      "Tìm câu trong truyện có từ khóa của câu hỏi.",
+      "“Lan goes to the market with her mum.” — mum là mẹ."
+    ],
+    "payload": {
+      "passage": "Lan goes to the market with her mum. She buys three apples and a banana. The apples are green.",
+      "passageLang": "en-US",
+      "choices": [
+        {
+          "id": "a",
+          "text": "her mum"
+        },
+        {
+          "id": "w0",
+          "text": "her dad",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "w1",
+          "text": "her friend",
+          "errorTag": "en.reading-detail"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "en.tan.168",
+    "skillId": "en.reading",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Lan mua mấy quả táo?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại truyện thật chậm, bấm loa để nghe nếu cần.",
+      "Tìm câu trong truyện có từ khóa của câu hỏi.",
+      "“She buys three apples…”"
+    ],
+    "payload": {
+      "passage": "Lan goes to the market with her mum. She buys three apples and a banana. The apples are green.",
+      "passageLang": "en-US",
+      "choices": [
+        {
+          "id": "w0",
+          "text": "two",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "w1",
+          "text": "four",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "a",
+          "text": "three"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "en.tan.169",
+    "skillId": "en.reading",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Những quả táo màu gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại truyện thật chậm, bấm loa để nghe nếu cần.",
+      "Tìm câu trong truyện có từ khóa của câu hỏi.",
+      "“The apples are green.” — green là màu xanh lá."
+    ],
+    "payload": {
+      "passage": "Lan goes to the market with her mum. She buys three apples and a banana. The apples are green.",
+      "passageLang": "en-US",
+      "choices": [
+        {
+          "id": "w1",
+          "text": "yellow",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "a",
+          "text": "green"
+        },
+        {
+          "id": "w0",
+          "text": "red",
+          "errorTag": "en.reading-detail"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "en.tan.170",
+    "skillId": "en.reading",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Nam bao nhiêu tuổi?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại truyện thật chậm, bấm loa để nghe nếu cần.",
+      "Tìm câu trong truyện có từ khóa của câu hỏi.",
+      "“I am eight years old.”"
+    ],
+    "payload": {
+      "passage": "I am Nam. I am eight years old. I like monkeys. Monkeys can climb trees.",
+      "passageLang": "en-US",
+      "choices": [
+        {
+          "id": "a",
+          "text": "eight"
+        },
+        {
+          "id": "w0",
+          "text": "seven",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "w1",
+          "text": "nine",
+          "errorTag": "en.reading-detail"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "en.tan.171",
+    "skillId": "en.reading",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Nam thích con vật nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại truyện thật chậm, bấm loa để nghe nếu cần.",
+      "Tìm câu trong truyện có từ khóa của câu hỏi.",
+      "“I like monkeys.” — monkey là con khỉ."
+    ],
+    "payload": {
+      "passage": "I am Nam. I am eight years old. I like monkeys. Monkeys can climb trees.",
+      "passageLang": "en-US",
+      "choices": [
+        {
+          "id": "w0",
+          "text": "elephants",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "w1",
+          "text": "birds",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "a",
+          "text": "monkeys"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "en.tan.172",
+    "skillId": "en.reading",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Con khỉ biết làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại truyện thật chậm, bấm loa để nghe nếu cần.",
+      "Tìm câu trong truyện có từ khóa của câu hỏi.",
+      "“Monkeys can climb trees.” — leo cây."
+    ],
+    "payload": {
+      "passage": "I am Nam. I am eight years old. I like monkeys. Monkeys can climb trees.",
+      "passageLang": "en-US",
+      "choices": [
+        {
+          "id": "w1",
+          "text": "swim fast",
+          "errorTag": "en.reading-meaning"
+        },
+        {
+          "id": "a",
+          "text": "climb trees"
+        },
+        {
+          "id": "w0",
+          "text": "fly in the sky",
+          "errorTag": "en.reading-meaning"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "en.tan.173",
+    "skillId": "en.reading",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Hôm nay thời tiết thế nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại truyện thật chậm, bấm loa để nghe nếu cần.",
+      "Tìm câu trong truyện có từ khóa của câu hỏi.",
+      "“It is sunny today.” — trời nắng."
+    ],
+    "payload": {
+      "passage": "It is sunny today. Mai and Ben play with a ball. Then they eat ice cream. They are happy.",
+      "passageLang": "en-US",
+      "choices": [
+        {
+          "id": "a",
+          "text": "sunny"
+        },
+        {
+          "id": "w0",
+          "text": "rainy",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "w1",
+          "text": "cold",
+          "errorTag": "en.reading-detail"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "en.tan.174",
+    "skillId": "en.reading",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Chơi bóng xong, hai bạn làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại truyện thật chậm, bấm loa để nghe nếu cần.",
+      "Tìm câu trong truyện có từ khóa của câu hỏi.",
+      "“Then they eat ice cream.” — then là sau đó."
+    ],
+    "payload": {
+      "passage": "It is sunny today. Mai and Ben play with a ball. Then they eat ice cream. They are happy.",
+      "passageLang": "en-US",
+      "choices": [
+        {
+          "id": "w0",
+          "text": "go to bed",
+          "errorTag": "en.reading-meaning"
+        },
+        {
+          "id": "w1",
+          "text": "read a book",
+          "errorTag": "en.reading-meaning"
+        },
+        {
+          "id": "a",
+          "text": "eat ice cream"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "en.tan.175",
+    "skillId": "en.reading",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Hai bạn cảm thấy thế nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại truyện thật chậm, bấm loa để nghe nếu cần.",
+      "Tìm câu trong truyện có từ khóa của câu hỏi.",
+      "“They are happy.” — happy là vui."
+    ],
+    "payload": {
+      "passage": "It is sunny today. Mai and Ben play with a ball. Then they eat ice cream. They are happy.",
+      "passageLang": "en-US",
+      "choices": [
+        {
+          "id": "w1",
+          "text": "angry",
+          "errorTag": "en.reading-meaning"
+        },
+        {
+          "id": "a",
+          "text": "happy"
+        },
+        {
+          "id": "w0",
+          "text": "sad",
+          "errorTag": "en.reading-meaning"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "en.tan.176",
+    "skillId": "en.reading",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "drag-match",
+    "prompt": "Ghép từ tiếng Anh trong truyện với nghĩa tiếng Việt!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhớ lại các truyện em vừa đọc.",
+      "park là nơi Max thích chạy.",
+      "park–công viên · market–chợ · window–cửa sổ · climb–leo trèo"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "park"
+          },
+          "right": {
+            "text": "công viên"
+          }
+        },
+        {
+          "left": {
+            "text": "market"
+          },
+          "right": {
+            "text": "chợ"
+          }
+        },
+        {
+          "left": {
+            "text": "window"
+          },
+          "right": {
+            "text": "cửa sổ"
+          }
+        },
+        {
+          "left": {
+            "text": "climb"
+          },
+          "right": {
+            "text": "leo trèo"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "en.tan.177",
+    "skillId": "en.reading",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp các câu cho đúng thứ tự trong truyện của Mai và Ben:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Truyện bắt đầu bằng thời tiết.",
+      "Chơi bóng trước, ăn kem sau.",
+      "It is sunny. → They play with a ball. → They eat ice cream. → They are happy."
+    ],
+    "payload": {
+      "tokens": [
+        "It is sunny.",
+        "They play with a ball.",
+        "They eat ice cream.",
+        "They are happy."
+      ],
+      "lang": "en-US"
+    }
   }
 ]
