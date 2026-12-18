@@ -3,9 +3,9 @@ import { useTranslation } from "react-i18next";
 import { getSubjects } from "../../content/registry";
 import { compareVietnameseNames } from "../../lib/names";
 import type { ProfileReport } from "../../state/gameStore";
-import { customSets } from "../../content/custom";
+import { customSets, type CustomQuestion } from "../../content/custom";
 import { useGame } from "../../state/GameProvider";
-import { questionResults, regionResults } from "./classReport";
+import { questionResults, regionResults, reviewQuestions } from "./classReport";
 
 /** Giáo viên chọn một vùng / bộ đề → bảng sao từng chặng và thành thạo của từng bạn. */
 export function RegionResultsTable({ reports, initial }: { reports: ProfileReport[]; initial?: string }) {
@@ -65,13 +65,16 @@ export function RegionResultsTable({ reports, initial }: { reports: ProfileRepor
           </table>
         </div>
       )}
-      {perQuestion && <QuestionList results={perQuestion} />}
+      {perQuestion && set && <QuestionList results={perQuestion} questions={set.questions} setName={set.name} />}
     </section>
   );
 }
 
-function QuestionList({ results }: { results: ReturnType<typeof questionResults> }) {
+function QuestionList({ results, questions, setName }: { results: ReturnType<typeof questionResults>; questions: CustomQuestion[]; setName: string }) {
   const { t } = useTranslation();
+  const all = useGame((s) => s.customQuestions);
+  const save = useGame((s) => s.saveCustomQuestions);
+  const [done, setDone] = useState<string | null>(null);
   const tried = results.filter((r) => r.tried > 0);
   if (tried.length === 0) return <p className="parent-note">{t("class.qNone")}</p>;
   return (
@@ -89,6 +92,25 @@ function QuestionList({ results }: { results: ReturnType<typeof questionResults>
         ))}
       </ol>
       <p className="studio-help">{t("class.qTip")}</p>
+      {results.some((r) => r.missed > 0) && (
+        <button
+          type="button"
+          className="btn"
+          onClick={async () => {
+            const name = t("class.qReviewName", { name: setName });
+            const copy = reviewQuestions(questions, results, crypto.randomUUID().replace(/-/g, "").slice(0, 10), name);
+            await save([...all, ...copy]);
+            setDone(t("class.qReviewDone", { name, count: copy.length }));
+          }}
+        >
+          {t("class.qReview")}
+        </button>
+      )}
+      {done && (
+        <p role="status" className="assign-saved">
+          {done}
+        </p>
+      )}
     </div>
   );
 }

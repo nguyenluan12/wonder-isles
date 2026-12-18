@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { SUBJECTS } from "../../content/registry";
 import { emptyProgress, type Profile } from "../../platform/storage/model";
 import type { ProfileReport } from "../../state/gameStore";
-import { classCsv, classInsights, classRow, questionResults, regionResults, type ClassRow } from "./classReport";
+import { classCsv, classInsights, classRow, questionResults, regionResults, reviewQuestions, type ClassRow } from "./classReport";
 
 function report(name: string, patch: Partial<ProfileReport> = {}): ProfileReport {
   const profile = { id: name, name, age: 6, tier: "choi" } as Profile;
@@ -108,5 +108,21 @@ describe("questionResults", () => {
       { id: "q2", prompt: "Hai", tried: 2, missed: 1, missedBy: ["Bình"] },
       { id: "q3", prompt: "Ba", tried: 0, missed: 0, missedBy: [] },
     ]);
+  });
+});
+
+describe("reviewQuestions", () => {
+  const set = Array.from({ length: 8 }, (_, i) => ({ id: `q${i}`, prompt: `Câu ${i}`, answers: ["a", "b"], setId: "s", setName: "Bộ A" }));
+  it("copies the missed questions (hardest first) into a new review set, topped up to the minimum so it can be played", () => {
+    const results = [
+      { id: "q3", prompt: "Câu 3", tried: 2, missed: 2, missedBy: [] },
+      { id: "q5", prompt: "Câu 5", tried: 2, missed: 1, missedBy: [] },
+      ...["q0", "q1", "q2", "q4", "q6", "q7"].map((id) => ({ id, prompt: id, tried: 2, missed: 0, missedBy: [] })),
+    ];
+    const out = reviewQuestions(set, results, "on1", "Ôn lại: Bộ A");
+    expect(out).toHaveLength(6);
+    expect(out.slice(0, 2).map((q) => q.prompt)).toEqual(["Câu 3", "Câu 5"]);
+    expect(new Set(out.map((q) => q.id)).size).toBe(6);
+    expect(out.every((q) => q.setId === "on1" && q.setName === "Ôn lại: Bộ A" && !set.some((s) => s.id === q.id))).toBe(true);
   });
 });

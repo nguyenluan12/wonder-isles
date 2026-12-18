@@ -531,7 +531,10 @@
     "qHard": "Câu nhiều bạn sai",
     "qMissed": "{{missed}}/{{tried}} bạn sai lần đầu",
     "qNone": "Chưa bạn nào làm bộ đề này.",
-    "qTip": "Câu nhiều bạn sai: ôn lại trên lớp, hoặc sửa câu cho rõ hơn trong mục Soạn bài."
+    "qTip": "Câu nhiều bạn sai: ôn lại trên lớp, hoặc sửa câu cho rõ hơn trong mục Soạn bài.",
+    "qReview": "Tạo bộ ôn từ các câu sai",
+    "qReviewName": "Ôn lại: {{name}}",
+    "qReviewDone": "Đã tạo bộ “{{name}}” ({{count}} câu). Chọn bộ này ở “Giao cho cả lớp” để các bạn ôn."
   },
   "homeTips": {
     "add_forgot-carry": "Dùng hạt đậu hoặc que tính: cứ đủ 10 thì buộc thành một bó bằng dây chun. Cùng con làm 18 + 7 — gom 2 hạt lẻ với 8 thành bó mới, thấy ngay vì sao phải \"nhớ 1\".",

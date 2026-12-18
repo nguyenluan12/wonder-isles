@@ -1067,6 +1067,13 @@ describe("question results for a home-made set", () => {
     expect(items[0]).toHaveTextContent("2/2 bạn sai lần đầu: An, Bình");
     expect(items[1]).toHaveTextContent("Con vật nào biết bay?");
     expect(items[1]).toHaveTextContent("0/1 bạn sai lần đầu");
+
+    fireEvent.click(screen.getByRole("button", { name: "Tạo bộ ôn từ các câu sai" }));
+    expect(await screen.findByRole("status")).toHaveTextContent("Đã tạo bộ “Ôn lại: Thế giới quanh em” (6 câu)");
+    const review = store.getState().customQuestions.filter((q) => q.setName === "Ôn lại: Thế giới quanh em");
+    expect(review).toHaveLength(6);
+    expect(review[0]!.prompt).toBe("Một tuần có mấy ngày?");
+    expect(screen.getByRole("option", { name: "Ôn lại: Thế giới quanh em" })).toBeInTheDocument();
   });
 });
 

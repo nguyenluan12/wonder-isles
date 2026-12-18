@@ -2,7 +2,7 @@
  * Báo cáo cả lớp (giáo viên / gia đình nhiều con): mỗi hồ sơ một dòng, xuất CSV cho Excel.
  * Thuần — test ở classReport.test.ts.
  */
-import type { CustomQuestion } from "../../content/custom";
+import { CUSTOM_MIN, type CustomQuestion } from "../../content/custom";
 import type { SubjectModule } from "../../content/types";
 import { isRegionConquered, totalStars } from "../../core/progression";
 import type { ProfileReport } from "../../state/gameStore";
@@ -133,4 +133,19 @@ export function questionResults(reports: readonly ProfileReport[], questions: re
   });
   const rate = (r: QuestionResult) => (r.tried ? r.missed / r.tried : -1);
   return rows.sort((a, b) => rate(b) - rate(a) || b.missed - a.missed);
+}
+
+/**
+ * Bộ ôn từ câu nhiều bạn sai: chép các câu từng bị sai (khó nhất trước) sang bộ mới; thiếu thì thêm câu khác của bộ
+ * cho đủ CUSTOM_MIN để bộ hiện trên Đảo Của Em. Câu chép có id mới — sửa bộ ôn không ảnh hưởng bộ gốc.
+ */
+export function reviewQuestions(questions: readonly CustomQuestion[], results: readonly QuestionResult[], setId: string, setName: string): CustomQuestion[] {
+  const byId = new Map(questions.map((q) => [q.id, q]));
+  const missed = results.filter((r) => r.missed > 0).map((r) => r.id);
+  const rest = results.filter((r) => r.missed === 0).map((r) => r.id);
+  const picked = [...missed, ...rest.slice(0, Math.max(0, CUSTOM_MIN - missed.length))];
+  return picked
+    .map((id) => byId.get(id))
+    .filter((q): q is CustomQuestion => q !== undefined)
+    .map((q, i) => ({ ...q, id: `${setId}-${i + 1}`, setId, setName }));
 }
