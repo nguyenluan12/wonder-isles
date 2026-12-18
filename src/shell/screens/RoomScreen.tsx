@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Navigate, useNavigate, useParams } from "react-router";
+import { Navigate, useLocation, useNavigate, useParams } from "react-router";
 import {
   fits,
   HOME_ITEMS,
@@ -21,6 +21,7 @@ import {
   themeProgress,
   isOutdoor,
   roomOpen,
+  unlockedRooms,
   THEME_SIZE,
 } from "../../core/home";
 import { checkoutQuestion, type CheckoutQuestion } from "../../core/checkout";
@@ -30,9 +31,10 @@ import { isHomeResting, isSleeping } from "../../state/gameStore";
 import { HomeRest } from "./HomeScreen";
 import { SleepScreen } from "./SleepScreen";
 import { Asset } from "../components/Asset";
-import { accessoryOf } from "../components/Companion";
+import { accessoryOf, SPECIES_NAMES } from "../components/Companion";
 import { CompanionArt, type Mood } from "../components/CompanionArt";
 import { RoomScene } from "../components/home/RoomScene";
+import { doorsFor, floorBounds, logicalY, standAt, viewY, walkMs, walkTarget, type Point } from "../components/home/walk";
 import { Stargaze } from "../components/home/Stargaze";
 import { Counter, TopBar } from "../components/TopBar";
 import { companionOf, useActive, useAutoSpeak } from "../hooks";
@@ -43,7 +45,13 @@ type Pet = {
   y: number;
   mood: Mood;
   say: string | null;
+  /** Quay mặt sang trái. */
   flip: boolean;
+  /** Đang bước đi; `ms` = thời gian đi quãng hiện tại. */
+  walking: boolean;
+  ms: number;
+  /** Đang ngồi/nằm trên một món (vẽ trước món đó). */
+  on: boolean;
 };
 
 const ACTION_MOOD: Record<CompanionAction, Mood> = {
@@ -68,10 +76,11 @@ export function RoomScreen() {
   if (blocked === "sleep") return <SleepScreen />;
   if (blocked === "rest") return <HomeRest />;
   if (!room || !roomOpen(room, houseLevel(profile.ledger), Object.keys(progress.regions))) return <Navigate to="/home" replace />;
-  return <Room room={room} />;
+  return <Room key={room.id} room={room} />;
 }
 
-const DRESS_MS = 900;
+/** Tới tủ quần áo rồi chờ thêm chút trước khi sang tiệm phụ kiện. */
+const DRESS_PAUSE_MS = 600;
 
 function Room({ room }: { room: RoomDef }) {
   const { t } = useTranslation();
@@ -112,7 +121,18 @@ function Room({ room }: { room: RoomDef }) {
   const layout = visibleLayout(profile.home, profile.ledger, room.id);
   const stock = inventory(profile.ledger, profile.home).filter((i) => i.item.rooms.includes(room.id));
   const shop = HOME_ITEMS.filter((i) => isForSale(i) && i.rooms.includes(room.id)).sort((a, b) => a.price - b.price);
-  const { pet, goTo, celebrate } = usePet(room, layout, !editing);
+  const location = useLocation();
+  const enter = (location.state as { enter?: "left" | "right" } | null)?.enter ?? null;
+  const { pet, goTo, celebrate, walkOn, leave, poke } = usePet(room, layout, !editing, enter);
+  const doors = doorsFor(room.id, unlockedRooms(houseLevel(profile.ledger), Object.keys(progress.regions)));
+  const [mark, setMark] = useState<(Point & { k: number }) | null>(null);
+  const tall = useTallRoom() && !isOutdoor(room.id);
+  const onWalk = (e: React.PointerEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.parentElement?.getBoundingClientRect();
+    if (!rect || !rect.width || !rect.height) return;
+    const to = walkOn(((e.clientX - rect.left) / rect.width) * 100, logicalY(((e.clientY - rect.top) / rect.height) * 100, tall));
+    setMark({ ...to, k: Date.now() });
+  };
   // Vừa hoàn thành một bộ sưu tập: phòng bừng sáng, thú nhảy múa.
   const themeId = roomTheme(layout)?.id ?? null;
   const prevTheme = useRef(themeId);
@@ -222,18 +242,19 @@ function Room({ room }: { room: RoomDef }) {
         <RoomScene
           room={room}
           layout={layout}
+          tall={tall}
           wall={paintTrial && paintDef(paintTrial)?.kind === "wall" ? paintTrial : roomLayout?.wall}
           floor={paintTrial && paintDef(paintTrial)?.kind === "floor" ? paintTrial : roomLayout?.floor}
           onItem={
             editing
               ? undefined
               : (spot, id) => {
-                  goTo(spot, id);
+                  const ms = goTo(spot, id);
                   if (id === "kinh-thien-van") setStargaze(true);
                   // Tủ quần áo: thú đi tới tủ rồi sang tiệm phụ kiện; nút quay lại đưa về đúng phòng này.
                   if (homeItem(id)?.action === "dress") {
                     clearTimeout(dressTimer.current);
-                    dressTimer.current = setTimeout(() => navigate("/shop", { state: { back: `/home/${room.id}` } }), DRESS_MS);
+                    dressTimer.current = setTimeout(() => navigate("/shop", { state: { back: `/home/${room.id}` } }), ms + DRESS_PAUSE_MS);
                   }
                 }
           }
@@ -264,7 +285,35 @@ function Room({ room }: { room: RoomDef }) {
             </>
           )}
         >
-          <div className="room-pet" style={{ left: `${pet.x}%`, top: `${pet.y}%` }} data-flip={pet.flip || undefined}>
+          {!editing && <div className="room-walk" style={{ top: `${viewY(floorBounds(isOutdoor(room.id)).minY - 8, tall)}%` }} onPointerDown={onWalk} aria-hidden />}
+          {!editing && mark && <span key={mark.k} className="walk-mark" style={{ left: `${mark.x}%`, top: `${viewY(mark.y, tall)}%` }} aria-hidden />}
+          {!editing &&
+            (["left", "right"] as const).map((side) => {
+              const to = doors[side];
+              if (!to) return null;
+              return (
+                <button
+                  key={side}
+                  type="button"
+                  className={`room-door door-${side}`}
+                  aria-label={t("home.goTo", { room: to.name })}
+                  onClick={() => {
+                    playSfx("tap");
+                    leave(side, () => navigate(`/home/${to.id}`, { replace: true, state: { enter: side === "left" ? "right" : "left" } }));
+                  }}
+                >
+                  <span className="door-arrow" aria-hidden>{side === "left" ? "◀" : "▶"}</span>
+                  <Asset k={to.asset} size="md" decorative />
+                  <span className="door-name">{to.name}</span>
+                </button>
+              );
+            })}
+          <div
+            className="room-pet"
+            style={{ left: `${pet.x}%`, top: `${viewY(pet.y, tall)}%`, zIndex: Math.round(pet.y) + (pet.on ? 6 : 1), ["--walk-ms" as string]: `${pet.ms}ms` }}
+            data-flip={pet.flip || undefined}
+            data-walking={pet.walking || undefined}
+          >
             <AnimatePresence>
               {pet.say && (
                 <motion.span
@@ -278,12 +327,23 @@ function Room({ room }: { room: RoomDef }) {
                 </motion.span>
               )}
             </AnimatePresence>
-            <CompanionArt
-              species={companion.species}
-              stage={companion.stage}
-              mood={pet.mood}
-              accessory={accessoryOf(companion.accessoryAsset)}
-            />
+            <button type="button" className="pet-tap" aria-label={t("home.pokePet", { name: SPECIES_NAMES[companion.species] })} disabled={editing} onClick={poke}>
+              {pet.mood === "sleep" && (
+                <span className="pet-zzz" aria-hidden>
+                  <span>Z</span>
+                  <span>z</span>
+                  <span>z</span>
+                </span>
+              )}
+              <span className="pet-bob">
+                <CompanionArt
+                  species={companion.species}
+                  stage={companion.stage}
+                  mood={pet.mood}
+                  accessory={accessoryOf(companion.accessoryAsset)}
+                />
+              </span>
+            </button>
           </div>
         </RoomScene>
         <button
@@ -483,17 +543,17 @@ function TrayItem(props: {
   );
 }
 
-/** Thú đi lại trong phòng: thỉnh thoảng tự tới dùng một món; chạm món thì tới ngay. */
-function usePet(room: RoomDef, layout: Record<string, string>, wander: boolean) {
+/**
+ * Thú trong phòng, kiểu game Avatar: chạm sàn để dắt thú đi, chạm đồ để thú tới dùng (ngồi/nằm lên ghế,
+ * giường), đi qua cửa sang phòng bên. Rảnh thì tự đi dạo; vừa được bé ra lệnh thì không tự đi trong 12 giây.
+ */
+function usePet(room: RoomDef, layout: Record<string, string>, wander: boolean, enter: "left" | "right" | null) {
   const { t } = useTranslation();
   const floorY = isOutdoor(room.id) ? 74 : 86;
-  const [pet, setPet] = useState<Pet>({
-    x: 50,
-    y: floorY,
-    mood: "wave",
-    say: null,
-    flip: false,
-  });
+  const start: Point = { x: enter === "left" ? 4 : enter === "right" ? 96 : 50, y: floorY };
+  const [pet, setPet] = useState<Pet>({ ...start, mood: "wave", say: null, flip: enter === "right", walking: false, ms: 0, on: false });
+  const pos = useRef<Point>(start);
+  const busyUntil = useRef(0);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   const layoutRef = useRef(layout);
   layoutRef.current = layout;
@@ -502,43 +562,89 @@ function usePet(room: RoomDef, layout: Record<string, string>, wander: boolean) 
     timers.current.forEach(clearTimeout);
     timers.current = [];
   };
+  const later = (ms: number, fn: () => void) => {
+    timers.current.push(setTimeout(fn, ms));
+  };
 
+  /** Đi tới một điểm; tới nơi thì gọi `then`. Trả về số ms đi đường. */
+  const walkTo = (to: Point, opts: { on?: boolean; then?: () => void } = {}) => {
+    clear();
+    const from = pos.current;
+    const ms = walkMs(from, to);
+    pos.current = to;
+    setPet((p) => ({ ...p, x: to.x, y: to.y, ms, walking: true, on: opts.on ?? false, mood: "idle", say: null, flip: to.x === from.x ? p.flip : to.x < from.x }));
+    later(ms, () => {
+      setPet((p) => ({ ...p, walking: false }));
+      opts.then?.();
+    });
+    return ms;
+  };
+
+  /** Tới dùng một món. `arrive`: tâm trạng khi vừa tới (vd. "wow" với món mới đặt). */
   const goTo = (spot: Spot, itemId: string, arrive?: Mood) => {
     const it = homeItem(itemId);
-    clear();
-    const side = spot.x < 50 ? 1 : -1;
-    const x = spot.kind === "wall" ? spot.x : spot.x + side * (it?.big ? 16 : 11);
-    const y = spot.kind === "wall" ? floorY : Math.min(96, spot.y + 2);
-    setPet((p) => ({ x, y, mood: "idle", say: null, flip: x < p.x }));
-    const mood: Mood = arrive ?? (it?.action ? ACTION_MOOD[it.action] : "wave");
-    const say = it?.action ? t(`home.act.${it.action}`) : null;
-    timers.current.push(
-      setTimeout(() => setPet((p) => ({ ...p, mood, say, flip: side < 0 })), 900),
-      setTimeout(() => setPet((p) => ({ ...p, say: null })), 3600),
-    );
-    // Món mới: ngạc nhiên trước ("wow") rồi dùng thử luôn (spec 3.8).
-    const action = it?.action;
-    if (arrive && action) timers.current.push(setTimeout(() => setPet((p) => ({ ...p, mood: ACTION_MOOD[action] })), 2000));
+    if (!it) return 0;
+    busyUntil.current = Date.now() + 12000;
+    const at = standAt(spot, it, floorY);
+    const mood: Mood = arrive ?? (it.action ? ACTION_MOOD[it.action] : "wave");
+    const say = it.action ? t(`home.act.${it.action}`) : null;
+    const action = it.action;
+    return walkTo(at, {
+      on: at.on,
+      then: () => {
+        setPet((p) => ({ ...p, mood, say, flip: at.on ? false : spot.x < at.x }));
+        later(2700, () => setPet((p) => ({ ...p, say: null })));
+        // Món mới: ngạc nhiên trước rồi dùng thử luôn (spec 3.8).
+        if (arrive && action) later(1100, () => setPet((p) => ({ ...p, mood: ACTION_MOOD[action] })));
+      },
+    });
   };
+
+  /** Bé chạm sàn: thú đi tới đó. Trả về điểm đến (để vẽ dấu chạm). */
+  const walkOn = (px: number, py: number) => {
+    busyUntil.current = Date.now() + 12000;
+    const to = walkTarget(px, py, isOutdoor(room.id));
+    walkTo(to);
+    return to;
+  };
+
+  /** Đi ra cửa bên trái/phải rồi gọi `then` (chuyển phòng). */
+  const leave = (side: "left" | "right", then: () => void) => {
+    busyUntil.current = Date.now() + 12000;
+    walkTo({ x: side === "left" ? 2 : 98, y: floorY }, { then });
+  };
+
+  /** Chạm vào thú: vẫy tay, nói một câu. */
+  const poke = () => {
+    busyUntil.current = Date.now() + 12000;
+    clear();
+    playSfx("giggle");
+    const say = t(`home.petSay${Math.floor(Math.random() * 4)}`);
+    setPet((p) => ({ ...p, walking: false, mood: "cheer", say }));
+    later(2200, () => setPet((p) => ({ ...p, mood: "wave", say: null })));
+  };
+
+  // Vào từ cửa: bước vào giữa phòng.
+  useEffect(() => {
+    if (!enter) return;
+    later(80, () => walkTo({ x: enter === "left" ? 24 : 76, y: floorY }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     if (!wander) return;
     const tick = () => {
+      if (Date.now() < busyUntil.current) return;
       const entries = Object.entries(layoutRef.current).filter(([, id]) => homeItem(id)?.action);
-      if (entries.length && Math.random() < 0.75) {
+      if (entries.length && Math.random() < 0.6) {
         const [spotId, id] = entries[Math.floor(Math.random() * entries.length)];
         const spot = room.spots.find((s) => s.id === spotId);
-        if (spot) goTo(spot, id);
+        if (spot) {
+          goTo(spot, id);
+          busyUntil.current = 0;
+        }
       } else {
-        clear();
-        const x = 15 + Math.random() * 70;
-        setPet((p) => ({
-          x,
-          y: floorY,
-          mood: Math.random() < 0.5 ? "idle" : "wave",
-          say: null,
-          flip: x < p.x,
-        }));
+        walkTo({ x: Math.round(15 + Math.random() * 70), y: floorY }, { then: () => setPet((p) => ({ ...p, mood: Math.random() < 0.5 ? "idle" : "wave" })) });
       }
     };
     const id = setInterval(tick, 7000);
@@ -551,11 +657,11 @@ function usePet(room: RoomDef, layout: Record<string, string>, wander: boolean) 
 
   const celebrate = (say: string) => {
     clear();
-    setPet((p) => ({ ...p, mood: "dance", say }));
-    timers.current.push(setTimeout(() => setPet((p) => ({ ...p, mood: "cheer", say: null })), 3000));
+    setPet((p) => ({ ...p, walking: false, mood: "dance", say }));
+    later(3000, () => setPet((p) => ({ ...p, mood: "cheer", say: null })));
   };
 
-  return { pet, goTo, celebrate };
+  return { pet, goTo, celebrate, walkOn, leave, poke };
 }
 
 function CheckoutQuiz({ quiz, name, onAnswer }: { quiz: CheckoutQuestion; name: string; onAnswer: (n: number | null) => void }) {
@@ -631,4 +737,20 @@ function CollectionCard({ roomId, layout }: { roomId: RoomDef["id"]; layout: Rec
       <p className="col-note">{t("home.collectionNote", { count: THEME_SIZE })}</p>
     </section>
   );
+}
+
+const TALL_QUERY = "(max-width: 600px) and (orientation: portrait)";
+
+/** Điện thoại dọc: khung phòng cao 4:5 (khớp CSS `.room-frame > .room-scene`). */
+function useTallRoom(): boolean {
+  const mq = typeof window !== "undefined" && typeof window.matchMedia === "function" ? window.matchMedia(TALL_QUERY) : null;
+  const [tall, setTall] = useState(() => mq?.matches ?? false);
+  useEffect(() => {
+    if (!mq) return;
+    const on = () => setTall(mq.matches);
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  return tall;
 }

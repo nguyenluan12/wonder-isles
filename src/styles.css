@@ -585,17 +585,17 @@ button.dh-room:hover, .dh-garden:hover { transform: translateY(-3px); box-shadow
 .build-card h2 { margin: 0; }
 
 /* Khung cảnh phòng: % vị trí + đơn vị theo bề rộng khung (container query) */
-.room-scene { isolation: isolate; position: relative; container-type: inline-size; aspect-ratio: 16 / 10; width: 100%; overflow: hidden; border-radius: inherit; --wallc: #fed7aa; --walld: #fdba74; --floor: #d6a16a; --floord: #b7834f; }
+.room-scene { --wh: 59%; --fh: 41%; isolation: isolate; position: relative; container-type: inline-size; aspect-ratio: 16 / 10; width: 100%; overflow: hidden; border-radius: inherit; --wallc: #fed7aa; --walld: #fdba74; --floor: #d6a16a; --floord: #b7834f; }
 .room-scene .scene-back { position: absolute; inset: 0; background:
-    linear-gradient(transparent 58%, #00000014 58% 60%, transparent 60%),
-    linear-gradient(var(--floor) 0 0) bottom / 100% 41% no-repeat,
-    repeating-linear-gradient(90deg, transparent 0 15%, #0000000f 15% 15.4%) bottom / 100% 41% no-repeat,
+    linear-gradient(transparent calc(var(--wh) - 1%), #00000014 calc(var(--wh) - 1%) calc(var(--wh) + 1%), transparent calc(var(--wh) + 1%)),
+    linear-gradient(var(--floor) 0 0) bottom / 100% var(--fh) no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 15%, #0000000f 15% 15.4%) bottom / 100% var(--fh) no-repeat,
     radial-gradient(circle at 20% 30%, #ffffff40 0 4%, transparent 4.5%) 0 0 / 14% 22%,
-    linear-gradient(var(--wallc), var(--walld) 58%); }
+    linear-gradient(var(--wallc), var(--walld) calc(var(--wh) - 1%)); }
 .scene-living { --wallc: #fde2c4; --walld: #fbc99a; --floor: #c98d57; }
 .scene-bedroom { --wallc: #dbeafe; --walld: #bfdbfe; --floor: #e5c3a0; }
 .scene-kitchen { --wallc: #d1fae5; --walld: #a7f3d0; --floor: #e2e8f0; }
-.scene-back::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 41%; }
+.scene-back::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: var(--fh); }
 .scene-living .scene-back::after { background: radial-gradient(ellipse 34% 30% at 50% 62%, #f87171 0 92%, #fca5a5 93% 97%, transparent 98%); }
 .scene-bedroom .scene-back::after { background: radial-gradient(ellipse 30% 26% at 50% 64%, #a78bfa 0 90%, #c4b5fd 91% 97%, transparent 98%); }
 .scene-study .scene-back::after { background: linear-gradient(90deg, transparent 30%, #16a34a 30% 70%, transparent 70%) 0 60% / 100% 40% no-repeat; opacity: 0.55; border-radius: 8px; }
@@ -613,10 +613,10 @@ button.dh-room:hover, .dh-garden:hover { transform: translateY(-3px); box-shadow
     radial-gradient(circle at 12% 18%, #fff 0 0.4%, transparent 0.6%), radial-gradient(circle at 34% 10%, #fde68a 0 0.5%, transparent 0.7%),
     radial-gradient(circle at 58% 24%, #fff 0 0.4%, transparent 0.6%), radial-gradient(circle at 80% 14%, #fff 0 0.5%, transparent 0.7%),
     radial-gradient(circle at 90% 34%, #fde68a 0 0.4%, transparent 0.6%), radial-gradient(circle at 22% 40%, #fff 0 0.3%, transparent 0.5%),
-    linear-gradient(transparent 58%, #00000022 58% 60%, transparent 60%),
-    linear-gradient(var(--floor) 0 0) bottom / 100% 41% no-repeat,
-    repeating-linear-gradient(90deg, transparent 0 15%, #0000001a 15% 15.4%) bottom / 100% 41% no-repeat,
-    linear-gradient(var(--wallc), var(--walld) 58%); }
+    linear-gradient(transparent calc(var(--wh) - 1%), #00000022 calc(var(--wh) - 1%) calc(var(--wh) + 1%), transparent calc(var(--wh) + 1%)),
+    linear-gradient(var(--floor) 0 0) bottom / 100% var(--fh) no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 15%, #0000001a 15% 15.4%) bottom / 100% var(--fh) no-repeat,
+    linear-gradient(var(--wallc), var(--walld) calc(var(--wh) - 1%)); }
 .scene-garden .scene-back { background:
     radial-gradient(ellipse at 50% 120%, #e7c9a1 0 22%, transparent 22.5%),
     radial-gradient(circle at 72% 14%, #fde047 0 5%, #fde04755 5.5% 8%, transparent 8.5%),
@@ -643,7 +643,7 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .room-screen.room-garden { background: linear-gradient(#bae6fd, #bbf7d0); }
 .room-frame { position: relative; width: 100%; max-width: 900px; margin: 0 auto; border-radius: 26px; border: 6px solid #fff; box-shadow: 0 10px 0 #0002; overflow: hidden; }
 .room-edit { position: absolute; right: 12px; top: 12px; z-index: 500; display: inline-flex; align-items: center; gap: 6px; font-size: 1.1rem; padding: 6px 16px; min-height: 48px; }
-.room-pet { position: absolute; z-index: 150; width: 20cqw; transform: translate(-50%, -94%); transition: left 0.9s ease-in-out, top 0.9s ease-in-out; pointer-events: none; }
+.room-pet { position: absolute; z-index: 150; width: 20cqw; transform: translate(-50%, -94%); transition: left var(--walk-ms, 0.9s) linear, top var(--walk-ms, 0.9s) linear; pointer-events: none; }
 .room-pet svg { width: 100%; height: auto; display: block; }
 .room-pet[data-flip] svg { transform: scaleX(-1); }
 .pet-say { position: absolute; left: 50%; bottom: 96%; transform: translateX(-50%); white-space: nowrap; background: white; border-radius: 999px; padding: 0.4cqw 1.8cqw; font-weight: 800; font-size: clamp(0.8rem, 2.4cqw, 1.2rem); box-shadow: 0 0.5cqw 0 #0002; }
@@ -826,3 +826,33 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
   -webkit-mask: radial-gradient(circle, #000 55%, transparent 70%); mask: radial-gradient(circle, #000 55%, transparent 70%); }
 .attack-shout { position: fixed; width: 0; height: 0; }
 .attack-shout-text { position: absolute; left: 0; bottom: 30px; transform: translateX(-50%); white-space: nowrap; font-weight: 900; font-size: 1.15rem; color: #fff; background: #f97316; border: 3px solid #fff; border-radius: 999px; padding: 2px 12px; box-shadow: 0 3px 0 #c2410c; }
+/* Nhà kiểu Avatar: chạm sàn để đi, cửa sang phòng bên, chạm thú để chơi */
+.room-walk { position: absolute; left: 0; right: 0; bottom: 0; z-index: 0; cursor: pointer; touch-action: manipulation; }
+.walk-mark { position: absolute; z-index: 1; width: 7cqw; height: 2.6cqw; margin: -1.3cqw 0 0 -3.5cqw; border: 0.6cqw solid #ffffffd0; border-radius: 50%; pointer-events: none; animation: walk-mark 0.7s ease-out forwards; }
+@keyframes walk-mark { from { transform: scale(0.3); opacity: 1; } to { transform: scale(1.4); opacity: 0; } }
+.pet-tap { display: block; width: 100%; padding: 0; border: none; background: none; pointer-events: auto; cursor: pointer; }
+.pet-tap:disabled { pointer-events: none; cursor: default; }
+.pet-bob { display: block; transform-origin: 50% 100%; }
+.room-pet[data-walking] .pet-bob { animation: pet-step 0.34s ease-in-out infinite alternate; }
+@keyframes pet-step { from { transform: translateY(0) rotate(-4deg); } to { transform: translateY(-6%) rotate(4deg); } }
+.room-door { position: absolute; bottom: 3%; z-index: 120; display: flex; align-items: center; gap: 0.6cqw; max-width: 30cqw; padding: 0.8cqw 1.4cqw; border: 0.5cqw solid #fff; border-radius: 3cqw; background: #ffffffcc; box-shadow: 0 0.6cqw 0 #0002; font-weight: 800; font-size: clamp(0.62rem, 2.2cqw, 0.95rem); color: #1e293b; cursor: pointer; }
+.room-door .asset { font-size: 5.5cqw; }
+.door-left { left: 1.5%; }
+.door-right { right: 1.5%; flex-direction: row-reverse; }
+.door-arrow { color: #f97316; font-size: 1.1em; }
+.door-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (prefers-reduced-motion: reduce) { .room-pet[data-walking] .pet-bob, .walk-mark { animation: none; } }
+.pet-zzz { position: absolute; right: 8%; top: 4%; font-weight: 900; color: #6366f1; font-size: 3.4cqw; pointer-events: none; }
+.pet-zzz span { position: absolute; animation: pet-zzz 2.4s ease-out infinite; opacity: 0; }
+.pet-zzz span:nth-child(2) { animation-delay: 0.8s; font-size: 0.8em; }
+.pet-zzz span:nth-child(3) { animation-delay: 1.6s; font-size: 0.65em; }
+@keyframes pet-zzz { 0% { transform: translate(0, 0); opacity: 0; } 30% { opacity: 1; } 100% { transform: translate(3cqw, -7cqw); opacity: 0; } }
+/* Điện thoại dọc: phòng cao hơn để có nhiều sàn đi lại như trong game */
+@media (max-width: 600px) and (orientation: portrait) {
+  .room-frame > .room-scene { aspect-ratio: 4 / 5; }
+  .room-frame > .room-scene.room-tall { --wh: 40%; --fh: 60%; }
+}
+.room-tall .room-item .asset { font-size: 15cqw; }
+.room-tall .room-item.item-big .asset { font-size: 23cqw; }
+.room-tall .spot-wall .room-item .asset { font-size: 12cqw; }
+.room-tall .room-pet { width: 23cqw; }

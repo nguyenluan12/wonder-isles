@@ -80,6 +80,8 @@ export function Eye({ id, p, cx, cy, r, mood }: { id: string; p: Palette; cx: nu
   if (mood === "sleep") {
     return (
       <g stroke={p.line} strokeWidth={2.6} strokeLinecap="round" fill="none">
+        {/* viền sáng để mắt nhắm vẫn rõ trên mảng lông tối (gấu trúc) */}
+        <path d={`M${cx - r} ${cy} Q${cx} ${cy + r * 0.8} ${cx + r} ${cy}`} stroke="#ffffff" strokeWidth={4.4} opacity={0.75} />
         <path d={`M${cx - r} ${cy} Q${cx} ${cy + r * 0.8} ${cx + r} ${cy}`} />
         <path d={`M${cx - r * 0.6} ${cy + r * 0.45} L${cx - r * 0.85} ${cy + r * 0.85} M${cx + r * 0.6} ${cy + r * 0.45} L${cx + r * 0.85} ${cy + r * 0.85}`} strokeWidth={1.6} />
       </g>

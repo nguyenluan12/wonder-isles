@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { App } from "../../App";
 import { MemoryRepo } from "../../platform/storage/memoryRepo";
 import { GameProvider } from "../../state/GameProvider";
@@ -359,6 +359,38 @@ describe("home", () => {
       });
     });
     expect(await screen.findByText("✨ Phòng Âm Nhạc ✨")).toBeInTheDocument();
+  });
+
+  it("walks the companion where the child taps the floor, and plays when the companion is tapped", async () => {
+    await renderApp("#/home/living", async (s) => {
+      await withChild()(s);
+      await s.getState().finishHomeIntro();
+    });
+    const walk = await waitFor(() => {
+      const el = document.querySelector<HTMLElement>(".room-walk");
+      if (!el) throw new Error("no walk layer");
+      return el;
+    });
+    const rect = { left: 0, top: 0, width: 200, height: 125, right: 200, bottom: 125, x: 0, y: 0, toJSON: () => ({}) };
+    const spy = vi.spyOn(walk.parentElement!, "getBoundingClientRect").mockReturnValue(rect as DOMRect);
+    fireEvent.pointerDown(walk, { clientX: 150, clientY: 110 });
+    const pet = document.querySelector<HTMLElement>(".room-pet")!;
+    expect(pet.style.left).toBe("75%");
+    expect(pet.style.top).toBe("88%");
+    expect(pet).toHaveAttribute("data-walking");
+    spy.mockRestore();
+    fireEvent.click(screen.getByRole("button", { name: "Chơi với Rồng Lửa" }));
+    expect(await screen.findByText(/Nhà mình đẹp quá!|Chạm sàn để dắt mình đi nhé!|Hì hì, nhột quá!|Mình thích ở đây lắm!/)).toBeInTheDocument();
+  });
+
+  it("walks through the door to the next room", async () => {
+    await renderApp("#/home/living", async (s) => {
+      await withChild()(s);
+      await s.getState().finishHomeIntro();
+    });
+    fireEvent.click(await screen.findByRole("button", { name: "Sang Vườn" }));
+    await waitFor(() => expect(window.location.hash).toBe("#/home/garden"), { timeout: 3000 });
+    expect(await screen.findByRole("button", { name: "Sang Phòng khách" }, { timeout: 3000 })).toBeInTheDocument();
   });
 
   it("opens the accessory shop from the bedroom wardrobe, and comes back to the bedroom", async () => {

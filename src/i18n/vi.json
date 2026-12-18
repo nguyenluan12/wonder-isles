@@ -307,7 +307,13 @@
     "stargazeLit": "Bạn đã thắp sáng {{count}} ngọn hải đăng! Nhìn kìa, chúng sáng lấp lánh!",
     "stargazeNone": "Chưa có hải đăng nào sáng. Vượt qua Hộ Vệ đầu tiên để thắp ngọn đầu tiên nhé!",
     "stargazeOn": "đã sáng",
-    "stargazeOff": "còn sương mù"
+    "stargazeOff": "còn sương mù",
+    "goTo": "Sang {{room}}",
+    "pokePet": "Chơi với {{name}}",
+    "petSay0": "Nhà mình đẹp quá!",
+    "petSay1": "Chạm sàn để dắt mình đi nhé!",
+    "petSay2": "Hì hì, nhột quá!",
+    "petSay3": "Mình thích ở đây lắm!"
   },
   "island": {
     "unlockHint": "Hạ Hộ Vệ của vùng trước để mở vùng tiếp theo nhé!",

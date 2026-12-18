@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { CSSProperties } from "react";
-import { homeItem, paintDef, roomTheme, type RoomDef, type Spot } from "../../../core/home";
+import { homeItem, isOutdoor, paintDef, roomTheme, type RoomDef, type Spot } from "../../../core/home";
+import { viewY } from "./walk";
 import { Asset } from "../Asset";
 
 type Props = {
@@ -15,11 +16,14 @@ type Props = {
   renderSpot?: (spot: Spot, itemId: string | undefined) => ReactNode;
   /** Bấm vào món đã đặt (chế độ xem). */
   onItem?: (spot: Spot, itemId: string) => void;
+  /** Khung cao (điện thoại dọc): phòng trong nhà dời ranh giới tường/sàn lên để có nhiều sàn hơn. */
+  tall?: boolean;
   children?: ReactNode;
 };
 
 /** Một khung cảnh phòng/vườn; vị trí món theo % nên co giãn theo khung (container query). */
-export function RoomScene({ room, layout, wall, floor, mini = false, renderSpot, onItem, children }: Props) {
+export function RoomScene({ room, layout, wall, floor, mini = false, renderSpot, onItem, tall = false, children }: Props) {
+  const remap = tall && !isOutdoor(room.id);
   const theme = roomTheme(layout);
   const w = paintDef(wall);
   const f = paintDef(floor);
@@ -28,7 +32,7 @@ export function RoomScene({ room, layout, wall, floor, mini = false, renderSpot,
     ...(f ? { "--floor": f.colors[0], "--floord": f.colors[1] } : {}),
   } as CSSProperties;
   return (
-    <div className={`room-scene scene-${room.id} ${mini ? "room-mini" : ""}`} data-room={room.id} data-floor={f?.id} data-theme={theme?.id} style={style}>
+    <div className={`room-scene scene-${room.id} ${mini ? "room-mini" : ""} ${remap ? "room-tall" : ""}`} data-room={room.id} data-floor={f?.id} data-theme={theme?.id} style={style}>
       <div className="scene-back" aria-hidden />
       {room.spots.map((spot) => {
         const id = layout[spot.id];
@@ -37,7 +41,7 @@ export function RoomScene({ room, layout, wall, floor, mini = false, renderSpot,
           <div
             key={spot.id}
             className={`room-spot spot-${spot.kind}`}
-            style={{ left: `${spot.x}%`, top: `${spot.y}%`, zIndex: Math.round(spot.y) }}
+            style={{ left: `${spot.x}%`, top: `${viewY(spot.y, remap)}%`, zIndex: Math.round(spot.y) }}
           >
             {it &&
               (onItem && !mini ? (
