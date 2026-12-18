@@ -297,6 +297,7 @@ export function ParentScreen() {
         <ParentGate onPass={() => setUnlocked(true)} />
       ) : (
         <>
+          <ParentGuide />
           <div className="tabs" role="tablist">
             {profiles.map((p) => (
               <button
@@ -402,5 +403,45 @@ function FriendPreview({ profile, stage, conquered }: { profile: Profile; stage:
       </div>
       <p className="parent-note">{t("parent.friendsNote")}</p>
     </>
+  );
+}
+
+const GUIDE_KEY = "qdtt-parent-guide";
+const GUIDE_ITEMS = ["assign", "tips", "worksheet", "cert", "class", "limit"] as const;
+
+/** Thẻ "Góc phụ huynh có gì?" — tóm tắt tính năng, ẩn được (nhớ trong máy). */
+function ParentGuide() {
+  const { t } = useTranslation();
+  const [hidden, setHidden] = useState(() => {
+    try {
+      return localStorage.getItem(GUIDE_KEY) === "1";
+    } catch {
+      return false;
+    }
+  });
+  if (hidden) return null;
+  return (
+    <aside className="parent-guide" aria-label={t("guide.title")}>
+      <h2>{t("guide.title")}</h2>
+      <ul>
+        {GUIDE_ITEMS.map((k) => (
+          <li key={k}>{t(`guide.${k}`)}</li>
+        ))}
+      </ul>
+      <button
+        type="button"
+        className="btn"
+        onClick={() => {
+          try {
+            localStorage.setItem(GUIDE_KEY, "1");
+          } catch {
+            /* không lưu được thì chỉ ẩn trong lần này */
+          }
+          setHidden(true);
+        }}
+      >
+        {t("guide.hide")}
+      </button>
+    </aside>
   );
 }

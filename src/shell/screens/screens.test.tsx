@@ -656,6 +656,22 @@ describe("assigning work", () => {
   });
 });
 
+describe("parent guide", () => {
+  it("explains what the parent corner offers and can be hidden for good", async () => {
+    localStorage.removeItem("qdtt-parent-guide");
+    await renderApp("#/parent", withChild(6));
+    await screen.findByText(/Để vào, hãy tính/);
+    const label = screen.getByText(/Để vào, hãy tính/).textContent!.match(/(\d+) × (\d+)/)!;
+    fireEvent.change(screen.getByLabelText(/Để vào, hãy tính/), { target: { value: String(Number(label[1]) * Number(label[2])) } });
+    fireEvent.click(screen.getByRole("button", { name: "Vào" }));
+    const guide = await screen.findByRole("complementary", { name: "Góc phụ huynh có gì?" });
+    expect(within(guide).getByText(/Phiếu luyện tập/)).toBeInTheDocument();
+    fireEvent.click(within(guide).getByRole("button", { name: "Đã hiểu, ẩn đi" }));
+    expect(screen.queryByRole("complementary", { name: "Góc phụ huynh có gì?" })).toBeNull();
+    expect(localStorage.getItem("qdtt-parent-guide")).toBe("1");
+  });
+});
+
 describe("printable worksheet", () => {
   it("prints 12 written sums at the child's level with an answer key, and can make another one", async () => {
     await renderApp("#/parent", withChild(7));

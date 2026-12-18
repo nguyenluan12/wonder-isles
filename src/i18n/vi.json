@@ -466,5 +466,15 @@
     "print": "In phiếu",
     "answers": "Đáp án (để người lớn chấm)",
     "cheer": "Làm xong, nhờ bố mẹ hoặc thầy cô chấm, rồi kể cho thú đồng hành nghe nhé!"
+  },
+  "guide": {
+    "title": "Góc phụ huynh có gì?",
+    "assign": "📌 Giao bài: chọn một vùng kèm lời nhắn, thú đồng hành sẽ rủ bé học vùng đó trước.",
+    "tips": "🏠 Lỗi hay gặp: mỗi lỗi kèm một hoạt động 5 phút để cùng con làm ở nhà.",
+    "worksheet": "📝 Phiếu luyện tập: in 12 phép tính đúng trình độ của bé, có đáp án ở trang sau.",
+    "cert": "🏆 Giấy khen: in cho mỗi vùng bé đã chinh phục.",
+    "class": "👩‍🏫 Lớp học: xem mọi bé trên máy trong một bảng, tải về Excel, giao bài cho cả lớp.",
+    "limit": "⏰ Giới hạn giờ chơi và giờ ở khu nhà; bật/tắt “Tính giúp thú” khi mua đồ.",
+    "hide": "Đã hiểu, ẩn đi"
   }
 }
