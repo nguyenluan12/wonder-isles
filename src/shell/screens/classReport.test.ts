@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { SUBJECTS } from "../../content/registry";
 import { emptyProgress, type Profile } from "../../platform/storage/model";
 import type { ProfileReport } from "../../state/gameStore";
-import { classCsv, classInsights, classRow, regionResults, type ClassRow } from "./classReport";
+import { classCsv, classInsights, classRow, questionResults, regionResults, type ClassRow } from "./classReport";
 
 function report(name: string, patch: Partial<ProfileReport> = {}): ProfileReport {
   const profile = { id: name, name, age: 6, tier: "choi" } as Profile;
@@ -88,5 +88,25 @@ describe("classInsights", () => {
       weakSkills: [{ name: "Phép trừ", count: 2 }, { name: "Phép cộng", count: 1 }],
       errors: [{ tag: "sub.borrow", count: 2 }, { tag: "add.carry", count: 1 }],
     });
+  });
+});
+
+describe("questionResults", () => {
+  it("lists a set's questions by how many students missed them on the first try, hardest first", () => {
+    const an = report("An");
+    an.progress.questions = { q1: { right: 1, wrong: 1 }, q2: { right: 2, wrong: 0 } };
+    const binh = report("Bình");
+    binh.progress.questions = { q1: { right: 0, wrong: 2 }, q2: { right: 0, wrong: 1 } };
+    const chi = report("Chi");
+    const qs = [
+      { id: "q1", prompt: "Một", answers: ["a", "b"] },
+      { id: "q2", prompt: "Hai", answers: ["a", "b"] },
+      { id: "q3", prompt: "Ba", answers: ["a", "b"] },
+    ];
+    expect(questionResults([an, binh, chi], qs)).toEqual([
+      { id: "q1", prompt: "Một", tried: 2, missed: 2, missedBy: ["An", "Bình"] },
+      { id: "q2", prompt: "Hai", tried: 2, missed: 1, missedBy: ["Bình"] },
+      { id: "q3", prompt: "Ba", tried: 0, missed: 0, missedBy: [] },
+    ]);
   });
 });

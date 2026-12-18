@@ -249,7 +249,7 @@ Kịch bản và danh sách việc: `docs/superpowers/specs/2026-12-18-hoat-hinh
 - **Gợi ý tiếp theo:**
   - Lớp học trên mạng (Supabase, cần tài khoản thử).
   - Quà giữa đường cố định (không ngẫu nhiên).
-  - Kiểu chơi "nối số" cho Toán Mầm.
+  - ~~Kiểu chơi "nối số" cho Toán Mầm~~ ĐÃ làm (`connect-dots`).
   - Thí nghiệm âm thanh cho vùng mới.
 
 ## Khu người lớn: phụ huynh & giáo viên (2026-12-18) — spec `docs/superpowers/specs/2026-12-18-khu-nguoi-lon.md`
@@ -264,7 +264,7 @@ Phản hồi chủ dự án: vai trò chưa rõ, tạo tài khoản khó, soạn
   - Sau cổng phép nhân, `RolePicker` hỏi "Bạn là…". Phụ huynh thấy: Các con · Soạn bài · Tài khoản. Giáo viên thấy: Lớp học · Soạn bài · Tài khoản.
   - Hướng dẫn riêng theo vai trò (`qdtt-parent-guide` / `qdtt-teacher-guide`).
   - Báo cáo một bé chia 3 mục con: Tổng quan, Bài tập (giao bài, phiếu), Cài đặt (dải học, giới hạn giờ, xem trước bạn bè, xóa).
-- **Thêm hồ sơ không qua ấp trứng** (`adult/AddChildren.tsx`): phụ huynh nhập tên + tuổi; giáo viên dán danh sách tên (bỏ số thứ tự, bỏ trùng, bỏ tên đã có), chọn lớp → tuổi. `createProfile({ select: false })`, thú chọn ngẫu nhiên.
+- **Thêm hồ sơ không qua ấp trứng** (`adult/AddChildren.tsx`): phụ huynh nhập tên + tuổi; giáo viên dán danh sách tên (bỏ số thứ tự, bỏ trùng, bỏ tên đã có), chọn lớp → tuổi. `createProfile({ select: false })`, thú chọn loài ít dùng nhất (`leastUsedSpecies`).
 - **Tài khoản** (`adult/AccountPanel.tsx`, thay cho SyncPanel):
   - Nói rõ tài khoản để làm gì và rằng không bắt buộc.
   - Tab "Tạo tài khoản mới" / "Tôi đã có tài khoản"; nhập lại mật khẩu, hiện/ẩn mật khẩu; bước "Gần xong rồi!" chờ xác nhận email.
@@ -279,6 +279,7 @@ Phản hồi chủ dự án: vai trò chưa rõ, tạo tài khoản khó, soạn
 - **Tạo nhanh đề Toán** (`studio/MathPanel.tsx`, `studio/mathSet.ts`): trong Soạn bài chọn phép tính (cộng/trừ/nhân/chia), 5 mức (lớp 1 → lớp 4–5, ánh xạ dải + độ khó của bộ sinh), số câu, kiểu trả lời (tự gõ số / chọn đáp án với 3 phương án sai gần đúng) → xem trước, "Đổi câu khác", thêm vào bộ đề đang mở.
 - **Thẻ tên cả lớp** (`ClassCards.tsx`, nút "In thẻ tên"): mỗi bạn một thẻ có thú đồng hành + tên để bé chưa đọc thạo tìm hồ sơ. Thêm học sinh/thêm con giờ chọn loài ít dùng nhất (`leastUsedSpecies` trong `core/companion.ts`).
 - **"Cả lớp tuần này"** (`classInsights` trong `classReport.ts`, ô trên bảng lớp): số bạn đã học tuần này, kỹ năng yếu chung (<70%) và lỗi chung, kèm gợi ý dùng "Tạo nhanh đề Toán" rồi giao cả lớp.
+- **Câu nhiều bạn sai** (bộ đề tự soạn): `SessionState.firstTries` / `SessionSummary.firstTries` ghi kết quả lần thử đầu từng câu; `applySessionSummary` cộng vào `ProfileProgress.questions` (khóa = id câu tự soạn, qua `customQuestionId`; câu khác không lưu); `mergeProgress` lấy max từng số đếm. Trong "Kết quả theo vùng", chọn một bộ đề tự soạn → danh sách câu theo tỉ lệ sai lần đầu, kèm tên các bạn sai (`questionResults` trong `classReport.ts`). Trường mới tùy chọn nên không cần đổi Dexie/Supabase (progress là jsonb).
 - **Xếp tên kiểu lớp học Việt Nam** (`lib/names.ts`: theo chữ cuối rồi tới cả họ tên) cho bảng lớp, phiếu cả lớp, và màn chọn hồ sơ khi có hơn 6 hồ sơ (thẻ nhỏ hơn, `data-many`).
 
 ## Việc kế tiếp đề xuất (đo ngày 2026-12-18)

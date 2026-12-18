@@ -35,6 +35,12 @@ export const FALSE = "Sai";
 export const PROMPT_MAX = 160;
 export const ANSWER_MAX = 60;
 
+/** Id câu tự soạn từ id câu chơi (`custom:<dải>:<id>`); null nếu không phải câu tự soạn. */
+export function customQuestionId(itemId: string): string | null {
+  const m = /^custom:[a-z]+:(.+)$/.exec(itemId);
+  return m ? m[1]! : null;
+}
+
 export type CustomSet = { id: string; name: string; regionId: string; skillId: string; questions: CustomQuestion[] };
 
 export const setRegionId = (setId: string) => (setId ? `bo-de-${setId}` : CUSTOM_REGION_ID);

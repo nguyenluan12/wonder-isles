@@ -194,3 +194,14 @@ describe("skip", () => {
     expect(s.done).toBe(true);
   });
 });
+
+describe("first tries per question", () => {
+  it("remembers whether each question was right on the first try (retries do not change it)", () => {
+    const s0 = createSession({ kind: "practice", skillIds: ["math.add"], skills }, source);
+    const firstId = s0.current!.id;
+    const s1 = answer(answer(s0, no, source), ok, source);
+    const secondId = s1.current!.id;
+    const s2 = answer(s1, ok, source);
+    expect(summarize(s2).firstTries).toEqual({ [firstId]: false, [secondId]: true });
+  });
+});

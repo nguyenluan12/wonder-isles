@@ -118,3 +118,13 @@ describe("applySessionSummary", () => {
     expect(r.progress.nodes).toEqual({});
   });
 });
+
+describe("question results for home-made sets", () => {
+  it("adds first-try results of home-made questions by question id; other items are not stored", () => {
+    const firstTries = { "custom:choi:q1": false, "custom:mam:q2": true, "math.add-d1-n0": true };
+    const a = applySessionSummary(emptyProgress("p"), profile, region, "r.practice-1", summary({ firstTries }), NOW);
+    expect(a.progress.questions).toEqual({ q1: { right: 0, wrong: 1 }, q2: { right: 1, wrong: 0 } });
+    const b = applySessionSummary(a.progress, a.profile, region, "r.practice-1", summary({ firstTries: { "custom:tan:q1": true } }), NOW + 1);
+    expect(b.progress.questions).toEqual({ q1: { right: 1, wrong: 1 }, q2: { right: 1, wrong: 0 } });
+  });
+});

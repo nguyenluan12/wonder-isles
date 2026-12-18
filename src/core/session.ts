@@ -33,6 +33,8 @@ export type SessionState = {
   combo: number;
   /** Câu sai ở lần thử đầu (chỉ bài luyện tập, tối đa REVIEW_MAX) — ôn lại cuối bài, không tính điểm. */
   missed: Item[];
+  /** Kết quả lần thử đầu của từng câu (id câu → đúng?). */
+  firstTries: Record<string, boolean>;
 };
 
 export const REVIEW_MAX = 3;
@@ -47,6 +49,8 @@ export type SessionSummary = {
   shells: number;
   errorTags: string[];
   skills: Record<string, SkillProgress>;
+  /** Kết quả lần thử đầu của từng câu (id câu → đúng?). */
+  firstTries?: Record<string, boolean>;
 };
 
 function maxItems(kind: SessionKind): number {
@@ -106,6 +110,7 @@ export function createSession(
     lastEvent: null,
     combo: 0,
     missed: [],
+    firstTries: {},
   };
   return draw(initial, source);
 }
@@ -121,6 +126,7 @@ export function answer(state: SessionState, result: AnswerResult, source: ItemSo
   const errorTags = result.errorTag ? [...state.errorTags, result.errorTag] : state.errorTags;
   const firstTryTotal = state.firstTryTotal + (firstTry ? 1 : 0);
   const firstTryCorrect = state.firstTryCorrect + (firstTry && result.correct ? 1 : 0);
+  const firstTries = firstTry ? { ...state.firstTries, [state.current.id]: result.correct } : state.firstTries;
 
   if (!result.correct) {
     const remember = firstTry && state.kind === "practice" && state.missed.length < REVIEW_MAX;
@@ -131,6 +137,7 @@ export function answer(state: SessionState, result: AnswerResult, source: ItemSo
       errorTags,
       firstTryTotal,
       firstTryCorrect,
+      firstTries,
       attemptedCurrent: true,
       hintLevel: Math.min(3, state.hintLevel + 1) as HintLevel,
       lastEvent: state.kind === "challenge" ? "boss-shield" : "wrong",
@@ -146,6 +153,7 @@ export function answer(state: SessionState, result: AnswerResult, source: ItemSo
     errorTags,
     firstTryTotal,
     firstTryCorrect,
+    firstTries,
     bossHp,
     current: null,
     attemptedCurrent: false,
@@ -188,5 +196,6 @@ export function summarize(state: SessionState): SessionSummary {
     shells: sessionShells(state.firstTryCorrect, played && state.kind !== "patrol"),
     errorTags: state.errorTags,
     skills: state.skills,
+    firstTries: state.firstTries,
   };
 }

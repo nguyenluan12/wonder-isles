@@ -1336,3 +1336,9 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .studio-math-kind label { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
 .studio-math-grid select { min-height: 40px; font: inherit; border-radius: 10px; }
 .class-insights { margin: 0 0 12px; }
+.q-results h3 { margin: 4px 0; }
+.q-results ol { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
+.q-results li { display: grid; gap: 2px; }
+.q-prompt { font-weight: 700; }
+.q-stat { font-size: 0.9rem; color: #475569; }
+.q-hard .q-stat { color: #b91c1c; font-weight: 700; }

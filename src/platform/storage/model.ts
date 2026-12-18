@@ -49,7 +49,11 @@ export type ProfileProgress = {
   regions: Record<string, FogState>;
   /** Số lần gặp mỗi kiểu lỗi, vd. { "add.forgot-carry": 3 }. */
   errorTags: Record<string, number>;
+  /** Kết quả lần thử đầu của câu tự soạn (id câu → số lần đúng/sai) — cho giáo viên xem câu nào nhiều bạn sai. */
+  questions?: Record<string, QuestionTally>;
 };
+
+export type QuestionTally = { right: number; wrong: number };
 
 export type ProfileSettings = {
   dailyLimitMinutes: number | null;

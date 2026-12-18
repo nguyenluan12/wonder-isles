@@ -1021,3 +1021,35 @@ describe("class name cards", () => {
     expect(screen.queryByRole("dialog", { name: "Thẻ tên cả lớp" })).toBeNull();
   });
 });
+
+describe("question results for a home-made set", () => {
+  it("shows the teacher which questions of a set most students missed on the first try", async () => {
+    const { SAMPLE_SETS } = await import("../../content/custom");
+    const repo = new MemoryRepo();
+    const store = createGameStore(repo, { persistent: true });
+    await store.getState().loadProfiles();
+    const an = await store.getState().createProfile({ name: "An", age: 6, species: "cu-meo", select: false });
+    const binh = await store.getState().createProfile({ name: "Bình", age: 7, species: "cao-nho", select: false });
+    await store.getState().saveCustomQuestions(SAMPLE_SETS[0]!.questions);
+    for (const [p, questions] of [
+      [an, { "mau-the-gioi-4": { right: 0, wrong: 1 }, "mau-the-gioi-1": { right: 1, wrong: 0 } }],
+      [binh, { "mau-the-gioi-4": { right: 1, wrong: 1 } }],
+    ] as const) {
+      await repo.saveProgress({ ...(await repo.getProgress(p.id)), questions });
+    }
+    window.location.hash = "#/parent";
+    render(
+      <GameProvider store={store}>
+        <App />
+      </GameProvider>,
+    );
+    await enterAdult("teacher");
+    fireEvent.change(await screen.findByLabelText(/Kết quả theo vùng/), { target: { value: "bo-de-mau-the-gioi" } });
+    const list = await screen.findByRole("list", { name: "Câu nhiều bạn sai" });
+    const items = within(list).getAllByRole("listitem");
+    expect(items[0]).toHaveTextContent("Một tuần có mấy ngày?");
+    expect(items[0]).toHaveTextContent("2/2 bạn sai lần đầu: An, Bình");
+    expect(items[1]).toHaveTextContent("Con vật nào biết bay?");
+    expect(items[1]).toHaveTextContent("0/1 bạn sai lần đầu");
+  });
+});

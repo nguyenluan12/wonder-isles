@@ -68,3 +68,14 @@ describe("mergeProfile", () => {
     expect(mergeProfile(b, a).shells).toBe(17);
   });
 });
+
+describe("mergeProgress — question results", () => {
+  const base = (questions?: ProfileProgress["questions"]): ProfileProgress => ({ profileId: "p", nodes: {}, skills: {}, regions: {}, errorTags: {}, ...(questions ? { questions } : {}) });
+  it("keeps the larger count per question and works when one side has none", () => {
+    const a = base({ q1: { right: 2, wrong: 1 } });
+    const b = base({ q1: { right: 1, wrong: 3 }, q2: { right: 1, wrong: 0 } });
+    expect(mergeProgress(a, b).questions).toEqual({ q1: { right: 2, wrong: 3 }, q2: { right: 1, wrong: 0 } });
+    expect(mergeProgress(base(), b).questions).toEqual(b.questions);
+    expect(mergeProgress(base(), base()).questions).toBeUndefined();
+  });
+});

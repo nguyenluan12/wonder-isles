@@ -3,7 +3,9 @@ import { useTranslation } from "react-i18next";
 import { getSubjects } from "../../content/registry";
 import { compareVietnameseNames } from "../../lib/names";
 import type { ProfileReport } from "../../state/gameStore";
-import { regionResults } from "./classReport";
+import { customSets } from "../../content/custom";
+import { useGame } from "../../state/GameProvider";
+import { questionResults, regionResults } from "./classReport";
 
 /** Giáo viên chọn một vùng / bộ đề → bảng sao từng chặng và thành thạo của từng bạn. */
 export function RegionResultsTable({ reports, initial }: { reports: ProfileReport[]; initial?: string }) {
@@ -11,6 +13,9 @@ export function RegionResultsTable({ reports, initial }: { reports: ProfileRepor
   const subjects = getSubjects();
   const [regionId, setRegionId] = useState(() => initial || (reports.map((r) => r.settings.assignedRegion).find(Boolean) ?? ""));
   const table = regionId ? regionResults(reports, regionId, subjects) : null;
+  const custom = useGame((s) => s.customQuestions);
+  const set = customSets(custom).find((x) => x.regionId === regionId);
+  const perQuestion = set ? questionResults(reports, set.questions) : null;
   return (
     <section className="region-results">
       <label className="limit">
@@ -60,6 +65,30 @@ export function RegionResultsTable({ reports, initial }: { reports: ProfileRepor
           </table>
         </div>
       )}
+      {perQuestion && <QuestionList results={perQuestion} />}
     </section>
+  );
+}
+
+function QuestionList({ results }: { results: ReturnType<typeof questionResults> }) {
+  const { t } = useTranslation();
+  const tried = results.filter((r) => r.tried > 0);
+  if (tried.length === 0) return <p className="parent-note">{t("class.qNone")}</p>;
+  return (
+    <div className="q-results">
+      <h3>{t("class.qHard")}</h3>
+      <ol aria-label={t("class.qHard")}>
+        {tried.map((r) => (
+          <li key={r.id} className={r.missed * 2 > r.tried ? "q-hard" : undefined}>
+            <span className="q-prompt">{r.prompt}</span>
+            <span className="q-stat">
+              {t("class.qMissed", { missed: r.missed, tried: r.tried })}
+              {r.missedBy.length > 0 && `: ${r.missedBy.join(", ")}`}
+            </span>
+          </li>
+        ))}
+      </ol>
+      <p className="studio-help">{t("class.qTip")}</p>
+    </div>
   );
 }

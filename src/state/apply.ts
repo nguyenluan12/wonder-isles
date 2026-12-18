@@ -1,3 +1,4 @@
+import { customQuestionId } from "../content/custom";
 import type { Region } from "../content/types";
 import { onPatrol, onRegionConquered } from "../core/fog";
 import { mergeNodeResult } from "../core/progression";
@@ -50,8 +51,16 @@ export function applySessionSummary(
     }
   }
 
+  let questions = progress.questions;
+  for (const [itemId, right] of Object.entries(summary.firstTries ?? {})) {
+    const qid = customQuestionId(itemId);
+    if (!qid) continue;
+    const t = questions?.[qid] ?? { right: 0, wrong: 0 };
+    questions = { ...questions, [qid]: right ? { ...t, right: t.right + 1 } : { ...t, wrong: t.wrong + 1 } };
+  }
+
   return {
-    progress: { ...progress, nodes, regions, errorTags, skills: { ...progress.skills, ...summary.skills } },
+    progress: { ...progress, nodes, regions, errorTags, skills: { ...progress.skills, ...summary.skills }, ...(questions ? { questions } : {}) },
     profile: withLedger(profile, earn(profile.ledger, eventId ?? `session:${nodeId ?? region.id}:${now}`, earned, summary.kind === "patrol" ? "patrol" : "session", now)),
     earned,
   };

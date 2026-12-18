@@ -39,6 +39,9 @@ export function mergeProgress(a: ProfileProgress, b: ProfileProgress): ProfilePr
     skills: mergeRecords(a.skills, b.skills, skill),
     regions: mergeRecords(a.regions, b.regions, fog),
     errorTags: mergeRecords(a.errorTags, b.errorTags, Math.max),
+    ...(a.questions || b.questions
+      ? { questions: mergeRecords(a.questions ?? {}, b.questions ?? {}, (x, y) => ({ right: Math.max(x.right, y.right), wrong: Math.max(x.wrong, y.wrong) })) }
+      : {}),
   };
 }
 

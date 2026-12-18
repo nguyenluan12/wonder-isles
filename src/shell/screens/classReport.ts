@@ -2,6 +2,7 @@
  * Báo cáo cả lớp (giáo viên / gia đình nhiều con): mỗi hồ sơ một dòng, xuất CSV cho Excel.
  * Thuần — test ở classReport.test.ts.
  */
+import type { CustomQuestion } from "../../content/custom";
 import type { SubjectModule } from "../../content/types";
 import { isRegionConquered, totalStars } from "../../core/progression";
 import type { ProfileReport } from "../../state/gameStore";
@@ -118,4 +119,18 @@ export function classInsights(rows: readonly ClassRow[]): ClassInsights {
     weakSkills: tally(rows.flatMap((r) => (r.weakest && r.weakest.mastery < 70 ? [r.weakest.name] : []))).map(([name, count]) => ({ name, count })),
     errors: tally(rows.flatMap((r) => (r.topError ? [r.topError] : []))).map(([tag, count]) => ({ tag, count })),
   };
+}
+
+export type QuestionResult = { id: string; prompt: string; tried: number; missed: number; missedBy: string[] };
+
+/** Từng câu của một bộ đề tự soạn: bao nhiêu bạn đã gặp, bao nhiêu bạn từng sai ở lần thử đầu — câu khó nhất lên trước. */
+export function questionResults(reports: readonly ProfileReport[], questions: readonly CustomQuestion[]): QuestionResult[] {
+  const rows = questions.map((q) => {
+    const tallies = reports.map((r) => ({ name: r.profile.name, t: r.progress.questions?.[q.id] }));
+    const tried = tallies.filter((x) => x.t && x.t.right + x.t.wrong > 0);
+    const missedBy = tried.filter((x) => x.t!.wrong > 0).map((x) => x.name);
+    return { id: q.id, prompt: q.prompt, tried: tried.length, missed: missedBy.length, missedBy };
+  });
+  const rate = (r: QuestionResult) => (r.tried ? r.missed / r.tried : -1);
+  return rows.sort((a, b) => rate(b) - rate(a) || b.missed - a.missed);
 }

@@ -522,7 +522,11 @@
     "insErrors": "Lỗi hay gặp: {{list}}.",
     "insItem": "{{name}} ({{count}} bạn)",
     "insTip": "Gợi ý: ôn chung trên lớp, rồi dùng “Tạo nhanh đề Toán” trong mục Soạn bài và giao cho cả lớp.",
-    "insAllGood": "Chưa thấy kỹ năng nào nhiều bạn cùng yếu — tuyệt!"
+    "insAllGood": "Chưa thấy kỹ năng nào nhiều bạn cùng yếu — tuyệt!",
+    "qHard": "Câu nhiều bạn sai",
+    "qMissed": "{{missed}}/{{tried}} bạn sai lần đầu",
+    "qNone": "Chưa bạn nào làm bộ đề này.",
+    "qTip": "Câu nhiều bạn sai: ôn lại trên lớp, hoặc sửa câu cho rõ hơn trong mục Soạn bài."
   },
   "homeTips": {
     "add_forgot-carry": "Dùng hạt đậu hoặc que tính: cứ đủ 10 thì buộc thành một bó bằng dây chun. Cùng con làm 18 + 7 — gom 2 hạt lẻ với 8 thành bó mới, thấy ngay vì sao phải \"nhớ 1\".",
