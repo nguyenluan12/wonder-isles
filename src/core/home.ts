@@ -165,6 +165,13 @@ export const HOME_ITEMS: readonly HomeItem[] = [
   item("am-tra", "Ấm trà", 15, "floor", ["kitchen", "living"]),
   item("hu-mat", "Hũ mật ong", 12, "floor", ["kitchen"], { action: "eat" }),
   item("chao", "Chảo", 10, "wall", ["kitchen"]),
+  // Góc Chợ Phiên (đi cùng Chợ Đồng Hồ): bé chơi bán hàng, xem giờ.
+  item("dong-ho-qua-lac", "Đồng hồ quả lắc", 18, "floor", ["living", "study"], { action: "watch" }),
+  item("dong-ho-bao-thuc", "Đồng hồ báo thức", 9, "floor", ["bedroom", "study"], { action: "play" }),
+  item("can-dia", "Cân đĩa", 12, "floor", ["kitchen", "living"], { action: "play" }),
+  item("xe-day-hang", "Xe đẩy hàng", 16, "floor", ["kitchen", "living"], { action: "play" }),
+  item("tui-mua-sam", "Túi mua sắm", 7, "floor", ["kitchen", "living", "bedroom"]),
+  item("quay-hang", "Quầy hàng nhỏ", 30, "floor", ["living", "kitchen"], { action: "play", big: true }),
   // Phòng học
   item("qua-dia-cau", "Quả địa cầu", 30, "floor", ["study", "attic"], { action: "read" }),
   item("ke-sach", "Chồng sách", 15, "floor", ["study", "bedroom", "living"], { action: "read" }),
@@ -279,6 +286,7 @@ export const THEMES: readonly ThemeDef[] = [
   { id: "goc-thu-cung", name: "Góc Thú Cưng", items: ["gio-ngu", "bat-an", "xuong", "cuon-len", "long-vu", "dau-chan"] },
   { id: "the-thao", name: "Góc Thể Thao", items: ["bong-da", "cau-long", "giay-patin", "bong-ro", "dia-nem", "van-truot"] },
   { id: "vuon-rau", name: "Vườn Rau Nhỏ", items: ["luong-ca-rot", "bap-cai", "ca-chua", "bap-ngo", "bo-rua", "soc-nho"] },
+  { id: "cho-phien", name: "Góc Chợ Phiên", items: ["quay-hang", "can-dia", "xe-day-hang", "tui-mua-sam", "dong-ho-qua-lac", "dong-ho-bao-thuc"] },
   { id: "goc-doc-sach", name: "Góc Đọc Sách", items: ["ke-sach", "truyen-co-tich", "so-tay", "but-long", "bang-chu-cai", "cuon-thu", "den-dau"] },
   { id: "tham-hiem", name: "Góc Nhà Thám Hiểm", items: ["vali", "ban-do", "may-anh", "kinh-thien-van", "dong-ho-cat", "qua-dia-cau"] },
   { id: "thanh-tich", name: "Phòng Truyền Thống", items: BADGES.map((b) => `huy-hieu-${b.id}`) },

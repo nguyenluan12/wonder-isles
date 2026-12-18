@@ -307,6 +307,7 @@ Phản hồi chủ dự án: vai trò chưa rõ, tạo tài khoản khó, soạn
   - `math.money` (chồi/tấn): cộng tờ tiền, mua hai món, tiền trả lại (phương án sai “cộng thay vì trừ”), tấn thêm mua nhiều món cùng giá (nhân) và đổi tiền (chia).
 - Cách ghi số: số dùng khoảng trắng không ngắt ngăn lớp như SGK (`formatNumber`: 45 213), tiền dùng dấu chấm như giá ở chợ (`formatMoney`: 5.000 đồng).
 - 8 nhãn lỗi mới `compare.*`, `time.*`, `money.*`; test `measure.test.ts` kiểm cả nhãn + gợi ý phụ huynh. `Asset` có `data-asset={k}` để CSS phóng to riêng mặt đồng hồ.
+- Khu nhà: bộ sưu tập **Góc Chợ Phiên** (quầy hàng nhỏ, cân đĩa, xe đẩy hàng, túi mua sắm, đồng hồ quả lắc, đồng hồ báo thức).
 - Dải mầm giờ đi Rừng Cộng Trừ → Bãi Hình Khối → Chợ Đồng Hồ rồi mới sang Đảo Chữ Việt.
 
 ## Đảo Cuộc Sống (2026-12-18)
