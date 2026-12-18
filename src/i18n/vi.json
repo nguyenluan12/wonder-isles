@@ -459,7 +459,16 @@
     "mathAdd": "Thêm {{count}} câu Toán",
     "mathAdded": "Đã thêm {{count}} câu Toán vào bộ đề.",
     "answerPicture": "Hình cho {{answer}}",
-    "pictureOnly": "Chỉ hiện hình, ẩn chữ (cho bé chưa biết đọc, hoặc học từ tiếng Anh)"
+    "pictureOnly": "Chỉ hiện hình, ẩn chữ (cho bé chưa biết đọc, hoặc học từ tiếng Anh)",
+    "bank": "Lấy câu từ ngân hàng của đảo",
+    "bankHelp": "Chép câu trắc nghiệm soạn sẵn (Tiếng Anh, Vật lý…) vào bộ đề đang mở — giữ nguyên hình. Sau đó có thể sửa, trộn với câu của mình, in phiếu.",
+    "bankTier": "Dành cho",
+    "bankRegion": "Vùng",
+    "bankCount": "Số câu lấy",
+    "bankPreview": "Câu sẽ chép",
+    "bankAdd": "Chép {{count}} câu vào bộ đề",
+    "bankAdded": "Đã chép {{count}} câu vào bộ đề.",
+    "bankAnother": "Lấy câu khác"
   },
   "badges": {
     "title": "Bộ sưu tập huy hiệu",

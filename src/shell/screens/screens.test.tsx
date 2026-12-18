@@ -588,6 +588,19 @@ describe("question studio", () => {
     expect(screen.getByRole("checkbox", { name: /Chỉ hiện hình/ })).toBeChecked();
   });
 
+  it("copies ready-made questions from an island's bank into the open set, pictures included", async () => {
+    const store = await renderApp("#/parent", withChild());
+    await enterStudio();
+    fireEvent.click(await screen.findByText("Lấy câu từ ngân hàng của đảo"));
+    fireEvent.change(screen.getByLabelText("Dành cho"), { target: { value: "choi" } });
+    fireEvent.change(screen.getByLabelText("Vùng"), { target: { value: "vuon-thu" } });
+    fireEvent.change(screen.getByLabelText("Số câu lấy"), { target: { value: "6" } });
+    expect(within(screen.getByRole("list", { name: "Câu sẽ chép" })).getAllByRole("listitem")).toHaveLength(6);
+    fireEvent.click(screen.getByRole("button", { name: "Chép 6 câu vào bộ đề" }));
+    await waitFor(() => expect(store.getState().customQuestions).toHaveLength(6));
+    expect(store.getState().customQuestions.some((q) => q.pictureOnly && q.answerImages?.length)).toBe(true);
+  });
+
   it("makes a ready Math set in one go: pick the operation, level and how many, preview, then add", async () => {
     const store = await renderApp("#/parent", withChild());
     await enterStudio();

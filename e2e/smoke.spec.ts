@@ -61,6 +61,8 @@ async function answerUntil(page: Page, done: () => Promise<boolean>, maxTaps = 8
 }
 
 test("a 4-year-old hatches a companion, finishes Khám phá and earns stars in practice", async ({ page }) => {
+  // Câu hỏi theo seed thời gian: có lượt gặp nhiều câu lật thẻ (dò cặp mất thời gian), nên cho luồng dài này 2 phút.
+  test.setTimeout(120_000);
   await page.goto("/");
   await page.getByRole("button", { name: /Thêm nhà thám hiểm/ }).click();
   await page.getByRole("textbox", { name: "Nhập tên" }).fill("Bé Na");

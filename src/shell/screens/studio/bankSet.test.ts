@@ -1,0 +1,31 @@
+import { describe, expect, it } from "vitest";
+import { previewItem, questionProblem } from "../../../content/custom";
+import { SUBJECTS } from "../../../content/registry";
+import type { MultipleChoicePayload } from "../../../content/types";
+import { bankQuestions, bankRegions } from "./bankSet";
+
+describe("bankQuestions", () => {
+  it("lists the regions whose ready-made multiple-choice questions can be copied, per band", () => {
+    const regions = bankRegions(SUBJECTS, "choi").map((r) => r.region.id);
+    expect(regions).toContain("vuon-thu");
+    expect(regions).toContain("ho-chim-noi");
+    expect(regions).not.toContain("rung-cong-tru");
+  });
+
+  it("copies picture questions as picture-only answers, keeping the right answer first and playable", () => {
+    const qs = bankQuestions(SUBJECTS, "vuon-thu", "choi", 10, 1);
+    expect(qs).toHaveLength(10);
+    expect(new Set(qs.map((q) => q.prompt)).size).toBe(10);
+    for (const q of qs) {
+      expect(questionProblem({ id: "x", ...q })).toBeNull();
+      const p = previewItem({ id: "x", ...q })!.payload as MultipleChoicePayload;
+      expect(p.choices.length).toBe(q.answers.length);
+    }
+    const pictured = qs.find((q) => q.pictureOnly);
+    expect(pictured?.answerImages?.every(Boolean)).toBe(true);
+  });
+
+  it("gives what there is when asking for more than the bank has", () => {
+    expect(bankQuestions(SUBJECTS, "doi-am-thanh", "mam", 20, 1)).toHaveLength(6);
+  });
+});
