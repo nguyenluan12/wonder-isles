@@ -216,6 +216,11 @@ Kịch bản và danh sách việc: `docs/superpowers/specs/2026-12-18-hoat-hinh
   - Nội dung ở `content/facts.ts`: `FUN_FACTS` theo vùng, mỗi vùng ít nhất 5 câu, có test.
   - `factFor(region, n)` xoay vòng tất định; giữ phép tính trên một dòng bằng NBSP.
   - Màn kết quả hiện thẻ `role="note"` có nút đọc to. Vùng mới thì nhớ thêm câu.
+- **L. Phiếu luyện tập in được**, ĐÃ xong:
+  - Logic ở `shell/screens/worksheet.ts`: `worksheetProblems` lấy 12 phép tính viết từ bộ sinh Toán theo kỹ năng và độ khó hiện tại. Mầm dùng mức Chồi dễ nhất.
+  - Giao diện `WorksheetPanel.tsx` nằm trong báo cáo từng bé: chọn kỹ năng, "Đổi đề khác", In.
+  - Khi in: lớp chung `.print-sheet` (giấy khen cũng dùng). Named page `@page worksheet` khổ A4 dọc, `@page cert` khổ A4 ngang. Đáp án in sang trang 2 (`break-before`). Đã kiểm bằng `page.pdf`.
+  - E2E nhà: chờ món đặt được ghi xuống IndexedDB rồi mới reload (trước đây thỉnh thoảng lỗi do chạy đua).
 
 ## Việc kế tiếp đề xuất (đo ngày 2026-12-18)
 1. **Giảm gói chính.** Ban đầu `dist/assets/index-*.js` nặng 1,4 MB (394 KB gzip), sau khi bỏ trùng SVG còn 367 KB. Các phần lớn:
