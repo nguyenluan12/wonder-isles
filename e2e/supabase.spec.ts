@@ -58,6 +58,8 @@ test.afterAll(async () => {
   const { data } = await client.from("profiles").select("id, data");
   const ids = (data ?? []).filter((r) => String((r.data as { name?: string }).name ?? "").startsWith(PREFIX)).map((r) => r.id as string);
   if (ids.length) await client.from("profiles").delete().in("id", ids);
+  // Lớp thử (bảng có thể chưa có nếu chưa chạy 0002_classes.sql — bỏ qua lỗi).
+  await client.from("classes").delete().like("name", `${PREFIX}%`);
   await client.auth.signOut();
 });
 
@@ -78,6 +80,43 @@ test("a teacher signs in on two devices and the class follows", async ({ browser
   await signIn(b.page);
   await b.page.getByRole("tab", { name: /Lớp học/ }).click();
   await expect(b.page.getByRole("table", { name: "Tổng quan lớp" }).getByText(name)).toBeVisible({ timeout: 30_000 });
+
+  await a.ctx.close();
+  await b.ctx.close();
+});
+
+test("a child at home joins the teacher's online class by code, without an account", async ({ browser }) => {
+  test.setTimeout(120_000);
+  const className = `${PREFIX} lớp ${Date.now() % 100000}`;
+  const child = `${PREFIX} bé ${Date.now() % 100000}`;
+
+  // Máy A: giáo viên đăng nhập, tạo lớp.
+  const a = await device(browser);
+  await enterTeacher(a.page);
+  await signIn(a.page);
+  await a.page.getByRole("tab", { name: /Lớp học/ }).click();
+  const online = a.page.getByRole("region", { name: "Lớp học trên mạng" });
+  await online.getByLabel("Tên lớp mới").fill(className);
+  await online.getByRole("button", { name: "Tạo lớp" }).click();
+  const made = online.getByText(/^Mã lớp: /).or(online.getByText(/chưa bật lớp học/));
+  await expect(made).toBeVisible({ timeout: 20_000 });
+  test.skip(!(await online.getByText(/^Mã lớp: /).isVisible()), "Máy chủ chưa chạy supabase/migrations/0002_classes.sql");
+  const code = (await online.getByText(/^Mã lớp: /).textContent())!.replace("Mã lớp: ", "").trim();
+
+  // Máy B: không đăng nhập; thêm bé rồi nhập mã lớp ở Bài tập.
+  const b = await device(browser);
+  await enterTeacher(b.page);
+  await b.page.getByLabel("Tên học sinh, mỗi dòng một bạn").fill(child);
+  await b.page.getByRole("button", { name: "Thêm 1 học sinh" }).click();
+  await b.page.getByRole("table", { name: "Tổng quan lớp" }).getByRole("button", { name: child }).click();
+  await b.page.getByRole("tab", { name: "Bài tập" }).click();
+  await b.page.getByLabel("Mã lớp (6 ký tự)").fill(code.toLowerCase());
+  await b.page.getByRole("button", { name: "Vào lớp" }).click();
+  await expect(b.page.getByText(`Bé đang ở lớp ${className} (mã ${code}).`)).toBeVisible({ timeout: 20_000 });
+
+  // Máy A thấy bé.
+  await online.getByRole("button", { name: "Tải lại kết quả" }).click();
+  await expect(online.getByRole("table", { name: "Tổng quan lớp" }).getByText(child)).toBeVisible({ timeout: 20_000 });
 
   await a.ctx.close();
   await b.ctx.close();

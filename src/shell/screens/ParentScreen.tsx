@@ -533,11 +533,11 @@ function FriendPreview({ profile, stage, conquered }: { profile: Profile; stage:
 }
 
 const GUIDE: Record<AdultRole, { key: string; title: string; items: string[] }> = {
-  parent: { key: "qdtt-parent-guide", title: "guide.title", items: ["assign", "tips", "worksheet", "studio", "cert", "limit"] },
+  parent: { key: "qdtt-parent-guide", title: "guide.title", items: ["assign", "class", "tips", "worksheet", "studio", "cert", "limit"] },
   teacher: {
     key: "qdtt-teacher-guide",
     title: "guide.titleTeacher",
-    items: ["teacher_add", "teacher_class", "teacher_assign", "teacher_studio", "teacher_account"],
+    items: ["teacher_add", "teacher_class", "teacher_online", "teacher_assign", "teacher_studio", "teacher_account"],
   },
 };
 
