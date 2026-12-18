@@ -72,6 +72,8 @@ export function QuestionForm({
 }) {
   const { t } = useTranslation();
   const [preview, setPreview] = useState(false);
+  const [passageOpen, setPassageOpen] = useState(false);
+  const showPassage = passageOpen || draft.passage !== "";
   const question = draftToQuestion(draft);
   const problem = questionProblem({ id: "draft", ...question });
   const touched = draft.prompt.trim() !== "";
@@ -120,7 +122,12 @@ export function QuestionForm({
           ))}
         </fieldset>
 
-        {KIND_HAS_PASSAGE[draft.kind] && (
+        {KIND_HAS_PASSAGE[draft.kind] && !showPassage && (
+          <button type="button" className="btn btn-small studio-add-passage" onClick={() => setPassageOpen(true)}>
+            + {t("studio.addPassage")}
+          </button>
+        )}
+        {KIND_HAS_PASSAGE[draft.kind] && showPassage && (
           <label className="studio-passage">
             {t("studio.passage")}
             <textarea

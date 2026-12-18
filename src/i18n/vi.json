@@ -413,6 +413,7 @@
     "help_pairs": "Bé nối từng cặp hợp nhau",
     "prompt": "Câu hỏi",
     "passage": "Đoạn văn đọc hiểu (không bắt buộc)",
+    "addPassage": "Thêm đoạn văn đọc hiểu (bé đọc truyện rồi trả lời)",
     "passageHint": "Dán một đoạn truyện ngắn — bé đọc (hoặc nghe đọc) rồi trả lời câu hỏi. Các câu cùng đoạn văn chỉ in đoạn văn một lần trên phiếu.",
     "english": "Câu bằng tiếng Anh — đọc to bằng giọng Anh",
     "correct": "Đáp án đúng",

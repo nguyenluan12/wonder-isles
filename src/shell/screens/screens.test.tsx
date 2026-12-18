@@ -592,13 +592,17 @@ describe("question studio", () => {
     const story = "Bé Na có một chú mèo tên là Mướp.";
     const store = await renderApp("#/parent", withChild());
     await enterStudio();
-    fireEvent.change(await screen.findByLabelText(/Đoạn văn đọc hiểu/), { target: { value: story } });
+    fireEvent.click(await screen.findByRole("button", { name: /Thêm đoạn văn đọc hiểu/ }));
+    fireEvent.change(screen.getByLabelText(/Đoạn văn đọc hiểu/), { target: { value: story } });
     fireEvent.change(screen.getByLabelText("Câu hỏi"), { target: { value: "Chú mèo tên là gì?" } });
     fireEvent.change(screen.getByLabelText(/Đáp án đúng/), { target: { value: "Mướp" } });
     fireEvent.change(screen.getByLabelText(/Đáp án sai 1/), { target: { value: "Mun" } });
     fireEvent.click(screen.getByRole("button", { name: "Thêm câu hỏi" }));
     await screen.findByText("Chú mèo tên là gì?");
     expect(store.getState().customQuestions[0]).toMatchObject({ passage: story });
+    // Câu tiếp theo cho cùng đoạn văn: đoạn văn vẫn còn trong form.
+    expect(screen.getByLabelText(/Đoạn văn đọc hiểu/)).toHaveValue(story);
+    expect(screen.getByLabelText("Câu hỏi")).toHaveValue("");
 
     fireEvent.click(screen.getByRole("button", { name: /Sửa câu: Chú mèo tên là gì/ }));
     expect(screen.getByLabelText(/Đoạn văn đọc hiểu/)).toHaveValue(story);

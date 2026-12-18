@@ -63,7 +63,8 @@ export function QuestionStudio() {
     } else {
       await save([...questions, { id: crypto.randomUUID(), ...q, ...setFields(current) }]);
     }
-    setDraft(emptyDraft(q.kind));
+    // Câu mới: giữ đoạn văn và tiếng Anh để viết tiếp câu khác cho cùng truyện.
+    setDraft({ ...emptyDraft(q.kind), english: draft.english, passage: editing ? "" : draft.passage });
   };
 
   const download = () => {
