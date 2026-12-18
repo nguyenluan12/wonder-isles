@@ -14,7 +14,7 @@
     "test:e2e": "playwright test",
     "verify": "npm run typecheck && npm test && npm run test:e2e",
     "art": "node scripts/build-art.ts",
-    "test:supabase": "QDTT_IT=1 vitest run src/platform/remote/supabase.integration.test.ts && QDTT_IT=1 playwright test e2e/supabase.spec.ts --project=desktop"
+    "test:supabase": "QDTT_IT=1 vitest run src/platform/remote/supabase.integration.test.ts src/platform/remote/classes.integration.test.ts && QDTT_IT=1 playwright test e2e/supabase.spec.ts --project=desktop"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.1",

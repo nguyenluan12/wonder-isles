@@ -25,6 +25,7 @@ function fakeService(initial: Partial<SyncStatus> = {}) {
     syncNow: vi.fn(async () => {}),
     resetPassword: vi.fn(async () => {}),
     updatePassword: vi.fn(async () => set({ recovery: false })),
+    classes: () => null,
   };
   return service;
 }

@@ -47,7 +47,11 @@ export function ClassOverview({ onOpen }: { onOpen(profileId: string): void }) {
     const next = await Promise.all(
       reports.map(async (r) => {
         if (!fits(r)) return r;
-        const settings = { ...r.settings, assignedRegion: bulk || null, assignedNote: undefined };
+        const settings = {
+          ...r.settings,
+          assignedRegion: bulk || null,
+          assignedNote: undefined,
+        };
         await saveSettings(r.profile.id, settings);
         return { ...r, settings };
       }),
@@ -59,72 +63,14 @@ export function ClassOverview({ onOpen }: { onOpen(profileId: string): void }) {
       t("assign.classSaved", { count: done }) + (done < reports.length ? ` ${t("assign.classSkipped", { count: reports.length - done })}` : ""),
     );
   };
-  const errorLabel = (tag: string) => t(`errorTags.${tag.replaceAll(".", "_")}`, { defaultValue: tag });
   const download = () => {
+    const errorLabel = (tag: string) => t(`errorTags.${tag.replaceAll(".", "_")}`, { defaultValue: tag });
     downloadText(`bao-cao-lop-${new Date().toISOString().slice(0, 10)}.csv`, classCsv(rows, errorLabel));
   };
-  const idle = rows.filter((r) => r.weekMinutes === 0).length;
 
   return (
     <section className="report class-overview">
-      <p className="parent-note">{t("class.intro", { count: rows.length })}</p>
-      {idle > 0 && rows.length <= 1 && <p className="class-idle">{t("class.idle", { count: idle })}</p>}
-      {rows.length > 1 && <ClassInsightsBox insights={classInsights(rows)} errorLabel={errorLabel} />}
-      <div className="class-table-wrap">
-        <table className="class-table" aria-label={t("class.title")}>
-          <thead>
-            <tr>
-              <th scope="col">{t("class.name")}</th>
-              <th scope="col">{t("class.stars")}</th>
-              <th scope="col">{t("class.regions")}</th>
-              <th scope="col">{t("class.minutes")}</th>
-              <th scope="col">{t("class.weakest")}</th>
-              <th scope="col">{t("class.error")}</th>
-              <th scope="col">{t("class.assigned")}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((r) => (
-              <tr key={r.id}>
-                <th scope="row">
-                  <button type="button" className="link-btn" onClick={() => onOpen(r.id)}>
-                    {r.name}
-                  </button>
-                  <span className="class-age">{t("class.age", { count: r.age })}</span>
-                </th>
-                <td>{r.stars}</td>
-                <td>
-                  {r.conquered}/{r.regionsTotal}
-                </td>
-                <td className={r.weekMinutes === 0 ? "class-zero" : undefined}>{r.weekMinutes}</td>
-                <td>
-                  {r.weakest ? (
-                    <>
-                      {r.weakest.name} <span className={r.weakest.mastery < 50 ? "class-low" : "class-mid"}>{r.weakest.mastery}%</span>
-                    </>
-                  ) : (
-                    "—"
-                  )}
-                </td>
-                <td>{r.topError ? errorLabel(r.topError) : "—"}</td>
-                <td>
-                  {r.assigned ? (
-                    <>
-                      {r.assigned.regionName}{" "}
-                      <span className={r.assigned.conquered ? "class-ok" : "class-mid"}>
-                        {r.assigned.conquered ? "✓" : `${r.assigned.done}/${r.assigned.total}`}
-                      </span>
-                    </>
-                  ) : (
-                    "—"
-                  )}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <RegionResultsTable key={lastAssigned} reports={reports} initial={lastAssigned} />
+      <ClassResults reports={reports} onOpen={onOpen} lastAssigned={lastAssigned} />
       <div className="class-bulk">
         <label className="limit">
           {t("assign.class")}{" "}
@@ -170,6 +116,89 @@ export function ClassOverview({ onOpen }: { onOpen(profileId: string): void }) {
   );
 }
 
+/** Bảng cả lớp + nhận xét + kết quả theo vùng: dùng chung cho lớp trên máy và lớp trên mạng. */
+export function ClassResults({
+  reports,
+  onOpen,
+  lastAssigned = "",
+}: {
+  reports: ProfileReport[];
+  onOpen?(profileId: string): void;
+  lastAssigned?: string;
+}) {
+  const { t } = useTranslation();
+  const subjects = getSubjects();
+  const rows: ClassRow[] = reports.map((r) => classRow(r, subjects)).sort((a, b) => compareVietnameseNames(a.name, b.name));
+  const errorLabel = (tag: string) => t(`errorTags.${tag.replaceAll(".", "_")}`, { defaultValue: tag });
+  const idle = rows.filter((r) => r.weekMinutes === 0).length;
+  return (
+    <>
+      <p className="parent-note">{t("class.intro", { count: rows.length })}</p>
+      {idle > 0 && rows.length <= 1 && <p className="class-idle">{t("class.idle", { count: idle })}</p>}
+      {rows.length > 1 && <ClassInsightsBox insights={classInsights(rows)} errorLabel={errorLabel} />}
+      <div className="class-table-wrap">
+        <table className="class-table" aria-label={t("class.title")}>
+          <thead>
+            <tr>
+              <th scope="col">{t("class.name")}</th>
+              <th scope="col">{t("class.stars")}</th>
+              <th scope="col">{t("class.regions")}</th>
+              <th scope="col">{t("class.minutes")}</th>
+              <th scope="col">{t("class.weakest")}</th>
+              <th scope="col">{t("class.error")}</th>
+              <th scope="col">{t("class.assigned")}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.id}>
+                <th scope="row">
+                  {onOpen ? (
+                    <button type="button" className="link-btn" onClick={() => onOpen(r.id)}>
+                      {r.name}
+                    </button>
+                  ) : (
+                    r.name
+                  )}
+                  <span className="class-age">{t("class.age", { count: r.age })}</span>
+                </th>
+                <td>{r.stars}</td>
+                <td>
+                  {r.conquered}/{r.regionsTotal}
+                </td>
+                <td className={r.weekMinutes === 0 ? "class-zero" : undefined}>{r.weekMinutes}</td>
+                <td>
+                  {r.weakest ? (
+                    <>
+                      {r.weakest.name} <span className={r.weakest.mastery < 50 ? "class-low" : "class-mid"}>{r.weakest.mastery}%</span>
+                    </>
+                  ) : (
+                    "—"
+                  )}
+                </td>
+                <td>{r.topError ? errorLabel(r.topError) : "—"}</td>
+                <td>
+                  {r.assigned ? (
+                    <>
+                      {r.assigned.regionName}{" "}
+                      <span className={r.assigned.conquered ? "class-ok" : "class-mid"}>
+                        {r.assigned.conquered ? "✓" : `${r.assigned.done}/${r.assigned.total}`}
+                      </span>
+                    </>
+                  ) : (
+                    "—"
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <RegionResultsTable key={lastAssigned} reports={reports} initial={lastAssigned} />
+    </>
+  );
+}
+
 function ClassInsightsBox({ insights, errorLabel }: { insights: ClassInsights; errorLabel(tag: string): string }) {
   const { t } = useTranslation();
   const list = (items: { label: string; count: number }[]) =>
@@ -183,13 +212,33 @@ function ClassInsightsBox({ insights, errorLabel }: { insights: ClassInsights; e
     <aside className="week-summary class-insights" aria-label={t("class.insights")}>
       <h3>{t("class.insights")}</h3>
       <ul>
-        <li>{t("class.insPlayed", { played: insights.played, total: insights.total })}</li>
+        <li>
+          {t("class.insPlayed", {
+            played: insights.played,
+            total: insights.total,
+          })}
+        </li>
         {weak.length > 0 ? (
-          <li>{t("class.insWeak", { list: list(weak.map((w) => ({ label: w.name, count: w.count }))) })}</li>
+          <li>
+            {t("class.insWeak", {
+              list: list(weak.map((w) => ({ label: w.name, count: w.count }))),
+            })}
+          </li>
         ) : (
           <li>{t("class.insAllGood")}</li>
         )}
-        {errors.length > 0 && <li>{t("class.insErrors", { list: list(errors.map((e) => ({ label: errorLabel(e.tag), count: e.count }))) })}</li>}
+        {errors.length > 0 && (
+          <li>
+            {t("class.insErrors", {
+              list: list(
+                errors.map((e) => ({
+                  label: errorLabel(e.tag),
+                  count: e.count,
+                })),
+              ),
+            })}
+          </li>
+        )}
         {weak.length > 0 && <li>{t("class.insTip")}</li>}
       </ul>
     </aside>

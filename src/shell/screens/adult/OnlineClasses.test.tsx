@@ -1,0 +1,108 @@
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import { MemoryClassServer } from "../../../platform/remote/classes";
+import type { SyncStatus } from "../../../platform/remote/syncService";
+import { MemoryRepo } from "../../../platform/storage/memoryRepo";
+import { GameProvider } from "../../../state/GameProvider";
+import { createGameStore } from "../../../state/gameStore";
+import { ClassJoinBox } from "./ClassJoinBox";
+import { OnlineClasses } from "./OnlineClasses";
+
+const signedIn: SyncStatus = { configured: true, email: "co@truong.vn", state: "idle", lastSyncAt: null, error: null, pending: 0 };
+
+function teacherStore(server: MemoryClassServer, email: string | null = signedIn.email) {
+  const store = createGameStore(new MemoryRepo(), { persistent: true });
+  store.getState().attachClasses(server.api("teacher"));
+  store.setState({ sync: { ...signedIn, email } });
+  return store;
+}
+
+describe("OnlineClasses (teacher)", () => {
+  it("asks the teacher to sign in first", () => {
+    render(
+      <GameProvider store={teacherStore(new MemoryClassServer(), null)}>
+        <OnlineClasses />
+      </GameProvider>,
+    );
+    expect(screen.getByText(/hãy đăng nhập ở mục Tài khoản/)).toBeInTheDocument();
+  });
+
+  it("creates a class with a code, shows children who joined from home, and assigns a region to the class", async () => {
+    const server = new MemoryClassServer();
+    render(
+      <GameProvider store={teacherStore(server)}>
+        <OnlineClasses />
+      </GameProvider>,
+    );
+    fireEvent.change(await screen.findByLabelText("Tên lớp mới"), { target: { value: "Lớp 1A" } });
+    fireEvent.click(screen.getByRole("button", { name: "Tạo lớp" }));
+    const code = (await screen.findByText(/Mã lớp: /)).textContent!.replace("Mã lớp: ", "");
+    expect(code).toMatch(/^[A-HJ-NP-Z2-9]{6}$/);
+    expect(await screen.findByText(/Chưa có bạn nào vào lớp/)).toBeInTheDocument();
+
+    // Một gia đình vào lớp từ máy khác.
+    const family = createGameStore(new MemoryRepo(), { persistent: true });
+    family.getState().attachClasses(server.api(null));
+    await family.getState().loadProfiles();
+    const an = await family.getState().createProfile({ name: "An", age: 6, species: "cu-meo" });
+    expect(await family.getState().joinClass(an.id, code)).toBe("ok");
+
+    fireEvent.click(screen.getByRole("button", { name: "Tải lại kết quả" }));
+    const table = await screen.findByRole("table", { name: "Tổng quan lớp" });
+    expect(within(table).getByText("An")).toBeInTheDocument();
+    expect(screen.getByText("1 học sinh đã vào lớp")).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText("Giao bài cho cả lớp:"), { target: { value: "rung-cong-tru" } });
+    fireEvent.click(screen.getByRole("button", { name: "Giao bài" }));
+    expect(await screen.findByText(/Đã giao!/)).toBeInTheDocument();
+    await family.getState().reportClass(an.id);
+    expect(family.getState().settings.assignedRegion).toBe("rung-cong-tru");
+
+    vi.spyOn(window, "confirm").mockReturnValue(true);
+    fireEvent.click(screen.getByRole("button", { name: "Xóa An khỏi lớp" }));
+    expect(await screen.findByText(/Chưa có bạn nào vào lớp/)).toBeInTheDocument();
+  });
+});
+
+describe("ClassJoinBox (family)", () => {
+  it("hides when there is no class server", () => {
+    const store = createGameStore(new MemoryRepo(), { persistent: true });
+    const { container } = render(
+      <GameProvider store={store}>
+        <ClassJoinBox profileId="x" settings={{ dailyLimitMinutes: 30, assignedRegion: null }} onChange={() => {}} />
+      </GameProvider>,
+    );
+    expect(container).toBeEmptyDOMElement();
+  });
+
+  it("joins with a code, explains what the teacher sees, and can leave", async () => {
+    const server = new MemoryClassServer();
+    const cls = await server.api("t").createClass("Lớp Mầm Chồi");
+    const store = createGameStore(new MemoryRepo(), { persistent: true });
+    store.getState().attachClasses(server.api(null));
+    await store.getState().loadProfiles();
+    const an = await store.getState().createProfile({ name: "An", age: 5, species: "cu-meo" });
+    const onChange = vi.fn();
+    const { rerender } = render(
+      <GameProvider store={store}>
+        <ClassJoinBox profileId={an.id} settings={store.getState().settings} onChange={onChange} />
+      </GameProvider>,
+    );
+    fireEvent.change(screen.getByLabelText("Mã lớp (6 ký tự)"), { target: { value: "zzzzzz" } });
+    fireEvent.click(screen.getByRole("button", { name: "Vào lớp" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Không tìm thấy lớp");
+
+    fireEvent.change(screen.getByLabelText("Mã lớp (6 ký tự)"), { target: { value: cls.code.toLowerCase() } });
+    fireEvent.click(screen.getByRole("button", { name: "Vào lớp" }));
+    await waitFor(() => expect(onChange).toHaveBeenCalled());
+    rerender(
+      <GameProvider store={store}>
+        <ClassJoinBox profileId={an.id} settings={store.getState().settings} onChange={onChange} />
+      </GameProvider>,
+    );
+    expect(screen.getByText(`Bé đang ở lớp Lớp Mầm Chồi (mã ${cls.code}).`)).toBeInTheDocument();
+    expect(screen.getByText(/Không gửi vỏ sò/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Rời lớp" }));
+    await waitFor(() => expect(store.getState().settings.classLink).toBeUndefined());
+  });
+});

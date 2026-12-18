@@ -288,6 +288,7 @@ Phản hồi chủ dự án: vai trò chưa rõ, tạo tài khoản khó, soạn
 0. **Ưu tiên phiên sau** (sau đợt phụ huynh/giáo viên + Đồi Âm Thanh):
    - ĐÃ thử thật với Supabase (2026-12-18): `npm run test:supabase` (cần `QDTT_IT_EMAIL`/`QDTT_IT_PASSWORD` của tài khoản thử trong `.env.local`, không commit) chạy test tích hợp (đồng bộ hồ sơ/tiến độ/cài đặt/giờ chơi/bộ đề/`progress.questions` giữa 2 máy + RLS) và E2E `e2e/supabase.spec.ts` (đăng nhập 2 trình duyệt, lớp đi theo). Cả hai tự bỏ qua nếu thiếu `QDTT_IT=1`, nên `npm run verify` không cần mạng. Dữ liệu thử tự dọn. Redirect URLs localhost đã thêm; còn thiếu địa chỉ bản chạy thật khi triển khai.
    - Chưa thử tự động: luồng email xác nhận / đặt lại mật khẩu (cần mở hộp thư).
+   - Lớp học trên mạng (mã lớp, bé vào lớp không cần tài khoản, giáo viên xem kết quả + giao bài): code + test xong, **chờ chủ dự án chạy `supabase/migrations/0002_classes.sql` trong SQL Editor**. Chi tiết: `docs/next/supabase-sync.md` mục "Lớp học trên mạng". Sau khi chạy: `npm run test:supabase` sẽ thử thật cả lớp học.
    - Lớp học qua mạng (mã lớp, học sinh vào bằng thẻ tên) — phác thảo cuối `docs/next/supabase-sync.md`.
    - Gói chính 2026-12-18 tối: 1,50 MB / 412 KB gzip (tăng từ 367 KB do hình + nội dung). Nếu cần giảm: xem mục 1 dưới.
 1. **Giảm gói chính.** Ban đầu `dist/assets/index-*.js` nặng 1,4 MB (394 KB gzip), sau khi bỏ trùng SVG còn 367 KB. Các phần lớn:

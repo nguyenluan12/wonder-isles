@@ -28,4 +28,13 @@
 ## Giới hạn đã biết / việc sau
 - `pull()` đọc tối đa 1000 dòng mỗi bảng (giới hạn mặc định của PostgREST). Khi bảng `playtime` lớn sẽ cần phân trang hoặc chỉ lấy 60 ngày gần nhất.
 - Hồ sơ, cài đặt và bộ câu hỏi giải quyết xung đột theo quy tắc "bẩn thì bản trên máy thắng". Nếu hai máy cùng sửa offline thì máy đồng bộ sau thắng.
-- Mốc C: giáo viên/lớp học, gồm bảng `classes`, `class_members`, `assignments` và RLS dựa trên `class_members`.
+- Mốc C — lớp học trên mạng: ĐÃ VIẾT CODE (2026-12-18), xem mục dưới.
+
+## Lớp học trên mạng (`supabase/migrations/0002_classes.sql`)
+- **CẦN CHỦ DỰ ÁN CHẠY MỘT LẦN:** Supabase Dashboard → SQL Editor → dán toàn bộ `0002_classes.sql` → Run. Chạy lại không sao (idempotent). Chưa chạy thì app báo "Máy chủ chưa bật lớp học trên mạng" (giáo viên) / "chưa sẵn sàng" (phụ huynh), không vỡ gì; `classes.integration.test.ts` tự bỏ qua.
+- Đã thử migration trên Postgres 14 cục bộ (giả lập `auth.uid()`, vai trò `anon`/`authenticated`): chạy được, chạy lại được; RLS chặn người lạ đọc lớp/thành viên, giáo viên khác không đọc/sửa/xóa được, không ai chèn thẳng `class_members`, bí mật sai không gửi báo cáo/không chiếm chỗ, xóa lớp xóa theo thành viên.
+- Thiết kế: giáo viên (đăng nhập) sở hữu `classes` (mã 6 ký tự không có I/O/0/1, bài giao `assignment` jsonb). Máy của bé **không cần tài khoản**: tạo `memberId` + bí mật 32 ký tự (lưu ở `ProfileSettings.classLink`), gọi RPC `join_class` / `report_to_class` / `leave_class` (security definer, so khớp sha256 của bí mật).
+- Báo cáo gửi lên (`MemberReport`, `state/classSync.ts`): tuổi, dải, loài thú, 7 ngày thời gian, `nodes/skills/errorTags/questions`, bài đang giao. Không gửi vỏ sò, nhà, sổ cái, cài đặt khác.
+- Khi gửi: sau mỗi bài học/lượt chơi và khi chọn hồ sơ (`reportClass`, lỗi mạng thì bỏ qua). Phản hồi mang bài cô giao: chỉ áp khi bài **mới** (khác lần nhận trước) để phụ huynh vẫn tự đổi được. Cô xóa bé khỏi lớp → máy bé quên lớp.
+- Giao diện: giáo viên → Lớp học → "Lớp học trên mạng" (`adult/OnlineClasses.tsx`, dùng chung `ClassResults` với lớp trên máy); phụ huynh → Bài tập → "Lớp học của bé" (`adult/ClassJoinBox.tsx`).
+- Giới hạn: chỉ giao được vùng của đảo cố định (bộ đề tự soạn nằm trong tài khoản giáo viên, máy bé không có). Việc sau: chia sẻ bộ đề cho lớp (bảng `class_sets` đọc qua RPC bằng bí mật thành viên).

@@ -1036,6 +1036,11 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 @keyframes pin-bob { 50% { transform: translateY(-6px) rotate(8deg); } }
 .class-bulk { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
 .class-ok { color: #15803d; font-weight: 800; }
+/* Lớp học trên mạng: mã lớp to, cách chữ để đọc cho phụ huynh */
+.online-classes { margin-top: 24px; border-top: 2px dashed #cbd5e1; padding-top: 12px; }
+.online-code strong { display: inline-block; font-size: 1.5rem; letter-spacing: 0.12em; background: #fef3c7; border: 2px solid #f59e0b; border-radius: 12px; padding: 4px 14px; }
+.class-join-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.class-join-form input { text-transform: uppercase; letter-spacing: 0.15em; width: 8.5em; }
 /* Hiệu ứng khi thú dùng đồ: ký hiệu bay lên; ngủ trên giường thì đắp chăn */
 .pet-fx { position: absolute; left: 50%; top: 18%; width: 0; height: 0; pointer-events: none; z-index: 2; }
 .pet-fx span { position: absolute; left: calc((var(--i) - 1) * 3.4cqw); font-weight: 900; font-size: 5.6cqw; text-shadow: 0 0.3cqw 0 #fff, 0 -0.3cqw 0 #fff, 0.3cqw 0 0 #fff, -0.3cqw 0 0 #fff; opacity: 0; animation: fx-rise 1.8s ease-out infinite; animation-delay: calc(var(--i) * 0.45s); }

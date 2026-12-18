@@ -65,6 +65,16 @@ export type ProfileSettings = {
   assignedRegion?: string | null;
   /** Lời nhắn ngắn kèm bài được giao. */
   assignedNote?: string;
+  /** Lớp học qua mạng mà bé đã vào (mã thành viên + bí mật do máy tạo; bài cô giao lần cuối đã nhận). */
+  classLink?: ClassLink;
+};
+
+export type ClassLink = {
+  code: string;
+  memberId: string;
+  secret: string;
+  className: string;
+  assignment?: { regionId: string | null; note?: string } | null;
 };
 
 export const DEFAULT_SETTINGS: ProfileSettings = { dailyLimitMinutes: null };

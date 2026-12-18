@@ -40,6 +40,8 @@ import {
   type ProgressRepo,
 } from "../platform/storage/model";
 import { UNCONFIGURED, type SyncService, type SyncStatus } from "../platform/remote/syncService";
+import { isClassesNotReady, newMemberLink, normalizeCode, type ClassApi, type ClassAssignment } from "../platform/remote/classes";
+import { memberReport } from "./classSync";
 import { applyLessonComplete, applySessionSummary } from "./apply";
 import { exportBackup, parseBackup, restoreBackup, type Backup, type RestoreResult } from "./backup";
 import { earn, EMPTY_LEDGER, spend } from "../core/wallet";
@@ -79,6 +81,16 @@ export type GameState = {
   /** Khôi phục (gộp) từ nội dung file sao lưu; null nếu file không hợp lệ. */
   restoreData(text: string): Promise<RestoreResult | null>;
   attachSync(service: SyncService): void;
+  /** Lớp học qua mạng (mặc định lấy từ dịch vụ đồng bộ; test gắn máy chủ giả). */
+  attachClasses(api: ClassApi | null): void;
+  /** Có máy chủ lớp học (để hiện ô "Vào lớp" / "Lớp học trên mạng"). */
+  classesOnline: boolean;
+  classApi(): ClassApi | null;
+  /** Gia đình cho bé vào lớp bằng mã cô giáo đưa. */
+  joinClass(profileId: string, code: string): Promise<"ok" | "bad-code" | "offline" | "not-ready">;
+  leaveClass(profileId: string): Promise<void>;
+  /** Gửi tóm tắt tiến độ lên lớp (nếu bé đã vào lớp) và nhận bài cô giao mới. Lỗi mạng thì bỏ qua, lần sau gửi lại. */
+  reportClass(profileId: string): Promise<void>;
   signInParent(email: string, password: string): Promise<void>;
   signUpParent(email: string, password: string): Promise<"signed-in" | "check-email">;
   signOutParent(): Promise<void>;
@@ -146,11 +158,25 @@ export function isSleeping(s: Pick<GameState, "playedToday" | "settings">): bool
   return isOverLimit(s.playedToday, s.settings.dailyLimitMinutes);
 }
 
+/**
+ * Áp bài cô giao cho cả lớp vào cài đặt của bé — chỉ khi bài đó MỚI (khác lần nhận trước), để phụ huynh vẫn tự đổi
+ * bài giao được mà không bị ghi đè ở lần đồng bộ sau.
+ */
+function withClassAssignment(settings: ProfileSettings, assignment: ClassAssignment | null): ProfileSettings {
+  const link = settings.classLink;
+  if (!link) return settings;
+  const same = JSON.stringify(link.assignment ?? null) === JSON.stringify(assignment ?? null);
+  if (same) return settings;
+  const applied = assignment?.regionId ? { assignedRegion: assignment.regionId, assignedNote: assignment.note || undefined } : {};
+  return { ...settings, ...applied, classLink: { ...link, assignment: assignment ?? null } };
+}
+
 export function createGameStore(repo: ProgressRepo, opts: Options): GameStore {
   const now = opts.now ?? Date.now;
   const newId = opts.newId ?? (() => crypto.randomUUID());
 
   let syncService: SyncService = UNCONFIGURED;
+  let classApi: ClassApi | null = null;
 
   return createStore<GameState>()((set, get) => {
     const active = () => {
@@ -178,6 +204,7 @@ export function createGameStore(repo: ProgressRepo, opts: Options): GameStore {
       homeToday: 0,
       customQuestions: [],
       sync: UNCONFIGURED.status(),
+      classesOnline: false,
 
       async loadProfiles() {
         set({ profiles: await repo.listProfiles() });
@@ -202,8 +229,68 @@ export function createGameStore(repo: ProgressRepo, opts: Options): GameStore {
         else get().signOut();
       },
 
+      attachClasses(api) {
+        classApi = api;
+        set({ classesOnline: api !== null });
+      },
+      classApi: () => classApi,
+
+      async joinClass(profileId, code) {
+        const profile = (await repo.listProfiles()).find((p) => p.id === profileId);
+        if (!classApi || !profile) return "offline";
+        const settings = await repo.getSettings(profileId);
+        const link = settings.classLink ?? newMemberLink();
+        let joined;
+        try {
+          joined = await classApi.join(code, link, profile.name);
+        } catch (e) {
+          return isClassesNotReady(e) ? "not-ready" : "offline";
+        }
+        if (!joined) return "bad-code";
+        await get().saveSettings(profileId, withClassAssignment({ ...settings, classLink: { code: normalizeCode(code), memberId: link.memberId, secret: link.secret, className: joined.className, assignment: null } }, joined.assignment));
+        await get().reportClass(profileId);
+        return "ok";
+      },
+
+      async leaveClass(profileId) {
+        const settings = await repo.getSettings(profileId);
+        if (!settings.classLink) return;
+        try {
+          await classApi?.leave(settings.classLink);
+        } catch {
+          // Mất mạng: vẫn rời lớp trên máy này; cô giáo có thể xóa tên khỏi lớp.
+        }
+        const { classLink: _gone, ...rest } = settings;
+        await get().saveSettings(profileId, rest);
+      },
+
+      async reportClass(profileId) {
+        if (!classApi) return;
+        const report = await get().getReport(profileId);
+        const link = report?.settings.classLink;
+        if (!report || !link) return;
+        let back;
+        try {
+          back = await classApi.report(link, memberReport(report));
+        } catch {
+          return;
+        }
+        const settings = await repo.getSettings(profileId);
+        if (!back) {
+          // Cô giáo đã xóa bé khỏi lớp.
+          const { classLink: _gone, ...rest } = settings;
+          await get().saveSettings(profileId, rest);
+          return;
+        }
+        if (!settings.classLink) return;
+        const next = withClassAssignment({ ...settings, classLink: { ...settings.classLink, className: back.className } }, back.assignment);
+        if (JSON.stringify(next) !== JSON.stringify(settings)) await get().saveSettings(profileId, next);
+      },
+
       attachSync(service) {
         syncService = service;
+        classApi = service.classes();
+        set({ classesOnline: classApi !== null });
         set({ sync: service.status() });
         service.subscribe((sync) => set({ sync }));
       },
@@ -269,6 +356,7 @@ export function createGameStore(repo: ProgressRepo, opts: Options): GameStore {
           repo.getPlaytime(id, homeTimeKey(today)),
         ]);
         set({ profile, progress, settings, playedToday, homeToday });
+        void get().reportClass(id);
       },
 
       signOut() {
@@ -279,6 +367,7 @@ export function createGameStore(repo: ProgressRepo, opts: Options): GameStore {
         const { profile, progress } = active();
         const r = applyLessonComplete(progress, profile, nodeId, { id: `lesson:${newId()}`, at: now() });
         await commit(r.profile, r.progress);
+        void get().reportClass(profile.id);
         return r.earned;
       },
 
@@ -288,6 +377,7 @@ export function createGameStore(repo: ProgressRepo, opts: Options): GameStore {
         const { profile, progress } = active();
         const r = applySessionSummary(progress, profile, found.region, nodeId, summary, now(), `session:${newId()}`);
         await commit(r.profile, r.progress);
+        void get().reportClass(profile.id);
         return r.earned;
       },
 

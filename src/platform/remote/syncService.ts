@@ -1,5 +1,6 @@
 import type { SyncedRepo } from "../storage/syncedRepo";
 import type { KeyValue } from "./types";
+import type { ClassApi } from "./classes";
 
 export type SyncState = "signed-out" | "idle" | "syncing" | "error" | "offline";
 /** Thông báo sau khi quay lại từ liên kết trong email. */
@@ -29,6 +30,8 @@ export interface SyncService {
   resetPassword(email: string): Promise<void>;
   /** Đặt mật khẩu mới (sau khi mở liên kết đặt lại). */
   updatePassword(password: string): Promise<void>;
+  /** Lớp học qua mạng (cùng máy chủ); null nếu chưa cấu hình. */
+  classes(): ClassApi | null;
 }
 
 export const UNCONFIGURED: SyncService = {
@@ -40,6 +43,7 @@ export const UNCONFIGURED: SyncService = {
   syncNow: async () => {},
   resetPassword: async () => {},
   updatePassword: async () => {},
+  classes: () => null,
 };
 
 /** Địa chỉ quay về sau khi bấm liên kết trong email: đúng trang này, mở thẳng góc người lớn. */
@@ -62,6 +66,7 @@ export function remoteConfig(): { url: string; key: string } | null {
 export async function createSupabaseSync(repo: SyncedRepo, kv: KeyValue, config: { url: string; key: string }): Promise<SyncService> {
   const [{ createClient }, { SupabaseRemote }] = await Promise.all([import("@supabase/supabase-js"), import("./supabaseRemote")]);
   const client = createClient(config.url, config.key, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, flowType: "pkce" } });
+  const classApi = (await import("./classes")).supabaseClassApi(client);
 
   let user: { id: string; email: string | null } | null = null;
   let status: SyncStatus = { configured: true, email: null, state: "signed-out", lastSyncAt: null, error: null, pending: repo.pendingCount() };
@@ -178,6 +183,7 @@ export async function createSupabaseSync(repo: SyncedRepo, kv: KeyValue, config:
       await setUser(null);
     },
     syncNow,
+    classes: () => classApi,
   };
 }
 

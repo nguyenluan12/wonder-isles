@@ -17,6 +17,8 @@ import { useAdultRole, type AdultRole } from "./adult/role";
 import { CompanionArt } from "../components/CompanionArt";
 import { ClassOverview } from "./ClassOverview";
 import { AssignPanel } from "./AssignPanel";
+import { ClassJoinBox } from "./adult/ClassJoinBox";
+import { OnlineClasses } from "./adult/OnlineClasses";
 import { Certificate } from "../components/Certificate";
 import { WorksheetPanel } from "./WorksheetPanel";
 import { weekSummary } from "./weekSummary";
@@ -210,6 +212,14 @@ function Report({ profileId }: { profileId: string }) {
 
       {part === "work" && (
         <>
+      <ClassJoinBox
+        profileId={profile.id}
+        settings={settings}
+        onChange={async () => {
+          const next = await getReport(profile.id);
+          if (next) setReport(next);
+        }}
+      />
       <AssignPanel
         tier={profile.tier}
         progress={progress}
@@ -440,6 +450,7 @@ function AdultArea({ role, onSwitch }: { role: AdultRole; onSwitch(): void }) {
           <>
             <AddStudents />
             {profiles.length > 0 && <ClassOverview onOpen={(id) => setSelected(id)} />}
+            <OnlineClasses />
           </>
         ))}
 
