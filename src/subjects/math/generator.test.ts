@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { validateItem } from "../../content/validate";
 import type {
   Difficulty,
+  MemoryFlipPayload,
   MultipleChoicePayload,
   NumberInputPayload,
   Tier,
@@ -107,6 +108,33 @@ describe("generateMath", () => {
     const req = { skillId: "math.add", tier: "choi" as const, difficulty: 3 as const, count: 4, seed: 99 };
     expect(generateMath(req)).toEqual(generateMath(req));
     expect(generateMath(req)).toHaveLength(4);
+  });
+
+  it("sometimes turns an easy Chồi round into a memory match of sums and results", () => {
+    const items = Array.from({ length: 60 }, (_, seed) => generateMath({ skillId: "math.add", tier: "choi", difficulty: 1, count: 1, seed })[0]!);
+    const memory = items.filter((i) => i.minigame === "memory-flip");
+    expect(memory.length).toBeGreaterThan(4);
+    expect(memory.length).toBeLessThan(25);
+    for (const item of memory) {
+      expect(validateItem(item).ok).toBe(true);
+      const { pairs } = item.payload as MemoryFlipPayload;
+      expect(pairs.length).toBeGreaterThanOrEqual(3);
+      const results = pairs.map((p) => p.right.text);
+      expect(new Set(results).size).toBe(results.length);
+      for (const p of pairs) {
+        const [a, b] = p.left.text!.split(" + ").map(Number);
+        expect(String(a! + b!)).toBe(p.right.text);
+        expect(a! + b!).toBeLessThanOrEqual(20);
+      }
+    }
+  });
+
+  it("keeps harder rounds, Mầm and Tán as before", () => {
+    for (let seed = 0; seed < 40; seed++) {
+      for (const [tier, difficulty] of [["mam", 1], ["choi", 3], ["tan", 1]] as const) {
+        expect(generateMath({ skillId: "math.sub", tier, difficulty, count: 1, seed })[0]!.minigame).not.toBe("memory-flip");
+      }
+    }
   });
 
   it("throws for unknown skills", () => {

@@ -157,12 +157,49 @@ export function problemToItem(skillId: string, tier: Tier, difficulty: Difficult
   };
 }
 
+/** Phần câu Chồi dễ (độ khó 1–2) thành trò lật thẻ "phép tính ↔ kết quả". */
+export const MEMORY_SHARE = 0.2;
+
+/** Lật thẻ: 3–4 phép tính khác kết quả nhau, mỗi phép đi cặp với kết quả của nó. */
+export function memoryItem(skillId: string, op: MathOp, difficulty: Difficulty, rng: Rng): Item | null {
+  const s = PROBLEM_SPECS.choi[difficulty];
+  const want = difficulty >= 2 ? 4 : 3;
+  const picked: Problem[] = [];
+  for (let i = 0; i < 200 && picked.length < want; i++) {
+    const p = generateProblem(op, s, rng);
+    if (!picked.some((q) => q.answer === p.answer)) picked.push(p);
+  }
+  if (picked.length < want) return null;
+  const sums = picked.map((p) => `${p.a} ${SIGN[p.op]} ${p.b}`);
+  return {
+    id: `${skillId}:choi:memory:${sums.join(",")}`,
+    skillId,
+    tier: "choi",
+    difficulty,
+    promptLang: "vi-VN",
+    minigame: "memory-flip",
+    prompt: "Lật thẻ: tìm phép tính và kết quả của nó!",
+    hints: [
+      "Lúc đầu nhìn thật kỹ chỗ của từng thẻ nhé.",
+      "Tính nhẩm phép tính trên thẻ vừa lật, rồi tìm thẻ có kết quả đó.",
+      picked.map((p, i) => `${sums[i]} = ${p.answer}`).join(" · "),
+    ],
+    payload: { pairs: picked.map((p, i) => ({ left: { text: sums[i]! }, right: { text: String(p.answer) } })) },
+  };
+}
+
 export function generateMath(req: GenerateRequest): Item[] {
   if (req.skillId === "math.mul" || req.skillId === "math.div") return generateMulDiv(req);
   if (req.skillId === "math.shapes") return generateShapes(req);
   const op = MATH_SKILL_OPS[req.skillId];
   if (!op) throw new Error(`Unknown math skill: ${req.skillId}`);
   const rng = mulberry32(req.seed);
+  // Bộ sinh riêng cho quyết định "lật thẻ" để các phép tính theo seed cũ giữ nguyên.
+  const pick = mulberry32(req.seed ^ 0x2f6b3a1d);
+  if (req.tier === "choi" && req.difficulty <= 2 && req.count === 1 && pick() < MEMORY_SHARE) {
+    const memory = memoryItem(req.skillId, op, req.difficulty, pick);
+    if (memory) return [memory];
+  }
   const s = PROBLEM_SPECS[req.tier][req.difficulty];
   return Array.from({ length: req.count }, () =>
     problemToItem(req.skillId, req.tier, req.difficulty, generateProblem(op, s, rng), rng),
