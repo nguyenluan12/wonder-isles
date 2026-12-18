@@ -30,6 +30,7 @@ export function DevGallery() {
       <section className="dev-magnet">
         <h2>Nam châm</h2>
         <MagnetDemo />
+        <LightDemo />
       </section>
       <section className="dev-memory">
         <h2>Lật thẻ</h2>
@@ -88,5 +89,11 @@ function MemoryDemo() {
 function MagnetDemo() {
   const { Component } = getPlugin("magnet-lab");
   const item = { id: "dev.magnet", skillId: "phys.magnets", tier: "choi", difficulty: 2, minigame: "magnet-lab", prompt: "?", hints: ["", "", ""], payload: { object: { asset: "scissors", name: "Lưỡi kéo" }, magnetic: true } };
+  return <Component item={item as never} tier="choi" hintLevel={0} onAnswer={() => undefined} />;
+}
+
+function LightDemo() {
+  const { Component } = getPlugin("light-lab");
+  const item = { id: "dev.light", skillId: "phys.light", tier: "choi", difficulty: 2, minigame: "light-lab", prompt: "?", hints: ["", "", ""], payload: { object: { asset: "teddy", name: "Gấu bông" }, transparent: false } };
   return <Component item={item as never} tier="choi" hintLevel={0} onAnswer={() => undefined} />;
 }

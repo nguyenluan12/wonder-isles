@@ -12361,5 +12361,320 @@
       },
       "magnetic": false
     }
+  },
+  {
+    "id": "ph3.mam.117",
+    "skillId": "phys.light",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "light-lab",
+    "prompt": "Thí nghiệm: chiếu đèn pin vào tấm kính cửa sổ, ánh sáng có đi qua không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem em có nhìn xuyên qua vật này được không nhé.",
+      "Vật trong suốt cho ánh sáng đi qua; vật khác chắn ánh sáng và tạo bóng.",
+      "Tấm kính cửa sổ trong suốt nên ánh sáng đi qua được."
+    ],
+    "payload": {
+      "object": {
+        "asset": "window",
+        "name": "Tấm kính cửa sổ"
+      },
+      "transparent": true
+    }
+  },
+  {
+    "id": "ph3.mam.118",
+    "skillId": "phys.light",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "light-lab",
+    "prompt": "Thí nghiệm: chiếu đèn pin vào gấu bông, ánh sáng có đi qua không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem em có nhìn xuyên qua vật này được không nhé.",
+      "Vật trong suốt cho ánh sáng đi qua; vật khác chắn ánh sáng và tạo bóng.",
+      "Gấu bông không trong suốt nên chắn ánh sáng và tạo ra bóng."
+    ],
+    "payload": {
+      "object": {
+        "asset": "teddy",
+        "name": "Gấu bông"
+      },
+      "transparent": false
+    }
+  },
+  {
+    "id": "ph3.mam.119",
+    "skillId": "phys.light",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "light-lab",
+    "prompt": "Thí nghiệm: chiếu đèn pin vào mắt kính, ánh sáng có đi qua không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem em có nhìn xuyên qua vật này được không nhé.",
+      "Vật trong suốt cho ánh sáng đi qua; vật khác chắn ánh sáng và tạo bóng.",
+      "Mắt kính trong suốt nên ánh sáng đi qua được."
+    ],
+    "payload": {
+      "object": {
+        "asset": "glasses",
+        "name": "Mắt kính"
+      },
+      "transparent": true
+    }
+  },
+  {
+    "id": "ph3.mam.120",
+    "skillId": "phys.light",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "light-lab",
+    "prompt": "Thí nghiệm: chiếu đèn pin vào quả bóng, ánh sáng có đi qua không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem em có nhìn xuyên qua vật này được không nhé.",
+      "Vật trong suốt cho ánh sáng đi qua; vật khác chắn ánh sáng và tạo bóng.",
+      "Quả bóng không trong suốt nên chắn ánh sáng và tạo ra bóng."
+    ],
+    "payload": {
+      "object": {
+        "asset": "ball",
+        "name": "Quả bóng"
+      },
+      "transparent": false
+    }
+  },
+  {
+    "id": "ph3.mam.121",
+    "skillId": "phys.light",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "light-lab",
+    "prompt": "Thí nghiệm: chiếu đèn pin vào quả táo, ánh sáng có đi qua không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem em có nhìn xuyên qua vật này được không nhé.",
+      "Vật trong suốt cho ánh sáng đi qua; vật khác chắn ánh sáng và tạo bóng.",
+      "Quả táo không trong suốt nên chắn ánh sáng và tạo ra bóng."
+    ],
+    "payload": {
+      "object": {
+        "asset": "apple",
+        "name": "Quả táo"
+      },
+      "transparent": false
+    }
+  },
+  {
+    "id": "ph3.choi.133",
+    "skillId": "phys.light",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "light-lab",
+    "prompt": "Thí nghiệm: chiếu đèn pin vào nước trong, ánh sáng có đi qua không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem em có nhìn xuyên qua vật này được không nhé.",
+      "Vật trong suốt cho ánh sáng đi qua; vật khác chắn ánh sáng và tạo bóng.",
+      "Nước trong trong suốt nên ánh sáng đi qua được."
+    ],
+    "payload": {
+      "object": {
+        "asset": "water-drop",
+        "name": "Nước trong"
+      },
+      "transparent": true
+    }
+  },
+  {
+    "id": "ph3.choi.134",
+    "skillId": "phys.light",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "light-lab",
+    "prompt": "Thí nghiệm: chiếu đèn pin vào quyển sách, ánh sáng có đi qua không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem em có nhìn xuyên qua vật này được không nhé.",
+      "Vật trong suốt cho ánh sáng đi qua; vật khác chắn ánh sáng và tạo bóng.",
+      "Quyển sách không trong suốt nên chắn ánh sáng và tạo ra bóng."
+    ],
+    "payload": {
+      "object": {
+        "asset": "book",
+        "name": "Quyển sách"
+      },
+      "transparent": false
+    }
+  },
+  {
+    "id": "ph3.choi.135",
+    "skillId": "phys.light",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "light-lab",
+    "prompt": "Thí nghiệm: chiếu đèn pin vào cánh cửa gỗ, ánh sáng có đi qua không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem em có nhìn xuyên qua vật này được không nhé.",
+      "Vật trong suốt cho ánh sáng đi qua; vật khác chắn ánh sáng và tạo bóng.",
+      "Cánh cửa gỗ không trong suốt nên chắn ánh sáng và tạo ra bóng."
+    ],
+    "payload": {
+      "object": {
+        "asset": "door",
+        "name": "Cánh cửa gỗ"
+      },
+      "transparent": false
+    }
+  },
+  {
+    "id": "ph3.choi.136",
+    "skillId": "phys.light",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "light-lab",
+    "prompt": "Thí nghiệm: chiếu đèn pin vào mắt kính, ánh sáng có đi qua không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem em có nhìn xuyên qua vật này được không nhé.",
+      "Vật trong suốt cho ánh sáng đi qua; vật khác chắn ánh sáng và tạo bóng.",
+      "Mắt kính trong suốt nên ánh sáng đi qua được."
+    ],
+    "payload": {
+      "object": {
+        "asset": "glasses",
+        "name": "Mắt kính"
+      },
+      "transparent": true
+    }
+  },
+  {
+    "id": "ph3.choi.137",
+    "skillId": "phys.light",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "light-lab",
+    "prompt": "Thí nghiệm: chiếu đèn pin vào cái ghế, ánh sáng có đi qua không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem em có nhìn xuyên qua vật này được không nhé.",
+      "Vật trong suốt cho ánh sáng đi qua; vật khác chắn ánh sáng và tạo bóng.",
+      "Cái ghế không trong suốt nên chắn ánh sáng và tạo ra bóng."
+    ],
+    "payload": {
+      "object": {
+        "asset": "chair",
+        "name": "Cái ghế"
+      },
+      "transparent": false
+    }
+  },
+  {
+    "id": "ph3.tan.159",
+    "skillId": "phys.light",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "light-lab",
+    "prompt": "Thí nghiệm: chiếu đèn pin vào tấm kính cửa sổ, ánh sáng có đi qua không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem em có nhìn xuyên qua vật này được không nhé.",
+      "Vật trong suốt cho ánh sáng đi qua; vật khác chắn ánh sáng và tạo bóng.",
+      "Tấm kính cửa sổ trong suốt nên ánh sáng đi qua được."
+    ],
+    "payload": {
+      "object": {
+        "asset": "window",
+        "name": "Tấm kính cửa sổ"
+      },
+      "transparent": true
+    }
+  },
+  {
+    "id": "ph3.tan.160",
+    "skillId": "phys.light",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "light-lab",
+    "prompt": "Thí nghiệm: chiếu đèn pin vào hòn đá, ánh sáng có đi qua không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem em có nhìn xuyên qua vật này được không nhé.",
+      "Vật trong suốt cho ánh sáng đi qua; vật khác chắn ánh sáng và tạo bóng.",
+      "Hòn đá không trong suốt nên chắn ánh sáng và tạo ra bóng."
+    ],
+    "payload": {
+      "object": {
+        "asset": "stone",
+        "name": "Hòn đá"
+      },
+      "transparent": false
+    }
+  },
+  {
+    "id": "ph3.tan.161",
+    "skillId": "phys.light",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "light-lab",
+    "prompt": "Thí nghiệm: chiếu đèn pin vào khúc gỗ, ánh sáng có đi qua không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem em có nhìn xuyên qua vật này được không nhé.",
+      "Vật trong suốt cho ánh sáng đi qua; vật khác chắn ánh sáng và tạo bóng.",
+      "Khúc gỗ không trong suốt nên chắn ánh sáng và tạo ra bóng."
+    ],
+    "payload": {
+      "object": {
+        "asset": "log",
+        "name": "Khúc gỗ"
+      },
+      "transparent": false
+    }
+  },
+  {
+    "id": "ph3.tan.162",
+    "skillId": "phys.light",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "light-lab",
+    "prompt": "Thí nghiệm: chiếu đèn pin vào nước trong, ánh sáng có đi qua không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem em có nhìn xuyên qua vật này được không nhé.",
+      "Vật trong suốt cho ánh sáng đi qua; vật khác chắn ánh sáng và tạo bóng.",
+      "Nước trong trong suốt nên ánh sáng đi qua được."
+    ],
+    "payload": {
+      "object": {
+        "asset": "water-drop",
+        "name": "Nước trong"
+      },
+      "transparent": true
+    }
+  },
+  {
+    "id": "ph3.tan.163",
+    "skillId": "phys.light",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "light-lab",
+    "prompt": "Thí nghiệm: chiếu đèn pin vào gấu bông, ánh sáng có đi qua không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem em có nhìn xuyên qua vật này được không nhé.",
+      "Vật trong suốt cho ánh sáng đi qua; vật khác chắn ánh sáng và tạo bóng.",
+      "Gấu bông không trong suốt nên chắn ánh sáng và tạo ra bóng."
+    ],
+    "payload": {
+      "object": {
+        "asset": "teddy",
+        "name": "Gấu bông"
+      },
+      "transparent": false
+    }
   }
 ]

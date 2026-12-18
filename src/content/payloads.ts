@@ -85,6 +85,13 @@ export const MagnetLabPayloadSchema = z.object({
   misconceptionTag: z.string().min(1).optional(),
 });
 
+/** Thí nghiệm đèn pin: vật cho ánh sáng đi qua (trong suốt) hay chắn lại (tạo bóng). */
+export const LightLabPayloadSchema = z.object({
+  object: z.object({ asset: z.string().min(1), name: z.string().min(1) }),
+  transparent: z.boolean(),
+  misconceptionTag: z.string().min(1).optional(),
+});
+
 export const SortBinsPayloadSchema = z
   .object({
     bins: z
@@ -108,4 +115,5 @@ export const PAYLOAD_SCHEMAS: Record<MiniGameType, z.ZodType> = {
   "sort-bins": SortBinsPayloadSchema,
   "memory-flip": MemoryFlipPayloadSchema,
   "magnet-lab": MagnetLabPayloadSchema,
+  "light-lab": LightLabPayloadSchema,
 };

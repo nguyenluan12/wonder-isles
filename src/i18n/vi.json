@@ -208,7 +208,11 @@
     "attracted": "Bị hút",
     "notAttracted": "Không bị hút",
     "resultAttracted": "{{name}} bị nam châm hút!",
-    "resultNotAttracted": "{{name}} không bị hút."
+    "resultNotAttracted": "{{name}} không bị hút.",
+    "lightThrough": "Cho ánh sáng đi qua",
+    "lightBlocked": "Chắn ánh sáng",
+    "resultThrough": "Ánh sáng đi qua {{name}}!",
+    "resultBlocked": "{{name}} chắn ánh sáng, tạo ra cái bóng."
   },
   "placement": {
     "title": "Kiểm tra hành trang!",

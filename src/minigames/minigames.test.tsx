@@ -4,6 +4,7 @@ import type { Item, MiniGameType } from "../content/types";
 import { REVEAL_MS } from "./float-sink-lab";
 import { FLIP_BACK_MS, previewMs } from "./memory-flip";
 import { PULL_MS } from "./magnet-lab";
+import { SHINE_MS } from "./light-lab";
 import { getPlugin } from "./registry";
 import type { HintLevel } from "./types";
 
@@ -22,7 +23,7 @@ afterEach(() => vi.useRealTimers());
 
 describe("registry", () => {
   it("has a plugin for every minigame type whose schema accepts its payloads", () => {
-    for (const type of ["multiple-choice", "number-input", "drag-match", "order-sequence", "listen-choose", "float-sink-lab", "sort-bins", "memory-flip", "magnet-lab"] as const) {
+    for (const type of ["multiple-choice", "number-input", "drag-match", "order-sequence", "listen-choose", "float-sink-lab", "sort-bins", "memory-flip", "magnet-lab", "light-lab"] as const) {
       expect(getPlugin(type).type).toBe(type);
     }
   });
@@ -329,6 +330,39 @@ describe("magnet-lab", () => {
   it("highlights the right button at hint level 3", () => {
     renderPlugin(makeItem("magnet-lab", ring), 3);
     expect(screen.getByRole("button", { name: /Không bị hút/ })).toHaveAttribute("data-hint", "true");
+  });
+});
+
+describe("light-lab", () => {
+  const glass = { object: { asset: "window", name: "Tấm kính" }, transparent: true };
+  const book = { object: { asset: "book", name: "Quyển sách" }, transparent: false };
+
+  it("switches on the torch, then reports a correct prediction and shows light on the wall", () => {
+    vi.useFakeTimers();
+    const { onAnswer, container } = renderPlugin(makeItem("light-lab", glass));
+    fireEvent.click(screen.getByRole("button", { name: /Cho ánh sáng đi qua/ }));
+    expect(container.querySelector(".llab")).toHaveAttribute("data-on", "true");
+    expect(onAnswer).not.toHaveBeenCalled();
+    act(() => vi.advanceTimersByTime(SHINE_MS));
+    expect(onAnswer).toHaveBeenCalledWith({ correct: true });
+    expect(screen.getByRole("status")).toHaveTextContent("Ánh sáng đi qua Tấm kính!");
+    expect(container.querySelector(".llab-spot")).not.toBeNull();
+    expect(container.querySelector(".llab-shadow")).toBeNull();
+  });
+
+  it("casts a shadow behind something that blocks light", () => {
+    vi.useFakeTimers();
+    const { onAnswer, container } = renderPlugin(makeItem("light-lab", book));
+    fireEvent.click(screen.getByRole("button", { name: /Cho ánh sáng đi qua/ }));
+    act(() => vi.advanceTimersByTime(SHINE_MS));
+    expect(onAnswer).toHaveBeenCalledWith({ correct: false });
+    expect(screen.getByRole("status")).toHaveTextContent("Quyển sách chắn ánh sáng, tạo ra cái bóng.");
+    expect(container.querySelector(".llab-shadow")).not.toBeNull();
+  });
+
+  it("highlights the right button at hint level 3", () => {
+    renderPlugin(makeItem("light-lab", book), 3);
+    expect(screen.getByRole("button", { name: /Chắn ánh sáng/ })).toHaveAttribute("data-hint", "true");
   });
 });
 

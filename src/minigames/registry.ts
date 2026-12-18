@@ -4,6 +4,7 @@ import { floatSinkLabPlugin } from "./float-sink-lab";
 import { listenChoosePlugin } from "./listen-choose";
 import { memoryFlipPlugin } from "./memory-flip";
 import { magnetLabPlugin } from "./magnet-lab";
+import { lightLabPlugin } from "./light-lab";
 import { multipleChoicePlugin } from "./multiple-choice";
 import { numberInputPlugin } from "./number-input";
 import { orderSequencePlugin } from "./order-sequence";
@@ -21,6 +22,7 @@ const PLUGINS = {
   "sort-bins": sortBinsPlugin,
   "memory-flip": memoryFlipPlugin,
   "magnet-lab": magnetLabPlugin,
+  "light-lab": lightLabPlugin,
 } satisfies { [K in MiniGameType]: MiniGamePlugin<never> | MiniGamePlugin<any> };
 
 export function getPlugin(type: MiniGameType): MiniGamePlugin<unknown> {
