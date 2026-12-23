@@ -12948,5 +12948,530 @@
       ],
       "answerId": "milk"
     }
+  },
+  {
+    "id": "en.mam.201",
+    "skillId": "en.reading",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe truyện tiếng Anh và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Nghe từ cuối câu: I see a …",
+      "“I see a cat.” — cat là con mèo."
+    ],
+    "payload": {
+      "say": "I see a cat.",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "cat",
+          "asset": "cat"
+        },
+        {
+          "id": "dog",
+          "asset": "dog",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "fish",
+          "asset": "fish",
+          "errorTag": "en.reading-detail"
+        }
+      ],
+      "answerId": "cat"
+    }
+  },
+  {
+    "id": "en.mam.202",
+    "skillId": "en.reading",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe truyện tiếng Anh và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Bạn nhỏ có một quả … màu đỏ.",
+      "“I have a red ball.” — ball là quả bóng."
+    ],
+    "payload": {
+      "say": "I have a red ball.",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "apple",
+          "asset": "apple",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "duck",
+          "asset": "duck",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "ball",
+          "asset": "ball"
+        }
+      ],
+      "answerId": "ball"
+    }
+  },
+  {
+    "id": "en.mam.203",
+    "skillId": "en.reading",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe truyện tiếng Anh và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Con vật to lớn: a big …",
+      "“Look! A big bear.” — bear là con gấu."
+    ],
+    "payload": {
+      "say": "Look! A big bear.",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "frog",
+          "asset": "frog",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "bear",
+          "asset": "bear"
+        },
+        {
+          "id": "rabbit",
+          "asset": "rabbit",
+          "errorTag": "en.reading-detail"
+        }
+      ],
+      "answerId": "bear"
+    }
+  },
+  {
+    "id": "en.mam.204",
+    "skillId": "en.reading",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe truyện tiếng Anh và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Con vật biết bơi.",
+      "“The duck can swim.” — duck là con vịt."
+    ],
+    "payload": {
+      "say": "The duck can swim.",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "duck",
+          "asset": "duck"
+        },
+        {
+          "id": "cat",
+          "asset": "cat",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "bird",
+          "asset": "bird",
+          "errorTag": "en.reading-detail"
+        }
+      ],
+      "answerId": "duck"
+    }
+  },
+  {
+    "id": "en.mam.205",
+    "skillId": "en.reading",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe truyện tiếng Anh và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Good morning là chào buổi sáng.",
+      "“The sun is up. Good morning!” — sun là mặt trời — buổi sáng."
+    ],
+    "payload": {
+      "say": "The sun is up. Good morning!",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "moon",
+          "asset": "moon",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "star",
+          "asset": "star",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "sun",
+          "asset": "sun"
+        }
+      ],
+      "answerId": "sun"
+    }
+  },
+  {
+    "id": "en.mam.206",
+    "skillId": "en.reading",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe truyện tiếng Anh và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Good night là chúc ngủ ngon.",
+      "“Good night! I see the moon.” — moon là mặt trăng — buổi tối."
+    ],
+    "payload": {
+      "say": "Good night! I see the moon.",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "rain",
+          "asset": "rain",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "moon",
+          "asset": "moon"
+        },
+        {
+          "id": "sun",
+          "asset": "sun",
+          "errorTag": "en.reading-detail"
+        }
+      ],
+      "answerId": "moon"
+    }
+  },
+  {
+    "id": "en.mam.207",
+    "skillId": "en.reading",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe truyện tiếng Anh và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Trời mưa thì cần mang gì?",
+      "“It is raining. Take your umbrella!” — umbrella là cái ô."
+    ],
+    "payload": {
+      "say": "It is raining. Take your umbrella!",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "umbrella",
+          "asset": "umbrella"
+        },
+        {
+          "id": "hat",
+          "asset": "hat",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "sock",
+          "asset": "sock",
+          "errorTag": "en.reading-detail"
+        }
+      ],
+      "answerId": "umbrella"
+    }
+  },
+  {
+    "id": "en.mam.208",
+    "skillId": "en.reading",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe truyện tiếng Anh và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Bạn nhỏ ăn quả gì?",
+      "“I am hungry. I eat a banana.” — banana là quả chuối."
+    ],
+    "payload": {
+      "say": "I am hungry. I eat a banana.",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "apple",
+          "asset": "apple",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "cake",
+          "asset": "cake",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "banana",
+          "asset": "banana"
+        }
+      ],
+      "answerId": "banana"
+    }
+  },
+  {
+    "id": "en.mam.209",
+    "skillId": "en.reading",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "listen-choose",
+    "prompt": "Nghe truyện tiếng Anh và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Con ếch màu gì?",
+      "“The frog is green.” — green là màu xanh lá."
+    ],
+    "payload": {
+      "say": "The frog is green.",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "yellow",
+          "asset": "yellow",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "green",
+          "asset": "green"
+        },
+        {
+          "id": "red",
+          "asset": "red",
+          "errorTag": "en.reading-detail"
+        }
+      ],
+      "answerId": "green"
+    }
+  },
+  {
+    "id": "en.mam.210",
+    "skillId": "en.reading",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "listen-choose",
+    "prompt": "Nghe truyện tiếng Anh và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Cái mũ màu gì?",
+      "“My hat is yellow.” — yellow là màu vàng."
+    ],
+    "payload": {
+      "say": "My hat is yellow.",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "yellow",
+          "asset": "yellow"
+        },
+        {
+          "id": "blue",
+          "asset": "blue",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "black",
+          "asset": "black",
+          "errorTag": "en.reading-detail"
+        }
+      ],
+      "answerId": "yellow"
+    }
+  },
+  {
+    "id": "en.mam.211",
+    "skillId": "en.reading",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "listen-choose",
+    "prompt": "Nghe truyện tiếng Anh và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Bạn nhỏ uống gì?",
+      "“I drink milk in my cup.” — milk là sữa."
+    ],
+    "payload": {
+      "say": "I drink milk in my cup.",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "egg",
+          "asset": "egg",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "cake",
+          "asset": "cake",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "milk",
+          "asset": "milk"
+        }
+      ],
+      "answerId": "milk"
+    }
+  },
+  {
+    "id": "en.mam.212",
+    "skillId": "en.reading",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "listen-choose",
+    "prompt": "Nghe truyện tiếng Anh và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Con chim đậu ở đâu?",
+      "“The bird is in the tree.” — tree là cái cây."
+    ],
+    "payload": {
+      "say": "The bird is in the tree.",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "chair",
+          "asset": "chair",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "tree",
+          "asset": "tree"
+        },
+        {
+          "id": "bed",
+          "asset": "bed",
+          "errorTag": "en.reading-detail"
+        }
+      ],
+      "answerId": "tree"
+    }
+  },
+  {
+    "id": "en.mam.213",
+    "skillId": "en.reading",
+    "tier": "mam",
+    "difficulty": 4,
+    "minigame": "listen-choose",
+    "prompt": "Nghe truyện tiếng Anh và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Happy birthday là chúc mừng sinh nhật.",
+      "“Happy birthday! Here is a cake.” — cake là bánh ngọt — sinh nhật."
+    ],
+    "payload": {
+      "say": "Happy birthday! Here is a cake.",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "cake",
+          "asset": "cake"
+        },
+        {
+          "id": "egg",
+          "asset": "egg",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "milk",
+          "asset": "milk",
+          "errorTag": "en.reading-detail"
+        }
+      ],
+      "answerId": "cake"
+    }
+  },
+  {
+    "id": "en.mam.214",
+    "skillId": "en.reading",
+    "tier": "mam",
+    "difficulty": 4,
+    "minigame": "listen-choose",
+    "prompt": "Nghe truyện tiếng Anh và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Chú chó ngủ ở đâu?",
+      "“The dog sleeps on the bed.” — bed là cái giường."
+    ],
+    "payload": {
+      "say": "The dog sleeps on the bed.",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "chair",
+          "asset": "chair",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "tree",
+          "asset": "tree",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "bed",
+          "asset": "bed"
+        }
+      ],
+      "answerId": "bed"
+    }
+  },
+  {
+    "id": "en.mam.215",
+    "skillId": "en.reading",
+    "tier": "mam",
+    "difficulty": 4,
+    "minigame": "listen-choose",
+    "prompt": "Nghe truyện tiếng Anh và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Bạn nhỏ đi học bằng gì?",
+      "“I go to school by bus.” — bus là xe buýt."
+    ],
+    "payload": {
+      "say": "I go to school by bus.",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "ball",
+          "asset": "ball",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "bus",
+          "asset": "bus"
+        },
+        {
+          "id": "duck",
+          "asset": "duck",
+          "errorTag": "en.reading-detail"
+        }
+      ],
+      "answerId": "bus"
+    }
   }
 ]

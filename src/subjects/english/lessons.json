@@ -638,6 +638,79 @@
     ]
   },
   {
+    "id": "lesson.goc-truyen.mam",
+    "regionId": "goc-truyen",
+    "tier": "mam",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Chào mừng đến Góc Truyện Tranh! Bác Ếch kể truyện bằng tiếng Anh, em nghe thật kỹ nhé."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "cat",
+            "count": 1
+          }
+        ],
+        "caption": "“I see a cat.” — Tớ thấy một con mèo."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "sun",
+            "count": 1
+          }
+        ],
+        "caption": "“The sun is up. Good morning!” — Mặt trời lên rồi. Chào buổi sáng!"
+      },
+      {
+        "type": "say",
+        "text": "Nghe xong, em chạm vào hình đúng với câu chuyện nhé. Mình thử nào!"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.goc-truyen.mam.1",
+          "skillId": "en.reading",
+          "tier": "mam",
+          "difficulty": 1,
+          "minigame": "listen-choose",
+          "prompt": "Nghe truyện tiếng Anh và chạm vào hình đúng nhé!",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Bấm loa để nghe lại nhé!",
+            "Nghe từ cuối câu: I see a …",
+            "“I see a dog.” — dog là con chó."
+          ],
+          "payload": {
+            "say": "I see a dog.",
+            "lang": "en-US",
+            "choices": [
+              {
+                "id": "cat",
+                "asset": "cat",
+                "errorTag": "en.reading-detail"
+              },
+              {
+                "id": "dog",
+                "asset": "dog"
+              },
+              {
+                "id": "fish",
+                "asset": "fish",
+                "errorTag": "en.reading-detail"
+              }
+            ],
+            "answerId": "dog"
+          }
+        }
+      }
+    ]
+  },
+  {
     "id": "lesson.goc-truyen.tan",
     "regionId": "goc-truyen",
     "tier": "tan",
