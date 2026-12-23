@@ -708,5 +708,80 @@
         }
       }
     ]
+  },
+  {
+    "id": "lesson.goc-truyen.choi",
+    "regionId": "goc-truyen",
+    "tier": "choi",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Chào mừng đến Góc Truyện Tranh! Ở đây có những truyện tiếng Anh chỉ dài hai, ba câu."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "cat",
+            "count": 1
+          }
+        ],
+        "caption": "I see a cat."
+      },
+      {
+        "type": "say",
+        "text": "I see a cat. The cat is black.",
+        "lang": "en-US"
+      },
+      {
+        "type": "say",
+        "text": "Cat là con mèo, black là màu đen. Câu hỏi viết bằng tiếng Việt, đáp án có hình để em chọn."
+      },
+      {
+        "type": "say",
+        "text": "Bấm loa để nghe truyện bao nhiêu lần cũng được. Mình thử nào!"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.goc-truyen.choi.1",
+          "skillId": "en.reading",
+          "tier": "choi",
+          "difficulty": 1,
+          "minigame": "multiple-choice",
+          "prompt": "Nghe và đọc truyện: Bạn nhỏ nhìn thấy con gì?",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Nghe truyện bằng nút loa, rồi nhìn từng câu tiếng Anh.",
+            "Tìm câu trong truyện có từ đúng với câu hỏi.",
+            "“I see a cat.” — cat là con mèo."
+          ],
+          "payload": {
+            "passage": "I see a cat. The cat is black. It sits on the bed.",
+            "passageLang": "en-US",
+            "choices": [
+              {
+                "id": "dog",
+                "asset": "dog",
+                "text": "dog",
+                "errorTag": "en.reading-detail"
+              },
+              {
+                "id": "cat",
+                "asset": "cat",
+                "text": "cat"
+              },
+              {
+                "id": "fish",
+                "asset": "fish",
+                "text": "fish",
+                "errorTag": "en.reading-detail"
+              }
+            ],
+            "answerId": "cat"
+          }
+        }
+      }
+    ]
   }
 ]

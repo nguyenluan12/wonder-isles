@@ -37,7 +37,7 @@ export const englishSubject: SubjectModule = {
       gdptRef: "GDPT 2018 – Tiếng Anh tiểu học: hỏi đáp mua bán",
       tiers: ["tan"],
     },
-    { id: "en.reading", name: "Đọc truyện tiếng Anh", gdptRef: "GDPT 2018 – Tiếng Anh lớp 3: đọc hiểu đoạn văn ngắn", tiers: ["tan"] },
+    { id: "en.reading", name: "Đọc truyện tiếng Anh", gdptRef: "GDPT 2018 – Tiếng Anh lớp 3: đọc hiểu đoạn văn ngắn", tiers: ["choi", "tan"] },
   ],
   regions: [
     {

@@ -346,6 +346,9 @@ Phản hồi chủ dự án: vai trò chưa rõ, tạo tài khoản khó, soạn
 3. **Ảnh SVG riêng** cho đồ nội thất (Hộ Vệ ĐÃ vẽ). Mẫu vẽ tay nằm trong `custom-art.ts` (tủ quần áo, xích đu, bập bênh).
 4. **Giai đoạn 4 bạn bè:** theo `docs/next/ban-be.md`, cần tài khoản Supabase thử.
 
+## Góc Truyện Tranh cho Chồi (2026-12-23)
+`en.reading` giờ có dải `choi`: 7 truyện tiếng Anh 2–3 câu (`en.choi.109–126`, 18 câu), đáp án là hình + từ tiếng Anh, câu hỏi tiếng Việt; bài Khám phá `lesson.goc-truyen.choi`. Nhóm thẻ lỗi dùng lại `en.reading-detail` / `en.reading-meaning`.
+
 ## Ghi chú kỹ thuật dễ vấp
 - Máy không có giọng đọc của ngôn ngữ (thường gặp: tiếng Việt trên Android/Windows) → `createItemSource(..., playableHere)` (`shell/playable.ts`) ưu tiên câu khác thay cho câu "nghe rồi chọn"; chỉ dùng câu nghe khi vùng hết câu khác. Trong jsdom không có `speechSynthesis` nên test phiên chơi cũng né câu nghe.
 - Máy chủ dev thứ hai (khi người dùng đang chạy 5173): `npx vite --port 5188 --strictPort --bypass-lock`.

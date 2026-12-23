@@ -12255,5 +12255,698 @@
         }
       ]
     }
+  },
+  {
+    "id": "en.choi.109",
+    "skillId": "en.reading",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe và đọc truyện: Bạn nhỏ nhìn thấy con gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe truyện bằng nút loa, rồi nhìn từng câu tiếng Anh.",
+      "Tìm câu trong truyện có từ đúng với câu hỏi.",
+      "“I see a cat.” — cat là con mèo."
+    ],
+    "payload": {
+      "passage": "I see a cat. The cat is black. It sits on the bed.",
+      "passageLang": "en-US",
+      "choices": [
+        {
+          "id": "dog",
+          "asset": "dog",
+          "text": "dog",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "cat",
+          "asset": "cat",
+          "text": "cat"
+        },
+        {
+          "id": "fish",
+          "asset": "fish",
+          "text": "fish",
+          "errorTag": "en.reading-detail"
+        }
+      ],
+      "answerId": "cat"
+    }
+  },
+  {
+    "id": "en.choi.110",
+    "skillId": "en.reading",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe và đọc truyện: Con mèo màu gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe truyện bằng nút loa, rồi nhìn từng câu tiếng Anh.",
+      "Tìm câu trong truyện có từ đúng với câu hỏi.",
+      "“The cat is black.” — black là màu đen."
+    ],
+    "payload": {
+      "passage": "I see a cat. The cat is black. It sits on the bed.",
+      "passageLang": "en-US",
+      "choices": [
+        {
+          "id": "white",
+          "asset": "white",
+          "text": "white",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "brown",
+          "asset": "brown",
+          "text": "brown",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "black",
+          "asset": "black",
+          "text": "black"
+        }
+      ],
+      "answerId": "black"
+    }
+  },
+  {
+    "id": "en.choi.111",
+    "skillId": "en.reading",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe và đọc truyện: Con mèo ngồi ở đâu?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe truyện bằng nút loa, rồi nhìn từng câu tiếng Anh.",
+      "Tìm câu trong truyện có từ đúng với câu hỏi.",
+      "“It sits on the bed.” — bed là cái giường."
+    ],
+    "payload": {
+      "passage": "I see a cat. The cat is black. It sits on the bed.",
+      "passageLang": "en-US",
+      "choices": [
+        {
+          "id": "bed",
+          "asset": "bed",
+          "text": "bed"
+        },
+        {
+          "id": "chair",
+          "asset": "chair",
+          "text": "chair",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "sofa",
+          "asset": "sofa",
+          "text": "sofa",
+          "errorTag": "en.reading-detail"
+        }
+      ],
+      "answerId": "bed"
+    }
+  },
+  {
+    "id": "en.choi.112",
+    "skillId": "en.reading",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe và đọc truyện: Ann có mấy quả táo?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe truyện bằng nút loa, rồi nhìn từng câu tiếng Anh.",
+      "Tìm câu trong truyện có từ đúng với câu hỏi.",
+      "“Ann has two apples.” — two là hai."
+    ],
+    "payload": {
+      "passage": "Ann has two apples. She gives one to Ben.",
+      "passageLang": "en-US",
+      "choices": [
+        {
+          "id": "one",
+          "asset": "apple",
+          "text": "one",
+          "count": 1,
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "two",
+          "asset": "apple",
+          "text": "two",
+          "count": 2
+        },
+        {
+          "id": "three",
+          "asset": "apple",
+          "text": "three",
+          "count": 3,
+          "errorTag": "en.reading-detail"
+        }
+      ],
+      "answerId": "two"
+    }
+  },
+  {
+    "id": "en.choi.113",
+    "skillId": "en.reading",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe và đọc truyện: Ann cho Ben mấy quả táo?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe truyện bằng nút loa, rồi nhìn từng câu tiếng Anh.",
+      "Tìm câu trong truyện có từ đúng với câu hỏi.",
+      "“She gives one to Ben.” — one là một."
+    ],
+    "payload": {
+      "passage": "Ann has two apples. She gives one to Ben.",
+      "passageLang": "en-US",
+      "choices": [
+        {
+          "id": "two",
+          "asset": "apple",
+          "text": "two",
+          "count": 2,
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "three",
+          "asset": "apple",
+          "text": "three",
+          "count": 3,
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "one",
+          "asset": "apple",
+          "text": "one",
+          "count": 1
+        }
+      ],
+      "answerId": "one"
+    }
+  },
+  {
+    "id": "en.choi.114",
+    "skillId": "en.reading",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe và đọc truyện: Trời hôm nay thế nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe truyện bằng nút loa, rồi nhìn từng câu tiếng Anh.",
+      "Tìm câu trong truyện có từ đúng với câu hỏi.",
+      "“The sun is up.” — sun là mặt trời."
+    ],
+    "payload": {
+      "passage": "The sun is up. Sam puts on his hat. He plays with a ball.",
+      "passageLang": "en-US",
+      "choices": [
+        {
+          "id": "sun",
+          "asset": "sun",
+          "text": "sun"
+        },
+        {
+          "id": "rain",
+          "asset": "rain",
+          "text": "rain",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "snow",
+          "asset": "snowflake",
+          "text": "snow",
+          "errorTag": "en.reading-detail"
+        }
+      ],
+      "answerId": "sun"
+    }
+  },
+  {
+    "id": "en.choi.115",
+    "skillId": "en.reading",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe và đọc truyện: Sam đội gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe truyện bằng nút loa, rồi nhìn từng câu tiếng Anh.",
+      "Tìm câu trong truyện có từ đúng với câu hỏi.",
+      "“Sam puts on his hat.” — hat là cái mũ."
+    ],
+    "payload": {
+      "passage": "The sun is up. Sam puts on his hat. He plays with a ball.",
+      "passageLang": "en-US",
+      "choices": [
+        {
+          "id": "helmet",
+          "asset": "helmet",
+          "text": "helmet",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "hat",
+          "asset": "hat",
+          "text": "hat"
+        },
+        {
+          "id": "scarf",
+          "asset": "scarf",
+          "text": "scarf",
+          "errorTag": "en.reading-detail"
+        }
+      ],
+      "answerId": "hat"
+    }
+  },
+  {
+    "id": "en.choi.116",
+    "skillId": "en.reading",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe và đọc truyện: Sam chơi với cái gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe truyện bằng nút loa, rồi nhìn từng câu tiếng Anh.",
+      "Tìm câu trong truyện có từ đúng với câu hỏi.",
+      "“He plays with a ball.” — ball là quả bóng."
+    ],
+    "payload": {
+      "passage": "The sun is up. Sam puts on his hat. He plays with a ball.",
+      "passageLang": "en-US",
+      "choices": [
+        {
+          "id": "teddy",
+          "asset": "teddy",
+          "text": "teddy",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "drum",
+          "asset": "drum",
+          "text": "drum",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "ball",
+          "asset": "ball",
+          "text": "ball"
+        }
+      ],
+      "answerId": "ball"
+    }
+  },
+  {
+    "id": "en.choi.117",
+    "skillId": "en.reading",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe và đọc truyện: Bạn nhỏ thấy con gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe truyện bằng nút loa, rồi nhìn từng câu tiếng Anh.",
+      "Tìm câu trong truyện có từ đúng với câu hỏi.",
+      "“A big fish.” — fish là con cá."
+    ],
+    "payload": {
+      "passage": "Look! A big fish. It is blue. It swims in the sea.",
+      "passageLang": "en-US",
+      "choices": [
+        {
+          "id": "fish",
+          "asset": "fish",
+          "text": "fish"
+        },
+        {
+          "id": "bird",
+          "asset": "bird",
+          "text": "bird",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "frog",
+          "asset": "frog",
+          "text": "frog",
+          "errorTag": "en.reading-detail"
+        }
+      ],
+      "answerId": "fish"
+    }
+  },
+  {
+    "id": "en.choi.118",
+    "skillId": "en.reading",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe và đọc truyện: Con cá màu gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe truyện bằng nút loa, rồi nhìn từng câu tiếng Anh.",
+      "Tìm câu trong truyện có từ đúng với câu hỏi.",
+      "“It is blue.” — blue là màu xanh dương."
+    ],
+    "payload": {
+      "passage": "Look! A big fish. It is blue. It swims in the sea.",
+      "passageLang": "en-US",
+      "choices": [
+        {
+          "id": "red",
+          "asset": "red",
+          "text": "red",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "blue",
+          "asset": "blue",
+          "text": "blue"
+        },
+        {
+          "id": "green",
+          "asset": "green",
+          "text": "green",
+          "errorTag": "en.reading-detail"
+        }
+      ],
+      "answerId": "blue"
+    }
+  },
+  {
+    "id": "en.choi.119",
+    "skillId": "en.reading",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe và đọc truyện: Con cá bơi ở đâu?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe truyện bằng nút loa, rồi nhìn từng câu tiếng Anh.",
+      "Tìm câu trong truyện có từ đúng với câu hỏi.",
+      "“It swims in the sea.” — sea là biển."
+    ],
+    "payload": {
+      "passage": "Look! A big fish. It is blue. It swims in the sea.",
+      "passageLang": "en-US",
+      "choices": [
+        {
+          "id": "the-sky",
+          "asset": "sky",
+          "text": "the sky",
+          "errorTag": "en.reading-meaning"
+        },
+        {
+          "id": "a-tree",
+          "asset": "tree",
+          "text": "a tree",
+          "errorTag": "en.reading-meaning"
+        },
+        {
+          "id": "the-sea",
+          "asset": "water",
+          "text": "the sea"
+        }
+      ],
+      "answerId": "the-sea"
+    }
+  },
+  {
+    "id": "en.choi.120",
+    "skillId": "en.reading",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe và đọc truyện: Mẹ có cái gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe truyện bằng nút loa, rồi nhìn từng câu tiếng Anh.",
+      "Tìm câu trong truyện có từ đúng với câu hỏi.",
+      "“My mom has a red umbrella.” — umbrella là cái ô."
+    ],
+    "payload": {
+      "passage": "It is raining. My mom has a red umbrella.",
+      "passageLang": "en-US",
+      "choices": [
+        {
+          "id": "umbrella",
+          "asset": "umbrella",
+          "text": "umbrella"
+        },
+        {
+          "id": "bag",
+          "asset": "bag",
+          "text": "bag",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "hat",
+          "asset": "hat",
+          "text": "hat",
+          "errorTag": "en.reading-detail"
+        }
+      ],
+      "answerId": "umbrella"
+    }
+  },
+  {
+    "id": "en.choi.121",
+    "skillId": "en.reading",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe và đọc truyện: Cái ô màu gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe truyện bằng nút loa, rồi nhìn từng câu tiếng Anh.",
+      "Tìm câu trong truyện có từ đúng với câu hỏi.",
+      "“a red umbrella” — red là màu đỏ."
+    ],
+    "payload": {
+      "passage": "It is raining. My mom has a red umbrella.",
+      "passageLang": "en-US",
+      "choices": [
+        {
+          "id": "yellow",
+          "asset": "yellow",
+          "text": "yellow",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "red",
+          "asset": "red",
+          "text": "red"
+        },
+        {
+          "id": "blue",
+          "asset": "blue",
+          "text": "blue",
+          "errorTag": "en.reading-detail"
+        }
+      ],
+      "answerId": "red"
+    }
+  },
+  {
+    "id": "en.choi.122",
+    "skillId": "en.reading",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe và đọc truyện: Trời hôm nay thế nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe truyện bằng nút loa, rồi nhìn từng câu tiếng Anh.",
+      "Tìm câu trong truyện có từ đúng với câu hỏi.",
+      "“It is raining.” — trời đang mưa."
+    ],
+    "payload": {
+      "passage": "It is raining. My mom has a red umbrella.",
+      "passageLang": "en-US",
+      "choices": [
+        {
+          "id": "sun",
+          "asset": "sun",
+          "text": "sun",
+          "errorTag": "en.reading-meaning"
+        },
+        {
+          "id": "snow",
+          "asset": "snowflake",
+          "text": "snow",
+          "errorTag": "en.reading-meaning"
+        },
+        {
+          "id": "rain",
+          "asset": "rain",
+          "text": "rain"
+        }
+      ],
+      "answerId": "rain"
+    }
+  },
+  {
+    "id": "en.choi.123",
+    "skillId": "en.reading",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe và đọc truyện: Có mấy con vịt?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe truyện bằng nút loa, rồi nhìn từng câu tiếng Anh.",
+      "Tìm câu trong truyện có từ đúng với câu hỏi.",
+      "“Three ducks” — three là ba."
+    ],
+    "payload": {
+      "passage": "Three ducks swim in the pond. One duck is little.",
+      "passageLang": "en-US",
+      "choices": [
+        {
+          "id": "three",
+          "asset": "duck",
+          "text": "three",
+          "count": 3
+        },
+        {
+          "id": "two",
+          "asset": "duck",
+          "text": "two",
+          "count": 2,
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "four",
+          "asset": "duck",
+          "text": "four",
+          "count": 4,
+          "errorTag": "en.reading-detail"
+        }
+      ],
+      "answerId": "three"
+    }
+  },
+  {
+    "id": "en.choi.124",
+    "skillId": "en.reading",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe và đọc truyện: Những con vịt đang làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe truyện bằng nút loa, rồi nhìn từng câu tiếng Anh.",
+      "Tìm câu trong truyện có từ đúng với câu hỏi.",
+      "“Three ducks swim in the pond.” — swim là bơi."
+    ],
+    "payload": {
+      "passage": "Three ducks swim in the pond. One duck is little.",
+      "passageLang": "en-US",
+      "choices": [
+        {
+          "id": "sleep",
+          "asset": "sleep",
+          "text": "sleep",
+          "errorTag": "en.reading-meaning"
+        },
+        {
+          "id": "swim",
+          "asset": "swimmer",
+          "text": "swim"
+        },
+        {
+          "id": "fly",
+          "asset": "bird",
+          "text": "fly",
+          "errorTag": "en.reading-meaning"
+        }
+      ],
+      "answerId": "swim"
+    }
+  },
+  {
+    "id": "en.choi.125",
+    "skillId": "en.reading",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe và đọc truyện: Tom ăn gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe truyện bằng nút loa, rồi nhìn từng câu tiếng Anh.",
+      "Tìm câu trong truyện có từ đúng với câu hỏi.",
+      "“Tom eats a banana.” — banana là quả chuối."
+    ],
+    "payload": {
+      "passage": "Tom eats a banana. He drinks milk.",
+      "passageLang": "en-US",
+      "choices": [
+        {
+          "id": "apple",
+          "asset": "apple",
+          "text": "apple",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "cake",
+          "asset": "cake",
+          "text": "cake",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "banana",
+          "asset": "banana",
+          "text": "banana"
+        }
+      ],
+      "answerId": "banana"
+    }
+  },
+  {
+    "id": "en.choi.126",
+    "skillId": "en.reading",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe và đọc truyện: Tom uống gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe truyện bằng nút loa, rồi nhìn từng câu tiếng Anh.",
+      "Tìm câu trong truyện có từ đúng với câu hỏi.",
+      "“He drinks milk.” — milk là sữa."
+    ],
+    "payload": {
+      "passage": "Tom eats a banana. He drinks milk.",
+      "passageLang": "en-US",
+      "choices": [
+        {
+          "id": "milk",
+          "asset": "milk",
+          "text": "milk"
+        },
+        {
+          "id": "water",
+          "asset": "glass-water",
+          "text": "water",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "soda",
+          "asset": "soda",
+          "text": "soda",
+          "errorTag": "en.reading-detail"
+        }
+      ],
+      "answerId": "milk"
+    }
   }
 ]
