@@ -1141,6 +1141,50 @@
             "answerId": "b"
           }
         }
+      },
+      {
+        "type": "say",
+        "text": "Đo bằng thước: đặt vật bắt đầu ở vạch 0, rồi đọc số ở đầu kia của vật."
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.xuong-thuoc-do.choi.2",
+          "skillId": "math.length",
+          "tier": "choi",
+          "difficulty": 1,
+          "minigame": "ruler-read",
+          "prompt": "Bút chì dài bao nhiêu xăng-ti-mét?",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Đầu bút nằm ở vạch 0: đọc số ở đầu kia của bút.",
+            "Đầu kia của bút ở vạch 6.",
+            "Bút chì dài 6 cm."
+          ],
+          "payload": {
+            "asset": "pencil",
+            "label": "bút chì",
+            "start": 0,
+            "length": 6,
+            "choices": [
+              {
+                "id": "w0",
+                "text": "7",
+                "errorTag": "length.ruler"
+              },
+              {
+                "id": "a",
+                "text": "6"
+              },
+              {
+                "id": "w1",
+                "text": "5",
+                "errorTag": "length.ruler"
+              }
+            ],
+            "answerId": "a"
+          }
+        }
       }
     ]
   },

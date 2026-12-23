@@ -30,7 +30,7 @@ describe("Xưởng Thước Đo generator", () => {
             const parsed = getPlugin(item.minigame).payloadSchema.safeParse(item.payload);
             expect(parsed.success, `${item.id} ${JSON.stringify(item.payload)}`).toBe(true);
             const p = item.payload as P;
-            if (item.minigame === "multiple-choice") {
+            if (item.minigame === "multiple-choice" || item.minigame === "ruler-read") {
               expect(p.choices!.length, item.id).toBe(3);
               const keys = p.choices!.map((c) => c.text);
               expect(new Set(keys).size, item.id).toBe(3);
@@ -53,7 +53,7 @@ describe("Xưởng Thước Đo generator", () => {
             for (const c of p.choices ?? []) if (c.errorTag) tags.add(c.errorTag);
             for (const e of p.errorTags ?? []) tags.add(e.tag);
           }
-    expect([...tags].sort()).toEqual(["area.area", "area.mixup", "area.perimeter", "fraction.compare", "fraction.of", "fraction.part", "length.calc", "length.convert", "length.unit"]);
+    expect([...tags].sort()).toEqual(["area.area", "area.mixup", "area.perimeter", "fraction.compare", "fraction.of", "fraction.part", "length.calc", "length.convert", "length.ruler", "length.unit"]);
     for (const tag of tags) {
       const key = tag.replaceAll(".", "_") as keyof typeof vi.errorTags;
       expect(vi.errorTags[key], tag).toBeTruthy();
@@ -65,6 +65,8 @@ describe("Xưởng Thước Đo generator", () => {
     for (const d of DIFFS)
       for (const item of all("math.length", "choi", d)) {
         expect(item.prompt, item.id).not.toMatch(/(?<![\p{L}\d])(km|g|ml)(?!\p{L})/u);
+        // Câu đọc thước có phương án là số đo (cm), không phải tên đơn vị.
+        if (item.minigame === "ruler-read") continue;
         for (const c of (item.payload as P).choices ?? []) expect(["cm", "m", "kg", "l"], item.id).toContain(c.text);
       }
   });
@@ -142,5 +144,20 @@ describe("Xưởng Thước Đo generator", () => {
     expect([...tags]).toEqual(["length.compare"]);
     expect(vi.errorTags.length_compare).toBeTruthy();
     expect(vi.homeTips.length_compare).toBeTruthy();
+  });
+
+  it("puts objects on a ruler: from 0 for beginners, from another mark later, with the end-mark mistake offered", () => {
+    type R = { start: number; length: number; answerId: string; choices: { id: string; text: string; errorTag?: string }[] };
+    const rulers = (tier: Tier, d: Difficulty) => all("math.length", tier, d, 200).filter((i) => i.minigame === "ruler-read").map((i) => i.payload as R);
+    const easy = rulers("choi", 1);
+    expect(easy.length).toBeGreaterThan(10);
+    expect(easy.every((p) => p.start === 0)).toBe(true);
+    const hard = rulers("tan", 4);
+    expect(hard.length).toBeGreaterThan(10);
+    for (const p of hard) {
+      expect(p.start).toBeGreaterThan(0);
+      expect(p.choices.find((c) => c.id === p.answerId)!.text).toBe(String(p.length));
+      expect(p.choices.find((c) => c.text === String(p.start + p.length))?.errorTag).toBe("length.ruler");
+    }
   });
 });

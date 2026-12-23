@@ -382,6 +382,9 @@ Dạng tự soạn thứ 6 `groups` (`content/custom.ts`): `groups: {name, items
 
 **Vườn Vần cho Mầm** (cùng ngày): `vi.rhymes` thêm dải `mam`, 15 câu `vi.mam.076–090` "Tiếng nào cùng vần với “mèo”: chó, kẹo hay cá?" — prompt đọc to cả ba tiếng theo đúng thứ tự hình trên màn; hình của tiếng gốc ở `visuals`. Thẻ lỗi `viet.rhyme`. Bài `lesson.vuon-van.mam`. Giờ Mầm chơi được cả 4 vùng Đảo Chữ Việt.
 
+## Kiểu chơi "Đọc thước" (`ruler-read`, 2026-12-24)
+Payload `{ asset, label, start, length, choices, answerId }` (vật vừa thước 15 cm). Plugin vẽ thước SVG (vạch cm + nửa cm, số 0…max(10, cuối)), vật là thanh màu (bút chì/bút sáp có đầu nhọn); trả lời bằng `ChoiceGrid`. Gợi ý bậc 2 vẽ vạch đỏ ở đầu và cuối vật (`data-edge`). Bộ sinh `rulerRead` trong `workshop.ts`: Chồi 35% câu `math.length` (d1–2 từ vạch 0, d3+ nửa số câu từ vạch 1–5), Tán 25% (d1 từ vạch 0, d2+ từ vạch khác). Lỗi đọc số ở đầu vật → `length.ruler`. Bài Khám phá Chồi có thêm 1 câu thử.
+
 ## Xưởng Thước Đo cho Mầm (2026-12-24)
 `math.length` có cả `mam`: `preschoolCompare` trong `workshop.ts` — so to/nhỏ, nặng/nhẹ, cao/thấp bằng hình (d1–3: 2 hình "hơn", d4–5: 3 hình "nhất"). `COMPARE_THINGS` có thứ bậc ước lượng; chỉ so hai thứ chênh ≥2 bậc. Thẻ lỗi `length.compare`. Bài `lesson.xuong-thuoc-do.mam`. Đường Toán của Mầm: Rừng Cộng Trừ → Bãi Hình Khối → Chợ Đồng Hồ → Xưởng Thước Đo.
 

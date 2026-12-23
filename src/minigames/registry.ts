@@ -11,6 +11,7 @@ import { multipleChoicePlugin } from "./multiple-choice";
 import { numberInputPlugin } from "./number-input";
 import { orderSequencePlugin } from "./order-sequence";
 import { sortBinsPlugin } from "./sort-bins";
+import { rulerReadPlugin } from "./ruler-read";
 import { spotHazardPlugin } from "./spot-hazard";
 import type { MiniGamePlugin } from "./types";
 
@@ -29,6 +30,7 @@ const PLUGINS = {
   "connect-dots": connectDotsPlugin,
   "sound-lab": soundLabPlugin,
   "spot-hazard": spotHazardPlugin,
+  "ruler-read": rulerReadPlugin,
 } satisfies { [K in MiniGameType]: MiniGamePlugin<never> | MiniGamePlugin<any> };
 
 export function getPlugin(type: MiniGameType): MiniGamePlugin<unknown> {

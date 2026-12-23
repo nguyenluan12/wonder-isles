@@ -1512,3 +1512,14 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 }
 .hazard-status { font-weight: 800; margin: 0; }
 .hazard-why { margin: 0; padding: 8px 14px; border-radius: 14px; background: #fef2f2; color: #991b1b; font-weight: 700; text-align: center; }
+
+/* ---- Đọc thước (ruler-read) ---- */
+.ruler-figure { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 0 auto 8px; width: min(100%, 520px); }
+.ruler-svg { width: 100%; height: auto; overflow: visible; }
+.ruler-body { fill: #fde68a; stroke: #d97706; stroke-width: 2; }
+.ruler-tick { stroke: #78350f; stroke-width: 1.6; }
+.ruler-num { font-family: inherit; font-size: 13px; font-weight: 700; fill: #78350f; }
+.ruler-object { fill: #60a5fa; stroke: #1d4ed8; stroke-width: 2; }
+.ruler-object-tip { fill: #f8d7a8; stroke: #1d4ed8; stroke-width: 2; stroke-linejoin: round; }
+.ruler-edge { stroke: #ef4444; stroke-width: 3; stroke-dasharray: 4 3; }
+.ruler-unit { font-size: 0.85rem; color: var(--muted, #64748b); font-weight: 700; }

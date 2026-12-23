@@ -517,6 +517,51 @@ describe("spot-hazard", () => {
   });
 });
 
+describe("ruler-read", () => {
+  const payload = {
+    asset: "pencil",
+    label: "bút chì",
+    start: 2,
+    length: 7,
+    choices: [
+      { id: "a", text: "7" },
+      { id: "w0", text: "9", errorTag: "length.ruler" },
+      { id: "w1", text: "8", errorTag: "length.ruler" },
+    ],
+    answerId: "a",
+  };
+
+  it("draws a centimetre ruler with the object lying from one mark to another", () => {
+    renderPlugin(makeItem("ruler-read", payload));
+    const ruler = screen.getByRole("img", { name: "Thước kẻ: bút chì đặt từ vạch 2 đến vạch 9" });
+    expect(ruler.querySelectorAll("[data-cm]")).toHaveLength(11);
+    expect(ruler.querySelector('[data-cm="0"]')).toHaveTextContent("0");
+    expect(ruler.querySelector("[data-object]")).toBeInTheDocument();
+  });
+
+  it("scores the length, and tags reading the end mark as a ruler mistake", () => {
+    const { onAnswer } = renderPlugin(makeItem("ruler-read", payload));
+    fireEvent.click(screen.getByRole("button", { name: "9" }));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "length.ruler" });
+    fireEvent.click(screen.getByRole("button", { name: "7" }));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: true });
+  });
+
+  it("marks where the object starts and ends from hint level 2, and the answer at level 3", () => {
+    const { rerender } = renderPlugin(makeItem("ruler-read", payload), 1);
+    expect(document.querySelectorAll("[data-edge]")).toHaveLength(0);
+    const { Component } = getPlugin("ruler-read");
+    rerender(<Component item={makeItem("ruler-read", payload)} tier="choi" hintLevel={2} onAnswer={() => {}} />);
+    expect([...document.querySelectorAll("[data-edge]")].map((e) => e.getAttribute("data-edge"))).toEqual(["2", "9"]);
+    rerender(<Component item={makeItem("ruler-read", payload)} tier="choi" hintLevel={3} onAnswer={() => {}} />);
+    expect(document.querySelector('[data-hint="true"]')).toHaveTextContent("7");
+  });
+
+  it("rejects an object that runs off the ruler", () => {
+    expect(getPlugin("ruler-read").payloadSchema.safeParse({ ...payload, start: 10, length: 8 }).success).toBe(false);
+  });
+});
+
 describe("sort-bins", () => {
   const payload = {
     bins: [

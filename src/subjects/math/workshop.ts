@@ -238,8 +238,42 @@ function preschoolCompare(rng: Rng, tier: Tier, d: Difficulty): Item {
   };
 }
 
+// ---------------------------------------------------------------- Đọc thước (Toán 2: đo độ dài bằng thước)
+
+const RULER_THINGS: readonly { asset: string; label: string }[] = [
+  { asset: "pencil", label: "bút chì" },
+  { asset: "crayon", label: "bút sáp" },
+  { asset: "spoon", label: "cái thìa" },
+  { asset: "leaf", label: "chiếc lá" },
+  { asset: "fish", label: "con cá" },
+  { asset: "carrot", label: "củ cà rốt" },
+  { asset: "key", label: "chiếc chìa khóa" },
+  { asset: "toothbrush", label: "bàn chải đánh răng" },
+];
+
+/** Vật đặt trên thước: mới học thì đặt ở vạch 0; khó hơn thì đặt từ vạch khác (phải lấy cuối trừ đầu). */
+function rulerRead(rng: Rng, tier: Tier, d: Difficulty): Item {
+  const thing = pick(rng, RULER_THINGS);
+  const fromZero = tier === "choi" ? d <= 2 || rng() < 0.5 : d === 1;
+  const start = fromZero ? 0 : randInt(rng, 1, 5);
+  const length = randInt(rng, 2, tier === "choi" ? 10 : 12);
+  const end = start + length;
+  const wrong: Opt[] = (start > 0 ? [end] : []).concat([length + 1, length - 1, length + 2]).filter((v) => v >= 1).map((v) => ({ text: String(v), errorTag: "length.ruler" }));
+  const { payload } = choice(rng, { text: String(length) }, wrong);
+  return {
+    ...base("math.length", tier, d, `ruler:${thing.asset}:${start}:${length}`, `${thing.label[0]!.toUpperCase()}${thing.label.slice(1)} dài bao nhiêu xăng-ti-mét?`, [
+      start === 0 ? "Đầu vật nằm ở vạch 0: đọc số ở đầu kia của vật." : "Vật không bắt đầu ở vạch 0! Xem vật bắt đầu ở vạch nào, kết thúc ở vạch nào.",
+      start === 0 ? `Đầu kia của vật ở vạch ${end}.` : `Lấy vạch cuối trừ vạch đầu: ${end} − ${start}.`,
+      start === 0 ? `Vật dài ${length} cm.` : `${end} − ${start} = ${length} (cm).`,
+    ]),
+    minigame: "ruler-read",
+    payload: { asset: thing.asset, label: thing.label, start, length, ...payload },
+  };
+}
+
 function generateLength(rng: Rng, tier: Tier, d: Difficulty): Item {
   if (tier === "mam") return preschoolCompare(rng, tier, d);
+  if (rng() < (tier === "choi" ? 0.35 : 0.25)) return rulerRead(rng, tier, d);
   const r = rng();
   if (tier === "choi") {
     if (d <= 2) return r < 0.5 ? unitPick(rng, tier, d) : unitCalc(rng, tier, d);

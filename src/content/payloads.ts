@@ -128,6 +128,23 @@ export const ConnectDotsPayloadSchema = z.object({
   name: z.string().min(1).optional(),
 });
 
+/** Thước kẻ tối đa 15 cm (như thước học sinh). */
+export const RULER_MAX_CM = 15;
+
+/** Đọc thước: một vật đặt dọc thước kẻ từ vạch `start` đến vạch `start + length`; bé chọn độ dài. */
+export const RulerReadPayloadSchema = z
+  .object({
+    asset: z.string().min(1),
+    /** Tên vật để đọc cho trình đọc màn hình ("bút chì"). */
+    label: z.string().min(1),
+    start: z.number().int().min(0).max(RULER_MAX_CM - 1),
+    length: z.number().int().min(1).max(RULER_MAX_CM),
+    choices: z.array(ChoiceSchema).min(2).max(4),
+    answerId: z.string().min(1),
+  })
+  .refine((p) => p.start + p.length <= RULER_MAX_CM, "object must fit on the ruler")
+  .refine(answerIdMatches, "answerId must match a choice");
+
 /** Tìm chỗ nguy hiểm: đồ vật đặt trên một cảnh (x, y theo % khung), bé chạm vào hết những thứ nguy hiểm. */
 export const SpotHazardPayloadSchema = z
   .object({
@@ -184,4 +201,5 @@ export const PAYLOAD_SCHEMAS: Record<MiniGameType, z.ZodType> = {
   "connect-dots": ConnectDotsPayloadSchema,
   "sound-lab": SoundLabPayloadSchema,
   "spot-hazard": SpotHazardPayloadSchema,
+  "ruler-read": RulerReadPayloadSchema,
 };
