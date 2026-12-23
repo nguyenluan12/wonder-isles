@@ -325,7 +325,7 @@ export function QuestionForm({
             </div>
           ))}
 
-        {draft.kind === "groups" && <p className="studio-help">{t("studio.groupPicturesHelp")}</p>}
+        {(draft.kind === "groups" || draft.kind === "pairs") && <p className="studio-help">{t("studio.groupPicturesHelp")}</p>}
         {draft.kind === "groups" &&
           draft.groups.slice(0, groupCount).map((g, i) => (
             <div key={i} className="group-row">

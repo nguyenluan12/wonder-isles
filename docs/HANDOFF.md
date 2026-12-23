@@ -329,7 +329,7 @@ Phản hồi chủ dự án: vai trò chưa rõ, tạo tài khoản khó, soạn
 3. Muốn có bản chơi trên mạng: GitHub → Settings → Pages → Source = GitHub Actions, (tùy chọn) Actions Variables `VITE_SUPABASE_URL`/`VITE_SUPABASE_PUBLISHABLE_KEY`, rồi chạy workflow "Deploy to GitHub Pages"; thêm địa chỉ Pages vào Redirect URLs của Supabase.
 
 **Ý tưởng tiếp cho Claude:**
-- ~~Thẻ "Xếp vào nhóm" có hình~~ ĐÃ làm (tự gắn theo tên). Có thể làm tương tự cho Nối cặp.
+- ~~Thẻ "Xếp vào nhóm" / "Nối cặp" có hình~~ ĐÃ làm (tự gắn theo tên; Nối cặp lưu `leftImage`/`rightImage`).
 - Phiếu in Toán (`shell/screens/worksheet.ts`) mới có 4 phép tính; có thể thêm đổi đơn vị (`math.length`) và chu vi/diện tích.
 - E2E cho Xưởng Thước Đo / Làng Của Em / kiểu chơi spot-hazard.
 - Gói: `art` 176 KB gzip, `content` 114 KB gzip (2026-12-24) — nếu tăng nhiều, cân nhắc nạp ngân hàng câu theo đảo.

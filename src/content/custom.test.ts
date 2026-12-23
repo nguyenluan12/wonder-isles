@@ -90,6 +90,14 @@ describe("question kinds", () => {
     expect(item.payload).toEqual({ pairs: [{ left: { text: "mèo" }, right: { text: "cat" } }, { left: { text: "chó" }, right: { text: "dog" } }] });
   });
 
+  it("shows a picture on a pair card when it has one", () => {
+    const pairs = [{ left: "mèo", right: "cat", leftImage: "cat" }, { left: "chó", right: "dog", leftImage: "dog" }];
+    const item = first(six({ kind: "pairs", answers: [], pairs }));
+    expect(item.payload).toEqual({ pairs: [{ left: { text: "mèo", asset: "cat" }, right: { text: "cat" } }, { left: { text: "chó", asset: "dog" }, right: { text: "dog" } }] });
+    const file = parseQuestionsFile(exportQuestions([{ id: "p", prompt: "Nối", answers: [], kind: "pairs", pairs }]));
+    expect(file.ok && file.value[0].pairs).toEqual(pairs);
+  });
+
   it("produces only valid items, and skips broken questions", () => {
     const qs: CustomQuestion[] = [
       ...six({}),

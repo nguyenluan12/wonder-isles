@@ -23,7 +23,8 @@ export type CustomQuestion = {
   /** Khóa tài nguyên trong theme pack. */
   image?: string;
   kind?: CustomKind;
-  pairs?: { left: string; right: string }[];
+  /** `leftImage`/`rightImage`: hình của từng vế (tự thêm theo tên trong Xưởng). */
+  pairs?: CustomPair[];
   /** `images[i]`: hình của thẻ `items[i]` (null = chỉ chữ) — để bé chưa biết đọc cũng xếp được. */
   groups?: CustomGroup[];
   setId?: string;
@@ -38,6 +39,7 @@ export type CustomQuestion = {
   lang?: "en-US";
 };
 
+export type CustomPair = { left: string; right: string; leftImage?: string; rightImage?: string };
 export type CustomGroup = { name: string; items: string[]; images?: (string | null)[] };
 
 export const CUSTOM_MIN = 6;
@@ -163,12 +165,13 @@ function toItem(q: CustomQuestion, tier: Tier, skillId: string): Item | null {
         payload: { tokens: answers, lang },
       };
     case "pairs": {
-      const pairs = (q.pairs ?? []).filter((p) => p.left.trim() || p.right.trim()).map((p) => ({ left: p.left.trim(), right: p.right.trim() }));
+      const pairs = (q.pairs ?? []).filter((p) => p.left.trim() || p.right.trim()).map((p) => ({ ...p, left: p.left.trim(), right: p.right.trim() }));
+      const card = (text: string, asset?: string) => (asset ? { text, asset } : { text });
       return {
         ...base,
         minigame: "drag-match",
         hints: ["Ghép từng cặp hợp với nhau nhé.", `Ví dụ: ${pairs[0].left} — ${pairs[0].right}`, pairs.map((p) => `${p.left} — ${p.right}`).join(", ")],
-        payload: { pairs: pairs.map((p) => ({ left: { text: p.left }, right: { text: p.right } })) },
+        payload: { pairs: pairs.map((p) => ({ left: card(p.left, p.leftImage), right: card(p.right, p.rightImage) })) },
       };
     }
     case "groups": {
@@ -352,7 +355,17 @@ const SharedQuestionSchema = z.object({
   answers: z.array(z.string().max(ANSWER_MAX)).max(6),
   image: z.string().min(1).max(40).optional(),
   kind: z.enum(CUSTOM_KINDS).optional(),
-  pairs: z.array(z.object({ left: z.string().max(ANSWER_MAX), right: z.string().max(ANSWER_MAX) })).max(6).optional(),
+  pairs: z
+    .array(
+      z.object({
+        left: z.string().max(ANSWER_MAX),
+        right: z.string().max(ANSWER_MAX),
+        leftImage: z.string().min(1).max(40).optional(),
+        rightImage: z.string().min(1).max(40).optional(),
+      }),
+    )
+    .max(6)
+    .optional(),
   groups: z
     .array(
       z.object({

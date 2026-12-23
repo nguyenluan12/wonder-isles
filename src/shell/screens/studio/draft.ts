@@ -72,7 +72,14 @@ function draftToQuestionText(d: Draft): Omit<CustomQuestion, "id"> {
         kind: "pairs",
         prompt,
         answers: [],
-        pairs: d.pairs.map((p) => ({ left: p.left.trim(), right: p.right.trim() })).filter((p) => p.left || p.right),
+        pairs: d.pairs
+          .map((p) => ({ left: p.left.trim(), right: p.right.trim() }))
+          .filter((p) => p.left || p.right)
+          .map((p) => {
+            const leftImage = pictureFor(p.left);
+            const rightImage = pictureFor(p.right);
+            return { ...p, ...(leftImage ? { leftImage } : {}), ...(rightImage ? { rightImage } : {}) };
+          }),
       };
     case "groups":
       // Thẻ có tên trùng một hình (vd. "Con cá") tự có hình — bé chưa biết đọc vẫn xếp được.
