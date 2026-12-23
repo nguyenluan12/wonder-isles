@@ -128,3 +128,28 @@ describe("registry", () => {
     expect(findRegion("nope")).toBeNull();
   });
 });
+
+describe("mistake labels", () => {
+  /** Mọi chuỗi nằm ở khóa errorTag / tag / misconceptionTag trong dữ liệu. */
+  function collectTags(value: unknown, out: Set<string>): Set<string> {
+    if (Array.isArray(value)) for (const v of value) collectTags(v, out);
+    else if (value && typeof value === "object")
+      for (const [k, v] of Object.entries(value)) {
+        if ((k === "errorTag" || k === "tag" || k === "misconceptionTag") && typeof v === "string") out.add(v);
+        else collectTags(v, out);
+      }
+    return out;
+  }
+
+  it("names every mistake in the banks, lessons and mini-games, with a tip for parents", async () => {
+    const vi = (await import("../i18n/vi.json")).default as { errorTags: Record<string, string>; homeTips: Record<string, string> };
+    const tags = new Set(["sort.wrong", "hazard.safe", "match.wrong", "order.wrong"]);
+    for (const s of SUBJECTS) {
+      collectTags(s.items ?? [], tags);
+      collectTags(s.lessons, tags);
+    }
+    expect(tags.size).toBeGreaterThan(60);
+    const missing = [...tags].filter((t) => !vi.errorTags[t.replaceAll(".", "_")] || !vi.homeTips[t.replaceAll(".", "_")]);
+    expect(missing).toEqual([]);
+  });
+});
