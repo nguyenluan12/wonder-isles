@@ -363,6 +363,7 @@ Dạng tự soạn thứ 6 `groups` (`content/custom.ts`): `groups: {name, items
 `lang-cua-em`: kỹ năng `life.family` (xưng hô nội/ngoại, thế hệ, việc nhà an toàn), `life.school` (nề nếp, nơi chốn ở trường, tiết kiệm), `life.community` (nghề nghiệp, nơi công cộng, rác tái chế, lễ hội: Tết, Trung thu, 1/6, 20/11, 2/9) — cả 3 dải, 18 câu mỗi dải (`life.<dải>.201–218`), 3 bài Khám phá. Thẻ lỗi mới `life.family|chores|manners|school|jobs|places|festivals`. Hộ Vệ Gà Trống (`guardian-lang-cua-em`, mào + mỏ). Thêm ~32 khóa hình (người thân, nghề, trường, lễ hội, `trash`, `recycle`…). Xưng hô theo chuẩn SGK miền Bắc (chú = em trai bố, cậu = em trai mẹ).
 - Lưu ý khóa `bag` cũng là 🎒 — đừng để `bag` và `backpack` cùng một câu.
 - CI chỉ chạy khi đẩy `master` (và pull request).
+- Khu nhà có thêm 2 bộ sưu tập đi cùng vùng: **Đêm Trung Thu** `trung-thu` (Vườn: đèn lồng, diều + `mam-co`, `den-ong-sao`, `mat-na`, `trong-lan`) và **Tết Sum Vầy** `tet` (trong nhà: `canh-dao`, `cay-quat`, `li-xi`, `hop-mut`, `mam-ngu-qua`, `tranh-phao-hoa`).
 
 ## Ghi chú kỹ thuật dễ vấp
 - Máy không có giọng đọc của ngôn ngữ (thường gặp: tiếng Việt trên Android/Windows) → `createItemSource(..., playableHere)` (`shell/playable.ts`) ưu tiên câu khác thay cho câu "nghe rồi chọn"; chỉ dùng câu nghe khi vùng hết câu khác. Trong jsdom không có `speechSynthesis` nên test phiên chơi cũng né câu nghe.

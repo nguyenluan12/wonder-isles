@@ -254,6 +254,18 @@ export const HOME_ITEMS: readonly HomeItem[] = [
   item("bong-bay", "Quả bóng bay", 6, "yard", ["playground", "garden"], { action: "play" }),
   item("dai-phun-nuoc", "Đài phun nước", 90, "yard", ["garden"], { action: "watch", big: true }),
   // Vườn rau nhỏ (đi cùng Đảo Cuộc Sống): bé trồng, tưới, ngắm bọ rùa và sóc.
+  // Đêm Trung Thu (đi cùng Làng Của Em): đặt ở Vườn cùng đèn lồng, con diều.
+  item("mam-co", "Mâm cỗ Trung thu", 14, "yard", ["garden"], { action: "eat" }),
+  item("den-ong-sao", "Đèn ông sao", 9, "yard", ["garden", "playground"], { action: "play" }),
+  item("mat-na", "Mặt nạ Trung thu", 8, "yard", ["garden", "playground"], { action: "play" }),
+  item("trong-lan", "Trống múa lân", 16, "yard", ["garden", "playground"], { action: "play" }),
+  // Tết Sum Vầy: trang trí nhà ngày Tết.
+  item("canh-dao", "Cành đào", 15, "floor", ["living", "bedroom"], { action: "smell" }),
+  item("cay-quat", "Cây quất", 15, "floor", ["living", "garden"], { action: "water" }),
+  item("li-xi", "Bao lì xì", 6, "floor", ["living", "bedroom"]),
+  item("hop-mut", "Hộp mứt Tết", 10, "floor", ["living", "kitchen"], { action: "eat" }),
+  item("mam-ngu-qua", "Mâm ngũ quả", 14, "floor", ["living", "kitchen"], { action: "smell" }),
+  item("tranh-phao-hoa", "Tranh pháo hoa", 12, "wall", ["living", "bedroom"]),
   item("luong-ca-rot", "Luống cà rốt", 7, "yard", ["garden"], { action: "water" }),
   item("bap-cai", "Cây cải xanh", 7, "yard", ["garden"], { action: "water" }),
   item("ca-chua", "Giàn cà chua", 9, "yard", ["garden"], { action: "water" }),
@@ -286,6 +298,8 @@ export const THEMES: readonly ThemeDef[] = [
   { id: "goc-thu-cung", name: "Góc Thú Cưng", items: ["gio-ngu", "bat-an", "xuong", "cuon-len", "long-vu", "dau-chan"] },
   { id: "the-thao", name: "Góc Thể Thao", items: ["bong-da", "cau-long", "giay-patin", "bong-ro", "dia-nem", "van-truot"] },
   { id: "vuon-rau", name: "Vườn Rau Nhỏ", items: ["luong-ca-rot", "bap-cai", "ca-chua", "bap-ngo", "bo-rua", "soc-nho"] },
+  { id: "trung-thu", name: "Đêm Trung Thu", items: ["den-long", "dieu", "mam-co", "den-ong-sao", "mat-na", "trong-lan"] },
+  { id: "tet", name: "Tết Sum Vầy", items: ["canh-dao", "cay-quat", "li-xi", "hop-mut", "mam-ngu-qua", "tranh-phao-hoa"] },
   { id: "cho-phien", name: "Góc Chợ Phiên", items: ["quay-hang", "can-dia", "xe-day-hang", "tui-mua-sam", "dong-ho-qua-lac", "dong-ho-bao-thuc"] },
   { id: "goc-doc-sach", name: "Góc Đọc Sách", items: ["ke-sach", "truyen-co-tich", "so-tay", "but-long", "bang-chu-cai", "cuon-thu", "den-dau"] },
   { id: "tham-hiem", name: "Góc Nhà Thám Hiểm", items: ["vali", "ban-do", "may-anh", "kinh-thien-van", "dong-ho-cat", "qua-dia-cau"] },
