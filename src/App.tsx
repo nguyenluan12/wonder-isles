@@ -4,6 +4,8 @@ import { motion, MotionConfig } from "motion/react";
 import { HashRouter, Navigate, Outlet, Route, Routes, useLocation } from "react-router";
 import { ProfilesScreen } from "./shell/screens/ProfilesScreen";
 import { useGame } from "./state/GameProvider";
+import { earnedBadges } from "./core/badges";
+import { badgeInputOf } from "./shell/hooks";
 import { Asset } from "./shell/components/Asset";
 import { IrisLayer } from "./shell/components/Iris";
 
@@ -41,6 +43,22 @@ function PlaytimeTracker() {
     }, PLAYTIME_TICK_SECONDS * 1000);
     return () => clearInterval(id);
   }, [profileId, addPlaytime]);
+  return null;
+}
+
+/**
+ * Ghi lại huy hiệu ngay khi bé đạt được, để huy hiệu không bao giờ mất đi
+ * (vd. khi đảo có thêm vùng mới cho dải tuổi của bé).
+ */
+function BadgeKeeper() {
+  const profile = useGame((s) => s.profile);
+  const progress = useGame((s) => s.progress);
+  const keepBadges = useGame((s) => s.keepBadges);
+  useEffect(() => {
+    if (!profile || !progress || profile.id !== progress.profileId) return;
+    const earned = earnedBadges(badgeInputOf(profile, progress));
+    if (earned.some((id) => !progress.badges?.includes(id))) void keepBadges(earned);
+  }, [profile, progress, keepBadges]);
   return null;
 }
 
@@ -94,6 +112,7 @@ export function App() {
     <MotionConfig reducedMotion="user">
       <HashRouter>
         <PlaytimeTracker />
+        <BadgeKeeper />
         <IrisLayer />
         {!persistent && <div className="banner">{t("app.notSaved")}</div>}
         <AnimatedRoutes />

@@ -42,6 +42,7 @@ export function mergeProgress(a: ProfileProgress, b: ProfileProgress): ProfilePr
     ...(a.questions || b.questions
       ? { questions: mergeRecords(a.questions ?? {}, b.questions ?? {}, (x, y) => ({ right: Math.max(x.right, y.right), wrong: Math.max(x.wrong, y.wrong) })) }
       : {}),
+    ...(a.badges || b.badges ? { badges: [...new Set([...(a.badges ?? []), ...(b.badges ?? [])])].sort() } : {}),
   };
 }
 

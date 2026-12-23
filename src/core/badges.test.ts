@@ -18,6 +18,18 @@ const regions = [region("a", "i1"), region("b", "i2"), region("c", "i3")];
 const base: BadgeInput = { regions, nodes: {}, fog: {}, homeItems: 0, companionStage: 1 };
 const done = (stars: 0 | 1 | 2 | 3) => ({ completed: true, stars });
 
+describe("kept badges", () => {
+  it("keeps a badge once earned, even after the island grows a new region", () => {
+    const conqueredA = { "a.challenge": done(2) };
+    const one = { ...base, regions: [region("a", "i1")], nodes: conqueredA };
+    expect(earnedBadges(one)).toContain("hai-dang-dau-tien");
+    const grown = { ...one, regions: [region("a", "i1"), region("a2", "i1")] };
+    const master = BADGES.find((b) => b.id.startsWith("bac-thay"))!;
+    expect(earnedBadges({ ...grown, kept: [master.id] })).toContain(master.id);
+    expect(earnedBadges({ ...grown, kept: ["no-such-badge"] })).not.toContain("no-such-badge");
+  });
+});
+
 describe("badges", () => {
   it("has a catalogue of 13 badges (one master badge per island) with unique ids", () => {
     expect(BADGES).toHaveLength(13);

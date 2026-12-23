@@ -3,7 +3,7 @@ import type { FogState } from "./fog";
 import type { NodeResults } from "./progression";
 import { isRegionConquered } from "./progression";
 
-/** Dữ liệu đủ để tính huy hiệu (huy hiệu được tính lại từ tiến trình, không lưu riêng). */
+/** Dữ liệu đủ để tính huy hiệu: tính lại từ tiến trình, cộng với huy hiệu đã đạt trước đây (`kept`). */
 export type BadgeInput = {
   /** Các vùng dành cho dải tuổi của trẻ. */
   regions: Region[];
@@ -11,6 +11,8 @@ export type BadgeInput = {
   fog: Record<string, FogState>;
   homeItems: number;
   companionStage: 1 | 2 | 3;
+  /** Huy hiệu đã từng đạt — giữ mãi, kể cả khi đảo có thêm vùng mới. */
+  kept?: readonly string[];
 };
 
 export type Badge = { id: string; asset: string; name: string; description: string; earned(i: BadgeInput): boolean };
@@ -93,7 +95,7 @@ export const BADGES: readonly Badge[] = [
 ];
 
 export function earnedBadges(input: BadgeInput): string[] {
-  return BADGES.filter((b) => b.earned(input)).map((b) => b.id);
+  return BADGES.filter((b) => input.kept?.includes(b.id) || b.earned(input)).map((b) => b.id);
 }
 
 export function newBadges(before: string[], after: string[]): string[] {

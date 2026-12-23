@@ -34,6 +34,7 @@ export function badgeInputOf(profile: Profile, progress: ProfileProgress): Badge
     fog: progress.regions,
     homeItems: placedTotal(profile.home),
     companionStage: companionStage(totalStars(progress.nodes)),
+    kept: progress.badges ?? [],
   };
 }
 

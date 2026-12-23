@@ -140,6 +140,8 @@ export type GameState = {
   rewardGuardianVisit(): Promise<boolean>;
   /** Nhận đồ thành tích cho các huy hiệu đã đạt; trả về các món mới nhận. */
   claimHomeAwards(badgeIds: readonly string[]): Promise<HomeItem[]>;
+  /** Ghi lại huy hiệu đã đạt (giữ mãi); chỉ lưu khi có huy hiệu mới. */
+  keepBadges(badgeIds: readonly string[]): Promise<void>;
   /** Xong cảnh mở đầu: tặng món quà chào mừng (một lần). */
   finishHomeIntro(): Promise<void>;
   saveSettings(profileId: string, settings: ProfileSettings): Promise<void>;
@@ -580,6 +582,13 @@ export function createGameStore(repo: ProgressRepo, opts: Options): GameStore {
         const r = rewardVisit(profile.ledger, dateKey(now()), now());
         if (r.paid) await commit(withLedger(profile, r.ledger), progress);
         return r.paid;
+      },
+
+      async keepBadges(badgeIds) {
+        const { profile, progress } = active();
+        const had = progress.badges ?? [];
+        if (badgeIds.every((id) => had.includes(id))) return;
+        await commit(profile, { ...progress, badges: [...new Set([...had, ...badgeIds])].sort() });
       },
 
       async claimHomeAwards(badgeIds) {

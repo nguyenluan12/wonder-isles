@@ -79,3 +79,12 @@ describe("mergeProgress — question results", () => {
     expect(mergeProgress(base(), base()).questions).toBeUndefined();
   });
 });
+
+describe("mergeProgress — kept badges", () => {
+  const base = (badges?: string[]): ProfileProgress => ({ profileId: "p", nodes: {}, skills: {}, regions: {}, errorTags: {}, ...(badges ? { badges } : {}) });
+  it("unions the badges from both devices and leaves the field out when neither has any", () => {
+    expect(mergeProgress(base(["a", "b"]), base(["b", "c"])).badges).toEqual(["a", "b", "c"]);
+    expect(mergeProgress(base(), base(["c"])).badges).toEqual(["c"]);
+    expect(mergeProgress(base(), base()).badges).toBeUndefined();
+  });
+});

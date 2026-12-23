@@ -51,6 +51,8 @@ export type ProfileProgress = {
   errorTags: Record<string, number>;
   /** Kết quả lần thử đầu của câu tự soạn (id câu → số lần đúng/sai) — cho giáo viên xem câu nào nhiều bạn sai. */
   questions?: Record<string, QuestionTally>;
+  /** Huy hiệu đã đạt (giữ mãi; xem `core/badges.ts`). */
+  badges?: string[];
 };
 
 export type QuestionTally = { right: number; wrong: number };

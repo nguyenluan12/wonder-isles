@@ -233,6 +233,19 @@ describe("badges", () => {
     expect(screen.getByLabelText("Nhà Thám Hiểm")).toBeInTheDocument();
     expect(screen.getByLabelText("Siêu Sao — Chưa có")).toBeInTheDocument();
   });
+
+  it("writes earned badges down and keeps showing them, even if they could no longer be earned today", async () => {
+    const store = await renderApp("#/badges", async (s) => {
+      await withChild()(s);
+      await s.getState().completeLesson("rung-cong-tru.lesson");
+    });
+    await waitFor(() => expect(store.getState().progress!.badges).toEqual(["nha-tham-hiem"]));
+    // Huy hiệu đã ghi (vd. "Bậc Thầy" trước khi đảo có thêm vùng) vẫn hiện là đã có.
+    await act(() => store.getState().keepBadges(["bac-thay-so-hoc"]));
+    expect(await screen.findByText("Đã có 2/13 huy hiệu")).toBeInTheDocument();
+    expect(screen.getByLabelText("Bậc Thầy Số Học")).toBeInTheDocument();
+    expect(store.getState().progress!.badges).toEqual(["bac-thay-so-hoc", "nha-tham-hiem"]);
+  });
 });
 
 describe("home", () => {

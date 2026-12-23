@@ -332,7 +332,7 @@ Phản hồi chủ dự án: vai trò chưa rõ, tạo tài khoản khó, soạn
 - ~~Thẻ "Xếp vào nhóm" / "Nối cặp" có hình~~ ĐÃ làm (tự gắn theo tên; Nối cặp lưu `leftImage`/`rightImage`).
 - ~~Phiếu in đổi đơn vị~~ ĐÃ làm: `WORKSHEET_SKILLS` có `math.length` (câu có `expression` — cộng trừ số đo, đổi đơn vị); `WorksheetProblem.unit` in sau ô trống (phiếu bé, phiếu cả lớp, đề tự động trong Xưởng). Chu vi/diện tích (`math.area`) cũng in được: câu lời văn được `areaLine` chuyển thành "Chu vi hình vuông cạnh 5 cm = ___ cm"; dòng dài chiếm cả hàng (`wideLine` → `.ws-wide`). Mầm không có phiếu đo lường.
 - ~~E2E vùng mới~~ ĐÃ làm: `restoreChild` trong `e2e/smoke.spec.ts` dựng bé đã chinh phục các vùng trước bằng file sao lưu (Tài khoản → Khôi phục từ file), rồi đi Làng Của Em và Xưởng Thước Đo (có câu đọc thước). Bài Khám phá Phố An Toàn (cả 3 dải) giờ có một câu thử Tìm chỗ nguy hiểm, kèm E2E bé 4 tuổi.
-- **Huy hiệu đảo khi thêm vùng:** huy hiệu tính lại mỗi lần (`core/badges.ts`), nên khi đảo có thêm vùng cho một dải tuổi (2026-12-24: Toán Mầm/Tán, Tiếng Anh Mầm) bé đã có "Bậc Thầy …" sẽ tạm mất cho tới khi thắp sáng vùng mới. Muốn giữ vĩnh viễn: lưu huy hiệu đã đạt vào tiến trình (thêm trường + gộp theo hợp tập hợp trong `state/merge.ts`).
+- **Huy hiệu giữ mãi** (2026-12-24): `ProfileProgress.badges` lưu huy hiệu đã đạt; `BadgeKeeper` (App.tsx) ghi lại ngay khi đạt (`keepBadges`, chỉ lưu khi có cái mới); `earnedBadges` coi `kept` là đã có; gộp nhiều máy = hợp tập hợp. Nhờ vậy khi đảo có thêm vùng cho một dải tuổi, "Bậc Thầy …" không mất. (Bé đã mất huy hiệu trước bản này thì phải thắp sáng vùng mới để có lại.)
 - Gói: `art` 176 KB gzip, `content` 114 KB gzip (2026-12-24) — nếu tăng nhiều, cân nhắc nạp ngân hàng câu theo đảo.
 
 ### Ghi chú cũ (đo ngày 2026-12-18)
