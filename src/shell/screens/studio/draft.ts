@@ -1,4 +1,4 @@
-import { pictureFor } from "./pictures";
+import { withPictures } from "./pictures";
 import { cleanGroups, FALSE, KIND_HAS_PASSAGE, MAX_GROUPS, TRUE, type CustomKind, type CustomQuestion } from "../../../content/custom";
 
 export const MAX_STEPS = 6;
@@ -47,7 +47,8 @@ export const KIND_HAS_PICTURE: Record<CustomKind, boolean> = { choice: true, tru
 
 /** Form → câu hỏi (chưa gắn id/bộ đề). */
 export function draftToQuestion(d: Draft): Omit<CustomQuestion, "id"> {
-  const q = draftToQuestionText(d);
+  // Thẻ có tên trùng một hình (vd. "Con cá") tự có hình — bé chưa biết đọc vẫn xếp, nối được.
+  const q = withPictures(draftToQuestionText(d));
   return d.english ? { ...q, lang: "en-US" } : q;
 }
 
@@ -74,21 +75,10 @@ function draftToQuestionText(d: Draft): Omit<CustomQuestion, "id"> {
         answers: [],
         pairs: d.pairs
           .map((p) => ({ left: p.left.trim(), right: p.right.trim() }))
-          .filter((p) => p.left || p.right)
-          .map((p) => {
-            const leftImage = pictureFor(p.left);
-            const rightImage = pictureFor(p.right);
-            return { ...p, ...(leftImage ? { leftImage } : {}), ...(rightImage ? { rightImage } : {}) };
-          }),
+          .filter((p) => p.left || p.right),
       };
     case "groups":
-      // Thẻ có tên trùng một hình (vd. "Con cá") tự có hình — bé chưa biết đọc vẫn xếp được.
-      return {
-        kind: "groups",
-        prompt,
-        answers: [],
-        groups: cleanGroups({ groups: d.groups.map((g) => ({ name: g.name, items: splitCards(g.cards), images: splitCards(g.cards).map(pictureFor) })) }),
-      };
+      return { kind: "groups", prompt, answers: [], groups: cleanGroups({ groups: d.groups.map((g) => ({ name: g.name, items: splitCards(g.cards) })) }) };
   }
 }
 

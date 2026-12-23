@@ -23,6 +23,7 @@ import { BankPanel } from "./studio/BankPanel";
 import { QuestionForm } from "./studio/QuestionForm";
 import { QuestionPreview } from "./studio/QuestionPreview";
 import { SetSheet } from "./studio/SetSheet";
+import { withPictures } from "./studio/pictures";
 
 const newSetId = () => crypto.randomUUID().replace(/-/g, "").slice(0, 10);
 
@@ -83,7 +84,8 @@ export function QuestionStudio() {
       setFileMessage(t("studio.importError"));
       return;
     }
-    const merged = mergeQuestions(questions, r.value);
+    // File soạn ở bản cũ chưa có hình trên thẻ: gắn luôn khi nhập.
+    const merged = mergeQuestions(questions, r.value.map(withPictures));
     await save(merged);
     setFileMessage(t("studio.imported", { count: merged.length - questions.length }));
   };

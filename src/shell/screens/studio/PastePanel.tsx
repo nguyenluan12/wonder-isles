@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { CUSTOM_KINDS, parsePastedQuestions, type CustomQuestion } from "../../../content/custom";
+import { withPictures } from "./pictures";
 
 /** Dán nhiều câu một lần — đọc thử ngay khi gõ, báo dòng chưa đọc được. */
 export function PastePanel({ set, onAdd }: { set: { setId: string; setName: string } | undefined; onAdd(qs: CustomQuestion[]): Promise<void> }) {
@@ -34,7 +35,7 @@ export function PastePanel({ set, onAdd }: { set: { setId: string; setName: stri
         disabled={!parsed || parsed.questions.length === 0}
         onClick={async () => {
           if (!parsed) return;
-          await onAdd(parsed.questions);
+          await onAdd(parsed.questions.map(withPictures));
           setText("");
         }}
       >

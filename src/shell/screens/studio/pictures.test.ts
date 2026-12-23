@@ -29,3 +29,18 @@ describe("draft pictures", () => {
     ]);
   });
 });
+
+describe("withPictures", () => {
+  it("gives pasted sorting and pairing questions their pictures, and leaves the rest alone", async () => {
+    const { withPictures } = await import("./pictures");
+    const { parsePastedQuestions } = await import("../../../content/custom");
+    const { questions } = parsePastedQuestions("Con nào sống ở đâu? | Dưới nước: cá, tôm | Trên cạn: mèo, chó\nNối từ | mèo = cat | 2 = hai\n2 + 2 = ? | = 4");
+    const [groups, pairs, plain] = questions.map(withPictures);
+    expect(groups!.groups).toEqual([
+      { name: "Dưới nước", items: ["cá", "tôm"], images: ["fish", null] },
+      { name: "Trên cạn", items: ["mèo", "chó"], images: ["cat", "dog"] },
+    ]);
+    expect(pairs!.pairs).toEqual([{ left: "mèo", right: "cat", leftImage: "cat" }, { left: "2", right: "hai" }]);
+    expect(plain).toEqual(questions[2]);
+  });
+});

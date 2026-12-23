@@ -1,4 +1,5 @@
 import { THEME } from "../../../assets/theme";
+import type { CustomQuestion } from "../../../content/custom";
 
 /** Khóa không phải hình minh họa (giao diện, đồ trong nhà, Hộ Vệ, đảo…) — không gắn vào thẻ câu hỏi. */
 const NOT_A_PICTURE = /^(ui-|hi-|guardian-|island-|badge-|acc-|room-|house-|kt-|deco-|clock-|mat-|shape-)/;
@@ -19,4 +20,28 @@ for (const [key, def] of Object.entries(THEME)) {
 export function pictureFor(text: string): string | null {
   if (!text.trim()) return null;
   return BY_NAME.get(norm(text)) ?? BY_NAME.get(bare(text)) ?? null;
+}
+
+/**
+ * Gắn hình theo chữ cho thẻ "Xếp vào nhóm" và "Nối cặp" (câu soạn bằng form hoặc dán từ văn bản).
+ * Giữ hình đã có; câu dạng khác trả về nguyên vẹn.
+ */
+export function withPictures<Q extends Pick<CustomQuestion, "kind" | "groups" | "pairs">>(q: Q): Q {
+  if (q.kind === "groups" && q.groups) {
+    const groups = q.groups.map((g) => {
+      if (g.images) return g;
+      const images = g.items.map(pictureFor);
+      return images.some(Boolean) ? { ...g, images } : g;
+    });
+    return { ...q, groups };
+  }
+  if (q.kind === "pairs" && q.pairs) {
+    const pairs = q.pairs.map((p) => {
+      const leftImage = p.leftImage ?? pictureFor(p.left);
+      const rightImage = p.rightImage ?? pictureFor(p.right);
+      return { ...p, ...(leftImage ? { leftImage } : {}), ...(rightImage ? { rightImage } : {}) };
+    });
+    return { ...q, pairs };
+  }
+  return q;
 }
