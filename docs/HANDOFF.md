@@ -383,6 +383,9 @@ Dạng tự soạn thứ 6 `groups` (`content/custom.ts`): `groups: {name, items
 
 **Vườn Vần cho Mầm** (cùng ngày): `vi.rhymes` thêm dải `mam`, 15 câu `vi.mam.076–090` "Tiếng nào cùng vần với “mèo”: chó, kẹo hay cá?" — prompt đọc to cả ba tiếng theo đúng thứ tự hình trên màn; hình của tiếng gốc ở `visuals`. Thẻ lỗi `viet.rhyme`. Bài `lesson.vuon-van.mam`. Giờ Mầm chơi được cả 4 vùng Đảo Chữ Việt.
 
+## Phố Từ Ngữ dải Tán dày hơn (2026-12-24)
+16 câu `vi.tan.119–134`: loại từ, từ cùng nghĩa/trái nghĩa, kiểu câu Ai là gì/làm gì/thế nào, so sánh (“như”), dấu câu. Thẻ lỗi mới `viet.synonym`, `viet.sentence-type`, `viet.comparison`. `registry.test.ts` → "payload fields": payload trong ngân hàng/bài học phải đọc lại y nguyên qua schema (bắt trường gõ sai bị Zod lặng lẽ bỏ).
+
 ## Kiểu chơi "Đọc thước" (`ruler-read`, 2026-12-24)
 Payload `{ asset, label, start, length, choices, answerId }` (vật vừa thước 15 cm). Plugin vẽ thước SVG (vạch cm + nửa cm, số 0…max(10, cuối)), vật là thanh màu (bút chì/bút sáp có đầu nhọn); trả lời bằng `ChoiceGrid`. Gợi ý bậc 2 vẽ vạch đỏ ở đầu và cuối vật (`data-edge`). Bộ sinh `rulerRead` trong `workshop.ts`: Chồi 35% câu `math.length` (d1–2 từ vạch 0, d3+ nửa số câu từ vạch 1–5), Tán 25% (d1 từ vạch 0, d2+ từ vạch khác). Lỗi đọc số ở đầu vật → `length.ruler`. Bài Khám phá Chồi có thêm 1 câu thử.
 

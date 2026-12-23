@@ -280,7 +280,10 @@
     "geometry_angle": "Nhầm góc vuông, nhọn, tù, bẹt",
     "geometry_polygon": "Nhầm đặc điểm hình vuông, chữ nhật, tam giác, tròn",
     "length_compare": "So sánh to – nhỏ, nặng – nhẹ, cao – thấp chưa đúng",
-    "length_ruler": "Đọc thước chưa đúng (quên trừ vạch bắt đầu)"
+    "length_ruler": "Đọc thước chưa đúng (quên trừ vạch bắt đầu)",
+    "viet_synonym": "Chưa chọn đúng từ cùng nghĩa",
+    "viet_sentence-type": "Nhầm kiểu câu (Ai là gì? / Ai làm gì? / Ai thế nào?)",
+    "viet_comparison": "Chưa nhận ra hình ảnh so sánh"
   },
   "minigame": {
     "listenAgain": "Nghe lại",
@@ -774,7 +777,10 @@
     "geometry_angle": "Lấy góc quyển vở làm “góc vuông mẫu”. Cùng con so các góc trong nhà: kéo mở hé (nhọn), cửa mở rộng (tù), hai kim đồng hồ lúc 6 giờ (bẹt).",
     "geometry_polygon": "Cắt hình vuông, hình chữ nhật, tam giác bằng giấy. Con đếm cạnh, gập để so các cạnh, dùng góc vở kiểm tra góc vuông.",
     "length_compare": "Cùng con so đồ vật thật: mỗi tay cầm một món, đoán món nào nặng hơn rồi thử; đứng cạnh nhau so ai cao hơn; xếp thú bông từ nhỏ đến to. Nhắc con: so con vật thật, không so hình to hay nhỏ.",
-    "length_ruler": "Lấy thước kẻ và bút chì: đặt bút ở vạch 0 rồi đọc số ở đầu bút. Sau đó đặt bút bắt đầu ở vạch 2 — hỏi con: bút có dài thêm không? Đếm từng khoảng 1 cm từ đầu này đến đầu kia."
+    "length_ruler": "Lấy thước kẻ và bút chì: đặt bút ở vạch 0 rồi đọc số ở đầu bút. Sau đó đặt bút bắt đầu ở vạch 2 — hỏi con: bút có dài thêm không? Đếm từng khoảng 1 cm từ đầu này đến đầu kia.",
+    "viet_synonym": "Chơi “nói cách khác”: bố mẹ nói một từ (to lớn, chăm chỉ, đất nước), con tìm từ cùng nghĩa (khổng lồ, siêng năng, Tổ quốc). Đổi vai cho con đố lại.",
+    "viet_sentence-type": "Đọc một câu trong truyện, hỏi con: phần sau trả lời câu hỏi nào — “là gì?”, “làm gì?” hay “thế nào?”. Mỗi tối thử 3 câu.",
+    "viet_comparison": "Cùng con ngắm đồ vật và nói câu có “như”: “Mặt trăng tròn như cái đĩa”, “Tóc bà trắng như cước”. Thi xem ai nghĩ ra so sánh hay hơn."
   },
   "assign": {
     "title": "Giao bài",

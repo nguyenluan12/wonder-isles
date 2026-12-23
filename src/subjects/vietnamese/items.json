@@ -11515,5 +11515,580 @@
       ],
       "answerId": "teacher"
     }
+  },
+  {
+    "id": "vi.tan.119",
+    "skillId": "vi.words",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Từ nào chỉ hoạt động?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Hoạt động là việc làm, việc đang diễn ra.",
+      "Thử đặt “đang” trước từ: “đang …” nghe hợp không?",
+      "“chạy nhảy” là hoạt động."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "cái bàn",
+          "errorTag": "viet.word-type"
+        },
+        {
+          "id": "w1",
+          "text": "xanh biếc",
+          "errorTag": "viet.word-type"
+        },
+        {
+          "id": "a",
+          "text": "chạy nhảy"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.120",
+    "skillId": "vi.words",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Từ nào chỉ đặc điểm?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đặc điểm là màu sắc, mùi vị, hình dáng, tính nết.",
+      "Thử đặt “rất” trước từ: “rất …” nghe hợp không?",
+      "“thơm ngát” là đặc điểm."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w1",
+          "text": "tưới cây",
+          "errorTag": "viet.word-type"
+        },
+        {
+          "id": "a",
+          "text": "thơm ngát"
+        },
+        {
+          "id": "w0",
+          "text": "bông hoa",
+          "errorTag": "viet.word-type"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.121",
+    "skillId": "vi.words",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Từ nào cùng nghĩa với “đất nước”?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Cùng nghĩa là nghĩa giống hoặc gần giống nhau.",
+      "Từ đó cũng chỉ cả nước Việt Nam của em.",
+      "Đáp án: “Tổ quốc”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "Tổ quốc"
+        },
+        {
+          "id": "w0",
+          "text": "làng xóm",
+          "errorTag": "viet.synonym"
+        },
+        {
+          "id": "w1",
+          "text": "trường học",
+          "errorTag": "viet.synonym"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.122",
+    "skillId": "vi.words",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Từ nào trái nghĩa với “dũng cảm”?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Trái nghĩa là nghĩa ngược nhau.",
+      "“Gan dạ” cùng nghĩa với dũng cảm — không phải đáp án.",
+      "Đáp án: “hèn nhát”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "gan dạ",
+          "errorTag": "viet.antonym"
+        },
+        {
+          "id": "w1",
+          "text": "mạnh mẽ",
+          "errorTag": "viet.antonym"
+        },
+        {
+          "id": "a",
+          "text": "hèn nhát"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.123",
+    "skillId": "vi.words",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "sort-bins",
+    "prompt": "Xếp mỗi từ vào đúng nhóm!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Sự vật là tên người, con vật, đồ vật, cây cối, cảnh vật.",
+      "Hoạt động là việc làm; đặc điểm là màu sắc, tính nết…",
+      "Sự vật: dòng sông, chim sẻ · Hoạt động: bơi, hát · Đặc điểm: đỏ thắm, hiền lành."
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "thing",
+          "label": "Sự vật"
+        },
+        {
+          "id": "action",
+          "label": "Hoạt động"
+        },
+        {
+          "id": "trait",
+          "label": "Đặc điểm"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "text": "dòng sông"
+          },
+          "bin": "thing",
+          "errorTag": "viet.word-type"
+        },
+        {
+          "card": {
+            "text": "bơi"
+          },
+          "bin": "action",
+          "errorTag": "viet.word-type"
+        },
+        {
+          "card": {
+            "text": "đỏ thắm"
+          },
+          "bin": "trait",
+          "errorTag": "viet.word-type"
+        },
+        {
+          "card": {
+            "text": "chim sẻ"
+          },
+          "bin": "thing",
+          "errorTag": "viet.word-type"
+        },
+        {
+          "card": {
+            "text": "hát"
+          },
+          "bin": "action",
+          "errorTag": "viet.word-type"
+        },
+        {
+          "card": {
+            "text": "hiền lành"
+          },
+          "bin": "trait",
+          "errorTag": "viet.word-type"
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.tan.124",
+    "skillId": "vi.words",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "drag-match",
+    "prompt": "Ghép mỗi từ với từ trái nghĩa của nó!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Trái nghĩa là nghĩa ngược nhau.",
+      "Sáng ngược với tối.",
+      "sáng–tối · đầy–vơi · mở–đóng · xấu–đẹp"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "sáng"
+          },
+          "right": {
+            "text": "tối"
+          }
+        },
+        {
+          "left": {
+            "text": "đầy"
+          },
+          "right": {
+            "text": "vơi"
+          }
+        },
+        {
+          "left": {
+            "text": "mở"
+          },
+          "right": {
+            "text": "đóng"
+          }
+        },
+        {
+          "left": {
+            "text": "xấu"
+          },
+          "right": {
+            "text": "đẹp"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.tan.125",
+    "skillId": "vi.words",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Trong câu “Đàn cò trắng bay lả rập rờn.”, từ nào chỉ màu sắc?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Tìm từ cho biết con vật có màu gì.",
+      "“Đàn cò” là sự vật, “bay” là hoạt động.",
+      "Đáp án: “trắng”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w1",
+          "text": "bay",
+          "errorTag": "viet.word-type"
+        },
+        {
+          "id": "a",
+          "text": "trắng"
+        },
+        {
+          "id": "w0",
+          "text": "đàn cò",
+          "errorTag": "viet.word-type"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.126",
+    "skillId": "vi.words",
+    "tier": "tan",
+    "difficulty": 5,
+    "minigame": "multiple-choice",
+    "prompt": "Từ nào cùng nghĩa với “to lớn”?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Cùng nghĩa là nghĩa giống hoặc gần giống nhau.",
+      "Người khổng lồ là người rất to lớn.",
+      "Đáp án: “khổng lồ”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "khổng lồ"
+        },
+        {
+          "id": "w0",
+          "text": "nhỏ xíu",
+          "errorTag": "viet.synonym"
+        },
+        {
+          "id": "w1",
+          "text": "cao ráo",
+          "errorTag": "viet.synonym"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.127",
+    "skillId": "vi.sentences",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Câu “Bạn Nam là học sinh lớp 3.” thuộc kiểu câu nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Xem phần sau của câu trả lời câu hỏi nào.",
+      "“là học sinh lớp 3” cho biết bạn Nam là gì.",
+      "Đây là câu kiểu “Ai là gì?”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Ai làm gì?",
+          "errorTag": "viet.sentence-type"
+        },
+        {
+          "id": "w1",
+          "text": "Ai thế nào?",
+          "errorTag": "viet.sentence-type"
+        },
+        {
+          "id": "a",
+          "text": "Ai là gì?"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.128",
+    "skillId": "vi.sentences",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Câu “Mẹ em đang nấu cơm.” thuộc kiểu câu nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Xem phần sau của câu trả lời câu hỏi nào.",
+      "“đang nấu cơm” là việc mẹ làm.",
+      "Đây là câu kiểu “Ai làm gì?”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w1",
+          "text": "Ai thế nào?",
+          "errorTag": "viet.sentence-type"
+        },
+        {
+          "id": "a",
+          "text": "Ai làm gì?"
+        },
+        {
+          "id": "w0",
+          "text": "Ai là gì?",
+          "errorTag": "viet.sentence-type"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.129",
+    "skillId": "vi.sentences",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Câu “Bông hoa hồng rất thơm.” thuộc kiểu câu nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Xem phần sau của câu trả lời câu hỏi nào.",
+      "“rất thơm” là đặc điểm của bông hoa.",
+      "Đây là câu kiểu “Ai (cái gì) thế nào?”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "Ai (cái gì) thế nào?"
+        },
+        {
+          "id": "w0",
+          "text": "Ai (cái gì) là gì?",
+          "errorTag": "viet.sentence-type"
+        },
+        {
+          "id": "w1",
+          "text": "Ai (cái gì) làm gì?",
+          "errorTag": "viet.sentence-type"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.130",
+    "skillId": "vi.sentences",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Cuối câu “Ôi, bông hoa đẹp quá” cần dấu gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu này bày tỏ cảm xúc ngạc nhiên, vui mừng.",
+      "Câu cảm dùng dấu chấm than.",
+      "Đáp án: dấu chấm than (!)."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Dấu chấm hỏi (?)",
+          "errorTag": "viet.punctuation"
+        },
+        {
+          "id": "w1",
+          "text": "Dấu chấm (.)",
+          "errorTag": "viet.punctuation"
+        },
+        {
+          "id": "a",
+          "text": "Dấu chấm than (!)"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.131",
+    "skillId": "vi.sentences",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Câu nào có hình ảnh so sánh?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "So sánh là nói sự vật này giống sự vật kia.",
+      "Tìm từ “như”, “giống như”, “tựa như”.",
+      "“Trăng tròn như quả bóng.” có so sánh."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w1",
+          "text": "Em ngắm trăng cùng bà.",
+          "errorTag": "viet.comparison"
+        },
+        {
+          "id": "a",
+          "text": "Trăng tròn như quả bóng."
+        },
+        {
+          "id": "w0",
+          "text": "Trăng sáng trên bầu trời.",
+          "errorTag": "viet.comparison"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.132",
+    "skillId": "vi.sentences",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Trong câu “Mặt trời đỏ như quả cầu lửa.”, mặt trời được so sánh với gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Tìm từ “như” trong câu.",
+      "Sự vật đứng sau từ “như” là hình ảnh so sánh.",
+      "Mặt trời được so sánh với quả cầu lửa."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "quả cầu lửa"
+        },
+        {
+          "id": "w0",
+          "text": "màu đỏ",
+          "errorTag": "viet.comparison"
+        },
+        {
+          "id": "w1",
+          "text": "bầu trời",
+          "errorTag": "viet.comparison"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.133",
+    "skillId": "vi.sentences",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp các từ thành câu đúng!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu bắt đầu bằng sự vật được nói đến.",
+      "Ai (con gì)? — Làm gì? — Ở đâu?",
+      "Chú mèo · nằm sưởi nắng · bên hiên nhà."
+    ],
+    "payload": {
+      "tokens": [
+        "Chú mèo",
+        "nằm sưởi nắng",
+        "bên hiên nhà."
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "vi.tan.134",
+    "skillId": "vi.sentences",
+    "tier": "tan",
+    "difficulty": 5,
+    "minigame": "multiple-choice",
+    "prompt": "Câu nào dùng dấu phẩy đúng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Dấu phẩy ngăn cách các từ cùng loại đứng liền nhau.",
+      "Cam, bưởi, xoài là các loại quả — ngăn bằng dấu phẩy.",
+      "“Vườn nhà em có cam, bưởi, xoài.”"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Vườn nhà, em có cam bưởi xoài.",
+          "errorTag": "viet.punctuation"
+        },
+        {
+          "id": "w1",
+          "text": "Vườn nhà em có, cam bưởi xoài.",
+          "errorTag": "viet.punctuation"
+        },
+        {
+          "id": "a",
+          "text": "Vườn nhà em có cam, bưởi, xoài."
+        }
+      ],
+      "answerId": "a"
+    }
   }
 ]

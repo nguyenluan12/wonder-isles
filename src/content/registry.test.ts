@@ -161,3 +161,25 @@ describe("region stories", () => {
     expect(missing).toEqual([]);
   });
 });
+
+describe("payload fields", () => {
+  it("has no unknown fields in bank or lesson payloads (a typo would be dropped silently)", async () => {
+    const { PAYLOAD_SCHEMAS } = await import("./payloads");
+    const items = SUBJECTS.flatMap((s) => [
+      ...(s.items ?? []),
+      ...s.lessons.flatMap((l) => l.steps.flatMap((st) => (st.type === "try" ? [st.item] : []))),
+    ]);
+    expect(items.length).toBeGreaterThan(1000);
+    const odd = items.filter((i) => {
+      const r = PAYLOAD_SCHEMAS[i.minigame].safeParse(i.payload);
+      return !r.success || JSON.stringify(sortKeys(r.data)) !== JSON.stringify(sortKeys(i.payload));
+    });
+    expect(odd.map((i) => i.id)).toEqual([]);
+  });
+});
+
+function sortKeys(v: unknown): unknown {
+  if (Array.isArray(v)) return v.map(sortKeys);
+  if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).sort(([a], [b]) => a.localeCompare(b)).map(([k, x]) => [k, sortKeys(x)]));
+  return v;
+}
