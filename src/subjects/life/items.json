@@ -10176,5 +10176,527 @@
         }
       ]
     }
+  },
+  {
+    "id": "life.mam.220",
+    "skillId": "life.family",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Ai là bà của em?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bà có tóc bạc, hay kể chuyện cho em nghe.",
+      "Bà là mẹ của bố hoặc mẹ của mẹ.",
+      "Đây là bà!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "asset": "baby",
+          "errorTag": "life.family"
+        },
+        {
+          "id": "w1",
+          "asset": "father",
+          "errorTag": "life.family"
+        },
+        {
+          "id": "a",
+          "asset": "grandma"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.221",
+    "skillId": "life.family",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Em giúp mẹ quét nhà bằng gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đồ này có cán dài và nhiều sợi.",
+      "Quét nhà bằng cái chổi.",
+      "Đây là cái chổi!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w1",
+          "asset": "teddy",
+          "errorTag": "life.chores"
+        },
+        {
+          "id": "a",
+          "asset": "broom"
+        },
+        {
+          "id": "w0",
+          "asset": "ball",
+          "errorTag": "life.chores"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.222",
+    "skillId": "life.school",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Đến lớp, em chào ai?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Người dạy em học ở trường.",
+      "Em khoanh tay chào cô giáo.",
+      "Em chào cô giáo!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "asset": "teacher"
+        },
+        {
+          "id": "w0",
+          "asset": "doctor",
+          "errorTag": "life.school"
+        },
+        {
+          "id": "w1",
+          "asset": "police",
+          "errorTag": "life.school"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.223",
+    "skillId": "life.community",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Ai trồng lúa, trồng rau cho mọi người ăn?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Người này làm việc ngoài đồng ruộng.",
+      "Bác nông dân trồng lúa, trồng rau.",
+      "Đây là bác nông dân!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "asset": "police",
+          "errorTag": "life.jobs"
+        },
+        {
+          "id": "w1",
+          "asset": "doctor",
+          "errorTag": "life.jobs"
+        },
+        {
+          "id": "a",
+          "asset": "farmer"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.224",
+    "skillId": "life.community",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Muốn đọc sách, em đến đâu?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nơi này có rất nhiều sách.",
+      "Thư viện cho em mượn sách đọc.",
+      "Em đến thư viện!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w1",
+          "asset": "post-office",
+          "errorTag": "life.places"
+        },
+        {
+          "id": "a",
+          "asset": "library"
+        },
+        {
+          "id": "w0",
+          "asset": "hospital",
+          "errorTag": "life.places"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.220",
+    "skillId": "life.family",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Em trai của bố, em gọi là gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Người thân bên nội (bên bố).",
+      "Anh của bố là bác, em trai của bố là …",
+      "Em trai của bố là chú."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Cậu",
+          "errorTag": "life.family"
+        },
+        {
+          "id": "w1",
+          "text": "Bác",
+          "errorTag": "life.family"
+        },
+        {
+          "id": "a",
+          "text": "Chú"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.221",
+    "skillId": "life.family",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Em gái của mẹ, em gọi là gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Người thân bên ngoại (bên mẹ).",
+      "Em trai của mẹ là cậu, em gái của mẹ là …",
+      "Em gái của mẹ là dì."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w1",
+          "text": "Thím",
+          "errorTag": "life.family"
+        },
+        {
+          "id": "a",
+          "text": "Dì"
+        },
+        {
+          "id": "w0",
+          "text": "Cô",
+          "errorTag": "life.family"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.222",
+    "skillId": "life.school",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Bạn cho em mượn bút. Em nói gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bạn vừa giúp em.",
+      "Khi được giúp, em nói lời cảm ơn.",
+      "Em nói: “Cảm ơn bạn!”"
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "handshake",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Cảm ơn bạn!"
+        },
+        {
+          "id": "w0",
+          "text": "Đưa đây!",
+          "errorTag": "life.manners"
+        },
+        {
+          "id": "w1",
+          "text": "Không nói gì",
+          "errorTag": "life.manners"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.223",
+    "skillId": "life.community",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Ai đưa thư đến tận nhà em?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Người này làm ở bưu điện.",
+      "Thư được đưa đến từng nhà.",
+      "Bác đưa thư!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Chú công an",
+          "asset": "police",
+          "errorTag": "life.jobs"
+        },
+        {
+          "id": "w1",
+          "text": "Bác nông dân",
+          "asset": "farmer",
+          "errorTag": "life.jobs"
+        },
+        {
+          "id": "a",
+          "text": "Bác đưa thư",
+          "asset": "mail"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.224",
+    "skillId": "life.community",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Thấy vòi nước ở công viên bị rò, em nên làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nước sạch rất quý, không nên để chảy phí.",
+      "Em nhỏ chưa tự sửa được.",
+      "Báo người lớn để sửa."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "water",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w1",
+          "text": "Nghịch nước cho vui",
+          "errorTag": "life.manners"
+        },
+        {
+          "id": "a",
+          "text": "Báo người lớn để sửa"
+        },
+        {
+          "id": "w0",
+          "text": "Mặc kệ",
+          "errorTag": "life.manners"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.220",
+    "skillId": "life.family",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Anh trai của bố, em gọi là gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Người thân bên nội.",
+      "Em trai của bố là chú, anh trai của bố là …",
+      "Anh trai của bố là bác."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "Bác"
+        },
+        {
+          "id": "w0",
+          "text": "Chú",
+          "errorTag": "life.family"
+        },
+        {
+          "id": "w1",
+          "text": "Cậu",
+          "errorTag": "life.family"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.221",
+    "skillId": "life.family",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Ông bà nội của em là bố mẹ của ai?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "“Nội” là bên bố.",
+      "Ông bà nội sinh ra bố em.",
+      "Ông bà nội là bố mẹ của bố em."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Mẹ em",
+          "errorTag": "life.family"
+        },
+        {
+          "id": "w1",
+          "text": "Cô giáo em",
+          "errorTag": "life.family"
+        },
+        {
+          "id": "a",
+          "text": "Bố em"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.222",
+    "skillId": "life.school",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Một bạn trong nhóm chưa làm phần việc của mình. Em nên làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Làm việc nhóm cần cả nhóm cùng cố gắng.",
+      "Hỏi han nhẹ nhàng giúp bạn không ngại.",
+      "Nhắc nhẹ nhàng và hỏi bạn có cần giúp không."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "handshake",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w1",
+          "text": "Làm thay hết mà không nói gì",
+          "errorTag": "life.manners"
+        },
+        {
+          "id": "a",
+          "text": "Nhắc nhẹ nhàng, hỏi bạn có cần giúp không"
+        },
+        {
+          "id": "w0",
+          "text": "Không chơi với bạn nữa",
+          "errorTag": "life.manners"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.223",
+    "skillId": "life.community",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Xe buýt đông người, một bà cụ vừa lên xe. Em nên làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Người già đứng lâu sẽ mỏi và dễ ngã.",
+      "Người nhỏ tuổi nên nhường người lớn tuổi.",
+      "Nhường ghế cho bà cụ."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "bus",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Nhường ghế cho bà cụ"
+        },
+        {
+          "id": "w0",
+          "text": "Giả vờ ngủ",
+          "errorTag": "life.manners"
+        },
+        {
+          "id": "w1",
+          "text": "Ngồi yên vì em lên trước",
+          "errorTag": "life.manners"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.224",
+    "skillId": "life.community",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Ngày Giỗ Tổ Hùng Vương là ngày nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Ngày tưởng nhớ các Vua Hùng dựng nước.",
+      "Ngày này tính theo âm lịch, vào mùa xuân.",
+      "Mùng 10 tháng 3 âm lịch."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Ngày 2 tháng 9",
+          "errorTag": "life.festivals"
+        },
+        {
+          "id": "w1",
+          "text": "Ngày 1 tháng 6",
+          "errorTag": "life.festivals"
+        },
+        {
+          "id": "a",
+          "text": "Mùng 10 tháng 3 âm lịch"
+        }
+      ],
+      "answerId": "a"
+    }
   }
 ]
