@@ -321,6 +321,56 @@
             "answerId": "a"
           }
         }
+      },
+      {
+        "type": "say",
+        "text": "Ở nhà cũng có những thứ nguy hiểm. Em tìm giúp tớ nhé: chạm vào thứ nguy hiểm, đừng chạm thứ an toàn!"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.pho-an-toan.mam.2",
+          "skillId": "life.safety",
+          "tier": "mam",
+          "difficulty": 1,
+          "minigame": "spot-hazard",
+          "prompt": "Chạm vào hai thứ nguy hiểm trong nhà nhé!",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Thứ nào có thể làm em đau?",
+            "Một thứ sắc, một thứ có điện.",
+            "Con dao và ổ cắm điện."
+          ],
+          "payload": {
+            "scene": "home",
+            "spots": [
+              {
+                "asset": "knife",
+                "label": "con dao",
+                "x": 22,
+                "y": 35,
+                "danger": true,
+                "why": "Dao sắc làm đứt tay — để người lớn dùng."
+              },
+              {
+                "asset": "teddy",
+                "label": "gấu bông",
+                "x": 50,
+                "y": 70,
+                "danger": false,
+                "errorTag": "life.danger"
+              },
+              {
+                "asset": "plug",
+                "label": "ổ cắm điện",
+                "x": 78,
+                "y": 35,
+                "danger": true,
+                "why": "Không chọc tay, đồ vật vào ổ điện — bị điện giật."
+              }
+            ]
+          }
+        }
       }
     ]
   },
@@ -401,6 +451,56 @@
             "answerId": "a"
           }
         }
+      },
+      {
+        "type": "say",
+        "text": "Ở nhà cũng có những thứ nguy hiểm. Em tìm giúp tớ nhé: chạm vào thứ nguy hiểm, đừng chạm thứ an toàn!"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.pho-an-toan.choi.2",
+          "skillId": "life.safety",
+          "tier": "choi",
+          "difficulty": 1,
+          "minigame": "spot-hazard",
+          "prompt": "Chạm vào hai thứ nguy hiểm trong nhà nhé!",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Thứ nào có thể làm em đau?",
+            "Một thứ sắc, một thứ có điện.",
+            "Con dao và ổ cắm điện."
+          ],
+          "payload": {
+            "scene": "home",
+            "spots": [
+              {
+                "asset": "knife",
+                "label": "con dao",
+                "x": 22,
+                "y": 35,
+                "danger": true,
+                "why": "Dao sắc làm đứt tay — để người lớn dùng."
+              },
+              {
+                "asset": "teddy",
+                "label": "gấu bông",
+                "x": 50,
+                "y": 70,
+                "danger": false,
+                "errorTag": "life.danger"
+              },
+              {
+                "asset": "plug",
+                "label": "ổ cắm điện",
+                "x": 78,
+                "y": 35,
+                "danger": true,
+                "why": "Không chọc tay, đồ vật vào ổ điện — bị điện giật."
+              }
+            ]
+          }
+        }
       }
     ]
   },
@@ -467,6 +567,56 @@
               }
             ],
             "answerId": "a"
+          }
+        }
+      },
+      {
+        "type": "say",
+        "text": "Ở nhà cũng có những thứ nguy hiểm. Em tìm giúp tớ nhé: chạm vào thứ nguy hiểm, đừng chạm thứ an toàn!"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.pho-an-toan.tan.2",
+          "skillId": "life.safety",
+          "tier": "tan",
+          "difficulty": 1,
+          "minigame": "spot-hazard",
+          "prompt": "Chạm vào hai thứ nguy hiểm trong nhà nhé!",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Thứ nào có thể làm em đau?",
+            "Một thứ sắc, một thứ có điện.",
+            "Con dao và ổ cắm điện."
+          ],
+          "payload": {
+            "scene": "home",
+            "spots": [
+              {
+                "asset": "knife",
+                "label": "con dao",
+                "x": 22,
+                "y": 35,
+                "danger": true,
+                "why": "Dao sắc làm đứt tay — để người lớn dùng."
+              },
+              {
+                "asset": "teddy",
+                "label": "gấu bông",
+                "x": 50,
+                "y": 70,
+                "danger": false,
+                "errorTag": "life.danger"
+              },
+              {
+                "asset": "plug",
+                "label": "ổ cắm điện",
+                "x": 78,
+                "y": 35,
+                "danger": true,
+                "why": "Không chọc tay, đồ vật vào ổ điện — bị điện giật."
+              }
+            ]
           }
         }
       }

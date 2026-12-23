@@ -223,6 +223,25 @@ test("a 7-year-old in Xưởng Thước Đo picks the unit, then reads a pencil 
   await expect(page.getByRole("heading", { name: "Khám phá xong!" })).toBeVisible();
 });
 
+test("a 4-year-old on Phố An Toàn finds the dangerous things at home and hears why", async ({ page }) => {
+  await restoreChild(page, "Na", 4, ["vuon-co-the"]);
+  await page.getByRole("button", { name: /Đảo Cuộc Sống/ }).click();
+  await page.getByRole("button", { name: /Phố An Toàn/ }).click();
+  await listenToStory(page, "Phố An Toàn");
+  await page.getByRole("button", { name: "Khám phá" }).click();
+  const next = page.getByRole("button", { name: /^Tiếp ▶/ });
+  await expect(next).toBeVisible();
+  while (await next.isVisible()) await next.click();
+  // Câu thử thứ nhất: đèn đỏ thì dừng lại.
+  await answerUntil(page, () => next.isVisible());
+  while (await next.isVisible()) await next.click();
+  await expect(page.getByTestId("hazard-scene")).toBeVisible();
+  await page.getByRole("button", { name: /con dao/ }).click();
+  await expect(page.getByText("Dao sắc làm đứt tay — để người lớn dùng.")).toBeVisible();
+  await page.getByRole("button", { name: /ổ cắm điện/ }).click();
+  await expect(page.getByRole("heading", { name: "Khám phá xong!" })).toBeVisible();
+});
+
 test("the child opens the home island, gets the welcome gift and places it in the garden", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: /Thêm nhà thám hiểm/ }).click();
