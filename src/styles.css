@@ -1248,6 +1248,9 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .studio-form h3 { margin: 0; }
 .kind-picker, .truth-picker { display: flex; flex-wrap: wrap; gap: 8px; border: none; padding: 0; margin: 0; }
 .kind-picker legend { font-weight: 800; margin-bottom: 6px; }
+/* 6 dạng câu: lưới 3×2 (2×3 trên điện thoại) thay vì một nút lẻ trên hàng riêng. */
+.studio-form .kind-picker { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 480px) { .studio-form .kind-picker { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .studio-form .kind-option { display: grid; gap: 0; grid-template-columns: auto; flex: 1 1 120px; padding: 8px 12px; border-radius: 12px; border: 2px solid #e2e8f0; background: #f8fafc; cursor: pointer; font-weight: 700; }
 .kind-option input { position: absolute; opacity: 0; pointer-events: none; }
 .kind-option small { font-weight: 600; color: #64748b; font-size: 0.8rem; }
@@ -1255,6 +1258,11 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .kind-option:has(input:focus-visible) { outline: 3px solid #f59e0b; }
 .pair-row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; }
 .pair-row input { font: inherit; padding: 8px 12px; border-radius: 10px; border: 2px solid #cbd5e1; user-select: text; min-width: 0; }
+.group-row { display: grid; grid-template-columns: minmax(7rem, 1fr) 2fr; gap: 8px; align-items: center; }
+.group-row input { font: inherit; padding: 8px 12px; border-radius: 10px; border: 2px solid #cbd5e1; user-select: text; min-width: 0; }
+.group-row input:first-child { font-weight: 700; }
+.sheet-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 12px; margin-top: 6px; }
+.sheet-groups > div { border: 1.5px dashed #94a3b8; border-radius: 10px; padding: 8px 10px; min-height: 4.5rem; display: flex; flex-direction: column; gap: 6px; }
 .studio-help { margin: 0; color: #64748b; font-size: 0.9rem; }
 .studio-problem { margin: 0; color: #b45309; font-weight: 700; }
 .studio-form-actions { display: flex; flex-wrap: wrap; gap: 8px; }

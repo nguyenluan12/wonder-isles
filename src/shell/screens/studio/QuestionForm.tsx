@@ -6,6 +6,7 @@ import {
   CUSTOM_KINDS,
   FALSE,
   KIND_HAS_PASSAGE,
+  MAX_GROUPS,
   PASSAGE_MAX,
   PROMPT_MAX,
   questionProblem,
@@ -89,6 +90,14 @@ export function QuestionForm({
     ),
     2,
     MAX_PAIRS,
+  );
+
+  const groupCount = visible(
+    lastFilled(
+      draft.groups.map((g) => g.name.trim() !== "" || g.cards.trim() !== ""),
+    ),
+    2,
+    MAX_GROUPS,
   );
 
   return (
@@ -307,6 +316,39 @@ export function QuestionForm({
                     ...draft,
                     pairs: draft.pairs.map((x, j) =>
                       j === i ? { ...x, right: e.target.value } : x,
+                    ),
+                  })
+                }
+              />
+            </div>
+          ))}
+
+        {draft.kind === "groups" &&
+          draft.groups.slice(0, groupCount).map((g, i) => (
+            <div key={i} className="group-row">
+              <input
+                aria-label={t("studio.groupName", { n: i + 1 })}
+                placeholder={t("studio.groupName", { n: i + 1 })}
+                value={g.name}
+                maxLength={ANSWER_MAX}
+                onChange={(e) =>
+                  setDraft({
+                    ...draft,
+                    groups: draft.groups.map((x, j) =>
+                      j === i ? { ...x, name: e.target.value } : x,
+                    ),
+                  })
+                }
+              />
+              <input
+                aria-label={t("studio.groupCards", { n: i + 1 })}
+                placeholder={t("studio.groupCardsHint")}
+                value={g.cards}
+                onChange={(e) =>
+                  setDraft({
+                    ...draft,
+                    groups: draft.groups.map((x, j) =>
+                      j === i ? { ...x, cards: e.target.value } : x,
                     ),
                   })
                 }

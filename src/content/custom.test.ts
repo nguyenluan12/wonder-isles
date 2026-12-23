@@ -285,3 +285,53 @@ describe("English questions", () => {
     expect(r.questions.map((x) => x.lang)).toEqual(["en-US", undefined]);
   });
 });
+
+describe("sorting into groups", () => {
+  const groups = [
+    { name: "Dưới nước", items: ["cá", "tôm"] },
+    { name: "Trên cạn", items: ["mèo", "chó", "gà"] },
+  ];
+  const sortQ = (n: number, extra: Partial<CustomQuestion> = {}): CustomQuestion => ({ id: `g${n}`, prompt: `Xếp con vật ${n}`, answers: [], kind: "groups", groups, ...extra });
+
+  it("turns a group question into a valid sort-bins item: one bin per group, every card in its own group", () => {
+    const item = buildCustomSubject([1, 2, 3, 4, 5, 6].map((n) => sortQ(n)))!.items![0];
+    expect(item.minigame).toBe("sort-bins");
+    expect(item.payload).toEqual({
+      bins: [{ id: "g0", label: "Dưới nước" }, { id: "g1", label: "Trên cạn" }],
+      items: [
+        { card: { text: "cá" }, bin: "g0" },
+        { card: { text: "tôm" }, bin: "g0" },
+        { card: { text: "mèo" }, bin: "g1" },
+        { card: { text: "chó" }, bin: "g1" },
+        { card: { text: "gà" }, bin: "g1" },
+      ],
+    });
+    const r = validateItem(item);
+    expect(r.ok, r.ok ? "" : r.error).toBe(true);
+  });
+
+  it("needs 2–3 named groups, each with a card, 2–8 cards in all, and no card or group name twice", () => {
+    expect(questionProblem(sortQ(1))).toBeNull();
+    expect(questionProblem(sortQ(1, { groups: [{ name: "Một", items: ["a", "b"] }] }))).toBe("groups");
+    expect(questionProblem(sortQ(1, { groups: [{ name: "Một", items: ["a"] }, { name: "", items: ["b"] }] }))).toBe("groups");
+    expect(questionProblem(sortQ(1, { groups: [{ name: "Một", items: ["a"] }, { name: "Hai", items: [] }] }))).toBe("groups");
+    expect(questionProblem(sortQ(1, { groups: [{ name: "Một", items: ["a"] }, { name: "một", items: ["b"] }] }))).toBe("groups");
+    expect(questionProblem(sortQ(1, { groups: [{ name: "Một", items: ["a"] }, { name: "Hai", items: ["A"] }] }))).toBe("groups");
+    expect(questionProblem(sortQ(1, { groups: [{ name: "Một", items: ["1", "2", "3", "4", "5"] }, { name: "Hai", items: ["6", "7", "8", "9"] }] }))).toBe("groups");
+    const four = ["A", "B", "C", "D"].map((name) => ({ name, items: [name + "1"] }));
+    expect(questionProblem(sortQ(1, { groups: four }))).toBe("groups");
+  });
+
+  it("reads `Câu hỏi | Nhóm: thẻ, thẻ | Nhóm: thẻ` from a pasted line, while times like 7:30 stay answers", () => {
+    const r = parsePastedQuestions("Con nào sống ở đâu? | Dưới nước: cá, tôm | Trên cạn: mèo, chó, gà\nMấy giờ rồi? | 7:30 | 8:00");
+    expect(r.errors).toEqual([]);
+    expect(r.questions[0]).toMatchObject({ kind: "groups", prompt: "Con nào sống ở đâu?", answers: [], groups });
+    expect(r.questions[1]).toMatchObject({ kind: "choice", answers: ["7:30", "8:00"] });
+  });
+
+  it("travels in question files and class sets", () => {
+    const file = parseQuestionsFile(exportQuestions([sortQ(1)]));
+    expect(file.ok && file.value[0].groups).toEqual(groups);
+    expect(parseSharedQuestions([sortQ(2)])[0].groups).toEqual(groups);
+  });
+});

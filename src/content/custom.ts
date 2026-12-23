@@ -3,7 +3,7 @@ import { hashString, mulberry32, shuffle } from "../lib/random";
 import { TIERS, type Item, type Region, type SpeechLang, type SubjectModule, type Tier } from "./types";
 
 /** Dạng câu tự soạn, mỗi dạng ứng với một mini-game có sẵn. */
-export const CUSTOM_KINDS = ["choice", "truefalse", "number", "order", "pairs"] as const;
+export const CUSTOM_KINDS = ["choice", "truefalse", "number", "order", "pairs", "groups"] as const;
 export type CustomKind = (typeof CUSTOM_KINDS)[number];
 
 /**
@@ -13,6 +13,7 @@ export type CustomKind = (typeof CUSTOM_KINDS)[number];
  * - number: `answers = ["12"]` (số nguyên 0–9999, trẻ bấm bàn phím số).
  * - order: `answers` là các bước theo thứ tự đúng (2–6).
  * - pairs: `pairs` là 2–6 cặp cần nối.
+ * - groups: `groups` là 2–3 nhóm, mỗi nhóm có tên và ít nhất 1 thẻ (cả câu 2–8 thẻ) — bé xếp thẻ vào nhóm.
  * `setId`/`setName`: thuộc bộ đề nào (không có = bộ mặc định của bố mẹ).
  */
 export type CustomQuestion = {
@@ -23,6 +24,7 @@ export type CustomQuestion = {
   image?: string;
   kind?: CustomKind;
   pairs?: { left: string; right: string }[];
+  groups?: { name: string; items: string[] }[];
   setId?: string;
   setName?: string;
   /** Trắc nghiệm: hình cho từng đáp án (cùng thứ tự với `answers`; null = không hình). */
@@ -44,7 +46,9 @@ export const PROMPT_MAX = 160;
 export const ANSWER_MAX = 60;
 export const PASSAGE_MAX = 500;
 /** Dạng câu hiện được đoạn văn đọc hiểu. */
-export const KIND_HAS_PASSAGE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: false, order: false, pairs: false };
+export const KIND_HAS_PASSAGE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: false, order: false, pairs: false, groups: false };
+export const MAX_GROUPS = 3;
+export const MAX_GROUP_CARDS = 8;
 
 /** Id câu tự soạn từ id câu chơi (`custom:<dải>:<id>`); null nếu không phải câu tự soạn. */
 export function customQuestionId(itemId: string): string | null {
@@ -58,6 +62,26 @@ export const setRegionId = (setId: string) => (setId ? `bo-de-${setId}` : CUSTOM
 const setSkillId = (setId: string) => (setId ? `custom.${setId}` : "custom.quiz");
 
 const clean = (xs: string[]) => xs.map((a) => a.trim()).filter(Boolean);
+
+/** Nhóm đã bỏ khoảng trắng thừa và thẻ trống; bỏ nhóm trống hẳn (chưa gõ gì). */
+export function cleanGroups(q: Pick<CustomQuestion, "groups">): { name: string; items: string[] }[] {
+  return (q.groups ?? []).map((g) => ({ name: g.name.trim(), items: clean(g.items) })).filter((g) => g.name || g.items.length);
+}
+
+function groupsOk(q: CustomQuestion): boolean {
+  const groups = cleanGroups(q);
+  const cards = groups.flatMap((g) => g.items);
+  const distinct = (xs: string[]) => new Set(xs.map((x) => x.toLocaleLowerCase("vi"))).size === xs.length;
+  return (
+    groups.length >= 2 &&
+    groups.length <= MAX_GROUPS &&
+    groups.every((g) => g.name && g.items.length > 0) &&
+    cards.length >= 2 &&
+    cards.length <= MAX_GROUP_CARDS &&
+    distinct(groups.map((g) => g.name)) &&
+    distinct(cards)
+  );
+}
 const NUMBER = /^\d{1,4}$/;
 
 /** Câu có chơi được không; trả về tên dạng câu bị lỗi, hoặc null nếu hợp lệ. */
@@ -78,6 +102,8 @@ export function questionProblem(q: CustomQuestion): CustomKind | "prompt" | null
       const pairs = (q.pairs ?? []).filter((p) => p.left.trim() || p.right.trim());
       return pairs.length >= 2 && pairs.length <= 6 && pairs.every((p) => p.left.trim() && p.right.trim()) ? null : kind;
     }
+    case "groups":
+      return groupsOk(q) ? null : kind;
   }
 }
 
@@ -133,6 +159,19 @@ function toItem(q: CustomQuestion, tier: Tier, skillId: string): Item | null {
         minigame: "drag-match",
         hints: ["Ghép từng cặp hợp với nhau nhé.", `Ví dụ: ${pairs[0].left} — ${pairs[0].right}`, pairs.map((p) => `${p.left} — ${p.right}`).join(", ")],
         payload: { pairs: pairs.map((p) => ({ left: { text: p.left }, right: { text: p.right } })) },
+      };
+    }
+    case "groups": {
+      const groups = cleanGroups(q);
+      const first = groups[0];
+      return {
+        ...base,
+        minigame: "sort-bins",
+        hints: ["Chạm một thẻ, rồi chạm vào nhóm của nó.", `“${first.items[0]}” thuộc nhóm “${first.name}”.`, groups.map((g) => `${g.name}: ${g.items.join(", ")}`).join(" — ")],
+        payload: {
+          bins: groups.map((g, i) => ({ id: `g${i}`, label: g.name })),
+          items: groups.flatMap((g, i) => g.items.map((text) => ({ card: { text }, bin: `g${i}` }))),
+        },
       };
     }
   }
@@ -192,6 +231,8 @@ export function previewItem(q: CustomQuestion): Item | null {
 export type PasteResult = { questions: CustomQuestion[]; errors: { line: number; text: string }[] };
 
 const ORDER_SPLIT = /\s*(?:->|→)\s*/;
+/** "Tên nhóm: thẻ, thẻ" — tên nhóm phải có chữ cái (để "7:30" vẫn là đáp án trắc nghiệm). */
+const GROUP_PART = /^([^:]*\p{L}[^:]*):(.+)$/u;
 
 /**
  * Mỗi dòng một câu, các phần ngăn bằng `|` hoặc Tab (dán từ Excel). Dòng bắt đầu bằng `#` bị bỏ qua.
@@ -200,6 +241,7 @@ const ORDER_SPLIT = /\s*(?:->|→)\s*/;
  * - `Câu hỏi | = 12` → điền số
  * - `Câu hỏi | bước 1 -> bước 2 -> bước 3` → sắp xếp
  * - `Câu hỏi | mèo = cat | chó = dog` → nối cặp
+ * - `Câu hỏi | Dưới nước: cá, tôm | Trên cạn: mèo, chó` → xếp vào nhóm (2–3 nhóm, thẻ ngăn bằng dấu phẩy)
  * - `> Đoạn văn…` → đoạn văn đọc hiểu cho các câu trắc nghiệm/đúng-sai bên dưới; `>` trống để thôi
  * - `@en` → các câu bên dưới bằng tiếng Anh (đọc giọng Anh); `@vi` để trở lại tiếng Việt
  */
@@ -232,6 +274,12 @@ export function parsePastedQuestions(text: string, set?: { setId: string; setNam
       q = { ...base, kind: "order", answers: rest[0].split(ORDER_SPLIT).map((s) => s.trim()).filter(Boolean) };
     } else if (rest.length >= 2 && rest.every((p) => /^[^=]+=[^=]+$/.test(p))) {
       q = { ...base, kind: "pairs", answers: [], pairs: rest.map((p) => { const [left, right] = p.split("="); return { left: left.trim(), right: right.trim() }; }) };
+    } else if (rest.length >= 2 && rest.length <= MAX_GROUPS && rest.every((p) => GROUP_PART.test(p))) {
+      const groups = rest.map((p) => {
+        const [, name, cards] = GROUP_PART.exec(p)!;
+        return { name: name.trim(), items: cards.split(/\s*[,;]\s*/).map((c) => c.trim()).filter(Boolean) };
+      });
+      q = { ...base, kind: "groups", answers: [], groups };
     } else if (rest.length >= 2) {
       q = { ...base, kind: "choice", answers: rest.slice(0, 4) };
     }
@@ -263,6 +311,7 @@ export const SAMPLE_SETS = [
     { kind: "pairs", prompt: "Nối con vật với tiếng kêu", answers: [], pairs: [{ left: "Con mèo", right: "Meo meo" }, { left: "Con chó", right: "Gâu gâu" }, { left: "Con gà", right: "Ò ó o" }] },
     { kind: "choice", prompt: "Quả nào có màu vàng?", answers: ["Quả chuối", "Quả dưa hấu", "Quả táo đỏ"], image: "banana" },
     { kind: "number", prompt: "Con mèo có mấy chân?", answers: ["4"], image: "cat" },
+    { kind: "groups", prompt: "Con nào sống dưới nước, con nào sống trên cạn?", answers: [], groups: [{ name: "Dưới nước", items: ["Con cá", "Con tôm"] }, { name: "Trên cạn", items: ["Con mèo", "Con gà", "Con chó"] }] },
   ]),
   sample("mau-tieng-viet", "Tiếng Việt lớp 1", [
     { kind: "choice", prompt: "Từ nào viết đúng chính tả?", answers: ["con nghé", "con ngé", "con nghẹ"] },
@@ -294,6 +343,7 @@ const SharedQuestionSchema = z.object({
   image: z.string().min(1).max(40).optional(),
   kind: z.enum(CUSTOM_KINDS).optional(),
   pairs: z.array(z.object({ left: z.string().max(ANSWER_MAX), right: z.string().max(ANSWER_MAX) })).max(6).optional(),
+  groups: z.array(z.object({ name: z.string().max(ANSWER_MAX), items: z.array(z.string().max(ANSWER_MAX)).max(MAX_GROUP_CARDS) })).max(MAX_GROUPS).optional(),
   setId: z.string().min(1).max(40).optional(),
   answerImages: z.array(z.string().min(1).max(40).nullable()).max(6).optional(),
   pictureOnly: z.boolean().optional(),

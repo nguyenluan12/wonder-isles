@@ -732,8 +732,21 @@ describe("question studio", () => {
     fireEvent.click(screen.getByRole("button", { name: "Thêm 1 câu" }));
     expect(await screen.findByText(/Bộ “Toán lớp 1” đang mở trên Đảo Của Em với 6 câu/)).toBeInTheDocument();
 
+    // Xếp vào nhóm
+    fireEvent.click(screen.getByRole("radio", { name: /Xếp vào nhóm/ }));
+    fireEvent.change(screen.getByLabelText("Câu hỏi"), { target: { value: "Số chẵn hay số lẻ?" } });
+    fireEvent.change(screen.getByLabelText("Tên nhóm 1"), { target: { value: "Chẵn" } });
+    fireEvent.change(screen.getByLabelText("Các thẻ của nhóm 1"), { target: { value: "2, 4" } });
+    fireEvent.change(screen.getByLabelText("Tên nhóm 2"), { target: { value: "Lẻ" } });
+    expect(screen.getByText(/Cần 2–3 nhóm có tên/)).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText("Các thẻ của nhóm 2"), { target: { value: "1, 3; 5" } });
+    expect(screen.queryByText(/Cần 2–3 nhóm có tên/)).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Thêm câu hỏi" }));
+    expect(await screen.findByText(/Bộ “Toán lớp 1” đang mở trên Đảo Của Em với 7 câu/)).toBeInTheDocument();
+
     const qs = store.getState().customQuestions;
-    expect(qs.map((q) => q.kind)).toEqual(["choice", "truefalse", "number", "order", "pairs", "number"]);
+    expect(qs.map((q) => q.kind)).toEqual(["choice", "truefalse", "number", "order", "pairs", "number", "groups"]);
+    expect(qs[6].groups).toEqual([{ name: "Chẵn", items: ["2", "4"] }, { name: "Lẻ", items: ["1", "3", "5"] }]);
     expect(qs.every((q) => q.setName === "Toán lớp 1" && q.setId === qs[0].setId)).toBe(true);
     expect(qs[0]).toMatchObject({ answers: ["Con mèo", "Con chó"], image: "cat" });
     expect(qs[1].answers).toEqual(["Đúng"]);
@@ -744,14 +757,14 @@ describe("question studio", () => {
     const store = await renderApp("#/parent", withChild());
     await enterStudio();
     fireEvent.click(await screen.findByRole("button", { name: /Dùng bộ mẫu “Thế giới quanh em”/ }));
-    expect(await screen.findByText(/đang mở trên Đảo Của Em với 8 câu/)).toBeInTheDocument();
+    expect(await screen.findByText(/đang mở trên Đảo Của Em với 9 câu/)).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Sửa câu: Một tuần có mấy ngày?" }));
     expect(screen.getByLabelText("Đáp số")).toHaveValue("7");
     fireEvent.change(screen.getByLabelText("Câu hỏi"), { target: { value: "Một tuần có bao nhiêu ngày?" } });
     fireEvent.click(screen.getByRole("button", { name: "Lưu thay đổi" }));
     expect(await screen.findByText("Một tuần có bao nhiêu ngày?")).toBeInTheDocument();
-    expect(store.getState().customQuestions).toHaveLength(8);
+    expect(store.getState().customQuestions).toHaveLength(9);
 
     fireEvent.click(screen.getByRole("button", { name: "Chơi thử: Con vật nào biết bay?" }));
     const preview = await screen.findByRole("dialog", { name: "Chơi thử" });
@@ -765,10 +778,12 @@ describe("question studio", () => {
     expect(within(sheet).getByText("Thế giới quanh em")).toBeInTheDocument();
     expect(within(sheet).getAllByText(/Mặt Trời mọc vào ban đêm/).length).toBeGreaterThan(0);
     expect(within(sheet).getByRole("region", { name: "Đáp án" })).toHaveTextContent("Thức dậy → Đánh răng → Ăn sáng → Đi học");
+    expect(within(sheet).getByRole("region", { name: "Đáp án" })).toHaveTextContent("Dưới nước: Con cá, Con tôm | Trên cạn: Con mèo, Con gà, Con chó");
+    expect(within(sheet).getByText("Viết mỗi từ vào đúng nhóm:")).toBeInTheDocument();
     fireEvent.click(within(sheet).getByRole("button", { name: "Quay lại" }));
 
     fireEvent.click(screen.getByRole("button", { name: "Xóa câu: Con mèo có mấy chân?" }));
-    expect(await screen.findByText(/với 7 câu/)).toBeInTheDocument();
+    expect(await screen.findByText(/với 8 câu/)).toBeInTheDocument();
 
     const file = new File([exportQuestions([{ id: "new", prompt: "Câu nhập?", answers: ["A", "B"] }])], "bo.json", { type: "application/json" });
     fireEvent.change(screen.getByLabelText(/Nhập file/), { target: { files: [file] } });

@@ -56,6 +56,24 @@ export function SetSheet({ set, onClose }: { set: CustomSet; onClose(): void }) 
                   </p>
                 </>
               )}
+              {q.kind === "groups" && (
+                <>
+                  <p className="sheet-help">{t("studio.sheetGroups")}</p>
+                  <p className="sheet-choices">
+                    {mix(q.id, (q.groups ?? []).flatMap((g) => g.items)).map((c) => (
+                      <span key={c}>☐ {c}</span>
+                    ))}
+                  </p>
+                  <div className="sheet-groups">
+                    {(q.groups ?? []).map((g) => (
+                      <div key={g.name}>
+                        <strong>{g.name}</strong>
+                        <span className="ws-blank sheet-blank" />
+                      </div>
+                    ))}
+                  </div>
+                </>
+              )}
               {q.kind === "pairs" && (
                 <>
                   <p className="sheet-help">{t("studio.sheetPairs")}</p>

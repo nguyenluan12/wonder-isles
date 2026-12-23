@@ -349,6 +349,9 @@ Phản hồi chủ dự án: vai trò chưa rõ, tạo tài khoản khó, soạn
 ## Góc Truyện Tranh cho Chồi (2026-12-23)
 `en.reading` giờ có dải `choi`: 7 truyện tiếng Anh 2–3 câu (`en.choi.109–126`, 18 câu), đáp án là hình + từ tiếng Anh, câu hỏi tiếng Việt; bài Khám phá `lesson.goc-truyen.choi`. Nhóm thẻ lỗi dùng lại `en.reading-detail` / `en.reading-meaning`.
 
+## Xưởng câu hỏi: dạng "Xếp vào nhóm" (2026-12-23)
+Dạng tự soạn thứ 6 `groups` (`content/custom.ts`): `groups: {name, items[]}[]`, 2–3 nhóm, 2–8 thẻ, không trùng tên nhóm/thẻ (`questionProblem`). Chơi bằng `sort-bins` (thẻ chữ, nhóm `g0..g2`). Dán: `Câu hỏi | Dưới nước: cá, tôm | Trên cạn: mèo, chó` (tên nhóm phải có chữ cái để `7:30` vẫn là đáp án). Form: ô "Tên nhóm n" + "Các thẻ của nhóm n" (ngăn bằng dấu phẩy, `splitCards` trong `studio/draft.ts`). Phiếu in: thẻ trộn + ô trống mỗi nhóm. Có trong file chia sẻ và bộ đề lớp học. Bộ mẫu "Thế giới quanh em" có 1 câu mẫu (giờ 9 câu).
+
 ## Ghi chú kỹ thuật dễ vấp
 - Máy không có giọng đọc của ngôn ngữ (thường gặp: tiếng Việt trên Android/Windows) → `createItemSource(..., playableHere)` (`shell/playable.ts`) ưu tiên câu khác thay cho câu "nghe rồi chọn"; chỉ dùng câu nghe khi vùng hết câu khác. Trong jsdom không có `speechSynthesis` nên test phiên chơi cũng né câu nghe.
 - Máy chủ dev thứ hai (khi người dùng đang chạy 5173): `npx vite --port 5188 --strictPort --bypass-lock`.

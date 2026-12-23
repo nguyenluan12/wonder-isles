@@ -1,4 +1,4 @@
-import { FALSE, KIND_HAS_PASSAGE, TRUE, type CustomKind, type CustomQuestion } from "../../../content/custom";
+import { cleanGroups, FALSE, KIND_HAS_PASSAGE, MAX_GROUPS, TRUE, type CustomKind, type CustomQuestion } from "../../../content/custom";
 
 export const MAX_STEPS = 6;
 export const MAX_PAIRS = 6;
@@ -13,6 +13,8 @@ export type Draft = {
   number: string;
   steps: string[];
   pairs: { left: string; right: string }[];
+  /** Xếp vào nhóm: tên nhóm + các thẻ gõ liền, ngăn bằng dấu phẩy. */
+  groups: { name: string; cards: string }[];
   image: string | null;
   /** Hình cho đáp án đúng + 3 đáp án sai (trắc nghiệm). */
   answerImages: (string | null)[];
@@ -32,6 +34,7 @@ export const emptyDraft = (kind: CustomKind = "choice"): Draft => ({
   number: "",
   steps: Array(MAX_STEPS).fill(""),
   pairs: Array.from({ length: MAX_PAIRS }, () => ({ left: "", right: "" })),
+  groups: Array.from({ length: MAX_GROUPS }, () => ({ name: "", cards: "" })),
   image: null,
   answerImages: [null, null, null, null],
   pictureOnly: false,
@@ -39,7 +42,7 @@ export const emptyDraft = (kind: CustomKind = "choice"): Draft => ({
   english: false,
 });
 
-export const KIND_HAS_PICTURE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: true, order: false, pairs: false };
+export const KIND_HAS_PICTURE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: true, order: false, pairs: false, groups: false };
 
 /** Form → câu hỏi (chưa gắn id/bộ đề). */
 export function draftToQuestion(d: Draft): Omit<CustomQuestion, "id"> {
@@ -70,8 +73,13 @@ function draftToQuestionText(d: Draft): Omit<CustomQuestion, "id"> {
         answers: [],
         pairs: d.pairs.map((p) => ({ left: p.left.trim(), right: p.right.trim() })).filter((p) => p.left || p.right),
       };
+    case "groups":
+      return { kind: "groups", prompt, answers: [], groups: cleanGroups({ groups: d.groups.map((g) => ({ name: g.name, items: splitCards(g.cards) })) }) };
   }
 }
+
+/** "cá, tôm; cua" → ["cá", "tôm", "cua"]. */
+export const splitCards = (text: string): string[] => text.split(/\s*[,;\n]\s*/).map((c) => c.trim()).filter(Boolean);
 
 /** Câu hỏi → form (để sửa). */
 export function questionToDraft(q: CustomQuestion): Draft {
@@ -99,6 +107,9 @@ export function questionToDraft(q: CustomQuestion): Draft {
     case "pairs":
       d.pairs = [...(q.pairs ?? []), ...Array.from({ length: MAX_PAIRS }, () => ({ left: "", right: "" }))].slice(0, MAX_PAIRS);
       break;
+    case "groups":
+      d.groups = [...(q.groups ?? []).map((g) => ({ name: g.name, cards: g.items.join(", ") })), ...Array.from({ length: MAX_GROUPS }, () => ({ name: "", cards: "" }))].slice(0, MAX_GROUPS);
+      break;
   }
   return d;
 }
@@ -110,6 +121,8 @@ export function answerSummary(q: CustomQuestion): string {
       return q.answers.join(" → ");
     case "pairs":
       return (q.pairs ?? []).map((p) => `${p.left} — ${p.right}`).join("; ");
+    case "groups":
+      return (q.groups ?? []).map((g) => `${g.name}: ${g.items.join(", ")}`).join(" | ");
     default:
       return q.answers[0] ?? "";
   }
