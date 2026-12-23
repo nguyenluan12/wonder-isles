@@ -3,7 +3,8 @@ name: CI
 
 on:
   push:
-    branches: [master, "feat/**"]
+    # feat/* thường trùng master (fast-forward) — chỉ chạy một lần trên master; nhánh khác thì mở pull request.
+    branches: [master]
   pull_request:
 
 concurrency:

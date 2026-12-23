@@ -7813,5 +7813,2183 @@
       ],
       "answerId": "a"
     }
+  },
+  {
+    "id": "life.mam.201",
+    "skillId": "life.family",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Bà là mẹ của bố hoặc mẹ của mẹ — tóc bà thường bạc.",
+      "“bà” là hình này nè!"
+    ],
+    "payload": {
+      "say": "bà",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "grandma",
+          "asset": "grandma"
+        },
+        {
+          "id": "mother",
+          "asset": "mother"
+        },
+        {
+          "id": "boy",
+          "asset": "boy"
+        }
+      ],
+      "answerId": "grandma"
+    }
+  },
+  {
+    "id": "life.mam.202",
+    "skillId": "life.family",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Bố là người đàn ông còn trẻ trong nhà.",
+      "“bố” là hình này nè!"
+    ],
+    "payload": {
+      "say": "bố",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "grandpa",
+          "asset": "grandpa"
+        },
+        {
+          "id": "father",
+          "asset": "father"
+        },
+        {
+          "id": "girl",
+          "asset": "girl"
+        }
+      ],
+      "answerId": "father"
+    }
+  },
+  {
+    "id": "life.mam.203",
+    "skillId": "life.family",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Ai là em bé trong nhà?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Em bé nhỏ nhất nhà.",
+      "Em bé còn bú sữa, chưa biết đi.",
+      "Đáp án là hình em bé nè!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "asset": "grandpa",
+          "errorTag": "life.family"
+        },
+        {
+          "id": "w1",
+          "asset": "father",
+          "errorTag": "life.family"
+        },
+        {
+          "id": "a",
+          "asset": "baby"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.204",
+    "skillId": "life.family",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Em giúp mẹ việc nào vừa sức?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Việc nào không làm em đau?",
+      "Dao và ổ điện để người lớn dùng.",
+      "Em cầm chổi quét nhà giúp mẹ!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "asset": "broom"
+        },
+        {
+          "id": "w0",
+          "asset": "knife",
+          "errorTag": "life.chores"
+        },
+        {
+          "id": "w1",
+          "asset": "plug",
+          "errorTag": "life.chores"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.205",
+    "skillId": "life.family",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Việc nào em làm được, việc nào nhờ người lớn?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Việc nào an toàn cho em?",
+      "Dao sắc và lửa bếp rất nguy hiểm.",
+      "Em làm được: quét nhà, tưới cây · Nhờ người lớn: dao, bếp lửa"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "em",
+          "label": "Em làm được",
+          "asset": "ui-check"
+        },
+        {
+          "id": "lon",
+          "label": "Nhờ người lớn",
+          "asset": "ui-cross"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "broom"
+          },
+          "bin": "em",
+          "errorTag": "life.chores"
+        },
+        {
+          "card": {
+            "asset": "knife"
+          },
+          "bin": "lon",
+          "errorTag": "life.chores"
+        },
+        {
+          "card": {
+            "asset": "plant"
+          },
+          "bin": "em",
+          "errorTag": "life.chores"
+        },
+        {
+          "card": {
+            "asset": "fire"
+          },
+          "bin": "lon",
+          "errorTag": "life.chores"
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.mam.206",
+    "skillId": "life.school",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Em đeo nó trên lưng khi đến trường.",
+      "“cái cặp sách” là hình này nè!"
+    ],
+    "payload": {
+      "say": "cái cặp sách",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "basket",
+          "asset": "basket"
+        },
+        {
+          "id": "umbrella",
+          "asset": "umbrella"
+        },
+        {
+          "id": "backpack",
+          "asset": "backpack"
+        }
+      ],
+      "answerId": "backpack"
+    }
+  },
+  {
+    "id": "life.mam.207",
+    "skillId": "life.school",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Ai dạy em học ở trường?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Ở lớp, ai đứng trên bảng?",
+      "Cô giáo dạy em hát, đọc, đếm.",
+      "Đáp án là hình cô giáo nè!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "asset": "teacher"
+        },
+        {
+          "id": "w0",
+          "asset": "doctor",
+          "errorTag": "life.school"
+        },
+        {
+          "id": "w1",
+          "asset": "farmer",
+          "errorTag": "life.school"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.208",
+    "skillId": "life.school",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Món nào là đồ dùng học tập?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Em dùng nó để viết, vẽ.",
+      "Bóng và gấu bông là đồ chơi.",
+      "Cái bút chì là đồ dùng học tập!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "asset": "ball",
+          "errorTag": "life.school"
+        },
+        {
+          "id": "a",
+          "asset": "pencil"
+        },
+        {
+          "id": "w1",
+          "asset": "teddy",
+          "errorTag": "life.school"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.209",
+    "skillId": "life.school",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Đồ dùng học tập hay đồ chơi?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Thứ gì em mang đến lớp để học?",
+      "Bút sáp và quyển vở dùng để học.",
+      "Học tập: bút sáp, quyển vở · Đồ chơi: bóng, gấu bông"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "hoc",
+          "label": "Đồ dùng học tập",
+          "asset": "book"
+        },
+        {
+          "id": "choi",
+          "label": "Đồ chơi",
+          "asset": "ball"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "crayon"
+          },
+          "bin": "hoc",
+          "errorTag": "life.school"
+        },
+        {
+          "card": {
+            "asset": "ball"
+          },
+          "bin": "choi",
+          "errorTag": "life.school"
+        },
+        {
+          "card": {
+            "asset": "notebook"
+          },
+          "bin": "hoc",
+          "errorTag": "life.school"
+        },
+        {
+          "card": {
+            "asset": "teddy"
+          },
+          "bin": "choi",
+          "errorTag": "life.school"
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.mam.210",
+    "skillId": "life.school",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "memory-flip",
+    "prompt": "Lật thẻ: tìm tên và đồ dùng học tập!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhớ chỗ của từng thẻ nhé.",
+      "Lật một thẻ chữ, nghe tên rồi tìm hình.",
+      "bút chì · thước · cặp"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "bút chì"
+          },
+          "right": {
+            "asset": "pencil"
+          },
+          "say": "cái bút chì"
+        },
+        {
+          "left": {
+            "text": "thước"
+          },
+          "right": {
+            "asset": "ruler"
+          },
+          "say": "cái thước kẻ"
+        },
+        {
+          "left": {
+            "text": "cặp"
+          },
+          "right": {
+            "asset": "backpack"
+          },
+          "say": "cái cặp sách"
+        }
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "life.mam.211",
+    "skillId": "life.community",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Bác sĩ khám bệnh cho em khi em ốm.",
+      "“bác sĩ” là hình này nè!"
+    ],
+    "payload": {
+      "say": "bác sĩ",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "cook",
+          "asset": "cook"
+        },
+        {
+          "id": "doctor",
+          "asset": "doctor"
+        },
+        {
+          "id": "police",
+          "asset": "police"
+        }
+      ],
+      "answerId": "doctor"
+    }
+  },
+  {
+    "id": "life.mam.212",
+    "skillId": "life.community",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Ai dập tắt đám cháy?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Người này đi xe cứu hỏa màu đỏ.",
+      "Chú lính cứu hỏa phun nước dập lửa.",
+      "Đáp án là chú lính cứu hỏa!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "asset": "farmer",
+          "errorTag": "life.jobs"
+        },
+        {
+          "id": "w1",
+          "asset": "cook",
+          "errorTag": "life.jobs"
+        },
+        {
+          "id": "a",
+          "asset": "firefighter"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.213",
+    "skillId": "life.community",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "drag-match",
+    "prompt": "Ghép mỗi người với đồ dùng của họ!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bác sĩ đo nhiệt độ cho người ốm.",
+      "Đầu bếp nấu ăn bằng cái chảo.",
+      "bác sĩ — nhiệt kế · đầu bếp — chảo · cứu hỏa — xe cứu hỏa"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "asset": "doctor"
+          },
+          "right": {
+            "asset": "thermometer"
+          }
+        },
+        {
+          "left": {
+            "asset": "cook"
+          },
+          "right": {
+            "asset": "pan"
+          }
+        },
+        {
+          "left": {
+            "asset": "firefighter"
+          },
+          "right": {
+            "asset": "fire-engine"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.mam.214",
+    "skillId": "life.community",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Khi bị ốm nặng, em được đưa đến đâu?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nơi có bác sĩ và y tá.",
+      "Bệnh viện có dấu chữ thập.",
+      "Đáp án là bệnh viện!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "asset": "store",
+          "errorTag": "life.places"
+        },
+        {
+          "id": "a",
+          "asset": "hospital"
+        },
+        {
+          "id": "w1",
+          "asset": "school",
+          "errorTag": "life.places"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.215",
+    "skillId": "life.community",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Tết Trung thu, em rước nó đi chơi.",
+      "“đèn lồng” là hình này nè!"
+    ],
+    "payload": {
+      "say": "đèn lồng",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "kite",
+          "asset": "kite"
+        },
+        {
+          "id": "star",
+          "asset": "star"
+        },
+        {
+          "id": "lantern",
+          "asset": "lantern"
+        }
+      ],
+      "answerId": "lantern"
+    }
+  },
+  {
+    "id": "life.mam.216",
+    "skillId": "life.community",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Tết Trung thu, em ăn bánh gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bánh này tròn, có hoa văn đẹp.",
+      "Bánh Trung thu ăn cùng chị Hằng, chú Cuội!",
+      "Đáp án là bánh Trung thu!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "asset": "mooncake"
+        },
+        {
+          "id": "w0",
+          "asset": "cake",
+          "errorTag": "life.festivals"
+        },
+        {
+          "id": "w1",
+          "asset": "bread",
+          "errorTag": "life.festivals"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.217",
+    "skillId": "life.community",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Ngày Tết, ông bà mừng tuổi em bằng gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nó màu đỏ, may mắn.",
+      "Bên trong có tiền mừng tuổi.",
+      "Bao lì xì màu đỏ!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "asset": "ball",
+          "errorTag": "life.festivals"
+        },
+        {
+          "id": "a",
+          "asset": "red-envelope"
+        },
+        {
+          "id": "w1",
+          "asset": "candy",
+          "errorTag": "life.festivals"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.218",
+    "skillId": "life.community",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Ăn kẹo xong, em bỏ vỏ kẹo vào đâu?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Giữ cho sân chơi sạch nhé.",
+      "Không vứt rác xuống cỏ hay xuống nước.",
+      "Bỏ vào thùng rác!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "asset": "tree",
+          "errorTag": "life.places"
+        },
+        {
+          "id": "w1",
+          "asset": "water",
+          "errorTag": "life.places"
+        },
+        {
+          "id": "a",
+          "asset": "trash"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.201",
+    "skillId": "life.family",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Bố của bố, em gọi là gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bên bố là bên “nội”.",
+      "Bên mẹ là bên “ngoại”.",
+      "Bố của bố là ông nội."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "grandpa",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Ông nội"
+        },
+        {
+          "id": "w0",
+          "text": "Ông ngoại",
+          "errorTag": "life.family"
+        },
+        {
+          "id": "w1",
+          "text": "Chú",
+          "errorTag": "life.family"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.202",
+    "skillId": "life.family",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Mẹ của mẹ, em gọi là gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bên mẹ là bên “ngoại”.",
+      "Bên bố là bên “nội”.",
+      "Mẹ của mẹ là bà ngoại."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "grandma",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Bà nội",
+          "errorTag": "life.family"
+        },
+        {
+          "id": "a",
+          "text": "Bà ngoại"
+        },
+        {
+          "id": "w1",
+          "text": "Cô",
+          "errorTag": "life.family"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.203",
+    "skillId": "life.family",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "drag-match",
+    "prompt": "Nối người thân với cách gọi đúng:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bên bố là “nội”, bên mẹ là “ngoại”.",
+      "Em trai của bố là chú, em trai của mẹ là cậu.",
+      "Bố của mẹ — ông ngoại · Mẹ của bố — bà nội · Em trai của bố — chú · Em trai của mẹ — cậu"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "Bố của mẹ"
+          },
+          "right": {
+            "text": "Ông ngoại"
+          }
+        },
+        {
+          "left": {
+            "text": "Mẹ của bố"
+          },
+          "right": {
+            "text": "Bà nội"
+          }
+        },
+        {
+          "left": {
+            "text": "Em trai của bố"
+          },
+          "right": {
+            "text": "Chú"
+          }
+        },
+        {
+          "left": {
+            "text": "Em trai của mẹ"
+          },
+          "right": {
+            "text": "Cậu"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.choi.204",
+    "skillId": "life.family",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "sort-bins",
+    "prompt": "Việc nhà nào em tự làm, việc nào nhờ người lớn?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Việc có điện, dao, lửa thì nhờ người lớn.",
+      "Gấp quần áo và dọn đồ chơi em tự làm được.",
+      "Em làm: gấp quần áo, dọn đồ chơi, tưới cây · Người lớn: cắm điện, dùng dao"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "em",
+          "label": "Em làm được",
+          "asset": "ui-check"
+        },
+        {
+          "id": "lon",
+          "label": "Nhờ người lớn",
+          "asset": "ui-cross"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "text": "Gấp quần áo",
+            "asset": "basket"
+          },
+          "bin": "em",
+          "errorTag": "life.chores"
+        },
+        {
+          "card": {
+            "text": "Dọn đồ chơi",
+            "asset": "teddy"
+          },
+          "bin": "em",
+          "errorTag": "life.chores"
+        },
+        {
+          "card": {
+            "text": "Tưới cây",
+            "asset": "plant"
+          },
+          "bin": "em",
+          "errorTag": "life.chores"
+        },
+        {
+          "card": {
+            "text": "Cắm điện nồi cơm",
+            "asset": "plug"
+          },
+          "bin": "lon",
+          "errorTag": "life.chores"
+        },
+        {
+          "card": {
+            "text": "Thái thịt bằng dao",
+            "asset": "knife"
+          },
+          "bin": "lon",
+          "errorTag": "life.chores"
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.choi.205",
+    "skillId": "life.family",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Xếp các bước giúp mẹ dọn bữa cơm:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bàn phải sạch trước đã.",
+      "Bày bát đũa rồi mới mời cả nhà.",
+      "Lau bàn → bày bát đũa → mời ăn → cất bát"
+    ],
+    "payload": {
+      "tokens": [
+        "Lau bàn ăn",
+        "Bày bát đũa",
+        "Mời cả nhà ăn cơm",
+        "Ăn xong cất bát vào bồn"
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "life.choi.206",
+    "skillId": "life.family",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Trước khi ăn cơm, em nên làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Người Việt mời người lớn trước khi ăn.",
+      "Lời mời thể hiện em lễ phép.",
+      "Em mời ông bà, bố mẹ ăn cơm."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "rice",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Ăn ngay không cần mời",
+          "errorTag": "life.manners"
+        },
+        {
+          "id": "w1",
+          "text": "Mang cơm ra xem tivi",
+          "errorTag": "life.manners"
+        },
+        {
+          "id": "a",
+          "text": "Mời ông bà, bố mẹ ăn cơm"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.207",
+    "skillId": "life.school",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Đến lớp muộn, em nên làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Cô và các bạn đang học bài.",
+      "Gõ cửa, xin phép là lễ phép.",
+      "Em xin phép cô rồi mới vào lớp."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "school",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Xin phép cô rồi mới vào lớp"
+        },
+        {
+          "id": "w0",
+          "text": "Chạy thẳng vào chỗ ngồi",
+          "errorTag": "life.manners"
+        },
+        {
+          "id": "w1",
+          "text": "Đứng ngoài cửa, không nói gì",
+          "errorTag": "life.manners"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.208",
+    "skillId": "life.school",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Muốn phát biểu trong giờ học, em làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Cả lớp cùng học, phải giữ trật tự.",
+      "Cô sẽ gọi bạn giơ tay.",
+      "Em giơ tay chờ cô gọi."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "wave",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Nói thật to ngay",
+          "errorTag": "life.school"
+        },
+        {
+          "id": "a",
+          "text": "Giơ tay chờ cô gọi"
+        },
+        {
+          "id": "w1",
+          "text": "Đứng dậy đi lên bảng",
+          "errorTag": "life.school"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.209",
+    "skillId": "life.school",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Việc nào nên làm ở trường, việc nào không nên?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Việc nào giúp lớp sạch, an toàn?",
+      "Trèo lan can rất nguy hiểm.",
+      "Nên: trật tự, bỏ rác đúng chỗ, đỡ bạn · Không nên: trèo lan can, vẽ bậy"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "nen",
+          "label": "Nên làm",
+          "asset": "ui-check"
+        },
+        {
+          "id": "khong",
+          "label": "Không nên",
+          "asset": "ui-cross"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "text": "Giữ trật tự giờ học"
+          },
+          "bin": "nen",
+          "errorTag": "life.school"
+        },
+        {
+          "card": {
+            "text": "Bỏ rác vào thùng"
+          },
+          "bin": "nen",
+          "errorTag": "life.school"
+        },
+        {
+          "card": {
+            "text": "Đỡ bạn bị ngã"
+          },
+          "bin": "nen",
+          "errorTag": "life.school"
+        },
+        {
+          "card": {
+            "text": "Trèo lên lan can"
+          },
+          "bin": "khong",
+          "errorTag": "life.school"
+        },
+        {
+          "card": {
+            "text": "Vẽ bậy lên bàn"
+          },
+          "bin": "khong",
+          "errorTag": "life.school"
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.choi.210",
+    "skillId": "life.school",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "drag-match",
+    "prompt": "Ở trường, mỗi nơi để làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Thư viện có rất nhiều sách.",
+      "Bị đau thì đến phòng y tế.",
+      "Thư viện — đọc sách · Sân — vui chơi · Y tế — băng bó · Lớp — học bài"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "Thư viện",
+            "asset": "book"
+          },
+          "right": {
+            "text": "Đọc sách"
+          }
+        },
+        {
+          "left": {
+            "text": "Sân trường",
+            "asset": "ball"
+          },
+          "right": {
+            "text": "Vui chơi, tập thể dục"
+          }
+        },
+        {
+          "left": {
+            "text": "Phòng y tế",
+            "asset": "bandage"
+          },
+          "right": {
+            "text": "Băng bó khi bị thương"
+          }
+        },
+        {
+          "left": {
+            "text": "Lớp học",
+            "asset": "pencil"
+          },
+          "right": {
+            "text": "Học bài"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.choi.211",
+    "skillId": "life.school",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Trường em mở cửa thư viện. Em mượn sách rồi làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Sách của thư viện là của cả trường.",
+      "Gấp mép trang làm hỏng sách.",
+      "Em giữ sách cẩn thận và trả đúng hẹn."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "library",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Mang về cho luôn em bé",
+          "errorTag": "life.school"
+        },
+        {
+          "id": "a",
+          "text": "Giữ sách cẩn thận, trả đúng hẹn"
+        },
+        {
+          "id": "w1",
+          "text": "Gấp mép trang để đánh dấu",
+          "errorTag": "life.school"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.212",
+    "skillId": "life.community",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "drag-match",
+    "prompt": "Nối nghề với công việc:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Mỗi nghề giúp mọi người một việc.",
+      "Nông dân làm ra hạt gạo em ăn.",
+      "Bác sĩ — chữa bệnh · Nông dân — trồng lúa · Công an — giữ trật tự · Đầu bếp — nấu ăn"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "Bác sĩ",
+            "asset": "doctor"
+          },
+          "right": {
+            "text": "Chữa bệnh"
+          }
+        },
+        {
+          "left": {
+            "text": "Nông dân",
+            "asset": "farmer"
+          },
+          "right": {
+            "text": "Trồng lúa"
+          }
+        },
+        {
+          "left": {
+            "text": "Công an",
+            "asset": "police"
+          },
+          "right": {
+            "text": "Giữ trật tự"
+          }
+        },
+        {
+          "left": {
+            "text": "Đầu bếp",
+            "asset": "cook"
+          },
+          "right": {
+            "text": "Nấu ăn"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.choi.213",
+    "skillId": "life.community",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Muốn gửi thư cho bà ở quê, em đến đâu?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nơi nhận thư và bưu phẩm.",
+      "Ở đó có hòm thư màu vàng/đỏ.",
+      "Em đến bưu điện."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "mail",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Bưu điện",
+          "asset": "post-office"
+        },
+        {
+          "id": "w0",
+          "text": "Bệnh viện",
+          "asset": "hospital",
+          "errorTag": "life.places"
+        },
+        {
+          "id": "w1",
+          "text": "Cửa hàng",
+          "asset": "store",
+          "errorTag": "life.places"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.214",
+    "skillId": "life.community",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Ở công viên, em làm gì với vỏ chai nước?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Công viên là của mọi người.",
+      "Rác làm bẩn hồ và hại cá.",
+      "Em bỏ vỏ chai vào thùng rác."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Để lại trên ghế đá",
+          "asset": "bench",
+          "errorTag": "life.places"
+        },
+        {
+          "id": "a",
+          "text": "Bỏ vào thùng rác",
+          "asset": "trash"
+        },
+        {
+          "id": "w1",
+          "text": "Ném xuống hồ",
+          "asset": "water",
+          "errorTag": "life.places"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.215",
+    "skillId": "life.community",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Lễ hội nào có rước đèn và phá cỗ?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Lễ hội có trăng tròn sáng nhất năm.",
+      "Trẻ em rước đèn ông sao, ăn bánh nướng.",
+      "Đó là Tết Trung thu."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "lantern",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Tết Nguyên đán",
+          "errorTag": "life.festivals"
+        },
+        {
+          "id": "w1",
+          "text": "Ngày Nhà giáo",
+          "errorTag": "life.festivals"
+        },
+        {
+          "id": "a",
+          "text": "Tết Trung thu"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.216",
+    "skillId": "life.community",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "memory-flip",
+    "prompt": "Lật thẻ: tìm tên và hình của ngày lễ!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhớ chỗ của từng thẻ nhé.",
+      "Bao lì xì và pháo hoa có vào dịp Tết.",
+      "lì xì · đèn lồng · bánh trung thu · pháo hoa"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "bao lì xì"
+          },
+          "right": {
+            "asset": "red-envelope"
+          },
+          "say": "bao lì xì"
+        },
+        {
+          "left": {
+            "text": "đèn lồng"
+          },
+          "right": {
+            "asset": "lantern"
+          },
+          "say": "đèn lồng"
+        },
+        {
+          "left": {
+            "text": "bánh trung thu"
+          },
+          "right": {
+            "asset": "mooncake"
+          },
+          "say": "bánh trung thu"
+        },
+        {
+          "left": {
+            "text": "pháo hoa"
+          },
+          "right": {
+            "asset": "fireworks"
+          },
+          "say": "pháo hoa"
+        }
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "life.choi.217",
+    "skillId": "life.community",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Ngày 20 tháng 11 là ngày gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Ngày này em tặng hoa cho thầy cô.",
+      "Tết Thiếu nhi là ngày 1 tháng 6.",
+      "Ngày 20/11 là Ngày Nhà giáo Việt Nam."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "teacher",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Tết Thiếu nhi",
+          "errorTag": "life.festivals"
+        },
+        {
+          "id": "a",
+          "text": "Ngày Nhà giáo Việt Nam"
+        },
+        {
+          "id": "w1",
+          "text": "Tết Trung thu",
+          "errorTag": "life.festivals"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.218",
+    "skillId": "life.community",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Ngày 1 tháng 6 là ngày gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Ngày này dành cho các bạn nhỏ.",
+      "Đó là ngày Quốc tế Thiếu nhi.",
+      "Ngày 1/6 là Tết Thiếu nhi."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "kite",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Ngày Nhà giáo Việt Nam",
+          "errorTag": "life.festivals"
+        },
+        {
+          "id": "w1",
+          "text": "Tết Nguyên đán",
+          "errorTag": "life.festivals"
+        },
+        {
+          "id": "a",
+          "text": "Tết Thiếu nhi"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.201",
+    "skillId": "life.family",
+    "tier": "tan",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Nhà Lan có ông bà, bố mẹ và Lan cùng sống. Đây là gia đình mấy thế hệ?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Mỗi lớp người (ông bà / bố mẹ / con) là một thế hệ.",
+      "Ông bà — một, bố mẹ — hai, Lan — ba.",
+      "Gia đình ba thế hệ."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "Ba thế hệ"
+        },
+        {
+          "id": "w0",
+          "text": "Hai thế hệ",
+          "errorTag": "life.family"
+        },
+        {
+          "id": "w1",
+          "text": "Bốn thế hệ",
+          "errorTag": "life.family"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.202",
+    "skillId": "life.family",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Gia đình chỉ có bố mẹ và các con là gia đình mấy thế hệ?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đếm số lớp người trong nhà.",
+      "Bố mẹ là một thế hệ, các con là một thế hệ.",
+      "Gia đình hai thế hệ."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Ba thế hệ",
+          "errorTag": "life.family"
+        },
+        {
+          "id": "a",
+          "text": "Hai thế hệ"
+        },
+        {
+          "id": "w1",
+          "text": "Một thế hệ",
+          "errorTag": "life.family"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.203",
+    "skillId": "life.family",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "order-sequence",
+    "prompt": "Xếp các thế hệ trong họ hàng, từ già nhất đến trẻ nhất:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Cụ là bố mẹ của ông bà.",
+      "Ông bà sinh ra bố mẹ.",
+      "Cụ → ông bà → bố mẹ → em"
+    ],
+    "payload": {
+      "tokens": [
+        "Cụ",
+        "Ông bà",
+        "Bố mẹ",
+        "Em"
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "life.tan.204",
+    "skillId": "life.family",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Con của cô, chú, bác là gì của em?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Anh chị em ruột có cùng bố mẹ.",
+      "Cô, chú, bác là anh chị em của bố mẹ em.",
+      "Con của họ là anh chị em họ của em."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "Anh chị em họ"
+        },
+        {
+          "id": "w0",
+          "text": "Anh chị em ruột",
+          "errorTag": "life.family"
+        },
+        {
+          "id": "w1",
+          "text": "Bạn hàng xóm",
+          "errorTag": "life.family"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.205",
+    "skillId": "life.family",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Cả nhà ai cũng bận. Cách chia việc nhà nào hợp lý nhất?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Việc nhà là việc chung của cả nhà.",
+      "Trẻ em cũng có việc vừa sức của mình.",
+      "Mỗi người làm một phần vừa sức."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Mẹ làm hết mọi việc",
+          "errorTag": "life.chores"
+        },
+        {
+          "id": "a",
+          "text": "Mỗi người làm một phần vừa sức"
+        },
+        {
+          "id": "w1",
+          "text": "Ai rảnh thì người đó làm",
+          "errorTag": "life.chores"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.206",
+    "skillId": "life.family",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "sort-bins",
+    "prompt": "Khi làm việc nhà: an toàn hay nguy hiểm?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nước dẫn điện; ghế xoay dễ trượt.",
+      "Bếp ga, dao cần cẩn thận hoặc có người lớn.",
+      "An toàn: tay khô, nhờ người lớn, mũi dao chúc xuống · Nguy hiểm: tay ướt, ghế xoay"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "an",
+          "label": "An toàn",
+          "asset": "ui-check"
+        },
+        {
+          "id": "nguy",
+          "label": "Nguy hiểm",
+          "asset": "ui-cross"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "text": "Lau khô tay rồi mới cắm điện"
+          },
+          "bin": "an",
+          "errorTag": "life.chores"
+        },
+        {
+          "card": {
+            "text": "Nhờ người lớn khi dùng bếp ga"
+          },
+          "bin": "an",
+          "errorTag": "life.chores"
+        },
+        {
+          "card": {
+            "text": "Cầm dao, mũi dao chúc xuống"
+          },
+          "bin": "an",
+          "errorTag": "life.chores"
+        },
+        {
+          "card": {
+            "text": "Tay ướt bật quạt điện"
+          },
+          "bin": "nguy",
+          "errorTag": "life.chores"
+        },
+        {
+          "card": {
+            "text": "Đứng lên ghế xoay lấy đồ"
+          },
+          "bin": "nguy",
+          "errorTag": "life.chores"
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.tan.207",
+    "skillId": "life.school",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Bạn mới chuyển đến lớp còn rụt rè. Em nên làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Hãy nghĩ: nếu em là bạn mới thì sao?",
+      "Một lời chào giúp bạn bớt ngại.",
+      "Em làm quen và rủ bạn cùng chơi."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "handshake",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Làm quen, rủ bạn cùng chơi"
+        },
+        {
+          "id": "w0",
+          "text": "Mặc kệ bạn",
+          "errorTag": "life.manners"
+        },
+        {
+          "id": "w1",
+          "text": "Trêu bạn là người lạ",
+          "errorTag": "life.manners"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.208",
+    "skillId": "life.school",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Thấy bạn bị bắt nạt ở trường, việc đầu tiên em nên làm là gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đánh nhau làm mọi chuyện tệ hơn.",
+      "Người lớn ở trường có thể giúp ngay.",
+      "Báo ngay cho thầy cô."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Đứng xem cho biết",
+          "errorTag": "life.school"
+        },
+        {
+          "id": "a",
+          "text": "Báo ngay cho thầy cô"
+        },
+        {
+          "id": "w1",
+          "text": "Đánh lại bạn bắt nạt",
+          "errorTag": "life.school"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.209",
+    "skillId": "life.school",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "drag-match",
+    "prompt": "Hoạt động ở trường có ý nghĩa gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Mỗi hoạt động có một ý nghĩa riêng.",
+      "Lễ chào cờ hát Quốc ca.",
+      "Chào cờ — yêu Tổ quốc · Trồng cây — trường xanh · Thư viện — đọc thêm · Y tế — sơ cứu"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "Chào cờ đầu tuần"
+          },
+          "right": {
+            "text": "Thể hiện lòng yêu Tổ quốc"
+          }
+        },
+        {
+          "left": {
+            "text": "Trồng cây ở sân trường"
+          },
+          "right": {
+            "text": "Làm trường xanh, sạch"
+          }
+        },
+        {
+          "left": {
+            "text": "Mượn sách thư viện"
+          },
+          "right": {
+            "text": "Đọc thêm nhiều điều hay"
+          }
+        },
+        {
+          "left": {
+            "text": "Đến phòng y tế"
+          },
+          "right": {
+            "text": "Được sơ cứu khi bị thương"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.tan.210",
+    "skillId": "life.school",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Ở thư viện trường, em cần nhớ điều gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Thư viện là nơi mọi người đọc sách.",
+      "Dùng thẻ đánh dấu thay vì gấp trang.",
+      "Giữ yên lặng và trả sách đúng hẹn."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "library",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Giữ yên lặng, trả sách đúng hẹn"
+        },
+        {
+          "id": "w0",
+          "text": "Nói chuyện to với bạn",
+          "errorTag": "life.school"
+        },
+        {
+          "id": "w1",
+          "text": "Gấp mép trang để đánh dấu",
+          "errorTag": "life.school"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.211",
+    "skillId": "life.school",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "sort-bins",
+    "prompt": "Ở trường: tiết kiệm hay lãng phí?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Điện, nước, giấy đều cần tiết kiệm.",
+      "Trời sáng thì không cần bật đèn.",
+      "Tiết kiệm: tắt quạt, khóa vòi, dùng hết vở · Lãng phí: bật đèn ban ngày, xé giấy"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "tk",
+          "label": "Tiết kiệm",
+          "asset": "ui-check"
+        },
+        {
+          "id": "lp",
+          "label": "Lãng phí",
+          "asset": "ui-cross"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "text": "Tắt quạt khi ra về"
+          },
+          "bin": "tk",
+          "errorTag": "life.school"
+        },
+        {
+          "card": {
+            "text": "Khóa vòi sau khi rửa tay"
+          },
+          "bin": "tk",
+          "errorTag": "life.school"
+        },
+        {
+          "card": {
+            "text": "Dùng hết vở mới bỏ"
+          },
+          "bin": "tk",
+          "errorTag": "life.school"
+        },
+        {
+          "card": {
+            "text": "Bật đèn khi trời sáng"
+          },
+          "bin": "lp",
+          "errorTag": "life.school"
+        },
+        {
+          "card": {
+            "text": "Xé giấy vo viên chơi"
+          },
+          "bin": "lp",
+          "errorTag": "life.school"
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.tan.212",
+    "skillId": "life.community",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "drag-match",
+    "prompt": "Mỗi nghề đóng góp gì cho cộng đồng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghề nào cũng đáng quý.",
+      "Nhờ nông dân mà có gạo, rau.",
+      "Bác sĩ — sức khỏe · Nông dân — lương thực · Công nhân vệ sinh — phố sạch · Giáo viên — dạy học"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "Bác sĩ",
+            "asset": "doctor"
+          },
+          "right": {
+            "text": "Chăm sóc sức khỏe"
+          }
+        },
+        {
+          "left": {
+            "text": "Nông dân",
+            "asset": "farmer"
+          },
+          "right": {
+            "text": "Làm ra lương thực"
+          }
+        },
+        {
+          "left": {
+            "text": "Công nhân vệ sinh",
+            "asset": "broom"
+          },
+          "right": {
+            "text": "Giữ đường phố sạch"
+          }
+        },
+        {
+          "left": {
+            "text": "Giáo viên",
+            "asset": "teacher"
+          },
+          "right": {
+            "text": "Dạy học cho trẻ em"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.tan.213",
+    "skillId": "life.community",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Việc nào giúp ích cho khu phố nơi em ở?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Việc nào làm khu phố sạch, đẹp, yên tĩnh?",
+      "Buổi tối mọi người cần nghỉ ngơi.",
+      "Cùng hàng xóm dọn vệ sinh ngõ xóm."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "broom",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Cùng hàng xóm dọn vệ sinh ngõ xóm"
+        },
+        {
+          "id": "w0",
+          "text": "Vẽ bậy lên tường",
+          "errorTag": "life.places"
+        },
+        {
+          "id": "w1",
+          "text": "Mở nhạc thật to buổi tối",
+          "errorTag": "life.places"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.214",
+    "skillId": "life.community",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Rác nào nên bỏ vào thùng tái chế?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Tái chế là làm ra đồ mới từ đồ cũ.",
+      "Vỏ chuối, thức ăn thừa là rác hữu cơ.",
+      "Chai nhựa, lon nước bỏ vào thùng tái chế."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "recycle",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Vỏ chuối",
+          "errorTag": "life.places"
+        },
+        {
+          "id": "a",
+          "text": "Chai nhựa, lon nước"
+        },
+        {
+          "id": "w1",
+          "text": "Thức ăn thừa",
+          "errorTag": "life.places"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.215",
+    "skillId": "life.community",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Xếp các việc đón Tết Nguyên đán theo thứ tự:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhà phải sạch trước khi gói bánh.",
+      "Giao thừa là lúc năm mới bắt đầu.",
+      "Dọn nhà → gói bánh chưng → đón giao thừa → chúc Tết"
+    ],
+    "payload": {
+      "tokens": [
+        "Dọn dẹp, trang trí nhà cửa",
+        "Gói bánh chưng",
+        "Đón giao thừa",
+        "Đi chúc Tết ông bà"
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "life.tan.216",
+    "skillId": "life.community",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Bánh chưng ngày Tết có hình gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bánh chưng gói bằng lá dong.",
+      "Theo truyền thuyết Lang Liêu, bánh chưng tượng trưng cho đất.",
+      "Bánh chưng hình vuông."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "shape-square",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Hình vuông"
+        },
+        {
+          "id": "w0",
+          "text": "Hình tròn",
+          "errorTag": "life.festivals"
+        },
+        {
+          "id": "w1",
+          "text": "Hình tam giác",
+          "errorTag": "life.festivals"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.217",
+    "skillId": "life.community",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Ngày Quốc khánh nước Việt Nam là ngày nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Ngày Bác Hồ đọc Tuyên ngôn Độc lập.",
+      "Năm 1945, tại Quảng trường Ba Đình.",
+      "Quốc khánh là ngày 2 tháng 9."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Ngày 1 tháng 6",
+          "errorTag": "life.festivals"
+        },
+        {
+          "id": "a",
+          "text": "Ngày 2 tháng 9"
+        },
+        {
+          "id": "w1",
+          "text": "Ngày 20 tháng 11",
+          "errorTag": "life.festivals"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.218",
+    "skillId": "life.community",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Đi xem lễ hội đông người, điều quan trọng nhất là gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Lễ hội đông, rất dễ bị lạc.",
+      "Hẹn trước một chỗ gặp nếu bị lạc.",
+      "Luôn đi cùng người lớn và nhớ chỗ hẹn."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "fireworks",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Tự đi xem một mình",
+          "errorTag": "life.places"
+        },
+        {
+          "id": "w1",
+          "text": "Chen lên phía trước cho rõ",
+          "errorTag": "life.places"
+        },
+        {
+          "id": "a",
+          "text": "Luôn đi cùng người lớn, nhớ chỗ hẹn"
+        }
+      ],
+      "answerId": "a"
+    }
   }
 ]

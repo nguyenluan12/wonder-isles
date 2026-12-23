@@ -675,5 +675,264 @@
         }
       }
     ]
+  },
+  {
+    "id": "lesson.lang-cua-em.mam",
+    "regionId": "lang-cua-em",
+    "tier": "mam",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Chào mừng đến Làng Của Em! Ở đây có gia đình, trường học và những người làm việc quanh em."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "grandma",
+            "count": 1
+          }
+        ],
+        "caption": "Bà"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "teacher",
+            "count": 1
+          }
+        ],
+        "caption": "Cô giáo"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "doctor",
+            "count": 1
+          }
+        ],
+        "caption": "Bác sĩ"
+      },
+      {
+        "type": "say",
+        "text": "Mỗi người đều giúp em lớn lên. Em cũng giúp mọi người được đấy! Mình thử nào!"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.lang-cua-em.mam.1",
+          "skillId": "life.family",
+          "tier": "mam",
+          "difficulty": 2,
+          "minigame": "multiple-choice",
+          "prompt": "Ai là em bé trong nhà?",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Em bé nhỏ nhất nhà.",
+            "Em bé còn bú sữa, chưa biết đi.",
+            "Đáp án là hình em bé nè!"
+          ],
+          "payload": {
+            "choices": [
+              {
+                "id": "w0",
+                "asset": "grandpa",
+                "errorTag": "life.family"
+              },
+              {
+                "id": "w1",
+                "asset": "father",
+                "errorTag": "life.family"
+              },
+              {
+                "id": "a",
+                "asset": "baby"
+              }
+            ],
+            "answerId": "a"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "lesson.lang-cua-em.choi",
+    "regionId": "lang-cua-em",
+    "tier": "choi",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Chào mừng đến Làng Của Em! Bác Gà Trống gáy mỗi sáng để cả làng thức dậy."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "grandpa",
+            "count": 1
+          }
+        ],
+        "caption": "Bên bố là “nội”: ông nội, bà nội"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "grandma",
+            "count": 1
+          }
+        ],
+        "caption": "Bên mẹ là “ngoại”: ông ngoại, bà ngoại"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "school",
+            "count": 1
+          }
+        ],
+        "caption": "Ở trường: giơ tay khi muốn phát biểu"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "lantern",
+            "count": 1
+          }
+        ],
+        "caption": "Tết Trung thu: rước đèn, phá cỗ"
+      },
+      {
+        "type": "say",
+        "text": "Mình thử nào!"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.lang-cua-em.choi.1",
+          "skillId": "life.family",
+          "tier": "choi",
+          "difficulty": 1,
+          "minigame": "multiple-choice",
+          "prompt": "Bố của bố, em gọi là gì?",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Bên bố là bên “nội”.",
+            "Bên mẹ là bên “ngoại”.",
+            "Bố của bố là ông nội."
+          ],
+          "payload": {
+            "visuals": [
+              {
+                "asset": "grandpa",
+                "count": 1
+              }
+            ],
+            "choices": [
+              {
+                "id": "a",
+                "text": "Ông nội"
+              },
+              {
+                "id": "w0",
+                "text": "Ông ngoại",
+                "errorTag": "life.family"
+              },
+              {
+                "id": "w1",
+                "text": "Chú",
+                "errorTag": "life.family"
+              }
+            ],
+            "answerId": "a"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "lesson.lang-cua-em.tan",
+    "regionId": "lang-cua-em",
+    "tier": "tan",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Chào mừng đến Làng Của Em! Ở đây em tìm hiểu gia đình, trường học và cộng đồng."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "grandpa",
+            "count": 1
+          }
+        ],
+        "caption": "Ông bà — bố mẹ — con: gia đình ba thế hệ"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "teacher",
+            "count": 1
+          }
+        ],
+        "caption": "Mỗi nghề đều đóng góp cho cộng đồng"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "recycle",
+            "count": 1
+          }
+        ],
+        "caption": "Phân loại rác để tái chế"
+      },
+      {
+        "type": "say",
+        "text": "Mình thử nào!"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.lang-cua-em.tan.1",
+          "skillId": "life.family",
+          "tier": "tan",
+          "difficulty": 1,
+          "minigame": "multiple-choice",
+          "prompt": "Nhà Lan có ông bà, bố mẹ và Lan cùng sống. Đây là gia đình mấy thế hệ?",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Mỗi lớp người (ông bà / bố mẹ / con) là một thế hệ.",
+            "Ông bà — một, bố mẹ — hai, Lan — ba.",
+            "Gia đình ba thế hệ."
+          ],
+          "payload": {
+            "choices": [
+              {
+                "id": "a",
+                "text": "Ba thế hệ"
+              },
+              {
+                "id": "w0",
+                "text": "Hai thế hệ",
+                "errorTag": "life.family"
+              },
+              {
+                "id": "w1",
+                "text": "Bốn thế hệ",
+                "errorTag": "life.family"
+              }
+            ],
+            "answerId": "a"
+          }
+        }
+      }
+    ]
   }
 ]

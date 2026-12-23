@@ -265,7 +265,14 @@
     "fraction_compare": "So sánh phân số chưa đúng",
     "area_perimeter": "Tính chu vi chưa đủ các cạnh",
     "area_area": "Tính diện tích chưa đúng (dài × rộng)",
-    "area_mixup": "Nhầm chu vi với diện tích"
+    "area_mixup": "Nhầm chu vi với diện tích",
+    "life_family": "Chưa rõ cách gọi người thân, các thế hệ trong gia đình",
+    "life_chores": "Chưa phân biệt việc nhà vừa sức và việc nguy hiểm",
+    "life_manners": "Chưa chọn cách cư xử lễ phép, thân thiện",
+    "life_school": "Chưa nắm nề nếp, hoạt động ở trường",
+    "life_jobs": "Chưa nhận ra các nghề nghiệp quanh em",
+    "life_places": "Chưa biết cách dùng và giữ gìn nơi công cộng",
+    "life_festivals": "Chưa nhớ các ngày lễ, lễ hội"
   },
   "minigame": {
     "listenAgain": "Nghe lại",
@@ -715,7 +722,14 @@
     "fraction_compare": "Cùng mẫu số: so tử số. Cùng tử số 1: chia càng nhiều phần thì mỗi phần càng bé — cắt hai cái bánh giống nhau thành 2 và 4 phần để so.",
     "area_perimeter": "Cho con đi một vòng quanh mép bàn, chạm từng cạnh: chu vi là cộng đủ tất cả các cạnh (hình chữ nhật có 2 cạnh dài, 2 cạnh ngắn).",
     "area_area": "Kẻ ô vuông lên giấy và đếm số ô bên trong hình chữ nhật; con sẽ thấy đếm theo hàng chính là dài × rộng.",
-    "area_mixup": "Chu vi là “sợi dây bao quanh” (đơn vị cm), diện tích là “tấm thảm phủ kín bên trong” (đơn vị cm²). Dùng sợi len và tờ giấy ô li để con phân biệt."
+    "area_mixup": "Chu vi là “sợi dây bao quanh” (đơn vị cm), diện tích là “tấm thảm phủ kín bên trong” (đơn vị cm²). Dùng sợi len và tờ giấy ô li để con phân biệt.",
+    "life_family": "Vẽ cây gia đình cùng con: ông bà ở trên, bố mẹ ở giữa, con ở dưới. Nhắc “bên bố là nội, bên mẹ là ngoại” mỗi khi gọi điện cho ông bà.",
+    "life_chores": "Giao con một việc nhà cố định mỗi ngày (gấp quần áo, tưới cây, dọn bàn). Nói rõ việc nào có điện, dao, lửa thì luôn gọi người lớn.",
+    "life_manners": "Làm mẫu và khen ngay khi con chào hỏi, mời cơm, cảm ơn. Đóng vai “bạn mới đến lớp” để con tập làm quen.",
+    "life_school": "Hỏi con mỗi tối: hôm nay ở trường con đã đến những đâu (thư viện, sân, phòng y tế)? Nhắc con giơ tay khi muốn nói và báo thầy cô khi thấy bạn bị bắt nạt.",
+    "life_jobs": "Khi ra đường, chỉ cho con những người đang làm việc (bác bảo vệ, cô bán hàng, chú công nhân vệ sinh) và hỏi “nghề này giúp mọi người điều gì?”.",
+    "life_places": "Mang theo một túi nhỏ đựng rác khi đi công viên. Cùng con phân loại rác ở nhà: chai, lon để riêng.",
+    "life_festivals": "Treo lịch có đánh dấu ngày lễ trong năm (Tết, 1/6, Trung thu, 20/11, 2/9) và kể con nghe một câu chuyện ngắn về mỗi ngày."
   },
   "assign": {
     "title": "Giao bài",

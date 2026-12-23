@@ -10,7 +10,7 @@ const nodes = (id: string, guardian: string) => [
   { id: `${id}.challenge`, kind: "challenge" as const, title: guardian },
 ];
 
-/** Đảo Cuộc Sống — Tự nhiên & Xã hội lớp 1–3 (GDPT 2018): cơ thể, vệ sinh, dinh dưỡng, an toàn giao thông, an toàn ở nhà, cây cối, con vật, thời tiết. */
+/** Đảo Cuộc Sống — Tự nhiên & Xã hội lớp 1–3 (GDPT 2018): cơ thể, vệ sinh, dinh dưỡng, an toàn giao thông, an toàn ở nhà, cây cối, con vật, thời tiết, gia đình, trường học, cộng đồng. */
 export const lifeSubject: SubjectModule = {
   id: "life",
   island: {
@@ -27,11 +27,15 @@ export const lifeSubject: SubjectModule = {
     { id: "life.nature", name: "Cây cối & con vật", gdptRef: "GDPT 2018 – Tự nhiên và Xã hội lớp 1–3: thực vật và động vật", tiers: ["mam", "choi", "tan"] },
     { id: "life.weather", name: "Thời tiết & bầu trời", gdptRef: "GDPT 2018 – Tự nhiên và Xã hội lớp 1–3: Trái Đất và bầu trời", tiers: ["mam", "choi", "tan"] },
     { id: "life.safety", name: "An toàn ở nhà & khi vui chơi", gdptRef: "GDPT 2018 – Tự nhiên và Xã hội lớp 1–3: phòng tránh tai nạn, đuối nước", tiers: ["mam", "choi", "tan"] },
+    { id: "life.family", name: "Gia đình & việc nhà", gdptRef: "GDPT 2018 – Tự nhiên và Xã hội lớp 1–3: gia đình, họ hàng, việc nhà an toàn", tiers: ["mam", "choi", "tan"] },
+    { id: "life.school", name: "Trường học", gdptRef: "GDPT 2018 – Tự nhiên và Xã hội lớp 1–3: trường học, hoạt động ở trường", tiers: ["mam", "choi", "tan"] },
+    { id: "life.community", name: "Cộng đồng: nghề nghiệp, nơi công cộng, lễ hội", gdptRef: "GDPT 2018 – Tự nhiên và Xã hội lớp 1–3: cộng đồng địa phương", tiers: ["mam", "choi", "tan"] },
   ],
   regions: [
     { id: "vuon-co-the", islandId: "cuoc-song", name: "Vườn Cơ Thể", skills: ["life.body", "life.health"], nodes: nodes("vuon-co-the", "Hộ Vệ Vườn Cơ Thể") },
     { id: "pho-an-toan", islandId: "cuoc-song", name: "Phố An Toàn", skills: ["life.traffic", "life.safety"], nodes: nodes("pho-an-toan", "Hộ Vệ Phố An Toàn") },
     { id: "rung-thien-nhien", islandId: "cuoc-song", name: "Rừng Thiên Nhiên", skills: ["life.nature", "life.weather"], nodes: nodes("rung-thien-nhien", "Hộ Vệ Rừng Thiên Nhiên") },
+    { id: "lang-cua-em", islandId: "cuoc-song", name: "Làng Của Em", skills: ["life.family", "life.school", "life.community"], nodes: nodes("lang-cua-em", "Hộ Vệ Làng Của Em") },
   ],
   lessons: lessons as Lesson[],
   items: items as Item[],

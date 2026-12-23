@@ -108,6 +108,13 @@ export const FUN_FACTS: Record<string, readonly string[]> = {
     "Tên người và tên nơi chốn trong tiếng Anh luôn viết hoa chữ cái đầu: Tom, Lan, Ha Noi.",
     "Đọc một truyện ngắn ba lần: lần một hiểu ý chính, lần hai tìm chi tiết, lần ba đọc to thật hay.",
   ],
+  "lang-cua-em": [
+    "Ở Việt Nam, nhiều nhà có ông bà, bố mẹ và con cháu sống chung — gọi là gia đình nhiều thế hệ.",
+    "Bánh chưng hình vuông tượng trưng cho đất, bánh giầy hình tròn tượng trưng cho trời — theo truyện Lang Liêu.",
+    "Tết Trung thu là rằm tháng Tám âm lịch, khi trăng tròn và sáng nhất năm.",
+    "Một chai nhựa tái chế có thể trở thành sợi vải để may áo!",
+    "Ngày 20 tháng 11 là Ngày Nhà giáo Việt Nam — dịp để cảm ơn thầy cô.",
+  ],
   "vuon-co-the": [
     "Trái tim của em to cỡ nắm tay em và đập khoảng 100 lần mỗi phút.",
     "Cơ thể em có hơn 200 cái xương — nhỏ nhất nằm trong tai!",

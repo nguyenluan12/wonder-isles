@@ -62,6 +62,8 @@ export const GUARDIANS: Record<string, Def> = {
   "cho-dong-ho": { p: pal("#fdba74", "#ffedd5", "#ea580c", "#431407", "#fff7ed", "#2563eb", "#1e3a8a", "#15803d"), ears: "point", snout: "muzzle", whiskers: true, cap: true },
   // Hải Ly Thợ Mộc: nâu cam, tai tròn, ria, kính bảo hộ (Xưởng Thước Đo).
   "xuong-thuoc-do": { p: pal("#b45309", "#f59e0b", "#78350f", "#2b1405", "#fde68a", "#0ea5e9", "#075985", "#1e293b"), ears: "round", snout: "muzzle", whiskers: true, glasses: true },
+  // Gà Trống gáy sáng: thân cam, mào đỏ, mỏ vàng (Làng Của Em).
+  "lang-cua-em": { p: pal("#f97316", "#fdba74", "#c2410c", "#431407", "#fef3c7", "#dc2626", "#7f1d1d", "#1e293b"), ears: "crest", snout: "beak" },
   // Sóc Rừng tai chỏm lông (Rừng Thiên Nhiên).
   "rung-thien-nhien": { p: pal("#c2410c", "#fb923c", "#9a3412", "#431407", "#fed7aa", "#65a30d", "#3f6212", "#451a03"), ears: "tuft", snout: "muzzle", whiskers: true },
   // Ếch Kể Chuyện đội mũ tốt nghiệp (Góc Truyện Tranh).
