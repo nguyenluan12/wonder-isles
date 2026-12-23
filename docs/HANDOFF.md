@@ -322,7 +322,19 @@ Phản hồi chủ dự án: vai trò chưa rõ, tạo tài khoản khó, soạn
 - Khu nhà: 6 món vườn (luống cà rốt, cải xanh, cà chua, ngô, bọ rùa, sóc nhỏ) + bộ sưu tập **Vườn Rau Nhỏ**.
 - **Bản đồ trên điện thoại dọc** (`shell/screens/mapLayout.ts`, `useMediaQuery` trong `hooks.ts`): khung ≤520px dọc thì xếp đảo zíc-zắc hai cột theo thứ tự cố định `PORTRAIT_ORDER`, cách đều — thêm đảo không còn chồng nhau. Màn rộng vẫn dùng `mapPosition`. Đảo mới nên thêm id vào `PORTRAIT_ORDER`.
 
-## Việc kế tiếp đề xuất (đo ngày 2026-12-18)
+## Việc kế tiếp đề xuất (cập nhật 2026-12-24)
+**Chủ dự án cần làm (Claude không tự làm được):**
+1. Supabase → SQL Editor: chạy `supabase/migrations/0002_classes.sql` một lần (bật lớp học trên mạng). Sau đó `npm run test:supabase`.
+2. Đổi mật khẩu tài khoản thử (đang rất yếu) và cập nhật `.env.local`.
+3. Muốn có bản chơi trên mạng: GitHub → Settings → Pages → Source = GitHub Actions, (tùy chọn) Actions Variables `VITE_SUPABASE_URL`/`VITE_SUPABASE_PUBLISHABLE_KEY`, rồi chạy workflow "Deploy to GitHub Pages"; thêm địa chỉ Pages vào Redirect URLs của Supabase.
+
+**Ý tưởng tiếp cho Claude:**
+- Thẻ "Xếp vào nhóm" tự soạn mới chỉ có chữ → bé Mầm chưa đọc được. Có thể cho chọn hình cho thẻ (như đáp án trắc nghiệm).
+- Phiếu in Toán (`shell/screens/worksheet.ts`) mới có 4 phép tính; có thể thêm đổi đơn vị (`math.length`) và chu vi/diện tích.
+- E2E cho Xưởng Thước Đo / Làng Của Em / kiểu chơi spot-hazard.
+- Gói: `art` 176 KB gzip, `content` 114 KB gzip (2026-12-24) — nếu tăng nhiều, cân nhắc nạp ngân hàng câu theo đảo.
+
+### Ghi chú cũ (đo ngày 2026-12-18)
 0. **Ưu tiên phiên sau** (sau đợt phụ huynh/giáo viên + Đồi Âm Thanh):
    - ĐÃ thử thật với Supabase (2026-12-18): `npm run test:supabase` (cần `QDTT_IT_EMAIL`/`QDTT_IT_PASSWORD` của tài khoản thử trong `.env.local`, không commit) chạy test tích hợp (đồng bộ hồ sơ/tiến độ/cài đặt/giờ chơi/bộ đề/`progress.questions` giữa 2 máy + RLS) và E2E `e2e/supabase.spec.ts` (đăng nhập 2 trình duyệt, lớp đi theo). Cả hai tự bỏ qua nếu thiếu `QDTT_IT=1`, nên `npm run verify` không cần mạng. Dữ liệu thử tự dọn. Redirect URLs localhost đã thêm; còn thiếu địa chỉ bản chạy thật khi triển khai.
    - Chưa thử tự động: luồng email xác nhận / đặt lại mật khẩu (cần mở hộp thư).
