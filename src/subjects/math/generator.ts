@@ -14,6 +14,7 @@ import { DOTS_SHARE, dotsItem, skipDotsItem } from "./dots";
 export { DOTS_MAX, dotsItem, skipDotsItem } from "./dots";
 import { generateShapes } from "./shapes";
 import { generateMeasure, MEASURE_SKILLS } from "./measure";
+import { generateWorkshop, WORKSHOP_SKILLS } from "./workshop";
 
 export type MathOp = "+" | "-";
 export type Problem = { op: MathOp; a: number; b: number; answer: number; word: boolean };
@@ -231,6 +232,7 @@ export function generateMath(req: GenerateRequest): Item[] {
   if (req.skillId === "math.mul" || req.skillId === "math.div") return generateMulDiv(req);
   if (req.skillId === "math.shapes") return generateShapes(req);
   if ((MEASURE_SKILLS as readonly string[]).includes(req.skillId)) return generateMeasure(req);
+  if ((WORKSHOP_SKILLS as readonly string[]).includes(req.skillId)) return generateWorkshop(req);
   const op = MATH_SKILL_OPS[req.skillId];
   if (!op) throw new Error(`Unknown math skill: ${req.skillId}`);
   const rng = mulberry32(req.seed);

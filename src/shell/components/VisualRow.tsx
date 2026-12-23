@@ -9,6 +9,20 @@ const STAGGER_S = 0.18;
  * `animated`: các hình lần lượt xuất hiện (dùng trong bài Khám phá để trẻ đếm theo).
  */
 export function VisualRow({ visuals, animated = false }: { visuals: Visual[]; animated?: boolean }) {
+  // Chỉ có ô đỏ + ô trắng → một băng giấy chia phần bằng nhau (phân số), các ô liền nhau.
+  if (visuals.length > 0 && visuals.every((v) => v.asset === "red" || v.asset === "white") && visuals.some((v) => v.asset === "red")) {
+    const cells = visuals.flatMap((v) => Array<string>(v.count).fill(v.asset));
+    const red = cells.filter((c) => c === "red").length;
+    return (
+      <div className="visual-row">
+        <div className="fraction-strip" role="img" aria-label={`Băng giấy ${cells.length} phần bằng nhau, tô đỏ ${red} phần`}>
+          {cells.map((c, i) => (
+            <span key={i} data-cell={c} />
+          ))}
+        </div>
+      </div>
+    );
+  }
   let order = 0;
   return (
     <div className="visual-row">

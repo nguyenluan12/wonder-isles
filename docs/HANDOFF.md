@@ -352,6 +352,13 @@ Phản hồi chủ dự án: vai trò chưa rõ, tạo tài khoản khó, soạn
 ## Xưởng câu hỏi: dạng "Xếp vào nhóm" (2026-12-23)
 Dạng tự soạn thứ 6 `groups` (`content/custom.ts`): `groups: {name, items[]}[]`, 2–3 nhóm, 2–8 thẻ, không trùng tên nhóm/thẻ (`questionProblem`). Chơi bằng `sort-bins` (thẻ chữ, nhóm `g0..g2`). Dán: `Câu hỏi | Dưới nước: cá, tôm | Trên cạn: mèo, chó` (tên nhóm phải có chữ cái để `7:30` vẫn là đáp án). Form: ô "Tên nhóm n" + "Các thẻ của nhóm n" (ngăn bằng dấu phẩy, `splitCards` trong `studio/draft.ts`). Phiếu in: thẻ trộn + ô trống mỗi nhóm. Có trong file chia sẻ và bộ đề lớp học. Bộ mẫu "Thế giới quanh em" có 1 câu mẫu (giờ 9 câu).
 
+## Xưởng Thước Đo — vùng Toán thứ 5 (2026-12-23)
+`xuong-thuoc-do`, bộ sinh `subjects/math/workshop.ts` (`WORKSHOP_SKILLS`, gọi từ `generateMath`; dùng chung `base`/`choice` của `measure.ts`):
+- `math.length` [choi, tan]: chọn đơn vị (Chồi chỉ cm/m/kg/l, Tán thêm km/g/ml), cộng trừ số đo, đổi đơn vị (Tán: `2 m 5 cm`, ngược `4000 g = ? kg`), so sánh khác đơn vị.
+- `math.fraction` [tan]: băng giấy tô màu (visuals `red`×k + `white`×(n−k) → `VisualRow` vẽ thành **băng giấy liền** `.fraction-strip`), `k/n` của một số, so sánh cùng mẫu / cùng tử 1.
+- `math.area` [tan]: chu vi, diện tích hình vuông/chữ nhật, tìm cạnh từ chu vi (độ khó 5).
+- Thẻ lỗi `length.unit|calc|convert`, `fraction.part|of|compare`, `area.perimeter|area|mixup` (có mẹo ở nhà). Hộ Vệ Hải Ly Thợ Mộc (`guardian-xuong-thuoc-do`, tai tròn + ria + kính). Bài Khám phá Chồi/Tán; 5 chuyện vui. Khóa hình mới `scale` ⚖️, `set-square` 📐.
+
 ## Ghi chú kỹ thuật dễ vấp
 - Máy không có giọng đọc của ngôn ngữ (thường gặp: tiếng Việt trên Android/Windows) → `createItemSource(..., playableHere)` (`shell/playable.ts`) ưu tiên câu khác thay cho câu "nghe rồi chọn"; chỉ dùng câu nghe khi vùng hết câu khác. Trong jsdom không có `speechSynthesis` nên test phiên chơi cũng né câu nghe.
 - Máy chủ dev thứ hai (khi người dùng đang chạy 5173): `npx vite --port 5188 --strictPort --bypass-lock`.

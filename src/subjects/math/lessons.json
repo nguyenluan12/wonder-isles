@@ -856,5 +856,193 @@
         }
       }
     ]
+  },
+  {
+    "id": "lesson.xuong-thuoc-do.choi",
+    "regionId": "xuong-thuoc-do",
+    "tier": "choi",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Chào mừng đến Xưởng Thước Đo! Ở đây bác Hải Ly đo mọi thứ trước khi đóng đồ."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "ruler",
+            "count": 1
+          }
+        ],
+        "caption": "Đo độ dài: xăng-ti-mét (cm) và mét (m). 1 m = 100 cm"
+      },
+      {
+        "type": "say",
+        "text": "Cái bút chì dài khoảng 15 cm. Cửa ra vào cao khoảng 2 m."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "scale",
+            "count": 1
+          }
+        ],
+        "caption": "Đo cân nặng: ki-lô-gam (kg). Bao gạo nặng 10 kg"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "bottle",
+            "count": 1
+          }
+        ],
+        "caption": "Đo lượng nước: lít (l). Chai nước to chứa 2 l"
+      },
+      {
+        "type": "say",
+        "text": "Cộng trừ số đo giống như cộng trừ số, rồi viết thêm đơn vị: 12 cm + 5 cm = 17 cm."
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.xuong-thuoc-do.choi.1",
+          "skillId": "math.length",
+          "tier": "choi",
+          "difficulty": 1,
+          "minigame": "multiple-choice",
+          "prompt": "Cái bút chì dài khoảng 15 … Chọn đơn vị đúng.",
+          "hints": [
+            "Câu này nói về đo độ dài.",
+            "Cái bút chì ngắn, chỉ bằng một gang tay.",
+            "Cái bút chì dài khoảng 15 cm."
+          ],
+          "payload": {
+            "visuals": [
+              {
+                "asset": "pencil",
+                "count": 1
+              }
+            ],
+            "choices": [
+              {
+                "id": "a",
+                "text": "kg",
+                "errorTag": "length.unit"
+              },
+              {
+                "id": "b",
+                "text": "cm"
+              },
+              {
+                "id": "c",
+                "text": "l",
+                "errorTag": "length.unit"
+              }
+            ],
+            "answerId": "b"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "lesson.xuong-thuoc-do.tan",
+    "regionId": "xuong-thuoc-do",
+    "tier": "tan",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Chào mừng đến Xưởng Thước Đo! Ở đây em học đổi đơn vị, phân số, chu vi và diện tích."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "ruler",
+            "count": 1
+          }
+        ],
+        "caption": "1 m = 100 cm · 1 km = 1000 m · 1 kg = 1000 g · 1 l = 1000 ml"
+      },
+      {
+        "type": "say",
+        "text": "Phân số cho biết lấy mấy phần trong các phần bằng nhau. Băng giấy có 4 ô, tô đỏ 1 ô: phần tô đỏ là 1/4."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "red",
+            "count": 1
+          },
+          {
+            "asset": "white",
+            "count": 3
+          }
+        ],
+        "caption": "1/4 — tô 1 ô trong 4 ô bằng nhau"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "shape-square",
+            "count": 1
+          }
+        ],
+        "caption": "Chu vi = đường bao quanh (cộng các cạnh). Diện tích = phần bên trong (dài × rộng)"
+      },
+      {
+        "type": "say",
+        "text": "Hình chữ nhật dài 5 cm, rộng 3 cm: chu vi là (5 + 3) × 2 = 16 cm, diện tích là 5 × 3 = 15 cm²."
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.xuong-thuoc-do.tan.1",
+          "skillId": "math.fraction",
+          "tier": "tan",
+          "difficulty": 1,
+          "minigame": "multiple-choice",
+          "prompt": "Băng giấy được chia thành các phần bằng nhau. Phần tô đỏ là mấy phần của cả băng?",
+          "hints": [
+            "Đếm tất cả các ô: đó là mẫu số (số dưới).",
+            "Cả băng có 3 ô; đếm số ô đỏ: đó là tử số (số trên).",
+            "1 ô đỏ trong 3 ô: 1/3."
+          ],
+          "payload": {
+            "visuals": [
+              {
+                "asset": "red",
+                "count": 1
+              },
+              {
+                "asset": "white",
+                "count": 2
+              }
+            ],
+            "choices": [
+              {
+                "id": "a",
+                "text": "2/3",
+                "errorTag": "fraction.part"
+              },
+              {
+                "id": "b",
+                "text": "1/3"
+              },
+              {
+                "id": "c",
+                "text": "1/2",
+                "errorTag": "fraction.part"
+              }
+            ],
+            "answerId": "b"
+          }
+        }
+      }
+    ]
   }
 ]

@@ -10,6 +10,13 @@ export const FUN_FACTS: Record<string, readonly string[]> = {
     "Tiền giấy Việt Nam in hình Bác Hồ ở mặt trước, mỗi tờ một màu riêng.",
     "Dấu “<” và “>” giống miệng cá sấu: luôn há về phía số lớn hơn!",
   ],
+  "xuong-thuoc-do": [
+    "Ngày xưa người ta đo bằng gang tay, sải tay và bước chân — nhưng tay mỗi người một khác, nên mới cần cái thước!",
+    "Một mét dài bằng 100 xăng-ti-mét — gần bằng chiều cao của một bạn nhỏ 4 tuổi.",
+    "Một lít nước nặng khoảng một ki-lô-gam.",
+    "Chữ “phân số” nghĩa là số được chia phần: 1/2 cái bánh là chia đôi rồi lấy một phần.",
+    "Hình vuông là hình chữ nhật đặc biệt: bốn cạnh dài bằng nhau.",
+  ],
   "rung-cong-tru": [
     "Số 0 rất đặc biệt: cộng một số với 0 thì số đó vẫn giữ nguyên!",
     "Cộng theo thứ tự nào cũng được: 3 + 5 cũng bằng 5 + 3.",

@@ -34,6 +34,14 @@ describe("VisualRow", () => {
     expect(groups[0].querySelectorAll('[role="img"]')).toHaveLength(3);
     expect(groups[1].querySelectorAll('[role="img"]')).toHaveLength(2);
   });
+
+  it("draws red and white cells as one paper strip of equal parts (fractions)", () => {
+    const { container } = render(<VisualRow visuals={[{ asset: "red", count: 2 }, { asset: "white", count: 3 }]} />);
+    const strip = screen.getByRole("img", { name: "Băng giấy 5 phần bằng nhau, tô đỏ 2 phần" });
+    expect(strip.querySelectorAll('[data-cell="red"]')).toHaveLength(2);
+    expect(strip.querySelectorAll('[data-cell="white"]')).toHaveLength(3);
+    expect(container.querySelectorAll('[data-testid="visual-group"]')).toHaveLength(0);
+  });
 });
 
 describe("Companion", () => {

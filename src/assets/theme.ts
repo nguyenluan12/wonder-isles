@@ -43,6 +43,7 @@ export const THEME: Record<string, AssetDef> = {
   money: { emoji: "💵", label: "tiền" },
   calendar: { emoji: "📅", label: "tờ lịch" },
   "guardian-cho-dong-ho": { emoji: "🐱", label: "Mèo Bán Hàng Hộ Vệ" },
+  "guardian-xuong-thuoc-do": { emoji: "🦫", label: "Hải Ly Thợ Mộc Hộ Vệ" },
   // Đảo Cuộc Sống
   nose: { emoji: "👃", label: "cái mũi" },
   mouth: { emoji: "👄", label: "cái miệng" },
@@ -314,6 +315,8 @@ export const THEME: Record<string, AssetDef> = {
   telephone: { emoji: "☎️", label: "điện thoại" },
   baby: { emoji: "👶", label: "em bé" },
   ruler: { emoji: "📏", label: "thước kẻ" },
+  scale: { emoji: "⚖️", label: "cái cân" },
+  "set-square": { emoji: "📐", label: "ê-ke" },
   thunder: { emoji: "⛈️", label: "cơn giông" },
   astronaut: { emoji: "👩‍🚀", label: "nhà du hành" },
   "music-note": { emoji: "🎵", label: "nốt nhạc" },

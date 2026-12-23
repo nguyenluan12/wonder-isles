@@ -256,7 +256,16 @@
     "time_elapsed": "Tính sai thời gian trôi qua",
     "time_days": "Chưa nhớ thứ tự các ngày trong tuần",
     "money_add": "Cộng tiền chưa đúng",
-    "money_change": "Tính tiền trả lại chưa đúng (cộng thay vì trừ)"
+    "money_change": "Tính tiền trả lại chưa đúng (cộng thay vì trừ)",
+    "length_unit": "Chọn nhầm đơn vị đo (độ dài, cân nặng, dung tích)",
+    "length_calc": "Nhầm phép tính khi cộng trừ số đo",
+    "length_convert": "Đổi đơn vị đo chưa đúng (m–cm, kg–g, l–ml, km–m)",
+    "fraction_part": "Đọc phân số chưa đúng (tử số, mẫu số)",
+    "fraction_of": "Tìm một phần mấy của một số chưa đúng",
+    "fraction_compare": "So sánh phân số chưa đúng",
+    "area_perimeter": "Tính chu vi chưa đủ các cạnh",
+    "area_area": "Tính diện tích chưa đúng (dài × rộng)",
+    "area_mixup": "Nhầm chu vi với diện tích"
   },
   "minigame": {
     "listenAgain": "Nghe lại",
@@ -697,7 +706,16 @@
     "time_elapsed": "Hỏi con những câu gần gũi: “Con đi học lúc 7 giờ, 4 giờ sau là mấy giờ?” rồi cùng xoay kim đồng hồ để kiểm tra.",
     "time_days": "Treo tờ lịch tuần, mỗi tối cùng con gạch ngày hôm nay và đọc tên ngày mai.",
     "money_add": "Chơi “bán hàng” với tiền giấy thật hoặc tiền đồ chơi: con làm người mua, tự cộng giá các món.",
-    "money_change": "Khi đi chợ, cho con cầm tờ tiền và đoán xem cô bán hàng sẽ trả lại bao nhiêu, rồi cùng đếm tiền thừa."
+    "money_change": "Khi đi chợ, cho con cầm tờ tiền và đoán xem cô bán hàng sẽ trả lại bao nhiêu, rồi cùng đếm tiền thừa.",
+    "length_unit": "Đo thật cùng con: gang tay, bước chân, cái thước 30 cm; cân túi gạo 1 kg; đổ chai 1 lít nước ra cốc. Hỏi “cái bàn dài 1 cm hay 1 m?” để con tự thấy con số vô lý.",
+    "length_calc": "Đọc lại đề cùng con: “cả hai” là cộng, “hơn bao nhiêu / còn lại” là trừ. Vẽ hai đoạn thẳng cạnh nhau để con nhìn thấy phần chênh.",
+    "length_convert": "Viết bảng nhỏ dán bàn học: 1 m = 100 cm, 1 km = 1000 m, 1 kg = 1000 g, 1 l = 1000 ml. Đổi “2 m 5 cm” thì đổi phần mét trước rồi cộng thêm phần xăng-ti-mét.",
+    "fraction_part": "Cắt bánh hoặc gấp tờ giấy thành các phần bằng nhau. Số dưới (mẫu) là có tất cả mấy phần, số trên (tử) là lấy mấy phần.",
+    "fraction_of": "Chia đồ vật thật thành các nhóm bằng nhau: “1/3 của 12 cái kẹo” là chia 12 cái kẹo thành 3 phần rồi lấy 1 phần.",
+    "fraction_compare": "Cùng mẫu số: so tử số. Cùng tử số 1: chia càng nhiều phần thì mỗi phần càng bé — cắt hai cái bánh giống nhau thành 2 và 4 phần để so.",
+    "area_perimeter": "Cho con đi một vòng quanh mép bàn, chạm từng cạnh: chu vi là cộng đủ tất cả các cạnh (hình chữ nhật có 2 cạnh dài, 2 cạnh ngắn).",
+    "area_area": "Kẻ ô vuông lên giấy và đếm số ô bên trong hình chữ nhật; con sẽ thấy đếm theo hàng chính là dài × rộng.",
+    "area_mixup": "Chu vi là “sợi dây bao quanh” (đơn vị cm), diện tích là “tấm thảm phủ kín bên trong” (đơn vị cm²). Dùng sợi len và tờ giấy ô li để con phân biệt."
   },
   "assign": {
     "title": "Giao bài",

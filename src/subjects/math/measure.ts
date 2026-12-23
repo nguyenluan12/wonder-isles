@@ -4,8 +4,8 @@ import { mulberry32, pick, randInt, shuffle, type Rng } from "../../lib/random";
 /** Mạch "đo lường" của Chợ Đồng Hồ: so sánh số, xem giờ, tiền Việt Nam (GDPT 2018 – Toán 1–3). */
 export const MEASURE_SKILLS = ["math.compare", "math.time", "math.money"] as const;
 
-type Hints = [string, string, string];
-type Opt = { text?: string; asset?: string; count?: number; errorTag?: string };
+export type Hints = [string, string, string];
+export type Opt = { text?: string; asset?: string; count?: number; errorTag?: string };
 
 /** 12345 → "12 345": khoảng trắng (không ngắt dòng) ngăn các lớp, như sách giáo khoa Toán. */
 export const formatNumber = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0");
@@ -13,12 +13,12 @@ export const formatNumber = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d
 export const formatMoney = (n: number) => `${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".")} đồng`;
 const moneyNumber = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 
-function base(skillId: string, tier: Tier, difficulty: Difficulty, id: string, prompt: string, hints: Hints) {
+export function base(skillId: string, tier: Tier, difficulty: Difficulty, id: string, prompt: string, hints: Hints) {
   return { id: `${skillId}:${tier}:${id}`, skillId, tier, difficulty, prompt, promptLang: "vi-VN" as const, hints };
 }
 
 /** Trắc nghiệm: phương án đầu là đáp án; xáo trộn theo rng. Bỏ phương án trùng với đáp án. */
-function choice(rng: Rng, answer: Opt, wrong: Opt[], extra?: { asset: string; count?: number }) {
+export function choice(rng: Rng, answer: Opt, wrong: Opt[], extra?: { asset: string; count?: number }) {
   const same = (a: Opt, b: Opt) => a.text === b.text && a.asset === b.asset && a.count === b.count;
   // Tối đa 2 phương án sai: nhận nhiều ứng viên, bỏ cái trùng rồi lấy 2 cái đầu.
   const uniq = wrong.filter((w, i) => !same(w, answer) && wrong.findIndex((x) => same(x, w)) === i).slice(0, 2);
