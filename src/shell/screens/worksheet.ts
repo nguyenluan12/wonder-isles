@@ -8,7 +8,18 @@ import { generateMath } from "../../subjects/math/generator";
 
 /** `unit`: đơn vị in sau ô trống (đo lường: "3 m = ___ cm"). */
 export type WorksheetProblem = { question: string; answer: number; unit?: string };
-export const WORKSHEET_SKILLS = ["math.add", "math.sub", "math.mul", "math.div", "math.length"] as const;
+export const WORKSHEET_SKILLS = ["math.add", "math.sub", "math.mul", "math.div", "math.length", "math.area"] as const;
+
+/**
+ * Câu chu vi/diện tích là lời văn (không có `expression`): chuyển thành một dòng viết.
+ * "Hình vuông cạnh 5 cm. Chu vi là bao nhiêu xăng-ti-mét?" → "Chu vi hình vuông cạnh 5 cm =" ___ cm.
+ */
+function areaLine(prompt: string): { question: string; unit: string } | null {
+  const m = /^(Hình vuông cạnh \d+ cm|Hình chữ nhật dài \d+ cm, rộng \d+ cm)\. (Chu vi|Diện tích) là bao nhiêu/.exec(prompt);
+  if (m) return { question: `${m[2]} ${m[1]![0]!.toLowerCase()}${m[1]!.slice(1)} =`, unit: m[2] === "Chu vi" ? "cm" : "cm²" };
+  const side = /^Hình vuông có chu vi (\d+) cm\. Cạnh dài/.exec(prompt);
+  return side ? { question: `Cạnh hình vuông có chu vi ${side[1]} cm =`, unit: "cm" } : null;
+}
 
 export function worksheetProblems(skillId: string, tier: Tier, difficulty: Difficulty, seed: number, count = 12): WorksheetProblem[] {
   const out: WorksheetProblem[] = [];
@@ -20,7 +31,14 @@ export function worksheetProblems(skillId: string, tier: Tier, difficulty: Diffi
     const [item] = generateMath({ skillId, tier: writtenTier, difficulty: tier === "mam" ? 1 : difficulty, count: 2, seed: seed * 7919 + i });
     if (!item || item.minigame !== "number-input") continue;
     const p = item.payload as NumberInputPayload;
-    if (!p.expression) continue;
+    if (!p.expression) {
+      const line = areaLine(item.prompt);
+      if (line && !seen.has(line.question)) {
+        seen.add(line.question);
+        out.push({ question: line.question, answer: p.answer, unit: line.unit });
+      }
+      continue;
+    }
     // "7 + 5 = ?" → "7 + 5 =" · "3 m = ? cm" → "3 m =" + đơn vị "cm".
     const mark = p.expression.indexOf("?");
     if (mark < 0) continue;
@@ -32,6 +50,9 @@ export function worksheetProblems(skillId: string, tier: Tier, difficulty: Diffi
   }
   return out;
 }
+
+/** Dòng lời văn dài (chu vi, diện tích) chiếm cả hàng trên phiếu thay vì nửa hàng. */
+export const wideLine = (question: string) => question.length > 24;
 
 /** Kỹ năng Toán viết được cho dải tuổi; mặc định là kỹ năng đã học mà thành thạo thấp nhất. */
 export function worksheetSkills(mathSkills: readonly Skill[], tier: Tier, progress: ProfileProgress): { skills: Skill[]; preferred: Skill | null } {

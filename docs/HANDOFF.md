@@ -330,8 +330,8 @@ Phản hồi chủ dự án: vai trò chưa rõ, tạo tài khoản khó, soạn
 
 **Ý tưởng tiếp cho Claude:**
 - ~~Thẻ "Xếp vào nhóm" / "Nối cặp" có hình~~ ĐÃ làm (tự gắn theo tên; Nối cặp lưu `leftImage`/`rightImage`).
-- ~~Phiếu in đổi đơn vị~~ ĐÃ làm: `WORKSHEET_SKILLS` có `math.length` (câu có `expression` — cộng trừ số đo, đổi đơn vị); `WorksheetProblem.unit` in sau ô trống (phiếu bé, phiếu cả lớp, đề tự động trong Xưởng). Chu vi/diện tích chưa có `expression` nên chưa in.
-- E2E cho Xưởng Thước Đo / Làng Của Em / kiểu chơi spot-hazard.
+- ~~Phiếu in đổi đơn vị~~ ĐÃ làm: `WORKSHEET_SKILLS` có `math.length` (câu có `expression` — cộng trừ số đo, đổi đơn vị); `WorksheetProblem.unit` in sau ô trống (phiếu bé, phiếu cả lớp, đề tự động trong Xưởng). Chu vi/diện tích (`math.area`) cũng in được: câu lời văn được `areaLine` chuyển thành "Chu vi hình vuông cạnh 5 cm = ___ cm"; dòng dài chiếm cả hàng (`wideLine` → `.ws-wide`). Mầm không có phiếu đo lường.
+- E2E cho Xưởng Thước Đo / Làng Của Em / kiểu chơi spot-hazard: các vùng này mở lần lượt nên E2E cần dựng sẵn tiến trình (vd. khôi phục file sao lưu ở góc phụ huynh) — đã cân nhắc, tạm để unit test lo.
 - Gói: `art` 176 KB gzip, `content` 114 KB gzip (2026-12-24) — nếu tăng nhiều, cân nhắc nạp ngân hàng câu theo đảo.
 
 ### Ghi chú cũ (đo ngày 2026-12-18)

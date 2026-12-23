@@ -40,4 +40,23 @@ describe("printable worksheet", () => {
     expect(ids("choi")).toContain("math.length");
     expect(ids("mam")).toContain("math.add");
   });
+
+  it("prints perimeter and area problems as one written line with the unit after the blank", () => {
+    const problems = worksheetProblems("math.area", "tan", 3, 5);
+    expect(problems).toHaveLength(12);
+    for (const p of problems) {
+      const sq = /^(Chu vi|Diện tích) hình vuông cạnh (\d+) cm =$/.exec(p.question);
+      const rect = /^(Chu vi|Diện tích) hình chữ nhật dài (\d+) cm, rộng (\d+) cm =$/.exec(p.question);
+      expect(sq || rect, p.question).toBeTruthy();
+      const [what, a, b] = sq ? [sq[1], Number(sq[2]), Number(sq[2])] : [rect![1], Number(rect![2]), Number(rect![3])];
+      if (what === "Chu vi") expect([p.answer, p.unit]).toEqual([(a! + b!) * 2, "cm"]);
+      else expect([p.answer, p.unit]).toEqual([a! * b!, "cm²"]);
+    }
+    const hard = worksheetProblems("math.area", "tan", 5, 2, 40);
+    for (const p of hard.filter((x) => x.question.startsWith("Cạnh"))) {
+      const m = /^Cạnh hình vuông có chu vi (\d+) cm =$/.exec(p.question);
+      expect(m, p.question).toBeTruthy();
+      expect(p.answer * 4).toBe(Number(m![1]));
+    }
+  });
 });
