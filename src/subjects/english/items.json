@@ -13473,5 +13473,516 @@
       ],
       "answerId": "bus"
     }
+  },
+  {
+    "id": "en.mam.216",
+    "skillId": "en.reading",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe truyện tiếng Anh và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Nghe từ chỉ con vật hoặc đồ vật trong câu.",
+      "“I like apples.” — apple là quả táo."
+    ],
+    "payload": {
+      "say": "I like apples.",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "apple",
+          "asset": "apple"
+        },
+        {
+          "id": "banana",
+          "asset": "banana",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "grapes",
+          "asset": "grapes",
+          "errorTag": "en.reading-detail"
+        }
+      ],
+      "answerId": "apple"
+    }
+  },
+  {
+    "id": "en.mam.217",
+    "skillId": "en.reading",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe truyện tiếng Anh và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Nghe từ chỉ con vật hoặc đồ vật trong câu.",
+      "“The fish is in the water.” — fish là con cá."
+    ],
+    "payload": {
+      "say": "The fish is in the water.",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "bird",
+          "asset": "bird",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "cat",
+          "asset": "cat",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "fish",
+          "asset": "fish"
+        }
+      ],
+      "answerId": "fish"
+    }
+  },
+  {
+    "id": "en.mam.218",
+    "skillId": "en.reading",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe truyện tiếng Anh và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Nghe từ chỉ con vật hoặc đồ vật trong câu.",
+      "“I see a yellow duck.” — duck là con vịt."
+    ],
+    "payload": {
+      "say": "I see a yellow duck.",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "bear",
+          "asset": "bear",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "duck",
+          "asset": "duck"
+        },
+        {
+          "id": "frog",
+          "asset": "frog",
+          "errorTag": "en.reading-detail"
+        }
+      ],
+      "answerId": "duck"
+    }
+  },
+  {
+    "id": "en.mam.219",
+    "skillId": "en.reading",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe truyện tiếng Anh và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Nghe từ chỉ con vật hoặc đồ vật trong câu.",
+      "“My dog is big.” — dog là con chó."
+    ],
+    "payload": {
+      "say": "My dog is big.",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "dog",
+          "asset": "dog"
+        },
+        {
+          "id": "cat",
+          "asset": "cat",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "rabbit",
+          "asset": "rabbit",
+          "errorTag": "en.reading-detail"
+        }
+      ],
+      "answerId": "dog"
+    }
+  },
+  {
+    "id": "en.mam.220",
+    "skillId": "en.reading",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "listen-choose",
+    "prompt": "Nghe truyện tiếng Anh và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Nghe từ chỉ con vật hoặc đồ vật trong câu.",
+      "“The bird can fly.” — bird là con chim — chim biết bay."
+    ],
+    "payload": {
+      "say": "The bird can fly.",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "fish",
+          "asset": "fish",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "snail",
+          "asset": "snail",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "bird",
+          "asset": "bird"
+        }
+      ],
+      "answerId": "bird"
+    }
+  },
+  {
+    "id": "en.mam.221",
+    "skillId": "en.reading",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "listen-choose",
+    "prompt": "Nghe truyện tiếng Anh và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Nghe từ chỉ con vật hoặc đồ vật trong câu.",
+      "“Put on your socks.” — socks là đôi tất."
+    ],
+    "payload": {
+      "say": "Put on your socks.",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "umbrella",
+          "asset": "umbrella",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "sock",
+          "asset": "sock"
+        },
+        {
+          "id": "hat",
+          "asset": "hat",
+          "errorTag": "en.reading-detail"
+        }
+      ],
+      "answerId": "sock"
+    }
+  },
+  {
+    "id": "en.mam.222",
+    "skillId": "en.reading",
+    "tier": "mam",
+    "difficulty": 4,
+    "minigame": "listen-choose",
+    "prompt": "Nghe truyện tiếng Anh và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Nghe từ chỉ con vật hoặc đồ vật trong câu.",
+      "“I have two eyes.” — eyes là đôi mắt."
+    ],
+    "payload": {
+      "say": "I have two eyes.",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "eye",
+          "asset": "eye"
+        },
+        {
+          "id": "ear",
+          "asset": "ear",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "foot",
+          "asset": "foot",
+          "errorTag": "en.reading-detail"
+        }
+      ],
+      "answerId": "eye"
+    }
+  },
+  {
+    "id": "en.mam.223",
+    "skillId": "en.reading",
+    "tier": "mam",
+    "difficulty": 4,
+    "minigame": "listen-choose",
+    "prompt": "Nghe truyện tiếng Anh và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Nghe từ chỉ con vật hoặc đồ vật trong câu.",
+      "“The moon is round.” — moon là mặt trăng."
+    ],
+    "payload": {
+      "say": "The moon is round.",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "sun",
+          "asset": "sun",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "star",
+          "asset": "star",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "moon",
+          "asset": "moon"
+        }
+      ],
+      "answerId": "moon"
+    }
+  },
+  {
+    "id": "en.choi.127",
+    "skillId": "en.reading",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe và đọc truyện: Tom có cái gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe truyện bằng nút loa, rồi nhìn từng câu tiếng Anh.",
+      "Tìm câu trong truyện có từ đúng với câu hỏi.",
+      "“Tom has a red kite.” — kite là con diều."
+    ],
+    "payload": {
+      "passage": "Tom has a red kite. He flies it in the park.",
+      "passageLang": "en-US",
+      "choices": [
+        {
+          "id": "kite",
+          "asset": "kite",
+          "text": "kite"
+        },
+        {
+          "id": "ball",
+          "asset": "ball",
+          "text": "ball",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "boat",
+          "asset": "boat",
+          "text": "boat",
+          "errorTag": "en.reading-detail"
+        }
+      ],
+      "answerId": "kite"
+    }
+  },
+  {
+    "id": "en.choi.128",
+    "skillId": "en.reading",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe và đọc truyện: Con diều màu gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe truyện bằng nút loa, rồi nhìn từng câu tiếng Anh.",
+      "Tìm câu trong truyện có từ đúng với câu hỏi.",
+      "“a red kite” — red là màu đỏ."
+    ],
+    "payload": {
+      "passage": "Tom has a red kite. He flies it in the park.",
+      "passageLang": "en-US",
+      "choices": [
+        {
+          "id": "blue",
+          "asset": "blue",
+          "text": "blue",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "green",
+          "asset": "green",
+          "text": "green",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "red",
+          "asset": "red",
+          "text": "red"
+        }
+      ],
+      "answerId": "red"
+    }
+  },
+  {
+    "id": "en.choi.129",
+    "skillId": "en.reading",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe và đọc truyện: Mai đội cái gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe truyện bằng nút loa, rồi nhìn từng câu tiếng Anh.",
+      "Tìm câu trong truyện có từ đúng với câu hỏi.",
+      "“Mai wears a hat.” — hat là cái mũ."
+    ],
+    "payload": {
+      "passage": "It is cold. Mai wears a hat. She drinks hot milk.",
+      "passageLang": "en-US",
+      "choices": [
+        {
+          "id": "umbrella",
+          "asset": "umbrella",
+          "text": "umbrella",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "hat",
+          "asset": "hat",
+          "text": "hat"
+        },
+        {
+          "id": "sock",
+          "asset": "sock",
+          "text": "sock",
+          "errorTag": "en.reading-detail"
+        }
+      ],
+      "answerId": "hat"
+    }
+  },
+  {
+    "id": "en.choi.130",
+    "skillId": "en.reading",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe và đọc truyện: Mai uống gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe truyện bằng nút loa, rồi nhìn từng câu tiếng Anh.",
+      "Tìm câu trong truyện có từ đúng với câu hỏi.",
+      "“She drinks hot milk.” — milk là sữa."
+    ],
+    "payload": {
+      "passage": "It is cold. Mai wears a hat. She drinks hot milk.",
+      "passageLang": "en-US",
+      "choices": [
+        {
+          "id": "milk",
+          "asset": "milk",
+          "text": "milk"
+        },
+        {
+          "id": "soda",
+          "asset": "soda",
+          "text": "soda",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "water",
+          "asset": "water",
+          "text": "water",
+          "errorTag": "en.reading-detail"
+        }
+      ],
+      "answerId": "milk"
+    }
+  },
+  {
+    "id": "en.choi.131",
+    "skillId": "en.reading",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe và đọc truyện: Ben có mấy con cá?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe truyện bằng nút loa, rồi nhìn từng câu tiếng Anh.",
+      "Tìm câu trong truyện có từ đúng với câu hỏi.",
+      "“three fish” — three là ba."
+    ],
+    "payload": {
+      "passage": "Ben has three fish. They are orange.",
+      "passageLang": "en-US",
+      "choices": [
+        {
+          "id": "two",
+          "asset": "fish",
+          "text": "two",
+          "count": 2,
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "four",
+          "asset": "fish",
+          "text": "four",
+          "count": 4,
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "three",
+          "asset": "fish",
+          "text": "three",
+          "count": 3
+        }
+      ],
+      "answerId": "three"
+    }
+  },
+  {
+    "id": "en.choi.132",
+    "skillId": "en.reading",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe và đọc truyện: Những con cá màu gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe truyện bằng nút loa, rồi nhìn từng câu tiếng Anh.",
+      "Tìm câu trong truyện có từ đúng với câu hỏi.",
+      "“They are orange.” — orange là màu cam."
+    ],
+    "payload": {
+      "passage": "Ben has three fish. They are orange.",
+      "passageLang": "en-US",
+      "choices": [
+        {
+          "id": "yellow",
+          "asset": "yellow",
+          "text": "yellow",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "orange",
+          "asset": "color-orange",
+          "text": "orange"
+        },
+        {
+          "id": "blue",
+          "asset": "blue",
+          "text": "blue",
+          "errorTag": "en.reading-detail"
+        }
+      ],
+      "answerId": "orange"
+    }
   }
 ]

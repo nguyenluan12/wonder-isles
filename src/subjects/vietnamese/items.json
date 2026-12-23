@@ -12090,5 +12090,575 @@
       ],
       "answerId": "a"
     }
+  },
+  {
+    "id": "vi.mam.091",
+    "skillId": "vi.rhymes",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng nào cùng vần với “nai”: bò, tai hay gà?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nói to từng tiếng, nghe phần cuối của tiếng.",
+      "“nai” kết thúc bằng vần “ai”.",
+      "“nai” và “tai” cùng vần “ai”!"
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "deer",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "cow",
+          "asset": "cow",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "ear",
+          "asset": "ear"
+        },
+        {
+          "id": "chicken",
+          "asset": "chicken",
+          "errorTag": "viet.rhyme"
+        }
+      ],
+      "answerId": "ear"
+    }
+  },
+  {
+    "id": "vi.mam.092",
+    "skillId": "vi.rhymes",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng nào cùng vần với “ghế”: dê, cá hay ong?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nói to từng tiếng, nghe phần cuối của tiếng.",
+      "“ghế” kết thúc bằng vần “ê”.",
+      "“ghế” và “dê” cùng vần “ê”!"
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "chair",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "goat",
+          "asset": "goat"
+        },
+        {
+          "id": "fish",
+          "asset": "fish",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "bee",
+          "asset": "bee",
+          "errorTag": "viet.rhyme"
+        }
+      ],
+      "answerId": "goat"
+    }
+  },
+  {
+    "id": "vi.mam.093",
+    "skillId": "vi.rhymes",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng nào cùng vần với “dừa”: cam, bò hay sữa?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nói to từng tiếng, nghe phần cuối của tiếng.",
+      "“dừa” kết thúc bằng vần “ưa”.",
+      "“dừa” và “sữa” cùng vần “ưa”!"
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "coconut",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "orange",
+          "asset": "orange",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "cow",
+          "asset": "cow",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "milk",
+          "asset": "milk"
+        }
+      ],
+      "answerId": "milk"
+    }
+  },
+  {
+    "id": "vi.mam.094",
+    "skillId": "vi.rhymes",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng nào cùng vần với “hổ”: gà, ô hay mèo?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nói to từng tiếng, nghe phần cuối của tiếng.",
+      "“hổ” kết thúc bằng vần “ô”.",
+      "“hổ” và “ô” cùng vần “ô”!"
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "tiger",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "chicken",
+          "asset": "chicken",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "umbrella",
+          "asset": "umbrella"
+        },
+        {
+          "id": "cat",
+          "asset": "cat",
+          "errorTag": "viet.rhyme"
+        }
+      ],
+      "answerId": "umbrella"
+    }
+  },
+  {
+    "id": "vi.mam.095",
+    "skillId": "vi.rhymes",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng nào cùng vần với “cốc”: ốc, cá hay bò?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nói to từng tiếng, nghe phần cuối của tiếng.",
+      "“cốc” kết thúc bằng vần “ốc”.",
+      "“cốc” và “ốc” cùng vần “ốc”!"
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "cup",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "snail",
+          "asset": "snail"
+        },
+        {
+          "id": "fish",
+          "asset": "fish",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "cow",
+          "asset": "cow",
+          "errorTag": "viet.rhyme"
+        }
+      ],
+      "answerId": "snail"
+    }
+  },
+  {
+    "id": "vi.mam.096",
+    "skillId": "vi.rhymes",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng nào cùng vần với “cá”: ong, mèo hay lá?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nói to từng tiếng, nghe phần cuối của tiếng.",
+      "“cá” kết thúc bằng vần “a”.",
+      "“cá” và “lá” cùng vần “a”!"
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "fish",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "bee",
+          "asset": "bee",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "cat",
+          "asset": "cat",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "fallen-leaf",
+          "asset": "fallen-leaf"
+        }
+      ],
+      "answerId": "fallen-leaf"
+    }
+  },
+  {
+    "id": "vi.mam.097",
+    "skillId": "vi.rhymes",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng nào cùng vần với “lửa”: bò, cửa hay ong?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nói to từng tiếng, nghe phần cuối của tiếng.",
+      "“lửa” kết thúc bằng vần “ưa”.",
+      "“lửa” và “cửa” cùng vần “ưa”!"
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "fire",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "cow",
+          "asset": "cow",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "door",
+          "asset": "door"
+        },
+        {
+          "id": "bee",
+          "asset": "bee",
+          "errorTag": "viet.rhyme"
+        }
+      ],
+      "answerId": "door"
+    }
+  },
+  {
+    "id": "vi.mam.098",
+    "skillId": "vi.reading",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe kể chuyện: Bé Lan đi chợ với mẹ. Mẹ mua cho Lan một quả dưa hấu thật to. Mẹ mua cho Lan quả gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Nghe thật kỹ câu có câu trả lời.",
+      "“Mẹ mua cho Lan một quả dưa hấu thật to.”"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "watermelon",
+          "asset": "watermelon"
+        },
+        {
+          "id": "banana",
+          "asset": "banana",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "orange",
+          "asset": "orange",
+          "errorTag": "viet.reading-detail"
+        }
+      ],
+      "answerId": "watermelon"
+    }
+  },
+  {
+    "id": "vi.mam.099",
+    "skillId": "vi.reading",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe kể chuyện: Bé Lan đi chợ với mẹ. Mẹ mua cho Lan một quả dưa hấu thật to. Lan đi chợ với ai?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Nghe thật kỹ câu có câu trả lời.",
+      "“Bé Lan đi chợ với mẹ.”"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "grandpa",
+          "asset": "grandpa",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "father",
+          "asset": "father",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "mother",
+          "asset": "mother"
+        }
+      ],
+      "answerId": "mother"
+    }
+  },
+  {
+    "id": "vi.mam.100",
+    "skillId": "vi.reading",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe kể chuyện: Chú gà trống gáy ò ó o. Mặt trời mọc, cả nhà thức dậy. Con gì gáy ò ó o?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Nghe thật kỹ câu có câu trả lời.",
+      "“Chú gà trống gáy ò ó o.”"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "dog",
+          "asset": "dog",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "chicken",
+          "asset": "chicken"
+        },
+        {
+          "id": "duck",
+          "asset": "duck",
+          "errorTag": "viet.reading-detail"
+        }
+      ],
+      "answerId": "chicken"
+    }
+  },
+  {
+    "id": "vi.mam.101",
+    "skillId": "vi.reading",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe kể chuyện: Chú gà trống gáy ò ó o. Mặt trời mọc, cả nhà thức dậy. Cả nhà thức dậy khi nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Nghe thật kỹ câu có câu trả lời.",
+      "“Mặt trời mọc, cả nhà thức dậy.”"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "sun",
+          "asset": "sun"
+        },
+        {
+          "id": "moon",
+          "asset": "moon",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "rain",
+          "asset": "rain",
+          "errorTag": "viet.reading-detail"
+        }
+      ],
+      "answerId": "sun"
+    }
+  },
+  {
+    "id": "vi.mam.102",
+    "skillId": "vi.reading",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe kể chuyện: Bạn Ếch xanh nhảy xuống ao. Ếch gặp bạn Cá vàng và cùng bơi. Ếch gặp bạn nào dưới ao?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Nghe thật kỹ câu có câu trả lời.",
+      "“Ếch gặp bạn Cá vàng và cùng bơi.”"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "duck",
+          "asset": "duck",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "snail",
+          "asset": "snail",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "fish",
+          "asset": "fish"
+        }
+      ],
+      "answerId": "fish"
+    }
+  },
+  {
+    "id": "vi.mam.103",
+    "skillId": "vi.reading",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe kể chuyện: Trời nắng to. Bố đội mũ cho Bin rồi hai bố con đi dạo. Bố đội cho Bin cái gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Nghe thật kỹ câu có câu trả lời.",
+      "“Bố đội mũ cho Bin.”"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "sock",
+          "asset": "sock",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "hat",
+          "asset": "hat"
+        },
+        {
+          "id": "umbrella",
+          "asset": "umbrella",
+          "errorTag": "viet.reading-detail"
+        }
+      ],
+      "answerId": "hat"
+    }
+  },
+  {
+    "id": "vi.mam.104",
+    "skillId": "vi.reading",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe kể chuyện: Trời nắng to. Bố đội mũ cho Bin rồi hai bố con đi dạo. Trời hôm đó thế nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Nghe thật kỹ câu có câu trả lời.",
+      "“Trời nắng to.”"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "sun",
+          "asset": "sun"
+        },
+        {
+          "id": "rain",
+          "asset": "rain",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "moon",
+          "asset": "moon",
+          "errorTag": "viet.reading-detail"
+        }
+      ],
+      "answerId": "sun"
+    }
+  },
+  {
+    "id": "vi.mam.105",
+    "skillId": "vi.reading",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe kể chuyện: Con chim nhỏ làm tổ trên cây. Chim mẹ bắt sâu về cho chim con. Chim làm tổ ở đâu?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Nghe thật kỹ câu có câu trả lời.",
+      "“Con chim nhỏ làm tổ trên cây.”"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "boat",
+          "asset": "boat",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "bench",
+          "asset": "bench",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "tree",
+          "asset": "tree"
+        }
+      ],
+      "answerId": "tree"
+    }
+  },
+  {
+    "id": "vi.mam.106",
+    "skillId": "vi.reading",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe kể chuyện: Con chim nhỏ làm tổ trên cây. Chim mẹ bắt sâu về cho chim con. Chim mẹ bắt con gì về cho chim con?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Nghe thật kỹ câu có câu trả lời.",
+      "“Chim mẹ bắt sâu về cho chim con.”"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "mouse",
+          "asset": "mouse",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "worm",
+          "asset": "worm"
+        },
+        {
+          "id": "fish",
+          "asset": "fish",
+          "errorTag": "viet.reading-detail"
+        }
+      ],
+      "answerId": "worm"
+    }
   }
 ]

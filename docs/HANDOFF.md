@@ -383,6 +383,9 @@ Dạng tự soạn thứ 6 `groups` (`content/custom.ts`): `groups: {name, items
 
 **Vườn Vần cho Mầm** (cùng ngày): `vi.rhymes` thêm dải `mam`, 15 câu `vi.mam.076–090` "Tiếng nào cùng vần với “mèo”: chó, kẹo hay cá?" — prompt đọc to cả ba tiếng theo đúng thứ tự hình trên màn; hình của tiếng gốc ở `visuals`. Thẻ lỗi `viet.rhyme`. Bài `lesson.vuon-van.mam`. Giờ Mầm chơi được cả 4 vùng Đảo Chữ Việt.
 
+## Ngân hàng mỏng được bổ sung (2026-12-24)
+Vườn Vần Mầm +7 (`vi.mam.091–097`), Thư Viện Truyện Mầm +9 (`vi.mam.098–106`, 5 truyện), Góc Truyện Tranh Mầm +8 (`en.mam.216–223`), Chồi +6 (`en.choi.127–132`, 3 truyện). Cách đo nhanh vùng mỏng: đếm câu theo `skillId` của vùng × dải (vùng mỏng nhất hiện ~19–23 câu: Làng Của Em, Vườn Cơ Thể, Rừng Thiên Nhiên).
+
 ## Phố Từ Ngữ dải Tán dày hơn (2026-12-24)
 16 câu `vi.tan.119–134`: loại từ, từ cùng nghĩa/trái nghĩa, kiểu câu Ai là gì/làm gì/thế nào, so sánh (“như”), dấu câu. Thẻ lỗi mới `viet.synonym`, `viet.sentence-type`, `viet.comparison`. `registry.test.ts` → "payload fields": payload trong ngân hàng/bài học phải đọc lại y nguyên qua schema (bắt trường gõ sai bị Zod lặng lẽ bỏ).
 
