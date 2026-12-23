@@ -158,7 +158,88 @@ function compareMeasure(rng: Rng, d: Difficulty): Item {
   };
 }
 
+// ---------------------------------------------------------------- So sánh cho Mầm (mầm non: to – nhỏ, nặng – nhẹ, cao – thấp)
+
+type Dim = "size" | "weight" | "height";
+/** `rank`: thứ bậc ước lượng; chỉ so hai thứ chênh nhau từ 2 bậc trở lên để bé 4 tuổi thấy rõ. */
+export const COMPARE_THINGS: Record<Dim, readonly { asset: string; label: string; rank: number }[]> = {
+  size: [
+    { asset: "bee", label: "con ong", rank: 1 },
+    { asset: "snail", label: "con ốc sên", rank: 1 },
+    { asset: "mouse", label: "con chuột", rank: 2 },
+    { asset: "chick", label: "con gà con", rank: 2 },
+    { asset: "rabbit", label: "con thỏ", rank: 3 },
+    { asset: "cat", label: "con mèo", rank: 3 },
+    { asset: "dog", label: "con chó", rank: 4 },
+    { asset: "pig", label: "con lợn", rank: 5 },
+    { asset: "lion", label: "con sư tử", rank: 6 },
+    { asset: "bear", label: "con gấu", rank: 6 },
+    { asset: "horse", label: "con ngựa", rank: 7 },
+    { asset: "cow", label: "con bò", rank: 7 },
+    { asset: "elephant", label: "con voi", rank: 9 },
+    { asset: "whale", label: "cá voi", rank: 10 },
+  ],
+  weight: [
+    { asset: "feather", label: "chiếc lông chim", rank: 0 },
+    { asset: "leaf", label: "chiếc lá", rank: 0 },
+    { asset: "strawberry", label: "quả dâu tây", rank: 1 },
+    { asset: "pencil", label: "cái bút chì", rank: 1 },
+    { asset: "apple", label: "quả táo", rank: 2 },
+    { asset: "orange", label: "quả cam", rank: 2 },
+    { asset: "watermelon", label: "quả dưa hấu", rank: 5 },
+    { asset: "rice", label: "bao gạo", rank: 6 },
+    { asset: "elephant", label: "con voi", rank: 10 },
+  ],
+  height: [
+    { asset: "snail", label: "con ốc sên", rank: 0 },
+    { asset: "mouse", label: "con chuột", rank: 0 },
+    { asset: "chick", label: "con gà con", rank: 1 },
+    { asset: "rabbit", label: "con thỏ", rank: 2 },
+    { asset: "dog", label: "con chó", rank: 3 },
+    { asset: "horse", label: "con ngựa", rank: 6 },
+    { asset: "elephant", label: "con voi", rank: 7 },
+    { asset: "tree", label: "cái cây", rank: 8 },
+    { asset: "giraffe", label: "con hươu cao cổ", rank: 9 },
+  ],
+};
+const COMPARE_WORDS: Record<Dim, { more: string; less: string; who: string; hint: string }> = {
+  size: { more: "to", less: "nhỏ", who: "Con nào", hint: "Nghĩ xem con vật thật to cỡ nào nhé — không phải hình to hay nhỏ đâu." },
+  weight: { more: "nặng", less: "nhẹ", who: "Thứ nào", hint: "Tưởng tượng em cầm từng thứ trên tay: thứ nào làm tay em mỏi hơn?" },
+  height: { more: "cao", less: "thấp", who: "Thứ nào", hint: "Tưởng tượng chúng đứng cạnh nhau: đầu ai lên cao hơn?" },
+};
+
+function preschoolCompare(rng: Rng, tier: Tier, d: Difficulty): Item {
+  const dim: Dim = d === 1 ? "size" : pick(rng, ["size", "weight", "height"] as const);
+  // Dễ: "to hơn / nặng hơn / cao hơn". Khó hơn: chiều ngược lại; khó nhất: chọn 1 trong 3 ("nhất").
+  const more = d <= 2 ? true : rng() < 0.5;
+  const three = d >= 4;
+  const things = COMPARE_THINGS[dim];
+  const ok = (a: number, b: number) => (more ? a - b : b - a) >= 2;
+  const answers = things.filter((t) => things.filter((o) => ok(t.rank, o.rank)).length >= (three ? 2 : 1));
+  const answer = pick(rng, answers);
+  const wrong = shuffle(rng, things.filter((o) => ok(answer.rank, o.rank)));
+  // Hai phương án sai (khi có 3 hình) không trùng hình nhau.
+  const picked = wrong.filter((w, i) => wrong.findIndex((x) => x.asset === w.asset) === i).slice(0, three ? 2 : 1);
+  const w = COMPARE_WORDS[dim];
+  const word = more ? w.more : w.less;
+  const prompt = `${w.who} ${word} ${three ? "nhất" : "hơn"}?`;
+  const all = shuffle(rng, [answer, ...picked]);
+  return {
+    ...base("math.length", tier, d, `compare-${dim}:${word}:${all.map((t) => t.asset).join(",")}`, prompt, [
+      w.hint,
+      `So ${all.map((t) => t.label).join(", ")}.`,
+      `${answer.label[0]!.toUpperCase()}${answer.label.slice(1)} ${word} ${three ? "nhất" : "hơn"}.`,
+    ]),
+    minigame: "multiple-choice",
+    payload: {
+      choices: all.map((t) => ({ id: t.asset, asset: t.asset, ...(t === answer ? {} : { errorTag: "length.compare" }) })),
+      answerId: answer.asset,
+    },
+  };
+}
+
 function generateLength(rng: Rng, tier: Tier, d: Difficulty): Item {
+  if (tier === "mam") return preschoolCompare(rng, tier, d);
   const r = rng();
   if (tier === "choi") {
     if (d <= 2) return r < 0.5 ? unitPick(rng, tier, d) : unitCalc(rng, tier, d);

@@ -3,7 +3,7 @@ import type { Difficulty, Item, Tier } from "../../content/types";
 import vi from "../../i18n/vi.json";
 import { getPlugin } from "../../minigames/registry";
 import { generateMath } from "./generator";
-import { generateWorkshop, WORKSHOP_SKILLS } from "./workshop";
+import { COMPARE_THINGS, generateWorkshop, WORKSHOP_SKILLS } from "./workshop";
 
 const TIERS: Record<string, Tier[]> = { "math.length": ["choi", "tan"], "math.fraction": ["tan"], "math.area": ["tan"] };
 const DIFFS: Difficulty[] = [1, 2, 3, 4, 5];
@@ -114,5 +114,33 @@ describe("Xưởng Thước Đo generator", () => {
     const a = generateWorkshop({ skillId: "math.fraction", tier: "tan", difficulty: 3, count: 2, seed: 42 });
     expect(generateWorkshop({ skillId: "math.fraction", tier: "tan", difficulty: 3, count: 2, seed: 42 })).toEqual(a);
     for (const skillId of WORKSHOP_SKILLS) expect(new Set(all(skillId, "tan", 3).map((i) => i.id)).size, skillId).toBeGreaterThan(25);
+  });
+
+  it("lets 4–5-year-olds compare big and small, heavy and light, tall and short by pictures only", () => {
+    const tags = new Set<string>();
+    for (const d of DIFFS)
+      for (const item of all("math.length", "mam", d, 60)) {
+        expect(item.minigame, item.id).toBe("multiple-choice");
+        const p = item.payload as P;
+        expect(getPlugin("multiple-choice").payloadSchema.safeParse(p).success, item.id).toBe(true);
+        expect(p.choices!.length, item.id).toBe(d >= 4 ? 3 : 2);
+        expect(p.choices!.every((c) => c.asset && !c.text), item.id).toBe(true);
+        const m = /(to|nhỏ|nặng|nhẹ|cao|thấp) (hơn|nhất)\?$/.exec(item.prompt);
+        expect(m, item.prompt).toBeTruthy();
+        const [, word] = m!;
+        const dim = word === "to" || word === "nhỏ" ? "size" : word === "nặng" || word === "nhẹ" ? "weight" : "height";
+        const more = word === "to" || word === "nặng" || word === "cao";
+        const rank = (asset: string) => COMPARE_THINGS[dim].find((t) => t.asset === asset)!.rank;
+        const answer = rank(p.answerId!);
+        for (const c of p.choices!) {
+          if (c.id === p.answerId) continue;
+          tags.add(c.errorTag!);
+          // Chênh lệch rõ ràng: không có cặp "mèo – gà" khó đoán.
+          expect(more ? answer - rank(c.id) : rank(c.id) - answer, `${item.prompt} ${c.id}`).toBeGreaterThanOrEqual(2);
+        }
+      }
+    expect([...tags]).toEqual(["length.compare"]);
+    expect(vi.errorTags.length_compare).toBeTruthy();
+    expect(vi.homeTips.length_compare).toBeTruthy();
   });
 });

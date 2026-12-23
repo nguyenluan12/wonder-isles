@@ -278,7 +278,8 @@
     "geometry_radius": "Nhầm bán kính với đường kính",
     "geometry_midpoint": "Chưa hiểu trung điểm",
     "geometry_angle": "Nhầm góc vuông, nhọn, tù, bẹt",
-    "geometry_polygon": "Nhầm đặc điểm hình vuông, chữ nhật, tam giác, tròn"
+    "geometry_polygon": "Nhầm đặc điểm hình vuông, chữ nhật, tam giác, tròn",
+    "length_compare": "So sánh to – nhỏ, nặng – nhẹ, cao – thấp chưa đúng"
   },
   "minigame": {
     "listenAgain": "Nghe lại",
@@ -768,7 +769,8 @@
     "geometry_radius": "Úp một cái đĩa lên giấy, vẽ vòng tròn, gấp đôi để tìm tâm. Đo từ tâm ra mép (bán kính) rồi đo cả đường qua tâm (đường kính): dài gấp đôi.",
     "geometry_midpoint": "Cắt một sợi dây, gập đôi cho hai đầu chạm nhau: chỗ gập là trung điểm. Đo hai nửa để thấy bằng nhau.",
     "geometry_angle": "Lấy góc quyển vở làm “góc vuông mẫu”. Cùng con so các góc trong nhà: kéo mở hé (nhọn), cửa mở rộng (tù), hai kim đồng hồ lúc 6 giờ (bẹt).",
-    "geometry_polygon": "Cắt hình vuông, hình chữ nhật, tam giác bằng giấy. Con đếm cạnh, gập để so các cạnh, dùng góc vở kiểm tra góc vuông."
+    "geometry_polygon": "Cắt hình vuông, hình chữ nhật, tam giác bằng giấy. Con đếm cạnh, gập để so các cạnh, dùng góc vở kiểm tra góc vuông.",
+    "length_compare": "Cùng con so đồ vật thật: mỗi tay cầm một món, đoán món nào nặng hơn rồi thử; đứng cạnh nhau so ai cao hơn; xếp thú bông từ nhỏ đến to. Nhắc con: so con vật thật, không so hình to hay nhỏ."
   },
   "assign": {
     "title": "Giao bài",

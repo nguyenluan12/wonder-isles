@@ -967,6 +967,94 @@
     ]
   },
   {
+    "id": "lesson.xuong-thuoc-do.mam",
+    "regionId": "xuong-thuoc-do",
+    "tier": "mam",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Chào mừng đến Xưởng Thước Đo! Bác Hải Ly hay so xem thứ nào to hơn, nặng hơn, cao hơn."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "elephant",
+            "count": 1
+          },
+          {
+            "asset": "mouse",
+            "count": 1
+          }
+        ],
+        "caption": "Con voi to — con chuột nhỏ"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "watermelon",
+            "count": 1
+          },
+          {
+            "asset": "strawberry",
+            "count": 1
+          }
+        ],
+        "caption": "Quả dưa hấu nặng — quả dâu tây nhẹ"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "giraffe",
+            "count": 1
+          },
+          {
+            "asset": "rabbit",
+            "count": 1
+          }
+        ],
+        "caption": "Hươu cao cổ cao — con thỏ thấp"
+      },
+      {
+        "type": "say",
+        "text": "Nhớ nhé: so con vật, đồ vật thật, không so hình vẽ to hay nhỏ. Mình thử nào!"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.xuong-thuoc-do.mam.1",
+          "skillId": "math.length",
+          "tier": "mam",
+          "difficulty": 1,
+          "minigame": "multiple-choice",
+          "prompt": "Con nào to hơn?",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Nghĩ xem con vật thật to cỡ nào nhé.",
+            "So con voi và con mèo.",
+            "Con voi to hơn."
+          ],
+          "payload": {
+            "choices": [
+              {
+                "id": "cat",
+                "asset": "cat",
+                "errorTag": "length.compare"
+              },
+              {
+                "id": "elephant",
+                "asset": "elephant"
+              }
+            ],
+            "answerId": "elephant"
+          }
+        }
+      }
+    ]
+  },
+  {
     "id": "lesson.xuong-thuoc-do.choi",
     "regionId": "xuong-thuoc-do",
     "tier": "choi",

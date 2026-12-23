@@ -382,6 +382,9 @@ Dạng tự soạn thứ 6 `groups` (`content/custom.ts`): `groups: {name, items
 
 **Vườn Vần cho Mầm** (cùng ngày): `vi.rhymes` thêm dải `mam`, 15 câu `vi.mam.076–090` "Tiếng nào cùng vần với “mèo”: chó, kẹo hay cá?" — prompt đọc to cả ba tiếng theo đúng thứ tự hình trên màn; hình của tiếng gốc ở `visuals`. Thẻ lỗi `viet.rhyme`. Bài `lesson.vuon-van.mam`. Giờ Mầm chơi được cả 4 vùng Đảo Chữ Việt.
 
+## Xưởng Thước Đo cho Mầm (2026-12-24)
+`math.length` có cả `mam`: `preschoolCompare` trong `workshop.ts` — so to/nhỏ, nặng/nhẹ, cao/thấp bằng hình (d1–3: 2 hình "hơn", d4–5: 3 hình "nhất"). `COMPARE_THINGS` có thứ bậc ước lượng; chỉ so hai thứ chênh ≥2 bậc. Thẻ lỗi `length.compare`. Bài `lesson.xuong-thuoc-do.mam`. Đường Toán của Mầm: Rừng Cộng Trừ → Bãi Hình Khối → Chợ Đồng Hồ → Xưởng Thước Đo.
+
 ## Góc Truyện Tranh tiếng Anh cho Mầm (2026-12-24)
 `en.reading` có cả `mam`: 15 câu `en.mam.201–215` dạng listen-choose — bé nghe 1–2 câu tiếng Anh (`say`, en-US) rồi chạm hình đúng (con vật, đồ vật, màu, buổi sáng/tối, sinh nhật). Bài `lesson.goc-truyen.mam`.
 

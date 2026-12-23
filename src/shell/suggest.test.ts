@@ -26,10 +26,12 @@ describe("suggestNext", () => {
     const one = { ...emptyProgress("p"), nodes: { "rung-cong-tru.challenge": { completed: true, stars: 1 as const } } };
     expect(suggestNext(SUBJECTS, "mam", one, NOW)).toMatchObject({ regionId: "bai-hinh-khoi", nodeId: "bai-hinh-khoi.lesson" });
     const both = { ...one, nodes: { ...one.nodes, "bai-hinh-khoi.challenge": { completed: true, stars: 1 as const } } };
-    // Mầm không có Núi Nhân Chia → Chợ Đồng Hồ (so sánh nhiều/ít), rồi sang đảo tiếp theo (Đảo Chữ Việt).
+    // Mầm không có Núi Nhân Chia → Chợ Đồng Hồ (so sánh nhiều/ít) → Xưởng Thước Đo (to/nhỏ), rồi sang Đảo Chữ Việt.
     expect(suggestNext(SUBJECTS, "mam", both, NOW)).toMatchObject({ regionId: "cho-dong-ho", nodeId: "cho-dong-ho.lesson" });
     const three = { ...both, nodes: { ...both.nodes, "cho-dong-ho.challenge": { completed: true, stars: 1 as const } } };
-    expect(suggestNext(SUBJECTS, "mam", three, NOW)).toMatchObject({ regionId: "lang-chu-cai", nodeId: "lang-chu-cai.lesson" });
+    expect(suggestNext(SUBJECTS, "mam", three, NOW)).toMatchObject({ regionId: "xuong-thuoc-do", nodeId: "xuong-thuoc-do.lesson" });
+    const four = { ...three, nodes: { ...three.nodes, "xuong-thuoc-do.challenge": { completed: true, stars: 1 as const } } };
+    expect(suggestNext(SUBJECTS, "mam", four, NOW)).toMatchObject({ regionId: "lang-chu-cai", nodeId: "lang-chu-cai.lesson" });
   });
 
   it("says everything is done when all regions are conquered and clear", () => {
