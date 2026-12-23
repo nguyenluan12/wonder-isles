@@ -211,3 +211,19 @@ describe("pictures", () => {
     expect(missing).toEqual([]);
   });
 });
+
+describe("picture choices", () => {
+  it("never shows two choices with the same picture (two keys can share an emoji, like bag and backpack)", async () => {
+    const { THEME } = await import("../assets/theme");
+    const clash: string[] = [];
+    for (const s of SUBJECTS)
+      for (const i of [...(s.items ?? []), ...s.lessons.flatMap((l) => l.steps.flatMap((st) => (st.type === "try" ? [st.item] : [])))]) {
+        const choices = (i.payload as { choices?: { asset?: string; text?: string; count?: number }[] }).choices;
+        if (!choices) continue;
+        // Chỉ xét thẻ chỉ có hình (không chữ): khác số lượng thì vẫn phân biệt được.
+        const looks = choices.filter((c) => c.asset && !c.text).map((c) => `${THEME[c.asset!]?.emoji}×${c.count ?? 1}`);
+        if (new Set(looks).size !== looks.length) clash.push(i.id);
+      }
+    expect(clash).toEqual([]);
+  });
+});
