@@ -53,7 +53,8 @@ const profile = (id: string): Profile => ({
 });
 
 describe.skipIf(process.env.QDTT_IT !== "1" || !(url && key && email && password))("Supabase sync (integration)", { timeout: 60_000 }, () => {
-  const client = createClient(url!, key!, { auth: { persistSession: false } });
+  // Vitest vẫn chạy thân describe khi bỏ qua (máy CI không có .env.local) — chỉ tạo client khi có cấu hình.
+  const client = url && key ? createClient(url, key, { auth: { persistSession: false } }) : (null as unknown as ReturnType<typeof createClient>);
   const id = `it-${Date.now()}`;
   let remote: SupabaseRemote | null = null;
   /** Bộ đề sẵn có của tài khoản thử — trả lại sau khi chạy. */
