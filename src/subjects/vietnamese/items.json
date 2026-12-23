@@ -10930,5 +10930,590 @@
       ],
       "answerId": "banana"
     }
+  },
+  {
+    "id": "vi.mam.076",
+    "skillId": "vi.rhymes",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng nào cùng vần với “mèo”: chó, kẹo hay cá?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nói to từng tiếng, nghe phần cuối của tiếng.",
+      "“mèo” kết thúc bằng vần “eo”.",
+      "“mèo” và “kẹo” cùng vần “eo”!"
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "cat",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "dog",
+          "asset": "dog",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "candy",
+          "asset": "candy"
+        },
+        {
+          "id": "fish",
+          "asset": "fish",
+          "errorTag": "viet.rhyme"
+        }
+      ],
+      "answerId": "candy"
+    }
+  },
+  {
+    "id": "vi.mam.077",
+    "skillId": "vi.rhymes",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng nào cùng vần với “gà”: mèo, bò hay cá?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nói to từng tiếng, nghe phần cuối của tiếng.",
+      "“gà” kết thúc bằng vần “a”.",
+      "“gà” và “cá” cùng vần “a”!"
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "chicken",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "cat",
+          "asset": "cat",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "cow",
+          "asset": "cow",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "fish",
+          "asset": "fish"
+        }
+      ],
+      "answerId": "fish"
+    }
+  },
+  {
+    "id": "vi.mam.078",
+    "skillId": "vi.rhymes",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng nào cùng vần với “ong”: bóng, cá hay thỏ?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nói to từng tiếng, nghe phần cuối của tiếng.",
+      "“ong” kết thúc bằng vần “ong”.",
+      "“ong” và “bóng” cùng vần “ong”!"
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "bee",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "ball",
+          "asset": "ball"
+        },
+        {
+          "id": "fish",
+          "asset": "fish",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "rabbit",
+          "asset": "rabbit",
+          "errorTag": "viet.rhyme"
+        }
+      ],
+      "answerId": "ball"
+    }
+  },
+  {
+    "id": "vi.mam.079",
+    "skillId": "vi.rhymes",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng nào cùng vần với “thỏ”: gà, bò hay mèo?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nói to từng tiếng, nghe phần cuối của tiếng.",
+      "“thỏ” kết thúc bằng vần “o”.",
+      "“thỏ” và “bò” cùng vần “o”!"
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "rabbit",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "chicken",
+          "asset": "chicken",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "cow",
+          "asset": "cow"
+        },
+        {
+          "id": "cat",
+          "asset": "cat",
+          "errorTag": "viet.rhyme"
+        }
+      ],
+      "answerId": "cow"
+    }
+  },
+  {
+    "id": "vi.mam.080",
+    "skillId": "vi.rhymes",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng nào cùng vần với “trăng”: sao, đèn hay răng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nói to từng tiếng, nghe phần cuối của tiếng.",
+      "“trăng” kết thúc bằng vần “ăng”.",
+      "“trăng” và “răng” cùng vần “ăng”!"
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "moon",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "star",
+          "asset": "star",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "bulb",
+          "asset": "bulb",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "tooth",
+          "asset": "tooth"
+        }
+      ],
+      "answerId": "tooth"
+    }
+  },
+  {
+    "id": "vi.mam.081",
+    "skillId": "vi.rhymes",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng nào cùng vần với “mưa”: dưa, trống hay mèo?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nói to từng tiếng, nghe phần cuối của tiếng.",
+      "“mưa” kết thúc bằng vần “ưa”.",
+      "“mưa” và “dưa” cùng vần “ưa”!"
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "rain",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "watermelon",
+          "asset": "watermelon"
+        },
+        {
+          "id": "drum",
+          "asset": "drum",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "cat",
+          "asset": "cat",
+          "errorTag": "viet.rhyme"
+        }
+      ],
+      "answerId": "watermelon"
+    }
+  },
+  {
+    "id": "vi.mam.082",
+    "skillId": "vi.rhymes",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng nào cùng vần với “cua”: cá, rùa hay ong?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nói to từng tiếng, nghe phần cuối của tiếng.",
+      "“cua” kết thúc bằng vần “ua”.",
+      "“cua” và “rùa” cùng vần “ua”!"
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "crab",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "fish",
+          "asset": "fish",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "turtle",
+          "asset": "turtle"
+        },
+        {
+          "id": "bee",
+          "asset": "bee",
+          "errorTag": "viet.rhyme"
+        }
+      ],
+      "answerId": "turtle"
+    }
+  },
+  {
+    "id": "vi.mam.083",
+    "skillId": "vi.rhymes",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng nào cùng vần với “chim”: sao, bò hay tim?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nói to từng tiếng, nghe phần cuối của tiếng.",
+      "“chim” kết thúc bằng vần “im”.",
+      "“chim” và “tim” cùng vần “im”!"
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "bird",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "star",
+          "asset": "star",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "cow",
+          "asset": "cow",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "shape-heart",
+          "asset": "shape-heart"
+        }
+      ],
+      "answerId": "shape-heart"
+    }
+  },
+  {
+    "id": "vi.mam.084",
+    "skillId": "vi.rhymes",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng nào cùng vần với “sao”: dao, trăng hay chó?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nói to từng tiếng, nghe phần cuối của tiếng.",
+      "“sao” kết thúc bằng vần “ao”.",
+      "“sao” và “dao” cùng vần “ao”!"
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "star",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "knife",
+          "asset": "knife"
+        },
+        {
+          "id": "moon",
+          "asset": "moon",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "dog",
+          "asset": "dog",
+          "errorTag": "viet.rhyme"
+        }
+      ],
+      "answerId": "knife"
+    }
+  },
+  {
+    "id": "vi.mam.085",
+    "skillId": "vi.rhymes",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng nào cùng vần với “đèn”: trống, kèn hay bóng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nói to từng tiếng, nghe phần cuối của tiếng.",
+      "“đèn” kết thúc bằng vần “en”.",
+      "“đèn” và “kèn” cùng vần “en”!"
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "bulb",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "drum",
+          "asset": "drum",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "trumpet",
+          "asset": "trumpet"
+        },
+        {
+          "id": "ball",
+          "asset": "ball",
+          "errorTag": "viet.rhyme"
+        }
+      ],
+      "answerId": "trumpet"
+    }
+  },
+  {
+    "id": "vi.mam.086",
+    "skillId": "vi.rhymes",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng nào cùng vần với “ngựa”: gà, ô hay dưa?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nói to từng tiếng, nghe phần cuối của tiếng.",
+      "“ngựa” kết thúc bằng vần “ưa”.",
+      "“ngựa” và “dưa” cùng vần “ưa”!"
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "horse",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "chicken",
+          "asset": "chicken",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "umbrella",
+          "asset": "umbrella",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "watermelon",
+          "asset": "watermelon"
+        }
+      ],
+      "answerId": "watermelon"
+    }
+  },
+  {
+    "id": "vi.mam.087",
+    "skillId": "vi.rhymes",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng nào cùng vần với “lá”: gà, chim hay ong?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nói to từng tiếng, nghe phần cuối của tiếng.",
+      "“lá” kết thúc bằng vần “a”.",
+      "“lá” và “gà” cùng vần “a”!"
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "leaf",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "chicken",
+          "asset": "chicken"
+        },
+        {
+          "id": "bird",
+          "asset": "bird",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "bee",
+          "asset": "bee",
+          "errorTag": "viet.rhyme"
+        }
+      ],
+      "answerId": "chicken"
+    }
+  },
+  {
+    "id": "vi.mam.088",
+    "skillId": "vi.rhymes",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng nào cùng vần với “chanh”: nho, bánh hay cua?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nói to từng tiếng, nghe phần cuối của tiếng.",
+      "“chanh” kết thúc bằng vần “anh”.",
+      "“chanh” và “bánh” cùng vần “anh”!"
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "lemon",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "grapes",
+          "asset": "grapes",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "bread",
+          "asset": "bread"
+        },
+        {
+          "id": "crab",
+          "asset": "crab",
+          "errorTag": "viet.rhyme"
+        }
+      ],
+      "answerId": "bread"
+    }
+  },
+  {
+    "id": "vi.mam.089",
+    "skillId": "vi.rhymes",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng nào cùng vần với “nho”: cá, ong hay thỏ?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nói to từng tiếng, nghe phần cuối của tiếng.",
+      "“nho” kết thúc bằng vần “o”.",
+      "“nho” và “thỏ” cùng vần “o”!"
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "grapes",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "fish",
+          "asset": "fish",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "bee",
+          "asset": "bee",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "rabbit",
+          "asset": "rabbit"
+        }
+      ],
+      "answerId": "rabbit"
+    }
+  },
+  {
+    "id": "vi.mam.090",
+    "skillId": "vi.rhymes",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng nào cùng vần với “ô”: cô, cá hay trống?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nói to từng tiếng, nghe phần cuối của tiếng.",
+      "“ô” kết thúc bằng vần “ô”.",
+      "“ô” và “cô” cùng vần “ô”!"
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "umbrella",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "teacher",
+          "asset": "teacher"
+        },
+        {
+          "id": "fish",
+          "asset": "fish",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "drum",
+          "asset": "drum",
+          "errorTag": "viet.rhyme"
+        }
+      ],
+      "answerId": "teacher"
+    }
   }
 ]

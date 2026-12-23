@@ -26,7 +26,7 @@ export const vietnameseSubject: SubjectModule = {
     { id: "vi.words", name: "Từ ngữ: sự vật, hoạt động, đặc điểm", gdptRef: "GDPT 2018 – Tiếng Việt lớp 1–3: từ ngữ", tiers: ["mam", "choi", "tan"] },
     { id: "vi.spelling", name: "Chính tả: c/k, g/gh, ng/ngh", gdptRef: "GDPT 2018 – Tiếng Việt lớp 1–2: quy tắc chính tả", tiers: ["choi", "tan"] },
     { id: "vi.sentences", name: "Câu & dấu câu", gdptRef: "GDPT 2018 – Tiếng Việt lớp 2–3: câu, dấu câu", tiers: ["tan"] },
-    { id: "vi.rhymes", name: "Vần & âm cuối", gdptRef: "GDPT 2018 – Tiếng Việt lớp 1–2: vần, chính tả âm cuối n/ng, t/c", tiers: ["choi", "tan"] },
+    { id: "vi.rhymes", name: "Vần & âm cuối", gdptRef: "GDPT 2018 – Tiếng Việt lớp 1–2: vần, chính tả âm cuối n/ng, t/c; Mầm: nghe tiếng cùng vần", tiers: ["mam", "choi", "tan"] },
     { id: "vi.reading", name: "Đọc hiểu đoạn ngắn", gdptRef: "GDPT 2018 – Tiếng Việt lớp 1–3: đọc hiểu văn bản tự sự, miêu tả; Mầm: nghe kể chuyện", tiers: ["mam", "choi", "tan"] },
   ],
   regions: [

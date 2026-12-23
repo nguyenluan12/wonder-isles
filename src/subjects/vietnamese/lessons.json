@@ -777,5 +777,86 @@
         }
       }
     ]
+  },
+  {
+    "id": "lesson.vuon-van.mam",
+    "regionId": "vuon-van",
+    "tier": "mam",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Chào mừng đến Vườn Vần! Ở đây mình chơi trò tìm bạn cùng vần."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "cat",
+            "count": 1
+          }
+        ],
+        "caption": "mèo"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "candy",
+            "count": 1
+          }
+        ],
+        "caption": "kẹo"
+      },
+      {
+        "type": "say",
+        "text": "Mèo, kẹo. Nghe giống nhau ở cuối: eo, eo! Hai tiếng này cùng vần."
+      },
+      {
+        "type": "say",
+        "text": "Em nghe ba tiếng rồi chạm vào hình cùng vần nhé. Mình thử nào!"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.vuon-van.mam.1",
+          "skillId": "vi.rhymes",
+          "tier": "mam",
+          "difficulty": 1,
+          "minigame": "multiple-choice",
+          "prompt": "Tiếng nào cùng vần với “mèo”: chó, kẹo hay cá?",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Nói to từng tiếng, nghe phần cuối của tiếng.",
+            "“mèo” kết thúc bằng vần “eo”.",
+            "“mèo” và “kẹo” cùng vần “eo”!"
+          ],
+          "payload": {
+            "visuals": [
+              {
+                "asset": "cat",
+                "count": 1
+              }
+            ],
+            "choices": [
+              {
+                "id": "dog",
+                "asset": "dog",
+                "errorTag": "viet.rhyme"
+              },
+              {
+                "id": "candy",
+                "asset": "candy"
+              },
+              {
+                "id": "fish",
+                "asset": "fish",
+                "errorTag": "viet.rhyme"
+              }
+            ],
+            "answerId": "candy"
+          }
+        }
+      }
+    ]
   }
 ]
