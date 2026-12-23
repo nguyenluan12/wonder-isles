@@ -12,27 +12,34 @@ npm run build      # bản build PWA trong dist/
 Lần đầu chạy E2E cần cài trình duyệt cho Playwright: `npx playwright install chromium`.
 
 ## Có gì trong game
-- **3 đảo × 3 vùng:**
-  - **Toán:** cộng trừ, hình khối, nhân chia — câu hỏi sinh tự động, không giới hạn.
-  - **Tiếng Anh:** chợ, con vật, đồ vật trong nhà.
-  - **Vật Lý:** chìm nổi, nam châm, ánh sáng.
+- **5 đảo, 19 vùng:**
+  - **Đảo Số Học (Toán):** Rừng Cộng Trừ, Bãi Hình Khối, Núi Nhân Chia, Chợ Đồng Hồ (so sánh số, xem giờ, tiền Việt Nam). Câu hỏi sinh tự động, không giới hạn.
+  - **Đảo Chữ Việt:** Làng Chữ Cái, Phố Từ Ngữ, Vườn Vần, Thư Viện Truyện (301 câu).
+  - **Đảo Ngôn Từ (Tiếng Anh):** Chợ Cảng, Vườn Thú, Nhà Của Em, Góc Truyện Tranh (340 câu).
+  - **Đảo Năng Lượng (Khoa học):** Hồ Chìm Nổi, Thung Lũng Nam Châm, Xưởng Ánh Sáng, Đồi Âm Thanh (403 câu).
+  - **Đảo Cuộc Sống (Tự nhiên & Xã hội, kỹ năng an toàn):** Vườn Cơ Thể, Phố An Toàn, Rừng Thiên Nhiên (201 câu).
 - **Đảo Của Em:** do bố mẹ hoặc thầy cô tự soạn câu hỏi trong Xưởng câu hỏi.
-- **3 dải tuổi:** Mầm 4–6 (không cần biết đọc, có giọng đọc), Chồi 6–8, Tán 8–11. Sau khi tạo hồ sơ có bài "Kiểm tra hành trang" để xếp trình độ.
-- **Mỗi vùng có các bước:** Khám phá (dạy) → Luyện tập ×3 → Thử thách Hộ Vệ. Độ khó tự điều chỉnh, có gợi ý 3 bậc.
-- **7 kiểu chơi:** chọn đáp án, bàn phím số, ghép cặp, xếp câu, nghe-chọn, thí nghiệm chìm nổi, phân loại.
-- **Phần thưởng lành mạnh:**
-  - Sao, vỏ sò.
-  - Thú đồng hành tiến hóa.
-  - Phụ kiện, khu nhà trang trí, bộ sưu tập huy hiệu.
-  - Không có hộp quà ngẫu nhiên hay chuỗi ngày gây áp lực.
-- **Góc phụ huynh** (vào bằng một phép nhân):
-  - Mức thành thạo từng kỹ năng, lỗi hay gặp.
-  - Biểu đồ thời gian chơi 7 ngày, giới hạn phút mỗi ngày.
-  - Đổi dải học, Xưởng câu hỏi (xuất/nhập file JSON).
+- **3 dải tuổi:** Mầm 4–5 (không cần biết đọc, có giọng đọc), Chồi 6–7, Tán 8–11. Sau khi tạo hồ sơ có bài "Kiểm tra hành trang" để xếp trình độ.
+- **Mỗi vùng có các bước:** Khám phá (dạy) → Luyện tập ×3 → Thử thách Hộ Vệ (mỗi vùng một Hộ Vệ vẽ riêng, có đòn đánh). Độ khó tự điều chỉnh, có gợi ý 3 bậc, Sương Mù Lãng Quên nhắc ôn tập.
+- **13 kiểu chơi:** chọn đáp án, bàn phím số, ghép cặp, xếp thứ tự, nghe-chọn, phân loại, lật thẻ, nối số, tìm chỗ nguy hiểm và 4 phòng thí nghiệm (chìm nổi, nam châm, đèn pin, âm thanh).
+- **Thú đồng hành:** 7 loài, nở từ trứng, tiến hóa theo số sao.
+- **Ngôi Nhà Trên Đảo:** đi lại trong nhà như Avatar, mua đồ bằng vỏ sò, trang trí phòng, bộ sưu tập, vườn, ao cá, xe.
+- **Phần thưởng lành mạnh:** sao, vỏ sò (có sổ cái), huy hiệu. Không có hộp quà ngẫu nhiên hay chuỗi ngày gây áp lực.
+- **Khu người lớn** (vào bằng một phép nhân, chọn vai trò):
+  - **Phụ huynh:** báo cáo thành thạo theo đảo, lỗi hay gặp kèm mẹo ở nhà, thời gian chơi 7 ngày, giới hạn phút mỗi ngày, in báo cáo, đồng bộ nhiều máy qua tài khoản.
+  - **Giáo viên:** lớp học trên một máy hoặc qua mạng (mã lớp), bảng kết quả, giao bài, soạn và chia sẻ bộ đề.
+- **Chơi offline:** cài được như app (PWA); đồng bộ Supabase là tùy chọn.
+
+## Triển khai
+- **CI** (`.github/workflows/ci.yml`): mỗi lần đẩy code chạy typecheck, unit test, build và E2E.
+- **GitHub Pages** (`.github/workflows/pages.yml`, bấm tay):
+  1. Settings → Pages → Source = **GitHub Actions**.
+  2. (Tùy chọn, để đồng bộ) Settings → Secrets and variables → Actions → **Variables**: `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`. Thêm địa chỉ Pages vào Redirect URLs của Supabase.
+  3. Actions → **Deploy to GitHub Pages** → Run workflow.
 
 ## Thêm nội dung
 - **Môn hoặc vùng mới:** khai báo trong `src/subjects/<môn>/index.ts`, câu hỏi để trong `items.json`, bài Khám phá trong `lessons.json`. Lệnh `npm run validate:content` kiểm tra toàn bộ nội dung.
 - **Kiểu chơi mới:** thêm plugin trong `src/minigames/`.
-- **Đồ họa:** hiện dùng emoji tạm. Thay bằng hình thật trong `src/assets/theme.ts`.
+- **Đồ họa:** khóa tài nguyên trong `src/assets/theme.ts` → `npm run art` sinh SVG (Fluent Emoji + hình vẽ tay trong `custom-art.ts`).
 
 Chi tiết kiến trúc ở `CLAUDE.md`. Trạng thái và lộ trình ở `docs/HANDOFF.md`. Thiết kế ban đầu ở `docs/superpowers/specs/`.

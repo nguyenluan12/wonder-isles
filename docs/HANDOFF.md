@@ -5,6 +5,8 @@
 ## Nhánh git
 Chủ dự án cho Claude tự quyết git. Quy ước: `master` là nhánh chính (đã gộp mốc A+B); mỗi đợt việc làm trên nhánh `feat/...` rồi fast-forward/merge vào `master` khi `npm run verify` xanh.
 
+Remote `origin` = GitHub `nguyenluan12/wonder-isles` (2026-12-23). Sau mỗi commit đã gộp: `git push origin master feat/ngoi-nha`. CI (`.github/workflows/ci.yml`) chạy typecheck + unit + build + E2E mỗi lần đẩy. Bản chơi lên GitHub Pages bằng workflow bấm tay `pages.yml` (chủ dự án cần bật Settings → Pages → Source = GitHub Actions; biến Supabase đặt ở Actions Variables, chỉ khóa publishable).
+
 ## Đồ họa (đợt nâng cấp 2026-12-17, nhánh `feat/do-hoa`)
 - Mọi hình là SVG: `npm run art` sinh `src/assets/art.generated.ts` từ Fluent Emoji Flat (MIT) theo emoji của từng khóa trong `assets/theme.ts`; hình vẽ tay ưu tiên hơn ở `assets/custom-art.ts` (hải đăng, hình khối). Component `Asset` chèn SVG; giao diện **không dùng emoji trực tiếp** — thêm khóa `ui-*` vào theme rồi chạy `npm run art`.
 - Thú đồng hành: `shell/components/CompanionArt.tsx` (SVG 3 loài × 3 giai đoạn, `mood`: idle/cheer/sad/think/talk/sleep, chớp mắt, thở) + `Companion.tsx` (phụ kiện theo vị trí head/eyes/neck, zzz, lấp lánh, bóng thoại động).
