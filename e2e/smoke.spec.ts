@@ -155,6 +155,74 @@ test("an 8-year-old explores Vườn Cơ Thể on Đảo Cuộc Sống and match
   await expect(page.getByRole("heading", { name: "Khám phá xong!" })).toBeVisible();
 });
 
+/**
+ * Các vùng mở lần lượt: dựng sẵn một bé đã chinh phục `conquered` bằng file sao lưu (Tài khoản → Khôi phục từ file),
+ * rồi chọn bé ở màn hồ sơ.
+ */
+async function restoreChild(page: Page, name: string, age: number, conquered: string[]) {
+  const id = `e2e-${name}`;
+  const tier = age <= 5 ? "mam" : age <= 7 ? "choi" : "tan";
+  const nodes = Object.fromEntries(conquered.map((r) => [`${r}.challenge`, { completed: true, stars: 3 }]));
+  const backup = {
+    format: "qdtt-backup",
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    profiles: [{ profile: { id, name, age, tier, companionSpecies: "rong-lua", createdAt: Date.now() }, progress: { profileId: id, nodes, skills: {}, regions: {}, errorTags: {} }, settings: {}, playtime: [] }],
+    custom: [],
+  };
+  await page.goto("/#/parent");
+  const gate = (await page.getByText(/Để vào, hãy tính/).textContent())!;
+  const [, a, b] = /(\d+) × (\d+)/.exec(gate)!;
+  await page.getByLabel(/Để vào, hãy tính/).fill(String(Number(a) * Number(b)));
+  await page.getByRole("button", { name: "Vào" }).click();
+  await page.getByRole("button", { name: /Tôi là phụ huynh/ }).click();
+  await page.getByRole("button", { name: /Đã hiểu/ }).click({ timeout: 2000 }).catch(() => {});
+  await page.getByRole("tab", { name: "Tài khoản" }).click();
+  await page.locator('input[type="file"][accept*="json"]').setInputFiles({ name: "backup.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(backup)) });
+  await expect(page.getByText(/Đã khôi phục: thêm 1 hồ sơ/)).toBeVisible();
+  await page.goto("/");
+  await page.getByRole("button", { name: new RegExp(name) }).click();
+}
+
+async function listenToStory(page: Page, region: string, guardianLine?: RegExp) {
+  const story = page.getByRole("dialog", { name: `Chuyện ở ${region}` });
+  await story.getByRole("button", { name: "Nghe tiếp" }).click();
+  if (guardianLine) await expect(story.getByText(guardianLine)).toBeVisible();
+  await story.getByRole("button", { name: "Nghe tiếp" }).click();
+  await story.getByRole("button", { name: "Lên đường!" }).click();
+}
+
+test("a 7-year-old reaches Làng Của Em, meets the rooster and learns who “ông nội” is", async ({ page }) => {
+  await restoreChild(page, "Bin", 7, ["vuon-co-the", "pho-an-toan", "rung-thien-nhien"]);
+  await page.getByRole("button", { name: /Đảo Cuộc Sống/ }).click();
+  await page.getByRole("button", { name: /Làng Của Em/ }).click();
+  await listenToStory(page, "Làng Của Em", /Gà Trống Hộ Vệ.*gáy gọi cả làng/);
+  await page.getByRole("button", { name: "Khám phá" }).click();
+  await expect(page.getByText(/Chào mừng đến Làng Của Em/)).toBeVisible();
+  const next = page.getByRole("button", { name: /^Tiếp ▶/ });
+  while (await next.isVisible()) await next.click();
+  await page.getByRole("button", { name: "Ông nội", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Khám phá xong!" })).toBeVisible();
+});
+
+test("a 7-year-old in Xưởng Thước Đo picks the unit, then reads a pencil off the ruler", async ({ page }) => {
+  await restoreChild(page, "Su", 7, ["rung-cong-tru", "bai-hinh-khoi", "nui-nhan-chia", "cho-dong-ho"]);
+  await page.getByRole("button", { name: /Đảo Số Học/ }).click();
+  await page.getByRole("button", { name: /Xưởng Thước Đo/ }).click();
+  await listenToStory(page, "Xưởng Thước Đo", /Hải Ly Thợ Mộc Hộ Vệ/);
+  await page.getByRole("button", { name: "Khám phá" }).click();
+  const next = page.getByRole("button", { name: /^Tiếp ▶/ });
+  await expect(next).toBeVisible();
+  while (await next.isVisible()) await next.click();
+  await page.getByRole("button", { name: "cm", exact: true }).click();
+  await expect(next).toBeVisible();
+  while (await next.isVisible()) await next.click();
+  await expect(page.getByRole("img", { name: "Thước kẻ: bút chì đặt từ vạch 0 đến vạch 6" })).toBeVisible();
+  await page.getByRole("button", { name: "7", exact: true }).click();
+  await page.getByRole("button", { name: "6", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Khám phá xong!" })).toBeVisible();
+});
+
 test("the child opens the home island, gets the welcome gift and places it in the garden", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: /Thêm nhà thám hiểm/ }).click();
