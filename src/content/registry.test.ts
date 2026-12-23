@@ -183,3 +183,31 @@ function sortKeys(v: unknown): unknown {
   if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).sort(([a], [b]) => a.localeCompare(b)).map(([k, x]) => [k, sortKeys(x)]));
   return v;
 }
+
+describe("pictures", () => {
+  it("only uses pictures that exist in the theme, in banks, lessons and generated math", async () => {
+    const { THEME } = await import("../assets/theme");
+    const { generateMath } = await import("../subjects/math/generator");
+    const assets = new Map<string, string>();
+    const walk = (v: unknown, where: string) => {
+      if (Array.isArray(v)) v.forEach((x) => walk(x, where));
+      else if (v && typeof v === "object")
+        for (const [k, x] of Object.entries(v)) {
+          if (k === "asset" && typeof x === "string") assets.set(x, where);
+          else walk(x, where);
+        }
+    };
+    for (const s of SUBJECTS) {
+      for (const i of s.items ?? []) walk(i.payload, i.id);
+      for (const l of s.lessons) walk(l.steps, l.id);
+      if (s.id === "math")
+        for (const k of s.skills)
+          for (const tier of k.tiers)
+            for (const difficulty of [1, 2, 3, 4, 5] as const)
+              for (let seed = 0; seed < 40; seed++) for (const i of generateMath({ skillId: k.id, tier, difficulty, count: 1, seed })) walk(i.payload, i.id);
+    }
+    expect(assets.size).toBeGreaterThan(200);
+    const missing = [...assets].filter(([a]) => !(a in THEME)).map(([a, where]) => `${a} (${where})`);
+    expect(missing).toEqual([]);
+  });
+});

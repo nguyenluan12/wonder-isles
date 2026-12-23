@@ -10698,5 +10698,863 @@
       ],
       "answerId": "a"
     }
+  },
+  {
+    "id": "life.mam.225",
+    "skillId": "life.health",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Trước khi ăn, em làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Tay em chơi đồ chơi nên có vi trùng.",
+      "Rửa tay bằng xà phòng cho sạch.",
+      "Em rửa tay bằng xà phòng!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "asset": "ball",
+          "errorTag": "life.hygiene"
+        },
+        {
+          "id": "w1",
+          "asset": "teddy",
+          "errorTag": "life.hygiene"
+        },
+        {
+          "id": "a",
+          "asset": "soap"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.226",
+    "skillId": "life.health",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Ăn gì để khỏe mạnh?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Món này là quả, có nhiều vitamin.",
+      "Kẹo và nước ngọt làm sâu răng.",
+      "Quả táo giúp em khỏe mạnh!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w1",
+          "asset": "soda",
+          "errorTag": "life.nutrition"
+        },
+        {
+          "id": "a",
+          "asset": "apple"
+        },
+        {
+          "id": "w0",
+          "asset": "candy",
+          "errorTag": "life.nutrition"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.227",
+    "skillId": "life.body",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Em nếm vị ngọt của kẹo bằng gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bộ phận này ở trên mặt, dùng để ăn.",
+      "Lưỡi ở trong miệng giúp em nếm vị.",
+      "Em nếm bằng miệng (cái lưỡi)!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "asset": "mouth"
+        },
+        {
+          "id": "w0",
+          "asset": "ear",
+          "errorTag": "life.senses"
+        },
+        {
+          "id": "w1",
+          "asset": "eye",
+          "errorTag": "life.senses"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.228",
+    "skillId": "life.health",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Tối trước khi đi ngủ, em làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Việc này giúp răng sạch, không bị sâu.",
+      "Em chải răng thật kỹ.",
+      "Em đánh răng!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "asset": "ball",
+          "errorTag": "life.hygiene"
+        },
+        {
+          "id": "w1",
+          "asset": "ice-cream",
+          "errorTag": "life.hygiene"
+        },
+        {
+          "id": "a",
+          "asset": "toothbrush"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.225",
+    "skillId": "life.health",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Rửa tay bằng xà phòng thế nào mới sạch?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vi trùng bám rất chắc trên tay.",
+      "Cần xoa kỹ lòng bàn tay, mu tay, kẽ ngón.",
+      "Xoa xà phòng ít nhất 20 giây rồi rửa lại bằng nước sạch."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "soap",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w1",
+          "text": "Lau tay vào áo",
+          "errorTag": "life.hygiene"
+        },
+        {
+          "id": "a",
+          "text": "Xoa xà phòng ít nhất 20 giây rồi rửa sạch"
+        },
+        {
+          "id": "w0",
+          "text": "Chỉ nhúng tay vào nước",
+          "errorTag": "life.hygiene"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.226",
+    "skillId": "life.health",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Bữa sáng nào đủ chất nhất?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bữa sáng cần nhiều nhóm thức ăn.",
+      "Tinh bột, chất đạm và sữa giúp em khỏe cả buổi.",
+      "Bánh mì, trứng và sữa."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "bread",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Bánh mì, trứng và sữa"
+        },
+        {
+          "id": "w0",
+          "text": "Chỉ ăn kẹo",
+          "errorTag": "life.nutrition"
+        },
+        {
+          "id": "w1",
+          "text": "Nhịn ăn sáng",
+          "errorTag": "life.nutrition"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.227",
+    "skillId": "life.body",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Mũi giúp em làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Mũi ở giữa khuôn mặt.",
+      "Em ngửi hoa bằng mũi, và thở qua mũi.",
+      "Mũi giúp em ngửi mùi và thở."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "nose",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Nghe âm thanh",
+          "errorTag": "life.senses"
+        },
+        {
+          "id": "w1",
+          "text": "Nếm vị",
+          "errorTag": "life.senses"
+        },
+        {
+          "id": "a",
+          "text": "Ngửi mùi và thở"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.228",
+    "skillId": "life.health",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Mỗi đêm, bạn nhỏ 6–7 tuổi nên ngủ khoảng bao lâu?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Ngủ đủ giúp em lớn nhanh và học tốt.",
+      "Trẻ em cần ngủ nhiều hơn người lớn.",
+      "Khoảng 10 tiếng mỗi đêm."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "moon",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w1",
+          "text": "Thức khuya xem ti vi",
+          "errorTag": "life.hygiene"
+        },
+        {
+          "id": "a",
+          "text": "Khoảng 10 tiếng"
+        },
+        {
+          "id": "w0",
+          "text": "Khoảng 3 tiếng",
+          "errorTag": "life.hygiene"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.225",
+    "skillId": "life.body",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Bộ phận nào bảo vệ bộ não?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bộ não nằm trong đầu.",
+      "Xương đầu cứng như chiếc mũ bảo hiểm tự nhiên.",
+      "Hộp sọ bảo vệ bộ não."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "Hộp sọ"
+        },
+        {
+          "id": "w0",
+          "text": "Lồng ngực",
+          "errorTag": "life.body"
+        },
+        {
+          "id": "w1",
+          "text": "Dạ dày",
+          "errorTag": "life.body"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.226",
+    "skillId": "life.body",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Lồng ngực bảo vệ những cơ quan nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Lồng ngực do các xương sườn tạo thành.",
+      "Hai cơ quan này giúp em thở và bơm máu.",
+      "Lồng ngực bảo vệ tim và phổi."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Dạ dày và ruột",
+          "errorTag": "life.body"
+        },
+        {
+          "id": "w1",
+          "text": "Bộ não",
+          "errorTag": "life.body"
+        },
+        {
+          "id": "a",
+          "text": "Tim và phổi"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.227",
+    "skillId": "life.health",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Nhóm thức ăn nào giúp xương và răng chắc khỏe?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Xương và răng cần nhiều can-xi.",
+      "Sữa và cá nhỏ ăn cả xương có nhiều can-xi.",
+      "Sữa, sữa chua, cá nhỏ."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "milk",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w1",
+          "text": "Bim bim, đồ chiên",
+          "errorTag": "life.nutrition"
+        },
+        {
+          "id": "a",
+          "text": "Sữa, sữa chua, cá nhỏ"
+        },
+        {
+          "id": "w0",
+          "text": "Kẹo, nước ngọt",
+          "errorTag": "life.nutrition"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.228",
+    "skillId": "life.health",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Vì sao không nên dùng chung khăn mặt, bàn chải đánh răng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Khăn và bàn chải dính nước bọt, vi trùng.",
+      "Vi trùng từ người này sang người kia.",
+      "Vì dễ lây bệnh cho nhau."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "toothbrush",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Vì dễ lây bệnh cho nhau"
+        },
+        {
+          "id": "w0",
+          "text": "Vì khăn sẽ chóng hết",
+          "errorTag": "life.hygiene"
+        },
+        {
+          "id": "w1",
+          "text": "Vì không đẹp mắt",
+          "errorTag": "life.hygiene"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.229",
+    "skillId": "life.nature",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Con nào sống dưới nước?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Con vật này có vây và đuôi để bơi.",
+      "Nó không sống được trên cạn.",
+      "Con cá sống dưới nước!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w1",
+          "asset": "chicken",
+          "errorTag": "life.animals"
+        },
+        {
+          "id": "a",
+          "asset": "fish"
+        },
+        {
+          "id": "w0",
+          "asset": "cat",
+          "errorTag": "life.animals"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.230",
+    "skillId": "life.nature",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Cây cần gì để lớn?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Em tưới cho cây mỗi ngày.",
+      "Cây uống nước qua rễ.",
+      "Cây cần nước!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "asset": "water"
+        },
+        {
+          "id": "w0",
+          "asset": "candy",
+          "errorTag": "life.plants"
+        },
+        {
+          "id": "w1",
+          "asset": "ball",
+          "errorTag": "life.plants"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.231",
+    "skillId": "life.weather",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Sau cơn mưa, trên trời có gì nhiều màu sắc?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Có cả mưa và nắng.",
+      "Nó cong cong, có bảy màu.",
+      "Đó là cầu vồng!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "asset": "moon",
+          "errorTag": "life.weather"
+        },
+        {
+          "id": "w1",
+          "asset": "star",
+          "errorTag": "life.weather"
+        },
+        {
+          "id": "a",
+          "asset": "rainbow"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.232",
+    "skillId": "life.nature",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Con nào có cánh và biết bay?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Con vật này có lông vũ.",
+      "Nó làm tổ trên cây.",
+      "Con chim biết bay!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w1",
+          "asset": "snail",
+          "errorTag": "life.animals"
+        },
+        {
+          "id": "a",
+          "asset": "bird"
+        },
+        {
+          "id": "w0",
+          "asset": "dog",
+          "errorTag": "life.animals"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.229",
+    "skillId": "life.nature",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Cây xanh cho chúng ta điều gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đứng dưới gốc cây, em thấy mát.",
+      "Cây làm không khí trong lành hơn.",
+      "Bóng mát và không khí trong lành."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "tree",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Bóng mát và không khí trong lành"
+        },
+        {
+          "id": "w0",
+          "text": "Khói bụi",
+          "errorTag": "life.plants"
+        },
+        {
+          "id": "w1",
+          "text": "Tiếng ồn",
+          "errorTag": "life.plants"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.230",
+    "skillId": "life.nature",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Con vật nào đẻ trứng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Con vật này ấp trứng cho nở thành con.",
+      "Mỗi sáng mẹ nhặt trứng ở chuồng của nó.",
+      "Con gà đẻ trứng."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Con chó",
+          "asset": "dog",
+          "errorTag": "life.animals"
+        },
+        {
+          "id": "w1",
+          "text": "Con bò",
+          "asset": "cow",
+          "errorTag": "life.animals"
+        },
+        {
+          "id": "a",
+          "text": "Con gà",
+          "asset": "chicken"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.231",
+    "skillId": "life.weather",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Trời rét, em cần làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Giữ cho cơ thể ấm áp.",
+      "Mặc nhiều lớp áo, đi tất, quàng khăn.",
+      "Mặc áo ấm, đi tất."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w1",
+          "text": "Tắm nước lạnh ngoài sân",
+          "errorTag": "life.weather"
+        },
+        {
+          "id": "a",
+          "text": "Mặc áo ấm, đi tất"
+        },
+        {
+          "id": "w0",
+          "text": "Mặc áo cộc tay",
+          "errorTag": "life.weather"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.232",
+    "skillId": "life.nature",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Gieo hạt đậu xuống đất, hạt cần gì để nảy mầm?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Hạt khô trong hộp thì không nảy mầm.",
+      "Hạt cần được tưới và không quá lạnh.",
+      "Nước, không khí và hơi ấm."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "seedling",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Nước, không khí và hơi ấm"
+        },
+        {
+          "id": "w0",
+          "text": "Chỉ cần bóng tối",
+          "errorTag": "life.plants"
+        },
+        {
+          "id": "w1",
+          "text": "Muối",
+          "errorTag": "life.plants"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.229",
+    "skillId": "life.nature",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Lá cây cần gì để tự làm ra thức ăn cho cây?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Cây trong bóng tối lâu ngày sẽ vàng lá.",
+      "Lá hứng thứ này mỗi ngày.",
+      "Ánh sáng mặt trời."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "sun",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Bóng tối",
+          "errorTag": "life.plants"
+        },
+        {
+          "id": "w1",
+          "text": "Đất cát khô",
+          "errorTag": "life.plants"
+        },
+        {
+          "id": "a",
+          "text": "Ánh sáng mặt trời"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.230",
+    "skillId": "life.nature",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Con vật nào là loài thú (đẻ con, nuôi con bằng sữa)?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Loài thú có lông mao, đẻ con.",
+      "Gà đẻ trứng, cá đẻ trứng.",
+      "Con mèo là loài thú."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w1",
+          "text": "Con cá",
+          "asset": "fish",
+          "errorTag": "life.animals"
+        },
+        {
+          "id": "a",
+          "text": "Con mèo",
+          "asset": "cat"
+        },
+        {
+          "id": "w0",
+          "text": "Con gà",
+          "asset": "chicken",
+          "errorTag": "life.animals"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.231",
+    "skillId": "life.weather",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Bão sắp đến, gia đình em nên làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bão có gió rất mạnh và mưa to.",
+      "Ở nơi an toàn, chuẩn bị đồ cần thiết.",
+      "Ở trong nhà chắc chắn, chuẩn bị đèn pin, nước uống."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "Ở trong nhà chắc chắn, chuẩn bị đèn pin, nước uống"
+        },
+        {
+          "id": "w0",
+          "text": "Ra biển ngắm sóng",
+          "errorTag": "life.weather"
+        },
+        {
+          "id": "w1",
+          "text": "Đi chơi xa",
+          "errorTag": "life.weather"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.232",
+    "skillId": "life.nature",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Vì sao không nên chặt phá rừng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Rừng có rất nhiều cây và con vật.",
+      "Rễ cây giữ đất khi mưa lớn.",
+      "Rừng giữ đất, giữ nước và là nhà của muông thú."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "tree",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Vì gỗ không dùng được",
+          "errorTag": "life.plants"
+        },
+        {
+          "id": "w1",
+          "text": "Vì rừng không có cây",
+          "errorTag": "life.plants"
+        },
+        {
+          "id": "a",
+          "text": "Rừng giữ đất, giữ nước, là nhà của muông thú"
+        }
+      ],
+      "answerId": "a"
+    }
   }
 ]
