@@ -280,6 +280,7 @@ export const THEME: Record<string, AssetDef> = {
   pin: { emoji: "📌", label: "đinh ghim" },
   "safety-pin": { emoji: "🧷", label: "kim băng" },
   can: { emoji: "🥫", label: "hộp sắt" },
+  brick: { emoji: "🧱", label: "viên gạch" },
   wrench: { emoji: "🔧", label: "cờ lê" },
   paper: { emoji: "📄", label: "tờ giấy" },
   sock: { emoji: "🧦", label: "chiếc tất" },

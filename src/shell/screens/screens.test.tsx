@@ -887,18 +887,18 @@ describe("assigning work", () => {
   it("assigns a region to the whole class, skipping children whose band does not have it", async () => {
     const store = await renderApp("#/parent", async (s) => {
       await s.getState().createProfile({ name: "An", age: 6, species: "cu-meo" });
-      await s.getState().createProfile({ name: "Bình", age: 8, species: "cao-nho" });
+      await s.getState().createProfile({ name: "Bình", age: 4, species: "cao-nho" });
     });
     await enterAdult("teacher");
     await screen.findByRole("table", { name: "Tổng quan lớp" });
-    fireEvent.change(screen.getByLabelText(/Giao cho cả lớp:/), { target: { value: "bai-hinh-khoi" } });
+    fireEvent.change(screen.getByLabelText(/Giao cho cả lớp:/), { target: { value: "nui-nhan-chia" } });
     fireEvent.click(screen.getByRole("button", { name: "Giao cho cả lớp" }));
     expect(await screen.findByText(/Đã giao cho 1 bạn\. 1 bạn ở dải tuổi không có vùng này/)).toBeInTheDocument();
     const table = screen.getByRole("table", { name: "Tổng quan lớp" });
-    expect(within(table).getByText(/Bãi Hình Khối/)).toBeInTheDocument();
+    expect(within(table).getByText(/Núi Nhân Chia/)).toBeInTheDocument();
     const [an, binh] = ["An", "Bình"].map((n) => store.getState().profiles.find((p) => p.name === n)!.id);
-    expect((await store.getState().getReport(an!))!.settings.assignedRegion).toBe("bai-hinh-khoi");
-    const results = await screen.findByRole("table", { name: "Kết quả Bãi Hình Khối" });
+    expect((await store.getState().getReport(an!))!.settings.assignedRegion).toBe("nui-nhan-chia");
+    const results = await screen.findByRole("table", { name: "Kết quả Núi Nhân Chia" });
     expect(within(results).getByText("An")).toBeInTheDocument();
     expect(within(results).queryByText("Bình")).toBeNull();
     const created: Blob[] = [];

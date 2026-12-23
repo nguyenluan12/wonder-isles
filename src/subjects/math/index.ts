@@ -22,6 +22,7 @@ export const mathSubject: SubjectModule = {
     { id: "math.money", name: "Tiền Việt Nam", gdptRef: "GDPT 2018 – Toán 2–3: tiền Việt Nam, mua bán, trả lại tiền", tiers: ["choi", "tan"] },
     { id: "math.length", name: "Đo lường: độ dài, cân nặng, dung tích", gdptRef: "GDPT 2018 – Toán 2–3: cm, m, km, kg, g, l, ml; đổi đơn vị", tiers: ["choi", "tan"] },
     { id: "math.fraction", name: "Phân số", gdptRef: "GDPT 2018 – Toán 3–4: một phần mấy, phân số, so sánh phân số", tiers: ["tan"] },
+    { id: "math.geometry", name: "Hình học: khối, hình tròn, góc", gdptRef: "GDPT 2018 – Toán 3–4: khối lập phương, khối hộp chữ nhật, khối trụ, khối cầu; tâm, bán kính, đường kính; trung điểm; góc vuông, nhọn, tù, bẹt", tiers: ["tan"] },
     { id: "math.area", name: "Chu vi và diện tích", gdptRef: "GDPT 2018 – Toán 3: chu vi, diện tích hình vuông, hình chữ nhật", tiers: ["tan"] },
   ],
   regions: [
@@ -42,7 +43,7 @@ export const mathSubject: SubjectModule = {
       id: "bai-hinh-khoi",
       islandId: "so-hoc",
       name: "Bãi Hình Khối",
-      skills: ["math.shapes"],
+      skills: ["math.shapes", "math.geometry"],
       nodes: [
         { id: "bai-hinh-khoi.lesson", kind: "lesson", title: "Khám phá" },
         { id: "bai-hinh-khoi.practice-1", kind: "practice", title: "Luyện tập 1" },

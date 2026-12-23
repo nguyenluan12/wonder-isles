@@ -24,9 +24,13 @@ export function totalStars(nodes: NodeResults): number {
   return Object.values(nodes).reduce((sum, n) => sum + n.stars, 0);
 }
 
-/** `regions`: các vùng của một đảo dành cho dải tuổi, theo thứ tự. Vùng sau mở khi vùng trước đã chinh phục. */
+/**
+ * `regions`: các vùng của một đảo dành cho dải tuổi, theo thứ tự. Vùng sau mở khi vùng trước đã chinh phục.
+ * Vùng bé đã chơi (có nút đã xong) luôn mở — thêm vùng mới chen vào giữa đường không khóa lại việc bé đang làm.
+ */
 export function isRegionUnlocked(regions: Region[], regionId: string, nodes: NodeResults): boolean {
   const idx = regions.findIndex((r) => r.id === regionId);
   if (idx < 0) return false;
-  return idx === 0 || regions[idx].open === true || isRegionConquered(regions[idx - 1], nodes);
+  const region = regions[idx]!;
+  return idx === 0 || region.open === true || isRegionConquered(regions[idx - 1]!, nodes) || region.nodes.some((n) => nodes[n.id]?.completed);
 }

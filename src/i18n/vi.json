@@ -272,7 +272,13 @@
     "life_school": "Chưa nắm nề nếp, hoạt động ở trường",
     "life_jobs": "Chưa nhận ra các nghề nghiệp quanh em",
     "life_places": "Chưa biết cách dùng và giữ gìn nơi công cộng",
-    "life_festivals": "Chưa nhớ các ngày lễ, lễ hội"
+    "life_festivals": "Chưa nhớ các ngày lễ, lễ hội",
+    "geometry_solid": "Nhầm dạng khối (lập phương, hộp chữ nhật, trụ, cầu)",
+    "geometry_parts": "Đếm sai mặt, đỉnh, cạnh của khối",
+    "geometry_radius": "Nhầm bán kính với đường kính",
+    "geometry_midpoint": "Chưa hiểu trung điểm",
+    "geometry_angle": "Nhầm góc vuông, nhọn, tù, bẹt",
+    "geometry_polygon": "Nhầm đặc điểm hình vuông, chữ nhật, tam giác, tròn"
   },
   "minigame": {
     "listenAgain": "Nghe lại",
@@ -756,7 +762,13 @@
     "life_school": "Hỏi con mỗi tối: hôm nay ở trường con đã đến những đâu (thư viện, sân, phòng y tế)? Nhắc con giơ tay khi muốn nói và báo thầy cô khi thấy bạn bị bắt nạt.",
     "life_jobs": "Khi ra đường, chỉ cho con những người đang làm việc (bác bảo vệ, cô bán hàng, chú công nhân vệ sinh) và hỏi “nghề này giúp mọi người điều gì?”.",
     "life_places": "Mang theo một túi nhỏ đựng rác khi đi công viên. Cùng con phân loại rác ở nhà: chai, lon để riêng.",
-    "life_festivals": "Treo lịch có đánh dấu ngày lễ trong năm (Tết, 1/6, Trung thu, 20/11, 2/9) và kể con nghe một câu chuyện ngắn về mỗi ngày."
+    "life_festivals": "Treo lịch có đánh dấu ngày lễ trong năm (Tết, 1/6, Trung thu, 20/11, 2/9) và kể con nghe một câu chuyện ngắn về mỗi ngày.",
+    "geometry_solid": "Đi một vòng quanh nhà tìm đồ vật theo khối: hộp sữa (hộp chữ nhật), lon nước (trụ), quả cam (cầu), xúc xắc (lập phương). Cho con lăn thử: khối nào lăn được?",
+    "geometry_parts": "Lấy một hộp giấy: dán giấy màu lên từng mặt (6), chấm bút vào từng đỉnh (8), tô từng cạnh (12) — vừa đếm vừa đánh dấu để không sót.",
+    "geometry_radius": "Úp một cái đĩa lên giấy, vẽ vòng tròn, gấp đôi để tìm tâm. Đo từ tâm ra mép (bán kính) rồi đo cả đường qua tâm (đường kính): dài gấp đôi.",
+    "geometry_midpoint": "Cắt một sợi dây, gập đôi cho hai đầu chạm nhau: chỗ gập là trung điểm. Đo hai nửa để thấy bằng nhau.",
+    "geometry_angle": "Lấy góc quyển vở làm “góc vuông mẫu”. Cùng con so các góc trong nhà: kéo mở hé (nhọn), cửa mở rộng (tù), hai kim đồng hồ lúc 6 giờ (bẹt).",
+    "geometry_polygon": "Cắt hình vuông, hình chữ nhật, tam giác bằng giấy. Con đếm cạnh, gập để so các cạnh, dùng góc vở kiểm tra góc vuông."
   },
   "assign": {
     "title": "Giao bài",

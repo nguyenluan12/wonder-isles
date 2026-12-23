@@ -382,6 +382,10 @@ Dạng tự soạn thứ 6 `groups` (`content/custom.ts`): `groups: {name, items
 
 **Vườn Vần cho Mầm** (cùng ngày): `vi.rhymes` thêm dải `mam`, 15 câu `vi.mam.076–090` "Tiếng nào cùng vần với “mèo”: chó, kẹo hay cá?" — prompt đọc to cả ba tiếng theo đúng thứ tự hình trên màn; hình của tiếng gốc ở `visuals`. Thẻ lỗi `viet.rhyme`. Bài `lesson.vuon-van.mam`. Giờ Mầm chơi được cả 4 vùng Đảo Chữ Việt.
 
+## Hình học cho dải Tán ở Bãi Hình Khối (2026-12-24)
+Kỹ năng `math.geometry` [tan], bộ sinh `subjects/math/geometry.ts`: d1–2 dạng khối của đồ vật (lập phương/hộp chữ nhật/trụ/cầu) và đặc điểm hình phẳng; d3 mặt–đỉnh–cạnh; d4 bán kính ↔ đường kính, trung điểm; d5 góc giữa hai kim đồng hồ (dùng hình `clock-N`) và tên góc. Thẻ lỗi `geometry.solid|parts|radius|midpoint|angle|polygon`. Bài `lesson.bai-hinh-khoi.tan`. Hình mới `brick` 🧱.
+**Luật mở vùng mới:** `isRegionUnlocked` coi vùng đã có nút hoàn thành là luôn mở — vì Bãi Hình Khối chen vào giữa đường của bé Tán (trước Núi Nhân Chia), bé đang chơi dở không bị khóa lại.
+
 ## Cảnh "sân trường" cho Tìm chỗ nguy hiểm (2026-12-24)
 `spot-hazard` có thêm `scene: "school"` (tường gạch có cửa sổ + sân cát, CSS `.hazard-school`). Làng Của Em có 3 câu `life.<tier>.219` (skill `life.school`): trèo cây, ném đá, ổ điện, cầm kéo chạy, sàn ướt, đốt lá, ghế có đinh.
 

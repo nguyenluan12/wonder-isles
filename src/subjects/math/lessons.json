@@ -636,6 +636,115 @@
     ]
   },
   {
+    "id": "lesson.bai-hinh-khoi.tan",
+    "regionId": "bai-hinh-khoi",
+    "tier": "tan",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Chào mừng đến Bãi Hình Khối! Ở đây em tìm hiểu các khối, hình tròn và các loại góc."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "obj-dice",
+            "count": 1
+          },
+          {
+            "asset": "brick",
+            "count": 1
+          }
+        ],
+        "caption": "Khối lập phương (6 mặt vuông) · khối hộp chữ nhật (6 mặt chữ nhật) — đều có 8 đỉnh, 12 cạnh"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "can",
+            "count": 1
+          },
+          {
+            "asset": "ball",
+            "count": 1
+          }
+        ],
+        "caption": "Khối trụ có 2 đáy tròn · khối cầu tròn đều mọi phía"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "shape-circle",
+            "count": 1
+          }
+        ],
+        "caption": "Hình tròn: đường kính dài gấp đôi bán kính"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "clock-3",
+            "count": 1
+          },
+          {
+            "asset": "clock-6",
+            "count": 1
+          }
+        ],
+        "caption": "Lúc 3 giờ: góc vuông · lúc 6 giờ: góc bẹt"
+      },
+      {
+        "type": "say",
+        "text": "Nhỏ hơn góc vuông là góc nhọn, lớn hơn góc vuông là góc tù. Mình thử nào!"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.bai-hinh-khoi.tan.1",
+          "skillId": "math.geometry",
+          "tier": "tan",
+          "difficulty": 1,
+          "minigame": "multiple-choice",
+          "prompt": "Lon đồ hộp có dạng khối gì?",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Nhìn hai đầu của lon: chúng có hình gì?",
+            "Hai đáy là hình tròn.",
+            "Lon đồ hộp có dạng khối trụ."
+          ],
+          "payload": {
+            "visuals": [
+              {
+                "asset": "can",
+                "count": 1
+              }
+            ],
+            "choices": [
+              {
+                "id": "a",
+                "text": "Khối cầu",
+                "errorTag": "geometry.solid"
+              },
+              {
+                "id": "b",
+                "text": "Khối trụ"
+              },
+              {
+                "id": "c",
+                "text": "Khối lập phương",
+                "errorTag": "geometry.solid"
+              }
+            ],
+            "answerId": "b"
+          }
+        }
+      }
+    ]
+  },
+  {
     "id": "lesson.cho-dong-ho.mam",
     "regionId": "cho-dong-ho",
     "tier": "mam",

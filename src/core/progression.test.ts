@@ -63,4 +63,12 @@ describe("isRegionUnlocked", () => {
   it("returns false for regions not in the list", () => {
     expect(isRegionUnlocked([region], "r2", {})).toBe(false);
   });
+
+  it("never locks a region the child has already played in, even when a new region is added before it", () => {
+    const added: Region = { ...region, id: "new", nodes: [{ id: "new.lesson", kind: "lesson", title: "Khám phá" }] };
+    const nodes = { "r.challenge": { completed: true, stars: 2 as const }, "r2.lesson": { completed: true, stars: 3 as const } };
+    expect(isRegionUnlocked([region, added, second], "new", nodes)).toBe(true);
+    expect(isRegionUnlocked([region, added, second], "r2", nodes)).toBe(true);
+    expect(isRegionUnlocked([region, added, second], "r2", { "r.challenge": { completed: true, stars: 2 } })).toBe(false);
+  });
 });
