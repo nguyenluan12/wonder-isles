@@ -27,7 +27,7 @@ export const vietnameseSubject: SubjectModule = {
     { id: "vi.spelling", name: "Chính tả: c/k, g/gh, ng/ngh", gdptRef: "GDPT 2018 – Tiếng Việt lớp 1–2: quy tắc chính tả", tiers: ["choi", "tan"] },
     { id: "vi.sentences", name: "Câu & dấu câu", gdptRef: "GDPT 2018 – Tiếng Việt lớp 2–3: câu, dấu câu", tiers: ["tan"] },
     { id: "vi.rhymes", name: "Vần & âm cuối", gdptRef: "GDPT 2018 – Tiếng Việt lớp 1–2: vần, chính tả âm cuối n/ng, t/c", tiers: ["choi", "tan"] },
-    { id: "vi.reading", name: "Đọc hiểu đoạn ngắn", gdptRef: "GDPT 2018 – Tiếng Việt lớp 1–3: đọc hiểu văn bản tự sự, miêu tả", tiers: ["choi", "tan"] },
+    { id: "vi.reading", name: "Đọc hiểu đoạn ngắn", gdptRef: "GDPT 2018 – Tiếng Việt lớp 1–3: đọc hiểu văn bản tự sự, miêu tả; Mầm: nghe kể chuyện", tiers: ["mam", "choi", "tan"] },
   ],
   regions: [
     { id: "lang-chu-cai", islandId: "chu-viet", name: "Làng Chữ Cái", skills: ["vi.letters", "vi.tones"], nodes: nodes("lang-chu-cai", "Hộ Vệ Làng Chữ Cái") },

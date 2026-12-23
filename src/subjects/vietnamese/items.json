@@ -10435,5 +10435,500 @@
       ],
       "lang": "vi-VN"
     }
+  },
+  {
+    "id": "vi.mam.061",
+    "skillId": "vi.reading",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe kể chuyện: Bé Na có quả bóng đỏ. Na chơi bóng với chú chó Vàng. Na có cái gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Nghe thật kỹ câu có câu trả lời.",
+      "“Bé Na có quả bóng đỏ.”"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "teddy",
+          "asset": "teddy",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "ball",
+          "asset": "ball"
+        },
+        {
+          "id": "kite",
+          "asset": "kite",
+          "errorTag": "viet.reading-detail"
+        }
+      ],
+      "answerId": "ball"
+    }
+  },
+  {
+    "id": "vi.mam.062",
+    "skillId": "vi.reading",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe kể chuyện: Bé Na có quả bóng đỏ. Na chơi bóng với chú chó Vàng. Na chơi với con gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Nghe thật kỹ câu có câu trả lời.",
+      "“Na chơi bóng với chú chó Vàng.”"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "cat",
+          "asset": "cat",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "duck",
+          "asset": "duck",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "dog",
+          "asset": "dog"
+        }
+      ],
+      "answerId": "dog"
+    }
+  },
+  {
+    "id": "vi.mam.063",
+    "skillId": "vi.reading",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe kể chuyện: Mèo Mun thích ăn cá. Ăn no, Mun nằm ngủ trên ghế. Mèo Mun thích ăn gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Nghe thật kỹ câu có câu trả lời.",
+      "“Mèo Mun thích ăn cá.”"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "fish",
+          "asset": "fish"
+        },
+        {
+          "id": "carrot",
+          "asset": "carrot",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "banana",
+          "asset": "banana",
+          "errorTag": "viet.reading-detail"
+        }
+      ],
+      "answerId": "fish"
+    }
+  },
+  {
+    "id": "vi.mam.064",
+    "skillId": "vi.reading",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe kể chuyện: Mèo Mun thích ăn cá. Ăn no, Mun nằm ngủ trên ghế. Mun nằm ngủ ở đâu?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Nghe thật kỹ câu có câu trả lời.",
+      "“Mun nằm ngủ trên ghế.”"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "bed",
+          "asset": "bed",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "chair",
+          "asset": "chair"
+        },
+        {
+          "id": "tree",
+          "asset": "tree",
+          "errorTag": "viet.reading-detail"
+        }
+      ],
+      "answerId": "chair"
+    }
+  },
+  {
+    "id": "vi.mam.065",
+    "skillId": "vi.reading",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe kể chuyện: Gà mẹ dẫn đàn gà con đi kiếm mồi. Gà con chạy theo mẹ, kêu chíp chíp. Con gì chạy theo gà mẹ?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Nghe thật kỹ câu có câu trả lời.",
+      "“Gà con chạy theo mẹ, kêu chíp chíp.”"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "frog",
+          "asset": "frog",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "snail",
+          "asset": "snail",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "chick",
+          "asset": "chick"
+        }
+      ],
+      "answerId": "chick"
+    }
+  },
+  {
+    "id": "vi.mam.066",
+    "skillId": "vi.reading",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe kể chuyện: Trời mưa to. Bé Bin mặc áo mưa và cầm ô đi học. Trời hôm ấy thế nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Nghe thật kỹ câu có câu trả lời.",
+      "“Trời mưa to.”"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "rain",
+          "asset": "rain"
+        },
+        {
+          "id": "sun",
+          "asset": "sun",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "snowflake",
+          "asset": "snowflake",
+          "errorTag": "viet.reading-detail"
+        }
+      ],
+      "answerId": "rain"
+    }
+  },
+  {
+    "id": "vi.mam.067",
+    "skillId": "vi.reading",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe kể chuyện: Trời mưa to. Bé Bin mặc áo mưa và cầm ô đi học. Bin cầm cái gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Nghe thật kỹ câu có câu trả lời.",
+      "“Bé Bin mặc áo mưa và cầm ô.”"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "ball",
+          "asset": "ball",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "umbrella",
+          "asset": "umbrella"
+        },
+        {
+          "id": "book",
+          "asset": "book",
+          "errorTag": "viet.reading-detail"
+        }
+      ],
+      "answerId": "umbrella"
+    }
+  },
+  {
+    "id": "vi.mam.068",
+    "skillId": "vi.reading",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe kể chuyện: Thỏ trắng tìm được một củ cà rốt. Thỏ mang cà rốt về cho mẹ. Thỏ tìm được gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Nghe thật kỹ câu có câu trả lời.",
+      "“Thỏ trắng tìm được một củ cà rốt.”"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "apple",
+          "asset": "apple",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "candy",
+          "asset": "candy",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "carrot",
+          "asset": "carrot"
+        }
+      ],
+      "answerId": "carrot"
+    }
+  },
+  {
+    "id": "vi.mam.069",
+    "skillId": "vi.reading",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe kể chuyện: Thỏ trắng tìm được một củ cà rốt. Thỏ mang cà rốt về cho mẹ. Con gì tìm được củ cà rốt?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Nghe thật kỹ câu có câu trả lời.",
+      "“Thỏ trắng tìm được một củ cà rốt.”"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "rabbit",
+          "asset": "rabbit"
+        },
+        {
+          "id": "monkey",
+          "asset": "monkey",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "bear",
+          "asset": "bear",
+          "errorTag": "viet.reading-detail"
+        }
+      ],
+      "answerId": "rabbit"
+    }
+  },
+  {
+    "id": "vi.mam.070",
+    "skillId": "vi.reading",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe kể chuyện: Ông trồng một cây táo trong vườn. Mùa hè, cây ra thật nhiều quả. Ông trồng cây gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Nghe thật kỹ câu có câu trả lời.",
+      "“Ông trồng một cây táo.”"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "banana",
+          "asset": "banana",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "apple",
+          "asset": "apple"
+        },
+        {
+          "id": "carrot",
+          "asset": "carrot",
+          "errorTag": "viet.reading-detail"
+        }
+      ],
+      "answerId": "apple"
+    }
+  },
+  {
+    "id": "vi.mam.071",
+    "skillId": "vi.reading",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe kể chuyện: Ông trồng một cây táo trong vườn. Mùa hè, cây ra thật nhiều quả. Ai trồng cây táo?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Nghe thật kỹ câu có câu trả lời.",
+      "“Ông trồng một cây táo trong vườn.”"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "baby",
+          "asset": "baby",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "girl",
+          "asset": "girl",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "grandpa",
+          "asset": "grandpa"
+        }
+      ],
+      "answerId": "grandpa"
+    }
+  },
+  {
+    "id": "vi.mam.072",
+    "skillId": "vi.reading",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe kể chuyện: Bé Hà đánh răng rồi lên giường. Hà ôm gấu bông và ngủ ngon. Hà làm gì trước khi lên giường?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Nghe thật kỹ câu có câu trả lời.",
+      "“Bé Hà đánh răng rồi lên giường.”"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "toothbrush",
+          "asset": "toothbrush"
+        },
+        {
+          "id": "ball",
+          "asset": "ball",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "tv",
+          "asset": "tv",
+          "errorTag": "viet.reading-detail"
+        }
+      ],
+      "answerId": "toothbrush"
+    }
+  },
+  {
+    "id": "vi.mam.073",
+    "skillId": "vi.reading",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe kể chuyện: Bé Hà đánh răng rồi lên giường. Hà ôm gấu bông và ngủ ngon. Hà ôm cái gì khi ngủ?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Nghe thật kỹ câu có câu trả lời.",
+      "“Hà ôm gấu bông và ngủ ngon.”"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "cat",
+          "asset": "cat",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "teddy",
+          "asset": "teddy"
+        },
+        {
+          "id": "book",
+          "asset": "book",
+          "errorTag": "viet.reading-detail"
+        }
+      ],
+      "answerId": "teddy"
+    }
+  },
+  {
+    "id": "vi.mam.074",
+    "skillId": "vi.reading",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe kể chuyện: Chú cá vàng bơi trong bể. Sáng nào bé cũng cho cá ăn. Con gì bơi trong bể?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Nghe thật kỹ câu có câu trả lời.",
+      "“Chú cá vàng bơi trong bể.”"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "bird",
+          "asset": "bird",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "frog",
+          "asset": "frog",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "fish",
+          "asset": "fish"
+        }
+      ],
+      "answerId": "fish"
+    }
+  },
+  {
+    "id": "vi.mam.075",
+    "skillId": "vi.reading",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe kể chuyện: Mẹ mua cho Tôm một quả chuối và một hộp sữa. Tôm ăn chuối trước. Tôm ăn gì trước?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Nghe thật kỹ câu có câu trả lời.",
+      "“Tôm ăn chuối trước.”"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "banana",
+          "asset": "banana"
+        },
+        {
+          "id": "milk",
+          "asset": "milk",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "bread",
+          "asset": "bread",
+          "errorTag": "viet.reading-detail"
+        }
+      ],
+      "answerId": "banana"
+    }
   }
 ]

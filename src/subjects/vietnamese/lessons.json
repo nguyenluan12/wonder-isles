@@ -712,5 +712,70 @@
         }
       }
     ]
+  },
+  {
+    "id": "lesson.thu-vien-truyen.mam",
+    "regionId": "thu-vien-truyen",
+    "tier": "mam",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Chào mừng đến Thư Viện Truyện! Hôm nay mình cùng nghe kể chuyện nhé."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "ball",
+            "count": 1
+          }
+        ],
+        "caption": "Bé Na có quả bóng đỏ."
+      },
+      {
+        "type": "say",
+        "text": "Bé Na có quả bóng đỏ. Na chơi bóng với chú chó Vàng."
+      },
+      {
+        "type": "say",
+        "text": "Nghe xong, em chạm vào hình đúng. Muốn nghe lại thì bấm cái loa. Mình thử nào!"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.thu-vien-truyen.mam.1",
+          "skillId": "vi.reading",
+          "tier": "mam",
+          "difficulty": 1,
+          "minigame": "multiple-choice",
+          "prompt": "Nghe kể chuyện: Bé Na có quả bóng đỏ. Na chơi bóng với chú chó Vàng. Na có cái gì?",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Bấm loa để nghe lại câu chuyện nhé!",
+            "Nghe thật kỹ câu có câu trả lời.",
+            "“Bé Na có quả bóng đỏ.”"
+          ],
+          "payload": {
+            "choices": [
+              {
+                "id": "teddy",
+                "asset": "teddy",
+                "errorTag": "viet.reading-detail"
+              },
+              {
+                "id": "ball",
+                "asset": "ball"
+              },
+              {
+                "id": "kite",
+                "asset": "kite",
+                "errorTag": "viet.reading-detail"
+              }
+            ],
+            "answerId": "ball"
+          }
+        }
+      }
+    ]
   }
 ]

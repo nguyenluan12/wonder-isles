@@ -365,6 +365,9 @@ Dạng tự soạn thứ 6 `groups` (`content/custom.ts`): `groups: {name, items
 - CI chỉ chạy khi đẩy `master` (và pull request).
 - Khu nhà có thêm 2 bộ sưu tập đi cùng vùng: **Đêm Trung Thu** `trung-thu` (Vườn: đèn lồng, diều + `mam-co`, `den-ong-sao`, `mat-na`, `trong-lan`) và **Tết Sum Vầy** `tet` (trong nhà: `canh-dao`, `cay-quat`, `li-xi`, `hop-mut`, `mam-ngu-qua`, `tranh-phao-hoa`).
 
+## Thư Viện Truyện cho Mầm — nghe kể chuyện (2026-12-23)
+`vi.reading` có thêm dải `mam`: 8 truyện 2 câu, 15 câu (`vi.mam.061–075`) + `lesson.thu-vien-truyen.mam`. Truyện nằm **trong prompt** ("Nghe kể chuyện: … Câu hỏi?") vì phần chơi tự đọc to prompt cho Mầm (`SessionPlayer` → `useAutoSpeak`) và bong bóng có nút loa; đáp án là hình. Máy không có giọng Việt thì người lớn đọc giúp (chữ vẫn hiện).
+
 ## Ghi chú kỹ thuật dễ vấp
 - Máy không có giọng đọc của ngôn ngữ (thường gặp: tiếng Việt trên Android/Windows) → `createItemSource(..., playableHere)` (`shell/playable.ts`) ưu tiên câu khác thay cho câu "nghe rồi chọn"; chỉ dùng câu nghe khi vùng hết câu khác. Trong jsdom không có `speechSynthesis` nên test phiên chơi cũng né câu nghe.
 - Máy chủ dev thứ hai (khi người dùng đang chạy 5173): `npx vite --port 5188 --strictPort --bypass-lock`.
