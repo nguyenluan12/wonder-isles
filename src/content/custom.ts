@@ -24,7 +24,8 @@ export type CustomQuestion = {
   image?: string;
   kind?: CustomKind;
   pairs?: { left: string; right: string }[];
-  groups?: { name: string; items: string[] }[];
+  /** `images[i]`: hình của thẻ `items[i]` (null = chỉ chữ) — để bé chưa biết đọc cũng xếp được. */
+  groups?: CustomGroup[];
   setId?: string;
   setName?: string;
   /** Trắc nghiệm: hình cho từng đáp án (cùng thứ tự với `answers`; null = không hình). */
@@ -36,6 +37,8 @@ export type CustomQuestion = {
   /** Câu bằng tiếng Anh: đọc đề, đoạn văn, các bước sắp xếp bằng giọng Anh (không có = tiếng Việt). */
   lang?: "en-US";
 };
+
+export type CustomGroup = { name: string; items: string[]; images?: (string | null)[] };
 
 export const CUSTOM_MIN = 6;
 export const CUSTOM_REGION_ID = "bo-cau-hoi";
@@ -64,8 +67,15 @@ const setSkillId = (setId: string) => (setId ? `custom.${setId}` : "custom.quiz"
 const clean = (xs: string[]) => xs.map((a) => a.trim()).filter(Boolean);
 
 /** Nhóm đã bỏ khoảng trắng thừa và thẻ trống; bỏ nhóm trống hẳn (chưa gõ gì). */
-export function cleanGroups(q: Pick<CustomQuestion, "groups">): { name: string; items: string[] }[] {
-  return (q.groups ?? []).map((g) => ({ name: g.name.trim(), items: clean(g.items) })).filter((g) => g.name || g.items.length);
+export function cleanGroups(q: Pick<CustomQuestion, "groups">): CustomGroup[] {
+  return (q.groups ?? [])
+    .map((g) => {
+      // Giữ hình đi cùng thẻ của nó khi bỏ thẻ trống.
+      const cards = g.items.map((text, i) => ({ text: text.trim(), image: g.images?.[i] ?? null })).filter((c) => c.text);
+      const images = cards.map((c) => c.image);
+      return { name: g.name.trim(), items: cards.map((c) => c.text), ...(images.some(Boolean) ? { images } : {}) };
+    })
+    .filter((g) => g.name || g.items.length);
 }
 
 function groupsOk(q: CustomQuestion): boolean {
@@ -170,7 +180,7 @@ function toItem(q: CustomQuestion, tier: Tier, skillId: string): Item | null {
         hints: ["Chạm một thẻ, rồi chạm vào nhóm của nó.", `“${first.items[0]}” thuộc nhóm “${first.name}”.`, groups.map((g) => `${g.name}: ${g.items.join(", ")}`).join(" — ")],
         payload: {
           bins: groups.map((g, i) => ({ id: `g${i}`, label: g.name })),
-          items: groups.flatMap((g, i) => g.items.map((text) => ({ card: { text }, bin: `g${i}` }))),
+          items: groups.flatMap((g, i) => g.items.map((text, j) => ({ card: g.images?.[j] ? { text, asset: g.images[j]! } : { text }, bin: `g${i}` }))),
         },
       };
     }
@@ -311,7 +321,7 @@ export const SAMPLE_SETS = [
     { kind: "pairs", prompt: "Nối con vật với tiếng kêu", answers: [], pairs: [{ left: "Con mèo", right: "Meo meo" }, { left: "Con chó", right: "Gâu gâu" }, { left: "Con gà", right: "Ò ó o" }] },
     { kind: "choice", prompt: "Quả nào có màu vàng?", answers: ["Quả chuối", "Quả dưa hấu", "Quả táo đỏ"], image: "banana" },
     { kind: "number", prompt: "Con mèo có mấy chân?", answers: ["4"], image: "cat" },
-    { kind: "groups", prompt: "Con nào sống dưới nước, con nào sống trên cạn?", answers: [], groups: [{ name: "Dưới nước", items: ["Con cá", "Con tôm"] }, { name: "Trên cạn", items: ["Con mèo", "Con gà", "Con chó"] }] },
+    { kind: "groups", prompt: "Con nào sống dưới nước, con nào sống trên cạn?", answers: [], groups: [{ name: "Dưới nước", items: ["Con cá", "Con cua"], images: ["fish", "crab"] }, { name: "Trên cạn", items: ["Con mèo", "Con gà", "Con chó"], images: ["cat", "chicken", "dog"] }] },
   ]),
   sample("mau-tieng-viet", "Tiếng Việt lớp 1", [
     { kind: "choice", prompt: "Từ nào viết đúng chính tả?", answers: ["con nghé", "con ngé", "con nghẹ"] },
@@ -343,7 +353,16 @@ const SharedQuestionSchema = z.object({
   image: z.string().min(1).max(40).optional(),
   kind: z.enum(CUSTOM_KINDS).optional(),
   pairs: z.array(z.object({ left: z.string().max(ANSWER_MAX), right: z.string().max(ANSWER_MAX) })).max(6).optional(),
-  groups: z.array(z.object({ name: z.string().max(ANSWER_MAX), items: z.array(z.string().max(ANSWER_MAX)).max(MAX_GROUP_CARDS) })).max(MAX_GROUPS).optional(),
+  groups: z
+    .array(
+      z.object({
+        name: z.string().max(ANSWER_MAX),
+        items: z.array(z.string().max(ANSWER_MAX)).max(MAX_GROUP_CARDS),
+        images: z.array(z.string().min(1).max(40).nullable()).max(MAX_GROUP_CARDS).optional(),
+      }),
+    )
+    .max(MAX_GROUPS)
+    .optional(),
   setId: z.string().min(1).max(40).optional(),
   answerImages: z.array(z.string().min(1).max(40).nullable()).max(6).optional(),
   pictureOnly: z.boolean().optional(),

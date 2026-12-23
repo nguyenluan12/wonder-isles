@@ -329,6 +329,22 @@ describe("sorting into groups", () => {
     expect(r.questions[1]).toMatchObject({ kind: "choice", answers: ["7:30", "8:00"] });
   });
 
+  it("puts a picture on a card when the group has one for it, so children who cannot read can sort too", () => {
+    const pictured = [
+      { name: "Dưới nước", items: ["Con cá", "Con tôm"], images: ["fish", null] },
+      { name: "Trên cạn", items: ["Con mèo", "Con gà"], images: ["cat", "chicken"] },
+    ];
+    const item = buildCustomSubject([1, 2, 3, 4, 5, 6].map((n) => sortQ(n, { groups: pictured })))!.items![0];
+    expect((item.payload as { items: unknown[] }).items).toEqual([
+      { card: { text: "Con cá", asset: "fish" }, bin: "g0" },
+      { card: { text: "Con tôm" }, bin: "g0" },
+      { card: { text: "Con mèo", asset: "cat" }, bin: "g1" },
+      { card: { text: "Con gà", asset: "chicken" }, bin: "g1" },
+    ]);
+    const file = parseQuestionsFile(exportQuestions([sortQ(1, { groups: pictured })]));
+    expect(file.ok && file.value[0].groups).toEqual(pictured);
+  });
+
   it("travels in question files and class sets", () => {
     const file = parseQuestionsFile(exportQuestions([sortQ(1)]));
     expect(file.ok && file.value[0].groups).toEqual(groups);

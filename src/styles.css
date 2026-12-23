@@ -1266,7 +1266,8 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .pair-row input { font: inherit; padding: 8px 12px; border-radius: 10px; border: 2px solid #cbd5e1; user-select: text; min-width: 0; }
 .group-row { display: grid; grid-template-columns: minmax(7rem, 1fr) 2fr; gap: 8px; align-items: center; }
 .group-row input { font: inherit; padding: 8px 12px; border-radius: 10px; border: 2px solid #cbd5e1; user-select: text; min-width: 0; }
-.group-row input:first-child { font-weight: 700; }
+.group-row input:nth-of-type(1) { font-weight: 700; }
+.group-pictures { grid-column: 1 / -1; order: 3; display: flex; flex-wrap: wrap; gap: 4px; list-style: none; margin: 0; padding: 0 4px; }
 .sheet-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 12px; margin-top: 6px; }
 .sheet-groups > div { border: 1.5px dashed #94a3b8; border-radius: 10px; padding: 8px 10px; min-height: 4.5rem; display: flex; flex-direction: column; gap: 6px; }
 .studio-help { margin: 0; color: #64748b; font-size: 0.9rem; }

@@ -1,3 +1,4 @@
+import { pictureFor } from "./pictures";
 import { cleanGroups, FALSE, KIND_HAS_PASSAGE, MAX_GROUPS, TRUE, type CustomKind, type CustomQuestion } from "../../../content/custom";
 
 export const MAX_STEPS = 6;
@@ -74,7 +75,13 @@ function draftToQuestionText(d: Draft): Omit<CustomQuestion, "id"> {
         pairs: d.pairs.map((p) => ({ left: p.left.trim(), right: p.right.trim() })).filter((p) => p.left || p.right),
       };
     case "groups":
-      return { kind: "groups", prompt, answers: [], groups: cleanGroups({ groups: d.groups.map((g) => ({ name: g.name, items: splitCards(g.cards) })) }) };
+      // Thẻ có tên trùng một hình (vd. "Con cá") tự có hình — bé chưa biết đọc vẫn xếp được.
+      return {
+        kind: "groups",
+        prompt,
+        answers: [],
+        groups: cleanGroups({ groups: d.groups.map((g) => ({ name: g.name, items: splitCards(g.cards), images: splitCards(g.cards).map(pictureFor) })) }),
+      };
   }
 }
 

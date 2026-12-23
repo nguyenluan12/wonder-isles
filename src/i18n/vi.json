@@ -475,6 +475,8 @@
     "groupName": "Tên nhóm {{n}}",
     "groupCards": "Các thẻ của nhóm {{n}}",
     "groupCardsHint": "Các thẻ, ngăn bằng dấu phẩy: cá, tôm, cua",
+    "groupPictures": "Hình tự thêm cho nhóm {{n}}",
+    "groupPicturesHelp": "Thẻ nào có tên trùng một hình (vd. “Con cá”, “quả chuối”) sẽ tự có hình — bé chưa biết đọc vẫn xếp được.",
     "picture": "Hình minh họa (không bắt buộc)",
     "noPicture": "Không hình",
     "add": "Thêm câu hỏi",

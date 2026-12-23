@@ -19,8 +19,10 @@ import {
   KIND_HAS_PICTURE,
   MAX_PAIRS,
   MAX_STEPS,
+  splitCards,
   type Draft,
 } from "./draft";
+import { pictureFor } from "./pictures";
 import { QuestionPreview } from "./QuestionPreview";
 
 /** Hình cho phép chọn trong Xưởng câu hỏi (khóa trong theme pack). */
@@ -323,9 +325,11 @@ export function QuestionForm({
             </div>
           ))}
 
+        {draft.kind === "groups" && <p className="studio-help">{t("studio.groupPicturesHelp")}</p>}
         {draft.kind === "groups" &&
           draft.groups.slice(0, groupCount).map((g, i) => (
             <div key={i} className="group-row">
+              <GroupPictures cards={g.cards} label={t("studio.groupPictures", { n: i + 1 })} />
               <input
                 aria-label={t("studio.groupName", { n: i + 1 })}
                 placeholder={t("studio.groupName", { n: i + 1 })}
@@ -424,6 +428,23 @@ export function QuestionForm({
         />
       )}
     </>
+  );
+}
+
+/** Hình tự thêm cho các thẻ của một nhóm (theo tên thẻ) — để người lớn thấy trước bé sẽ thấy gì. */
+function GroupPictures({ cards, label }: { cards: string; label: string }) {
+  const pictures = splitCards(cards)
+    .map(pictureFor)
+    .filter((k): k is string => k !== null);
+  if (pictures.length === 0) return null;
+  return (
+    <ul className="group-pictures" aria-label={label}>
+      {pictures.map((k, i) => (
+        <li key={`${k}-${i}`}>
+          <Asset k={k} size="sm" />
+        </li>
+      ))}
+    </ul>
   );
 }
 

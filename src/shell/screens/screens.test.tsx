@@ -675,6 +675,26 @@ describe("question studio", () => {
     expect(saved.every((q) => q.kind === "choice" && q.setName === "Cộng trong phạm vi 10" && q.answers.length === 4)).toBe(true);
   });
 
+  it("gives sorting cards pictures by their names, so a 4-year-old can sort without reading", async () => {
+    const store = await renderApp("#/parent", withChild());
+    await enterStudio();
+    fireEvent.click(await screen.findByRole("radio", { name: /Xếp vào nhóm/ }));
+    fireEvent.change(screen.getByLabelText("Câu hỏi"), { target: { value: "Con nào sống dưới nước?" } });
+    fireEvent.change(screen.getByLabelText("Tên nhóm 1"), { target: { value: "Dưới nước" } });
+    fireEvent.change(screen.getByLabelText("Các thẻ của nhóm 1"), { target: { value: "Con cá, Con tôm" } });
+    fireEvent.change(screen.getByLabelText("Tên nhóm 2"), { target: { value: "Trên cạn" } });
+    fireEvent.change(screen.getByLabelText("Các thẻ của nhóm 2"), { target: { value: "mèo" } });
+    const found = screen.getByRole("list", { name: "Hình tự thêm cho nhóm 1" });
+    expect(within(found).getByRole("img", { name: "con cá" })).toBeInTheDocument();
+    expect(within(found).getAllByRole("listitem")).toHaveLength(1);
+    fireEvent.click(screen.getByRole("button", { name: "Thêm câu hỏi" }));
+    await screen.findByText("Con nào sống dưới nước?");
+    expect(store.getState().customQuestions[0]!.groups).toEqual([
+      { name: "Dưới nước", items: ["Con cá", "Con tôm"], images: ["fish", null] },
+      { name: "Trên cạn", items: ["mèo"], images: ["cat"] },
+    ]);
+  });
+
   it("lets a grown-up write every kind of question into a named set until it opens on Đảo Của Em", async () => {
     const store = await renderApp("#/parent", withChild());
     await enterStudio();
@@ -778,7 +798,7 @@ describe("question studio", () => {
     expect(within(sheet).getByText("Thế giới quanh em")).toBeInTheDocument();
     expect(within(sheet).getAllByText(/Mặt Trời mọc vào ban đêm/).length).toBeGreaterThan(0);
     expect(within(sheet).getByRole("region", { name: "Đáp án" })).toHaveTextContent("Thức dậy → Đánh răng → Ăn sáng → Đi học");
-    expect(within(sheet).getByRole("region", { name: "Đáp án" })).toHaveTextContent("Dưới nước: Con cá, Con tôm | Trên cạn: Con mèo, Con gà, Con chó");
+    expect(within(sheet).getByRole("region", { name: "Đáp án" })).toHaveTextContent("Dưới nước: Con cá, Con cua | Trên cạn: Con mèo, Con gà, Con chó");
     expect(within(sheet).getByText("Viết mỗi từ vào đúng nhóm:")).toBeInTheDocument();
     fireEvent.click(within(sheet).getByRole("button", { name: "Quay lại" }));
 

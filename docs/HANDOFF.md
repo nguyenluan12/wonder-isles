@@ -329,7 +329,7 @@ Phản hồi chủ dự án: vai trò chưa rõ, tạo tài khoản khó, soạn
 3. Muốn có bản chơi trên mạng: GitHub → Settings → Pages → Source = GitHub Actions, (tùy chọn) Actions Variables `VITE_SUPABASE_URL`/`VITE_SUPABASE_PUBLISHABLE_KEY`, rồi chạy workflow "Deploy to GitHub Pages"; thêm địa chỉ Pages vào Redirect URLs của Supabase.
 
 **Ý tưởng tiếp cho Claude:**
-- Thẻ "Xếp vào nhóm" tự soạn mới chỉ có chữ → bé Mầm chưa đọc được. Có thể cho chọn hình cho thẻ (như đáp án trắc nghiệm).
+- ~~Thẻ "Xếp vào nhóm" có hình~~ ĐÃ làm (tự gắn theo tên). Có thể làm tương tự cho Nối cặp.
 - Phiếu in Toán (`shell/screens/worksheet.ts`) mới có 4 phép tính; có thể thêm đổi đơn vị (`math.length`) và chu vi/diện tích.
 - E2E cho Xưởng Thước Đo / Làng Của Em / kiểu chơi spot-hazard.
 - Gói: `art` 176 KB gzip, `content` 114 KB gzip (2026-12-24) — nếu tăng nhiều, cân nhắc nạp ngân hàng câu theo đảo.
@@ -362,7 +362,7 @@ Phản hồi chủ dự án: vai trò chưa rõ, tạo tài khoản khó, soạn
 `en.reading` giờ có dải `choi`: 7 truyện tiếng Anh 2–3 câu (`en.choi.109–126`, 18 câu), đáp án là hình + từ tiếng Anh, câu hỏi tiếng Việt; bài Khám phá `lesson.goc-truyen.choi`. Nhóm thẻ lỗi dùng lại `en.reading-detail` / `en.reading-meaning`.
 
 ## Xưởng câu hỏi: dạng "Xếp vào nhóm" (2026-12-23)
-Dạng tự soạn thứ 6 `groups` (`content/custom.ts`): `groups: {name, items[]}[]`, 2–3 nhóm, 2–8 thẻ, không trùng tên nhóm/thẻ (`questionProblem`). Chơi bằng `sort-bins` (thẻ chữ, nhóm `g0..g2`). Dán: `Câu hỏi | Dưới nước: cá, tôm | Trên cạn: mèo, chó` (tên nhóm phải có chữ cái để `7:30` vẫn là đáp án). Form: ô "Tên nhóm n" + "Các thẻ của nhóm n" (ngăn bằng dấu phẩy, `splitCards` trong `studio/draft.ts`). Phiếu in: thẻ trộn + ô trống mỗi nhóm. Có trong file chia sẻ và bộ đề lớp học. Bộ mẫu "Thế giới quanh em" có 1 câu mẫu (giờ 9 câu).
+Dạng tự soạn thứ 6 `groups` (`content/custom.ts`): `groups: {name, items[]}[]`, 2–3 nhóm, 2–8 thẻ, không trùng tên nhóm/thẻ (`questionProblem`). Chơi bằng `sort-bins` (thẻ chữ, nhóm `g0..g2`). Dán: `Câu hỏi | Dưới nước: cá, tôm | Trên cạn: mèo, chó` (tên nhóm phải có chữ cái để `7:30` vẫn là đáp án). Form: ô "Tên nhóm n" + "Các thẻ của nhóm n" (ngăn bằng dấu phẩy, `splitCards` trong `studio/draft.ts`). Phiếu in: thẻ trộn + ô trống mỗi nhóm. Có trong file chia sẻ và bộ đề lớp học. Bộ mẫu "Thế giới quanh em" có 1 câu mẫu (giờ 9 câu). **Hình tự thêm** (2026-12-24): `groups[].images[i]` là hình của thẻ `items[i]`; form tự gắn theo tên thẻ bằng `pictureFor` (`studio/pictures.ts`: khớp nhãn trong theme, bỏ từ chỉ loại "con/quả/cái…", bỏ khóa giao diện) và hiện hàng hình dưới mỗi nhóm.
 
 ## Xưởng Thước Đo — vùng Toán thứ 5 (2026-12-23)
 `xuong-thuoc-do`, bộ sinh `subjects/math/workshop.ts` (`WORKSHOP_SKILLS`, gọi từ `generateMath`; dùng chung `base`/`choice` của `measure.ts`):
