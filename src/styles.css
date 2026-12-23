@@ -1482,6 +1482,12 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 }
 .hazard-water { background: linear-gradient(#bae6fd 0 30%, #fde68a 30% 50%, #38bdf8 50%); }
 .hazard-park { background: linear-gradient(#bae6fd 0 40%, #86efac 40%); }
+/* Sân trường: trời, tường gạch có cửa sổ, chân tường, sân cát. */
+.hazard-school {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 9%, #bfdbfe 9% 17%, transparent 17% 26%) 0 24% / 100% 14% no-repeat,
+    linear-gradient(#bae6fd 0 18%, #fca5a5 18% 50%, #991b1b 50% 52%, #fde68a 52%);
+}
 .hazard-spot {
   position: absolute; transform: translate(-50%, -75%); background: rgba(255, 255, 255, 0.55);
   border: 3px solid transparent; border-radius: 50%; padding: 6px; cursor: pointer; line-height: 0;

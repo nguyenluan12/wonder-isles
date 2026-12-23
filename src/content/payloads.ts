@@ -131,7 +131,7 @@ export const ConnectDotsPayloadSchema = z.object({
 /** Tìm chỗ nguy hiểm: đồ vật đặt trên một cảnh (x, y theo % khung), bé chạm vào hết những thứ nguy hiểm. */
 export const SpotHazardPayloadSchema = z
   .object({
-    scene: z.enum(["home", "kitchen", "street", "water", "park"]),
+    scene: z.enum(["home", "kitchen", "street", "water", "park", "school"]),
     spots: z
       .array(
         z.object({

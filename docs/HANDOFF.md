@@ -382,6 +382,9 @@ Dạng tự soạn thứ 6 `groups` (`content/custom.ts`): `groups: {name, items
 
 **Vườn Vần cho Mầm** (cùng ngày): `vi.rhymes` thêm dải `mam`, 15 câu `vi.mam.076–090` "Tiếng nào cùng vần với “mèo”: chó, kẹo hay cá?" — prompt đọc to cả ba tiếng theo đúng thứ tự hình trên màn; hình của tiếng gốc ở `visuals`. Thẻ lỗi `viet.rhyme`. Bài `lesson.vuon-van.mam`. Giờ Mầm chơi được cả 4 vùng Đảo Chữ Việt.
 
+## Cảnh "sân trường" cho Tìm chỗ nguy hiểm (2026-12-24)
+`spot-hazard` có thêm `scene: "school"` (tường gạch có cửa sổ + sân cát, CSS `.hazard-school`). Làng Của Em có 3 câu `life.<tier>.219` (skill `life.school`): trèo cây, ném đá, ổ điện, cầm kéo chạy, sàn ướt, đốt lá, ghế có đinh.
+
 ## Câu riêng của Hộ Vệ trong truyện mở đầu vùng (2026-12-24)
 `RegionStory`: cảnh 2 = `story.guardianIntro` + `story.region.<vùng>` + `story.guardianDare` (vùng tự soạn không có câu riêng → dùng `story.guardian` cũ). `registry.test.ts` bắt buộc mọi vùng trong `SUBJECTS` có câu riêng.
 

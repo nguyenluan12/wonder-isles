@@ -9991,5 +9991,190 @@
       ],
       "answerId": "a"
     }
+  },
+  {
+    "id": "life.mam.219",
+    "skillId": "life.school",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "spot-hazard",
+    "prompt": "Chạm vào những việc nguy hiểm ở sân trường!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Việc nào có thể làm em hoặc bạn bị đau?",
+      "Cây cao thì dễ ngã, đá ném trúng bạn rất đau.",
+      "Trèo cây cao và ném đá."
+    ],
+    "payload": {
+      "scene": "school",
+      "spots": [
+        {
+          "asset": "tree",
+          "label": "trèo cây cao",
+          "x": 18,
+          "y": 30,
+          "danger": true,
+          "why": "Ngã từ trên cây xuống rất nguy hiểm."
+        },
+        {
+          "asset": "ball",
+          "label": "chơi bóng",
+          "x": 50,
+          "y": 72,
+          "danger": false,
+          "errorTag": "life.school"
+        },
+        {
+          "asset": "stone",
+          "label": "ném đá",
+          "x": 82,
+          "y": 30,
+          "danger": true,
+          "why": "Đá ném trúng bạn sẽ chảy máu."
+        },
+        {
+          "asset": "book",
+          "label": "đọc sách",
+          "x": 82,
+          "y": 72,
+          "danger": false,
+          "errorTag": "life.school"
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.choi.219",
+    "skillId": "life.school",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "spot-hazard",
+    "prompt": "Ở trường, chạm vào những chỗ nguy hiểm!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Có một thứ có điện, một thứ sắc, một chỗ trơn.",
+      "Không chọc bút vào ổ điện; không cầm kéo chạy.",
+      "Ổ điện, cầm kéo chạy, sàn ướt."
+    ],
+    "payload": {
+      "scene": "school",
+      "spots": [
+        {
+          "asset": "plug",
+          "label": "ổ điện trong lớp",
+          "x": 18,
+          "y": 30,
+          "danger": true,
+          "why": "Không chọc bút, kẹp vào ổ điện — bị điện giật."
+        },
+        {
+          "asset": "crayon",
+          "label": "tô màu",
+          "x": 50,
+          "y": 30,
+          "danger": false,
+          "errorTag": "life.school"
+        },
+        {
+          "asset": "scissors",
+          "label": "cầm kéo chạy",
+          "x": 82,
+          "y": 30,
+          "danger": true,
+          "why": "Ngã khi cầm kéo có thể đâm vào người."
+        },
+        {
+          "asset": "backpack",
+          "label": "cặp sách",
+          "x": 18,
+          "y": 72,
+          "danger": false,
+          "errorTag": "life.school"
+        },
+        {
+          "asset": "water",
+          "label": "sàn ướt trơn",
+          "x": 50,
+          "y": 72,
+          "danger": true,
+          "why": "Sàn ướt rất trơn — đi chậm, báo cô lau khô."
+        },
+        {
+          "asset": "bench",
+          "label": "ghế đá",
+          "x": 82,
+          "y": 72,
+          "danger": false,
+          "errorTag": "life.school"
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.tan.219",
+    "skillId": "life.school",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "spot-hazard",
+    "prompt": "Giờ ra chơi: tìm tất cả việc nguy hiểm trên sân trường!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhìn kỹ từng góc sân.",
+      "Lửa, đá, đinh và cây cao đều có thể gây thương tích.",
+      "Trèo cây hái quả, ném đá, đốt lá khô, ghế gãy có đinh."
+    ],
+    "payload": {
+      "scene": "school",
+      "spots": [
+        {
+          "asset": "tree",
+          "label": "trèo cây hái quả",
+          "x": 18,
+          "y": 30,
+          "danger": true,
+          "why": "Cành cây dễ gãy — nhờ bác bảo vệ hái giúp."
+        },
+        {
+          "asset": "trash",
+          "label": "bỏ rác vào thùng",
+          "x": 50,
+          "y": 30,
+          "danger": false,
+          "errorTag": "life.school"
+        },
+        {
+          "asset": "fire",
+          "label": "đốt lá khô",
+          "x": 82,
+          "y": 30,
+          "danger": true,
+          "why": "Lửa lan rất nhanh, có thể gây cháy."
+        },
+        {
+          "asset": "stone",
+          "label": "ném đá vào nhau",
+          "x": 18,
+          "y": 72,
+          "danger": true,
+          "why": "Đá có thể làm bạn bị thương nặng."
+        },
+        {
+          "asset": "ball",
+          "label": "đá cầu, đá bóng",
+          "x": 50,
+          "y": 72,
+          "danger": false,
+          "errorTag": "life.school"
+        },
+        {
+          "asset": "nail",
+          "label": "ghế gãy có đinh",
+          "x": 82,
+          "y": 72,
+          "danger": true,
+          "why": "Đinh nhọn gây xước, nhiễm trùng — báo thầy cô sửa."
+        }
+      ]
+    }
   }
 ]
