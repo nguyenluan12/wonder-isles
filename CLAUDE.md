@@ -12,6 +12,7 @@ npm test               # Vitest (jsdom) — toàn bộ unit/component test
 npm run typecheck      # tsc --noEmit (TypeScript 7)
 npm run build
 npm run test:e2e       # Playwright (cổng 5199, --bypass-lock vì có thể có dev server khác)
+E2E_PREVIEW=1 CI=1 npx playwright test …  # E2E trên bản build thật (cần npx vite build trước; CI chạy luồng chính theo cách này)
 npm run validate:content  # chỉ test nội dung (src/content)
 npm run test:supabase  # thử thật với Supabase (cần tài khoản thử QDTT_IT_EMAIL/PASSWORD trong .env.local)
 ```

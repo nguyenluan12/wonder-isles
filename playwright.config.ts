@@ -12,7 +12,8 @@ export default defineConfig({
     { name: "phone", use: { ...devices["Desktop Chrome"], viewport: { width: 390, height: 844 }, hasTouch: true } },
   ],
   webServer: {
-    command: `npm run dev -- --port ${PORT} --strictPort --bypass-lock`,
+    // E2E_PREVIEW=1: chạy trên bản build thật (dist/, cần `vite build` trước) — bắt lỗi chỉ có ở bản build.
+    command: process.env.E2E_PREVIEW ? `npx vite preview --port ${PORT} --strictPort` : `npm run dev -- --port ${PORT} --strictPort --bypass-lock`,
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
   },
