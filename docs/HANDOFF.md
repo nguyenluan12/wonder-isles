@@ -382,6 +382,9 @@ Dạng tự soạn thứ 6 `groups` (`content/custom.ts`): `groups: {name, items
 
 **Vườn Vần cho Mầm** (cùng ngày): `vi.rhymes` thêm dải `mam`, 15 câu `vi.mam.076–090` "Tiếng nào cùng vần với “mèo”: chó, kẹo hay cá?" — prompt đọc to cả ba tiếng theo đúng thứ tự hình trên màn; hình của tiếng gốc ở `visuals`. Thẻ lỗi `viet.rhyme`. Bài `lesson.vuon-van.mam`. Giờ Mầm chơi được cả 4 vùng Đảo Chữ Việt.
 
+## Câu riêng của Hộ Vệ trong truyện mở đầu vùng (2026-12-24)
+`RegionStory`: cảnh 2 = `story.guardianIntro` + `story.region.<vùng>` + `story.guardianDare` (vùng tự soạn không có câu riêng → dùng `story.guardian` cũ). `registry.test.ts` bắt buộc mọi vùng trong `SUBJECTS` có câu riêng.
+
 ## Ghi chú kỹ thuật dễ vấp
 - Máy không có giọng đọc của ngôn ngữ (thường gặp: tiếng Việt trên Android/Windows) → `createItemSource(..., playableHere)` (`shell/playable.ts`) ưu tiên câu khác thay cho câu "nghe rồi chọn"; chỉ dùng câu nghe khi vùng hết câu khác. Trong jsdom không có `speechSynthesis` nên test phiên chơi cũng né câu nghe.
 - Máy chủ dev thứ hai (khi người dùng đang chạy 5173): `npx vite --port 5188 --strictPort --bypass-lock`.

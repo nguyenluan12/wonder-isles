@@ -122,7 +122,7 @@ describe("region screen", () => {
     const story = await screen.findByRole("dialog", { name: "Chuyện ở Rừng Cộng Trừ" });
     expect(story).toHaveTextContent("Tới Rừng Cộng Trừ rồi!");
     fireEvent.click(within(story).getByRole("button", { name: "Nghe tiếp" }));
-    expect(await within(story).findByText(/Ta là Gấu Hộ Vệ, người gác Rừng Cộng Trừ/)).toBeInTheDocument();
+    expect(await within(story).findByText(/Ta là Gấu Hộ Vệ, người gác Rừng Cộng Trừ\. Trong rừng của ta.*Học thật giỏi/)).toBeInTheDocument();
     fireEvent.click(within(story).getByRole("button", { name: "Nghe tiếp" }));
     fireEvent.click(await within(story).findByRole("button", { name: "Lên đường!" }));
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();

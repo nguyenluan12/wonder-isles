@@ -32,11 +32,16 @@ function markSeen(profileId: string, regionId: string) {
  * Hộ Vệ tự giới thiệu, thú rủ bé lên đường thắp sáng hải đăng. Có giọng đọc cho từng cảnh.
  */
 export function RegionStory({ regionId, regionName, onDone }: { regionId: string; regionName: string; onDone: () => void }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { profile, progress } = useActive();
   const [step, setStep] = useState(0);
   const guardian = assetDef(guardianKey(regionId)).label;
-  const lines = [t("story.arrive", { region: regionName }), t("story.guardian", { guardian, region: regionName }), t("story.go")];
+  // Hộ Vệ nói thêm một câu riêng của vùng (nếu có) giữa lời chào và lời thách đấu.
+  const own = i18n.exists(`story.region.${regionId}`) ? t(`story.region.${regionId}`) : null;
+  const guardianLine = own
+    ? `${t("story.guardianIntro", { guardian, region: regionName })} ${own} ${t("story.guardianDare")}`
+    : t("story.guardian", { guardian, region: regionName });
+  const lines = [t("story.arrive", { region: regionName }), guardianLine, t("story.go")];
   const speaker = step === 1 ? "guardian" : "companion";
   useAutoSpeak(lines[step], "vi-VN", `${regionId}-${step}`);
   const last = step === lines.length - 1;

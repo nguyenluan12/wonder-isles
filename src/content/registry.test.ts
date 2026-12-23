@@ -153,3 +153,11 @@ describe("mistake labels", () => {
     expect(missing).toEqual([]);
   });
 });
+
+describe("region stories", () => {
+  it("gives every region's guardian a line of its own in the opening story", async () => {
+    const vi = (await import("../i18n/vi.json")).default as { story: { region: Record<string, string> } };
+    const missing = SUBJECTS.flatMap((s) => s.regions.map((r) => r.id)).filter((id) => !vi.story.region?.[id]);
+    expect(missing).toEqual([]);
+  });
+});

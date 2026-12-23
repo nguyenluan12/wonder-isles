@@ -585,7 +585,32 @@
     "guardian": "Ta là {{guardian}}, người gác {{region}}. Học thật giỏi rồi tới thử sức với ta nhé!",
     "go": "Mình cùng học nhé! Vượt qua Hộ Vệ là hải đăng sẽ sáng, xua tan sương mù!",
     "next": "Nghe tiếp",
-    "start": "Lên đường!"
+    "start": "Lên đường!",
+    "guardianIntro": "Ta là {{guardian}}, người gác {{region}}.",
+    "guardianDare": "Học thật giỏi rồi tới thử sức với ta nhé!",
+    "region": {
+      "rung-cong-tru": "Trong rừng của ta, quả nào rụng xuống cũng phải đếm, cộng thêm hay bớt đi cho đúng.",
+      "bai-hinh-khoi": "Bãi biển của ta toàn hình vuông, hình tròn, hình tam giác — tám xúc tu của ta xếp chúng mỗi ngày.",
+      "nui-nhan-chia": "Từ đỉnh núi, ta thấy những đàn chim bay thành từng nhóm bằng nhau.",
+      "cho-dong-ho": "Ở chợ của ta, ai cũng phải biết xem giờ và đếm tiền thật nhanh.",
+      "xuong-thuoc-do": "Ở xưởng của ta, gỗ đóng thuyền phải đo thật chuẩn từng xăng-ti-mét.",
+      "lang-chu-cai": "Mỗi đêm ta bay quanh làng, gọi tên từng chữ cái cho chúng khỏi quên.",
+      "pho-tu-ngu": "Phố của ta có hàng nghìn từ ngữ, mỗi từ ở đúng một ngôi nhà.",
+      "vuon-van": "Trong vườn của ta, bông hoa nào cũng có một người bạn cùng vần.",
+      "thu-vien-truyen": "Thư viện của ta có thật nhiều truyện hay — nghe kỹ, đọc kỹ mới giải được câu đố của ta.",
+      "cho-cang": "Thuyền buôn khắp nơi cập bến cảng của ta, ai cũng chào nhau bằng tiếng Anh.",
+      "vuon-thu": "Vườn thú của ta có đủ con vật, con nào cũng có một cái tên tiếng Anh.",
+      "nha-cua-em": "Trong nhà của ta, đồ vật nào cũng có tên tiếng Anh dán bên trên.",
+      "goc-truyen": "Tối nào ta cũng kể truyện tiếng Anh cho cả đầm nghe.",
+      "ho-chim-noi": "Hồ của ta có vật chìm, có vật nổi — ai đoán đúng mới được qua.",
+      "thung-lung-nam-cham": "Thung lũng của ta đầy nam châm: thứ gì bị hút, thứ gì không?",
+      "xuong-anh-sang": "Trong xưởng này, ánh sáng và bóng tối đều là bạn của ta.",
+      "doi-am-thanh": "Đôi tai của ta nghe được cả tiếng thì thầm nhỏ nhất trên đồi.",
+      "vuon-co-the": "Ta là bác sĩ của vườn: ai muốn khỏe phải biết giữ gìn cơ thể.",
+      "pho-an-toan": "Đèn trên đầu ta lúc xanh, lúc vàng, lúc đỏ — đi trên phố phải nhìn thật kỹ!",
+      "rung-thien-nhien": "Ta giữ rừng qua bốn mùa nắng mưa, cây cối và muông thú đều là bạn của ta.",
+      "lang-cua-em": "Sáng nào ta cũng gáy gọi cả làng dậy: ông bà, bố mẹ, thầy cô và các bạn."
+    }
   },
   "evolve": {
     "title": "Tiến hóa",
