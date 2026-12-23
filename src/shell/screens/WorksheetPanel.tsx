@@ -53,6 +53,7 @@ export function WorksheetPanel({ profile, progress }: { profile: Profile; progre
               {problems.map((p) => (
                 <li key={p.question}>
                   <span className="ws-q">{p.question}</span> <span className="ws-blank" />
+                  {p.unit && <span className="ws-unit"> {p.unit}</span>}
                 </li>
               ))}
             </ol>
@@ -61,7 +62,10 @@ export function WorksheetPanel({ profile, progress }: { profile: Profile; progre
               <h3>{t("worksheet.answers")}</h3>
               <ol>
                 {problems.map((p) => (
-                  <li key={p.question}>{p.answer}</li>
+                  <li key={p.question}>
+                    {p.answer}
+                    {p.unit ? ` ${p.unit}` : ""}
+                  </li>
                 ))}
               </ol>
             </section>

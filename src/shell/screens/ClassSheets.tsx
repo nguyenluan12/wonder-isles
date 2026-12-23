@@ -41,6 +41,7 @@ export function ClassSheets({ reports, onClose }: { reports: ProfileReport[]; on
               {problems.map((p) => (
                 <li key={p.question}>
                   <span className="ws-q">{p.question}</span> <span className="ws-blank" />
+                  {p.unit && <span className="ws-unit"> {p.unit}</span>}
                 </li>
               ))}
             </ol>
@@ -51,7 +52,7 @@ export function ClassSheets({ reports, onClose }: { reports: ProfileReport[]; on
           <h2>{t("class.key")}</h2>
           {sheets.map(({ r, problems }) => (
             <p key={r.profile.id}>
-              <strong>{r.profile.name}:</strong> {problems.map((p, i) => `${i + 1}) ${p.answer}`).join("  ")}
+              <strong>{r.profile.name}:</strong> {problems.map((p, i) => `${i + 1}) ${p.answer}${p.unit ? ` ${p.unit}` : ""}`).join("  ")}
             </p>
           ))}
         </section>

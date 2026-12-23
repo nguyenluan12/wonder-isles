@@ -6,8 +6,9 @@ import type { Difficulty, NumberInputPayload, Skill, Tier } from "../../content/
 import type { ProfileProgress } from "../../platform/storage/model";
 import { generateMath } from "../../subjects/math/generator";
 
-export type WorksheetProblem = { question: string; answer: number };
-export const WORKSHEET_SKILLS = ["math.add", "math.sub", "math.mul", "math.div"] as const;
+/** `unit`: đơn vị in sau ô trống (đo lường: "3 m = ___ cm"). */
+export type WorksheetProblem = { question: string; answer: number; unit?: string };
+export const WORKSHEET_SKILLS = ["math.add", "math.sub", "math.mul", "math.div", "math.length"] as const;
 
 export function worksheetProblems(skillId: string, tier: Tier, difficulty: Difficulty, seed: number, count = 12): WorksheetProblem[] {
   const out: WorksheetProblem[] = [];
@@ -20,10 +21,14 @@ export function worksheetProblems(skillId: string, tier: Tier, difficulty: Diffi
     if (!item || item.minigame !== "number-input") continue;
     const p = item.payload as NumberInputPayload;
     if (!p.expression) continue;
-    const question = p.expression.replace(/\s*\?\s*$/, "").trim();
+    // "7 + 5 = ?" → "7 + 5 =" · "3 m = ? cm" → "3 m =" + đơn vị "cm".
+    const mark = p.expression.indexOf("?");
+    if (mark < 0) continue;
+    const question = p.expression.slice(0, mark).trim();
+    const unit = p.expression.slice(mark + 1).trim();
     if (seen.has(question)) continue;
     seen.add(question);
-    out.push({ question, answer: p.answer });
+    out.push({ question, answer: p.answer, ...(unit ? { unit } : {}) });
   }
   return out;
 }

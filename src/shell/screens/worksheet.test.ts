@@ -18,4 +18,17 @@ describe("printable worksheet", () => {
     expect(mul.every((p) => / × /.test(p.question))).toBe(true);
     expect(worksheetProblems("math.div", "choi", 1, 5)).toEqual(worksheetProblems("math.div", "choi", 1, 5));
   });
+
+  it("prints measuring problems with the unit after the blank (3 m = ___ cm)", () => {
+    const problems = worksheetProblems("math.length", "tan", 2, 3);
+    expect(problems.length).toBeGreaterThanOrEqual(8);
+    for (const p of problems) {
+      expect(p.question, p.question).toMatch(/=$/);
+      expect(p.question, p.question).not.toContain("?");
+      expect(["cm", "m", "kg", "g", "l", "ml", "km"]).toContain(p.unit);
+      const conv = /^(\d) (m|km|kg|l) =$/.exec(p.question);
+      if (conv) expect(p.answer).toBe(Number(conv[1]) * (conv[2] === "m" ? 100 : 1000));
+    }
+    expect(worksheetProblems("math.add", "choi", 2, 7).every((p) => p.unit === undefined)).toBe(true);
+  });
 });

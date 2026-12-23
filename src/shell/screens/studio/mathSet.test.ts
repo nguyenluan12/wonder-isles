@@ -34,4 +34,10 @@ describe("mathQuestions", () => {
     expect(mathQuestions({ skillId: "math.sub", level: 2, count: 6, kind: "number", seed: 1 }).map((q) => q.prompt)).toEqual(a);
     expect(mathQuestions({ skillId: "math.sub", level: 2, count: 6, kind: "number", seed: 2 }).map((q) => q.prompt)).not.toEqual(a);
   });
+
+  it("writes measuring questions with the unit after the question mark", () => {
+    const qs = mathQuestions({ skillId: "math.length", level: 3, count: 6, kind: "number", seed: 4 });
+    expect(qs).toHaveLength(6);
+    for (const q of qs) expect(q.prompt).toMatch(/ = \? (cm|m|km|kg|g|l|ml)$/);
+  });
 });

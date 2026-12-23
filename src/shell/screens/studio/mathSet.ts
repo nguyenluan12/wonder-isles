@@ -30,7 +30,7 @@ export function mathQuestions({ skillId, level, count, kind, seed }: MathRequest
     .filter((p) => p.answer >= 0 && p.answer <= 9999)
     .slice(0, count)
     .map((p) => {
-      const prompt = `${p.question} = ?`.replace(/\s*=\s*=\s*\?$/, " = ?");
+      const prompt = `${p.question} = ?`.replace(/\s*=\s*=\s*\?$/, " = ?") + (p.unit ? ` ${p.unit}` : "");
       if (kind === "number") return { kind: "number" as const, prompt, answers: [String(p.answer)] };
       return { kind: "choice" as const, prompt, answers: [p.answer, ...nearMisses(p.answer, rng)].map(String) };
     });
