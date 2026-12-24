@@ -300,7 +300,9 @@
     "vi_proverb": "Chưa hiểu nghĩa câu tục ngữ",
     "life_feelings": "Chưa nhận ra đúng cảm xúc",
     "life_calm": "Chưa biết cách tự bình tĩnh",
-    "life_friends": "Chưa chọn cách cư xử tử tế, an toàn với bạn"
+    "life_friends": "Chưa chọn cách cư xử tử tế, an toàn với bạn",
+    "pattern_repeat": "Chưa nhìn ra nhóm hình lặp lại",
+    "pattern_number": "Chưa tìm ra quy luật của dãy số"
   },
   "minigame": {
     "listenAgain": "Nghe lại",
@@ -330,7 +332,9 @@
     "rulerUnit": "Đơn vị: xăng-ti-mét (cm)",
     "thermo": "Nhiệt kế: từ {{min}} đến {{max}} độ C, mỗi vạch nhỏ {{step}} độ",
     "thermoOf": "Nhiệt kế đo {{what}}: từ {{min}} đến {{max}} độ C, mỗi vạch nhỏ {{step}} độ",
-    "thermoUnit": "Đơn vị: độ C (°C)"
+    "thermoUnit": "Đơn vị: độ C (°C)",
+    "patternRow": "Dãy có quy luật",
+    "patternGap": "ô trống"
   },
   "placement": {
     "title": "Kiểm tra hành trang!",
@@ -843,7 +847,9 @@
     "vi_proverb": "Chọn một câu tục ngữ mỗi tuần, dán lên tủ lạnh. Kể một chuyện thật trong nhà hợp với câu đó (vd. cả nhà cùng dọn dẹp — “một cây làm chẳng nên non”).",
     "life_feelings": "Khi đọc truyện, dừng lại hỏi: “Bạn nhỏ đang thấy thế nào? Sao con biết?”. Gọi tên cảm xúc của chính con trong ngày: vui, buồn, tức, sợ.",
     "life_calm": "Cùng con tập “thổi nến”: hít vào bằng mũi, thở ra thật chậm. Khi con giận, ngồi bên con, đợi con bình tĩnh rồi mới nói chuyện.",
-    "life_friends": "Hỏi con mỗi tối: hôm nay con giúp ai, ai làm con buồn? Dặn con: bị trêu chọc, bắt nạt hay có điều gì làm con sợ thì luôn kể với bố mẹ, thầy cô."
+    "life_friends": "Hỏi con mỗi tối: hôm nay con giúp ai, ai làm con buồn? Dặn con: bị trêu chọc, bắt nạt hay có điều gì làm con sợ thì luôn kể với bố mẹ, thầy cô.",
+    "pattern_repeat": "Xếp đồ chơi, cúc áo hay thìa đũa thành hàng theo quy luật (đỏ – xanh – đỏ – xanh…) rồi dừng lại hỏi con: tiếp theo là gì? Cho con tự xếp một quy luật để bố mẹ đoán.",
+    "pattern_number": "Đếm cách 2, cách 5, cách 10 khi leo cầu thang hay xếp đồng xu. Viết 3–4 số đầu của một dãy, che số tiếp theo, để con nói xem mỗi lần tăng (giảm) bao nhiêu."
   },
   "assign": {
     "title": "Giao bài",

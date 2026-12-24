@@ -25,6 +25,7 @@ export const MiniGameTypeSchema = z.enum([
   "spot-hazard",
   "ruler-read",
   "thermometer-read",
+  "pattern-next",
 ]);
 
 /** Một nhóm hình lặp lại, vd. 3 quả táo. */

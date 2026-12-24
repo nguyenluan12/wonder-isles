@@ -14,6 +14,7 @@ import { sortBinsPlugin } from "./sort-bins";
 import { rulerReadPlugin } from "./ruler-read";
 import { spotHazardPlugin } from "./spot-hazard";
 import { thermometerReadPlugin } from "./thermometer-read";
+import { patternNextPlugin } from "./pattern-next";
 import type { MiniGamePlugin } from "./types";
 
 /** Thêm kiểu chơi mới: tạo thư mục plugin và thêm một dòng ở đây. */
@@ -33,6 +34,7 @@ const PLUGINS = {
   "spot-hazard": spotHazardPlugin,
   "ruler-read": rulerReadPlugin,
   "thermometer-read": thermometerReadPlugin,
+  "pattern-next": patternNextPlugin,
 } satisfies { [K in MiniGameType]: MiniGamePlugin<never> | MiniGamePlugin<any> };
 
 export function getPlugin(type: MiniGameType): MiniGamePlugin<unknown> {

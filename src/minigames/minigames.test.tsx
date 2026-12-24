@@ -612,6 +612,48 @@ describe("thermometer-read", () => {
   });
 });
 
+describe("pattern-next", () => {
+  const payload = {
+    cells: [{ asset: "apple" }, { asset: "banana" }, { asset: "apple" }, { asset: "banana" }, { asset: "apple" }, null],
+    unit: 2,
+    choices: [
+      { id: "banana", asset: "banana" },
+      { id: "apple", asset: "apple", errorTag: "pattern.repeat" },
+      { id: "orange", asset: "orange", errorTag: "pattern.repeat" },
+    ],
+    answerId: "banana",
+  };
+
+  it("shows the row with one empty box and fills it once answered right", () => {
+    const { onAnswer } = renderPlugin(makeItem("pattern-next", payload));
+    const row = screen.getByRole("list", { name: "Dãy có quy luật" });
+    expect(row.querySelectorAll("li")).toHaveLength(6);
+    expect(row.querySelector("[data-gap]")).toHaveTextContent("?");
+    fireEvent.click(screen.getByRole("button", { name: /quả táo/ }));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "pattern.repeat" });
+    expect(row.querySelector("[data-gap]")).toHaveTextContent("?");
+    fireEvent.click(screen.getByRole("button", { name: /quả chuối/ }));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: true });
+    expect(row.querySelector("[data-gap]")).toHaveAttribute("data-filled", "true");
+  });
+
+  it("rings the part that repeats from hint level 2", () => {
+    const { rerender } = renderPlugin(makeItem("pattern-next", payload), 1);
+    expect(document.querySelectorAll("[data-unit]")).toHaveLength(0);
+    const { Component } = getPlugin("pattern-next");
+    rerender(<Component item={makeItem("pattern-next", payload)} tier="mam" hintLevel={2} onAnswer={() => {}} />);
+    expect(document.querySelectorAll("[data-unit]")).toHaveLength(2);
+  });
+
+  it("needs exactly one empty box", () => {
+    const schema = getPlugin("pattern-next").payloadSchema;
+    expect(schema.safeParse(payload).success).toBe(true);
+    expect(schema.safeParse({ ...payload, cells: payload.cells.slice(0, 5) }).success).toBe(false);
+    expect(schema.safeParse({ ...payload, cells: [...payload.cells, null] }).success).toBe(false);
+    expect(schema.safeParse({ ...payload, unit: 9 }).success).toBe(false);
+  });
+});
+
 describe("sort-bins", () => {
   const payload = {
     bins: [

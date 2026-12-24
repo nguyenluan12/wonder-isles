@@ -419,6 +419,9 @@ Kỹ năng `math.geometry` [tan], bộ sinh `subjects/math/geometry.ts`: d1–2 
 - Thẻ lỗi `heat.hotcold|safety|clothes|state|conduct|thermometer|temps` (có mẹo ở nhà). Hộ Vệ Chim Cánh Cụt quàng khăn (`scarf` trong `guardians.tsx`). Khóa hình mới: `soup`, `kettle`, `steam`, `hot-face`, `cold-face`, `chocolate`, `butter`, `shirt`.
 - Khu nhà: bộ sưu tập **Mùa Đông Ấm Áp** `mua-dong` (cốc ca cao, khăn len, găng tay len, nến thơm, nhiệt kế treo tường, người tuyết ở Vườn/Sân chơi) — xong được ở phòng khách hoặc phòng ngủ. E2E bé 8 tuổi đọc nhiệt kế ở Vườn Nhiệt Độ.
 
+## Tìm quy luật — mini-game thứ 16 (2026-12-24)
+`pattern-next` (`PatternNextPayloadSchema`: `cells` (Card|null)[] có đúng một ô trống, `unit?` = độ dài nhóm lặp để gợi ý bậc 2 khoanh lại; đúng thì ô trống hiện đáp án). Kỹ năng `math.patterns` (cả 3 dải) trong Bãi Hình Khối, sinh bởi `subjects/math/patterns.ts`: Mầm dãy hình AB/AAB/ABB/ABC/AABB (quả, con vật, hình phẳng; ô trống luôn sau một nhóm trọn vẹn); Chồi hình rồi dãy số đếm cách 2/5/10, đếm lùi; Tán dãy số cộng/trừ, gấp 2–3 lần, hiệu tăng dần, chia đôi, “+a rồi −b”. Thẻ lỗi `pattern.repeat|number`. Hàng ô là grid `--cells` cột nên luôn nằm trên một hàng ở 360px.
+
 ## Bộ sưu tập "Góc Bạn Bè" (2026-12-24)
 Đi cùng Nhà Cây Bạn Bè: thiệp cảm ơn, vòng tay tình bạn, bộ xếp hình, bàn cờ, gối trái tim, hộp thư bạn bè (theme `ban-be`). Test mới khóa luật: món chỉ liệt kê phòng có điểm đặt hợp kiểu (`floor`/`wall` không vào Vườn/Sân chơi/Ao) — đã sửa "Xô nước", "Cây quất" từng ghi phòng Vườn mà không đặt được.
 

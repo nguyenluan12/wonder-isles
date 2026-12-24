@@ -167,6 +167,18 @@ export const ThermometerReadPayloadSchema = z
   .refine((p) => p.value >= p.min && p.value <= p.max && (p.value - p.min) % p.step === 0, "reading must sit on a mark")
   .refine(answerIdMatches, "answerId must match a choice");
 
+/** Tìm quy luật: một hàng ô (hình hoặc số) có đúng một ô trống (`null`); `unit` = độ dài nhóm lặp (gợi ý bậc 2). */
+export const PatternNextPayloadSchema = z
+  .object({
+    cells: z.array(CardSchema.nullable()).min(4).max(10),
+    unit: z.number().int().min(1).max(4).optional(),
+    choices: z.array(ChoiceSchema).min(2).max(4),
+    answerId: z.string().min(1),
+  })
+  .refine((p) => p.cells.filter((c) => c === null).length === 1, "exactly one empty box")
+  .refine((p) => p.unit === undefined || p.unit * 2 <= p.cells.length, "the repeat must show at least twice")
+  .refine(answerIdMatches, "answerId must match a choice");
+
 /** Tìm chỗ nguy hiểm: đồ vật đặt trên một cảnh (x, y theo % khung), bé chạm vào hết những thứ nguy hiểm. */
 export const SpotHazardPayloadSchema = z
   .object({
@@ -225,4 +237,5 @@ export const PAYLOAD_SCHEMAS: Record<MiniGameType, z.ZodType> = {
   "spot-hazard": SpotHazardPayloadSchema,
   "ruler-read": RulerReadPayloadSchema,
   "thermometer-read": ThermometerReadPayloadSchema,
+  "pattern-next": PatternNextPayloadSchema,
 };

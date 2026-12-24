@@ -26,6 +26,7 @@ import type {
   SpotHazardPayloadSchema,
   RulerReadPayloadSchema,
   ThermometerReadPayloadSchema,
+  PatternNextPayloadSchema,
   FloatSinkPayloadSchema,
   ListenChoosePayloadSchema,
   MultipleChoicePayloadSchema,
@@ -62,6 +63,7 @@ export type SoundLabPayload = z.infer<typeof SoundLabPayloadSchema>;
 export type SpotHazardPayload = z.infer<typeof SpotHazardPayloadSchema>;
 export type RulerReadPayload = z.infer<typeof RulerReadPayloadSchema>;
 export type ThermometerReadPayload = z.infer<typeof ThermometerReadPayloadSchema>;
+export type PatternNextPayload = z.infer<typeof PatternNextPayloadSchema>;
 export type OrderSequencePayload = z.infer<typeof OrderSequencePayloadSchema>;
 export type ListenChoosePayload = z.infer<typeof ListenChoosePayloadSchema>;
 export type FloatSinkPayload = z.infer<typeof FloatSinkPayloadSchema>;

@@ -1547,3 +1547,13 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .ruler-object-tip { fill: #f8d7a8; stroke: #1d4ed8; stroke-width: 2; stroke-linejoin: round; }
 .ruler-edge { stroke: #ef4444; stroke-width: 3; stroke-dasharray: 4 3; }
 .ruler-unit { font-size: 0.85rem; color: var(--muted, #64748b); font-weight: 700; }
+
+/* Tìm quy luật: cả dãy luôn trên một hàng, ô co lại khi màn hẹp */
+.pattern-row { list-style: none; display: grid; grid-template-columns: repeat(var(--cells, 6), minmax(0, 58px)); justify-content: center; gap: clamp(3px, 1vw, 6px); margin: 4px auto 14px; padding: 0; }
+.pattern-cell { min-width: 0; aspect-ratio: 1; display: grid; place-items: center; padding: 2px; background: #fff; border: 3px solid #e2e8f0; border-radius: 12px; font-size: clamp(0.9rem, 4vw, 1.35rem); font-weight: 800; }
+.pattern-cell .card-assets { display: grid; place-items: center; width: 100%; }
+.pattern-cell .card-assets .asset { width: min(40px, 100%); height: auto; aspect-ratio: 1; min-width: 0; }
+.pattern-cell .card-assets .asset svg { width: 100%; height: 100%; }
+.pattern-cell[data-unit] { border-color: #f59e0b; background: #fef3c7; }
+.pattern-gap { border-style: dashed; border-color: #0369a1; color: #0369a1; background: #f0f9ff; }
+.pattern-gap[data-filled] { border-style: solid; border-color: #16a34a; background: #dcfce7; }

@@ -14,6 +14,7 @@ import { DOTS_SHARE, dotsItem, skipDotsItem } from "./dots";
 export { DOTS_MAX, dotsItem, skipDotsItem } from "./dots";
 import { generateGeometry } from "./geometry";
 import { generateShapes } from "./shapes";
+import { generatePatterns, PATTERN_SKILL } from "./patterns";
 import { generateMeasure, MEASURE_SKILLS } from "./measure";
 import { generateWorkshop, WORKSHOP_SKILLS } from "./workshop";
 
@@ -233,6 +234,7 @@ export function generateMath(req: GenerateRequest): Item[] {
   if (req.skillId === "math.mul" || req.skillId === "math.div") return generateMulDiv(req);
   if (req.skillId === "math.shapes") return generateShapes(req);
   if (req.skillId === "math.geometry") return generateGeometry(req);
+  if (req.skillId === PATTERN_SKILL) return generatePatterns(req);
   if ((MEASURE_SKILLS as readonly string[]).includes(req.skillId)) return generateMeasure(req);
   if ((WORKSHOP_SKILLS as readonly string[]).includes(req.skillId)) return generateWorkshop(req);
   const op = MATH_SKILL_OPS[req.skillId];
