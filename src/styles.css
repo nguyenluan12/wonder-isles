@@ -1405,6 +1405,8 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .studio-ruler select { min-height: 40px; font: inherit; border-radius: 10px; }
 .studio-ruler-preview { max-width: 460px; padding: 4px 0 8px; }
 .sheet-ruler { max-width: 420px; }
+.ws-list li.ws-ruler { flex-wrap: wrap; max-width: 420px; }
+.ws-ruler .ruler-svg { display: block; flex: 0 0 100%; }
 .sheet-ruler .sheet-choices { margin-top: 4px; }
 .class-insights { margin: 0 0 12px; }
 .q-results h3 { margin: 4px 0; }

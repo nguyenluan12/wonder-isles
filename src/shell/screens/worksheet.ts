@@ -2,12 +2,17 @@
  * Phiếu luyện tập in được: phép tính viết (không lời văn, không trò chơi) theo kỹ năng + độ khó của bé.
  * Thuần — test ở worksheet.test.ts.
  */
-import type { Difficulty, NumberInputPayload, Skill, Tier } from "../../content/types";
+import type { Difficulty, NumberInputPayload, RulerReadPayload, Skill, Tier } from "../../content/types";
 import type { ProfileProgress } from "../../platform/storage/model";
 import { generateMath } from "../../subjects/math/generator";
 
-/** `unit`: đơn vị in sau ô trống (đo lường: "3 m = ___ cm"). */
-export type WorksheetProblem = { question: string; answer: number; unit?: string };
+/**
+ * `unit`: đơn vị in sau ô trống (đo lường: "3 m = ___ cm").
+ * `ruler`: vẽ thước với vật nằm trên đó — bé đọc rồi viết độ dài ("Bút chì dài ___ cm").
+ */
+export type WorksheetProblem = { question: string; answer: number; unit?: string; ruler?: Pick<RulerReadPayload, "asset" | "label" | "start" | "length"> };
+/** Phiếu đo lường có tối đa chừng này câu thước (mỗi câu chiếm cả hàng). */
+export const MAX_RULER_LINES = 3;
 export const WORKSHEET_SKILLS = ["math.add", "math.sub", "math.mul", "math.div", "math.length", "math.area"] as const;
 
 /**
@@ -29,6 +34,15 @@ export function worksheetProblems(skillId: string, tier: Tier, difficulty: Diffi
   for (let i = 0; i < count * 40 && out.length < count; i++) {
     // count 2: bộ sinh chỉ đổi sang "lật thẻ" khi xin đúng 1 câu.
     const [item] = generateMath({ skillId, tier: writtenTier, difficulty: tier === "mam" ? 1 : difficulty, count: 2, seed: seed * 7919 + i });
+    if (item?.minigame === "ruler-read") {
+      const { asset, label, start, length } = item.payload as RulerReadPayload;
+      const question = `${label[0]!.toUpperCase()}${label.slice(1)} dài`;
+      if (out.filter((x) => x.ruler).length < MAX_RULER_LINES && !seen.has(question)) {
+        seen.add(question);
+        out.push({ question, answer: length, unit: "cm", ruler: { asset, label, start, length } });
+      }
+      continue;
+    }
     if (!item || item.minigame !== "number-input") continue;
     const p = item.payload as NumberInputPayload;
     if (!p.expression) {
@@ -48,7 +62,8 @@ export function worksheetProblems(skillId: string, tier: Tier, difficulty: Diffi
     seen.add(question);
     out.push({ question, answer: p.answer, ...(unit ? { unit } : {}) });
   }
-  return out;
+  // Câu thước (chiếm cả hàng) để cuối phiếu, phép tính viết liền nhau ở trên.
+  return [...out.filter((p) => !p.ruler), ...out.filter((p) => p.ruler)];
 }
 
 /** Dòng lời văn dài (chu vi, diện tích) chiếm cả hàng trên phiếu thay vì nửa hàng. */

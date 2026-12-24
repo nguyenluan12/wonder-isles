@@ -3,7 +3,8 @@ import { useTranslation } from "react-i18next";
 import { getSubjects } from "../../content/registry";
 import type { Difficulty } from "../../content/types";
 import type { Profile, ProfileProgress } from "../../platform/storage/model";
-import { wideLine, worksheetProblems, worksheetSkills } from "./worksheet";
+import { worksheetProblems, worksheetSkills } from "./worksheet";
+import { WorksheetLine } from "./WorksheetLine";
 
 /** Nút "In phiếu luyện tập" + hộp thoại xem trước phiếu (12 phép tính, trang sau là đáp án). */
 export function WorksheetPanel({ profile, progress }: { profile: Profile; progress: ProfileProgress }) {
@@ -51,10 +52,7 @@ export function WorksheetPanel({ profile, progress }: { profile: Profile; progre
             </header>
             <ol className="ws-list">
               {problems.map((p) => (
-                <li key={p.question} className={wideLine(p.question) ? "ws-wide" : undefined}>
-                  <span className="ws-q">{p.question}</span> <span className="ws-blank" />
-                  {p.unit && <span className="ws-unit"> {p.unit}</span>}
-                </li>
+                <WorksheetLine key={p.question} p={p} />
               ))}
             </ol>
             <p className="ws-cheer">{t("worksheet.cheer")}</p>

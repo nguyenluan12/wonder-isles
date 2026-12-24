@@ -51,10 +51,12 @@ export function mathQuestions({ skillId, level, count, kind, seed }: MathRequest
   if (skillId === RULER_SKILL) return rulerQuestions(level, count, seed);
   const { tier, difficulty } = MATH_LEVELS[level] ?? MATH_LEVELS[0]!;
   const rng = mulberry32(seed ^ 0x6d61);
-  return worksheetProblems(skillId, tier, difficulty, seed, count * 2)
-    .filter((p) => p.answer >= 0 && p.answer <= 9999)
+  // Phiếu in dồn câu thước xuống cuối — đề trên máy thì trộn lại để câu thước nằm xen giữa.
+  const problems = worksheetProblems(skillId, tier, difficulty, seed, count * 2).filter((p) => p.answer >= 0 && p.answer <= 9999);
+  return shuffle(mulberry32(seed ^ 0x7368), problems)
     .slice(0, count)
-    .map((p) => {
+    .map((p): Omit<CustomQuestion, "id"> => {
+      if (p.ruler) return { kind: "ruler", prompt: rulerPrompt(p.ruler.label), answers: [], ruler: { asset: p.ruler.asset, start: p.ruler.start, length: p.ruler.length } };
       const prompt = `${p.question} = ?`.replace(/\s*=\s*=\s*\?$/, " = ?") + (p.unit ? ` ${p.unit}` : "");
       if (kind === "number") return { kind: "number" as const, prompt, answers: [String(p.answer)] };
       return { kind: "choice" as const, prompt, answers: [p.answer, ...nearMisses(p.answer, rng)].map(String) };

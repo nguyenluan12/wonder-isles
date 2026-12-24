@@ -3,7 +3,8 @@ import { useTranslation } from "react-i18next";
 import { getSubjects } from "../../content/registry";
 import type { Difficulty } from "../../content/types";
 import type { ProfileReport } from "../../state/gameStore";
-import { wideLine, worksheetProblems, worksheetSkills } from "./worksheet";
+import { worksheetProblems, worksheetSkills } from "./worksheet";
+import { WorksheetLine } from "./WorksheetLine";
 
 /** Giáo viên in một lần cho cả lớp: mỗi bạn một phiếu Toán đúng trình độ; trang cuối là đáp án của cả lớp. */
 export function ClassSheets({ reports, onClose }: { reports: ProfileReport[]; onClose(): void }) {
@@ -39,10 +40,7 @@ export function ClassSheets({ reports, onClose }: { reports: ProfileReport[]; on
             </header>
             <ol className="ws-list">
               {problems.map((p) => (
-                <li key={p.question} className={wideLine(p.question) ? "ws-wide" : undefined}>
-                  <span className="ws-q">{p.question}</span> <span className="ws-blank" />
-                  {p.unit && <span className="ws-unit"> {p.unit}</span>}
-                </li>
+                <WorksheetLine key={p.question} p={p} />
               ))}
             </ol>
             <p className="ws-cheer">{t("worksheet.cheer")}</p>

@@ -38,7 +38,12 @@ describe("mathQuestions", () => {
   it("writes measuring questions with the unit after the question mark", () => {
     const qs = mathQuestions({ skillId: "math.length", level: 3, count: 6, kind: "number", seed: 4 });
     expect(qs).toHaveLength(6);
-    for (const q of qs) expect(q.prompt).toMatch(/ = \? (cm|m|km|kg|g|l|ml)$/);
+    for (const q of qs.filter((x) => x.kind !== "ruler")) expect(q.prompt).toMatch(/ = \? (cm|m|km|kg|g|l|ml)$/);
+    // Câu đọc thước trong đề đo lường thành câu "Đọc thước" thật (bé thấy thước), không thành câu chữ.
+    const mixed = [1, 2, 3, 4].flatMap((seed) => mathQuestions({ skillId: "math.length", level: 1, count: 10, kind: "number", seed }));
+    const rulers = mixed.filter((q) => q.kind === "ruler");
+    expect(rulers.length).toBeGreaterThan(0);
+    for (const q of rulers) expect(questionProblem({ id: "x", ...q })).toBeNull();
   });
 
   it("makes ruler-reading questions: from mark 0 at the first level, moved along the ruler later, never the same twice", () => {

@@ -24,7 +24,7 @@ describe("printable worksheet", () => {
   it("prints measuring problems with the unit after the blank (3 m = ___ cm)", () => {
     const problems = worksheetProblems("math.length", "tan", 2, 3);
     expect(problems.length).toBeGreaterThanOrEqual(8);
-    for (const p of problems) {
+    for (const p of problems.filter((x) => !x.ruler)) {
       expect(p.question, p.question).toMatch(/=$/);
       expect(p.question, p.question).not.toContain("?");
       expect(["cm", "m", "kg", "g", "l", "ml", "km"]).toContain(p.unit);
@@ -32,6 +32,22 @@ describe("printable worksheet", () => {
       if (conv) expect(p.answer).toBe(Number(conv[1]) * (conv[2] === "m" ? 100 : 1000));
     }
     expect(worksheetProblems("math.add", "choi", 2, 7).every((p) => p.unit === undefined)).toBe(true);
+  });
+
+  it("draws a few rulers on measuring sheets: the child writes how long the object is", () => {
+    for (const seed of [1, 2, 3, 4, 5]) {
+      const problems = worksheetProblems("math.length", "choi", 3, seed);
+      const rulers = problems.filter((p) => p.ruler);
+      expect(rulers.length).toBeLessThanOrEqual(3);
+      for (const p of rulers) {
+        expect(p.answer).toBe(p.ruler!.length);
+        expect(p.unit).toBe("cm");
+        expect(p.question).toMatch(/ dài$/);
+        expect(p.ruler!.start + p.ruler!.length).toBeLessThanOrEqual(15);
+      }
+    }
+    const all = [1, 2, 3, 4, 5].flatMap((seed) => worksheetProblems("math.length", "choi", 3, seed));
+    expect(all.some((p) => p.ruler)).toBe(true);
   });
 
   it("offers measuring sheets only from Chồi up — Mầm compares by pictures, not units", () => {
