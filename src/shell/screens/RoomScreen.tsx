@@ -26,6 +26,7 @@ import {
 } from "../../core/home";
 import { checkoutQuestion, type CheckoutQuestion } from "../../core/checkout";
 import { playSfx } from "../../platform/sfx";
+import { playItemTune } from "../components/home/itemTunes";
 import { useGame } from "../../state/GameProvider";
 import { isHomeResting, isSleeping } from "../../state/gameStore";
 import { HomeRest } from "./HomeScreen";
@@ -632,9 +633,13 @@ function usePet(room: RoomDef, layout: Record<string, string>, wander: boolean, 
   const layoutRef = useRef(layout);
   layoutRef.current = layout;
 
+  /** Dừng giai điệu của món đang dùng (thú đi chỗ khác, được chạm, rời phòng). */
+  const stopTune = useRef<() => void>(() => {});
   const clear = () => {
     timers.current.forEach(clearTimeout);
     timers.current = [];
+    stopTune.current();
+    stopTune.current = () => {};
   };
   const later = (ms: number, fn: () => void) => {
     timers.current.push(setTimeout(fn, ms));
@@ -654,8 +659,11 @@ function usePet(room: RoomDef, layout: Record<string, string>, wander: boolean, 
     return ms;
   };
 
-  /** Tới dùng một món. `arrive`: tâm trạng khi vừa tới (vd. "wow" với món mới đặt). */
-  const goTo = (spot: Spot, itemId: string, arrive?: Mood) => {
+  /**
+   * Tới dùng một món. `arrive`: tâm trạng khi vừa tới (vd. "wow" với món mới đặt).
+   * `quiet`: thú tự đi dạo thì không phát giai điệu của món (chỉ kêu khi bé chạm/đặt đồ).
+   */
+  const goTo = (spot: Spot, itemId: string, arrive?: Mood, quiet = false) => {
     const it = homeItem(itemId);
     if (!it) return 0;
     busyUntil.current = Date.now() + 12000;
@@ -667,6 +675,7 @@ function usePet(room: RoomDef, layout: Record<string, string>, wander: boolean, 
       on: at.on,
       then: () => {
         setPet((p) => ({ ...p, mood, say, using: spot.id, act: action ?? null, flip: at.on ? false : spot.x < at.x }));
+        if (!quiet) stopTune.current = playItemTune(itemId);
         later(2700, () => setPet((p) => ({ ...p, say: null })));
         // Món mới: ngạc nhiên trước rồi dùng thử luôn (spec 3.8).
         if (arrive && action) later(1100, () => setPet((p) => ({ ...p, mood: ACTION_MOOD[action] })));
@@ -724,7 +733,7 @@ function usePet(room: RoomDef, layout: Record<string, string>, wander: boolean, 
       if (plan.kind === "use") {
         const spot = room.spots.find((s) => s.id === plan.spotId);
         if (spot) {
-          goTo(spot, plan.itemId);
+          goTo(spot, plan.itemId, undefined, true);
           busyUntil.current = 0;
         }
       } else if (plan.kind === "stroll") {
