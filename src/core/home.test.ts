@@ -204,6 +204,14 @@ describe("themed collections", () => {
     expect(themeProgress("living", { f1: "dan-piano", f2: "tivi", f3: "dan-guitar" })[0]).toMatchObject({ have: 3, done: true });
   });
 
+  it("has a cosy winter collection (from Vườn Nhiệt Độ) that can be finished in the living room or the bedroom", () => {
+    for (const room of ["living", "bedroom"] as const) {
+      const winter = themeProgress(room, {}).find((p) => p.theme.id === "mua-dong");
+      expect(winter, room).toBeDefined();
+      expect(winter!.items.length).toBeGreaterThanOrEqual(3);
+    }
+  });
+
   it("only uses real catalogue items", () => {
     for (const theme of THEMES) for (const id of theme.items) expect(homeItem(id)).toBeDefined();
   });
