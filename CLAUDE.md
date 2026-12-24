@@ -46,6 +46,8 @@ Mastery `round(0.8m + 0.2·(đúng?100:0))` chỉ lần thử đầu · độ kh
 
 **Vỏ sò:** mọi thay đổi đi qua sổ cái `core/wallet.ts` (`Profile.ledger` là nguồn sự thật, `Profile.shells` = số dư); việc chỉ xảy ra một lần dùng id khoản cố định để gộp nhiều máy không nhân đôi. Chi tiết khu nhà: `docs/HANDOFF.md` mục "Ngôi Nhà Trên Đảo".
 
+**Ngân hàng câu tải sau:** `subject.items` của môn có `loadItems` chỉ có sau `loadItemBanks()` (`content/bank.ts`); màn đọc câu hỏi phải nằm trong `ItemBankGate`. Test đã nạp sẵn trong `src/test/setup.ts`.
+
 **Danh sách đảo lúc chạy:** giao diện dùng `getSubjects()` (môn cố định `SUBJECTS` + "Đảo Của Em" tự soạn), không dùng thẳng `SUBJECTS`. `registry.test.ts` chỉ kiểm `SUBJECTS`.
 
 ## Cách mở rộng

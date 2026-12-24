@@ -20,6 +20,7 @@ import { answerSummary, emptyDraft, questionToDraft, type Draft } from "./studio
 import { PastePanel } from "./studio/PastePanel";
 import { MathPanel } from "./studio/MathPanel";
 import { BankPanel } from "./studio/BankPanel";
+import { ItemBankGate } from "../components/ItemBankGate";
 import { QuestionForm } from "./studio/QuestionForm";
 import { QuestionPreview } from "./studio/QuestionPreview";
 import { SetSheet } from "./studio/SetSheet";
@@ -215,7 +216,9 @@ export function QuestionStudio() {
         }}
       />
 
-      <BankPanel onAdd={(qs) => save([...questions, ...qs.map((q) => ({ id: crypto.randomUUID(), ...q, ...setFields(current) }))])} />
+      <ItemBankGate fallback={null}>
+        <BankPanel onAdd={(qs) => save([...questions, ...qs.map((q) => ({ id: crypto.randomUUID(), ...q, ...setFields(current) }))])} />
+      </ItemBankGate>
       <MathPanel onAdd={(qs) => save([...questions, ...qs.map((q) => ({ id: crypto.randomUUID(), ...q, ...setFields(current) }))])} />
       <PastePanel set={current.id ? { setId: current.id, setName: current.name } : undefined} onAdd={(qs) => save([...questions, ...qs.map((q) => ({ ...q, ...setFields(current) }))])} />
 

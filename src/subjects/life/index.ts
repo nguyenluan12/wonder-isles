@@ -1,5 +1,4 @@
 import type { Item, Lesson, SubjectModule } from "../../content/types";
-import items from "./items.json";
 import lessons from "./lessons.json";
 
 const nodes = (id: string, guardian: string) => [
@@ -41,5 +40,5 @@ export const lifeSubject: SubjectModule = {
     { id: "nha-cay-ban-be", islandId: "cuoc-song", name: "Nhà Cây Bạn Bè", skills: ["life.feelings", "life.kindness"], nodes: nodes("nha-cay-ban-be", "Hộ Vệ Nhà Cây") },
   ],
   lessons: lessons as Lesson[],
-  items: items as Item[],
+  loadItems: () => import("./items.json").then((m) => m.default as unknown as Item[]),
 };

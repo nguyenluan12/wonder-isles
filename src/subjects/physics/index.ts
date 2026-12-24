@@ -1,5 +1,4 @@
 import type { Item, Lesson, SubjectModule } from "../../content/types";
-import items from "./items.json";
 import lessons from "./lessons.json";
 
 export const physicsSubject: SubjectModule = {
@@ -108,6 +107,6 @@ export const physicsSubject: SubjectModule = {
     },
   ],
   // JSON được kiểm tra đầy đủ bằng schema trong registry.test.ts.
-  items: items as unknown as Item[],
+  loadItems: () => import("./items.json").then((m) => m.default as unknown as Item[]),
   lessons: lessons as unknown as Lesson[],
 };

@@ -28,6 +28,7 @@ import { Companion } from "../components/Companion";
 import { GoalCard } from "../components/home/GoalCard";
 import { RoomScene } from "../components/home/RoomScene";
 import { GuardianVisit } from "../components/home/GuardianVisit";
+import { ItemBankGate } from "../components/ItemBankGate";
 import { KnowledgeTree } from "../components/home/KnowledgeTree";
 import { GarageCard } from "../components/home/GarageCard";
 import { ClassHomesCard } from "../components/home/ClassHomesCard";
@@ -162,7 +163,11 @@ function Home() {
           <RoomScene room={garden} layout={visibleLayout(profile.home, profile.ledger, "garden")} mini />
           <span className="dh-label">{garden.name}</span>
         </button>
-        {visitor && <GuardianVisit regionId={visitor} tier={profile.tier} />}
+        {visitor && (
+          <ItemBankGate fallback={null}>
+            <GuardianVisit regionId={visitor} tier={profile.tier} />
+          </ItemBankGate>
+        )}
         </div>
         {[playground, pond].map((area) => {
           const layout = visibleLayout(profile.home, profile.ledger, area.id);

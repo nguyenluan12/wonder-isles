@@ -6,7 +6,7 @@ import { ProfilesScreen } from "./shell/screens/ProfilesScreen";
 import { useGame } from "./state/GameProvider";
 import { earnedBadges } from "./core/badges";
 import { badgeInputOf } from "./shell/hooks";
-import { Asset } from "./shell/components/Asset";
+import { ItemBankGate, LoadingIsland } from "./shell/components/ItemBankGate";
 import { IrisLayer } from "./shell/components/Iris";
 
 // Màn hồ sơ tải ngay; các màn khác tải khi cần để mở app nhanh hơn.
@@ -74,11 +74,7 @@ function AnimatedRoutes() {
       transition={{ duration: 0.28, ease: "easeOut" }}
     >
       <Suspense
-        fallback={
-          <div className="screen screen-center sea loading">
-            <Asset k="ui-island" size="xxl" decorative />
-          </div>
-        }
+        fallback={<LoadingIsland />}
       >
         <Routes location={location}>
           <Route path="/" element={<ProfilesScreen />} />
@@ -88,15 +84,15 @@ function AnimatedRoutes() {
             <Route path="/map" element={<MapScreen />} />
             <Route path="/island/:islandId" element={<IslandScreen />} />
             <Route path="/region/:regionId" element={<RegionScreen />} />
-            <Route path="/play/:regionId/:nodeId" element={<PlayScreen />} />
-            <Route path="/patrol/:regionId" element={<PlayScreen patrol />} />
+            <Route path="/play/:regionId/:nodeId" element={<ItemBankGate><PlayScreen /></ItemBankGate>} />
+            <Route path="/patrol/:regionId" element={<ItemBankGate><PlayScreen patrol /></ItemBankGate>} />
             <Route path="/shop" element={<ShopScreen />} />
             <Route path="/home" element={<HomeScreen />} />
             <Route path="/home/:roomId" element={<RoomScreen />} />
             <Route path="/badges" element={<BadgesScreen />} />
             <Route path="/certificate/:regionId" element={<CertificateScreen />} />
           </Route>
-          {import.meta.env.DEV && <Route path="/dev/gallery" element={<DevGallery />} />}
+          {import.meta.env.DEV && <Route path="/dev/gallery" element={<ItemBankGate><DevGallery /></ItemBankGate>} />}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>

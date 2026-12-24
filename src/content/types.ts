@@ -83,8 +83,10 @@ export type SubjectModule = {
   regions: Region[];
   skills: Skill[];
   lessons: Lesson[];
-  /** Ngân hàng câu hỏi biên soạn sẵn. */
+  /** Ngân hàng câu hỏi biên soạn sẵn (với môn có `loadItems`: chỉ có sau `loadItemBanks()` — xem `content/bank.ts`). */
   items?: Item[];
+  /** Tải ngân hàng câu (import động, để gói mở app nhẹ). */
+  loadItems?: () => Promise<Item[]>;
   /** Bộ sinh câu hỏi theo tham số. */
   generate?: (req: GenerateRequest) => Item[];
 };
