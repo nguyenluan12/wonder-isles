@@ -3,6 +3,7 @@ import { DOTS_SHAPES } from "../../subjects/math/dots";
 import { LighthouseCinematic } from "../components/LighthouseCinematic";
 import { countingMemoryItem } from "../../subjects/math/generator";
 import { mulberry32 } from "../../lib/random";
+import { generatePatterns, PATTERN_SKILL } from "../../subjects/math/patterns";
 import { getPlugin } from "../../minigames/registry";
 import { GUARDIANS } from "../components/character/guardians";
 import { GuardianFace } from "../components/GuardianFace";
@@ -38,6 +39,16 @@ export function DevGallery() {
         <h2>Đọc thước</h2>
         <RulerDemo />
         <GuardianFace regionId="xuong-thuoc-do" size="xxl" />
+      </section>
+      <section className="dev-thermo">
+        <h2>Nhiệt kế</h2>
+        <ThermoDemo />
+        <GuardianFace regionId="vuon-nhiet-do" size="xxl" />
+      </section>
+      <section className="dev-pattern">
+        <h2>Tìm quy luật</h2>
+        <PatternDemo tier="mam" />
+        <PatternDemo tier="tan" />
       </section>
       <section className="dev-sound">
         <h2>Thí nghiệm âm thanh</h2>
@@ -127,6 +138,18 @@ function RulerDemo() {
   const payload = { asset: "pencil", label: "bút chì", start: 2, length: 7, choices: [{ id: "a", text: "7" }, { id: "w0", text: "9", errorTag: "length.ruler" }, { id: "w1", text: "8" }], answerId: "a" };
   const item = { id: "dev.ruler", skillId: "math.length", tier: "choi", difficulty: 3, minigame: "ruler-read", prompt: "?", hints: ["", "", ""], payload };
   return <Component item={item as never} tier="choi" hintLevel={2} onAnswer={() => undefined} />;
+}
+
+function ThermoDemo() {
+  const { Component } = getPlugin("thermometer-read");
+  const item = (physicsSubject.items ?? []).find((i) => i.minigame === "thermometer-read")!;
+  return <Component item={item} tier={item.tier} hintLevel={2} onAnswer={() => undefined} />;
+}
+
+function PatternDemo({ tier }: { tier: "mam" | "tan" }) {
+  const { Component } = getPlugin("pattern-next");
+  const [item] = generatePatterns({ skillId: PATTERN_SKILL, tier, difficulty: 4, count: 1, seed: 5 });
+  return <Component item={item} tier={tier} hintLevel={2} onAnswer={() => undefined} />;
 }
 
 function SoundDemo() {
