@@ -27,6 +27,7 @@ export const vietnameseSubject: SubjectModule = {
     { id: "vi.spelling", name: "Chính tả: c/k, g/gh, ng/ngh", gdptRef: "GDPT 2018 – Tiếng Việt lớp 1–2: quy tắc chính tả", tiers: ["choi", "tan"] },
     { id: "vi.sentences", name: "Câu & dấu câu", gdptRef: "GDPT 2018 – Tiếng Việt lớp 2–3: câu, dấu câu", tiers: ["tan"] },
     { id: "vi.rhymes", name: "Vần & âm cuối", gdptRef: "GDPT 2018 – Tiếng Việt lớp 1–2: vần, chính tả âm cuối n/ng, t/c; Mầm: nghe tiếng cùng vần", tiers: ["mam", "choi", "tan"] },
+    { id: "vi.folk", name: "Câu đố, thành ngữ & tục ngữ", gdptRef: "GDPT 2018 – Tiếng Việt lớp 1–3: câu đố, đồng dao; lớp 3: thành ngữ so sánh, tục ngữ quen thuộc", tiers: ["mam", "choi", "tan"] },
     { id: "vi.reading", name: "Đọc hiểu đoạn ngắn", gdptRef: "GDPT 2018 – Tiếng Việt lớp 1–3: đọc hiểu văn bản tự sự, miêu tả; Mầm: nghe kể chuyện", tiers: ["mam", "choi", "tan"] },
   ],
   regions: [
@@ -34,6 +35,7 @@ export const vietnameseSubject: SubjectModule = {
     { id: "pho-tu-ngu", islandId: "chu-viet", name: "Phố Từ Ngữ", skills: ["vi.words", "vi.spelling", "vi.sentences"], nodes: nodes("pho-tu-ngu", "Hộ Vệ Phố Từ Ngữ") },
     { id: "vuon-van", islandId: "chu-viet", name: "Vườn Vần", skills: ["vi.rhymes"], nodes: nodes("vuon-van", "Hộ Vệ Vườn Vần") },
     { id: "thu-vien-truyen", islandId: "chu-viet", name: "Thư Viện Truyện", skills: ["vi.reading"], nodes: nodes("thu-vien-truyen", "Hộ Vệ Thư Viện Truyện") },
+    { id: "san-dinh-cau-do", islandId: "chu-viet", name: "Sân Đình Câu Đố", skills: ["vi.folk"], nodes: nodes("san-dinh-cau-do", "Hộ Vệ Sân Đình") },
   ],
   lessons: lessons as Lesson[],
   items: items as Item[],

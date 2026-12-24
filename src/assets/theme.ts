@@ -345,6 +345,12 @@ export const THEME: Record<string, AssetDef> = {
   "guardian-pho-tu-ngu": { emoji: "🦊", label: "Cáo Hộ Vệ" },
   "guardian-vuon-van": { emoji: "🐝", label: "Ong Hộ Vệ" },
   "guardian-thu-vien-truyen": { emoji: "🐻", label: "Gấu Hộ Vệ" },
+  "guardian-san-dinh-cau-do": { emoji: "🐢", label: "Rùa Vàng Hộ Vệ" },
+  // Sân Đình Câu Đố
+  rooster: { emoji: "🐓", label: "con gà trống" },
+  buffalo: { emoji: "🐃", label: "con trâu" },
+  parrot: { emoji: "🦜", label: "con vẹt" },
+  comb: { emoji: "🪮", label: "cái lược" },
   drum: { emoji: "🥁", label: "cái trống" },
   bell: { emoji: "🔔", label: "cái chuông" },
   trumpet: { emoji: "🎺", label: "kèn trumpet" },

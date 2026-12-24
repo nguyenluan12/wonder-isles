@@ -419,6 +419,9 @@ Kỹ năng `math.geometry` [tan], bộ sinh `subjects/math/geometry.ts`: d1–2 
 - Thẻ lỗi `heat.hotcold|safety|clothes|state|conduct|thermometer|temps` (có mẹo ở nhà). Hộ Vệ Chim Cánh Cụt quàng khăn (`scarf` trong `guardians.tsx`). Khóa hình mới: `soup`, `kettle`, `steam`, `hot-face`, `cold-face`, `chocolate`, `butter`, `shirt`.
 - Khu nhà: bộ sưu tập **Mùa Đông Ấm Áp** `mua-dong` (cốc ca cao, khăn len, găng tay len, nến thơm, nhiệt kế treo tường, người tuyết ở Vườn/Sân chơi) — xong được ở phòng khách hoặc phòng ngủ. E2E bé 8 tuổi đọc nhiệt kế ở Vườn Nhiệt Độ.
 
+## Sân Đình Câu Đố — vùng Tiếng Việt thứ 5 (2026-12-24)
+`san-dinh-cau-do`, kỹ năng `vi.folk`: câu đố dân gian (Mầm nghe đố, chạm hình), thành ngữ so sánh (chậm như rùa, nhanh như cắt, hiền như bụt, nói như vẹt…), tục ngữ (Uống nước nhớ nguồn, Có công mài sắt…, Lá lành đùm lá rách, Gần mực thì đen…) — ý nghĩa, điền tiếp, ghép vế, sắp xếp. Mã `vi5.<dải>.NNN` (Mầm 18, Chồi 21, Tán 22). Thẻ lỗi `vi.riddle|idiom|proverb`. Hộ Vệ Rùa Vàng — thêm tùy chọn `shell` (mai rùa sau thân) trong `guardians.tsx`. Khóa hình mới `rooster`, `buffalo`, `parrot`, `comb`. Nội dung sinh bằng script tạm; JSON là bản gốc.
+
 ## Lớp Học Vui — vùng tiếng Anh thứ 5 (2026-12-24)
 `lop-hoc-vui`, kỹ năng `en.school` (đồ dùng học tập, lời cô dặn: Stand up / Sit down / Open your book / Raise your hand / Be quiet…) và `en.body` (bộ phận cơ thể, người trong gia đình), cả 3 dải (`en5.<dải>.NNN`: Mầm 24 câu nghe-chạm hình, lật thẻ có tiếng, phân loại; Chồi 22; Tán 22 — câu hỏi tiếng Anh "You hear with your…", sắp xếp câu, số nhiều feet/teeth). Thẻ lỗi `en.school-things|instructions|body|family`. Hộ Vệ Gấu Koala Cô Giáo đeo kính. Khóa hình mới `pen`, `hand`, `leg`, `raise-hand`, `shush`, `stand`.
 

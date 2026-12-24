@@ -12,9 +12,9 @@ npm run build      # bản build PWA trong dist/
 Lần đầu chạy E2E cần cài trình duyệt cho Playwright: `npx playwright install chromium`.
 
 ## Có gì trong game
-- **5 đảo, 23 vùng:**
+- **5 đảo, 24 vùng:**
   - **Đảo Số Học (Toán):** Rừng Cộng Trừ, Bãi Hình Khối (hình phẳng, khối, góc), Núi Nhân Chia, Chợ Đồng Hồ (so sánh số, xem giờ, tiền Việt Nam), Xưởng Thước Đo (so sánh to–nhỏ, đọc thước, đổi đơn vị, phân số, chu vi – diện tích). Câu hỏi sinh tự động, không giới hạn.
-  - **Đảo Chữ Việt:** Làng Chữ Cái, Phố Từ Ngữ, Vườn Vần, Thư Viện Truyện (331 câu).
+  - **Đảo Chữ Việt:** Làng Chữ Cái, Phố Từ Ngữ, Vườn Vần, Thư Viện Truyện, Sân Đình Câu Đố (424 câu).
   - **Đảo Ngôn Từ (Tiếng Anh):** Chợ Cảng, Vườn Thú, Nhà Của Em, Góc Truyện Tranh, Lớp Học Vui (455 câu).
   - **Đảo Năng Lượng (Khoa học):** Hồ Chìm Nổi, Thung Lũng Nam Châm, Xưởng Ánh Sáng, Đồi Âm Thanh, Vườn Nhiệt Độ (469 câu).
   - **Đảo Cuộc Sống (Tự nhiên & Xã hội, kỹ năng an toàn):** Vườn Cơ Thể, Phố An Toàn, Rừng Thiên Nhiên, Làng Của Em (258 câu).

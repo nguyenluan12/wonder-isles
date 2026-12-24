@@ -294,7 +294,10 @@
     "en_school-things": "Nhầm tên tiếng Anh của đồ dùng học tập",
     "en_instructions": "Chưa hiểu lời hướng dẫn tiếng Anh trong lớp",
     "en_body": "Nhầm tên tiếng Anh các bộ phận cơ thể",
-    "en_family": "Nhầm tên tiếng Anh người trong gia đình"
+    "en_family": "Nhầm tên tiếng Anh người trong gia đình",
+    "vi_riddle": "Chưa đoán đúng câu đố",
+    "vi_idiom": "Nhầm thành ngữ so sánh",
+    "vi_proverb": "Chưa hiểu nghĩa câu tục ngữ"
   },
   "minigame": {
     "listenAgain": "Nghe lại",
@@ -649,7 +652,8 @@
       "rung-thien-nhien": "Ta giữ rừng qua bốn mùa nắng mưa, cây cối và muông thú đều là bạn của ta.",
       "lang-cua-em": "Sáng nào ta cũng gáy gọi cả làng dậy: ông bà, bố mẹ, thầy cô và các bạn.",
       "vuon-nhiet-do": "Ta đứng giữa băng tuyết mà vẫn ấm — vì ta biết thứ gì giữ nhiệt, thứ gì không.",
-      "lop-hoc-vui": "Lớp của ta vui lắm, nhưng chỉ bạn nào nghe hiểu lời cô dặn bằng tiếng Anh mới qua được!"
+      "lop-hoc-vui": "Lớp của ta vui lắm, nhưng chỉ bạn nào nghe hiểu lời cô dặn bằng tiếng Anh mới qua được!",
+      "san-dinh-cau-do": "Ta là Rùa Vàng giữ sân đình. Ai giải được câu đố của ông cha, ta mới mở cổng cho qua!"
     }
   },
   "evolve": {
@@ -818,7 +822,10 @@
     "en_school-things": "Dán nhãn tiếng Anh lên hộp bút của con (pencil, ruler, crayon). Mỗi tối soạn cặp, con đọc tên từng món trước khi cho vào.",
     "en_instructions": "Chơi trò “cô giáo bảo”: bố mẹ nói “Stand up!”, “Sit down!”, “Raise your hand!”, con làm theo; rồi đổi vai để con ra lệnh.",
     "en_body": "Hát bài “Head, Shoulders, Knees and Toes” cùng con, chạm vào từng bộ phận khi hát. Lúc tắm, hỏi “Where is your nose?”.",
-    "en_family": "Xem ảnh gia đình cùng con và giới thiệu bằng tiếng Anh: “This is my mother”, “This is my grandpa”."
+    "en_family": "Xem ảnh gia đình cùng con và giới thiệu bằng tiếng Anh: “This is my mother”, “This is my grandpa”.",
+    "vi_riddle": "Mỗi tối đố con một câu đố dân gian. Rồi để con tự nghĩ câu đố về một đồ vật trong nhà — tả mà không nói tên — cho bố mẹ đoán.",
+    "vi_idiom": "Khi kể chuyện, dùng thành ngữ đúng chỗ: “con chạy nhanh như cắt!”, “em bé ngủ ngon như mèo”. Hỏi con: con vật nào chậm nhất, khỏe nhất?",
+    "vi_proverb": "Chọn một câu tục ngữ mỗi tuần, dán lên tủ lạnh. Kể một chuyện thật trong nhà hợp với câu đó (vd. cả nhà cùng dọn dẹp — “một cây làm chẳng nên non”)."
   },
   "assign": {
     "title": "Giao bài",

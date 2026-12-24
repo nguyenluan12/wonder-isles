@@ -94,6 +94,13 @@ export const FUN_FACTS: Record<string, readonly string[]> = {
     "Âm cuối n và ng dễ nhầm: “con lươn” bơi dưới bùn, còn “lương” là tiền công.",
     "Tiếng Việt có khoảng 150 vần khác nhau, từ dễ như “a” tới khó như “uyên”, “ươu”.",
   ],
+  "san-dinh-cau-do": [
+    "Ngày xưa, trẻ em làng quê hay ra sân đình chơi ô ăn quan, kéo co và đố nhau những câu đố vui.",
+    "Câu đố dân gian thường có vần, như “Con gì ăn no, bụng to mắt híp” — để dễ nhớ, dễ đọc.",
+    "Truyền thuyết kể rằng Rùa Vàng đã cho vua An Dương Vương chiếc móng làm nỏ thần.",
+    "“Tục ngữ” là câu nói ngắn của ông cha, chứa một bài học hay kinh nghiệm sống.",
+    "Con trâu được gọi là “đầu cơ nghiệp” vì ngày xưa nhà nông cần trâu để cày ruộng.",
+  ],
   "thu-vien-truyen": [
     "Đọc to mỗi ngày 10 phút giúp em đọc nhanh hơn và hiểu bài tốt hơn.",
     "Truyện cổ tích Việt Nam như Tấm Cám, Thánh Gióng đã được ông bà kể cho con cháu qua hàng trăm năm.",

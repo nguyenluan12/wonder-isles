@@ -30,6 +30,8 @@ type Def = {
   panda?: boolean;
   /** Khăn len đỏ quàng cổ, một vạt buông xuống (Chim Cánh Cụt). */
   scarf?: boolean;
+  /** Mai rùa khum sau lưng, hoa văn lục giác (Rùa Vàng). */
+  shell?: boolean;
 };
 
 /** Cánh dơi bên trái: từ vai xòe ra, mép dưới lượn sóng ba múi. */
@@ -72,6 +74,8 @@ export const GUARDIANS: Record<string, Def> = {
   "rung-thien-nhien": { p: pal("#c2410c", "#fb923c", "#9a3412", "#431407", "#fed7aa", "#65a30d", "#3f6212", "#451a03"), ears: "tuft", snout: "muzzle", whiskers: true },
   // Ếch Kể Chuyện đội mũ tốt nghiệp (Góc Truyện Tranh).
   // Gấu Koala Cô Giáo: xám bạc, tai tròn lông trắng, đeo kính (Lớp Học Vui).
+  // Rùa Vàng (Kim Quy) mai xanh ngọc: thân vàng, không tai, mỏ tù (Sân Đình Câu Đố).
+  "san-dinh-cau-do": { p: pal("#eab308", "#fde68a", "#a16207", "#3f2a04", "#fef9c3", "#22c55e", "#14532d", "#78350f"), snout: "muzzle", shell: true },
   "lop-hoc-vui": { p: pal("#94a3b8", "#e2e8f0", "#64748b", "#1e293b", "#f8fafc", "#f9a8d4", "#9d174d", "#1e293b"), ears: "round", snout: "muzzle", glasses: true },
   "goc-truyen": { p: pal("#22c55e", "#bbf7d0", "#15803d", "#052e16", "#f0fdf4", "#f472b6", "#9d174d", "#facc15"), spots: true, cap: true },
   "nha-cua-em": { p: pal("#fb923c", "#fed7aa", "#c2410c", "#431407", "#fff7ed", "#f9a8d4", "#be185d", "#16a34a"), ears: "point", snout: "muzzle", whiskers: true },
@@ -141,6 +145,15 @@ export function GuardianArt({ regionId, mood = "idle" }: { regionId: string; moo
             <g className="g-wing-r">
               <path d={mirror(BAT_WING)} />
               <path d={mirror("M28 60 L4 44 M27 64 L5 64 M28 68 L15 72")} fill="none" strokeWidth={1.4} opacity={0.6} />
+            </g>
+          </g>
+        )}
+        {def.shell && (
+          <g className="g-shell" stroke={p.line} strokeWidth={S} strokeLinejoin="round">
+            <path d="M3 98 C-2 40 26 4 60 4 C94 4 122 40 117 98 C112 104 8 104 3 98 Z" fill={p.accent} />
+            {/* vân mai: các ô quanh viền ló ra sau thân */}
+            <g fill="none" stroke={p.accentLine} strokeWidth={2.2} strokeLinecap="round">
+              <path d="M60 4 L60 20 M34 10 L40 24 M86 10 L80 24 M14 30 L24 38 M106 30 L96 38 M5 58 L16 60 M115 58 L104 60 M5 84 L18 84 M115 84 L102 84" />
             </g>
           </g>
         )}
