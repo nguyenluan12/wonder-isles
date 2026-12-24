@@ -55,6 +55,8 @@ describe("printable worksheet", () => {
     expect(ids("mam")).not.toContain("math.length");
     expect(ids("choi")).toContain("math.length");
     expect(ids("mam")).toContain("math.add");
+    expect(ids("mam")).not.toContain("math.patterns");
+    expect(ids("choi")).toContain("math.patterns");
   });
 
   it("prints perimeter and area problems as one written line with the unit after the blank", () => {
@@ -73,6 +75,17 @@ describe("printable worksheet", () => {
       const m = /^Cạnh hình vuông có chu vi (\d+) cm =$/.exec(p.question);
       expect(m, p.question).toBeTruthy();
       expect(p.answer * 4).toBe(Number(m![1]));
+    }
+  });
+
+  it("prints number sequences with the next number left blank, even when the child is little", () => {
+    for (const [tier, d] of [["mam", 1], ["choi", 1], ["tan", 5]] as const) {
+      const problems = worksheetProblems("math.patterns", tier, d, 11, 8);
+      expect(problems.length, tier).toBeGreaterThanOrEqual(6);
+      for (const p of problems) {
+        expect(p.sequence).toBe(true);
+        expect(p.question).toMatch(/^(\d+, ){3,}$/);
+      }
     }
   });
 });

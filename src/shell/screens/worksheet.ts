@@ -2,18 +2,26 @@
  * Phiếu luyện tập in được: phép tính viết (không lời văn, không trò chơi) theo kỹ năng + độ khó của bé.
  * Thuần — test ở worksheet.test.ts.
  */
-import type { Difficulty, NumberInputPayload, RulerReadPayload, Skill, Tier } from "../../content/types";
+import type { Difficulty, NumberInputPayload, PatternNextPayload, RulerReadPayload, Skill, Tier } from "../../content/types";
 import type { ProfileProgress } from "../../platform/storage/model";
 import { generateMath } from "../../subjects/math/generator";
+import { PATTERN_SKILL } from "../../subjects/math/patterns";
 
 /**
  * `unit`: đơn vị in sau ô trống (đo lường: "3 m = ___ cm").
  * `ruler`: vẽ thước với vật nằm trên đó — bé đọc rồi viết độ dài ("Bút chì dài ___ cm").
+ * `sequence`: dãy số có quy luật, bé viết số tiếp theo ("3, 6, 12, 24, ___").
  */
-export type WorksheetProblem = { question: string; answer: number; unit?: string; ruler?: Pick<RulerReadPayload, "asset" | "label" | "start" | "length"> };
+export type WorksheetProblem = {
+  question: string;
+  answer: number;
+  unit?: string;
+  ruler?: Pick<RulerReadPayload, "asset" | "label" | "start" | "length">;
+  sequence?: true;
+};
 /** Phiếu đo lường có tối đa chừng này câu thước (mỗi câu chiếm cả hàng). */
 export const MAX_RULER_LINES = 3;
-export const WORKSHEET_SKILLS = ["math.add", "math.sub", "math.mul", "math.div", "math.length", "math.area"] as const;
+export const WORKSHEET_SKILLS = ["math.add", "math.sub", "math.mul", "math.div", "math.length", "math.area", "math.patterns"] as const;
 
 /**
  * Câu chu vi/diện tích là lời văn (không có `expression`): chuyển thành một dòng viết.
@@ -31,9 +39,23 @@ export function worksheetProblems(skillId: string, tier: Tier, difficulty: Diffi
   const seen = new Set<string>();
   // Mầm làm bằng hình, không viết phép tính: phiếu dùng mức dễ nhất của Chồi.
   const writtenTier: Tier = tier === "mam" ? "choi" : tier;
+  // Quy luật ở Chồi mức 1–2 là dãy hình (không viết được): phiếu dùng dãy số từ mức 3.
+  const writtenDifficulty = (skillId === PATTERN_SKILL && writtenTier === "choi" ? Math.max(3, tier === "mam" ? 1 : difficulty) : tier === "mam" ? 1 : difficulty) as Difficulty;
   for (let i = 0; i < count * 40 && out.length < count; i++) {
     // count 2: bộ sinh chỉ đổi sang "lật thẻ" khi xin đúng 1 câu.
-    const [item] = generateMath({ skillId, tier: writtenTier, difficulty: tier === "mam" ? 1 : difficulty, count: 2, seed: seed * 7919 + i });
+    const [item] = generateMath({ skillId, tier: writtenTier, difficulty: writtenDifficulty, count: 2, seed: seed * 7919 + i });
+    if (item?.minigame === "pattern-next") {
+      // Chỉ dãy số có ô trống ở cuối: "3, 6, 12, 24, ___".
+      const p = item.payload as PatternNextPayload;
+      const gap = p.cells.indexOf(null);
+      const answer = Number(p.choices.find((c) => c.id === p.answerId)?.text);
+      if (gap !== p.cells.length - 1 || p.cells.some((c) => c && c.text === undefined) || !Number.isInteger(answer)) continue;
+      const question = p.cells.slice(0, gap).map((c) => `${c!.text}, `).join("");
+      if (seen.has(question)) continue;
+      seen.add(question);
+      out.push({ question, answer, sequence: true });
+      continue;
+    }
     if (item?.minigame === "ruler-read") {
       const { asset, label, start, length } = item.payload as RulerReadPayload;
       const question = `${label[0]!.toUpperCase()}${label.slice(1)} dài`;
@@ -71,8 +93,8 @@ export const wideLine = (question: string) => question.length > 24;
 
 /** Kỹ năng Toán viết được cho dải tuổi; mặc định là kỹ năng đã học mà thành thạo thấp nhất. */
 export function worksheetSkills(mathSkills: readonly Skill[], tier: Tier, progress: ProfileProgress): { skills: Skill[]; preferred: Skill | null } {
-  // Mầm học đo lường bằng so sánh hình (to/nhỏ…), chưa có đơn vị để viết.
-  const skills = mathSkills.filter((k) => (WORKSHEET_SKILLS as readonly string[]).includes(k.id) && k.tiers.includes(tier) && !(tier === "mam" && k.id === "math.length"));
+  // Mầm học đo lường bằng so sánh hình (to/nhỏ…), quy luật bằng dãy hình — chưa viết được.
+  const skills = mathSkills.filter((k) => (WORKSHEET_SKILLS as readonly string[]).includes(k.id) && k.tiers.includes(tier) && !(tier === "mam" && (k.id === "math.length" || k.id === PATTERN_SKILL)));
   const started = skills.filter((k) => progress.skills[k.id]).sort((a, b) => progress.skills[a.id]!.mastery - progress.skills[b.id]!.mastery);
   return { skills, preferred: started[0] ?? skills[0] ?? null };
 }

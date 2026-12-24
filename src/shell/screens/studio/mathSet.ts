@@ -57,7 +57,9 @@ export function mathQuestions({ skillId, level, count, kind, seed }: MathRequest
     .slice(0, count)
     .map((p): Omit<CustomQuestion, "id"> => {
       if (p.ruler) return { kind: "ruler", prompt: rulerPrompt(p.ruler.label), answers: [], ruler: { asset: p.ruler.asset, start: p.ruler.start, length: p.ruler.length } };
-      const prompt = `${p.question} = ?`.replace(/\s*=\s*=\s*\?$/, " = ?") + (p.unit ? ` ${p.unit}` : "");
+      const prompt = p.sequence
+        ? `Số tiếp theo của dãy ${p.question.replace(/,\s*$/, "")} là số nào?`
+        : `${p.question} = ?`.replace(/\s*=\s*=\s*\?$/, " = ?") + (p.unit ? ` ${p.unit}` : "");
       if (kind === "number") return { kind: "number" as const, prompt, answers: [String(p.answer)] };
       return { kind: "choice" as const, prompt, answers: [p.answer, ...nearMisses(p.answer, rng)].map(String) };
     });

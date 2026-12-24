@@ -62,4 +62,13 @@ describe("mathQuestions", () => {
     const keys = hard.map((q) => JSON.stringify(q.ruler));
     expect(new Set(keys).size).toBe(keys.length);
   });
+
+  it("turns number sequences into questions about the next number", () => {
+    const qs = mathQuestions({ skillId: "math.patterns", level: 0, count: 6, kind: "choice", seed: 3 });
+    expect(qs).toHaveLength(6);
+    for (const q of qs) {
+      expect(q.prompt).toMatch(/^Số tiếp theo của dãy (\d+, )+\d+ là số nào\?$/);
+      expect(questionProblem({ ...q, id: "x" })).toBeNull();
+    }
+  });
 });
