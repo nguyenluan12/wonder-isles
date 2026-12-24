@@ -385,9 +385,24 @@ describe("reading a ruler", () => {
     expect(questionProblem({ ...rulerQ(1), ruler: undefined })).toBe("ruler");
   });
 
+  it("reads `Câu hỏi | thước: chìa khóa 3-8` from a pasted line (object by name, from mark 3 to mark 8)", () => {
+    const r = parsePastedQuestions("Chìa khóa dài mấy cm? | thước: chìa khóa 3-8\n| Thước: Bút chì 0 – 6\nCái gì? | thước: con voi 0-6\nDài quá | thước: bút chì 5-20");
+    expect(r.questions[0]).toMatchObject({ kind: "ruler", prompt: "Chìa khóa dài mấy cm?", answers: [], ruler: { asset: "key", start: 3, length: 5 } });
+    expect(r.questions[1]).toMatchObject({ kind: "ruler", prompt: "Bút chì dài bao nhiêu xăng-ti-mét?", ruler: { asset: "pencil", start: 0, length: 6 } });
+    expect(r.errors.map((e) => e.line)).toEqual([3, 4]);
+  });
+
   it("travels in question files and class sets", () => {
     const file = parseQuestionsFile(exportQuestions([rulerQ(1)]));
     expect(file.ok && file.value[0].ruler).toEqual({ asset: "pencil", start: 2, length: 7 });
     expect(parseSharedQuestions([rulerQ(2)])[0].ruler).toEqual({ asset: "pencil", start: 2, length: 7 });
+  });
+});
+
+describe("studio wording", () => {
+  it("has a name, a help line, a problem message and a paste example for every kind", async () => {
+    const vi = (await import("../i18n/vi.json")).default as { studio: Record<string, string> };
+    const { CUSTOM_KINDS } = await import("./custom");
+    for (const k of CUSTOM_KINDS) for (const key of [`kind_${k}`, `help_${k}`, `problem_${k}`, `pasteEx_${k}`]) expect(vi.studio[key], key).toBeTruthy();
   });
 });

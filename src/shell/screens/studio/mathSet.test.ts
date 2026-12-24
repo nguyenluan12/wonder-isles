@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { questionProblem } from "../../../content/custom";
-import { MATH_LEVELS, mathQuestions } from "./mathSet";
+import { MATH_LEVELS, mathQuestions, RULER_SKILL } from "./mathSet";
 
 describe("mathQuestions", () => {
   it("makes ready-to-play number questions at the chosen level, all different", () => {
@@ -39,5 +39,22 @@ describe("mathQuestions", () => {
     const qs = mathQuestions({ skillId: "math.length", level: 3, count: 6, kind: "number", seed: 4 });
     expect(qs).toHaveLength(6);
     for (const q of qs) expect(q.prompt).toMatch(/ = \? (cm|m|km|kg|g|l|ml)$/);
+  });
+
+  it("makes ruler-reading questions: from mark 0 at the first level, moved along the ruler later, never the same twice", () => {
+    const easy = mathQuestions({ skillId: RULER_SKILL, level: 0, count: 10, kind: "number", seed: 3 });
+    expect(easy).toHaveLength(10);
+    for (const q of easy) {
+      expect(q).toMatchObject({ kind: "ruler", answers: [] });
+      expect(q.ruler!.start).toBe(0);
+      expect(questionProblem({ id: "x", ...q })).toBeNull();
+    }
+    const hard = mathQuestions({ skillId: RULER_SKILL, level: 4, count: 10, kind: "choice", seed: 3 });
+    for (const q of hard) {
+      expect(q.ruler!.start).toBeGreaterThan(0);
+      expect(questionProblem({ id: "x", ...q })).toBeNull();
+    }
+    const keys = hard.map((q) => JSON.stringify(q.ruler));
+    expect(new Set(keys).size).toBe(keys.length);
   });
 });

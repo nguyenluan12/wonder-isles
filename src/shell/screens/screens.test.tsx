@@ -686,6 +686,15 @@ describe("question studio", () => {
     const saved = store.getState().customQuestions;
     expect(saved).toHaveLength(10);
     expect(saved.every((q) => q.kind === "choice" && q.setName === "Cộng trong phạm vi 10" && q.answers.length === 4)).toBe(true);
+
+    // Đọc thước: không cần chọn cách trả lời; danh sách cho biết vật nằm từ vạch nào và đáp số.
+    fireEvent.change(screen.getByLabelText("Phép tính"), { target: { value: "ruler" } });
+    fireEvent.change(screen.getByLabelText("Số câu"), { target: { value: "6" } });
+    expect(screen.queryByRole("radio", { name: "Chọn đáp án" })).not.toBeInTheDocument();
+    expect(within(screen.getByRole("list", { name: "Câu sẽ thêm" })).getAllByRole("listitem")[0]).toHaveTextContent(/dài bao nhiêu xăng-ti-mét \(vạch 0 → \d+\)\d+ cm/);
+    fireEvent.click(screen.getByRole("button", { name: "Thêm 6 câu Toán" }));
+    await waitFor(() => expect(store.getState().customQuestions).toHaveLength(16));
+    expect(store.getState().customQuestions.slice(10).every((q) => q.kind === "ruler" && q.ruler!.start === 0)).toBe(true);
   });
 
   it("gives sorting cards pictures by their names, so a 4-year-old can sort without reading", async () => {

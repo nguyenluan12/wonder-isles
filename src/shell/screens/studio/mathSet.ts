@@ -2,6 +2,8 @@ import type { CustomQuestion } from "../../../content/custom";
 import type { Difficulty, Tier } from "../../../content/types";
 import { mulberry32, shuffle } from "../../../lib/random";
 import { worksheetProblems } from "../worksheet";
+import { RULER_MAX_CM } from "../../../content/payloads";
+import { RULER_THINGS, rulerPrompt } from "../../../content/ruler";
 
 /** Các mức đề Toán tự động, từ dễ tới khó (dải tuổi + độ khó của bộ sinh). */
 export const MATH_LEVELS: readonly { key: string; tier: Tier; difficulty: Difficulty }[] = [
@@ -11,6 +13,28 @@ export const MATH_LEVELS: readonly { key: string; tier: Tier; difficulty: Diffic
   { key: "l4", tier: "tan", difficulty: 2 },
   { key: "l5", tier: "tan", difficulty: 4 },
 ];
+
+/** Lựa chọn "Đọc thước" trong danh sách phép tính: sinh câu `ruler` (bé đọc thước trên máy, phiếu in vẽ thước). */
+export const RULER_SKILL = "ruler";
+
+/** Câu đọc thước khác nhau: mức 1 đặt vật ở vạch 0, mức 2 lẫn lộn, từ mức 3 dời vật khỏi vạch 0 (phải lấy cuối trừ đầu). */
+function rulerQuestions(level: number, count: number, seed: number): Omit<CustomQuestion, "id">[] {
+  const rng = mulberry32(seed ^ 0x7275);
+  const out: Omit<CustomQuestion, "id">[] = [];
+  const seen = new Set<string>();
+  for (let tries = 0; out.length < count && tries < count * 40; tries++) {
+    const thing = RULER_THINGS[Math.floor(rng() * RULER_THINGS.length)]!;
+    const moved = level >= 2 || (level === 1 && rng() < 0.5);
+    const start = moved ? 1 + Math.floor(rng() * 5) : 0;
+    const maxLength = Math.min(level >= 3 ? 12 : 10, RULER_MAX_CM - start);
+    const length = 2 + Math.floor(rng() * (maxLength - 1));
+    const key = `${thing.asset}:${start}:${length}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push({ kind: "ruler", prompt: rulerPrompt(thing.label), answers: [], ruler: { asset: thing.asset, start, length } });
+  }
+  return out;
+}
 
 export type MathRequest = { skillId: string; level: number; count: number; kind: "number" | "choice"; seed: number };
 
@@ -24,6 +48,7 @@ function nearMisses(answer: number, rng: () => number): number[] {
 
 /** Đề Toán tự động thành câu hỏi của bộ đề (Điền số hoặc Trắc nghiệm). Không có id — nơi gọi gắn id và bộ đề. */
 export function mathQuestions({ skillId, level, count, kind, seed }: MathRequest): Omit<CustomQuestion, "id">[] {
+  if (skillId === RULER_SKILL) return rulerQuestions(level, count, seed);
   const { tier, difficulty } = MATH_LEVELS[level] ?? MATH_LEVELS[0]!;
   const rng = mulberry32(seed ^ 0x6d61);
   return worksheetProblems(skillId, tier, difficulty, seed, count * 2)

@@ -523,6 +523,7 @@
     "pasteEx_order": "Xếp từ bé đến lớn | 1 -> 5 -> 9 — sắp xếp",
     "pasteEx_pairs": "Nối từ | mèo = cat | chó = dog — nối cặp",
     "pasteEx_groups": "Con nào sống ở đâu? | Dưới nước: cá, tôm | Trên cạn: mèo, chó — xếp vào nhóm",
+    "pasteEx_ruler": "Chìa khóa dài mấy cm? | thước: chìa khóa 3-8 — đọc thước (vật từ vạch 3 đến vạch 8)",
     "pasteEx_passage": "> Bé Na có chú mèo tên Mướp… — đoạn văn đọc hiểu cho các câu bên dưới (dòng > trống để thôi)",
     "pasteEx_lang": "@en — các câu bên dưới bằng tiếng Anh (đọc giọng Anh); @vi để trở lại tiếng Việt",
     "pasteRead": "Đọc được {{count}} câu.",
@@ -572,7 +573,9 @@
     "rulerStart": "Bắt đầu ở vạch",
     "rulerLength": "Dài (cm)",
     "rulerHelpZero": "Vật đặt ở vạch 0 — dễ, hợp với bé mới học đo.",
-    "rulerHelpMoved": "Vật không đặt ở vạch 0 — bé phải lấy vạch cuối trừ vạch đầu. Đáp án sai có sẵn số ở đầu vật, để bắt lỗi quên trừ."
+    "rulerHelpMoved": "Vật không đặt ở vạch 0 — bé phải lấy vạch cuối trừ vạch đầu. Đáp án sai có sẵn số ở đầu vật, để bắt lỗi quên trừ.",
+    "mathRuler": "Đọc thước (đo độ dài bằng thước kẻ)",
+    "mathRulerLine": "{{prompt}} (vạch {{from}} → {{to}})"
   },
   "badges": {
     "title": "Bộ sưu tập huy hiệu",

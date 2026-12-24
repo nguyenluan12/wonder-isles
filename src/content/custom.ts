@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { hashString, mulberry32, shuffle } from "../lib/random";
 import { RULER_MAX_CM } from "./payloads";
-import { rulerHints, rulerThing, rulerWrongValues } from "./ruler";
+import { RULER_THINGS, rulerHints, rulerPrompt, rulerThing, rulerWrongValues } from "./ruler";
 import { TIERS, type Item, type Region, type SpeechLang, type SubjectModule, type Tier } from "./types";
 
 /** Dạng câu tự soạn, mỗi dạng ứng với một mini-game có sẵn. */
@@ -269,6 +269,14 @@ export function previewItem(q: CustomQuestion): Item | null {
 export type PasteResult = { questions: CustomQuestion[]; errors: { line: number; text: string }[] };
 
 const ORDER_SPLIT = /\s*(?:->|→)\s*/;
+/** "thước: chìa khóa 3-8" — vật (theo tên), từ vạch 3 đến vạch 8. */
+const RULER_PART = /^thước\s*:\s*(.+?)\s+(\d{1,2})\s*[-–]\s*(\d{1,2})$/iu;
+
+/** Vật trên thước theo tên gõ vào: "chìa khóa" khớp "chiếc chìa khóa". */
+function rulerByName(name: string): string | undefined {
+  const n = name.trim().toLocaleLowerCase("vi");
+  return RULER_THINGS.find((t) => t.label === n || t.label.endsWith(` ${n}`))?.asset;
+}
 /** "Tên nhóm: thẻ, thẻ" — tên nhóm phải có chữ cái (để "7:30" vẫn là đáp án trắc nghiệm). */
 const GROUP_PART = /^([^:]*\p{L}[^:]*):(.+)$/u;
 
@@ -280,6 +288,7 @@ const GROUP_PART = /^([^:]*\p{L}[^:]*):(.+)$/u;
  * - `Câu hỏi | bước 1 -> bước 2 -> bước 3` → sắp xếp
  * - `Câu hỏi | mèo = cat | chó = dog` → nối cặp
  * - `Câu hỏi | Dưới nước: cá, tôm | Trên cạn: mèo, chó` → xếp vào nhóm (2–3 nhóm, thẻ ngăn bằng dấu phẩy)
+ * - `Câu hỏi | thước: chìa khóa 3-8` → đọc thước (vật từ vạch 3 đến vạch 8; bỏ trống câu hỏi thì dùng câu mặc định)
  * - `> Đoạn văn…` → đoạn văn đọc hiểu cho các câu trắc nghiệm/đúng-sai bên dưới; `>` trống để thôi
  * - `@en` → các câu bên dưới bằng tiếng Anh (đọc giọng Anh); `@vi` để trở lại tiếng Việt
  */
@@ -304,7 +313,13 @@ export function parsePastedQuestions(text: string, set?: { setId: string; setNam
     const rest = parts.slice(1).filter(Boolean).map((p) => p.slice(0, ANSWER_MAX));
     let q: CustomQuestion | null = null;
     const base = { id: crypto.randomUUID(), prompt, ...(set?.setId ? set : {}) };
-    if (rest.length === 1 && rest[0].startsWith("=")) {
+    const ruler = rest.length === 1 ? RULER_PART.exec(rest[0]) : null;
+    if (ruler) {
+      const [, name, from, to] = ruler;
+      const asset = rulerByName(name) ?? "";
+      const start = Number(from);
+      q = { ...base, prompt: prompt || rulerPrompt(name.trim().toLocaleLowerCase("vi")), kind: "ruler", answers: [], ruler: { asset, start, length: Number(to) - start } };
+    } else if (rest.length === 1 && rest[0].startsWith("=")) {
       q = { ...base, kind: "number", answers: [rest[0].slice(1).trim()] };
     } else if (rest.length === 1 && /^(đúng|sai)$/i.test(rest[0])) {
       q = { ...base, kind: "truefalse", answers: [/^đúng$/i.test(rest[0]) ? TRUE : FALSE] };
