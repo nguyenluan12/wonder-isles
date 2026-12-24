@@ -17897,5 +17897,289 @@
       "minute": 0,
       "move": "both"
     }
+  },
+  {
+    "id": "en5.tan.041",
+    "skillId": "en.school",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "pattern-next",
+    "prompt": "Tháng nào còn thiếu?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lần lượt các tháng bằng tiếng Anh.",
+      "January là tháng 1, February tháng 2, March tháng 3…",
+      "Tháng còn thiếu là April (tháng 4)."
+    ],
+    "payload": {
+      "cells": [
+        {
+          "text": "January"
+        },
+        {
+          "text": "February"
+        },
+        {
+          "text": "March"
+        },
+        null
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "April"
+        },
+        {
+          "id": "w0",
+          "text": "May",
+          "errorTag": "en.months"
+        },
+        {
+          "id": "w1",
+          "text": "June",
+          "errorTag": "en.months"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "en5.tan.042",
+    "skillId": "en.school",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "pattern-next",
+    "prompt": "Tháng nào còn thiếu?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lần lượt các tháng bằng tiếng Anh.",
+      "January là tháng 1, February tháng 2, March tháng 3…",
+      "Tháng còn thiếu là July (tháng 7)."
+    ],
+    "payload": {
+      "cells": [
+        {
+          "text": "May"
+        },
+        {
+          "text": "June"
+        },
+        null,
+        {
+          "text": "August"
+        },
+        {
+          "text": "September"
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "April",
+          "errorTag": "en.months"
+        },
+        {
+          "id": "w1",
+          "text": "October",
+          "errorTag": "en.months"
+        },
+        {
+          "id": "a",
+          "text": "July"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "en5.tan.043",
+    "skillId": "en.school",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "pattern-next",
+    "prompt": "Tháng nào còn thiếu?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lần lượt các tháng bằng tiếng Anh.",
+      "January là tháng 1, February tháng 2, March tháng 3…",
+      "Tháng còn thiếu là October (tháng 10)."
+    ],
+    "payload": {
+      "cells": [
+        null,
+        {
+          "text": "November"
+        },
+        {
+          "text": "December"
+        },
+        {
+          "text": "January"
+        }
+      ],
+      "choices": [
+        {
+          "id": "w1",
+          "text": "August",
+          "errorTag": "en.months"
+        },
+        {
+          "id": "a",
+          "text": "October"
+        },
+        {
+          "id": "w0",
+          "text": "September",
+          "errorTag": "en.months"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "en5.tan.044",
+    "skillId": "en.school",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "What month comes after December?",
+    "promptLang": "en-US",
+    "hints": [
+      "Đọc kỹ câu hỏi tiếng Anh nhé.",
+      "December là tháng 12 — tháng cuối năm. Sau đó năm mới bắt đầu.",
+      "Sau December là January."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "January"
+        },
+        {
+          "id": "w0",
+          "text": "November",
+          "errorTag": "en.months"
+        },
+        {
+          "id": "w1",
+          "text": "February",
+          "errorTag": "en.months"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "en5.tan.045",
+    "skillId": "en.school",
+    "tier": "tan",
+    "difficulty": 1,
+    "minigame": "number-input",
+    "prompt": "How many months are there in a year?",
+    "promptLang": "en-US",
+    "hints": [
+      "Đọc kỹ câu hỏi tiếng Anh nhé.",
+      "“months” là tháng, “a year” là một năm.",
+      "Một năm có 12 tháng."
+    ],
+    "payload": {
+      "answer": 12,
+      "errorTags": [
+        {
+          "value": 7,
+          "tag": "en.months"
+        },
+        {
+          "value": 10,
+          "tag": "en.months"
+        }
+      ]
+    }
+  },
+  {
+    "id": "en5.tan.046",
+    "skillId": "en.school",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Which season is the hottest?",
+    "promptLang": "en-US",
+    "hints": [
+      "Đọc kỹ câu hỏi tiếng Anh nhé.",
+      "“hottest” là nóng nhất.",
+      "Mùa nóng nhất là summer (mùa hè)."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w1",
+          "asset": "tulip",
+          "text": "spring",
+          "errorTag": "en.months"
+        },
+        {
+          "id": "a",
+          "asset": "sun",
+          "text": "summer"
+        },
+        {
+          "id": "w0",
+          "asset": "snowman",
+          "text": "winter",
+          "errorTag": "en.months"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "en5.tan.047",
+    "skillId": "en.school",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "drag-match",
+    "prompt": "Ghép mỗi mùa tiếng Anh với tên tiếng Việt!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc từng từ thật chậm nhé.",
+      "summer là mùa hè, winter là mùa đông.",
+      "spring = mùa xuân · summer = mùa hè · autumn = mùa thu · winter = mùa đông"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "spring"
+          },
+          "right": {
+            "text": "mùa xuân"
+          }
+        },
+        {
+          "left": {
+            "text": "summer"
+          },
+          "right": {
+            "text": "mùa hè"
+          }
+        },
+        {
+          "left": {
+            "text": "autumn"
+          },
+          "right": {
+            "text": "mùa thu"
+          }
+        },
+        {
+          "left": {
+            "text": "winter"
+          },
+          "right": {
+            "text": "mùa đông"
+          }
+        }
+      ]
+    }
   }
 ]

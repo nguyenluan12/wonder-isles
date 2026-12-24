@@ -305,7 +305,8 @@
     "pattern_number": "Chưa tìm ra quy luật của dãy số",
     "en_days": "Nhầm tên hoặc thứ tự các ngày trong tuần bằng tiếng Anh",
     "vi_alphabet": "Chưa thuộc thứ tự bảng chữ cái",
-    "time_hands": "Nhầm kim giờ với kim phút"
+    "time_hands": "Nhầm kim giờ với kim phút",
+    "en_months": "Nhầm tên hoặc thứ tự các tháng, các mùa bằng tiếng Anh"
   },
   "minigame": {
     "listenAgain": "Nghe lại",
@@ -879,7 +880,8 @@
     "pattern_number": "Đếm cách 2, cách 5, cách 10 khi leo cầu thang hay xếp đồng xu. Viết 3–4 số đầu của một dãy, che số tiếp theo, để con nói xem mỗi lần tăng (giảm) bao nhiêu.",
     "en_days": "Mỗi sáng hỏi con “What day is it today?”. Dán tờ lịch tuần có tên tiếng Anh, con chỉ vào ngày hôm nay và đọc to cả tuần từ Monday đến Sunday.",
     "vi_alphabet": "Hát bài bảng chữ cái cùng con mỗi ngày. Viết các chữ lên thẻ, xáo lên rồi cùng con xếp lại theo thứ tự — chú ý các cặp dễ nhầm a/ă/â, o/ô/ơ, u/ư, d/đ.",
-    "time_hands": "Chỉ cho con: kim ngắn chỉ giờ, kim dài chỉ phút. Dùng đồng hồ thật trong nhà, mỗi lần đổi giờ hỏi con “kim ngắn ở đâu, kim dài ở đâu?”."
+    "time_hands": "Chỉ cho con: kim ngắn chỉ giờ, kim dài chỉ phút. Dùng đồng hồ thật trong nhà, mỗi lần đổi giờ hỏi con “kim ngắn ở đâu, kim dài ở đâu?”.",
+    "en_months": "Treo tờ lịch năm ở nhà, mỗi đầu tháng cùng con đọc tên tháng bằng tiếng Anh. Hỏi con sinh nhật mình vào “month” nào, và bây giờ đang là “season” nào."
   },
   "assign": {
     "title": "Giao bài",
