@@ -34,6 +34,11 @@ export function DevGallery() {
         <MagnetDemo />
         <LightDemo />
       </section>
+      <section className="dev-ruler">
+        <h2>Đọc thước</h2>
+        <RulerDemo />
+        <GuardianFace regionId="xuong-thuoc-do" size="xxl" />
+      </section>
       <section className="dev-sound">
         <h2>Thí nghiệm âm thanh</h2>
         <SoundDemo />
@@ -115,6 +120,13 @@ function DotsDemo({ shape }: { shape: (typeof DOTS_SHAPES)[number] }) {
   const { Component } = getPlugin("connect-dots");
   const item = { id: `dev.dots.${shape.picture}`, skillId: "math.add", tier: "mam", difficulty: 1, minigame: "connect-dots", prompt: "?", hints: ["", "", ""], payload: { points: shape.points, picture: shape.picture, name: shape.name } };
   return <Component item={item as never} tier="mam" hintLevel={0} onAnswer={() => undefined} />;
+}
+
+function RulerDemo() {
+  const { Component } = getPlugin("ruler-read");
+  const payload = { asset: "pencil", label: "bút chì", start: 2, length: 7, choices: [{ id: "a", text: "7" }, { id: "w0", text: "9", errorTag: "length.ruler" }, { id: "w1", text: "8" }], answerId: "a" };
+  const item = { id: "dev.ruler", skillId: "math.length", tier: "choi", difficulty: 3, minigame: "ruler-read", prompt: "?", hints: ["", "", ""], payload };
+  return <Component item={item as never} tier="choi" hintLevel={2} onAnswer={() => undefined} />;
 }
 
 function SoundDemo() {
