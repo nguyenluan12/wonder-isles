@@ -7,6 +7,7 @@ import { useGame } from "./state/GameProvider";
 import { earnedBadges } from "./core/badges";
 import { badgeInputOf } from "./shell/hooks";
 import { ItemBankGate, LoadingIsland } from "./shell/components/ItemBankGate";
+import { prefetchItemBanks } from "./content/bank";
 import { IrisLayer } from "./shell/components/Iris";
 
 // Màn hồ sơ tải ngay; các màn khác tải khi cần để mở app nhanh hơn.
@@ -103,6 +104,8 @@ function AnimatedRoutes() {
 export function App() {
   const { t } = useTranslation();
   const persistent = useGame((s) => s.persistent);
+  // Màn đầu đã hiện: tải sẵn ngân hàng câu lúc máy rảnh để vào bài không phải chờ.
+  useEffect(() => prefetchItemBanks(), []);
   return (
     // reducedMotion="user": mọi hoạt ảnh motion tự bỏ chuyển động/biến dạng khi máy bật "giảm chuyển động".
     <MotionConfig reducedMotion="user">

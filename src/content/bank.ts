@@ -29,3 +29,10 @@ export function loadItemBanks(subjects: readonly SubjectModule[] = SUBJECTS): Pr
   pending.set(subjects, job);
   return job;
 }
+
+/** Tải sẵn khi trình duyệt rảnh (lỗi thì bỏ qua — `ItemBankGate` sẽ thử lại khi cần). Trả về hàm hủy cho useEffect. */
+export function prefetchItemBanks(subjects: readonly SubjectModule[] = SUBJECTS, delayMs = 1500): () => void {
+  if (itemBanksReady(subjects)) return () => {};
+  const timer = setTimeout(() => void loadItemBanks(subjects).catch(() => {}), delayMs);
+  return () => clearTimeout(timer);
+}

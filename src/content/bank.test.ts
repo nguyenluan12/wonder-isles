@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { itemBanksReady, loadItemBanks } from "./bank";
+import { itemBanksReady, loadItemBanks, prefetchItemBanks } from "./bank";
 import { SUBJECTS } from "./registry";
 import type { Item, SubjectModule } from "./types";
 
@@ -16,6 +16,27 @@ describe("item banks", () => {
     expect(load).toHaveBeenCalledTimes(1);
     expect(subjects[0]!.items).toEqual([item]);
     expect(itemBanksReady(subjects)).toBe(true);
+  });
+
+  it("prefetches a little after start, unless cancelled, and swallows a failed download", async () => {
+    vi.useFakeTimers();
+    try {
+      const load = vi.fn(async () => [item]);
+      const cancel = prefetchItemBanks([fake(load)], 1000);
+      cancel();
+      await vi.advanceTimersByTimeAsync(1500);
+      expect(load).not.toHaveBeenCalled();
+      const subjects = [fake(load)];
+      prefetchItemBanks(subjects, 1000);
+      await vi.advanceTimersByTimeAsync(1000);
+      expect(subjects[0]!.items).toEqual([item]);
+      const failing = vi.fn().mockRejectedValue(new Error("offline"));
+      prefetchItemBanks([fake(failing)], 10);
+      await vi.advanceTimersByTimeAsync(20);
+      expect(failing).toHaveBeenCalled();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("can try again after a failed download", async () => {
