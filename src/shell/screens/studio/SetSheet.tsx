@@ -86,6 +86,22 @@ export function SetSheet({ set, onClose }: { set: CustomSet; onClose(): void }) 
                   </p>
                 </div>
               )}
+              {q.kind === "pattern" && (
+                <ol className="sheet-pattern">
+                  {q.answers.map((c, i) => (
+                    <li key={i}>
+                      {i === q.patternGap ? (
+                        <span className="ws-blank sheet-blank" />
+                      ) : (
+                        <>
+                          {q.patternImages?.[i] && <Asset k={q.patternImages[i]!} size="sm" decorative />}
+                          <span>{c}</span>
+                        </>
+                      )}
+                    </li>
+                  ))}
+                </ol>
+              )}
               {q.kind === "thermo" && q.thermo && (
                 <div className="sheet-thermo">
                   {q.thermo.context && <p className="sheet-help">{thermoContext(q.thermo.context)?.label}</p>}

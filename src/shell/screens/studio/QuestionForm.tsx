@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import { assetDef } from "../../../assets/theme";
 import {
@@ -8,6 +8,7 @@ import {
   KIND_HAS_PASSAGE,
   MAX_GROUPS,
   PASSAGE_MAX,
+  PATTERN_MAX,
   PROMPT_MAX,
   questionProblem,
   TRUE,
@@ -20,6 +21,7 @@ import {
   MAX_PAIRS,
   MAX_STEPS,
   splitCards,
+  splitPattern,
   type Draft,
 } from "./draft";
 import { pictureFor } from "./pictures";
@@ -161,7 +163,7 @@ export function QuestionForm({
           <input
             value={draft.prompt}
             maxLength={PROMPT_MAX}
-            placeholder={draft.kind === "ruler" || draft.kind === "thermo" ? question.prompt : undefined}
+            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" ? question.prompt : undefined}
             onChange={(e) => setDraft({ ...draft, prompt: e.target.value })}
           />
         </label>
@@ -368,6 +370,7 @@ export function QuestionForm({
 
         {draft.kind === "ruler" && <RulerFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "thermo" && <ThermoFields draft={draft} setDraft={setDraft} />}
+        {draft.kind === "pattern" && <PatternFields draft={draft} setDraft={setDraft} />}
 
         {KIND_HAS_PICTURE[draft.kind] && (
           <fieldset className="picture-picker">
@@ -530,6 +533,49 @@ const ANSWER_PICTURES = [
   "drum",
   "bell",
 ].filter((k, i, a) => a.indexOf(k) === i);
+
+/** Tìm quy luật: gõ các ô (ngăn bằng dấu phẩy), chọn ô bị ẩn; hàng ô hiện ngay bên dưới, tên trùng hình thì có hình. */
+function PatternFields({ draft, setDraft }: { draft: Draft; setDraft(d: Draft): void }) {
+  const { t } = useTranslation();
+  const cells = splitPattern(draft.pattern.cells);
+  const gap = Math.min(draft.pattern.gap, Math.max(cells.length - 1, 1));
+  const set = (patch: Partial<Draft["pattern"]>) => setDraft({ ...draft, pattern: { ...draft.pattern, ...patch } });
+  return (
+    <>
+      <label>
+        {t("studio.patternCells")}
+        <input value={draft.pattern.cells} maxLength={PATTERN_MAX * 24} placeholder={t("studio.patternCellsHint")} onChange={(e) => set({ cells: e.target.value })} />
+      </label>
+      {cells.length >= 2 && (
+        <label>
+          {t("studio.patternGap")}
+          <select value={gap} onChange={(e) => set({ gap: Number(e.target.value) })}>
+            {cells.map((c, i) =>
+              i === 0 ? null : (
+                <option key={i} value={i}>
+                  {i + 1}: {c}
+                </option>
+              ),
+            )}
+          </select>
+        </label>
+      )}
+      <p className="studio-help">{t("studio.patternHelp")}</p>
+      {cells.length > 0 && (
+        <ol className="pattern-row studio-pattern-preview" aria-hidden="true" style={{ "--cells": cells.length } as CSSProperties}>
+          {cells.slice(0, PATTERN_MAX).map((c, i) => {
+            const picture = pictureFor(c);
+            return (
+              <li key={i} className={i === gap ? "pattern-cell pattern-gap" : "pattern-cell"}>
+                {i === gap ? "?" : picture ? <Asset k={picture} size="sm" decorative /> : <span className="pattern-text">{c}</span>}
+              </li>
+            );
+          })}
+        </ol>
+      )}
+    </>
+  );
+}
 
 /** Đọc nhiệt kế: chọn thang, số độ và hình gợi ý (không bắt buộc); nhiệt kế hiện ngay bên cạnh như bé sẽ thấy. */
 function ThermoFields({ draft, setDraft }: { draft: Draft; setDraft(d: Draft): void }) {

@@ -1,5 +1,5 @@
 import { withPictures } from "./pictures";
-import { cleanGroups, FALSE, KIND_HAS_PASSAGE, MAX_GROUPS, TRUE, type CustomKind, type CustomQuestion, type CustomRuler, type CustomThermo } from "../../../content/custom";
+import { cleanGroups, FALSE, KIND_HAS_PASSAGE, MAX_GROUPS, PATTERN_PROMPT, TRUE, type CustomKind, type CustomQuestion, type CustomRuler, type CustomThermo } from "../../../content/custom";
 import { RULER_THINGS, rulerPrompt, rulerThing } from "../../../content/ruler";
 import { THERMO_PROMPT } from "../../../content/thermo";
 
@@ -22,6 +22,8 @@ export type Draft = {
   ruler: CustomRuler;
   /** Đọc nhiệt kế: thang, số độ, hình gợi ý. */
   thermo: CustomThermo;
+  /** Tìm quy luật: các ô gõ liền, ngăn bằng dấu phẩy; `gap` = ô bị ẩn. */
+  pattern: { cells: string; gap: number };
   image: string | null;
   /** Hình cho đáp án đúng + 3 đáp án sai (trắc nghiệm). */
   answerImages: (string | null)[];
@@ -44,6 +46,7 @@ export const emptyDraft = (kind: CustomKind = "choice"): Draft => ({
   groups: Array.from({ length: MAX_GROUPS }, () => ({ name: "", cards: "" })),
   ruler: { asset: RULER_THINGS[0]!.asset, start: 0, length: 5 },
   thermo: { min: 0, max: 50, step: 2, value: 24 },
+  pattern: { cells: "", gap: 5 },
   image: null,
   answerImages: [null, null, null, null],
   pictureOnly: false,
@@ -51,7 +54,7 @@ export const emptyDraft = (kind: CustomKind = "choice"): Draft => ({
   english: false,
 });
 
-export const KIND_HAS_PICTURE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: true, order: false, pairs: false, groups: false, ruler: false, thermo: false };
+export const KIND_HAS_PICTURE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: true, order: false, pairs: false, groups: false, ruler: false, thermo: false, pattern: false };
 
 /** Form → câu hỏi (chưa gắn id/bộ đề). */
 export function draftToQuestion(d: Draft): Omit<CustomQuestion, "id"> {
@@ -92,10 +95,17 @@ function draftToQuestionText(d: Draft): Omit<CustomQuestion, "id"> {
       const label = rulerThing(d.ruler.asset)?.label;
       return { kind: "ruler", prompt: prompt || (label ? rulerPrompt(label) : ""), answers: [], ruler: { ...d.ruler } };
     }
+    case "pattern": {
+      const answers = splitPattern(d.pattern.cells);
+      return { kind: "pattern", prompt: prompt || PATTERN_PROMPT, answers, patternGap: Math.min(d.pattern.gap, Math.max(answers.length - 1, 1)) };
+    }
     case "thermo":
       return { kind: "thermo", prompt: prompt || THERMO_PROMPT, answers: [], thermo: { ...d.thermo } };
   }
 }
+
+/** "táo, chuối, táo" → ["táo", "chuối", "táo"] (giữ ô trùng nhau — dãy lặp là chuyện thường). */
+export const splitPattern = (text: string): string[] => text.split(/\s*[,;\n]\s*/).map((c) => c.trim()).filter(Boolean);
 
 /** "cá, tôm; cua" → ["cá", "tôm", "cua"]. */
 export const splitCards = (text: string): string[] => text.split(/\s*[,;\n]\s*/).map((c) => c.trim()).filter(Boolean);
@@ -135,6 +145,9 @@ export function questionToDraft(q: CustomQuestion): Draft {
     case "thermo":
       if (q.thermo) d.thermo = { ...q.thermo };
       break;
+    case "pattern":
+      d.pattern = { cells: q.answers.join(", "), gap: q.patternGap ?? Math.max(q.answers.length - 1, 1) };
+      break;
   }
   return d;
 }
@@ -152,6 +165,8 @@ export function answerSummary(q: CustomQuestion): string {
       return q.ruler ? `${q.ruler.length} cm` : "";
     case "thermo":
       return q.thermo ? `${q.thermo.value} °C` : "";
+    case "pattern":
+      return q.answers[q.patternGap ?? -1] ?? "";
     default:
       return q.answers[0] ?? "";
   }

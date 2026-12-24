@@ -6,7 +6,7 @@ import { onScale, sameScale, scaleFor, THERMO_PROMPT, THERMO_SCALES, thermoConte
 import { TIERS, type Item, type Region, type SpeechLang, type SubjectModule, type Tier } from "./types";
 
 /** Dạng câu tự soạn, mỗi dạng ứng với một mini-game có sẵn. */
-export const CUSTOM_KINDS = ["choice", "truefalse", "number", "order", "pairs", "groups", "ruler", "thermo"] as const;
+export const CUSTOM_KINDS = ["choice", "truefalse", "number", "order", "pairs", "groups", "ruler", "thermo", "pattern"] as const;
 export type CustomKind = (typeof CUSTOM_KINDS)[number];
 
 /**
@@ -18,6 +18,7 @@ export type CustomKind = (typeof CUSTOM_KINDS)[number];
  * - pairs: `pairs` là 2–6 cặp cần nối.
  * - groups: `groups` là 2–3 nhóm, mỗi nhóm có tên và ít nhất 1 thẻ (cả câu 2–8 thẻ) — bé xếp thẻ vào nhóm.
  * - ruler: `ruler` là một vật (trong `RULER_THINGS`) đặt trên thước 15 cm — bé đọc độ dài; đáp án sai tự sinh.
+ * - pattern: `answers` là cả dãy 4–10 ô (kể cả ô bị ẩn), `patternGap` là ô ẩn (không phải ô đầu) — bé chọn thứ còn thiếu.
  * - thermo: `thermo` là một thang dựng sẵn (`THERMO_SCALES`) và số độ cột đỏ dâng tới — bé đọc nhiệt kế; đáp án sai tự sinh.
  * `setId`/`setName`: thuộc bộ đề nào (không có = bộ mặc định của bố mẹ).
  */
@@ -36,6 +37,10 @@ export type CustomQuestion = {
   ruler?: CustomRuler;
   /** Đọc nhiệt kế: thang nào, cột đỏ ở mấy độ, hình gợi ý (khóa trong `THERMO_CONTEXTS`). */
   thermo?: CustomThermo;
+  /** Tìm quy luật: vị trí ô bị ẩn trong `answers`. */
+  patternGap?: number;
+  /** Tìm quy luật: hình cho từng ô (cùng thứ tự với `answers`; null = chỉ chữ) — tự gắn theo tên. */
+  patternImages?: (string | null)[];
   setId?: string;
   setName?: string;
   /** Trắc nghiệm: hình cho từng đáp án (cùng thứ tự với `answers`; null = không hình). */
@@ -62,8 +67,11 @@ export const PROMPT_MAX = 160;
 export const ANSWER_MAX = 60;
 export const PASSAGE_MAX = 500;
 /** Dạng câu hiện được đoạn văn đọc hiểu. */
-export const KIND_HAS_PASSAGE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: false, order: false, pairs: false, groups: false, ruler: false, thermo: false };
+export const KIND_HAS_PASSAGE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: false, order: false, pairs: false, groups: false, ruler: false, thermo: false, pattern: false };
 export const MAX_GROUPS = 3;
+export const PATTERN_MIN = 4;
+export const PATTERN_MAX = 10;
+export const PATTERN_PROMPT = "Cái gì còn thiếu ở ô có dấu hỏi?";
 export const MAX_GROUP_CARDS = 8;
 
 /** Id câu tự soạn từ id câu chơi (`custom:<dải>:<id>`); null nếu không phải câu tự soạn. */
@@ -119,6 +127,29 @@ function thermoOk(thermo: CustomThermo | undefined): thermo is CustomThermo {
   return !!scale && onScale(scale, thermo.value) && (thermo.context === undefined || !!thermoContext(thermo.context));
 }
 
+const sameText = (a: string, b: string) => a.trim().toLocaleLowerCase("vi") === b.trim().toLocaleLowerCase("vi");
+
+function patternOk(q: CustomQuestion): boolean {
+  const cells = q.answers;
+  const gap = q.patternGap;
+  return (
+    cells.length >= PATTERN_MIN &&
+    cells.length <= PATTERN_MAX &&
+    cells.every((c) => c.trim()) &&
+    gap !== undefined &&
+    Number.isInteger(gap) &&
+    gap >= 1 &&
+    gap < cells.length &&
+    cells.some((c) => !sameText(c, cells[0]!))
+  );
+}
+
+/** Nhóm lặp ngắn nhất (lặp ít nhất 2 lần) của một dãy, hoặc undefined nếu dãy không lặp. */
+export function repeatUnit(cells: readonly string[]): number | undefined {
+  for (let u = 1; u * 2 <= cells.length; u++) if (cells.every((c, i) => sameText(c, cells[i % u]!))) return u;
+  return undefined;
+}
+
 /** Câu có chơi được không; trả về tên dạng câu bị lỗi, hoặc null nếu hợp lệ. */
 export function questionProblem(q: CustomQuestion): CustomKind | "prompt" | null {
   const kind = q.kind ?? "choice";
@@ -143,6 +174,8 @@ export function questionProblem(q: CustomQuestion): CustomKind | "prompt" | null
       return rulerOk(q.ruler) ? null : kind;
     case "thermo":
       return thermoOk(q.thermo) ? null : kind;
+    case "pattern":
+      return patternOk(q) ? null : kind;
   }
 }
 
@@ -225,6 +258,37 @@ function toItem(q: CustomQuestion, tier: Tier, skillId: string): Item | null {
         payload: { asset, label: rulerThing(asset)!.label, start, length, choices, answerId: "a" },
       };
     }
+    case "pattern": {
+      const cells = q.answers.map((text, i) => ({ text: text.trim(), image: q.patternImages?.[i] ?? null }));
+      const gap = q.patternGap!;
+      const card = (c: { text: string; image: string | null }) => (c.image ? { text: c.text, asset: c.image } : { text: c.text });
+      const answer = cells[gap]!;
+      const numeric = cells.every((c) => /^-?\d+$/.test(c.text));
+      let wrong: { text: string; image: string | null }[];
+      if (numeric) {
+        const n = Number(answer.text);
+        const step = Math.abs(Number(cells[1]!.text) - Number(cells[0]!.text)) || 1;
+        wrong = [n + step, n - step, n + 2 * step, n + 1]
+          .filter((v, i, all) => v >= 0 && v !== n && all.indexOf(v) === i)
+          .slice(0, 2)
+          .map((v) => ({ text: String(v), image: null }));
+      } else {
+        wrong = cells.filter((c, i) => !sameText(c.text, answer.text) && cells.findIndex((x) => sameText(x.text, c.text)) === i).slice(0, 3);
+      }
+      const tag = numeric ? "pattern.number" : "pattern.repeat";
+      const choices = shuffle(mulberry32(hashString(q.id)), [{ id: "a", ...card(answer) }, ...wrong.map((c, i) => ({ id: `w${i}`, ...card(c), errorTag: tag }))]);
+      const unit = numeric ? undefined : repeatUnit(cells.map((c) => c.text));
+      return {
+        ...base,
+        minigame: "pattern-next",
+        hints: [
+          numeric ? "Xem từ một số sang số kế tiếp thì tăng hay giảm, bao nhiêu." : "Nhìn xem nhóm nào cứ lặp đi lặp lại.",
+          unit ? `Nhóm lặp lại là: ${cells.slice(0, unit).map((c) => c.text).join(" – ")}.` : `Ô đứng trước ô trống là: ${cells[gap - 1]!.text}.`,
+          `Ô còn thiếu là: ${answer.text}.`,
+        ],
+        payload: { cells: cells.map((c, i) => (i === gap ? null : card(c))), ...(unit ? { unit } : {}), choices, answerId: "a" },
+      };
+    }
     case "thermo": {
       const { min, max, step, value, context } = q.thermo!;
       const scale = { min, max, step: step as 1 | 2 | 5 };
@@ -297,6 +361,9 @@ const ORDER_SPLIT = /\s*(?:->|→)\s*/;
 /** "thước: chìa khóa 3-8" — vật (theo tên), từ vạch 3 đến vạch 8. */
 const RULER_PART = /^thước\s*:\s*(.+?)\s+(\d{1,2})\s*[-–]\s*(\d{1,2})$/iu;
 
+/** "quy luật: táo, chuối, táo, [chuối]" — các ô ngăn bằng dấu phẩy, ô trong ngoặc vuông bị ẩn. */
+const PATTERN_PART = /^quy\s*luật\s*:\s*(.+)$/iu;
+
 /** "nhiệt kế: 37" — cột đỏ ở 37 độ; thang tự chọn theo số đọc (`scaleFor`). */
 const THERMO_PART = /^nhiệt\s*kế\s*:\s*(-?\d{1,3})\s*(?:°\s*C?|độ)?$/iu;
 
@@ -317,6 +384,7 @@ const GROUP_PART = /^([^:]*\p{L}[^:]*):(.+)$/u;
  * - `Câu hỏi | mèo = cat | chó = dog` → nối cặp
  * - `Câu hỏi | Dưới nước: cá, tôm | Trên cạn: mèo, chó` → xếp vào nhóm (2–3 nhóm, thẻ ngăn bằng dấu phẩy)
  * - `Câu hỏi | thước: chìa khóa 3-8` → đọc thước (vật từ vạch 3 đến vạch 8; bỏ trống câu hỏi thì dùng câu mặc định)
+ * - `Câu hỏi | quy luật: táo, chuối, táo, [chuối]` → tìm quy luật (ô trong ngoặc vuông bị ẩn; bỏ trống câu hỏi thì dùng câu mặc định)
  * - `Câu hỏi | nhiệt kế: 37` → đọc nhiệt kế (thang tự chọn theo số đọc; bỏ trống câu hỏi thì dùng câu mặc định)
  * - `> Đoạn văn…` → đoạn văn đọc hiểu cho các câu trắc nghiệm/đúng-sai bên dưới; `>` trống để thôi
  * - `@en` → các câu bên dưới bằng tiếng Anh (đọc giọng Anh); `@vi` để trở lại tiếng Việt
@@ -344,7 +412,13 @@ export function parsePastedQuestions(text: string, set?: { setId: string; setNam
     const base = { id: crypto.randomUUID(), prompt, ...(set?.setId ? set : {}) };
     const ruler = rest.length === 1 ? RULER_PART.exec(rest[0]) : null;
     const thermo = rest.length === 1 ? THERMO_PART.exec(rest[0]) : null;
-    if (thermo) {
+    const pattern = rest.length === 1 ? PATTERN_PART.exec(rest[0]) : null;
+    if (pattern) {
+      const parts = pattern[1]!.split(/\s*,\s*/).map((c) => c.trim());
+      const hidden = parts.map((c, j) => (/^\[.*\]$/.test(c) ? j : -1)).filter((j) => j >= 0);
+      const answers = parts.map((c) => c.replace(/^\[\s*|\s*\]$/g, ""));
+      q = { ...base, prompt: prompt || PATTERN_PROMPT, kind: "pattern", answers, ...(hidden.length === 1 ? { patternGap: hidden[0] } : {}) };
+    } else if (thermo) {
       const value = Number(thermo[1]);
       const scale = scaleFor(value);
       q = { ...base, prompt: prompt || THERMO_PROMPT, kind: "thermo", answers: [], thermo: scale ? { ...scale, value } : { min: 0, max: 0, step: 1, value } };
@@ -426,7 +500,7 @@ const FILE_FORMAT = "qdtt-questions";
 const SharedQuestionSchema = z.object({
   id: z.string().min(1),
   prompt: z.string().trim().min(1).max(PROMPT_MAX),
-  answers: z.array(z.string().max(ANSWER_MAX)).max(6),
+  answers: z.array(z.string().max(ANSWER_MAX)).max(PATTERN_MAX),
   image: z.string().min(1).max(40).optional(),
   kind: z.enum(CUSTOM_KINDS).optional(),
   pairs: z
@@ -452,6 +526,8 @@ const SharedQuestionSchema = z.object({
     .optional(),
   ruler: z.object({ asset: z.string().min(1).max(40), start: z.number(), length: z.number() }).optional(),
   thermo: z.object({ min: z.number(), max: z.number(), step: z.number(), value: z.number(), context: z.string().min(1).max(40).optional() }).optional(),
+  patternGap: z.number().int().min(0).max(20).optional(),
+  patternImages: z.array(z.string().min(1).max(40).nullable()).max(PATTERN_MAX).optional(),
   setId: z.string().min(1).max(40).optional(),
   answerImages: z.array(z.string().min(1).max(40).nullable()).max(6).optional(),
   pictureOnly: z.boolean().optional(),

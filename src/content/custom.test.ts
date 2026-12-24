@@ -449,6 +449,56 @@ describe("reading a thermometer", () => {
   });
 });
 
+describe("finding a pattern", () => {
+  const patternQ = (n: number, answers = ["táo", "chuối", "táo", "chuối", "táo", "chuối"], patternGap = 5, extra: Partial<CustomQuestion> = {}): CustomQuestion => ({ id: `p${n}`, prompt: `Còn thiếu gì? ${n}`, answers, kind: "pattern", patternGap, ...extra });
+
+  it("turns into a valid pattern-next item that hides one box, rings the repeat and offers the other things in the row", () => {
+    const item = buildCustomSubject([1, 2, 3, 4, 5, 6].map((n) => patternQ(n, undefined, undefined, { patternImages: ["apple", "banana", "apple", "banana", "apple", "banana"] })))!.items![0];
+    expect(item.minigame).toBe("pattern-next");
+    const p = item.payload as { cells: ({ text?: string; asset?: string } | null)[]; unit?: number; choices: { id: string; text?: string; asset?: string; errorTag?: string }[]; answerId: string };
+    expect(p.cells).toHaveLength(6);
+    expect(p.cells[5]).toBeNull();
+    expect(p.cells[0]).toEqual({ text: "táo", asset: "apple" });
+    expect(p.unit).toBe(2);
+    expect(p.choices.find((c) => c.id === p.answerId)).toMatchObject({ text: "chuối", asset: "banana" });
+    expect(p.choices.find((c) => c.text === "táo")).toMatchObject({ errorTag: "pattern.repeat" });
+    expect(validateItem(item).ok).toBe(true);
+  });
+
+  it("offers neighbouring numbers for a number row, and no repeat ring when nothing repeats", () => {
+    const item = previewItem(patternQ(1, ["2", "4", "6", "8", "10"], 3))!;
+    const p = item.payload as { unit?: number; choices: { text?: string; errorTag?: string }[] };
+    expect(p.unit).toBeUndefined();
+    expect(p.choices.map((c) => c.text).sort()).toEqual(["10", "6", "8"].sort());
+    expect(p.choices.filter((c) => c.errorTag === "pattern.number")).toHaveLength(2);
+    expect(validateItem(item).ok).toBe(true);
+  });
+
+  it("needs 4–10 boxes, a hidden box after the first and at least two different things", () => {
+    expect(questionProblem(patternQ(1))).toBeNull();
+    expect(questionProblem(patternQ(1, ["a", "b", "a"], 2))).toBe("pattern");
+    expect(questionProblem(patternQ(1, undefined, 0))).toBe("pattern");
+    expect(questionProblem(patternQ(1, undefined, 6))).toBe("pattern");
+    expect(questionProblem(patternQ(1, ["a", "a", "a", "a"], 3))).toBe("pattern");
+    expect(questionProblem(patternQ(1, ["a", "", "a", "b"], 3))).toBe("pattern");
+  });
+
+  it("reads `Câu hỏi | quy luật: táo, chuối, táo, [chuối]` from a pasted line (the box in brackets is hidden)", () => {
+    const r = parsePastedQuestions("Hình gì còn thiếu? | quy luật: táo, chuối, táo, chuối, [táo], chuối\n| Quy luật: 5, 10, 15, [20]\nThiếu | quy luật: táo, chuối, táo\nHai ô | quy luật: [a], b, [a], b");
+    expect(r.questions[0]).toMatchObject({ kind: "pattern", prompt: "Hình gì còn thiếu?", answers: ["táo", "chuối", "táo", "chuối", "táo", "chuối"], patternGap: 4 });
+    expect(r.questions[1]).toMatchObject({ kind: "pattern", prompt: "Cái gì còn thiếu ở ô có dấu hỏi?", answers: ["5", "10", "15", "20"], patternGap: 3 });
+    expect(r.errors.map((e) => e.line)).toEqual([3, 4]);
+  });
+
+  it("travels in question files and class sets", () => {
+    const row = ["táo", "táo", "chuối", "táo", "táo", "chuối", "táo", "táo"];
+    const q = patternQ(1, row, 7, { patternImages: row.map((r) => (r === "táo" ? "apple" : "banana")) });
+    const file = parseQuestionsFile(exportQuestions([q]));
+    expect(file.ok && file.value[0]).toMatchObject({ answers: row, patternGap: 7, patternImages: q.patternImages });
+    expect(parseSharedQuestions([q])[0]).toMatchObject({ answers: row, patternGap: 7, patternImages: q.patternImages });
+  });
+});
+
 describe("studio wording", () => {
   it("has a name, a help line, a problem message and a paste example for every kind", async () => {
     const vi = (await import("../i18n/vi.json")).default as { studio: Record<string, string> };

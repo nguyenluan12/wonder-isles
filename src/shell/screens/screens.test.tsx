@@ -753,6 +753,23 @@ describe("question studio", () => {
     expect(store.getState().customQuestions[0]).toMatchObject({ kind: "thermo", answers: [], thermo: { min: -20, max: 40, step: 2, value: -6, context: "coat" } });
   });
 
+  it("lets a parent type a repeating row with pictures, hide a box and try it", async () => {
+    const store = await renderApp("#/parent", withChild());
+    await enterStudio();
+    fireEvent.click(await screen.findByRole("radio", { name: /Tìm quy luật/ }));
+    fireEvent.change(screen.getByLabelText("Các ô, cách nhau bằng dấu phẩy"), { target: { value: "mèo, chó, mèo, chó, mèo, chó" } });
+    fireEvent.change(screen.getByLabelText("Ô bị ẩn"), { target: { value: "3" } });
+    fireEvent.click(screen.getByRole("button", { name: "Chơi thử câu này" }));
+    const preview = await screen.findByRole("dialog", { name: "Chơi thử" });
+    expect(within(preview).getByRole("list", { name: "Dãy có quy luật" }).querySelector("[data-gap]")).toBeInTheDocument();
+    fireEvent.click(within(preview).getByRole("button", { name: /chó/ }));
+    expect(await within(preview).findByRole("status")).toHaveTextContent(/Đúng/);
+    fireEvent.click(within(preview).getByRole("button", { name: "Đóng" }));
+    fireEvent.click(screen.getByRole("button", { name: "Thêm câu hỏi" }));
+    await screen.findByText("Cái gì còn thiếu ở ô có dấu hỏi?");
+    expect(store.getState().customQuestions[0]).toMatchObject({ kind: "pattern", answers: ["mèo", "chó", "mèo", "chó", "mèo", "chó"], patternGap: 3, patternImages: ["cat", "dog", "cat", "dog", "cat", "dog"] });
+  });
+
   it("lets a grown-up write every kind of question into a named set until it opens on Đảo Của Em", async () => {
     const store = await renderApp("#/parent", withChild());
     await enterStudio();

@@ -419,6 +419,9 @@ Kỹ năng `math.geometry` [tan], bộ sinh `subjects/math/geometry.ts`: d1–2 
 - Thẻ lỗi `heat.hotcold|safety|clothes|state|conduct|thermometer|temps` (có mẹo ở nhà). Hộ Vệ Chim Cánh Cụt quàng khăn (`scarf` trong `guardians.tsx`). Khóa hình mới: `soup`, `kettle`, `steam`, `hot-face`, `cold-face`, `chocolate`, `butter`, `shirt`.
 - Khu nhà: bộ sưu tập **Mùa Đông Ấm Áp** `mua-dong` (cốc ca cao, khăn len, găng tay len, nến thơm, nhiệt kế treo tường, người tuyết ở Vườn/Sân chơi) — xong được ở phòng khách hoặc phòng ngủ. E2E bé 8 tuổi đọc nhiệt kế ở Vườn Nhiệt Độ.
 
+## Xưởng câu hỏi: dạng "Tìm quy luật" (2026-12-24)
+Kind `pattern`: `answers` = cả dãy 4–10 ô (kể cả ô ẩn), `patternGap` = ô ẩn (≥1), `patternImages` tự gắn theo tên (`withPictures`). Phương án sai: các thứ khác trong dãy (`pattern.repeat`); dãy toàn số thì ± bước (`pattern.number`). `repeatUnit` tìm nhóm lặp ngắn nhất để gợi ý bậc 2. Dán: `Câu hỏi | quy luật: táo, chuối, táo, [chuối]`. Schema `answers` nâng tối đa 10 phần tử. Phiếu in: hàng ô có hình, ô ẩn là chỗ trống. Phiếu Toán và "Tạo nhanh đề Toán" có thêm dãy số (`WorksheetProblem.sequence`, chỉ dãy có ô trống ở cuối; không cho Mầm).
+
 ## Tìm quy luật — mini-game thứ 16 (2026-12-24)
 `pattern-next` (`PatternNextPayloadSchema`: `cells` (Card|null)[] có đúng một ô trống, `unit?` = độ dài nhóm lặp để gợi ý bậc 2 khoanh lại; đúng thì ô trống hiện đáp án). Kỹ năng `math.patterns` (cả 3 dải) trong Bãi Hình Khối, sinh bởi `subjects/math/patterns.ts`: Mầm dãy hình AB/AAB/ABB/ABC/AABB (quả, con vật, hình phẳng; ô trống luôn sau một nhóm trọn vẹn); Chồi hình rồi dãy số đếm cách 2/5/10, đếm lùi; Tán dãy số cộng/trừ, gấp 2–3 lần, hiệu tăng dần, chia đôi, “+a rồi −b”. Thẻ lỗi `pattern.repeat|number`. Hàng ô là grid `--cells` cột nên luôn nằm trên một hàng ở 360px.
 
