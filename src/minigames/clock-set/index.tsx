@@ -90,7 +90,8 @@ export function ClockFace({ hour, minute, hands = true, label }: { hour: number;
 function ClockSet({ item, hintLevel, onAnswer }: MiniGameProps<ClockSetPayload>) {
   const { t } = useTranslation();
   const { hour: targetHour, minute: targetMinute, move } = item.payload;
-  const [hour, setHour] = useState(12);
+  // Kim ngắn bắt đầu ở phía đối diện giờ cần chỉnh — bấm "Xong" ngay không bao giờ đúng.
+  const [hour, setHour] = useState(() => ((targetHour + 5) % 12) + 1);
   const [minute, setMinute] = useState(move === "hour" ? targetMinute : 0);
   const [active, setActive] = useState<"hour" | "minute">("hour");
 

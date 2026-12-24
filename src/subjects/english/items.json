@@ -17726,5 +17726,176 @@
       ],
       "lang": "en-US"
     }
+  },
+  {
+    "id": "en5.choi.034",
+    "skillId": "en.school",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "clock-set",
+    "prompt": "Set the clock: It's three o'clock.",
+    "promptLang": "en-US",
+    "hints": [
+      "Nghe câu tiếng Anh rồi chỉnh đồng hồ nhé.",
+      "“o'clock” là giờ đúng; “three” là số 3.",
+      "It's three o'clock. = 3 giờ. Chạm vào số 3."
+    ],
+    "payload": {
+      "hour": 3,
+      "minute": 0,
+      "move": "hour"
+    }
+  },
+  {
+    "id": "en5.choi.035",
+    "skillId": "en.school",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "clock-set",
+    "prompt": "Set the clock: It's seven o'clock.",
+    "promptLang": "en-US",
+    "hints": [
+      "Nghe câu tiếng Anh rồi chỉnh đồng hồ nhé.",
+      "“o'clock” là giờ đúng; “seven” là số 7.",
+      "It's seven o'clock. = 7 giờ. Chạm vào số 7."
+    ],
+    "payload": {
+      "hour": 7,
+      "minute": 0,
+      "move": "hour"
+    }
+  },
+  {
+    "id": "en5.choi.036",
+    "skillId": "en.school",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "clock-set",
+    "prompt": "Set the clock: It's ten o'clock.",
+    "promptLang": "en-US",
+    "hints": [
+      "Nghe câu tiếng Anh rồi chỉnh đồng hồ nhé.",
+      "“o'clock” là giờ đúng; “ten” là số 10.",
+      "It's ten o'clock. = 10 giờ. Chạm vào số 10."
+    ],
+    "payload": {
+      "hour": 10,
+      "minute": 0,
+      "move": "hour"
+    }
+  },
+  {
+    "id": "en5.choi.037",
+    "skillId": "en.school",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "clock-set",
+    "prompt": "Set the clock: It's twelve o'clock.",
+    "promptLang": "en-US",
+    "hints": [
+      "Nghe câu tiếng Anh rồi chỉnh đồng hồ nhé.",
+      "“o'clock” là giờ đúng; “twelve” là số 12.",
+      "It's twelve o'clock. = 12 giờ. Chạm vào số 12."
+    ],
+    "payload": {
+      "hour": 12,
+      "minute": 0,
+      "move": "hour"
+    }
+  },
+  {
+    "id": "en5.tan.036",
+    "skillId": "en.school",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "clock-set",
+    "prompt": "Set the clock: It's half past seven.",
+    "promptLang": "en-US",
+    "hints": [
+      "Nghe câu tiếng Anh rồi chỉnh đồng hồ nhé.",
+      "“half past” là rưỡi (30 phút) — kim dài chỉ số 6.",
+      "It's half past seven. = 7 giờ 30 phút. Kim ngắn chạm số 7, kim dài chạm số 6."
+    ],
+    "payload": {
+      "hour": 7,
+      "minute": 30,
+      "move": "both"
+    }
+  },
+  {
+    "id": "en5.tan.037",
+    "skillId": "en.school",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "clock-set",
+    "prompt": "Set the clock: It's half past four.",
+    "promptLang": "en-US",
+    "hints": [
+      "Nghe câu tiếng Anh rồi chỉnh đồng hồ nhé.",
+      "“half past” là rưỡi (30 phút) — kim dài chỉ số 6.",
+      "It's half past four. = 4 giờ 30 phút. Kim ngắn chạm số 4, kim dài chạm số 6."
+    ],
+    "payload": {
+      "hour": 4,
+      "minute": 30,
+      "move": "both"
+    }
+  },
+  {
+    "id": "en5.tan.038",
+    "skillId": "en.school",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "clock-set",
+    "prompt": "Set the clock: It's a quarter past ten.",
+    "promptLang": "en-US",
+    "hints": [
+      "Nghe câu tiếng Anh rồi chỉnh đồng hồ nhé.",
+      "“a quarter past” là 15 phút — kim dài chỉ số 3.",
+      "It's a quarter past ten. = 10 giờ 15 phút. Kim ngắn chạm số 10, kim dài chạm số 3."
+    ],
+    "payload": {
+      "hour": 10,
+      "minute": 15,
+      "move": "both"
+    }
+  },
+  {
+    "id": "en5.tan.039",
+    "skillId": "en.school",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "clock-set",
+    "prompt": "Set the clock: It's a quarter past two.",
+    "promptLang": "en-US",
+    "hints": [
+      "Nghe câu tiếng Anh rồi chỉnh đồng hồ nhé.",
+      "“a quarter past” là 15 phút — kim dài chỉ số 3.",
+      "It's a quarter past two. = 2 giờ 15 phút. Kim ngắn chạm số 2, kim dài chạm số 3."
+    ],
+    "payload": {
+      "hour": 2,
+      "minute": 15,
+      "move": "both"
+    }
+  },
+  {
+    "id": "en5.tan.040",
+    "skillId": "en.school",
+    "tier": "tan",
+    "difficulty": 1,
+    "minigame": "clock-set",
+    "prompt": "Set the clock: It's nine o'clock.",
+    "promptLang": "en-US",
+    "hints": [
+      "Nghe câu tiếng Anh rồi chỉnh đồng hồ nhé.",
+      "“o'clock” là giờ đúng — kim dài chỉ số 12.",
+      "It's nine o'clock. = 9 giờ. Kim ngắn chạm số 9, kim dài chạm số 12."
+    ],
+    "payload": {
+      "hour": 9,
+      "minute": 0,
+      "move": "both"
+    }
   }
 ]

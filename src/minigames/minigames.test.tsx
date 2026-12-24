@@ -658,6 +658,15 @@ describe("clock-set", () => {
     expect(num(3)).not.toHaveAttribute("data-hint");
   });
 
+  it("never starts on the answer: Xong straight away is wrong even for 12 o'clock", () => {
+    for (const hour of [12, 6, 3]) {
+      const { onAnswer, unmount } = renderPlugin(makeItem("clock-set", { hour, minute: 0, move: "hour" }));
+      fireEvent.click(screen.getByRole("button", { name: "Xong" }));
+      expect(onAnswer).toHaveBeenLastCalledWith(expect.objectContaining({ correct: false }));
+      unmount();
+    }
+  });
+
   it("rejects minutes off the five-minute marks", () => {
     expect(getPlugin("clock-set").payloadSchema.safeParse({ hour: 3, minute: 7, move: "both" }).success).toBe(false);
     expect(getPlugin("clock-set").payloadSchema.safeParse({ hour: 13, minute: 0, move: "hour" }).success).toBe(false);
