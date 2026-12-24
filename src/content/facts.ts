@@ -101,6 +101,13 @@ export const FUN_FACTS: Record<string, readonly string[]> = {
     "Đọc xong một truyện, thử kể lại bằng lời của em: đó là cách nhớ truyện lâu nhất.",
     "Thư viện là nơi ai cũng được đọc sách miễn phí — hỏi bố mẹ đưa em tới thư viện gần nhà nhé!",
   ],
+  "lop-hoc-vui": [
+    "Trong tiếng Anh, “teacher” dùng cho cả thầy giáo lẫn cô giáo.",
+    "Người Anh gọi cục tẩy là “rubber”, còn người Mỹ gọi là “eraser”.",
+    "“Mum” và “Dad” là cách gọi thân mật của “mother” và “father”.",
+    "Số nhiều của “foot” là “feet”, của “tooth” là “teeth” — không thêm “s”!",
+    "Ở Anh, học sinh thường gọi cô giáo là “Miss” kèm tên, ví dụ “Miss Lily”.",
+  ],
   "goc-truyen": [
     "Truyện tranh tiếng Anh gọi là “comic”, còn sách có tranh cho bé là “picture book”.",
     "Gặp từ mới, em đoán nghĩa nhờ tranh và các câu xung quanh — người đọc giỏi cũng làm vậy!",

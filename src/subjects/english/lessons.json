@@ -856,5 +856,379 @@
         }
       }
     ]
+  },
+  {
+    "id": "lesson.lop-hoc-vui.mam",
+    "regionId": "lop-hoc-vui",
+    "tier": "mam",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Chào mừng đến Lớp Học Vui! Mình học tên đồ dùng học tập bằng tiếng Anh nhé."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "pencil",
+            "count": 1
+          }
+        ],
+        "caption": "pencil — bút chì"
+      },
+      {
+        "type": "say",
+        "text": "pencil",
+        "lang": "en-US"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "book",
+            "count": 1
+          }
+        ],
+        "caption": "book — quyển sách"
+      },
+      {
+        "type": "say",
+        "text": "book",
+        "lang": "en-US"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.lop-hoc-vui.mam.1",
+          "skillId": "en.school",
+          "tier": "mam",
+          "difficulty": 1,
+          "minigame": "listen-choose",
+          "prompt": "Nghe và chạm vào hình đúng nhé!",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Nghe lại thật kỹ nhé!",
+            "Từ này nói về đồ dùng học tập.",
+            "'pencil' là bút chì."
+          ],
+          "payload": {
+            "say": "pencil",
+            "lang": "en-US",
+            "choices": [
+              {
+                "id": "pencil",
+                "asset": "pencil"
+              },
+              {
+                "id": "book",
+                "asset": "book",
+                "errorTag": "en.school-things"
+              },
+              {
+                "id": "chair",
+                "asset": "chair",
+                "errorTag": "en.school-things"
+              }
+            ],
+            "answerId": "pencil"
+          }
+        }
+      },
+      {
+        "type": "say",
+        "text": "Còn đây là đôi mắt của em!"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "eye",
+            "count": 1
+          }
+        ],
+        "caption": "eye — con mắt"
+      },
+      {
+        "type": "say",
+        "text": "eye",
+        "lang": "en-US"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.lop-hoc-vui.mam.2",
+          "skillId": "en.body",
+          "tier": "mam",
+          "difficulty": 1,
+          "minigame": "listen-choose",
+          "prompt": "Nghe và chạm vào hình đúng nhé!",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Nghe lại thật kỹ nhé!",
+            "Từ này nói về cơ thể em.",
+            "'eye' là con mắt."
+          ],
+          "payload": {
+            "say": "eye",
+            "lang": "en-US",
+            "choices": [
+              {
+                "id": "ear",
+                "asset": "ear",
+                "errorTag": "en.body"
+              },
+              {
+                "id": "nose",
+                "asset": "nose",
+                "errorTag": "en.body"
+              },
+              {
+                "id": "eye",
+                "asset": "eye"
+              }
+            ],
+            "answerId": "eye"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "lesson.lop-hoc-vui.choi",
+    "regionId": "lop-hoc-vui",
+    "tier": "choi",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Trong lớp tiếng Anh, cô giáo hay dặn: Stand up! Sit down! Open your book!"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "stand",
+            "count": 1
+          }
+        ],
+        "caption": "Stand up — Đứng dậy"
+      },
+      {
+        "type": "say",
+        "text": "Stand up, please.",
+        "lang": "en-US"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "raise-hand",
+            "count": 1
+          }
+        ],
+        "caption": "Raise your hand — Giơ tay lên"
+      },
+      {
+        "type": "say",
+        "text": "Raise your hand.",
+        "lang": "en-US"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.lop-hoc-vui.choi.1",
+          "skillId": "en.school",
+          "tier": "choi",
+          "difficulty": 1,
+          "minigame": "multiple-choice",
+          "prompt": "Cô giáo nói: “Stand up, please.” — nghĩa là gì?",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Đọc to câu tiếng Anh nhé.",
+            "Nghĩ xem trong lớp cô hay dặn em làm gì.",
+            "“Stand up, please.” nghĩa là: Đứng dậy."
+          ],
+          "payload": {
+            "visuals": [
+              {
+                "asset": "stand",
+                "count": 1
+              }
+            ],
+            "choices": [
+              {
+                "id": "w0",
+                "text": "Ngồi xuống",
+                "errorTag": "en.instructions"
+              },
+              {
+                "id": "w1",
+                "text": "Mở sách ra",
+                "errorTag": "en.instructions"
+              },
+              {
+                "id": "a",
+                "text": "Đứng dậy"
+              }
+            ],
+            "answerId": "a"
+          }
+        }
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.lop-hoc-vui.choi.2",
+          "skillId": "en.school",
+          "tier": "choi",
+          "difficulty": 1,
+          "minigame": "drag-match",
+          "prompt": "Ghép mỗi từ tiếng Anh với hình đúng!",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Đọc từng từ thật chậm nhé.",
+            "Chạm vào một từ, rồi chạm vào hình của nó.",
+            "pencil = bút chì · book = quyển sách · ruler = cái thước"
+          ],
+          "payload": {
+            "pairs": [
+              {
+                "left": {
+                  "text": "pencil"
+                },
+                "right": {
+                  "asset": "pencil"
+                }
+              },
+              {
+                "left": {
+                  "text": "book"
+                },
+                "right": {
+                  "asset": "book"
+                }
+              },
+              {
+                "left": {
+                  "text": "ruler"
+                },
+                "right": {
+                  "asset": "ruler"
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "lesson.lop-hoc-vui.tan",
+    "regionId": "lop-hoc-vui",
+    "tier": "tan",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Mỗi bộ phận cơ thể làm một việc: see — nhìn, hear — nghe, smell — ngửi."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "eye",
+            "count": 1
+          }
+        ],
+        "caption": "I see with my eyes. — Tôi nhìn bằng mắt"
+      },
+      {
+        "type": "say",
+        "text": "I see with my eyes.",
+        "lang": "en-US"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "ear",
+            "count": 1
+          }
+        ],
+        "caption": "I hear with my ears. — Tôi nghe bằng tai"
+      },
+      {
+        "type": "say",
+        "text": "I hear with my ears.",
+        "lang": "en-US"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.lop-hoc-vui.tan.1",
+          "skillId": "en.body",
+          "tier": "tan",
+          "difficulty": 1,
+          "minigame": "multiple-choice",
+          "prompt": "You see with your ...",
+          "promptLang": "en-US",
+          "hints": [
+            "Đọc kỹ câu hỏi tiếng Anh nhé.",
+            "Gợi ý: “see” nghĩa là nhìn.",
+            "The answer is 'eye'."
+          ],
+          "payload": {
+            "choices": [
+              {
+                "id": "foot",
+                "asset": "foot",
+                "text": "foot",
+                "errorTag": "en.body"
+              },
+              {
+                "id": "eye",
+                "asset": "eye",
+                "text": "eye"
+              },
+              {
+                "id": "ear",
+                "asset": "ear",
+                "text": "ear",
+                "errorTag": "en.body"
+              }
+            ],
+            "answerId": "eye"
+          }
+        }
+      },
+      {
+        "type": "say",
+        "text": "Nhớ nhé: one foot → two feet, one tooth → two teeth."
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.lop-hoc-vui.tan.2",
+          "skillId": "en.school",
+          "tier": "tan",
+          "difficulty": 1,
+          "minigame": "order-sequence",
+          "prompt": "Sắp xếp thành câu: \"Đây là bút chì của tôi\"",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Câu thường bắt đầu bằng 'This', 'I', 'She', 'He', 'Open' hoặc 'Please'.",
+            "Từ đầu tiên là 'This'.",
+            "Câu đúng: This is my pencil"
+          ],
+          "payload": {
+            "tokens": [
+              "This",
+              "is",
+              "my",
+              "pencil"
+            ],
+            "lang": "en-US"
+          }
+        }
+      }
+    ]
   }
 ]

@@ -37,6 +37,18 @@ export const englishSubject: SubjectModule = {
       gdptRef: "GDPT 2018 – Tiếng Anh tiểu học: hỏi đáp mua bán",
       tiers: ["tan"],
     },
+    {
+      id: "en.school",
+      name: "Trường lớp & lời cô dặn",
+      gdptRef: "GDPT 2018 – Tiếng Anh lớp 3: đồ dùng học tập, lời hướng dẫn trong lớp học",
+      tiers: ["mam", "choi", "tan"],
+    },
+    {
+      id: "en.body",
+      name: "Cơ thể & gia đình",
+      gdptRef: "GDPT 2018 – Tiếng Anh lớp 3: bộ phận cơ thể, thành viên gia đình",
+      tiers: ["mam", "choi", "tan"],
+    },
     { id: "en.reading", name: "Nghe – đọc truyện tiếng Anh", gdptRef: "GDPT 2018 – Tiếng Anh lớp 3: đọc hiểu đoạn văn ngắn (Mầm: nghe câu chuyện ngắn)", tiers: ["mam", "choi", "tan"] },
   ],
   regions: [
@@ -90,6 +102,19 @@ export const englishSubject: SubjectModule = {
         { id: "goc-truyen.practice-2", kind: "practice", title: "Luyện tập 2" },
         { id: "goc-truyen.practice-3", kind: "practice", title: "Luyện tập 3" },
         { id: "goc-truyen.challenge", kind: "challenge", title: "Hộ Vệ Góc Truyện" },
+      ],
+    },
+    {
+      id: "lop-hoc-vui",
+      islandId: "ngon-tu",
+      name: "Lớp Học Vui",
+      skills: ["en.school", "en.body"],
+      nodes: [
+        { id: "lop-hoc-vui.lesson", kind: "lesson", title: "Khám phá" },
+        { id: "lop-hoc-vui.practice-1", kind: "practice", title: "Luyện tập 1" },
+        { id: "lop-hoc-vui.practice-2", kind: "practice", title: "Luyện tập 2" },
+        { id: "lop-hoc-vui.practice-3", kind: "practice", title: "Luyện tập 3" },
+        { id: "lop-hoc-vui.challenge", kind: "challenge", title: "Hộ Vệ Lớp Học" },
       ],
     },
   ],

@@ -71,6 +71,8 @@ export const GUARDIANS: Record<string, Def> = {
   // Sóc Rừng tai chỏm lông (Rừng Thiên Nhiên).
   "rung-thien-nhien": { p: pal("#c2410c", "#fb923c", "#9a3412", "#431407", "#fed7aa", "#65a30d", "#3f6212", "#451a03"), ears: "tuft", snout: "muzzle", whiskers: true },
   // Ếch Kể Chuyện đội mũ tốt nghiệp (Góc Truyện Tranh).
+  // Gấu Koala Cô Giáo: xám bạc, tai tròn lông trắng, đeo kính (Lớp Học Vui).
+  "lop-hoc-vui": { p: pal("#94a3b8", "#e2e8f0", "#64748b", "#1e293b", "#f8fafc", "#f9a8d4", "#9d174d", "#1e293b"), ears: "round", snout: "muzzle", glasses: true },
   "goc-truyen": { p: pal("#22c55e", "#bbf7d0", "#15803d", "#052e16", "#f0fdf4", "#f472b6", "#9d174d", "#facc15"), spots: true, cap: true },
   "nha-cua-em": { p: pal("#fb923c", "#fed7aa", "#c2410c", "#431407", "#fff7ed", "#f9a8d4", "#be185d", "#16a34a"), ears: "point", snout: "muzzle", whiskers: true },
 };

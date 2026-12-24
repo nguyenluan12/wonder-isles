@@ -368,6 +368,14 @@ export const THEME: Record<string, AssetDef> = {
   "glass-water": { emoji: "🥛", label: "cốc nước" },
   "guardian-nha-cua-em": { emoji: "🐈", label: "Mèo Hộ Vệ" },
   "guardian-goc-truyen": { emoji: "🐸", label: "Ếch Hộ Vệ" },
+  "guardian-lop-hoc-vui": { emoji: "🐨", label: "Gấu Koala Cô Giáo Hộ Vệ" },
+  // Lớp Học Vui
+  pen: { emoji: "🖊️", label: "bút mực" },
+  hand: { emoji: "✋", label: "bàn tay" },
+  leg: { emoji: "🦵", label: "cái chân" },
+  "raise-hand": { emoji: "🙋", label: "bạn giơ tay" },
+  shush: { emoji: "🤫", label: "suỵt, giữ trật tự" },
+  stand: { emoji: "🧍", label: "bạn đứng dậy" },
   // Giao diện
   star: { emoji: "⭐", label: "sao" },
   shell: { emoji: "🐚", label: "vỏ sò" },

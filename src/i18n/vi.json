@@ -290,7 +290,11 @@
     "heat_state": "Nhầm sự tan chảy, đông đặc, bay hơi, ngưng tụ",
     "heat_conduct": "Chưa phân biệt vật dẫn nhiệt tốt và dẫn nhiệt kém",
     "heat_thermometer": "Đọc nhiệt kế chưa đúng (nhầm số độ của mỗi vạch)",
-    "heat_temps": "Chưa nhớ các mốc nhiệt độ quen thuộc"
+    "heat_temps": "Chưa nhớ các mốc nhiệt độ quen thuộc",
+    "en_school-things": "Nhầm tên tiếng Anh của đồ dùng học tập",
+    "en_instructions": "Chưa hiểu lời hướng dẫn tiếng Anh trong lớp",
+    "en_body": "Nhầm tên tiếng Anh các bộ phận cơ thể",
+    "en_family": "Nhầm tên tiếng Anh người trong gia đình"
   },
   "minigame": {
     "listenAgain": "Nghe lại",
@@ -644,7 +648,8 @@
       "pho-an-toan": "Đèn trên đầu ta lúc xanh, lúc vàng, lúc đỏ — đi trên phố phải nhìn thật kỹ!",
       "rung-thien-nhien": "Ta giữ rừng qua bốn mùa nắng mưa, cây cối và muông thú đều là bạn của ta.",
       "lang-cua-em": "Sáng nào ta cũng gáy gọi cả làng dậy: ông bà, bố mẹ, thầy cô và các bạn.",
-      "vuon-nhiet-do": "Ta đứng giữa băng tuyết mà vẫn ấm — vì ta biết thứ gì giữ nhiệt, thứ gì không."
+      "vuon-nhiet-do": "Ta đứng giữa băng tuyết mà vẫn ấm — vì ta biết thứ gì giữ nhiệt, thứ gì không.",
+      "lop-hoc-vui": "Lớp của ta vui lắm, nhưng chỉ bạn nào nghe hiểu lời cô dặn bằng tiếng Anh mới qua được!"
     }
   },
   "evolve": {
@@ -809,7 +814,11 @@
     "heat_state": "Làm đá trong tủ lạnh cùng con (đông đặc), để đá ra đĩa xem tan (tan chảy), phơi khăn ướt xem khô (bay hơi), úp nắp lên nồi nước ấm xem giọt nước đọng (ngưng tụ).",
     "heat_conduct": "Thả một thìa inox và một thìa gỗ vào cốc nước ấm, sau một phút cho con sờ cán: thìa kim loại ấm hơn — kim loại dẫn nhiệt tốt, gỗ dẫn nhiệt kém.",
     "heat_thermometer": "Trước khi đọc, hỏi con “từ số này đến số kia có mấy khoảng? mỗi vạch là mấy độ?”. Treo một nhiệt kế trong nhà và cùng con đọc mỗi sáng.",
-    "heat_temps": "Ghi lên tủ lạnh ba mốc: nước đá 0 °C, cơ thể người 37 °C, nước sôi 100 °C. Khi con đo nhiệt độ, hỏi “cao hơn hay thấp hơn 37?”."
+    "heat_temps": "Ghi lên tủ lạnh ba mốc: nước đá 0 °C, cơ thể người 37 °C, nước sôi 100 °C. Khi con đo nhiệt độ, hỏi “cao hơn hay thấp hơn 37?”.",
+    "en_school-things": "Dán nhãn tiếng Anh lên hộp bút của con (pencil, ruler, crayon). Mỗi tối soạn cặp, con đọc tên từng món trước khi cho vào.",
+    "en_instructions": "Chơi trò “cô giáo bảo”: bố mẹ nói “Stand up!”, “Sit down!”, “Raise your hand!”, con làm theo; rồi đổi vai để con ra lệnh.",
+    "en_body": "Hát bài “Head, Shoulders, Knees and Toes” cùng con, chạm vào từng bộ phận khi hát. Lúc tắm, hỏi “Where is your nose?”.",
+    "en_family": "Xem ảnh gia đình cùng con và giới thiệu bằng tiếng Anh: “This is my mother”, “This is my grandpa”."
   },
   "assign": {
     "title": "Giao bài",
