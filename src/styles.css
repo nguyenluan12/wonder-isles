@@ -1573,6 +1573,7 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .breath-ring { position: absolute; inset: 20px; border-radius: 50%; background: radial-gradient(circle, #99f6e4 0%, #5eead480 60%, transparent 72%); }
 .breath-pet { position: relative; display: grid; place-items: center; }
 .breath-say { margin: 0; font-size: 1.5rem; font-weight: 800; color: #0f766e; }
+.breath-ask { margin: 0; font-size: 1.2rem; font-weight: 800; color: #0f766e; }
 .breath-count { margin: 0; color: var(--ink-soft); font-weight: 700; }
 .breath-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .breath-open { display: inline-flex; align-items: center; gap: 6px; margin: 0 auto 10px; }

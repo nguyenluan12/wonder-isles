@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { BREATH_CYCLES, BREATH_PHASE_MS, BreathingBreak } from "./BreathingBreak";
+import { BREATH_CYCLES, BREATH_PHASE_MS, BreathingBreak, CalmOffer } from "./BreathingBreak";
 
 /** Tua từng nhịp: timer nhịp sau chỉ được đặt khi React đã vẽ lại nhịp trước. */
 const breathe = (phases: number) => {
@@ -38,5 +38,19 @@ describe("BreathingBreak", () => {
     breathe(BREATH_CYCLES * 2);
     fireEvent.click(screen.getByRole("button", { name: "Thở thêm lần nữa" }));
     expect(screen.getByRole("dialog")).toHaveTextContent("Hít vào");
+  });
+});
+
+describe("CalmOffer", () => {
+  it("asks kindly and lets the child choose to breathe or carry on", () => {
+    const onBreathe = vi.fn();
+    const onSkip = vi.fn();
+    render(<CalmOffer species="cao-nho" stage={1} accessoryAsset={null} petName="Cáo Nhỏ" onBreathe={onBreathe} onSkip={onSkip} />);
+    const dialog = screen.getByRole("dialog", { name: /hơi khó/ });
+    expect(dialog).toHaveTextContent("Cáo Nhỏ");
+    fireEvent.click(screen.getByRole("button", { name: "Chơi tiếp" }));
+    expect(onSkip).toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Thở cùng Cáo Nhỏ" }));
+    expect(onBreathe).toHaveBeenCalled();
   });
 });

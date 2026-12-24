@@ -230,6 +230,31 @@ describe("practice session", () => {
     expect(screen.getByLabelText("Câu 1/6")).toBeInTheDocument();
   });
 
+  it("after three questions in a row missed first time, the companion kindly offers a breathing break, once", async () => {
+    const questions = Array.from({ length: 8 }, (_, i) => ({ id: `q${i}`, kind: "choice" as const, prompt: `Câu số ${i}?`, answers: [`đúng${i}`, `sai${i}`] }));
+    await renderApp("#/play/bo-cau-hoi/bo-cau-hoi.practice-1", async (s) => {
+      await withChild(7)(s);
+      await s.getState().saveCustomQuestions(questions);
+    });
+    const missThenFix = async () => {
+      const prompt = await screen.findByText(/^Câu số \d\?$/);
+      const n = prompt.textContent!.match(/\d/)![0];
+      fireEvent.click(screen.getByRole("button", { name: `sai${n}` }));
+      fireEvent.click(await screen.findByRole("button", { name: `đúng${n}` }));
+      await waitFor(() => expect(screen.queryByText(`Câu số ${n}?`)).toBeNull(), { timeout: 3000 });
+    };
+    await missThenFix();
+    await missThenFix();
+    expect(screen.queryByRole("dialog", { name: /hơi khó/ })).toBeNull();
+    const prompt = await screen.findByText(/^Câu số \d\?$/);
+    fireEvent.click(screen.getByRole("button", { name: `sai${prompt.textContent!.match(/\d/)![0]}` }));
+    const offer = await screen.findByRole("dialog", { name: /hơi khó/ });
+    fireEvent.click(within(offer).getByRole("button", { name: "Thở cùng Rồng Lửa" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Dừng" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect(screen.getByText(prompt.textContent!)).toBeInTheDocument();
+  });
+
   it("sends a child who is over the daily limit to sleep", async () => {
     await renderApp("#/play/rung-cong-tru/rung-cong-tru.lesson", async (store) => {
       await withChild()(store);

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { ItemSource } from "../content/types";
-import { answer, createSession, skip, summarize, type SessionState } from "./session";
+import { answer, createSession, missStreak, skip, summarize, type SessionState } from "./session";
 import { NEW_SKILL } from "./skill";
 
 /** Nguồn giả: mỗi lần gọi trả về một câu mới với id duy nhất. */
@@ -203,5 +203,22 @@ describe("first tries per question", () => {
     const secondId = s1.current!.id;
     const s2 = answer(s1, ok, source);
     expect(summarize(s2).firstTries).toEqual({ [firstId]: false, [secondId]: true });
+  });
+});
+
+describe("missStreak", () => {
+  const start = () => createSession({ kind: "practice", skillIds: ["math.add"], skills }, source);
+
+  it("counts questions in a row missed on the first try (retries on the same question don't add)", () => {
+    let s = play(start(), [no, no, ok]);
+    expect(missStreak(s)).toBe(1);
+    s = play(s, [no, ok, no]);
+    expect(missStreak(s)).toBe(3);
+  });
+
+  it("starts over after a question answered right first time", () => {
+    const s = play(start(), [no, ok, no, ok, ok, no]);
+    expect(missStreak(s)).toBe(1);
+    expect(missStreak(start())).toBe(0);
   });
 });

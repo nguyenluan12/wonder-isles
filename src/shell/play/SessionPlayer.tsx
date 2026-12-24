@@ -7,6 +7,7 @@ import { totalStars } from "../../core/progression";
 import {
   answer,
   createSession,
+  missStreak,
   SESSION_RULES,
   skip,
   summarize,
@@ -31,10 +32,14 @@ import { ResultScreen } from "./ResultScreen";
 import { ReviewRound } from "./ReviewRound";
 import { Asset } from "../components/Asset";
 import { FeedbackSheet } from "./FeedbackSheet";
+import { BreathingBreak, CalmOffer } from "../components/BreathingBreak";
 import { ProgressBar } from "./ProgressBar";
 import { PromptBubble } from "./PromptBubble";
 import { playableHere } from "../playable";
 import { factFor } from "../../content/facts";
+
+/** Sai ngay lần đầu ở chừng này câu liên tiếp thì thú hỏi han, rủ thở cùng (mỗi lượt chơi tối đa một lần). */
+export const CALM_AFTER = 3;
 
 /** Từ mốc này, câu đúng được ăn mừng kiểu "chuỗi đúng liên tiếp". */
 const COMBO_FROM = 3;
@@ -83,6 +88,12 @@ export function SessionPlayer({ subject, region, kind, nodeId, onExit }: Props) 
     const id = setTimeout(() => setCasting(false), ATTACK_MS);
     return () => clearTimeout(id);
   }, [kind, attackTick, attackEvent]);
+
+  // Hỏi han khi bé gặp khó: hidden → offer → (breathing) → done.
+  const [calm, setCalm] = useState<"hidden" | "offer" | "breathing" | "done">("hidden");
+  useEffect(() => {
+    if (calm === "hidden" && !session.done && missStreak(session) >= CALM_AFTER) setCalm("offer");
+  }, [session, calm]);
 
   const onAnswer = useCallback((r: AnswerResult) => setSession((s) => answer(s, r, source)), [source]);
   const onPluginError = useCallback(() => {
@@ -209,6 +220,18 @@ export function SessionPlayer({ subject, region, kind, nodeId, onExit }: Props) 
           <plugin.Component item={item} tier={tier} hintLevel={session.hintLevel} onAnswer={onAnswer} />
         </PluginBoundary>
       </div>
+
+      {calm === "offer" && (
+        <CalmOffer
+          {...companionOf(profile, progress)}
+          petName={SPECIES_NAMES[profile.companionSpecies]}
+          onBreathe={() => setCalm("breathing")}
+          onSkip={() => setCalm("done")}
+        />
+      )}
+      {calm === "breathing" && (
+        <BreathingBreak {...companionOf(profile, progress)} petName={SPECIES_NAMES[profile.companionSpecies]} onClose={() => setCalm("done")} />
+      )}
 
       <FeedbackSheet
         kind={feedback ? (combo ? "combo" : "correct") : hintText ? "hint" : null}

@@ -167,6 +167,14 @@ export function answer(state: SessionState, result: AnswerResult, source: ItemSo
   return draw(advanced, source);
 }
 
+/** Số câu liên tiếp (tính từ câu mới nhất) bé sai ở lần thử đầu — để thú hỏi han khi bé gặp khó, không ảnh hưởng điểm. */
+export function missStreak(state: SessionState): number {
+  const tries = Object.values(state.firstTries);
+  let n = 0;
+  for (let i = tries.length - 1; i >= 0 && !tries[i]; i--) n++;
+  return n;
+}
+
 /** Bỏ qua câu hiện tại (vd. plugin lỗi) — không tính điểm, không trừ máu Hộ Vệ. */
 export function skip(state: SessionState, source: ItemSource): SessionState {
   if (state.done || !state.current) return state;

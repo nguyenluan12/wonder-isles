@@ -92,3 +92,27 @@ export function BreathingBreak({ species, stage, accessoryAsset, petName, onClos
     </div>
   );
 }
+
+type OfferProps = Omit<Props, "onClose"> & { onBreathe(): void; onSkip(): void };
+
+/** Thú hỏi han khi bé gặp khó: thở cùng nhau một chút hoặc chơi tiếp. Không ép, không nhắc lại trong cùng lượt. */
+export function CalmOffer({ species, stage, accessoryAsset, petName, onBreathe, onSkip }: OfferProps) {
+  const { t } = useTranslation();
+  useEffect(() => speak(t("breath.offer", { name: petName }), "vi-VN"), [t, petName]);
+  return (
+    <div className="overlay" role="presentation">
+      <div className="breath-card calm-offer" role="dialog" aria-modal="true" aria-label={t("breath.offer", { name: petName })}>
+        <Companion species={species} stage={stage} accessoryAsset={accessoryAsset} size="lg" mood="wave" />
+        <p className="breath-ask">{t("breath.offer", { name: petName })}</p>
+        <div className="breath-actions">
+          <button type="button" className="btn btn-primary" onClick={onBreathe}>
+            {t("breath.open", { name: petName })}
+          </button>
+          <button type="button" className="btn" onClick={onSkip}>
+            {t("breath.carryOn")}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -1114,6 +1114,8 @@
     "ask": "Em thấy dễ chịu hơn chưa?",
     "better": "Dễ chịu rồi!",
     "again": "Thở thêm lần nữa",
-    "stop": "Dừng"
+    "stop": "Dừng",
+    "offer": "Câu này hơi khó nhỉ? Mình cùng {{name}} hít thở một chút nhé?",
+    "carryOn": "Chơi tiếp"
   }
 }
