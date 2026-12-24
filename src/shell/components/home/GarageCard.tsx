@@ -21,7 +21,8 @@ export function GarageCard() {
         <Asset k="ui-garage" size="sm" decorative /> {t("home.garageTitle")}
       </h2>
       <p className="garage-tip">{t("home.garageTip")}</p>
-      <ul className="garage-list">
+      {/* Cuộn ngang: tabIndex để bàn phím cũng cuộn được khi chưa có nút nào trong danh sách. */}
+      <ul className="garage-list" tabIndex={0} aria-label={t("home.garageTitle")}>
         {VEHICLES.map((v) => {
           const owned = ownsVehicle(profile.ledger, v.id);
           const st = vehicleStatus(v, have);

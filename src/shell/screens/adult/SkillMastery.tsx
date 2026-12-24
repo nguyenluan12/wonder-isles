@@ -27,7 +27,7 @@ export function SkillMastery({ subjects, tier, skills }: { subjects: readonly Su
         return (
           <details key={subject.id} className="report-subject" role="group" aria-labelledby={titleId} open={started.length > 0}>
             <summary>
-              <h4 id={titleId} style={{ color: subject.island.color }}>
+              <h4 id={titleId} style={{ color: `color-mix(in srgb, ${subject.island.color} 55%, black)` }}>
                 {subject.island.name}
               </h4>
               <span className="report-subject-meta">

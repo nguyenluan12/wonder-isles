@@ -391,7 +391,7 @@ function AdultArea({ role, onSwitch }: { role: AdultRole; onSwitch(): void }) {
                 {p.name}
               </button>
             ))}
-            <button type="button" className="tab tab-add" aria-pressed={adding} onClick={() => setAdding(true)}>
+            <button type="button" role="tab" aria-selected={adding} className="tab tab-add" onClick={() => setAdding(true)}>
               <Asset k="ui-plus" size="sm" decorative /> {t("adult.addChild")}
             </button>
           </div>
