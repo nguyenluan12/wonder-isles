@@ -66,10 +66,11 @@ export type CustomRuler = { asset: string; start: number; length: number };
 export type CustomThermo = { min: number; max: number; step: number; value: number; context?: string };
 export type CustomClock = { hour: number; minute: number; both?: boolean };
 export type CustomMoney = { price: number; notes: number[] };
-/** Ví hợp với giá: tiền lẻ tới 10.000 cho giá nhỏ, thêm 20.000/50.000, rồi tờ lớn cho giá trên 100.000; có tờ 500 nếu giá lẻ 500. */
+/** Ví hợp với giá (tối đa 6 loại, luôn trả đúng được): tiền lẻ tới 10.000 cho giá nhỏ, thêm 20.000/50.000, rồi 100.000 cho giá trên 100.000; có tờ 500 nếu giá lẻ 500. */
 export function walletFor(price: number): number[] {
-  const notes = price <= 10000 ? [1000, 2000, 5000, 10000] : price <= 100000 ? [1000, 2000, 5000, 10000, 20000, 50000] : [5000, 10000, 20000, 50000, 100000, 200000];
-  return price % 1000 === 500 ? [500, ...notes].slice(0, 6) : notes;
+  const notes = price <= 10000 ? [1000, 2000, 5000, 10000] : price <= 100000 ? [1000, 2000, 5000, 10000, 20000, 50000] : [1000, 2000, 5000, 10000, 50000, 100000];
+  // Giá lẻ 500: thêm tờ 500, bỏ tờ 2.000 cho ví vẫn tối đa 6 loại (1.000 + 500 vẫn trả được mọi số lẻ).
+  return price % 1000 === 500 ? [500, ...(notes.length >= 6 ? notes.filter((v) => v !== 2000) : notes)] : notes;
 }
 export const moneyOk = (m: CustomMoney | undefined) =>
   !!m && m.notes.length >= 2 && m.notes.length <= 6 && m.notes.every((v) => (VN_NOTES as readonly number[]).includes(v)) && payWith(m.price, m.notes) !== null;

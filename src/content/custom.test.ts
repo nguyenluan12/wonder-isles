@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { isRegionUnlocked } from "../core/progression";
-import { buildCustomSubject, CUSTOM_KINDS, CUSTOM_MIN, PASSAGE_MAX, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, type CustomQuestion } from "./custom";
+import { buildCustomSubject, CUSTOM_KINDS, CUSTOM_MIN, PASSAGE_MAX, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, walletFor, type CustomQuestion } from "./custom";
 import type { MultipleChoicePayload } from "./types";
 import { validateItem } from "./validate";
 
@@ -572,6 +572,14 @@ describe("paying with banknotes", () => {
     expect(r.questions[0]).toMatchObject({ kind: "money", prompt: "Mua kẹo", answers: [], money: { price: 7000, notes: [1000, 2000, 5000, 10000] } });
     expect(r.questions[1]).toMatchObject({ prompt: "Chạm vào tờ tiền để trả đúng 35.000 đồng nhé!", money: { price: 35000, notes: [1000, 2000, 5000, 10000, 20000, 50000] } });
     expect(r.errors.map((e) => e.line)).toEqual([3]);
+  });
+
+  it("always picks a wallet of at most 6 notes that can pay any price exactly", () => {
+    for (let price = 500; price <= 500000; price += 500) {
+      const notes = walletFor(price);
+      expect(notes.length, String(price)).toBeLessThanOrEqual(6);
+      expect(questionProblem(payQ(price, { price, notes })), String(price)).toBeNull();
+    }
   });
 
   it("travels in question files and class sets", () => {

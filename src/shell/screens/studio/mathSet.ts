@@ -4,6 +4,8 @@ import { mulberry32, shuffle } from "../../../lib/random";
 import { worksheetProblems } from "../worksheet";
 import { RULER_MAX_CM } from "../../../content/payloads";
 import { RULER_THINGS, rulerPrompt } from "../../../content/ruler";
+import { moneyText } from "../../../content/money";
+import { walletFor } from "../../../content/custom";
 import { clockPrompt } from "../../../content/clock";
 
 /** Các mức đề Toán tự động, từ dễ tới khó (dải tuổi + độ khó của bộ sinh). */
@@ -39,6 +41,35 @@ function rulerQuestions(level: number, count: number, seed: number): Omit<Custom
 
 /** Lựa chọn "Chỉnh đồng hồ": sinh câu `clock` (bé đặt kim trên máy, phiếu in có mặt đồng hồ trống để vẽ kim). */
 export const CLOCK_SKILL = "clock";
+export const MONEY_SKILL = "money";
+
+const GOODS = [
+  { asset: "candy", name: "gói kẹo" },
+  { asset: "bread", name: "ổ bánh mì" },
+  { asset: "milk", name: "hộp sữa" },
+  { asset: "ice-cream", name: "que kem" },
+  { asset: "pencil", name: "bút chì" },
+  { asset: "book", name: "quyển vở" },
+  { asset: "ball", name: "quả bóng" },
+  { asset: "apple", name: "quả táo" },
+];
+
+/** Trả tiền theo mức: giá tới 10 nghìn → 20 → 50 → 100 → 200 nghìn (bội 1.000; mức cao có lẻ 500). Không trùng giá. */
+function moneyQuestions(level: number, count: number, seed: number): Omit<CustomQuestion, "id">[] {
+  const rng = mulberry32(seed ^ 0x6d6f);
+  const top = [10, 20, 50, 100, 200][level] ?? 10;
+  const unit = level >= 3 ? 500 : 1000;
+  const out: Omit<CustomQuestion, "id">[] = [];
+  const seen = new Set<number>();
+  for (let tries = 0; out.length < count && tries < count * 40; tries++) {
+    const price = (2 + Math.floor(rng() * ((top * 1000) / unit - 1))) * unit;
+    if (seen.has(price) || price > top * 1000) continue;
+    seen.add(price);
+    const g = GOODS[Math.floor(rng() * GOODS.length)]!;
+    out.push({ kind: "money", prompt: `Mua ${g.name} giá ${moneyText(price)}. Chạm vào tờ tiền để trả đúng nhé!`, answers: [], image: g.asset, money: { price, notes: walletFor(price) } });
+  }
+  return out;
+}
 
 /** Theo mức: giờ đúng → giờ rưỡi (chỉ kim ngắn) → giờ rưỡi hai kim → bội 15 phút → bội 5 phút. Không trùng giờ. */
 function clockQuestions(level: number, count: number, seed: number): Omit<CustomQuestion, "id">[] {
@@ -72,6 +103,7 @@ function nearMisses(answer: number, rng: () => number): number[] {
 export function mathQuestions({ skillId, level, count, kind, seed }: MathRequest): Omit<CustomQuestion, "id">[] {
   if (skillId === RULER_SKILL) return rulerQuestions(level, count, seed);
   if (skillId === CLOCK_SKILL) return clockQuestions(level, count, seed);
+  if (skillId === MONEY_SKILL) return moneyQuestions(level, count, seed);
   const { tier, difficulty } = MATH_LEVELS[level] ?? MATH_LEVELS[0]!;
   const rng = mulberry32(seed ^ 0x6d61);
   // Phiếu in dồn câu thước xuống cuối — đề trên máy thì trộn lại để câu thước nằm xen giữa.

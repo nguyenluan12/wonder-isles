@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { questionProblem } from "../../../content/custom";
-import { CLOCK_SKILL, MATH_LEVELS, mathQuestions, RULER_SKILL } from "./mathSet";
+import { CLOCK_SKILL, MATH_LEVELS, mathQuestions, MONEY_SKILL, RULER_SKILL } from "./mathSet";
 
 describe("mathQuestions", () => {
   it("makes ready-to-play number questions at the chosen level, all different", () => {
@@ -61,6 +61,22 @@ describe("mathQuestions", () => {
     }
     const keys = hard.map((q) => JSON.stringify(q.ruler));
     expect(new Set(keys).size).toBe(keys.length);
+  });
+
+  it("makes paying questions with prices that grow by level and a picture of what is bought", () => {
+    const easy = mathQuestions({ skillId: MONEY_SKILL, level: 0, count: 8, kind: "number", seed: 5 });
+    expect(easy).toHaveLength(8);
+    for (const q of easy) {
+      expect(q).toMatchObject({ kind: "money", answers: [] });
+      expect(q.money!.price).toBeLessThanOrEqual(10000);
+      expect(q.image).toBeTruthy();
+      expect(q.prompt).toMatch(/giá [\d.]+ đồng/);
+      expect(questionProblem({ id: "x", ...q })).toBeNull();
+    }
+    const hard = mathQuestions({ skillId: MONEY_SKILL, level: 4, count: 10, kind: "choice", seed: 5 });
+    expect(hard.some((q) => q.money!.price > 50000)).toBe(true);
+    expect(hard.every((q) => questionProblem({ id: "x", ...q }) === null)).toBe(true);
+    expect(new Set(hard.map((q) => q.money!.price)).size).toBe(10);
   });
 
   it("makes clock questions: whole hours with the short hand first, both hands to five minutes at the top level", () => {

@@ -655,7 +655,8 @@
     "moneyNotes": "Tờ tiền trong ví",
     "moneyFit": "Chọn ví hợp giá",
     "moneyWay": "Một cách trả: {{way}} = {{price}}.",
-    "moneySheet": "Khoanh các tờ tiền để trả đúng {{price}}."
+    "moneySheet": "Khoanh các tờ tiền để trả đúng {{price}}.",
+    "mathMoney": "Trả tiền"
   },
   "badges": {
     "title": "Bộ sưu tập huy hiệu",
