@@ -119,7 +119,7 @@ export function QuestionForm({
           if (problem === null) void onSubmit(question);
         }}
       >
-        <h3>{title}</h3>
+        <h2>{title}</h2>
         <fieldset className="kind-picker">
           <legend>{t("studio.kind")}</legend>
           {CUSTOM_KINDS.map((k) => (
