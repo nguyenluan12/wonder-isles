@@ -17,7 +17,7 @@ export function MathPanel({
   const { t } = useTranslation();
   const skills = (
     getSubjects().find((s) => s.id === "math")?.skills ?? []
-  ).filter((k) => (WORKSHEET_SKILLS as readonly string[]).includes(k.id));
+  ).filter((k) => (WORKSHEET_SKILLS as readonly string[]).includes(k.id) && k.id !== "math.time"); // xem giờ: dùng lựa chọn "Chỉnh đồng hồ"
   const [skillId, setSkillId] = useState<string>(WORKSHEET_SKILLS[0]);
   const [level, setLevel] = useState(0);
   const [count, setCount] = useState(10);

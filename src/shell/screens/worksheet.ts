@@ -2,7 +2,8 @@
  * Phiếu luyện tập in được: phép tính viết (không lời văn, không trò chơi) theo kỹ năng + độ khó của bé.
  * Thuần — test ở worksheet.test.ts.
  */
-import type { Difficulty, NumberInputPayload, PatternNextPayload, RulerReadPayload, Skill, Tier } from "../../content/types";
+import type { ClockSetPayload, Difficulty, MultipleChoicePayload, NumberInputPayload, PatternNextPayload, RulerReadPayload, Skill, Tier } from "../../content/types";
+import { clockText } from "../../content/clock";
 import type { ProfileProgress } from "../../platform/storage/model";
 import { generateMath } from "../../subjects/math/generator";
 import { PATTERN_SKILL } from "../../subjects/math/patterns";
@@ -11,6 +12,7 @@ import { PATTERN_SKILL } from "../../subjects/math/patterns";
  * `unit`: đơn vị in sau ô trống (đo lường: "3 m = ___ cm").
  * `ruler`: vẽ thước với vật nằm trên đó — bé đọc rồi viết độ dài ("Bút chì dài ___ cm").
  * `sequence`: dãy số có quy luật, bé viết số tiếp theo ("3, 6, 12, 24, ___").
+ * `clock`: vẽ mặt đồng hồ — `draw`: mặt trống, bé vẽ kim theo giờ ghi sẵn; không thì có kim, bé viết giờ. Đáp án là chữ (`answerText`).
  */
 export type WorksheetProblem = {
   question: string;
@@ -18,10 +20,15 @@ export type WorksheetProblem = {
   unit?: string;
   ruler?: Pick<RulerReadPayload, "asset" | "label" | "start" | "length">;
   sequence?: true;
+  clock?: { hour: number; minute: number; draw: boolean };
+  /** Đáp án dạng chữ (vd. "3 giờ 30 phút") — in thay cho `answer` trong phần đáp án. */
+  answerText?: string;
 };
+/** Phiếu xem giờ có tối đa chừng này đồng hồ. */
+export const MAX_CLOCK_LINES = 6;
 /** Phiếu đo lường có tối đa chừng này câu thước (mỗi câu chiếm cả hàng). */
 export const MAX_RULER_LINES = 3;
-export const WORKSHEET_SKILLS = ["math.add", "math.sub", "math.mul", "math.div", "math.length", "math.area", "math.patterns"] as const;
+export const WORKSHEET_SKILLS = ["math.add", "math.sub", "math.mul", "math.div", "math.length", "math.area", "math.patterns", "math.time"] as const;
 
 /**
  * Câu chu vi/diện tích là lời văn (không có `expression`): chuyển thành một dòng viết.
@@ -56,6 +63,19 @@ export function worksheetProblems(skillId: string, tier: Tier, difficulty: Diffi
       out.push({ question, answer, sequence: true });
       continue;
     }
+    if (item?.minigame === "clock-set" || (item?.minigame === "multiple-choice" && item.skillId === "math.time")) {
+      // Chỉnh đồng hồ → vẽ kim; "Đồng hồ chỉ mấy giờ?" (có hình đồng hồ) → đọc rồi viết giờ. Câu khác (thứ trong tuần, sau mấy giờ) bỏ qua.
+      const read = item.minigame === "multiple-choice" ? /^clock-(\d+)(-30)?$/.exec((item.payload as MultipleChoicePayload).visuals?.[0]?.asset ?? "") : null;
+      const time = item.minigame === "clock-set" ? (item.payload as ClockSetPayload) : read ? { hour: Number(read[1]), minute: read[2] ? 30 : 0 } : null;
+      if (!time || out.filter((x) => x.clock).length >= MAX_CLOCK_LINES) continue;
+      const draw = item.minigame === "clock-set";
+      const key = `clock:${draw}:${time.hour}:${time.minute}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const answerText = clockText(time);
+      out.push({ question: draw ? `Vẽ kim: ${answerText}` : "Đồng hồ chỉ", answer: time.hour * 60 + time.minute, answerText, clock: { hour: time.hour, minute: time.minute, draw } });
+      continue;
+    }
     if (item?.minigame === "ruler-read") {
       const { asset, label, start, length } = item.payload as RulerReadPayload;
       const question = `${label[0]!.toUpperCase()}${label.slice(1)} dài`;
@@ -84,8 +104,8 @@ export function worksheetProblems(skillId: string, tier: Tier, difficulty: Diffi
     seen.add(question);
     out.push({ question, answer: p.answer, ...(unit ? { unit } : {}) });
   }
-  // Câu thước (chiếm cả hàng) để cuối phiếu, phép tính viết liền nhau ở trên.
-  return [...out.filter((p) => !p.ruler), ...out.filter((p) => p.ruler)];
+  // Câu thước, đồng hồ (có hình) để cuối phiếu, phép tính viết liền nhau ở trên.
+  return [...out.filter((p) => !p.ruler && !p.clock), ...out.filter((p) => p.clock), ...out.filter((p) => p.ruler)];
 }
 
 /** Dòng lời văn dài (chu vi, diện tích) chiếm cả hàng trên phiếu thay vì nửa hàng. */

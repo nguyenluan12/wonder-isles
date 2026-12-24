@@ -4,7 +4,7 @@ import { getSubjects } from "../../content/registry";
 import type { Difficulty } from "../../content/types";
 import type { ProfileReport } from "../../state/gameStore";
 import { worksheetProblems, worksheetSkills } from "./worksheet";
-import { WorksheetLine } from "./WorksheetLine";
+import { answerLabel, WorksheetLine } from "./WorksheetLine";
 
 /** Giáo viên in một lần cho cả lớp: mỗi bạn một phiếu Toán đúng trình độ; trang cuối là đáp án của cả lớp. */
 export function ClassSheets({ reports, onClose }: { reports: ProfileReport[]; onClose(): void }) {
@@ -50,7 +50,7 @@ export function ClassSheets({ reports, onClose }: { reports: ProfileReport[]; on
           <h2>{t("class.key")}</h2>
           {sheets.map(({ r, problems }) => (
             <p key={r.profile.id}>
-              <strong>{r.profile.name}:</strong> {problems.map((p, i) => `${i + 1}) ${p.answer}${p.unit ? ` ${p.unit}` : ""}`).join("  ")}
+              <strong>{r.profile.name}:</strong> {problems.map((p, i) => `${i + 1}) ${answerLabel(p)}`).join("  ")}
             </p>
           ))}
         </section>

@@ -1,8 +1,23 @@
+import { ClockFace } from "../../minigames/clock-set";
 import { RulerSvg } from "../../minigames/ruler-read";
 import { wideLine, type WorksheetProblem } from "./worksheet";
 
-/** Một dòng trên phiếu in: phép tính + ô trống + đơn vị; câu đo bằng thước có hình thước phía trên (chiếm cả hàng). */
+/** Đáp án in ở cuối phiếu: chữ (giờ) hoặc số + đơn vị. */
+export const answerLabel = (p: WorksheetProblem) => (p.answerText ?? String(p.answer)) + (p.unit ? ` ${p.unit}` : "");
+
+/** Một dòng trên phiếu in: phép tính + ô trống + đơn vị; câu đo bằng thước có hình thước phía trên (chiếm cả hàng); câu đồng hồ có mặt đồng hồ. */
 export function WorksheetLine({ p }: { p: WorksheetProblem }) {
+  if (p.clock) {
+    return (
+      <li className="ws-clock">
+        <span className="ws-clock-face">
+          <ClockFace hour={p.clock.hour} minute={p.clock.minute} hands={!p.clock.draw} />
+        </span>
+        <span className="ws-q">{p.question}</span>
+        {!p.clock.draw && <span className="ws-blank" />}
+      </li>
+    );
+  }
   return (
     <li className={p.ruler ? "ws-wide ws-ruler" : wideLine(p.question) ? "ws-wide" : undefined}>
       {p.ruler && <RulerSvg {...p.ruler} edges={false} />}

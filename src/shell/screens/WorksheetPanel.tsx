@@ -4,7 +4,7 @@ import { getSubjects } from "../../content/registry";
 import type { Difficulty } from "../../content/types";
 import type { Profile, ProfileProgress } from "../../platform/storage/model";
 import { worksheetProblems, worksheetSkills } from "./worksheet";
-import { WorksheetLine } from "./WorksheetLine";
+import { answerLabel, WorksheetLine } from "./WorksheetLine";
 
 /** Nút "In phiếu luyện tập" + hộp thoại xem trước phiếu (12 phép tính, trang sau là đáp án). */
 export function WorksheetPanel({ profile, progress }: { profile: Profile; progress: ProfileProgress }) {
@@ -60,10 +60,7 @@ export function WorksheetPanel({ profile, progress }: { profile: Profile; progre
               <h3>{t("worksheet.answers")}</h3>
               <ol>
                 {problems.map((p) => (
-                  <li key={p.question}>
-                    {p.answer}
-                    {p.unit ? ` ${p.unit}` : ""}
-                  </li>
+                  <li key={p.question}>{answerLabel(p)}</li>
                 ))}
               </ol>
             </section>

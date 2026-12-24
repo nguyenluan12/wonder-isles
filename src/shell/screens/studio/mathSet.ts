@@ -79,6 +79,7 @@ export function mathQuestions({ skillId, level, count, kind, seed }: MathRequest
   return shuffle(mulberry32(seed ^ 0x7368), problems)
     .slice(0, count)
     .map((p): Omit<CustomQuestion, "id"> => {
+      if (p.clock) return { kind: "clock", prompt: clockPrompt(p.clock), answers: [], clock: { hour: p.clock.hour, minute: p.clock.minute } };
       if (p.ruler) return { kind: "ruler", prompt: rulerPrompt(p.ruler.label), answers: [], ruler: { asset: p.ruler.asset, start: p.ruler.start, length: p.ruler.length } };
       const prompt = p.sequence
         ? `Số tiếp theo của dãy ${p.question.replace(/,\s*$/, "")} là số nào?`

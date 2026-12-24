@@ -341,6 +341,7 @@ Phản hồi chủ dự án: vai trò chưa rõ, tạo tài khoản khó, soạn
 - ~~Dạng câu "Đọc thước" trong Xưởng~~ ĐÃ làm: `kind: "ruler"`, `ruler {asset, start, length}`; vật chọn trong `RULER_THINGS` (`content/ruler.ts`, dùng chung với bộ sinh Toán: đáp án sai, gợi ý, câu hỏi mặc định). Form có thước xem trực tiếp; phiếu in vẽ thước (`RulerSvg` export từ plugin). Chưa có cú pháp dán nhiều câu cho dạng này.
 - ~~Mỗi dải gặp đủ 6 cảnh Tìm chỗ nguy hiểm~~ ĐÃ làm (`life.<dải>.233–234`).
 - Đọc thước trong Xưởng còn có: cú pháp dán `Câu hỏi | thước: chìa khóa 3-8` (tên vật khớp đuôi tên trong `RULER_THINGS`), và lựa chọn "Đọc thước" trong Tạo nhanh đề Toán (`RULER_SKILL` trong `mathSet.ts`; mức 1 vật ở vạch 0, mức 2 lẫn lộn, từ mức 3 dời vạch). Test `studio wording` bắt dạng câu thiếu chữ hiển thị.
+- Phiếu in Xem giờ (`math.time` trong `WORKSHEET_SKILLS`, từ Chồi): tối đa `MAX_CLOCK_LINES`=6 đồng hồ — câu chỉnh đồng hồ → "Vẽ kim: 3 giờ 30 phút" trên mặt trống, câu đọc giờ (hình `clock-*`) → đồng hồ có kim + "Đồng hồ chỉ ___"; Tán có thêm đổi giờ ra phút. Đáp án dạng chữ `answerText` (`answerLabel` trong `WorksheetLine.tsx`). "Tạo nhanh đề Toán" ẩn `math.time` (đã có lựa chọn "Chỉnh đồng hồ").
 - Phiếu in Đo độ dài (bé và cả lớp) có tối đa 3 câu thước vẽ sẵn ở cuối phiếu (`WorksheetProblem.ruler`, `MAX_RULER_LINES`, dòng vẽ bằng `WorksheetLine.tsx`); đề Toán tự động `math.length` biến các câu này thành câu `ruler` thật.
 - Lưu ý khi chạy `npm run verify` lâu: nếu máy ngủ giữa chừng, E2E báo thời gian hàng chục phút và trượt hàng loạt — chạy lại là được.
 

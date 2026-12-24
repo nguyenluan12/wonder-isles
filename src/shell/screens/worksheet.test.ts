@@ -21,6 +21,25 @@ describe("printable worksheet", () => {
     expect(worksheetProblems("math.div", "choi", 1, 5)).toEqual(worksheetProblems("math.div", "choi", 1, 5));
   });
 
+  it("prints clocks: draw the hands on an empty face, or read a face and write the time", () => {
+    const problems = worksheetProblems("math.time", "choi", 3, 4);
+    const clocks = problems.filter((p) => p.clock);
+    expect(clocks.length).toBeGreaterThanOrEqual(4);
+    expect(clocks.length).toBeLessThanOrEqual(6);
+    for (const p of clocks) {
+      const { hour, minute, draw } = p.clock!;
+      const time = `${hour} giờ${minute ? ` ${minute} phút` : ""}`;
+      expect(p.answerText).toBe(time);
+      expect(p.question).toBe(draw ? `Vẽ kim: ${time}` : "Đồng hồ chỉ");
+    }
+    expect(clocks.some((p) => p.clock!.draw)).toBe(true);
+    expect(clocks.some((p) => !p.clock!.draw)).toBe(true);
+    // Tán còn có đổi giờ ra phút viết như phép tính.
+    const tan = worksheetProblems("math.time", "tan", 3, 4);
+    expect(tan.some((p) => p.unit === "phút" && /giờ/.test(p.question))).toBe(true);
+    expect(tan.filter((p) => !p.clock).every((p) => p.question.endsWith("="))).toBe(true);
+  });
+
   it("prints measuring problems with the unit after the blank (3 m = ___ cm)", () => {
     const problems = worksheetProblems("math.length", "tan", 2, 3);
     expect(problems.length).toBeGreaterThanOrEqual(8);
@@ -56,6 +75,8 @@ describe("printable worksheet", () => {
     expect(ids("choi")).toContain("math.length");
     expect(ids("mam")).toContain("math.add");
     expect(ids("mam")).not.toContain("math.patterns");
+    expect(ids("mam")).not.toContain("math.time");
+    expect(ids("choi")).toContain("math.time");
     expect(ids("choi")).toContain("math.patterns");
   });
 
