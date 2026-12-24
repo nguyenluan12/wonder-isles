@@ -16,6 +16,7 @@ import { spotHazardPlugin } from "./spot-hazard";
 import { thermometerReadPlugin } from "./thermometer-read";
 import { patternNextPlugin } from "./pattern-next";
 import { clockSetPlugin } from "./clock-set";
+import { moneyPayPlugin } from "./money-pay";
 import type { MiniGamePlugin } from "./types";
 
 /** Thêm kiểu chơi mới: tạo thư mục plugin và thêm một dòng ở đây. */
@@ -37,6 +38,7 @@ const PLUGINS = {
   "thermometer-read": thermometerReadPlugin,
   "pattern-next": patternNextPlugin,
   "clock-set": clockSetPlugin,
+  "money-pay": moneyPayPlugin,
 } satisfies { [K in MiniGameType]: MiniGamePlugin<never> | MiniGamePlugin<any> };
 
 export function getPlugin(type: MiniGameType): MiniGamePlugin<unknown> {

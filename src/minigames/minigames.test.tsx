@@ -612,6 +612,46 @@ describe("thermometer-read", () => {
   });
 });
 
+describe("money-pay", () => {
+  const payload = { price: 7000, notes: [1000, 2000, 5000, 10000], asset: "candy", name: "gói kẹo" };
+  const wallet = () => screen.getByRole("group", { name: "Ví của em" });
+  const tray = () => screen.getByRole("group", { name: "Em đưa" });
+  const note = (v: string) => within(wallet()).getByRole("button", { name: `Tờ ${v} đồng` });
+
+  it("pays by tapping notes; too much or too little is a different mistake", () => {
+    const { onAnswer } = renderPlugin(makeItem("money-pay", payload));
+    expect(screen.getByText("7.000 đồng")).toBeInTheDocument();
+    fireEvent.click(note("10.000"));
+    fireEvent.click(screen.getByRole("button", { name: "Trả tiền" }));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "money.pay-more" });
+    // Chạm tờ trong khay để lấy lại.
+    fireEvent.click(within(tray()).getByRole("button", { name: "Lấy lại tờ 10.000 đồng" }));
+    fireEvent.click(note("5.000"));
+    fireEvent.click(screen.getByRole("button", { name: "Trả tiền" }));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "money.pay-less" });
+    fireEvent.click(note("1.000"));
+    fireEvent.click(note("1.000"));
+    fireEvent.click(screen.getByRole("button", { name: "Trả tiền" }));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: true });
+  });
+
+  it("shows the running total, and at hint level 3 lights up the notes to use", () => {
+    renderPlugin(makeItem("money-pay", payload), 3);
+    fireEvent.click(note("2.000"));
+    expect(tray()).toHaveTextContent("2.000 đồng");
+    expect(note("5.000")).toHaveAttribute("data-hint", "true");
+    expect(note("2.000")).toHaveAttribute("data-hint", "true");
+    expect(note("10.000")).not.toHaveAttribute("data-hint");
+  });
+
+  it("only accepts prices the wallet can make", () => {
+    const schema = getPlugin("money-pay").payloadSchema;
+    expect(schema.safeParse(payload).success).toBe(true);
+    expect(schema.safeParse({ ...payload, price: 7500 }).success).toBe(false);
+    expect(schema.safeParse({ ...payload, notes: [5000, 10000], price: 7000 }).success).toBe(false);
+  });
+});
+
 describe("clock-set", () => {
   const dial = () => screen.getByRole("group", { name: "Mặt đồng hồ" });
   const num = (n: number) => within(dial()).getByRole("button", { name: `Số ${n}` });

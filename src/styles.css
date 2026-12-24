@@ -1607,3 +1607,29 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .sheet-clock { width: 130px; margin: 6px 0; }
 @media (prefers-reduced-motion: reduce) { .clock-hand { transition: none; } }
 
+/* Trả tiền */
+.money-pay { display: grid; justify-items: center; gap: 12px; }
+.money-goods { display: flex; align-items: center; gap: 10px; }
+.money-tag { padding: 6px 14px; background: #fef3c7; border: 3px dashed #d97706; border-radius: 12px; font-size: 1.3rem; font-weight: 800; color: #92400e; }
+.money-tray { width: min(420px, 100%); min-height: 92px; display: grid; gap: 6px; justify-items: center; padding: 10px; background: #f1f5f9; border: 3px solid #cbd5e1; border-radius: 16px; }
+.money-tray-notes { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; min-height: 48px; align-items: center; }
+.money-empty { color: var(--ink-soft); font-weight: 700; }
+.money-total { font-size: 1.2rem; color: #0f766e; }
+.money-wallet { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.money-note { padding: 0; border: none; background: none; cursor: pointer; touch-action: manipulation; border-radius: 8px; }
+.money-note[data-hint] { box-shadow: 0 0 0 4px #facc15; }
+.note-art { display: grid; place-items: center; width: 92px; height: 46px; border-radius: 7px; border: 2px solid #0003; box-shadow: 0 3px 0 #0002; background: var(--note, #a3a3a3); background-image: linear-gradient(135deg, #fff5 0 18%, transparent 18% 82%, #0001 82%); }
+.money-tray .note-art { width: 76px; height: 38px; }
+.note-value { padding: 0 6px; background: #fffd; border-radius: 6px; font-weight: 800; font-size: 0.95rem; color: #1e293b; }
+.note-art[data-value="500"] { --note: #fca5a5; }
+.note-art[data-value="1000"] { --note: #d6b48a; }
+.note-art[data-value="2000"] { --note: #b8a28f; }
+.note-art[data-value="5000"] { --note: #93c5fd; }
+.note-art[data-value="10000"] { --note: #fcd34d; }
+.note-art[data-value="20000"] { --note: #60a5fa; }
+.note-art[data-value="50000"] { --note: #f9a8d4; }
+.note-art[data-value="100000"] { --note: #86efac; }
+.note-art[data-value="200000"] { --note: #fdba74; }
+.note-art[data-value="500000"] { --note: #67e8f9; }
+.money-pay-btn { min-width: 150px; }
+

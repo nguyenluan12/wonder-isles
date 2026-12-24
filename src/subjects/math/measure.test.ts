@@ -146,6 +146,19 @@ describe("measure generator", () => {
     expect(sets("tan", 5).some((i) => i.payload.minute % 15 !== 0)).toBe(true);
   });
 
+  it("asks the child to pay exact prices from a wallet of real Vietnamese notes", () => {
+    for (const [tier, d] of [["choi", 1], ["choi", 4], ["tan", 3], ["tan", 5]] as [Tier, Difficulty][]) {
+      const pays = all("math.money", tier, d, 200).filter((i) => i.minigame === "money-pay");
+      expect(pays.length, `${tier} ${d}`).toBeGreaterThan(20);
+      for (const item of pays) {
+        const p = item.payload as { price: number; notes: number[]; asset: string };
+        expect(item.prompt).toContain(formatMoney(p.price));
+        if (tier === "choi") expect(p.price).toBeLessThanOrEqual(d <= 2 ? 10000 : 20000);
+        expect(Math.max(...p.notes)).toBeGreaterThanOrEqual(p.price >= 10000 ? 10000 : 5000);
+      }
+    }
+  });
+
   it("adds up money correctly and formats it the Vietnamese way", () => {
     expect(formatMoney(5000)).toBe("5.000 đồng");
     expect(formatMoney(100000)).toBe("100.000 đồng");

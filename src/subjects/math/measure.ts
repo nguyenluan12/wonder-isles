@@ -1,5 +1,6 @@
 import type { Difficulty, GenerateRequest, Item, Tier } from "../../content/types";
 import { clockHints, clockPrompt } from "../../content/clock";
+import { payWith } from "../../content/money";
 import { mulberry32, pick, randInt, shuffle, type Rng } from "../../lib/random";
 
 /** Mạch "đo lường" của Chợ Đồng Hồ: so sánh số, xem giờ, tiền Việt Nam (GDPT 2018 – Toán 1–3). */
@@ -339,8 +340,27 @@ function exchange(rng: Rng, d: Difficulty): Item {
   };
 }
 
+/** Trả tiền (kiểu chơi money-pay): bé chạm các tờ trong ví để trả đúng giá. */
+function payExact(rng: Rng, tier: Tier, d: Difficulty): Item {
+  const g = pick(rng, GOODS);
+  const notes = tier === "choi" ? NOTES_SMALL : d <= 3 ? [1000, 2000, 5000, 10000, 20000] : [1000, 2000, 5000, 10000, 20000, 50000];
+  const top = tier === "choi" ? (d <= 2 ? 10 : 20) : d <= 3 ? 50 : 99;
+  const price = randInt(rng, 2, top) * 1000;
+  const plan = payWith(price, notes)!;
+  return {
+    ...base("math.money", tier, d, `pay:${g.asset}:${price}`, `Mua ${g.name} giá ${formatMoney(price)}. Chạm vào tờ tiền để trả đúng số tiền nhé!`, [
+      "Chạm tờ tiền trong ví để đưa cô bán hàng; chạm tờ đã đưa để lấy lại.",
+      "Bắt đầu bằng tờ lớn nhất không vượt quá giá tiền, rồi thêm tờ nhỏ hơn.",
+      `Ví dụ: ${plan.map((v) => moneyNumber(v)).join(" + ")} = ${moneyNumber(price)}.`,
+    ]),
+    minigame: "money-pay",
+    payload: { price, notes, asset: g.asset, name: g.name },
+  };
+}
+
 function generateMoney(rng: Rng, tier: Tier, d: Difficulty): Item {
   const r = rng();
+  if (r < 0.25) return payExact(rng, tier, d);
   if (tier === "choi") {
     if (d <= 2) return r < 0.6 ? countNotes(rng, tier, d) : buyTwo(rng, tier, d);
     return r < 0.35 ? countNotes(rng, tier, d) : r < 0.7 ? buyTwo(rng, tier, d) : change(rng, tier, d);

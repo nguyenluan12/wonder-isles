@@ -424,6 +424,9 @@ Kỹ năng `math.geometry` [tan], bộ sinh `subjects/math/geometry.ts`: d1–2 
 - Thẻ lỗi `heat.hotcold|safety|clothes|state|conduct|thermometer|temps` (có mẹo ở nhà). Hộ Vệ Chim Cánh Cụt quàng khăn (`scarf` trong `guardians.tsx`). Khóa hình mới: `soup`, `kettle`, `steam`, `hot-face`, `cold-face`, `chocolate`, `butter`, `shirt`.
 - Khu nhà: bộ sưu tập **Mùa Đông Ấm Áp** `mua-dong` (cốc ca cao, khăn len, găng tay len, nến thơm, nhiệt kế treo tường, người tuyết ở Vườn/Sân chơi) — xong được ở phòng khách hoặc phòng ngủ. E2E bé 8 tuổi đọc nhiệt kế ở Vườn Nhiệt Độ.
 
+## Kiểu chơi thứ 18 "Trả tiền" (`money-pay`, 2026-12-24)
+Payload `{price (bội 500, ≤ 500.000), notes (2–6 mệnh giá tiền Việt Nam), asset?, name?}`; schema kiểm ví trả đúng được giá (`payWith` trong `content/money.ts`: ít tờ nhất, quy hoạch động). Chạm tờ trong ví → khay "Em đưa", chạm tờ trong khay để lấy lại, "Trả tiền" chấm: đúng / `money.pay-more` / `money.pay-less`. Tổng đang đưa hiện ngay (Tán: từ gợi ý bậc 1); gợi ý bậc 3 tô sáng các mệnh giá của cách trả ít tờ nhất. Tờ tiền vẽ bằng CSS theo màu tiền polymer (`.note-art[data-value]`). Sinh trong `measure.ts` (`payExact`, ~25% câu `math.money`): Chồi ví 1–10 nghìn, giá ≤ 10 nghìn (từ mức 3 ≤ 20 nghìn); Tán thêm 20 nghìn (từ mức 4 thêm 50 nghìn), giá tới 99 nghìn.
+
 ## Kiểu chơi thứ 17 "Chỉnh đồng hồ" (`clock-set`, 2026-12-24)
 Payload `{hour 1–12, minute 0–55 bội 5, move: "hour"|"both"}`. Bé chạm số trên mặt đồng hồ để đặt kim đang chọn (nút Kim ngắn/Kim dài khi `both`; chạm số n = n×5 phút), kim ngắn tự nhích theo phút như đồng hồ thật, bấm Xong để chấm (`gradeClock`: đúng / `time.minute` / `time.hands` hai kim đổi chỗ / `time.hour`). Gợi ý bậc 3 tô sáng hai số. Sinh trong `subjects/math/measure.ts` (`setClock`): Chồi chỉ đặt kim ngắn (mức 1–2 giờ đúng, từ mức 3 có giờ rưỡi), Tán đặt hai kim (mức ≤2 bội 30 phút, mức 3 bội 15, từ mức 4 bội 5). Vùng Chợ Đồng Hồ.
 

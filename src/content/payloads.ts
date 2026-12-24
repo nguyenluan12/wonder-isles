@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { MONEY_MAX, payWith, VN_NOTES } from "./money";
 import { SpeechLangSchema, VisualSchema } from "./schema";
 import type { MiniGameType } from "./types";
 
@@ -189,6 +190,19 @@ export const ClockSetPayloadSchema = z.object({
   move: z.enum(["hour", "both"]),
 });
 
+/** Trả tiền: bé chạm các tờ trong ví (mỗi loại dùng bao nhiêu tờ cũng được) để trả đúng `price`; có hình món hàng. */
+export const MoneyPayPayloadSchema = z
+  .object({
+    price: z.number().int().min(500).max(MONEY_MAX).multipleOf(500),
+    notes: z
+      .array(z.number().refine((v) => (VN_NOTES as readonly number[]).includes(v), "a Vietnamese banknote"))
+      .min(2)
+      .max(6),
+    asset: z.string().min(1).optional(),
+    name: z.string().min(1).optional(),
+  })
+  .refine((p) => payWith(p.price, p.notes) !== null, "the wallet must be able to pay the exact price");
+
 /** Tìm chỗ nguy hiểm: đồ vật đặt trên một cảnh (x, y theo % khung), bé chạm vào hết những thứ nguy hiểm. */
 export const SpotHazardPayloadSchema = z
   .object({
@@ -249,4 +263,5 @@ export const PAYLOAD_SCHEMAS: Record<MiniGameType, z.ZodType> = {
   "thermometer-read": ThermometerReadPayloadSchema,
   "pattern-next": PatternNextPayloadSchema,
   "clock-set": ClockSetPayloadSchema,
+  "money-pay": MoneyPayPayloadSchema,
 };

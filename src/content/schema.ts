@@ -27,6 +27,7 @@ export const MiniGameTypeSchema = z.enum([
   "thermometer-read",
   "pattern-next",
   "clock-set",
+  "money-pay",
 ]);
 
 /** Một nhóm hình lặp lại, vd. 3 quả táo. */

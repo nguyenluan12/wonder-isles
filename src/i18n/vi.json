@@ -306,7 +306,9 @@
     "en_days": "Nhầm tên hoặc thứ tự các ngày trong tuần bằng tiếng Anh",
     "vi_alphabet": "Chưa thuộc thứ tự bảng chữ cái",
     "time_hands": "Nhầm kim giờ với kim phút",
-    "en_months": "Nhầm tên hoặc thứ tự các tháng, các mùa bằng tiếng Anh"
+    "en_months": "Nhầm tên hoặc thứ tự các tháng, các mùa bằng tiếng Anh",
+    "money_pay-more": "Đưa thừa tiền khi cần trả đúng giá",
+    "money_pay-less": "Đưa thiếu tiền"
   },
   "minigame": {
     "listenAgain": "Nghe lại",
@@ -343,7 +345,13 @@
     "clockNumber": "Số {{n}}",
     "clockHour": "Kim ngắn (giờ)",
     "clockMinute": "Kim dài (phút)",
-    "clockDone": "Xong"
+    "clockDone": "Xong",
+    "wallet": "Ví của em",
+    "tray": "Em đưa",
+    "note": "Tờ {{value}}",
+    "noteBack": "Lấy lại tờ {{value}}",
+    "pay": "Trả tiền",
+    "trayEmpty": "Chạm vào tờ tiền để đưa"
   },
   "placement": {
     "title": "Kiểm tra hành trang!",
@@ -881,7 +889,9 @@
     "en_days": "Mỗi sáng hỏi con “What day is it today?”. Dán tờ lịch tuần có tên tiếng Anh, con chỉ vào ngày hôm nay và đọc to cả tuần từ Monday đến Sunday.",
     "vi_alphabet": "Hát bài bảng chữ cái cùng con mỗi ngày. Viết các chữ lên thẻ, xáo lên rồi cùng con xếp lại theo thứ tự — chú ý các cặp dễ nhầm a/ă/â, o/ô/ơ, u/ư, d/đ.",
     "time_hands": "Chỉ cho con: kim ngắn chỉ giờ, kim dài chỉ phút. Dùng đồng hồ thật trong nhà, mỗi lần đổi giờ hỏi con “kim ngắn ở đâu, kim dài ở đâu?”.",
-    "en_months": "Treo tờ lịch năm ở nhà, mỗi đầu tháng cùng con đọc tên tháng bằng tiếng Anh. Hỏi con sinh nhật mình vào “month” nào, và bây giờ đang là “season” nào."
+    "en_months": "Treo tờ lịch năm ở nhà, mỗi đầu tháng cùng con đọc tên tháng bằng tiếng Anh. Hỏi con sinh nhật mình vào “month” nào, và bây giờ đang là “season” nào.",
+    "money_pay-more": "Chơi bán hàng ở nhà: dán giá lên đồ chơi, đưa con vài tờ tiền thật (hoặc tiền giấy tự làm) và nhờ con trả đúng giá — không thừa, không thiếu.",
+    "money_pay-less": "Khi đi chợ, để con đếm tiền trả cho một món nhỏ. Cùng con cộng từng tờ: “năm nghìn, thêm hai nghìn là bảy nghìn”."
   },
   "assign": {
     "title": "Giao bài",
