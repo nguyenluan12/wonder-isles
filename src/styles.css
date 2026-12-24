@@ -1555,6 +1555,8 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .pattern-cell .card-assets { display: grid; place-items: center; width: 100%; }
 .pattern-cell .card-assets .asset { width: min(40px, 100%); height: auto; aspect-ratio: 1; min-width: 0; }
 .pattern-cell .card-assets .asset svg { width: 100%; height: 100%; }
+.pattern-row[data-words] { display: flex; flex-wrap: wrap; }
+.pattern-row[data-words] .pattern-cell { aspect-ratio: auto; min-width: 72px; min-height: 52px; padding: 8px 12px; font-size: 1.05rem; }
 .pattern-cell[data-unit] { border-color: #f59e0b; background: #fef3c7; }
 .pattern-gap { border-style: dashed; border-color: #0369a1; color: #0369a1; background: #f0f9ff; }
 .pattern-gap[data-filled] { border-style: solid; border-color: #16a34a; background: #dcfce7; }

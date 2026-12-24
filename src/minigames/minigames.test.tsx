@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { Item, MiniGameType } from "../content/types";
 import { REVEAL_MS } from "./float-sink-lab";
@@ -635,6 +635,15 @@ describe("pattern-next", () => {
     fireEvent.click(screen.getByRole("button", { name: /quả chuối/ }));
     expect(onAnswer).toHaveBeenLastCalledWith({ correct: true });
     expect(row.querySelector("[data-gap]")).toHaveAttribute("data-filled", "true");
+  });
+
+  it("lets a row of long words wrap instead of squeezing them into tiny boxes", () => {
+    const days = { cells: [{ text: "Monday" }, { text: "Tuesday" }, null], choices: [{ id: "a", text: "Wednesday" }, { id: "b", text: "Friday" }], answerId: "a" };
+    renderPlugin(makeItem("pattern-next", days));
+    expect(screen.getByRole("list", { name: "Dãy có quy luật" })).toHaveAttribute("data-words", "true");
+    cleanup();
+    renderPlugin(makeItem("pattern-next", payload));
+    expect(screen.getByRole("list", { name: "Dãy có quy luật" })).not.toHaveAttribute("data-words");
   });
 
   it("rings the part that repeats from hint level 2", () => {

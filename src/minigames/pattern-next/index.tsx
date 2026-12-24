@@ -16,13 +16,15 @@ function PatternNext({ item, hintLevel, onAnswer }: MiniGameProps<PatternNextPay
   const { cells, unit, choices, answerId } = item.payload;
   const [solved, setSolved] = useState(false);
   const answer = choices.find((c) => c.id === answerId)!;
+  // Dãy chữ dài (vd. tên các ngày) không nhét vừa ô vuông: cho xuống dòng, ô rộng theo chữ.
+  const wordy = [...cells, answer].some((c) => (c?.text?.length ?? 0) > 4);
   const answered = (r: AnswerResult) => {
     if (r.correct) setSolved(true);
     onAnswer(r);
   };
   return (
     <div className="minigame pattern-next">
-      <ol className="pattern-row" aria-label={t("minigame.patternRow")} style={{ "--cells": cells.length } as CSSProperties}>
+      <ol className="pattern-row" data-words={wordy ? "true" : undefined} aria-label={t("minigame.patternRow")} style={{ "--cells": cells.length } as CSSProperties}>
         {cells.map((cell, i) => {
           const inUnit = hintLevel >= 2 && unit !== undefined && i < unit;
           return cell ? (

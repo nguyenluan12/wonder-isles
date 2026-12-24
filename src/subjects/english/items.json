@@ -17261,5 +17261,470 @@
       ],
       "answerId": "a"
     }
+  },
+  {
+    "id": "en5.choi.029",
+    "skillId": "en.school",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "pattern-next",
+    "prompt": "Ngày nào còn thiếu trong tuần?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lần lượt các ngày trong tuần bằng tiếng Anh.",
+      "Thứ tự: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.",
+      "Ngày còn thiếu là Thursday (Thứ Năm)."
+    ],
+    "payload": {
+      "cells": [
+        {
+          "text": "Monday"
+        },
+        {
+          "text": "Tuesday"
+        },
+        {
+          "text": "Wednesday"
+        },
+        null
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Thursday"
+        },
+        {
+          "id": "w0",
+          "text": "Friday",
+          "errorTag": "en.days"
+        },
+        {
+          "id": "w1",
+          "text": "Saturday",
+          "errorTag": "en.days"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "en5.choi.030",
+    "skillId": "en.school",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "pattern-next",
+    "prompt": "Ngày nào còn thiếu trong tuần?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lần lượt các ngày trong tuần bằng tiếng Anh.",
+      "Thứ tự: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.",
+      "Ngày còn thiếu là Saturday (Thứ Bảy)."
+    ],
+    "payload": {
+      "cells": [
+        {
+          "text": "Wednesday"
+        },
+        {
+          "text": "Thursday"
+        },
+        {
+          "text": "Friday"
+        },
+        null
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Saturday"
+        },
+        {
+          "id": "w0",
+          "text": "Sunday",
+          "errorTag": "en.days"
+        },
+        {
+          "id": "w1",
+          "text": "Monday",
+          "errorTag": "en.days"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "en5.choi.031",
+    "skillId": "en.school",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "“Thứ Hai” tiếng Anh là gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Tuần mới bắt đầu bằng ngày này.",
+      "Từ này bắt đầu bằng chữ M.",
+      "Thứ Hai là Monday."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w1",
+          "text": "Friday",
+          "errorTag": "en.days"
+        },
+        {
+          "id": "a",
+          "text": "Monday"
+        },
+        {
+          "id": "w0",
+          "text": "Sunday",
+          "errorTag": "en.days"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "en5.choi.032",
+    "skillId": "en.school",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "“Sunday” là ngày nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Ngày cuối tuần, cả nhà được nghỉ.",
+      "“Sun” là Mặt Trời — ngày Mặt Trời.",
+      "Sunday là Chủ Nhật."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "Chủ Nhật"
+        },
+        {
+          "id": "w0",
+          "text": "Thứ Bảy",
+          "errorTag": "en.days"
+        },
+        {
+          "id": "w1",
+          "text": "Thứ Hai",
+          "errorTag": "en.days"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "en5.choi.033",
+    "skillId": "en.school",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "drag-match",
+    "prompt": "Ghép mỗi ngày tiếng Anh với tên tiếng Việt!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc từng từ thật chậm nhé.",
+      "Tuần bắt đầu từ Monday (Thứ Hai).",
+      "Monday = Thứ Hai · Tuesday = Thứ Ba · Wednesday = Thứ Tư"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "Monday"
+          },
+          "right": {
+            "text": "Thứ Hai"
+          }
+        },
+        {
+          "left": {
+            "text": "Tuesday"
+          },
+          "right": {
+            "text": "Thứ Ba"
+          }
+        },
+        {
+          "left": {
+            "text": "Wednesday"
+          },
+          "right": {
+            "text": "Thứ Tư"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "en5.tan.029",
+    "skillId": "en.school",
+    "tier": "tan",
+    "difficulty": 1,
+    "minigame": "pattern-next",
+    "prompt": "Ngày nào còn thiếu trong tuần?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lần lượt các ngày trong tuần bằng tiếng Anh.",
+      "Thứ tự: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.",
+      "Ngày còn thiếu là Monday (Thứ Hai)."
+    ],
+    "payload": {
+      "cells": [
+        {
+          "text": "Thursday"
+        },
+        {
+          "text": "Friday"
+        },
+        {
+          "text": "Saturday"
+        },
+        {
+          "text": "Sunday"
+        },
+        null
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Monday"
+        },
+        {
+          "id": "w0",
+          "text": "Tuesday",
+          "errorTag": "en.days"
+        },
+        {
+          "id": "w1",
+          "text": "Wednesday",
+          "errorTag": "en.days"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "en5.tan.030",
+    "skillId": "en.school",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "pattern-next",
+    "prompt": "Ngày nào còn thiếu trong tuần?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lần lượt các ngày trong tuần bằng tiếng Anh.",
+      "Thứ tự: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.",
+      "Ngày còn thiếu là Wednesday (Thứ Tư)."
+    ],
+    "payload": {
+      "cells": [
+        {
+          "text": "Monday"
+        },
+        {
+          "text": "Tuesday"
+        },
+        null,
+        {
+          "text": "Thursday"
+        },
+        {
+          "text": "Friday"
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Wednesday"
+        },
+        {
+          "id": "w0",
+          "text": "Saturday",
+          "errorTag": "en.days"
+        },
+        {
+          "id": "w1",
+          "text": "Sunday",
+          "errorTag": "en.days"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "en5.tan.031",
+    "skillId": "en.school",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "pattern-next",
+    "prompt": "Ngày nào còn thiếu trong tuần?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lần lượt các ngày trong tuần bằng tiếng Anh.",
+      "Thứ tự: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.",
+      "Ngày còn thiếu là Saturday (Thứ Bảy)."
+    ],
+    "payload": {
+      "cells": [
+        {
+          "text": "Friday"
+        },
+        null,
+        {
+          "text": "Sunday"
+        },
+        {
+          "text": "Monday"
+        },
+        {
+          "text": "Tuesday"
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Thursday",
+          "errorTag": "en.days"
+        },
+        {
+          "id": "w1",
+          "text": "Wednesday",
+          "errorTag": "en.days"
+        },
+        {
+          "id": "a",
+          "text": "Saturday"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "en5.tan.032",
+    "skillId": "en.school",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "What day comes after Friday?",
+    "promptLang": "en-US",
+    "hints": [
+      "Đọc kỹ câu hỏi tiếng Anh nhé.",
+      "“after” nghĩa là sau.",
+      "Sau Friday là Saturday."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w1",
+          "text": "Sunday",
+          "errorTag": "en.days"
+        },
+        {
+          "id": "a",
+          "text": "Saturday"
+        },
+        {
+          "id": "w0",
+          "text": "Thursday",
+          "errorTag": "en.days"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "en5.tan.033",
+    "skillId": "en.school",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Today is Saturday. Tomorrow is ...",
+    "promptLang": "en-US",
+    "hints": [
+      "Đọc kỹ câu hỏi tiếng Anh nhé.",
+      "“Tomorrow” là ngày mai.",
+      "Ngày mai là Sunday."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "Sunday"
+        },
+        {
+          "id": "w0",
+          "text": "Friday",
+          "errorTag": "en.days"
+        },
+        {
+          "id": "w1",
+          "text": "Monday",
+          "errorTag": "en.days"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "en5.tan.034",
+    "skillId": "en.school",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Today is Monday. Yesterday was ...",
+    "promptLang": "en-US",
+    "hints": [
+      "Đọc kỹ câu hỏi tiếng Anh nhé.",
+      "“Yesterday” là hôm qua — trước Monday là ngày nào?",
+      "Hôm qua là Sunday."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Tuesday",
+          "errorTag": "en.days"
+        },
+        {
+          "id": "w1",
+          "text": "Saturday",
+          "errorTag": "en.days"
+        },
+        {
+          "id": "a",
+          "text": "Sunday"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "en5.tan.035",
+    "skillId": "en.school",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp các ngày đi học trong tuần cho đúng thứ tự:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Tuần đi học bắt đầu từ Thứ Hai.",
+      "Monday → Tuesday → Wednesday → …",
+      "Monday, Tuesday, Wednesday, Thursday, Friday"
+    ],
+    "payload": {
+      "tokens": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "lang": "en-US"
+    }
   }
 ]
