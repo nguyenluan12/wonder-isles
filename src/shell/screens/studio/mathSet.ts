@@ -4,6 +4,7 @@ import { mulberry32, shuffle } from "../../../lib/random";
 import { worksheetProblems } from "../worksheet";
 import { RULER_MAX_CM } from "../../../content/payloads";
 import { RULER_THINGS, rulerPrompt } from "../../../content/ruler";
+import { clockPrompt } from "../../../content/clock";
 
 /** Các mức đề Toán tự động, từ dễ tới khó (dải tuổi + độ khó của bộ sinh). */
 export const MATH_LEVELS: readonly { key: string; tier: Tier; difficulty: Difficulty }[] = [
@@ -36,6 +37,27 @@ function rulerQuestions(level: number, count: number, seed: number): Omit<Custom
   return out;
 }
 
+/** Lựa chọn "Chỉnh đồng hồ": sinh câu `clock` (bé đặt kim trên máy, phiếu in có mặt đồng hồ trống để vẽ kim). */
+export const CLOCK_SKILL = "clock";
+
+/** Theo mức: giờ đúng → giờ rưỡi (chỉ kim ngắn) → giờ rưỡi hai kim → bội 15 phút → bội 5 phút. Không trùng giờ. */
+function clockQuestions(level: number, count: number, seed: number): Omit<CustomQuestion, "id">[] {
+  const rng = mulberry32(seed ^ 0x636c);
+  const step = [60, 30, 30, 15, 5][level] ?? 30;
+  const both = level >= 2;
+  const out: Omit<CustomQuestion, "id">[] = [];
+  const seen = new Set<string>();
+  for (let tries = 0; out.length < count && tries < count * 40; tries++) {
+    const hour = 1 + Math.floor(rng() * 12);
+    const minute = Math.floor(rng() * (60 / step)) * step;
+    const key = `${hour}:${minute}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push({ kind: "clock", prompt: clockPrompt({ hour, minute }), answers: [], clock: both ? { hour, minute, both } : { hour, minute } });
+  }
+  return out;
+}
+
 export type MathRequest = { skillId: string; level: number; count: number; kind: "number" | "choice"; seed: number };
 
 /** Ba đáp án sai gần đúng (lệch 1, 2, 10, hoặc nhầm phép) — không âm, không trùng. */
@@ -49,6 +71,7 @@ function nearMisses(answer: number, rng: () => number): number[] {
 /** Đề Toán tự động thành câu hỏi của bộ đề (Điền số hoặc Trắc nghiệm). Không có id — nơi gọi gắn id và bộ đề. */
 export function mathQuestions({ skillId, level, count, kind, seed }: MathRequest): Omit<CustomQuestion, "id">[] {
   if (skillId === RULER_SKILL) return rulerQuestions(level, count, seed);
+  if (skillId === CLOCK_SKILL) return clockQuestions(level, count, seed);
   const { tier, difficulty } = MATH_LEVELS[level] ?? MATH_LEVELS[0]!;
   const rng = mulberry32(seed ^ 0x6d61);
   // Phiếu in dồn câu thước xuống cuối — đề trên máy thì trộn lại để câu thước nằm xen giữa.

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { questionProblem } from "../../../content/custom";
-import { MATH_LEVELS, mathQuestions, RULER_SKILL } from "./mathSet";
+import { CLOCK_SKILL, MATH_LEVELS, mathQuestions, RULER_SKILL } from "./mathSet";
 
 describe("mathQuestions", () => {
   it("makes ready-to-play number questions at the chosen level, all different", () => {
@@ -60,6 +60,27 @@ describe("mathQuestions", () => {
       expect(questionProblem({ id: "x", ...q })).toBeNull();
     }
     const keys = hard.map((q) => JSON.stringify(q.ruler));
+    expect(new Set(keys).size).toBe(keys.length);
+  });
+
+  it("makes clock questions: whole hours with the short hand first, both hands to five minutes at the top level", () => {
+    const easy = mathQuestions({ skillId: CLOCK_SKILL, level: 0, count: 8, kind: "number", seed: 5 });
+    expect(easy).toHaveLength(8);
+    for (const q of easy) {
+      expect(q).toMatchObject({ kind: "clock", answers: [], clock: { minute: 0 } });
+      expect(q.clock!.both).toBeUndefined();
+      expect(questionProblem({ id: "x", ...q })).toBeNull();
+    }
+    const half = mathQuestions({ skillId: CLOCK_SKILL, level: 1, count: 8, kind: "number", seed: 5 });
+    expect(half.every((q) => q.clock!.minute % 30 === 0 && !q.clock!.both)).toBe(true);
+    expect(half.some((q) => q.clock!.minute === 30)).toBe(true);
+    const hard = mathQuestions({ skillId: CLOCK_SKILL, level: 4, count: 10, kind: "choice", seed: 5 });
+    for (const q of hard) {
+      expect(q.clock!.both).toBe(true);
+      expect(questionProblem({ id: "x", ...q })).toBeNull();
+    }
+    expect(hard.some((q) => q.clock!.minute % 15 !== 0)).toBe(true);
+    const keys = hard.map((q) => JSON.stringify(q.clock));
     expect(new Set(keys).size).toBe(keys.length);
   });
 

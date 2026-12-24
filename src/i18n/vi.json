@@ -636,7 +636,8 @@
     "clockBoth": "Bé tự đặt cả kim dài",
     "clockHelpHour": "Kim dài đứng sẵn, bé chỉ đặt kim ngắn — hợp với bé mới học xem giờ đúng, giờ rưỡi.",
     "clockHelpBoth": "Bé đặt cả hai kim: kim ngắn chạm số giờ, kim dài chạm số phút (mỗi số là 5 phút). Phiếu in có mặt đồng hồ trống để bé vẽ kim.",
-    "clockSheet": "Vẽ kim cho đồng hồ chỉ {{time}}."
+    "clockSheet": "Vẽ kim cho đồng hồ chỉ {{time}}.",
+    "mathClock": "Chỉnh đồng hồ"
   },
   "badges": {
     "title": "Bộ sưu tập huy hiệu",

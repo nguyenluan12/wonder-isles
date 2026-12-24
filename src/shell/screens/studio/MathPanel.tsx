@@ -4,7 +4,7 @@ import type { CustomQuestion } from "../../../content/custom";
 import { getSubjects } from "../../../content/registry";
 import { WORKSHEET_SKILLS } from "../worksheet";
 import { answerSummary } from "./draft";
-import { MATH_LEVELS, mathQuestions, RULER_SKILL } from "./mathSet";
+import { CLOCK_SKILL, MATH_LEVELS, mathQuestions, RULER_SKILL } from "./mathSet";
 
 const COUNTS = [6, 10, 15, 20];
 
@@ -46,6 +46,7 @@ export function MathPanel({
                 </option>
               ))}
               <option value={RULER_SKILL}>{t("studio.mathRuler")}</option>
+              <option value={CLOCK_SKILL}>{t("studio.mathClock")}</option>
             </select>
           </label>
           <label>
@@ -75,7 +76,7 @@ export function MathPanel({
             </select>
           </label>
         </div>
-        {skillId !== RULER_SKILL && (
+        {skillId !== RULER_SKILL && skillId !== CLOCK_SKILL && (
           <fieldset className="studio-math-kind">
             <legend>{t("studio.mathKind")}</legend>
             {(["number", "choice"] as const).map((k) => (
