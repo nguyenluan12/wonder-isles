@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { isRegionUnlocked } from "../core/progression";
-import { buildCustomSubject, CUSTOM_MIN, PASSAGE_MAX, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, type CustomQuestion } from "./custom";
+import { buildCustomSubject, CUSTOM_KINDS, CUSTOM_MIN, PASSAGE_MAX, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, type CustomQuestion } from "./custom";
 import type { MultipleChoicePayload } from "./types";
 import { validateItem } from "./validate";
 
@@ -186,6 +186,11 @@ describe("question files v2", () => {
       expect(set.questions.length).toBeGreaterThanOrEqual(CUSTOM_MIN);
       expect(set.questions.every((x) => questionProblem(x) === null)).toBe(true);
     }
+  });
+
+  it("shows off every kind of question somewhere in the sample sets", () => {
+    const kinds = new Set(SAMPLE_SETS.flatMap((set) => set.questions.map((x) => x.kind ?? "choice")));
+    expect([...CUSTOM_KINDS].filter((k) => !kinds.has(k))).toEqual([]);
   });
 });
 

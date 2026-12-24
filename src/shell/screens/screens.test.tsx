@@ -852,14 +852,14 @@ describe("question studio", () => {
     const store = await renderApp("#/parent", withChild());
     await enterStudio();
     fireEvent.click(await screen.findByRole("button", { name: /Dùng bộ mẫu “Thế giới quanh em”/ }));
-    expect(await screen.findByText(/đang mở trên Đảo Của Em với 9 câu/)).toBeInTheDocument();
+    expect(await screen.findByText(/đang mở trên Đảo Của Em với 12 câu/)).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Sửa câu: Một tuần có mấy ngày?" }));
     expect(screen.getByLabelText("Đáp số")).toHaveValue("7");
     fireEvent.change(screen.getByLabelText("Câu hỏi"), { target: { value: "Một tuần có bao nhiêu ngày?" } });
     fireEvent.click(screen.getByRole("button", { name: "Lưu thay đổi" }));
     expect(await screen.findByText("Một tuần có bao nhiêu ngày?")).toBeInTheDocument();
-    expect(store.getState().customQuestions).toHaveLength(9);
+    expect(store.getState().customQuestions).toHaveLength(12);
 
     fireEvent.click(screen.getByRole("button", { name: "Chơi thử: Con vật nào biết bay?" }));
     const preview = await screen.findByRole("dialog", { name: "Chơi thử" });
@@ -875,10 +875,13 @@ describe("question studio", () => {
     expect(within(sheet).getByRole("region", { name: "Đáp án" })).toHaveTextContent("Thức dậy → Đánh răng → Ăn sáng → Đi học");
     expect(within(sheet).getByRole("region", { name: "Đáp án" })).toHaveTextContent("Dưới nước: Con cá, Con cua | Trên cạn: Con mèo, Con gà, Con chó");
     expect(within(sheet).getByText("Viết mỗi từ vào đúng nhóm:")).toBeInTheDocument();
+    expect(within(sheet).getByRole("img", { name: "Nhiệt kế: từ 0 đến 50 độ C, mỗi vạch nhỏ 1 độ" })).toBeInTheDocument();
+    expect(within(sheet).getByRole("region", { name: "Đáp án" })).toHaveTextContent("33 °C");
+    expect(within(sheet).getByRole("region", { name: "Đáp án" })).toHaveTextContent("6 cm");
     fireEvent.click(within(sheet).getByRole("button", { name: "Quay lại" }));
 
     fireEvent.click(screen.getByRole("button", { name: "Xóa câu: Con mèo có mấy chân?" }));
-    expect(await screen.findByText(/với 8 câu/)).toBeInTheDocument();
+    expect(await screen.findByText(/với 11 câu/)).toBeInTheDocument();
 
     const file = new File([exportQuestions([{ id: "new", prompt: "Câu nhập?", answers: ["A", "B"] }])], "bo.json", { type: "application/json" });
     fireEvent.change(screen.getByLabelText(/Nhập file/), { target: { files: [file] } });

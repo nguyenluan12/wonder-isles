@@ -334,7 +334,7 @@ test("a teacher adds the class, starts a question set from a sample, assigns it,
 
   await page.getByRole("tab", { name: /Soạn bài/ }).click();
   await page.getByRole("button", { name: /Dùng bộ mẫu “Thế giới quanh em”/ }).click();
-  await expect(page.getByText(/đang mở trên Đảo Của Em với 9 câu/)).toBeVisible();
+  await expect(page.getByText(/đang mở trên Đảo Của Em với 12 câu/)).toBeVisible();
 
   await page.getByRole("tab", { name: /Lớp học/ }).click();
   await page.getByLabel(/Giao cho cả lớp:/).selectOption({ label: "Thế giới quanh em" });

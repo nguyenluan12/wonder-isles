@@ -473,6 +473,9 @@ export const SAMPLE_SETS = [
     { kind: "choice", prompt: "Quả nào có màu vàng?", answers: ["Quả chuối", "Quả dưa hấu", "Quả táo đỏ"], image: "banana" },
     { kind: "number", prompt: "Con mèo có mấy chân?", answers: ["4"], image: "cat" },
     { kind: "groups", prompt: "Con nào sống dưới nước, con nào sống trên cạn?", answers: [], groups: [{ name: "Dưới nước", items: ["Con cá", "Con cua"], images: ["fish", "crab"] }, { name: "Trên cạn", items: ["Con mèo", "Con gà", "Con chó"], images: ["cat", "chicken", "dog"] }] },
+    { kind: "pattern", prompt: PATTERN_PROMPT, answers: ["mèo", "chó", "mèo", "chó", "mèo", "chó"], patternGap: 5, patternImages: ["cat", "dog", "cat", "dog", "cat", "dog"] },
+    { kind: "ruler", prompt: rulerPrompt("chiếc lá"), answers: [], ruler: { asset: "leaf", start: 0, length: 6 } },
+    { kind: "thermo", prompt: "Trời nắng buổi trưa nóng bao nhiêu độ C?", answers: [], thermo: { min: 0, max: 50, step: 1, value: 33, context: "sun" } },
   ]),
   sample("mau-tieng-viet", "Tiếng Việt lớp 1", [
     { kind: "choice", prompt: "Từ nào viết đúng chính tả?", answers: ["con nghé", "con ngé", "con nghẹ"] },
