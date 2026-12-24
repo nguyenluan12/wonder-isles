@@ -192,6 +192,22 @@ async function listenToStory(page: Page, region: string, guardianLine?: RegExp) 
   await story.getByRole("button", { name: "Lên đường!" }).click();
 }
 
+test("an 8-year-old in Vườn Nhiệt Độ meets the penguin and reads a thermometer marked every 2 degrees", async ({ page }) => {
+  await restoreChild(page, "Khoa", 8, ["ho-chim-noi", "thung-lung-nam-cham", "xuong-anh-sang", "doi-am-thanh"]);
+  await page.getByRole("button", { name: /Đảo Năng Lượng/ }).click();
+  await page.getByRole("button", { name: /Vườn Nhiệt Độ/ }).click();
+  await listenToStory(page, "Vườn Nhiệt Độ", /Chim Cánh Cụt Hộ Vệ/);
+  await page.getByRole("button", { name: "Khám phá" }).click();
+  const next = page.getByRole("button", { name: /^Tiếp ▶/ });
+  await expect(next).toBeVisible();
+  while (await next.isVisible()) await next.click();
+  await expect(page.getByRole("img", { name: /Nhiệt kế đo lớp học buổi sáng: từ 0 đến 50 độ C, mỗi vạch nhỏ 2 độ/ })).toBeVisible();
+  // Đếm mỗi vạch là 1 độ → 23: sai; mỗi vạch 2 độ → 26.
+  await page.getByRole("button", { name: "23", exact: true }).click();
+  await page.getByRole("button", { name: "26", exact: true }).click();
+  await expect(next).toBeVisible();
+});
+
 test("a 7-year-old reaches Làng Của Em, meets the rooster and learns who “ông nội” is", async ({ page }) => {
   await restoreChild(page, "Bin", 7, ["vuon-co-the", "pho-an-toan", "rung-thien-nhien"]);
   await page.getByRole("button", { name: /Đảo Cuộc Sống/ }).click();
