@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { BreathingBreak } from "../components/BreathingBreak";
 import { useNavigate } from "react-router";
 import { Companion, SPECIES_NAMES } from "../components/Companion";
 import { companionOf, useActive } from "../hooks";
@@ -10,6 +12,8 @@ export function SleepScreen() {
   const navigate = useNavigate();
   const { profile, progress } = useActive();
   const hasBed = ownedCount(profile.ledger, "giuong") > 0;
+  const [breathing, setBreathing] = useState(false);
+  const pet = SPECIES_NAMES[profile.companionSpecies];
   return (
     <main className="screen screen-center night">
       <h1><Asset k="moon" size="lg" decorative /> {t("sleep.title")}</h1>
@@ -29,6 +33,11 @@ export function SleepScreen() {
       ) : (
         <Companion {...companionOf(profile, progress)} size="lg" sleeping message={t("sleep.text", { species: SPECIES_NAMES[profile.companionSpecies] })} />
       )}
+      {/* Thở chậm trước khi ngủ — dịu lại sau giờ chơi, không phải thêm giờ chơi. */}
+      <button type="button" className="btn breath-open" onClick={() => setBreathing(true)}>
+        <Asset k="feel-calm" size="sm" decorative /> {t("breath.open", { name: pet })}
+      </button>
+      {breathing && <BreathingBreak {...companionOf(profile, progress)} petName={pet} onClose={() => setBreathing(false)} />}
       <button type="button" className="btn" onClick={() => navigate("/map")}>
         {t("common.back")}
       </button>

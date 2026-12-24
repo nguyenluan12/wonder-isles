@@ -262,6 +262,9 @@ describe("practice session", () => {
       await store.getState().addPlaytime(15 * 60);
     });
     expect(await screen.findByText(/Hôm nay chơi đủ rồi!/)).toBeInTheDocument();
+    // Trước khi ngủ, bé có thể thở chậm cùng thú.
+    fireEvent.click(screen.getByRole("button", { name: "Thở cùng Rồng Lửa" }));
+    expect(await screen.findByRole("dialog", { name: "Thở cùng Rồng Lửa" })).toHaveTextContent("Hít vào");
   });
 });
 
