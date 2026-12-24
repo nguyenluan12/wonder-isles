@@ -16585,5 +16585,681 @@
         }
       ]
     }
+  },
+  {
+    "id": "en5.mam.025",
+    "skillId": "en.body",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Từ này nói về cơ thể em.",
+      "'leg' là cái chân."
+    ],
+    "payload": {
+      "say": "leg",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "leg",
+          "asset": "leg"
+        },
+        {
+          "id": "hand",
+          "asset": "hand",
+          "errorTag": "en.body"
+        },
+        {
+          "id": "ear",
+          "asset": "ear",
+          "errorTag": "en.body"
+        }
+      ],
+      "answerId": "leg"
+    }
+  },
+  {
+    "id": "en5.mam.026",
+    "skillId": "en.school",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Từ này nói về đồ dùng học tập.",
+      "'notebook' là quyển vở."
+    ],
+    "payload": {
+      "say": "notebook",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "book",
+          "asset": "book",
+          "errorTag": "en.school-things"
+        },
+        {
+          "id": "bag",
+          "asset": "backpack",
+          "errorTag": "en.school-things"
+        },
+        {
+          "id": "notebook",
+          "asset": "notebook"
+        }
+      ],
+      "answerId": "notebook"
+    }
+  },
+  {
+    "id": "en5.mam.027",
+    "skillId": "en.body",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào người đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Từ này nói về người trong gia đình.",
+      "'sister' là chị gái, em gái."
+    ],
+    "payload": {
+      "say": "sister",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "baby",
+          "asset": "baby",
+          "errorTag": "en.family"
+        },
+        {
+          "id": "sister",
+          "asset": "girl"
+        },
+        {
+          "id": "brother",
+          "asset": "boy",
+          "errorTag": "en.family"
+        }
+      ],
+      "answerId": "sister"
+    }
+  },
+  {
+    "id": "en5.mam.028",
+    "skillId": "en.body",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "memory-flip",
+    "prompt": "Lật thẻ: tìm hai hình giống nhau! Nghe tiếng Anh nhé.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Lúc đầu nhìn thật kỹ chỗ của từng hình nhé.",
+      "Lật một hình, nghe tên tiếng Anh, rồi tìm hình giống nó.",
+      "nose · mouth · foot"
+    ],
+    "payload": {
+      "lang": "en-US",
+      "pairs": [
+        {
+          "left": {
+            "asset": "nose"
+          },
+          "right": {
+            "asset": "nose",
+            "text": "nose"
+          },
+          "say": "nose"
+        },
+        {
+          "left": {
+            "asset": "mouth"
+          },
+          "right": {
+            "asset": "mouth",
+            "text": "mouth"
+          },
+          "say": "mouth"
+        },
+        {
+          "left": {
+            "asset": "foot"
+          },
+          "right": {
+            "asset": "foot",
+            "text": "foot"
+          },
+          "say": "foot"
+        }
+      ]
+    }
+  },
+  {
+    "id": "en5.mam.029",
+    "skillId": "en.school",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "memory-flip",
+    "prompt": "Lật thẻ: tìm hai hình giống nhau! Nghe tiếng Anh nhé.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Lúc đầu nhìn thật kỹ chỗ của từng hình nhé.",
+      "Lật một hình, nghe tên tiếng Anh, rồi tìm hình giống nó.",
+      "bag · crayon · scissors"
+    ],
+    "payload": {
+      "lang": "en-US",
+      "pairs": [
+        {
+          "left": {
+            "asset": "backpack"
+          },
+          "right": {
+            "asset": "backpack",
+            "text": "bag"
+          },
+          "say": "bag"
+        },
+        {
+          "left": {
+            "asset": "crayon"
+          },
+          "right": {
+            "asset": "crayon",
+            "text": "crayon"
+          },
+          "say": "crayon"
+        },
+        {
+          "left": {
+            "asset": "scissors"
+          },
+          "right": {
+            "asset": "scissors",
+            "text": "scissors"
+          },
+          "say": "scissors"
+        }
+      ]
+    }
+  },
+  {
+    "id": "en5.mam.030",
+    "skillId": "en.school",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Đồ dùng học tập hay bộ phận cơ thể? Xếp cho đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Cái gì em mang tới trường? Cái gì là một phần của người em?",
+      "Bút, sách, thước là đồ dùng học tập.",
+      "bag: Đồ dùng học tập · scissors: Đồ dùng học tập · mouth: Cơ thể em · tooth: Cơ thể em"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "school",
+          "label": "Đồ dùng học tập",
+          "asset": "backpack"
+        },
+        {
+          "id": "body",
+          "label": "Cơ thể em",
+          "asset": "hand"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "backpack"
+          },
+          "bin": "school",
+          "errorTag": "en.school-things"
+        },
+        {
+          "card": {
+            "asset": "scissors"
+          },
+          "bin": "school",
+          "errorTag": "en.school-things"
+        },
+        {
+          "card": {
+            "asset": "mouth"
+          },
+          "bin": "body",
+          "errorTag": "en.body"
+        },
+        {
+          "card": {
+            "asset": "tooth"
+          },
+          "bin": "body",
+          "errorTag": "en.body"
+        }
+      ]
+    }
+  },
+  {
+    "id": "en5.choi.023",
+    "skillId": "en.school",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Hình nào là 'scissors'?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại từ tiếng Anh nhé.",
+      "Gợi ý: nghĩa tiếng Việt bắt đầu bằng chữ “c”.",
+      "'scissors' là cái kéo."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "scissors",
+          "asset": "scissors"
+        },
+        {
+          "id": "ruler",
+          "asset": "ruler",
+          "errorTag": "en.school-things"
+        },
+        {
+          "id": "pen",
+          "asset": "pen",
+          "errorTag": "en.school-things"
+        }
+      ],
+      "answerId": "scissors"
+    }
+  },
+  {
+    "id": "en5.choi.024",
+    "skillId": "en.body",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Hình nào là 'grandma'?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại từ tiếng Anh nhé.",
+      "Gợi ý: nghĩa tiếng Việt bắt đầu bằng chữ “b”.",
+      "'grandma' là bà."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "mother",
+          "asset": "mother",
+          "errorTag": "en.family"
+        },
+        {
+          "id": "sister",
+          "asset": "girl",
+          "errorTag": "en.family"
+        },
+        {
+          "id": "grandma",
+          "asset": "grandma"
+        }
+      ],
+      "answerId": "grandma"
+    }
+  },
+  {
+    "id": "en5.choi.025",
+    "skillId": "en.school",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Cô giáo nói: “Close your book.” — nghĩa là gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc to câu tiếng Anh nhé.",
+      "Nghĩ xem trong lớp cô hay dặn em làm gì.",
+      "“Close your book.” nghĩa là: Gấp sách lại."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "book",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w1",
+          "text": "Đọc sách to lên",
+          "errorTag": "en.instructions"
+        },
+        {
+          "id": "a",
+          "text": "Gấp sách lại"
+        },
+        {
+          "id": "w0",
+          "text": "Mở sách ra",
+          "errorTag": "en.instructions"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "en5.choi.026",
+    "skillId": "en.school",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Cô giáo nói: “Line up, please.” — nghĩa là gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc to câu tiếng Anh nhé.",
+      "Nghĩ xem trong lớp cô hay dặn em làm gì.",
+      "“Line up, please.” nghĩa là: Xếp hàng nào."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "Xếp hàng nào"
+        },
+        {
+          "id": "w0",
+          "text": "Ngồi xuống",
+          "errorTag": "en.instructions"
+        },
+        {
+          "id": "w1",
+          "text": "Về chỗ ngồi",
+          "errorTag": "en.instructions"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "en5.choi.027",
+    "skillId": "en.body",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "drag-match",
+    "prompt": "Ghép mỗi từ tiếng Anh với hình đúng!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc từng từ thật chậm nhé.",
+      "Chạm vào một từ, rồi chạm vào hình của nó.",
+      "grandpa = ông · grandma = bà · baby = em bé · sister = chị gái, em gái"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "grandpa"
+          },
+          "right": {
+            "asset": "grandpa"
+          }
+        },
+        {
+          "left": {
+            "text": "grandma"
+          },
+          "right": {
+            "asset": "grandma"
+          }
+        },
+        {
+          "left": {
+            "text": "baby"
+          },
+          "right": {
+            "asset": "baby"
+          }
+        },
+        {
+          "left": {
+            "text": "sister"
+          },
+          "right": {
+            "asset": "girl"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "en5.choi.028",
+    "skillId": "en.school",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào người đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Từ này nói về đồ dùng học tập.",
+      "'teacher' là cô giáo, thầy giáo."
+    ],
+    "payload": {
+      "say": "teacher",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "mother",
+          "asset": "mother",
+          "errorTag": "en.school-things"
+        },
+        {
+          "id": "teacher",
+          "asset": "teacher"
+        },
+        {
+          "id": "grandma",
+          "asset": "grandma",
+          "errorTag": "en.school-things"
+        }
+      ],
+      "answerId": "teacher"
+    }
+  },
+  {
+    "id": "en5.tan.023",
+    "skillId": "en.school",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "What do you use to colour a picture?",
+    "promptLang": "en-US",
+    "hints": [
+      "Đọc kỹ câu hỏi tiếng Anh nhé.",
+      "Gợi ý: “colour” nghĩa là tô màu.",
+      "The answer is 'crayon'."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "crayon",
+          "asset": "crayon",
+          "text": "crayon"
+        },
+        {
+          "id": "scissors",
+          "asset": "scissors",
+          "text": "scissors",
+          "errorTag": "en.school-things"
+        },
+        {
+          "id": "ruler",
+          "asset": "ruler",
+          "text": "ruler",
+          "errorTag": "en.school-things"
+        }
+      ],
+      "answerId": "crayon"
+    }
+  },
+  {
+    "id": "en5.tan.024",
+    "skillId": "en.body",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "You walk with your ...",
+    "promptLang": "en-US",
+    "hints": [
+      "Đọc kỹ câu hỏi tiếng Anh nhé.",
+      "Gợi ý: “walk” nghĩa là đi bộ.",
+      "The answer is 'foot'."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "hand",
+          "asset": "hand",
+          "text": "hand",
+          "errorTag": "en.body"
+        },
+        {
+          "id": "ear",
+          "asset": "ear",
+          "text": "ear",
+          "errorTag": "en.body"
+        },
+        {
+          "id": "foot",
+          "asset": "foot",
+          "text": "foot"
+        }
+      ],
+      "answerId": "foot"
+    }
+  },
+  {
+    "id": "en5.tan.025",
+    "skillId": "en.body",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Your grandma's husband is your ...",
+    "promptLang": "en-US",
+    "hints": [
+      "Đọc kỹ câu hỏi tiếng Anh nhé.",
+      "Gợi ý: “husband” là chồng — chồng của bà là ai?",
+      "The answer is 'grandpa'."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "brother",
+          "asset": "boy",
+          "text": "brother",
+          "errorTag": "en.family"
+        },
+        {
+          "id": "grandpa",
+          "asset": "grandpa",
+          "text": "grandpa"
+        },
+        {
+          "id": "teacher",
+          "asset": "teacher",
+          "text": "teacher",
+          "errorTag": "en.family"
+        }
+      ],
+      "answerId": "grandpa"
+    }
+  },
+  {
+    "id": "en5.tan.026",
+    "skillId": "en.school",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu: \"Làm ơn đứng dậy\"",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu thường bắt đầu bằng 'This', 'I', 'She', 'He', 'Open' hoặc 'Please'.",
+      "Từ đầu tiên là 'Stand'.",
+      "Câu đúng: Stand up, please"
+    ],
+    "payload": {
+      "tokens": [
+        "Stand",
+        "up,",
+        "please"
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en5.tan.027",
+    "skillId": "en.body",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu: \"Tôi có mười ngón tay\"",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu thường bắt đầu bằng 'This', 'I', 'She', 'He', 'Open' hoặc 'Please'.",
+      "Từ đầu tiên là 'I'.",
+      "Câu đúng: I have ten fingers"
+    ],
+    "payload": {
+      "tokens": [
+        "I",
+        "have",
+        "ten",
+        "fingers"
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en5.tan.028",
+    "skillId": "en.body",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Số nhiều của 'tooth' (cái răng) là gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Từ này không thêm 's' như bình thường.",
+      "Giống 'foot' → 'feet': đổi 'oo' thành 'ee'.",
+      "One tooth, two teeth."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "tooth",
+          "count": 2
+        }
+      ],
+      "choices": [
+        {
+          "id": "w1",
+          "text": "toothes",
+          "errorTag": "en.body"
+        },
+        {
+          "id": "a",
+          "text": "teeth"
+        },
+        {
+          "id": "w0",
+          "text": "tooths",
+          "errorTag": "en.body"
+        }
+      ],
+      "answerId": "a"
+    }
   }
 ]

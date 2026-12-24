@@ -14771,5 +14771,719 @@
       ],
       "answerId": "a"
     }
+  },
+  {
+    "id": "vi5.mam.019",
+    "skillId": "vi.folk",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Đố em: Con gì mũi dài như vòi, tai to như quạt, đi đâu cũng thong thả?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại câu đố thật chậm nhé.",
+      "Nó có cái vòi rất dài.",
+      "Đó là con voi."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "elephant",
+          "asset": "elephant"
+        },
+        {
+          "id": "horse",
+          "asset": "horse",
+          "errorTag": "vi.riddle"
+        },
+        {
+          "id": "cow",
+          "asset": "cow",
+          "errorTag": "vi.riddle"
+        }
+      ],
+      "answerId": "elephant"
+    }
+  },
+  {
+    "id": "vi5.mam.020",
+    "skillId": "vi.folk",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Đố em: Con gì hay kêu meo meo, rình bắt chuột giỏi?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại câu đố thật chậm nhé.",
+      "Nó kêu meo meo.",
+      "Đó là con mèo."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "dog",
+          "asset": "dog",
+          "errorTag": "vi.riddle"
+        },
+        {
+          "id": "rabbit",
+          "asset": "rabbit",
+          "errorTag": "vi.riddle"
+        },
+        {
+          "id": "cat",
+          "asset": "cat"
+        }
+      ],
+      "answerId": "cat"
+    }
+  },
+  {
+    "id": "vi5.mam.021",
+    "skillId": "vi.folk",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Đố em: Cái gì trời mưa thì nở, trời tạnh thì cụp lại?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại câu đố thật chậm nhé.",
+      "Em che nó trên đầu khi trời mưa.",
+      "Đó là cái ô."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "book",
+          "asset": "book",
+          "errorTag": "vi.riddle"
+        },
+        {
+          "id": "umbrella",
+          "asset": "umbrella"
+        },
+        {
+          "id": "hat",
+          "asset": "hat",
+          "errorTag": "vi.riddle"
+        }
+      ],
+      "answerId": "umbrella"
+    }
+  },
+  {
+    "id": "vi5.mam.022",
+    "skillId": "vi.folk",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Đố em: Cái gì ban ngày ẩn mình, ban đêm tỏa sáng, lúc tròn lúc khuyết?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại câu đố thật chậm nhé.",
+      "Nó sáng trên trời vào ban đêm.",
+      "Đó là mặt trăng."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "moon",
+          "asset": "moon"
+        },
+        {
+          "id": "sun",
+          "asset": "sun",
+          "errorTag": "vi.riddle"
+        },
+        {
+          "id": "bulb",
+          "asset": "bulb",
+          "errorTag": "vi.riddle"
+        }
+      ],
+      "answerId": "moon"
+    }
+  },
+  {
+    "id": "vi5.mam.023",
+    "skillId": "vi.folk",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Đố em: Con gì nhỏ xíu, vo ve bên tai, hay đốt người vào ban đêm?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại câu đố thật chậm nhé.",
+      "Nó kêu vo ve và đốt người.",
+      "Đó là con muỗi."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "bee",
+          "asset": "bee",
+          "errorTag": "vi.riddle"
+        },
+        {
+          "id": "butterfly",
+          "asset": "butterfly",
+          "errorTag": "vi.riddle"
+        },
+        {
+          "id": "mosquito",
+          "asset": "mosquito"
+        }
+      ],
+      "answerId": "mosquito"
+    }
+  },
+  {
+    "id": "vi5.mam.024",
+    "skillId": "vi.folk",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Đố em: Con gì bò chậm, cõng nhà trên lưng, để lại vệt sáng trên lá?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại câu đố thật chậm nhé.",
+      "Nó bò rất chậm, mang vỏ ốc trên lưng.",
+      "Đó là con ốc sên."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "crab",
+          "asset": "crab",
+          "errorTag": "vi.riddle"
+        },
+        {
+          "id": "snail",
+          "asset": "snail"
+        },
+        {
+          "id": "turtle",
+          "asset": "turtle",
+          "errorTag": "vi.riddle"
+        }
+      ],
+      "answerId": "snail"
+    }
+  },
+  {
+    "id": "vi5.mam.025",
+    "skillId": "vi.folk",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Người ta hay nói: “Hiền như …” con gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem con vật nào nổi tiếng về điều này.",
+      "Con này lông xoăn, rất hiền lành.",
+      "Hiền như cừu."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "sheep",
+          "asset": "sheep"
+        },
+        {
+          "id": "tiger",
+          "asset": "tiger",
+          "errorTag": "vi.idiom"
+        },
+        {
+          "id": "snake",
+          "asset": "snake",
+          "errorTag": "vi.idiom"
+        }
+      ],
+      "answerId": "sheep"
+    }
+  },
+  {
+    "id": "vi5.mam.026",
+    "skillId": "vi.folk",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Người ta hay nói: “Nhát như …” con gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem con vật nào nổi tiếng về điều này.",
+      "Con này thấy mèo là chạy trốn ngay.",
+      "Nhát như chuột."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "lion",
+          "asset": "lion",
+          "errorTag": "vi.idiom"
+        },
+        {
+          "id": "tiger",
+          "asset": "tiger",
+          "errorTag": "vi.idiom"
+        },
+        {
+          "id": "mouse",
+          "asset": "mouse"
+        }
+      ],
+      "answerId": "mouse"
+    }
+  },
+  {
+    "id": "vi5.choi.022",
+    "skillId": "vi.folk",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Đố em: Cái gì trời mưa thì nở, trời tạnh thì cụp lại?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại câu đố thật chậm nhé.",
+      "Em che nó trên đầu khi trời mưa.",
+      "Đó là cái ô."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "kite",
+          "asset": "kite",
+          "text": "con diều",
+          "errorTag": "vi.riddle"
+        },
+        {
+          "id": "umbrella",
+          "asset": "umbrella",
+          "text": "cái ô"
+        },
+        {
+          "id": "hat",
+          "asset": "hat",
+          "text": "cái mũ",
+          "errorTag": "vi.riddle"
+        }
+      ],
+      "answerId": "umbrella"
+    }
+  },
+  {
+    "id": "vi5.choi.023",
+    "skillId": "vi.folk",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Đố em: Cái gì không có chân mà đi khắp nơi, không có miệng mà biết nói chuyện, mở ra thì hiểu biết thêm nhiều điều?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại câu đố thật chậm nhé.",
+      "Em đọc nó để học thêm điều hay.",
+      "Đó là quyển sách."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "book",
+          "asset": "book",
+          "text": "quyển sách"
+        },
+        {
+          "id": "mirror",
+          "asset": "mirror",
+          "text": "cái gương",
+          "errorTag": "vi.riddle"
+        },
+        {
+          "id": "bell",
+          "asset": "bell",
+          "text": "cái chuông",
+          "errorTag": "vi.riddle"
+        }
+      ],
+      "answerId": "book"
+    }
+  },
+  {
+    "id": "vi5.choi.024",
+    "skillId": "vi.folk",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Đố em: Cái gì có hai lưỡi, không biết ăn, chỉ biết cắt?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại câu đố thật chậm nhé.",
+      "Nó có hai lưỡi sắc để cắt giấy.",
+      "Đó là cái kéo."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "spoon",
+          "asset": "spoon",
+          "text": "cái thìa",
+          "errorTag": "vi.riddle"
+        },
+        {
+          "id": "key",
+          "asset": "key",
+          "text": "chìa khóa",
+          "errorTag": "vi.riddle"
+        },
+        {
+          "id": "scissors",
+          "asset": "scissors",
+          "text": "cái kéo"
+        }
+      ],
+      "answerId": "scissors"
+    }
+  },
+  {
+    "id": "vi5.choi.025",
+    "skillId": "vi.folk",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Đố em: Cái gì càng lau càng sáng, soi vào thấy mặt mình?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại câu đố thật chậm nhé.",
+      "Đứng trước nó, em thấy chính mình.",
+      "Đó là cái gương."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "water-drop",
+          "asset": "water-drop",
+          "text": "giọt nước",
+          "errorTag": "vi.riddle"
+        },
+        {
+          "id": "mirror",
+          "asset": "mirror",
+          "text": "cái gương"
+        },
+        {
+          "id": "bowl",
+          "asset": "bowl",
+          "text": "cái bát",
+          "errorTag": "vi.riddle"
+        }
+      ],
+      "answerId": "mirror"
+    }
+  },
+  {
+    "id": "vi5.choi.026",
+    "skillId": "vi.folk",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Người ta hay nói: “Khỏe như …” con gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem con vật nào nổi tiếng về điều này.",
+      "Con này kéo cày suốt ngày ngoài đồng.",
+      "Khỏe như trâu."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "buffalo",
+          "asset": "buffalo",
+          "text": "trâu"
+        },
+        {
+          "id": "chick",
+          "asset": "chick",
+          "text": "gà con",
+          "errorTag": "vi.idiom"
+        },
+        {
+          "id": "mouse",
+          "asset": "mouse",
+          "text": "chuột",
+          "errorTag": "vi.idiom"
+        }
+      ],
+      "answerId": "buffalo"
+    }
+  },
+  {
+    "id": "vi5.choi.027",
+    "skillId": "vi.folk",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "“Ăn như mèo” nghĩa là gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Mèo ăn từng chút một.",
+      "Người ta nói vậy khi ai đó ăn chẳng được bao nhiêu.",
+      "Ăn như mèo: ăn rất ít."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "cat",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Ăn rất nhiều",
+          "errorTag": "vi.idiom"
+        },
+        {
+          "id": "w1",
+          "text": "Ăn rất nhanh",
+          "errorTag": "vi.idiom"
+        },
+        {
+          "id": "a",
+          "text": "Ăn rất ít"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi5.choi.028",
+    "skillId": "vi.folk",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Cô bé trong truyện cổ tích rất xinh đẹp. Câu nào tả đúng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu cần nói về vẻ đẹp.",
+      "Tiên trong truyện cổ tích rất đẹp.",
+      "Đẹp như tiên."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w1",
+          "text": "Chậm như rùa",
+          "errorTag": "vi.idiom"
+        },
+        {
+          "id": "a",
+          "text": "Đẹp như tiên"
+        },
+        {
+          "id": "w0",
+          "text": "Nhát như chuột",
+          "errorTag": "vi.idiom"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi5.tan.023",
+    "skillId": "vi.folk",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Câu tục ngữ “Tấc đất tấc vàng” khuyên em điều gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc chậm câu tục ngữ, nghĩ về từng hình ảnh trong đó.",
+      "Ngày xưa nhà nông sống nhờ đất trồng lúa, trồng rau.",
+      "Đất đai rất quý, phải biết giữ gìn."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "Đất đai rất quý, phải biết giữ gìn"
+        },
+        {
+          "id": "w0",
+          "text": "Đất có lẫn vàng",
+          "errorTag": "vi.proverb"
+        },
+        {
+          "id": "w1",
+          "text": "Nên đào đất tìm vàng",
+          "errorTag": "vi.proverb"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi5.tan.024",
+    "skillId": "vi.folk",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Câu tục ngữ “Không thầy đố mày làm nên” khuyên em điều gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc chậm câu tục ngữ, nghĩ về từng hình ảnh trong đó.",
+      "“Đố mày làm nên” nghĩa là khó mà thành công được.",
+      "Thầy cô giúp em học giỏi, phải biết ơn thầy cô."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Không có thầy thì đố vui",
+          "errorTag": "vi.proverb"
+        },
+        {
+          "id": "w1",
+          "text": "Học một mình giỏi hơn",
+          "errorTag": "vi.proverb"
+        },
+        {
+          "id": "a",
+          "text": "Thầy cô giúp em học giỏi, phải biết ơn thầy cô"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi5.tan.025",
+    "skillId": "vi.folk",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Câu tục ngữ “Nước chảy đá mòn” khuyên em điều gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc chậm câu tục ngữ, nghĩ về từng hình ảnh trong đó.",
+      "Nước mềm, đá cứng — nhưng chảy mãi thì sao?",
+      "Kiên trì mãi thì việc khó cũng làm được."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w1",
+          "text": "Không nên ngồi trên đá",
+          "errorTag": "vi.proverb"
+        },
+        {
+          "id": "a",
+          "text": "Kiên trì mãi thì việc khó cũng làm được"
+        },
+        {
+          "id": "w0",
+          "text": "Đá rất dễ vỡ",
+          "errorTag": "vi.proverb"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi5.tan.026",
+    "skillId": "vi.folk",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Câu tục ngữ “Uốn cây từ thuở còn non, dạy con từ thuở con còn bi bô” khuyên em điều gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc chậm câu tục ngữ, nghĩ về từng hình ảnh trong đó.",
+      "Cây non dễ uốn, cây già khó uốn.",
+      "Dạy trẻ từ khi còn nhỏ thì dễ thành người tốt."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "Dạy trẻ từ khi còn nhỏ thì dễ thành người tốt"
+        },
+        {
+          "id": "w0",
+          "text": "Chỉ trồng cây non",
+          "errorTag": "vi.proverb"
+        },
+        {
+          "id": "w1",
+          "text": "Trẻ nhỏ không cần học",
+          "errorTag": "vi.proverb"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi5.tan.027",
+    "skillId": "vi.folk",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Điền tiếp câu tục ngữ: “Nước chảy đá ___”",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc to cả câu, nghe từ nào hợp nhất.",
+      "Câu tục ngữ thường có vần: tiếng cuối hai vế nghe giống nhau.",
+      "Nước chảy đá mòn."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "vỡ",
+          "errorTag": "vi.proverb"
+        },
+        {
+          "id": "w1",
+          "text": "trôi",
+          "errorTag": "vi.proverb"
+        },
+        {
+          "id": "a",
+          "text": "mòn"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi5.tan.028",
+    "skillId": "vi.folk",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Điền tiếp câu tục ngữ: “Tốt gỗ hơn tốt nước ___”",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc to cả câu, nghe từ nào hợp nhất.",
+      "Câu tục ngữ thường có vần: tiếng cuối hai vế nghe giống nhau.",
+      "Tốt gỗ hơn tốt nước sơn."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w1",
+          "text": "mắm",
+          "errorTag": "vi.proverb"
+        },
+        {
+          "id": "a",
+          "text": "sơn"
+        },
+        {
+          "id": "w0",
+          "text": "sông",
+          "errorTag": "vi.proverb"
+        }
+      ],
+      "answerId": "a"
+    }
   }
 ]

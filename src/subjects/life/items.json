@@ -14283,5 +14283,992 @@
       ],
       "answerId": "a"
     }
+  },
+  {
+    "id": "life.mam.321",
+    "skillId": "life.feelings",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào bạn đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Nhìn miệng và mắt của từng bạn.",
+      "Bạn đang bình tĩnh là hình này nè!"
+    ],
+    "payload": {
+      "say": "bạn đang bình tĩnh",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "binh",
+          "asset": "feel-calm"
+        },
+        {
+          "id": "gian",
+          "asset": "feel-angry",
+          "errorTag": "life.feelings"
+        },
+        {
+          "id": "so",
+          "asset": "feel-scared",
+          "errorTag": "life.feelings"
+        }
+      ],
+      "answerId": "binh"
+    }
+  },
+  {
+    "id": "life.mam.322",
+    "skillId": "life.feelings",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Bạn Bi được mẹ ôm và hôn lên má. Bạn ấy thấy thế nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nếu là em, em sẽ thấy thế nào?",
+      "Được người thân ôm thì thấy ấm áp, vui vẻ.",
+      "Bạn ấy thấy vui."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "hug",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "gian",
+          "asset": "feel-angry",
+          "errorTag": "life.feelings"
+        },
+        {
+          "id": "so",
+          "asset": "feel-scared",
+          "errorTag": "life.feelings"
+        },
+        {
+          "id": "vui",
+          "asset": "feel-happy"
+        }
+      ],
+      "answerId": "vui"
+    }
+  },
+  {
+    "id": "life.mam.323",
+    "skillId": "life.feelings",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Quả bóng bay của bạn Su bị gió thổi bay mất. Bạn ấy thấy thế nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nếu là em, em sẽ thấy thế nào?",
+      "Mất đồ chơi mình thích thì buồn.",
+      "Bạn ấy thấy buồn."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "hi-bong-bay",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "ngac",
+          "asset": "feel-surprised",
+          "errorTag": "life.feelings"
+        },
+        {
+          "id": "buon",
+          "asset": "feel-sad"
+        },
+        {
+          "id": "vui",
+          "asset": "feel-happy",
+          "errorTag": "life.feelings"
+        }
+      ],
+      "answerId": "buon"
+    }
+  },
+  {
+    "id": "life.mam.324",
+    "skillId": "life.feelings",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Con chó to sủa thật to ngay cạnh bạn Tôm. Bạn ấy thấy thế nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nếu là em, em sẽ thấy thế nào?",
+      "Tiếng sủa to, bất ngờ làm bạn ấy giật mình.",
+      "Bạn ấy thấy sợ hãi."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "dog",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "so",
+          "asset": "feel-scared"
+        },
+        {
+          "id": "vui",
+          "asset": "feel-happy",
+          "errorTag": "life.feelings"
+        },
+        {
+          "id": "binh",
+          "asset": "feel-calm",
+          "errorTag": "life.feelings"
+        }
+      ],
+      "answerId": "so"
+    }
+  },
+  {
+    "id": "life.mam.325",
+    "skillId": "life.feelings",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "memory-flip",
+    "prompt": "Lật thẻ: tìm hai bạn có cùng cảm xúc nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Lúc đầu nhìn thật kỹ chỗ của từng thẻ nhé.",
+      "Lật một thẻ, nghe tên cảm xúc, rồi tìm thẻ giống nó.",
+      "ngại ngùng · bình tĩnh · tức giận"
+    ],
+    "payload": {
+      "lang": "vi-VN",
+      "pairs": [
+        {
+          "left": {
+            "asset": "feel-shy"
+          },
+          "right": {
+            "asset": "feel-shy",
+            "text": "ngại ngùng"
+          },
+          "say": "ngại ngùng"
+        },
+        {
+          "left": {
+            "asset": "feel-calm"
+          },
+          "right": {
+            "asset": "feel-calm",
+            "text": "bình tĩnh"
+          },
+          "say": "bình tĩnh"
+        },
+        {
+          "left": {
+            "asset": "feel-angry"
+          },
+          "right": {
+            "asset": "feel-angry",
+            "text": "tức giận"
+          },
+          "say": "tức giận"
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.mam.326",
+    "skillId": "life.kindness",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Bạn muốn chơi đu quay mà em đang chơi. Em làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Mỗi bạn chơi một lúc thì ai cũng vui.",
+      "Chơi một lát rồi nhường bạn, chờ đến lượt.",
+      "Em chơi một lúc rồi nhường bạn."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w1",
+          "asset": "feel-sad",
+          "text": "Không cho ai chơi",
+          "errorTag": "life.friends"
+        },
+        {
+          "id": "a",
+          "asset": "feel-happy",
+          "text": "Thay phiên nhau"
+        },
+        {
+          "id": "w0",
+          "asset": "feel-angry",
+          "text": "Đẩy bạn ra",
+          "errorTag": "life.friends"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.327",
+    "skillId": "life.kindness",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Em lỡ làm đổ tháp gỗ của bạn. Em làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bạn đang buồn vì tháp bị đổ.",
+      "Nói xin lỗi và giúp bạn xếp lại.",
+      "Em xin lỗi rồi cùng bạn xếp lại."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "brick",
+          "count": 3
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "asset": "brick",
+          "text": "Xin lỗi, xếp lại giúp bạn"
+        },
+        {
+          "id": "w0",
+          "asset": "ball",
+          "text": "Chạy đi chỗ khác",
+          "errorTag": "life.manners"
+        },
+        {
+          "id": "w1",
+          "asset": "feel-happy",
+          "text": "Cười to",
+          "errorTag": "life.manners"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.328",
+    "skillId": "life.feelings",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Em đang sợ bóng tối. Em làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Sợ là bình thường, ai cũng có lúc sợ.",
+      "Gọi bố mẹ, bật đèn nhỏ, ôm gấu bông.",
+      "Em gọi bố mẹ và ôm gấu bông."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "moon",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "asset": "shush",
+          "text": "Im lặng chịu đựng",
+          "errorTag": "life.calm"
+        },
+        {
+          "id": "w1",
+          "asset": "feel-angry",
+          "text": "Đập phá đồ",
+          "errorTag": "life.calm"
+        },
+        {
+          "id": "a",
+          "asset": "teddy",
+          "text": "Gọi bố mẹ, ôm gấu bông"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.321",
+    "skillId": "life.feelings",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Linh vẽ xong bức tranh đầu tiên, cô giáo khen trước lớp. Bạn ấy thấy thế nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nếu là em, em sẽ thấy thế nào?",
+      "Được khen khi cố gắng thì vui, tự hào.",
+      "Bạn ấy thấy vui."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "crayon",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "so",
+          "asset": "feel-scared",
+          "text": "sợ hãi",
+          "errorTag": "life.feelings"
+        },
+        {
+          "id": "vui",
+          "asset": "feel-happy",
+          "text": "vui"
+        },
+        {
+          "id": "buon",
+          "asset": "feel-sad",
+          "text": "buồn",
+          "errorTag": "life.feelings"
+        }
+      ],
+      "answerId": "vui"
+    }
+  },
+  {
+    "id": "life.choi.322",
+    "skillId": "life.feelings",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Nam thấy cái bánh trong hộp bỗng biến thành con ếch đồ chơi nhảy ra! Bạn ấy thấy thế nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nếu là em, em sẽ thấy thế nào?",
+      "Điều không ngờ tới làm mắt tròn xoe.",
+      "Bạn ấy thấy ngạc nhiên."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "frog",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "ngac",
+          "asset": "feel-surprised",
+          "text": "ngạc nhiên"
+        },
+        {
+          "id": "buon",
+          "asset": "feel-sad",
+          "text": "buồn",
+          "errorTag": "life.feelings"
+        },
+        {
+          "id": "gian",
+          "asset": "feel-angry",
+          "text": "tức giận",
+          "errorTag": "life.feelings"
+        }
+      ],
+      "answerId": "ngac"
+    }
+  },
+  {
+    "id": "life.choi.323",
+    "skillId": "life.kindness",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Em cần đi qua chỗ hai bạn đang đứng nói chuyện. Em nói gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Lời nói lễ phép làm mọi người vui.",
+      "Nhận quà, được giúp thì cảm ơn; làm sai thì xin lỗi; muốn mượn thì xin phép.",
+      "Em nói: “Cho mình đi nhờ một chút nhé!”"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Tránh ra!",
+          "errorTag": "life.manners"
+        },
+        {
+          "id": "w1",
+          "text": "Đẩy bạn qua một bên",
+          "errorTag": "life.manners"
+        },
+        {
+          "id": "a",
+          "text": "Cho mình đi nhờ một chút nhé!"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.324",
+    "skillId": "life.kindness",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Bà nấu cơm cho cả nhà, em ăn xong. Em nói gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Lời nói lễ phép làm mọi người vui.",
+      "Nhận quà, được giúp thì cảm ơn; làm sai thì xin lỗi; muốn mượn thì xin phép.",
+      "Em nói: “Cháu cảm ơn bà, cơm ngon lắm ạ!”"
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "rice",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w1",
+          "text": "Đứng dậy đi luôn",
+          "errorTag": "life.manners"
+        },
+        {
+          "id": "a",
+          "text": "Cháu cảm ơn bà, cơm ngon lắm ạ!"
+        },
+        {
+          "id": "w0",
+          "text": "Cơm hôm nay chán quá!",
+          "errorTag": "life.manners"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.325",
+    "skillId": "life.kindness",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Em và bạn cùng muốn đọc một quyển truyện. Em nên làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem cách nào an toàn và tử tế nhất.",
+      "Chia sẻ thì cả hai cùng được đọc.",
+      "Đọc chung, hoặc thay phiên nhau đọc."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "book",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Đọc chung, hoặc thay phiên nhau đọc"
+        },
+        {
+          "id": "w0",
+          "text": "Giật lấy quyển truyện",
+          "errorTag": "life.friends"
+        },
+        {
+          "id": "w1",
+          "text": "Giấu quyển truyện đi",
+          "errorTag": "life.friends"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.326",
+    "skillId": "life.feelings",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Em lo lắng vì ngày mai lần đầu đi bơi. Em nên làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem cách nào an toàn và tử tế nhất.",
+      "Nói ra nỗi lo giúp em nhẹ lòng hơn.",
+      "Kể với bố mẹ em đang lo, hỏi xem đi bơi thế nào."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Giấu không nói ai",
+          "errorTag": "life.calm"
+        },
+        {
+          "id": "w1",
+          "text": "Khóc và không chịu đi",
+          "errorTag": "life.calm"
+        },
+        {
+          "id": "a",
+          "text": "Kể với bố mẹ em đang lo, hỏi xem đi bơi thế nào"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.327",
+    "skillId": "life.kindness",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Việc làm nào tử tế, việc làm nào chưa tốt?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Việc tử tế làm bạn vui; việc chưa tốt làm bạn buồn.",
+      "Chia sẻ, giúp đỡ là tử tế; giành đồ, trêu chọc là chưa tốt.",
+      "Tử tế: Hỏi han bạn bị ốm, Nhường bạn nhỏ hơn, Nói lời cảm ơn · Chưa tốt: Cười khi bạn ngã, Tự lấy đồ của bạn, Nói dối cô giáo"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "nen",
+          "label": "Tử tế",
+          "asset": "ui-check"
+        },
+        {
+          "id": "khong",
+          "label": "Chưa tốt",
+          "asset": "ui-cross"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "text": "Hỏi han bạn bị ốm"
+          },
+          "bin": "nen",
+          "errorTag": "life.friends"
+        },
+        {
+          "card": {
+            "text": "Nói lời cảm ơn"
+          },
+          "bin": "nen",
+          "errorTag": "life.friends"
+        },
+        {
+          "card": {
+            "text": "Tự lấy đồ của bạn"
+          },
+          "bin": "khong",
+          "errorTag": "life.friends"
+        },
+        {
+          "card": {
+            "text": "Nhường bạn nhỏ hơn"
+          },
+          "bin": "nen",
+          "errorTag": "life.friends"
+        },
+        {
+          "card": {
+            "text": "Cười khi bạn ngã"
+          },
+          "bin": "khong",
+          "errorTag": "life.friends"
+        },
+        {
+          "card": {
+            "text": "Nói dối cô giáo"
+          },
+          "bin": "khong",
+          "errorTag": "life.friends"
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.choi.328",
+    "skillId": "life.feelings",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Bạn có mắt nhắm hờ, thở chậm, miệng mỉm cười nhẹ. Bạn ấy đang thế nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhìn mắt, hơi thở và miệng.",
+      "Thở chậm, mỉm cười nhẹ là dấu hiệu đang thoải mái.",
+      "Bình tĩnh, thư thái."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "feel-calm",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Bình tĩnh, thư thái"
+        },
+        {
+          "id": "w0",
+          "text": "Tức giận",
+          "errorTag": "life.feelings"
+        },
+        {
+          "id": "w1",
+          "text": "Sợ hãi",
+          "errorTag": "life.feelings"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.321",
+    "skillId": "life.feelings",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Minh bị bạn hiểu lầm là lấy bút, dù Minh không lấy. Bạn ấy thấy thế nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nếu là em, em sẽ thấy thế nào?",
+      "Bị nghi oan thì thấy bực bội, ấm ức.",
+      "Bạn ấy thấy tức giận."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "vui",
+          "asset": "feel-happy",
+          "text": "vui",
+          "errorTag": "life.feelings"
+        },
+        {
+          "id": "ngac",
+          "asset": "feel-surprised",
+          "text": "ngạc nhiên",
+          "errorTag": "life.feelings"
+        },
+        {
+          "id": "gian",
+          "asset": "feel-angry",
+          "text": "tức giận"
+        }
+      ],
+      "answerId": "gian"
+    }
+  },
+  {
+    "id": "life.tan.322",
+    "skillId": "life.feelings",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Ngày đầu chuyển đến trường mới, Vy không quen ai, ngồi một mình giờ ra chơi. Bạn ấy thấy thế nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nếu là em, em sẽ thấy thế nào?",
+      "Chưa quen ai thì rụt rè, ngại làm quen.",
+      "Bạn ấy thấy ngại ngùng."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "vui",
+          "asset": "feel-happy",
+          "text": "vui",
+          "errorTag": "life.feelings"
+        },
+        {
+          "id": "ngai",
+          "asset": "feel-shy",
+          "text": "ngại ngùng"
+        },
+        {
+          "id": "gian",
+          "asset": "feel-angry",
+          "text": "tức giận",
+          "errorTag": "life.feelings"
+        }
+      ],
+      "answerId": "ngai"
+    }
+  },
+  {
+    "id": "life.tan.323",
+    "skillId": "life.feelings",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Khi bạn đang buồn, câu nói nào thể hiện sự đồng cảm?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đồng cảm là hiểu và quan tâm tới cảm xúc của bạn.",
+      "Câu tốt không chê cảm xúc của bạn mà mời bạn chia sẻ.",
+      "Mình thấy cậu buồn, cậu có muốn kể cho mình nghe không?"
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "hug",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Mình thấy cậu buồn, cậu có muốn kể cho mình nghe không?"
+        },
+        {
+          "id": "w0",
+          "text": "Có thế thôi mà cũng buồn!",
+          "errorTag": "life.feelings"
+        },
+        {
+          "id": "w1",
+          "text": "Thôi đừng khóc nữa, chán lắm!",
+          "errorTag": "life.feelings"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.324",
+    "skillId": "life.feelings",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Vì sao nên bình tĩnh lại rồi mới nói chuyện khi đang rất giận?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Tức giận không xấu, nhưng điều mình làm lúc giận thì có thể gây hại.",
+      "Lúc giận, ta hay nói những điều sau này hối hận.",
+      "Vì lúc giận dễ nói lời làm tổn thương người khác."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Vì tức giận là cảm xúc xấu, không được có",
+          "errorTag": "life.calm"
+        },
+        {
+          "id": "w1",
+          "text": "Vì người lớn bảo thế",
+          "errorTag": "life.calm"
+        },
+        {
+          "id": "a",
+          "text": "Vì lúc giận dễ nói lời làm tổn thương người khác"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.325",
+    "skillId": "life.kindness",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Một người lạ trên mạng xin ảnh và địa chỉ nhà em, dặn đừng kể với ai. Em nên làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem cách nào an toàn và tử tế nhất.",
+      "Không bao giờ gửi thông tin riêng cho người lạ trên mạng.",
+      "Không gửi gì cả và kể ngay với bố mẹ."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w1",
+          "text": "Giữ bí mật như người đó dặn",
+          "errorTag": "life.friends"
+        },
+        {
+          "id": "a",
+          "text": "Không gửi gì cả và kể ngay với bố mẹ"
+        },
+        {
+          "id": "w0",
+          "text": "Gửi vì người đó rất thân thiện",
+          "errorTag": "life.friends"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.326",
+    "skillId": "life.kindness",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Bạn cùng bàn quên mang bút chì trong giờ kiểm tra. Em nên làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem cách nào an toàn và tử tế nhất.",
+      "Giúp bạn lúc khó khăn là tử tế.",
+      "Cho bạn mượn một chiếc bút chì của mình."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "pencil",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Cho bạn mượn một chiếc bút chì của mình"
+        },
+        {
+          "id": "w0",
+          "text": "Mặc kệ bạn",
+          "errorTag": "life.friends"
+        },
+        {
+          "id": "w1",
+          "text": "Cười bạn đãng trí",
+          "errorTag": "life.friends"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.327",
+    "skillId": "life.kindness",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Em được bác hàng xóm giúp mang cặp sách về khi trời mưa. Em nói gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Lời nói lễ phép làm mọi người vui.",
+      "Nhận quà, được giúp thì cảm ơn; làm sai thì xin lỗi; muốn mượn thì xin phép.",
+      "Em nói: “Cháu cảm ơn bác nhiều ạ!”"
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "umbrella",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Không nói gì, đi vào nhà",
+          "errorTag": "life.manners"
+        },
+        {
+          "id": "w1",
+          "text": "Sao bác mang chậm thế!",
+          "errorTag": "life.manners"
+        },
+        {
+          "id": "a",
+          "text": "Cháu cảm ơn bác nhiều ạ!"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.328",
+    "skillId": "life.kindness",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Việc làm nào tử tế, việc làm nào chưa tốt?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Việc tử tế làm bạn vui; việc chưa tốt làm bạn buồn.",
+      "Chia sẻ, giúp đỡ là tử tế; giành đồ, trêu chọc là chưa tốt.",
+      "Tử tế: Xin lỗi khi lỡ làm bạn đau, Chúc mừng khi bạn thắng, Lắng nghe ý kiến khác mình · Chưa tốt: Khoe khoang khi thắng, Chê bai ý kiến của bạn, Trêu chọc ngoại hình bạn"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "nen",
+          "label": "Tử tế",
+          "asset": "ui-check"
+        },
+        {
+          "id": "khong",
+          "label": "Chưa tốt",
+          "asset": "ui-cross"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "text": "Xin lỗi khi lỡ làm bạn đau"
+          },
+          "bin": "nen",
+          "errorTag": "life.friends"
+        },
+        {
+          "card": {
+            "text": "Lắng nghe ý kiến khác mình"
+          },
+          "bin": "nen",
+          "errorTag": "life.friends"
+        },
+        {
+          "card": {
+            "text": "Chê bai ý kiến của bạn"
+          },
+          "bin": "khong",
+          "errorTag": "life.friends"
+        },
+        {
+          "card": {
+            "text": "Chúc mừng khi bạn thắng"
+          },
+          "bin": "nen",
+          "errorTag": "life.friends"
+        },
+        {
+          "card": {
+            "text": "Khoe khoang khi thắng"
+          },
+          "bin": "khong",
+          "errorTag": "life.friends"
+        },
+        {
+          "card": {
+            "text": "Trêu chọc ngoại hình bạn"
+          },
+          "bin": "khong",
+          "errorTag": "life.friends"
+        }
+      ]
+    }
   }
 ]
