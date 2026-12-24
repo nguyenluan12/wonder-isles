@@ -469,8 +469,10 @@
     "help_order": "Bé xếp các bước theo đúng thứ tự",
     "kind_pairs": "Nối cặp",
     "kind_groups": "Xếp vào nhóm",
+    "kind_ruler": "Đọc thước",
     "help_pairs": "Bé nối từng cặp hợp nhau",
     "help_groups": "Bé xếp từng thẻ vào đúng nhóm",
+    "help_ruler": "Bé đọc độ dài một vật đặt trên thước kẻ",
     "prompt": "Câu hỏi",
     "passage": "Đoạn văn đọc hiểu (không bắt buộc)",
     "addPassage": "Thêm đoạn văn đọc hiểu (bé đọc truyện rồi trả lời)",
@@ -502,6 +504,7 @@
     "problem_order": "Cần ít nhất 2 bước.",
     "problem_pairs": "Cần ít nhất 2 cặp, mỗi cặp đủ hai bên.",
     "problem_groups": "Cần 2–3 nhóm có tên, mỗi nhóm ít nhất 1 thẻ, cả câu 2–8 thẻ, không thẻ nào trùng nhau.",
+    "problem_ruler": "Chọn một vật và đặt vừa trong thước 15 cm.",
     "edit": "Sửa câu: {{prompt}}",
     "preview": "Chơi thử: {{prompt}}",
     "previewDraft": "Chơi thử câu này",
@@ -564,7 +567,12 @@
     "bankPreview": "Câu sẽ chép",
     "bankAdd": "Chép {{count}} câu vào bộ đề",
     "bankAdded": "Đã chép {{count}} câu vào bộ đề.",
-    "bankAnother": "Lấy câu khác"
+    "bankAnother": "Lấy câu khác",
+    "rulerObject": "Vật đặt trên thước",
+    "rulerStart": "Bắt đầu ở vạch",
+    "rulerLength": "Dài (cm)",
+    "rulerHelpZero": "Vật đặt ở vạch 0 — dễ, hợp với bé mới học đo.",
+    "rulerHelpMoved": "Vật không đặt ở vạch 0 — bé phải lấy vạch cuối trừ vạch đầu. Đáp án sai có sẵn số ở đầu vật, để bắt lỗi quên trừ."
   },
   "badges": {
     "title": "Bộ sưu tập huy hiệu",

@@ -334,7 +334,9 @@ Phản hồi chủ dự án: vai trò chưa rõ, tạo tài khoản khó, soạn
 - ~~E2E vùng mới~~ ĐÃ làm: `restoreChild` trong `e2e/smoke.spec.ts` dựng bé đã chinh phục các vùng trước bằng file sao lưu (Tài khoản → Khôi phục từ file), rồi đi Làng Của Em và Xưởng Thước Đo (có câu đọc thước). Bài Khám phá Phố An Toàn (cả 3 dải) giờ có một câu thử Tìm chỗ nguy hiểm, kèm E2E bé 4 tuổi.
 - **Huy hiệu giữ mãi** (2026-12-24): `ProfileProgress.badges` lưu huy hiệu đã đạt; `BadgeKeeper` (App.tsx) ghi lại ngay khi đạt (`keepBadges`, chỉ lưu khi có cái mới); `earnedBadges` coi `kept` là đã có; gộp nhiều máy = hợp tập hợp. Nhờ vậy khi đảo có thêm vùng cho một dải tuổi, "Bậc Thầy …" không mất. (Bé đã mất huy hiệu trước bản này thì phải thắp sáng vùng mới để có lại.)
 - Gói: `art` 176 KB gzip, `content` 116 KB gzip (2026-12-24) — nếu tăng nhiều, cân nhắc nạp ngân hàng câu theo đảo.
-- Ý tưởng còn lại: dạng câu "Đọc thước" trong Xưởng câu hỏi cho giáo viên; thêm cảnh Tìm chỗ nguy hiểm (bếp ga, hồ bơi) cho Rừng Thiên Nhiên/Phố An Toàn; mọi vùng hiện đã ≥22 câu mỗi dải.
+- ~~Dạng câu "Đọc thước" trong Xưởng~~ ĐÃ làm: `kind: "ruler"`, `ruler {asset, start, length}`; vật chọn trong `RULER_THINGS` (`content/ruler.ts`, dùng chung với bộ sinh Toán: đáp án sai, gợi ý, câu hỏi mặc định). Form có thước xem trực tiếp; phiếu in vẽ thước (`RulerSvg` export từ plugin). Chưa có cú pháp dán nhiều câu cho dạng này.
+- ~~Mỗi dải gặp đủ 6 cảnh Tìm chỗ nguy hiểm~~ ĐÃ làm (`life.<dải>.233–234`).
+- Ý tưởng còn lại: Bộ Toán tự động trong Xưởng thêm lựa chọn "Đọc thước" (sinh loạt câu `ruler`); cú pháp dán `Câu hỏi | thước: chìa khóa 3-8`.
 - Lưu ý khi chạy `npm run verify` lâu: nếu máy ngủ giữa chừng, E2E báo thời gian hàng chục phút và trượt hàng loạt — chạy lại là được.
 
 ### Ghi chú cũ (đo ngày 2026-12-18)

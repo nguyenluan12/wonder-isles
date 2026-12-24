@@ -1,9 +1,11 @@
 import { z } from "zod";
 import { hashString, mulberry32, shuffle } from "../lib/random";
+import { RULER_MAX_CM } from "./payloads";
+import { rulerHints, rulerThing, rulerWrongValues } from "./ruler";
 import { TIERS, type Item, type Region, type SpeechLang, type SubjectModule, type Tier } from "./types";
 
 /** Dạng câu tự soạn, mỗi dạng ứng với một mini-game có sẵn. */
-export const CUSTOM_KINDS = ["choice", "truefalse", "number", "order", "pairs", "groups"] as const;
+export const CUSTOM_KINDS = ["choice", "truefalse", "number", "order", "pairs", "groups", "ruler"] as const;
 export type CustomKind = (typeof CUSTOM_KINDS)[number];
 
 /**
@@ -14,6 +16,7 @@ export type CustomKind = (typeof CUSTOM_KINDS)[number];
  * - order: `answers` là các bước theo thứ tự đúng (2–6).
  * - pairs: `pairs` là 2–6 cặp cần nối.
  * - groups: `groups` là 2–3 nhóm, mỗi nhóm có tên và ít nhất 1 thẻ (cả câu 2–8 thẻ) — bé xếp thẻ vào nhóm.
+ * - ruler: `ruler` là một vật (trong `RULER_THINGS`) đặt trên thước 15 cm — bé đọc độ dài; đáp án sai tự sinh.
  * `setId`/`setName`: thuộc bộ đề nào (không có = bộ mặc định của bố mẹ).
  */
 export type CustomQuestion = {
@@ -27,6 +30,8 @@ export type CustomQuestion = {
   pairs?: CustomPair[];
   /** `images[i]`: hình của thẻ `items[i]` (null = chỉ chữ) — để bé chưa biết đọc cũng xếp được. */
   groups?: CustomGroup[];
+  /** Đọc thước: vật nào, đặt từ vạch nào, dài mấy cm. */
+  ruler?: CustomRuler;
   setId?: string;
   setName?: string;
   /** Trắc nghiệm: hình cho từng đáp án (cùng thứ tự với `answers`; null = không hình). */
@@ -41,6 +46,7 @@ export type CustomQuestion = {
 
 export type CustomPair = { left: string; right: string; leftImage?: string; rightImage?: string };
 export type CustomGroup = { name: string; items: string[]; images?: (string | null)[] };
+export type CustomRuler = { asset: string; start: number; length: number };
 
 export const CUSTOM_MIN = 6;
 export const CUSTOM_REGION_ID = "bo-cau-hoi";
@@ -51,7 +57,7 @@ export const PROMPT_MAX = 160;
 export const ANSWER_MAX = 60;
 export const PASSAGE_MAX = 500;
 /** Dạng câu hiện được đoạn văn đọc hiểu. */
-export const KIND_HAS_PASSAGE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: false, order: false, pairs: false, groups: false };
+export const KIND_HAS_PASSAGE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: false, order: false, pairs: false, groups: false, ruler: false };
 export const MAX_GROUPS = 3;
 export const MAX_GROUP_CARDS = 8;
 
@@ -96,6 +102,12 @@ function groupsOk(q: CustomQuestion): boolean {
 }
 const NUMBER = /^\d{1,4}$/;
 
+function rulerOk(ruler: CustomRuler | undefined): ruler is CustomRuler {
+  if (!ruler || !rulerThing(ruler.asset)) return false;
+  const { start, length } = ruler;
+  return Number.isInteger(start) && Number.isInteger(length) && start >= 0 && length >= 1 && start + length <= RULER_MAX_CM;
+}
+
 /** Câu có chơi được không; trả về tên dạng câu bị lỗi, hoặc null nếu hợp lệ. */
 export function questionProblem(q: CustomQuestion): CustomKind | "prompt" | null {
   const kind = q.kind ?? "choice";
@@ -116,6 +128,8 @@ export function questionProblem(q: CustomQuestion): CustomKind | "prompt" | null
     }
     case "groups":
       return groupsOk(q) ? null : kind;
+    case "ruler":
+      return rulerOk(q.ruler) ? null : kind;
   }
 }
 
@@ -185,6 +199,17 @@ function toItem(q: CustomQuestion, tier: Tier, skillId: string): Item | null {
           bins: groups.map((g, i) => ({ id: `g${i}`, label: g.name })),
           items: groups.flatMap((g, i) => g.items.map((text, j) => ({ card: g.images?.[j] ? { text, asset: g.images[j]! } : { text }, bin: `g${i}` }))),
         },
+      };
+    }
+    case "ruler": {
+      const { asset, start, length } = q.ruler!;
+      const wrong = rulerWrongValues(start, length).map((v, i) => ({ id: `w${i}`, text: String(v), errorTag: "length.ruler" }));
+      const choices = shuffle(mulberry32(hashString(q.id)), [{ id: "a", text: String(length) }, ...wrong]);
+      return {
+        ...base,
+        minigame: "ruler-read",
+        hints: rulerHints(start, length),
+        payload: { asset, label: rulerThing(asset)!.label, start, length, choices, answerId: "a" },
       };
     }
   }
@@ -376,6 +401,7 @@ const SharedQuestionSchema = z.object({
     )
     .max(MAX_GROUPS)
     .optional(),
+  ruler: z.object({ asset: z.string().min(1).max(40), start: z.number(), length: z.number() }).optional(),
   setId: z.string().min(1).max(40).optional(),
   answerImages: z.array(z.string().min(1).max(40).nullable()).max(6).optional(),
   pictureOnly: z.boolean().optional(),

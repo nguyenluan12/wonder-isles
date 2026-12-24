@@ -708,6 +708,24 @@ describe("question studio", () => {
     ]);
   });
 
+  it("lets a teacher put an object on a ruler, try it and print it with the ruler drawn", async () => {
+    const store = await renderApp("#/parent", withChild());
+    await enterStudio();
+    fireEvent.click(await screen.findByRole("radio", { name: /Đọc thước/ }));
+    fireEvent.click(screen.getByRole("button", { name: "chiếc chìa khóa" }));
+    fireEvent.change(screen.getByLabelText("Bắt đầu ở vạch"), { target: { value: "3" } });
+    fireEvent.change(screen.getByLabelText("Dài (cm)"), { target: { value: "5" } });
+    fireEvent.click(screen.getByRole("button", { name: "Chơi thử câu này" }));
+    const preview = await screen.findByRole("dialog", { name: "Chơi thử" });
+    expect(within(preview).getByRole("img", { name: /từ vạch 3 đến vạch 8/ })).toBeInTheDocument();
+    fireEvent.click(within(preview).getByRole("button", { name: "5" }));
+    expect(await within(preview).findByRole("status")).toHaveTextContent(/Đúng/);
+    fireEvent.click(within(preview).getByRole("button", { name: "Đóng" }));
+    fireEvent.click(screen.getByRole("button", { name: "Thêm câu hỏi" }));
+    await screen.findByText("Chiếc chìa khóa dài bao nhiêu xăng-ti-mét?");
+    expect(store.getState().customQuestions[0]).toMatchObject({ kind: "ruler", answers: [], ruler: { asset: "key", start: 3, length: 5 } });
+  });
+
   it("lets a grown-up write every kind of question into a named set until it opens on Đảo Của Em", async () => {
     const store = await renderApp("#/parent", withChild());
     await enterStudio();

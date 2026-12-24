@@ -1,5 +1,6 @@
 import { withPictures } from "./pictures";
-import { cleanGroups, FALSE, KIND_HAS_PASSAGE, MAX_GROUPS, TRUE, type CustomKind, type CustomQuestion } from "../../../content/custom";
+import { cleanGroups, FALSE, KIND_HAS_PASSAGE, MAX_GROUPS, TRUE, type CustomKind, type CustomQuestion, type CustomRuler } from "../../../content/custom";
+import { RULER_THINGS, rulerPrompt, rulerThing } from "../../../content/ruler";
 
 export const MAX_STEPS = 6;
 export const MAX_PAIRS = 6;
@@ -16,6 +17,8 @@ export type Draft = {
   pairs: { left: string; right: string }[];
   /** Xếp vào nhóm: tên nhóm + các thẻ gõ liền, ngăn bằng dấu phẩy. */
   groups: { name: string; cards: string }[];
+  /** Đọc thước: vật, vạch bắt đầu, độ dài (cm). */
+  ruler: CustomRuler;
   image: string | null;
   /** Hình cho đáp án đúng + 3 đáp án sai (trắc nghiệm). */
   answerImages: (string | null)[];
@@ -36,6 +39,7 @@ export const emptyDraft = (kind: CustomKind = "choice"): Draft => ({
   steps: Array(MAX_STEPS).fill(""),
   pairs: Array.from({ length: MAX_PAIRS }, () => ({ left: "", right: "" })),
   groups: Array.from({ length: MAX_GROUPS }, () => ({ name: "", cards: "" })),
+  ruler: { asset: RULER_THINGS[0]!.asset, start: 0, length: 5 },
   image: null,
   answerImages: [null, null, null, null],
   pictureOnly: false,
@@ -43,7 +47,7 @@ export const emptyDraft = (kind: CustomKind = "choice"): Draft => ({
   english: false,
 });
 
-export const KIND_HAS_PICTURE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: true, order: false, pairs: false, groups: false };
+export const KIND_HAS_PICTURE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: true, order: false, pairs: false, groups: false, ruler: false };
 
 /** Form → câu hỏi (chưa gắn id/bộ đề). */
 export function draftToQuestion(d: Draft): Omit<CustomQuestion, "id"> {
@@ -79,6 +83,11 @@ function draftToQuestionText(d: Draft): Omit<CustomQuestion, "id"> {
       };
     case "groups":
       return { kind: "groups", prompt, answers: [], groups: cleanGroups({ groups: d.groups.map((g) => ({ name: g.name, items: splitCards(g.cards) })) }) };
+    case "ruler": {
+      // Chưa gõ câu hỏi thì dùng câu mặc định theo vật ("Chiếc chìa khóa dài bao nhiêu xăng-ti-mét?").
+      const label = rulerThing(d.ruler.asset)?.label;
+      return { kind: "ruler", prompt: prompt || (label ? rulerPrompt(label) : ""), answers: [], ruler: { ...d.ruler } };
+    }
   }
 }
 
@@ -114,6 +123,9 @@ export function questionToDraft(q: CustomQuestion): Draft {
     case "groups":
       d.groups = [...(q.groups ?? []).map((g) => ({ name: g.name, cards: g.items.join(", ") })), ...Array.from({ length: MAX_GROUPS }, () => ({ name: "", cards: "" }))].slice(0, MAX_GROUPS);
       break;
+    case "ruler":
+      if (q.ruler) d.ruler = { ...q.ruler };
+      break;
   }
   return d;
 }
@@ -127,6 +139,8 @@ export function answerSummary(q: CustomQuestion): string {
       return (q.pairs ?? []).map((p) => `${p.left} — ${p.right}`).join("; ");
     case "groups":
       return (q.groups ?? []).map((g) => `${g.name}: ${g.items.join(", ")}`).join(" | ");
+    case "ruler":
+      return q.ruler ? `${q.ruler.length} cm` : "";
     default:
       return q.answers[0] ?? "";
   }

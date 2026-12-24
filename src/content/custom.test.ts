@@ -359,3 +359,35 @@ describe("sorting into groups", () => {
     expect(parseSharedQuestions([sortQ(2)])[0].groups).toEqual(groups);
   });
 });
+
+describe("reading a ruler", () => {
+  const rulerQ = (n: number, ruler: CustomQuestion["ruler"] = { asset: "pencil", start: 2, length: 7 }): CustomQuestion => ({ id: `r${n}`, prompt: `Bút chì dài mấy xăng-ti-mét? ${n}`, answers: [], kind: "ruler", ruler });
+
+  it("turns into a valid ruler-read item whose wrong answers include reading the end mark", () => {
+    const item = buildCustomSubject([1, 2, 3, 4, 5, 6].map((n) => rulerQ(n)))!.items![0];
+    expect(item.minigame).toBe("ruler-read");
+    const p = item.payload as { asset: string; label: string; start: number; length: number; choices: { id: string; text: string; errorTag?: string }[]; answerId: string };
+    expect(p).toMatchObject({ asset: "pencil", label: "bút chì", start: 2, length: 7 });
+    expect(p.choices.find((c) => c.id === p.answerId)!.text).toBe("7");
+    expect(p.choices.find((c) => c.text === "9")).toMatchObject({ errorTag: "length.ruler" });
+    expect(p.choices).toHaveLength(4);
+    const r = validateItem(item);
+    expect(r.ok, r.ok ? "" : r.error).toBe(true);
+  });
+
+  it("needs an object from the list that fits on the 15 cm ruler", () => {
+    expect(questionProblem(rulerQ(1))).toBeNull();
+    expect(questionProblem(rulerQ(1, { asset: "pencil", start: 0, length: 1 }))).toBeNull();
+    expect(questionProblem(rulerQ(1, { asset: "pencil", start: 10, length: 6 }))).toBe("ruler");
+    expect(questionProblem(rulerQ(1, { asset: "pencil", start: 0, length: 0 }))).toBe("ruler");
+    expect(questionProblem(rulerQ(1, { asset: "pencil", start: 1.5, length: 3 }))).toBe("ruler");
+    expect(questionProblem(rulerQ(1, { asset: "lion", start: 0, length: 3 }))).toBe("ruler");
+    expect(questionProblem({ ...rulerQ(1), ruler: undefined })).toBe("ruler");
+  });
+
+  it("travels in question files and class sets", () => {
+    const file = parseQuestionsFile(exportQuestions([rulerQ(1)]));
+    expect(file.ok && file.value[0].ruler).toEqual({ asset: "pencil", start: 2, length: 7 });
+    expect(parseSharedQuestions([rulerQ(2)])[0].ruler).toEqual({ asset: "pencil", start: 2, length: 7 });
+  });
+});

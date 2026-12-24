@@ -1,3 +1,4 @@
+import { RULER_THINGS, rulerHints, rulerPrompt, rulerWrongValues } from "../../content/ruler";
 import type { Difficulty, GenerateRequest, Item, Tier } from "../../content/types";
 import { mulberry32, pick, randInt, shuffle, type Rng } from "../../lib/random";
 import { base, choice, formatNumber, type Opt } from "./measure";
@@ -240,32 +241,16 @@ function preschoolCompare(rng: Rng, tier: Tier, d: Difficulty): Item {
 
 // ---------------------------------------------------------------- Đọc thước (Toán 2: đo độ dài bằng thước)
 
-const RULER_THINGS: readonly { asset: string; label: string }[] = [
-  { asset: "pencil", label: "bút chì" },
-  { asset: "crayon", label: "bút sáp" },
-  { asset: "spoon", label: "cái thìa" },
-  { asset: "leaf", label: "chiếc lá" },
-  { asset: "fish", label: "con cá" },
-  { asset: "carrot", label: "củ cà rốt" },
-  { asset: "key", label: "chiếc chìa khóa" },
-  { asset: "toothbrush", label: "bàn chải đánh răng" },
-];
-
 /** Vật đặt trên thước: mới học thì đặt ở vạch 0; khó hơn thì đặt từ vạch khác (phải lấy cuối trừ đầu). */
 function rulerRead(rng: Rng, tier: Tier, d: Difficulty): Item {
   const thing = pick(rng, RULER_THINGS);
   const fromZero = tier === "choi" ? d <= 2 || rng() < 0.5 : d === 1;
   const start = fromZero ? 0 : randInt(rng, 1, 5);
   const length = randInt(rng, 2, tier === "choi" ? 10 : 12);
-  const end = start + length;
-  const wrong: Opt[] = (start > 0 ? [end] : []).concat([length + 1, length - 1, length + 2]).filter((v) => v >= 1).map((v) => ({ text: String(v), errorTag: "length.ruler" }));
+  const wrong: Opt[] = rulerWrongValues(start, length).map((v) => ({ text: String(v), errorTag: "length.ruler" }));
   const { payload } = choice(rng, { text: String(length) }, wrong);
   return {
-    ...base("math.length", tier, d, `ruler:${thing.asset}:${start}:${length}`, `${thing.label[0]!.toUpperCase()}${thing.label.slice(1)} dài bao nhiêu xăng-ti-mét?`, [
-      start === 0 ? "Đầu vật nằm ở vạch 0: đọc số ở đầu kia của vật." : "Vật không bắt đầu ở vạch 0! Xem vật bắt đầu ở vạch nào, kết thúc ở vạch nào.",
-      start === 0 ? `Đầu kia của vật ở vạch ${end}.` : `Lấy vạch cuối trừ vạch đầu: ${end} − ${start}.`,
-      start === 0 ? `Vật dài ${length} cm.` : `${end} − ${start} = ${length} (cm).`,
-    ]),
+    ...base("math.length", tier, d, `ruler:${thing.asset}:${start}:${length}`, rulerPrompt(thing.label), rulerHints(start, length)),
     minigame: "ruler-read",
     payload: { asset: thing.asset, label: thing.label, start, length, ...payload },
   };

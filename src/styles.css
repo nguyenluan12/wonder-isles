@@ -1400,6 +1400,12 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .studio-math-preview strong { margin-left: 4px; color: #15803d; }
 .studio-math-kind label { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
 .studio-math-grid select { min-height: 40px; font: inherit; border-radius: 10px; }
+.studio-ruler { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.studio-ruler label { display: grid; gap: 4px; font-weight: 700; }
+.studio-ruler select { min-height: 40px; font: inherit; border-radius: 10px; }
+.studio-ruler-preview { max-width: 460px; padding: 4px 0 8px; }
+.sheet-ruler { max-width: 420px; }
+.sheet-ruler .sheet-choices { margin-top: 4px; }
 .class-insights { margin: 0 0 12px; }
 .q-results h3 { margin: 4px 0; }
 .q-results ol { margin: 0; padding-left: 22px; display: grid; gap: 6px; }

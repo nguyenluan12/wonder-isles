@@ -23,6 +23,9 @@ import {
   type Draft,
 } from "./draft";
 import { pictureFor } from "./pictures";
+import { RULER_MAX_CM } from "../../../content/payloads";
+import { RULER_THINGS, rulerThing } from "../../../content/ruler";
+import { RulerSvg } from "../../../minigames/ruler-read";
 import { QuestionPreview } from "./QuestionPreview";
 
 /** Hình cho phép chọn trong Xưởng câu hỏi (khóa trong theme pack). */
@@ -156,6 +159,7 @@ export function QuestionForm({
           <input
             value={draft.prompt}
             maxLength={PROMPT_MAX}
+            placeholder={draft.kind === "ruler" ? question.prompt : undefined}
             onChange={(e) => setDraft({ ...draft, prompt: e.target.value })}
           />
         </label>
@@ -360,6 +364,8 @@ export function QuestionForm({
             </div>
           ))}
 
+        {draft.kind === "ruler" && <RulerFields draft={draft} setDraft={setDraft} />}
+
         {KIND_HAS_PICTURE[draft.kind] && (
           <fieldset className="picture-picker">
             <legend>{t("studio.picture")}</legend>
@@ -521,3 +527,59 @@ const ANSWER_PICTURES = [
   "drum",
   "bell",
 ].filter((k, i, a) => a.indexOf(k) === i);
+
+/** Đọc thước: chọn vật, vạch bắt đầu và độ dài; thước hiện ngay bên dưới như bé sẽ thấy. */
+function RulerFields({ draft, setDraft }: { draft: Draft; setDraft(d: Draft): void }) {
+  const { t } = useTranslation();
+  const { asset, start, length } = draft.ruler;
+  const set = (patch: Partial<Draft["ruler"]>) => {
+    const next = { ...draft.ruler, ...patch };
+    setDraft({ ...draft, ruler: { ...next, length: Math.min(next.length, RULER_MAX_CM - next.start) } });
+  };
+  const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
+  return (
+    <>
+      <fieldset className="picture-picker">
+        <legend>{t("studio.rulerObject")}</legend>
+        {RULER_THINGS.map((thing) => (
+          <button
+            type="button"
+            key={thing.asset}
+            aria-pressed={asset === thing.asset}
+            aria-label={thing.label}
+            className="picture"
+            onClick={() => set({ asset: thing.asset })}
+          >
+            <Asset k={thing.asset} size="sm" decorative />
+          </button>
+        ))}
+      </fieldset>
+      <div className="studio-ruler">
+        <label>
+          {t("studio.rulerStart")}
+          <select value={start} onChange={(e) => set({ start: Number(e.target.value) })}>
+            {range(0, RULER_MAX_CM - 1).map((n) => (
+              <option key={n} value={n}>
+                {n}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          {t("studio.rulerLength")}
+          <select value={length} onChange={(e) => set({ length: Number(e.target.value) })}>
+            {range(1, RULER_MAX_CM - start).map((n) => (
+              <option key={n} value={n}>
+                {n}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <p className="studio-help">{t(start === 0 ? "studio.rulerHelpZero" : "studio.rulerHelpMoved")}</p>
+      <div className="studio-ruler-preview" aria-hidden="true">
+        <RulerSvg asset={asset} label={rulerThing(asset)?.label ?? asset} start={start} length={length} edges={false} />
+      </div>
+    </>
+  );
+}

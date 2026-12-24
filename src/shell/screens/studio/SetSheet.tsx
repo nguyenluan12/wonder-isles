@@ -4,6 +4,8 @@ import { questionProblem } from "../../../content/custom";
 import { hashString, mulberry32, shuffle } from "../../../lib/random";
 import { answerSummary } from "./draft";
 import { Asset } from "../../components/Asset";
+import { rulerThing } from "../../../content/ruler";
+import { RulerSvg } from "../../../minigames/ruler-read";
 
 const LETTERS = "ABCDEF";
 
@@ -73,6 +75,14 @@ export function SetSheet({ set, onClose }: { set: CustomSet; onClose(): void }) 
                     ))}
                   </div>
                 </>
+              )}
+              {q.kind === "ruler" && q.ruler && (
+                <div className="sheet-ruler">
+                  <RulerSvg asset={q.ruler.asset} label={rulerThing(q.ruler.asset)?.label ?? q.ruler.asset} start={q.ruler.start} length={q.ruler.length} edges={false} />
+                  <p className="sheet-choices">
+                    <span className="ws-blank sheet-blank" /> cm
+                  </p>
+                </div>
               )}
               {q.kind === "pairs" && (
                 <>
