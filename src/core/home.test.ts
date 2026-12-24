@@ -212,6 +212,19 @@ describe("themed collections", () => {
     }
   });
 
+  it("only lists rooms that have a spot the item fits (no indoor things in the garden)", () => {
+    for (const item of HOME_ITEMS)
+      for (const room of item.rooms) expect(roomDef(room)!.spots.some((s) => s.kind === item.kind), `${item.id} in ${room}`).toBe(true);
+  });
+
+  it("has a friends' corner (from Nhà Cây Bạn Bè) that can be finished in the living room or the bedroom", () => {
+    for (const room of ["living", "bedroom"] as const) {
+      const friends = themeProgress(room, {}).find((p) => p.theme.id === "ban-be");
+      expect(friends, room).toBeDefined();
+      expect(friends!.items.length).toBeGreaterThanOrEqual(3);
+    }
+  });
+
   it("only uses real catalogue items", () => {
     for (const theme of THEMES) for (const id of theme.items) expect(homeItem(id)).toBeDefined();
   });

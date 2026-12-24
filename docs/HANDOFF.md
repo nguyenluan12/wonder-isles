@@ -419,6 +419,9 @@ Kỹ năng `math.geometry` [tan], bộ sinh `subjects/math/geometry.ts`: d1–2 
 - Thẻ lỗi `heat.hotcold|safety|clothes|state|conduct|thermometer|temps` (có mẹo ở nhà). Hộ Vệ Chim Cánh Cụt quàng khăn (`scarf` trong `guardians.tsx`). Khóa hình mới: `soup`, `kettle`, `steam`, `hot-face`, `cold-face`, `chocolate`, `butter`, `shirt`.
 - Khu nhà: bộ sưu tập **Mùa Đông Ấm Áp** `mua-dong` (cốc ca cao, khăn len, găng tay len, nến thơm, nhiệt kế treo tường, người tuyết ở Vườn/Sân chơi) — xong được ở phòng khách hoặc phòng ngủ. E2E bé 8 tuổi đọc nhiệt kế ở Vườn Nhiệt Độ.
 
+## Bộ sưu tập "Góc Bạn Bè" (2026-12-24)
+Đi cùng Nhà Cây Bạn Bè: thiệp cảm ơn, vòng tay tình bạn, bộ xếp hình, bàn cờ, gối trái tim, hộp thư bạn bè (theme `ban-be`). Test mới khóa luật: món chỉ liệt kê phòng có điểm đặt hợp kiểu (`floor`/`wall` không vào Vườn/Sân chơi/Ao) — đã sửa "Xô nước", "Cây quất" từng ghi phòng Vườn mà không đặt được.
+
 ## Xưởng câu hỏi: dạng "Đọc nhiệt kế" (2026-12-24)
 Kind `thermo` trong `content/custom.ts` (`CustomThermo {min,max,step,value,context?}`); thang chỉ được chọn trong `THERMO_SCALES` (`content/thermo.ts`: thân nhiệt 30–40, 0–50 vạch 1/2/5, −20–40 vạch 2, 0–100 vạch 5), hình gợi ý trong `THERMO_CONTEXTS`. Đáp án sai tự sinh (lỗi "mỗi vạch 1 độ" trước), thẻ lỗi `heat.thermometer`. Dán nhanh `Câu hỏi | nhiệt kế: 38` (thang tự chọn theo `scaleFor`). Form `ThermoFields` + xem trước; phiếu in vẽ nhiệt kế + "___ °C". `ThermoSvg` tách ra từ plugin `thermometer-read` để dùng chung.
 
