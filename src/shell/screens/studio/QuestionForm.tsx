@@ -26,6 +26,8 @@ import { pictureFor } from "./pictures";
 import { RULER_MAX_CM } from "../../../content/payloads";
 import { RULER_THINGS, rulerThing } from "../../../content/ruler";
 import { RulerSvg } from "../../../minigames/ruler-read";
+import { onScale, sameScale, THERMO_CONTEXTS, THERMO_SCALES, thermoContext, thermoMarks } from "../../../content/thermo";
+import { ThermoSvg } from "../../../minigames/thermometer-read";
 import { QuestionPreview } from "./QuestionPreview";
 
 /** Hình cho phép chọn trong Xưởng câu hỏi (khóa trong theme pack). */
@@ -159,7 +161,7 @@ export function QuestionForm({
           <input
             value={draft.prompt}
             maxLength={PROMPT_MAX}
-            placeholder={draft.kind === "ruler" ? question.prompt : undefined}
+            placeholder={draft.kind === "ruler" || draft.kind === "thermo" ? question.prompt : undefined}
             onChange={(e) => setDraft({ ...draft, prompt: e.target.value })}
           />
         </label>
@@ -365,6 +367,7 @@ export function QuestionForm({
           ))}
 
         {draft.kind === "ruler" && <RulerFields draft={draft} setDraft={setDraft} />}
+        {draft.kind === "thermo" && <ThermoFields draft={draft} setDraft={setDraft} />}
 
         {KIND_HAS_PICTURE[draft.kind] && (
           <fieldset className="picture-picker">
@@ -527,6 +530,67 @@ const ANSWER_PICTURES = [
   "drum",
   "bell",
 ].filter((k, i, a) => a.indexOf(k) === i);
+
+/** Đọc nhiệt kế: chọn thang, số độ và hình gợi ý (không bắt buộc); nhiệt kế hiện ngay bên cạnh như bé sẽ thấy. */
+function ThermoFields({ draft, setDraft }: { draft: Draft; setDraft(d: Draft): void }) {
+  const { t } = useTranslation();
+  const { min, max, step, value, context } = draft.thermo;
+  const scale = THERMO_SCALES.find((sc) => sameScale(sc, draft.thermo)) ?? THERMO_SCALES[2]!;
+  const pickScale = (key: string) => {
+    const next = THERMO_SCALES.find((sc) => `${sc.min},${sc.max},${sc.step}` === key)!;
+    // Giữ số độ cũ nếu còn nằm trên thang mới, không thì lấy vạch gần nhất.
+    const marks = thermoMarks(next);
+    const kept = onScale(next, value) ? value : marks.reduce((a, b) => (Math.abs(b - value) < Math.abs(a - value) ? b : a));
+    setDraft({ ...draft, thermo: { ...draft.thermo, ...next, value: kept } });
+  };
+  const pickContext = (asset?: string) => {
+    const { context: _drop, ...rest } = draft.thermo;
+    setDraft({ ...draft, thermo: asset ? { ...rest, context: asset } : rest });
+  };
+  const what = context ? thermoContext(context)?.label : undefined;
+  return (
+    <>
+      <div className="studio-ruler">
+        <label>
+          {t("studio.thermoScale")}
+          <select value={`${scale.min},${scale.max},${scale.step}`} onChange={(e) => pickScale(e.target.value)}>
+            {THERMO_SCALES.map((sc) => (
+              <option key={`${sc.min},${sc.max},${sc.step}`} value={`${sc.min},${sc.max},${sc.step}`}>
+                {t("studio.thermoScaleOpt", sc)}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          {t("studio.thermoValue")}
+          <select value={value} onChange={(e) => setDraft({ ...draft, thermo: { ...draft.thermo, value: Number(e.target.value) } })}>
+            {thermoMarks(scale).map((n) => (
+              <option key={n} value={n}>
+                {n}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <fieldset className="picture-picker">
+        <legend>{t("studio.thermoContext")}</legend>
+        <button type="button" aria-pressed={!context} className="picture picture-none" onClick={() => pickContext()}>
+          {t("studio.thermoNoContext")}
+        </button>
+        {THERMO_CONTEXTS.map((c) => (
+          <button type="button" key={c.asset} aria-pressed={context === c.asset} aria-label={c.label} className="picture" onClick={() => pickContext(c.asset)}>
+            <Asset k={c.asset} size="sm" decorative />
+          </button>
+        ))}
+      </fieldset>
+      <p className="studio-help">{t(step === 1 ? "studio.thermoHelpOne" : "studio.thermoHelpMany", { step })}</p>
+      <div className="studio-thermo-preview" aria-hidden="true">
+        {what && <span>{what}</span>}
+        <ThermoSvg min={min} max={max} step={step} value={value} label="" />
+      </div>
+    </>
+  );
+}
 
 /** Đọc thước: chọn vật, vạch bắt đầu và độ dài; thước hiện ngay bên dưới như bé sẽ thấy. */
 function RulerFields({ draft, setDraft }: { draft: Draft; setDraft(d: Draft): void }) {

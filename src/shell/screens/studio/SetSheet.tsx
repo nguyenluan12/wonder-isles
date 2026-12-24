@@ -6,6 +6,8 @@ import { answerSummary } from "./draft";
 import { Asset } from "../../components/Asset";
 import { rulerThing } from "../../../content/ruler";
 import { RulerSvg } from "../../../minigames/ruler-read";
+import { thermoContext } from "../../../content/thermo";
+import { ThermoSvg } from "../../../minigames/thermometer-read";
 
 const LETTERS = "ABCDEF";
 
@@ -81,6 +83,15 @@ export function SetSheet({ set, onClose }: { set: CustomSet; onClose(): void }) 
                   <RulerSvg asset={q.ruler.asset} label={rulerThing(q.ruler.asset)?.label ?? q.ruler.asset} start={q.ruler.start} length={q.ruler.length} edges={false} />
                   <p className="sheet-choices">
                     <span className="ws-blank sheet-blank" /> cm
+                  </p>
+                </div>
+              )}
+              {q.kind === "thermo" && q.thermo && (
+                <div className="sheet-thermo">
+                  {q.thermo.context && <p className="sheet-help">{thermoContext(q.thermo.context)?.label}</p>}
+                  <ThermoSvg min={q.thermo.min} max={q.thermo.max} step={q.thermo.step} value={q.thermo.value} label={t("minigame.thermo", q.thermo)} />
+                  <p className="sheet-choices">
+                    <span className="ws-blank sheet-blank" /> °C
                   </p>
                 </div>
               )}

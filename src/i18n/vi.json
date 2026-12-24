@@ -595,7 +595,18 @@
     "rulerHelpZero": "Vật đặt ở vạch 0 — dễ, hợp với bé mới học đo.",
     "rulerHelpMoved": "Vật không đặt ở vạch 0 — bé phải lấy vạch cuối trừ vạch đầu. Đáp án sai có sẵn số ở đầu vật, để bắt lỗi quên trừ.",
     "mathRuler": "Đọc thước (đo độ dài bằng thước kẻ)",
-    "mathRulerLine": "{{prompt}} (vạch {{from}} → {{to}})"
+    "mathRulerLine": "{{prompt}} (vạch {{from}} → {{to}})",
+    "kind_thermo": "Đọc nhiệt kế",
+    "help_thermo": "Bé đọc số độ trên nhiệt kế",
+    "problem_thermo": "Chọn một thang đo và đặt cột đỏ đúng vào một vạch.",
+    "pasteEx_thermo": "Bin sốt bao nhiêu độ? | nhiệt kế: 38 — đọc nhiệt kế (thang tự chọn theo số độ)",
+    "thermoScale": "Thang đo",
+    "thermoScaleOpt": "{{min}} đến {{max}} °C, mỗi vạch {{step}} độ",
+    "thermoValue": "Cột đỏ ở (°C)",
+    "thermoContext": "Hình gợi ý (không bắt buộc)",
+    "thermoNoContext": "Không hình",
+    "thermoHelpOne": "Mỗi vạch nhỏ là 1 độ — dễ, bé chỉ cần đếm lên từ số gần nhất.",
+    "thermoHelpMany": "Mỗi vạch nhỏ là {{step}} độ — bé phải nhận ra điều đó. Đáp án sai có sẵn số đọc theo kiểu “mỗi vạch 1 độ”, để bắt lỗi này."
   },
   "badges": {
     "title": "Bộ sưu tập huy hiệu",

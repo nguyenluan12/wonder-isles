@@ -2,10 +2,11 @@ import { z } from "zod";
 import { hashString, mulberry32, shuffle } from "../lib/random";
 import { RULER_MAX_CM } from "./payloads";
 import { RULER_THINGS, rulerHints, rulerPrompt, rulerThing, rulerWrongValues } from "./ruler";
+import { onScale, sameScale, scaleFor, THERMO_PROMPT, THERMO_SCALES, thermoContext, thermoHints, thermoWrongValues } from "./thermo";
 import { TIERS, type Item, type Region, type SpeechLang, type SubjectModule, type Tier } from "./types";
 
 /** Dạng câu tự soạn, mỗi dạng ứng với một mini-game có sẵn. */
-export const CUSTOM_KINDS = ["choice", "truefalse", "number", "order", "pairs", "groups", "ruler"] as const;
+export const CUSTOM_KINDS = ["choice", "truefalse", "number", "order", "pairs", "groups", "ruler", "thermo"] as const;
 export type CustomKind = (typeof CUSTOM_KINDS)[number];
 
 /**
@@ -17,6 +18,7 @@ export type CustomKind = (typeof CUSTOM_KINDS)[number];
  * - pairs: `pairs` là 2–6 cặp cần nối.
  * - groups: `groups` là 2–3 nhóm, mỗi nhóm có tên và ít nhất 1 thẻ (cả câu 2–8 thẻ) — bé xếp thẻ vào nhóm.
  * - ruler: `ruler` là một vật (trong `RULER_THINGS`) đặt trên thước 15 cm — bé đọc độ dài; đáp án sai tự sinh.
+ * - thermo: `thermo` là một thang dựng sẵn (`THERMO_SCALES`) và số độ cột đỏ dâng tới — bé đọc nhiệt kế; đáp án sai tự sinh.
  * `setId`/`setName`: thuộc bộ đề nào (không có = bộ mặc định của bố mẹ).
  */
 export type CustomQuestion = {
@@ -32,6 +34,8 @@ export type CustomQuestion = {
   groups?: CustomGroup[];
   /** Đọc thước: vật nào, đặt từ vạch nào, dài mấy cm. */
   ruler?: CustomRuler;
+  /** Đọc nhiệt kế: thang nào, cột đỏ ở mấy độ, hình gợi ý (khóa trong `THERMO_CONTEXTS`). */
+  thermo?: CustomThermo;
   setId?: string;
   setName?: string;
   /** Trắc nghiệm: hình cho từng đáp án (cùng thứ tự với `answers`; null = không hình). */
@@ -47,6 +51,7 @@ export type CustomQuestion = {
 export type CustomPair = { left: string; right: string; leftImage?: string; rightImage?: string };
 export type CustomGroup = { name: string; items: string[]; images?: (string | null)[] };
 export type CustomRuler = { asset: string; start: number; length: number };
+export type CustomThermo = { min: number; max: number; step: number; value: number; context?: string };
 
 export const CUSTOM_MIN = 6;
 export const CUSTOM_REGION_ID = "bo-cau-hoi";
@@ -57,7 +62,7 @@ export const PROMPT_MAX = 160;
 export const ANSWER_MAX = 60;
 export const PASSAGE_MAX = 500;
 /** Dạng câu hiện được đoạn văn đọc hiểu. */
-export const KIND_HAS_PASSAGE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: false, order: false, pairs: false, groups: false, ruler: false };
+export const KIND_HAS_PASSAGE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: false, order: false, pairs: false, groups: false, ruler: false, thermo: false };
 export const MAX_GROUPS = 3;
 export const MAX_GROUP_CARDS = 8;
 
@@ -108,6 +113,12 @@ function rulerOk(ruler: CustomRuler | undefined): ruler is CustomRuler {
   return Number.isInteger(start) && Number.isInteger(length) && start >= 0 && length >= 1 && start + length <= RULER_MAX_CM;
 }
 
+function thermoOk(thermo: CustomThermo | undefined): thermo is CustomThermo {
+  if (!thermo) return false;
+  const scale = THERMO_SCALES.find((sc) => sameScale(sc, thermo));
+  return !!scale && onScale(scale, thermo.value) && (thermo.context === undefined || !!thermoContext(thermo.context));
+}
+
 /** Câu có chơi được không; trả về tên dạng câu bị lỗi, hoặc null nếu hợp lệ. */
 export function questionProblem(q: CustomQuestion): CustomKind | "prompt" | null {
   const kind = q.kind ?? "choice";
@@ -130,6 +141,8 @@ export function questionProblem(q: CustomQuestion): CustomKind | "prompt" | null
       return groupsOk(q) ? null : kind;
     case "ruler":
       return rulerOk(q.ruler) ? null : kind;
+    case "thermo":
+      return thermoOk(q.thermo) ? null : kind;
   }
 }
 
@@ -212,6 +225,18 @@ function toItem(q: CustomQuestion, tier: Tier, skillId: string): Item | null {
         payload: { asset, label: rulerThing(asset)!.label, start, length, choices, answerId: "a" },
       };
     }
+    case "thermo": {
+      const { min, max, step, value, context } = q.thermo!;
+      const scale = { min, max, step: step as 1 | 2 | 5 };
+      const wrong = thermoWrongValues(scale, value).map((v, i) => ({ id: `w${i}`, text: String(v), errorTag: "heat.thermometer" }));
+      const choices = shuffle(mulberry32(hashString(q.id)), [{ id: "a", text: String(value) }, ...wrong]);
+      return {
+        ...base,
+        minigame: "thermometer-read",
+        hints: thermoHints(step, value),
+        payload: { ...scale, value, ...(context ? { context: thermoContext(context)! } : {}), choices, answerId: "a" },
+      };
+    }
   }
 }
 
@@ -272,6 +297,9 @@ const ORDER_SPLIT = /\s*(?:->|→)\s*/;
 /** "thước: chìa khóa 3-8" — vật (theo tên), từ vạch 3 đến vạch 8. */
 const RULER_PART = /^thước\s*:\s*(.+?)\s+(\d{1,2})\s*[-–]\s*(\d{1,2})$/iu;
 
+/** "nhiệt kế: 37" — cột đỏ ở 37 độ; thang tự chọn theo số đọc (`scaleFor`). */
+const THERMO_PART = /^nhiệt\s*kế\s*:\s*(-?\d{1,3})\s*(?:°\s*C?|độ)?$/iu;
+
 /** Vật trên thước theo tên gõ vào: "chìa khóa" khớp "chiếc chìa khóa". */
 function rulerByName(name: string): string | undefined {
   const n = name.trim().toLocaleLowerCase("vi");
@@ -289,6 +317,7 @@ const GROUP_PART = /^([^:]*\p{L}[^:]*):(.+)$/u;
  * - `Câu hỏi | mèo = cat | chó = dog` → nối cặp
  * - `Câu hỏi | Dưới nước: cá, tôm | Trên cạn: mèo, chó` → xếp vào nhóm (2–3 nhóm, thẻ ngăn bằng dấu phẩy)
  * - `Câu hỏi | thước: chìa khóa 3-8` → đọc thước (vật từ vạch 3 đến vạch 8; bỏ trống câu hỏi thì dùng câu mặc định)
+ * - `Câu hỏi | nhiệt kế: 37` → đọc nhiệt kế (thang tự chọn theo số đọc; bỏ trống câu hỏi thì dùng câu mặc định)
  * - `> Đoạn văn…` → đoạn văn đọc hiểu cho các câu trắc nghiệm/đúng-sai bên dưới; `>` trống để thôi
  * - `@en` → các câu bên dưới bằng tiếng Anh (đọc giọng Anh); `@vi` để trở lại tiếng Việt
  */
@@ -314,7 +343,12 @@ export function parsePastedQuestions(text: string, set?: { setId: string; setNam
     let q: CustomQuestion | null = null;
     const base = { id: crypto.randomUUID(), prompt, ...(set?.setId ? set : {}) };
     const ruler = rest.length === 1 ? RULER_PART.exec(rest[0]) : null;
-    if (ruler) {
+    const thermo = rest.length === 1 ? THERMO_PART.exec(rest[0]) : null;
+    if (thermo) {
+      const value = Number(thermo[1]);
+      const scale = scaleFor(value);
+      q = { ...base, prompt: prompt || THERMO_PROMPT, kind: "thermo", answers: [], thermo: scale ? { ...scale, value } : { min: 0, max: 0, step: 1, value } };
+    } else if (ruler) {
       const [, name, from, to] = ruler;
       const asset = rulerByName(name) ?? "";
       const start = Number(from);
@@ -417,6 +451,7 @@ const SharedQuestionSchema = z.object({
     .max(MAX_GROUPS)
     .optional(),
   ruler: z.object({ asset: z.string().min(1).max(40), start: z.number(), length: z.number() }).optional(),
+  thermo: z.object({ min: z.number(), max: z.number(), step: z.number(), value: z.number(), context: z.string().min(1).max(40).optional() }).optional(),
   setId: z.string().min(1).max(40).optional(),
   answerImages: z.array(z.string().min(1).max(40).nullable()).max(6).optional(),
   pictureOnly: z.boolean().optional(),

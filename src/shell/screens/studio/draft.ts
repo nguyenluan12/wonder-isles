@@ -1,6 +1,7 @@
 import { withPictures } from "./pictures";
-import { cleanGroups, FALSE, KIND_HAS_PASSAGE, MAX_GROUPS, TRUE, type CustomKind, type CustomQuestion, type CustomRuler } from "../../../content/custom";
+import { cleanGroups, FALSE, KIND_HAS_PASSAGE, MAX_GROUPS, TRUE, type CustomKind, type CustomQuestion, type CustomRuler, type CustomThermo } from "../../../content/custom";
 import { RULER_THINGS, rulerPrompt, rulerThing } from "../../../content/ruler";
+import { THERMO_PROMPT } from "../../../content/thermo";
 
 export const MAX_STEPS = 6;
 export const MAX_PAIRS = 6;
@@ -19,6 +20,8 @@ export type Draft = {
   groups: { name: string; cards: string }[];
   /** Đọc thước: vật, vạch bắt đầu, độ dài (cm). */
   ruler: CustomRuler;
+  /** Đọc nhiệt kế: thang, số độ, hình gợi ý. */
+  thermo: CustomThermo;
   image: string | null;
   /** Hình cho đáp án đúng + 3 đáp án sai (trắc nghiệm). */
   answerImages: (string | null)[];
@@ -40,6 +43,7 @@ export const emptyDraft = (kind: CustomKind = "choice"): Draft => ({
   pairs: Array.from({ length: MAX_PAIRS }, () => ({ left: "", right: "" })),
   groups: Array.from({ length: MAX_GROUPS }, () => ({ name: "", cards: "" })),
   ruler: { asset: RULER_THINGS[0]!.asset, start: 0, length: 5 },
+  thermo: { min: 0, max: 50, step: 2, value: 24 },
   image: null,
   answerImages: [null, null, null, null],
   pictureOnly: false,
@@ -47,7 +51,7 @@ export const emptyDraft = (kind: CustomKind = "choice"): Draft => ({
   english: false,
 });
 
-export const KIND_HAS_PICTURE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: true, order: false, pairs: false, groups: false, ruler: false };
+export const KIND_HAS_PICTURE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: true, order: false, pairs: false, groups: false, ruler: false, thermo: false };
 
 /** Form → câu hỏi (chưa gắn id/bộ đề). */
 export function draftToQuestion(d: Draft): Omit<CustomQuestion, "id"> {
@@ -88,6 +92,8 @@ function draftToQuestionText(d: Draft): Omit<CustomQuestion, "id"> {
       const label = rulerThing(d.ruler.asset)?.label;
       return { kind: "ruler", prompt: prompt || (label ? rulerPrompt(label) : ""), answers: [], ruler: { ...d.ruler } };
     }
+    case "thermo":
+      return { kind: "thermo", prompt: prompt || THERMO_PROMPT, answers: [], thermo: { ...d.thermo } };
   }
 }
 
@@ -126,6 +132,9 @@ export function questionToDraft(q: CustomQuestion): Draft {
     case "ruler":
       if (q.ruler) d.ruler = { ...q.ruler };
       break;
+    case "thermo":
+      if (q.thermo) d.thermo = { ...q.thermo };
+      break;
   }
   return d;
 }
@@ -141,6 +150,8 @@ export function answerSummary(q: CustomQuestion): string {
       return (q.groups ?? []).map((g) => `${g.name}: ${g.items.join(", ")}`).join(" | ");
     case "ruler":
       return q.ruler ? `${q.ruler.length} cm` : "";
+    case "thermo":
+      return q.thermo ? `${q.thermo.value} °C` : "";
     default:
       return q.answers[0] ?? "";
   }

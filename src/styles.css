@@ -1411,6 +1411,10 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .ws-list li.ws-ruler { flex-wrap: wrap; max-width: 420px; }
 .ws-ruler .ruler-svg { display: block; flex: 0 0 100%; }
 .sheet-ruler .sheet-choices { margin-top: 4px; }
+.studio-thermo-preview { display: flex; align-items: flex-end; gap: 10px; padding: 4px 0 8px; font-weight: 700; color: var(--ink-soft); }
+.studio-thermo-preview .thermo-svg, .sheet-thermo .thermo-svg { width: 110px; }
+.picture-picker .picture-none { width: auto; padding: 0 10px; font: inherit; font-weight: 700; }
+.sheet-thermo .sheet-choices { margin-top: 4px; }
 .class-insights { margin: 0 0 12px; }
 .q-results h3 { margin: 4px 0; }
 .q-results ol { margin: 0; padding-left: 22px; display: grid; gap: 6px; }

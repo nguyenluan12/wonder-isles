@@ -419,6 +419,9 @@ Kỹ năng `math.geometry` [tan], bộ sinh `subjects/math/geometry.ts`: d1–2 
 - Thẻ lỗi `heat.hotcold|safety|clothes|state|conduct|thermometer|temps` (có mẹo ở nhà). Hộ Vệ Chim Cánh Cụt quàng khăn (`scarf` trong `guardians.tsx`). Khóa hình mới: `soup`, `kettle`, `steam`, `hot-face`, `cold-face`, `chocolate`, `butter`, `shirt`.
 - Khu nhà: bộ sưu tập **Mùa Đông Ấm Áp** `mua-dong` (cốc ca cao, khăn len, găng tay len, nến thơm, nhiệt kế treo tường, người tuyết ở Vườn/Sân chơi) — xong được ở phòng khách hoặc phòng ngủ. E2E bé 8 tuổi đọc nhiệt kế ở Vườn Nhiệt Độ.
 
+## Xưởng câu hỏi: dạng "Đọc nhiệt kế" (2026-12-24)
+Kind `thermo` trong `content/custom.ts` (`CustomThermo {min,max,step,value,context?}`); thang chỉ được chọn trong `THERMO_SCALES` (`content/thermo.ts`: thân nhiệt 30–40, 0–50 vạch 1/2/5, −20–40 vạch 2, 0–100 vạch 5), hình gợi ý trong `THERMO_CONTEXTS`. Đáp án sai tự sinh (lỗi "mỗi vạch 1 độ" trước), thẻ lỗi `heat.thermometer`. Dán nhanh `Câu hỏi | nhiệt kế: 38` (thang tự chọn theo `scaleFor`). Form `ThermoFields` + xem trước; phiếu in vẽ nhiệt kế + "___ °C". `ThermoSvg` tách ra từ plugin `thermometer-read` để dùng chung.
+
 ## Nhà Cây Bạn Bè — vùng Cuộc Sống thứ 5 (2026-12-24)
 `nha-cay-ban-be`, kỹ năng `life.feelings` (nhận biết cảm xúc qua khuôn mặt và tình huống, cách tự bình tĩnh: dừng lại → hít thở → nói ra → giải quyết; câu “Mình thấy… vì…”) và `life.kindness` (cảm ơn / xin lỗi / xin phép, chia sẻ, rủ bạn mới, bắt nạt kể cả trên mạng → báo người lớn, “bí mật làm em sợ thì luôn kể với bố mẹ”). Mã `life.<dải>.301+` (20 câu mỗi dải). Thẻ lỗi mới `life.feelings|calm|friends` (dùng lại `life.manners`). Khóa hình `feel-happy|sad|angry|scared|surprised|shy|calm`, `hug`, `cookie`. Hộ Vệ Cún Bông — thêm tùy chọn tai `floppy` và `heart` trong `guardians.tsx`. Lưu ý: emoji ghép ZWJ (👨‍👩‍👧) và 👪 không sinh được SVG — `npm run art` báo "missing".
 

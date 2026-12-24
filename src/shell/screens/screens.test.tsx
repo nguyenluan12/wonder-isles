@@ -735,6 +735,24 @@ describe("question studio", () => {
     expect(store.getState().customQuestions[0]).toMatchObject({ kind: "ruler", answers: [], ruler: { asset: "key", start: 3, length: 5 } });
   });
 
+  it("lets a teacher set a thermometer below zero, try it and print it with the thermometer drawn", async () => {
+    const store = await renderApp("#/parent", withChild());
+    await enterStudio();
+    fireEvent.click(await screen.findByRole("radio", { name: /Đọc nhiệt kế/ }));
+    fireEvent.change(screen.getByLabelText("Thang đo"), { target: { value: "-20,40,2" } });
+    fireEvent.change(screen.getByLabelText("Cột đỏ ở (°C)"), { target: { value: "-6" } });
+    fireEvent.click(screen.getByRole("button", { name: "sáng mùa đông" }));
+    fireEvent.click(screen.getByRole("button", { name: "Chơi thử câu này" }));
+    const preview = await screen.findByRole("dialog", { name: "Chơi thử" });
+    expect(within(preview).getByRole("img", { name: /sáng mùa đông/ })).toBeInTheDocument();
+    fireEvent.click(within(preview).getByRole("button", { name: "-6" }));
+    expect(await within(preview).findByRole("status")).toHaveTextContent(/Đúng/);
+    fireEvent.click(within(preview).getByRole("button", { name: "Đóng" }));
+    fireEvent.click(screen.getByRole("button", { name: "Thêm câu hỏi" }));
+    await screen.findByText("Nhiệt kế chỉ bao nhiêu độ C?");
+    expect(store.getState().customQuestions[0]).toMatchObject({ kind: "thermo", answers: [], thermo: { min: -20, max: 40, step: 2, value: -6, context: "coat" } });
+  });
+
   it("lets a grown-up write every kind of question into a named set until it opens on Đảo Của Em", async () => {
     const store = await renderApp("#/parent", withChild());
     await enterStudio();

@@ -399,6 +399,56 @@ describe("reading a ruler", () => {
   });
 });
 
+describe("reading a thermometer", () => {
+  const thermoQ = (n: number, thermo: CustomQuestion["thermo"] = { min: 0, max: 50, step: 2, value: 26, context: "sun" }): CustomQuestion => ({ id: `t${n}`, prompt: `Nhiệt kế chỉ bao nhiêu độ C? ${n}`, answers: [], kind: "thermo", thermo });
+
+  it("turns into a valid thermometer-read item whose wrong answers include counting each mark as one degree", () => {
+    const item = buildCustomSubject([1, 2, 3, 4, 5, 6].map((n) => thermoQ(n)))!.items![0];
+    expect(item.minigame).toBe("thermometer-read");
+    const p = item.payload as { min: number; max: number; step: number; value: number; context?: { asset: string; label: string }; choices: { id: string; text: string; errorTag?: string }[]; answerId: string };
+    expect(p).toMatchObject({ min: 0, max: 50, step: 2, value: 26, context: { asset: "sun", label: "trời nắng" } });
+    expect(p.choices.find((c) => c.id === p.answerId)!.text).toBe("26");
+    expect(p.choices.find((c) => c.text === "23")).toMatchObject({ errorTag: "heat.thermometer" });
+    expect(p.choices).toHaveLength(4);
+    expect(p.choices.every((c) => Number(c.text) >= 0 && Number(c.text) <= 50)).toBe(true);
+    const r = validateItem(item);
+    expect(r.ok, r.ok ? "" : r.error).toBe(true);
+  });
+
+  it("works below zero and without a picture", () => {
+    const item = previewItem(thermoQ(1, { min: -20, max: 40, step: 2, value: -6 }))!;
+    const p = item.payload as { context?: unknown; choices: { text: string }[] };
+    expect(p.context).toBeUndefined();
+    expect(p.choices.map((c) => c.text)).toContain("-6");
+    expect(validateItem(item).ok).toBe(true);
+  });
+
+  it("needs one of the ready-made scales and a reading that sits on a mark", () => {
+    expect(questionProblem(thermoQ(1))).toBeNull();
+    expect(questionProblem(thermoQ(1, { min: 30, max: 40, step: 1, value: 37 }))).toBeNull();
+    expect(questionProblem(thermoQ(1, { min: 0, max: 50, step: 2, value: 27 }))).toBe("thermo");
+    expect(questionProblem(thermoQ(1, { min: 0, max: 50, step: 2, value: 60 }))).toBe("thermo");
+    expect(questionProblem(thermoQ(1, { min: 0, max: 30, step: 1, value: 20 }))).toBe("thermo");
+    expect(questionProblem(thermoQ(1, { min: 0, max: 50, step: 2, value: 20, context: "lion" }))).toBe("thermo");
+    expect(questionProblem({ ...thermoQ(1), thermo: undefined })).toBe("thermo");
+  });
+
+  it("reads `Câu hỏi | nhiệt kế: 37` from a pasted line, picking a scale that fits the reading", () => {
+    const r = parsePastedQuestions("Bin sốt bao nhiêu độ? | nhiệt kế: 38\n| Nhiệt kế: -4\nNước sôi | nhiệt kế: 100\nTrà | nhiệt kế: 73\nẤm áp | nhiệt kế: 25");
+    expect(r.questions[0]).toMatchObject({ kind: "thermo", prompt: "Bin sốt bao nhiêu độ?", answers: [], thermo: { min: 30, max: 40, step: 1, value: 38 } });
+    expect(r.questions[1]).toMatchObject({ kind: "thermo", prompt: "Nhiệt kế chỉ bao nhiêu độ C?", thermo: { min: -20, max: 40, step: 2, value: -4 } });
+    expect(r.questions[2]).toMatchObject({ thermo: { min: 0, max: 100, step: 5, value: 100 } });
+    expect(r.questions[3]).toMatchObject({ thermo: { min: 0, max: 50, step: 1, value: 25 } });
+    expect(r.errors.map((e) => e.line)).toEqual([4]);
+  });
+
+  it("travels in question files and class sets", () => {
+    const file = parseQuestionsFile(exportQuestions([thermoQ(1)]));
+    expect(file.ok && file.value[0].thermo).toEqual({ min: 0, max: 50, step: 2, value: 26, context: "sun" });
+    expect(parseSharedQuestions([thermoQ(2)])[0].thermo).toEqual({ min: 0, max: 50, step: 2, value: 26, context: "sun" });
+  });
+});
+
 describe("studio wording", () => {
   it("has a name, a help line, a problem message and a paste example for every kind", async () => {
     const vi = (await import("../i18n/vi.json")).default as { studio: Record<string, string> };
