@@ -1,6 +1,7 @@
 import { withPictures } from "./pictures";
-import { cleanGroups, FALSE, KIND_HAS_PASSAGE, MAX_GROUPS, PATTERN_PROMPT, TRUE, type CustomKind, type CustomQuestion, type CustomClock, type CustomRuler, type CustomThermo } from "../../../content/custom";
+import { cleanGroups, FALSE, KIND_HAS_PASSAGE, MAX_GROUPS, PATTERN_PROMPT, TRUE, type CustomKind, type CustomQuestion, type CustomClock, type CustomMoney, type CustomRuler, walletFor, type CustomThermo } from "../../../content/custom";
 import { clockPrompt, clockText } from "../../../content/clock";
+import { moneyText } from "../../../content/money";
 import { RULER_THINGS, rulerPrompt, rulerThing } from "../../../content/ruler";
 import { THERMO_PROMPT } from "../../../content/thermo";
 
@@ -25,6 +26,8 @@ export type Draft = {
   thermo: CustomThermo;
   /** Chỉnh đồng hồ: giờ, phút, bé đặt cả hai kim? */
   clock: Required<CustomClock>;
+  /** Trả tiền: giá + các tờ trong ví. */
+  money: CustomMoney;
   /** Tìm quy luật: các ô gõ liền, ngăn bằng dấu phẩy; `gap` = ô bị ẩn. */
   pattern: { cells: string; gap: number };
   image: string | null;
@@ -50,6 +53,7 @@ export const emptyDraft = (kind: CustomKind = "choice"): Draft => ({
   ruler: { asset: RULER_THINGS[0]!.asset, start: 0, length: 5 },
   thermo: { min: 0, max: 50, step: 2, value: 24 },
   clock: { hour: 7, minute: 0, both: false },
+  money: { price: 7000, notes: walletFor(7000) },
   pattern: { cells: "", gap: 5 },
   image: null,
   answerImages: [null, null, null, null],
@@ -58,7 +62,7 @@ export const emptyDraft = (kind: CustomKind = "choice"): Draft => ({
   english: false,
 });
 
-export const KIND_HAS_PICTURE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: true, order: false, pairs: false, groups: false, ruler: false, thermo: false, pattern: false, clock: false };
+export const KIND_HAS_PICTURE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: true, order: false, pairs: false, groups: false, ruler: false, thermo: false, pattern: false, clock: false, money: true };
 
 /** Form → câu hỏi (chưa gắn id/bộ đề). */
 export function draftToQuestion(d: Draft): Omit<CustomQuestion, "id"> {
@@ -105,6 +109,8 @@ function draftToQuestionText(d: Draft): Omit<CustomQuestion, "id"> {
     }
     case "thermo":
       return { kind: "thermo", prompt: prompt || THERMO_PROMPT, answers: [], thermo: { ...d.thermo } };
+    case "money":
+      return { kind: "money", prompt: prompt || `Chạm vào tờ tiền để trả đúng ${moneyText(d.money.price)} nhé!`, answers: [], money: { price: d.money.price, notes: [...d.money.notes].sort((a, b) => a - b) } };
     case "clock": {
       const { hour, minute, both } = d.clock;
       return { kind: "clock", prompt: prompt || clockPrompt(d.clock), answers: [], clock: both ? { hour, minute, both } : { hour, minute } };
@@ -153,6 +159,9 @@ export function questionToDraft(q: CustomQuestion): Draft {
     case "thermo":
       if (q.thermo) d.thermo = { ...q.thermo };
       break;
+    case "money":
+      if (q.money) d.money = { price: q.money.price, notes: [...q.money.notes] };
+      break;
     case "clock":
       if (q.clock) d.clock = { hour: q.clock.hour, minute: q.clock.minute, both: q.clock.both === true };
       break;
@@ -178,6 +187,8 @@ export function answerSummary(q: CustomQuestion): string {
       return q.thermo ? `${q.thermo.value} °C` : "";
     case "clock":
       return q.clock ? clockText(q.clock) : "";
+    case "money":
+      return q.money ? moneyText(q.money.price) : "";
     case "pattern":
       return q.answers[q.patternGap ?? -1] ?? "";
     default:

@@ -12,7 +12,7 @@ import type { MiniGamePlugin, MiniGameProps } from "../types";
 const face = (v: number) => v.toLocaleString("de-DE");
 
 /** Tờ tiền vẽ bằng CSS, màu gần với tiền polymer thật (data-value chọn màu). */
-function Note({ value }: { value: number }) {
+export function Note({ value }: { value: number }) {
   return (
     <span className="note-art" data-value={value} aria-hidden="true">
       <span className="note-value">{face(value)}</span>

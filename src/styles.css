@@ -1632,4 +1632,10 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .note-art[data-value="200000"] { --note: #fdba74; }
 .note-art[data-value="500000"] { --note: #67e8f9; }
 .money-pay-btn { min-width: 150px; }
-
+.studio-notes { display: flex; flex-wrap: wrap; gap: 6px; border: none; padding: 0; margin: 0; }
+.studio-notes legend { font-weight: 700; margin-bottom: 4px; }
+.studio-note { display: flex; align-items: center; gap: 4px; }
+.studio-note .note-art { width: 76px; height: 38px; }
+.sheet-notes { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0; }
+.sheet-notes .note-art { width: 80px; height: 40px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.studio-money-fit { align-self: end; justify-self: start; }

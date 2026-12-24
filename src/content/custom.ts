@@ -3,11 +3,12 @@ import { hashString, mulberry32, shuffle } from "../lib/random";
 import { RULER_MAX_CM } from "./payloads";
 import { RULER_THINGS, rulerHints, rulerPrompt, rulerThing, rulerWrongValues } from "./ruler";
 import { clockHints, clockOk, clockPrompt } from "./clock";
+import { moneyText, payWith, VN_NOTES } from "./money";
 import { onScale, sameScale, scaleFor, THERMO_PROMPT, THERMO_SCALES, thermoContext, thermoHints, thermoWrongValues } from "./thermo";
 import { TIERS, type Item, type Region, type SpeechLang, type SubjectModule, type Tier } from "./types";
 
 /** Dạng câu tự soạn, mỗi dạng ứng với một mini-game có sẵn. */
-export const CUSTOM_KINDS = ["choice", "truefalse", "number", "order", "pairs", "groups", "ruler", "thermo", "pattern", "clock"] as const;
+export const CUSTOM_KINDS = ["choice", "truefalse", "number", "order", "pairs", "groups", "ruler", "thermo", "pattern", "clock", "money"] as const;
 export type CustomKind = (typeof CUSTOM_KINDS)[number];
 
 /**
@@ -20,6 +21,7 @@ export type CustomKind = (typeof CUSTOM_KINDS)[number];
  * - groups: `groups` là 2–3 nhóm, mỗi nhóm có tên và ít nhất 1 thẻ (cả câu 2–8 thẻ) — bé xếp thẻ vào nhóm.
  * - ruler: `ruler` là một vật (trong `RULER_THINGS`) đặt trên thước 15 cm — bé đọc độ dài; đáp án sai tự sinh.
  * - pattern: `answers` là cả dãy 4–10 ô (kể cả ô bị ẩn), `patternGap` là ô ẩn (không phải ô đầu) — bé chọn thứ còn thiếu.
+ * - money: `money` là giá tiền + các tờ trong ví; bé chạm tờ tiền để trả đúng giá (hình câu hỏi là món hàng).
  * - clock: `clock` là giờ bé phải chỉnh trên đồng hồ (phút theo vạch 5); `both` = bé đặt cả hai kim (phút lẻ thì luôn cả hai).
  * - thermo: `thermo` là một thang dựng sẵn (`THERMO_SCALES`) và số độ cột đỏ dâng tới — bé đọc nhiệt kế; đáp án sai tự sinh.
  * `setId`/`setName`: thuộc bộ đề nào (không có = bộ mặc định của bố mẹ).
@@ -41,6 +43,7 @@ export type CustomQuestion = {
   thermo?: CustomThermo;
   /** Chỉnh đồng hồ: giờ cần chỉnh; `both` = bé đặt cả kim dài. */
   clock?: CustomClock;
+  money?: CustomMoney;
   /** Tìm quy luật: vị trí ô bị ẩn trong `answers`. */
   patternGap?: number;
   /** Tìm quy luật: hình cho từng ô (cùng thứ tự với `answers`; null = chỉ chữ) — tự gắn theo tên. */
@@ -62,6 +65,14 @@ export type CustomGroup = { name: string; items: string[]; images?: (string | nu
 export type CustomRuler = { asset: string; start: number; length: number };
 export type CustomThermo = { min: number; max: number; step: number; value: number; context?: string };
 export type CustomClock = { hour: number; minute: number; both?: boolean };
+export type CustomMoney = { price: number; notes: number[] };
+/** Ví hợp với giá: tiền lẻ tới 10.000 cho giá nhỏ, thêm 20.000/50.000, rồi tờ lớn cho giá trên 100.000; có tờ 500 nếu giá lẻ 500. */
+export function walletFor(price: number): number[] {
+  const notes = price <= 10000 ? [1000, 2000, 5000, 10000] : price <= 100000 ? [1000, 2000, 5000, 10000, 20000, 50000] : [5000, 10000, 20000, 50000, 100000, 200000];
+  return price % 1000 === 500 ? [500, ...notes].slice(0, 6) : notes;
+}
+export const moneyOk = (m: CustomMoney | undefined) =>
+  !!m && m.notes.length >= 2 && m.notes.length <= 6 && m.notes.every((v) => (VN_NOTES as readonly number[]).includes(v)) && payWith(m.price, m.notes) !== null;
 /** Đồng hồ: giờ đúng / giờ rưỡi thì có thể chỉ đặt kim ngắn; phút lẻ thì bé phải đặt cả hai kim. */
 export const clockBoth = (c: CustomClock) => c.both === true || c.minute % 30 !== 0;
 
@@ -74,7 +85,7 @@ export const PROMPT_MAX = 160;
 export const ANSWER_MAX = 60;
 export const PASSAGE_MAX = 500;
 /** Dạng câu hiện được đoạn văn đọc hiểu. */
-export const KIND_HAS_PASSAGE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: false, order: false, pairs: false, groups: false, ruler: false, thermo: false, pattern: false, clock: false };
+export const KIND_HAS_PASSAGE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: false, order: false, pairs: false, groups: false, ruler: false, thermo: false, pattern: false, clock: false, money: false };
 export const MAX_GROUPS = 3;
 export const PATTERN_MIN = 4;
 export const PATTERN_MAX = 10;
@@ -183,6 +194,8 @@ export function questionProblem(q: CustomQuestion): CustomKind | "prompt" | null
       return thermoOk(q.thermo) ? null : kind;
     case "clock":
       return clockOk(q.clock) ? null : kind;
+    case "money":
+      return moneyOk(q.money) ? null : kind;
     case "pattern":
       return patternOk(q) ? null : kind;
   }
@@ -303,6 +316,20 @@ function toItem(q: CustomQuestion, tier: Tier, skillId: string): Item | null {
       const both = clockBoth(q.clock!);
       return { ...base, minigame: "clock-set", hints: clockHints({ hour, minute }, both), payload: { hour, minute, move: both ? "both" : "hour" } };
     }
+    case "money": {
+      const { price, notes } = q.money!;
+      const plan = payWith(price, notes)!;
+      return {
+        ...base,
+        minigame: "money-pay",
+        hints: [
+          "Chạm tờ tiền trong ví để đưa; chạm tờ đã đưa để lấy lại.",
+          `Bắt đầu bằng tờ ${moneyText(plan[0]!)}, rồi thêm tờ nhỏ hơn.`,
+          `Ví dụ: ${plan.map((v) => v.toLocaleString("de-DE")).join(" + ")} = ${price.toLocaleString("de-DE")}.`,
+        ],
+        payload: { price, notes: [...notes].sort((a, b) => a - b), ...(q.image ? { asset: q.image } : {}) },
+      };
+    }
     case "thermo": {
       const { min, max, step, value, context } = q.thermo!;
       const scale = { min, max, step: step as 1 | 2 | 5 };
@@ -379,6 +406,7 @@ const RULER_PART = /^thước\s*:\s*(.+?)\s+(\d{1,2})\s*[-–]\s*(\d{1,2})$/iu;
 const PATTERN_PART = /^quy\s*luật\s*:\s*(.+)$/iu;
 
 /** "nhiệt kế: 37" — cột đỏ ở 37 độ; thang tự chọn theo số đọc (`scaleFor`). */
+const MONEY_PART = /^trả\s*tiền\s*:\s*([\d.]+)\s*(?:đ|đồng)?$/iu;
 const CLOCK_PART = /^đồng\s*hồ\s*:\s*(\d{1,2})\s*(?:(?::|h|giờ)\s*(\d{1,2})?)?\s*(?:phút)?$/iu;
 const THERMO_PART = /^nhiệt\s*kế\s*:\s*(-?\d{1,3})\s*(?:°\s*C?|độ)?$/iu;
 
@@ -430,7 +458,11 @@ export function parsePastedQuestions(text: string, set?: { setId: string; setNam
     const thermo = rest.length === 1 ? THERMO_PART.exec(rest[0]) : null;
     const pattern = rest.length === 1 ? PATTERN_PART.exec(rest[0]) : null;
     const clock = rest.length === 1 ? CLOCK_PART.exec(rest[0]) : null;
-    if (clock) {
+    const money = rest.length === 1 ? MONEY_PART.exec(rest[0]) : null;
+    if (money) {
+      const price = Number(money[1]!.replace(/\./g, ""));
+      q = { ...base, prompt: prompt || `Chạm vào tờ tiền để trả đúng ${moneyText(price)} nhé!`, kind: "money", answers: [], money: { price, notes: walletFor(price) } };
+    } else if (clock) {
       const time = { hour: Number(clock[1]), minute: Number(clock[2] ?? 0) };
       q = { ...base, prompt: prompt || clockPrompt(time), kind: "clock", answers: [], clock: time };
     } else if (pattern) {
@@ -497,6 +529,7 @@ export const SAMPLE_SETS = [
     { kind: "ruler", prompt: rulerPrompt("chiếc lá"), answers: [], ruler: { asset: "leaf", start: 0, length: 6 } },
     { kind: "thermo", prompt: "Trời nắng buổi trưa nóng bao nhiêu độ C?", answers: [], thermo: { min: 0, max: 50, step: 1, value: 33, context: "sun" } },
     { kind: "clock", prompt: "Em thức dậy lúc 6 giờ 30 phút. Chỉnh đồng hồ nhé!", answers: [], clock: { hour: 6, minute: 30 } },
+    { kind: "money", prompt: "Mua ổ bánh mì giá 8.000 đồng. Chạm vào tờ tiền để trả đúng nhé!", answers: [], image: "bread", money: { price: 8000, notes: [1000, 2000, 5000, 10000] } },
   ]),
   sample("mau-tieng-viet", "Tiếng Việt lớp 1", [
     { kind: "choice", prompt: "Từ nào viết đúng chính tả?", answers: ["con nghé", "con ngé", "con nghẹ"] },
@@ -551,6 +584,7 @@ const SharedQuestionSchema = z.object({
   ruler: z.object({ asset: z.string().min(1).max(40), start: z.number(), length: z.number() }).optional(),
   thermo: z.object({ min: z.number(), max: z.number(), step: z.number(), value: z.number(), context: z.string().min(1).max(40).optional() }).optional(),
   clock: z.object({ hour: z.number(), minute: z.number(), both: z.boolean().optional() }).optional(),
+  money: z.object({ price: z.number(), notes: z.array(z.number()).max(6) }).optional(),
   patternGap: z.number().int().min(0).max(20).optional(),
   patternImages: z.array(z.string().min(1).max(40).nullable()).max(PATTERN_MAX).optional(),
   setId: z.string().min(1).max(40).optional(),

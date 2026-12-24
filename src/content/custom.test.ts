@@ -547,3 +547,36 @@ describe("setting a clock", () => {
     expect(parseSharedQuestions([clockQ(2)])[0].clock).toEqual({ hour: 3, minute: 30 });
   });
 });
+
+describe("paying with banknotes", () => {
+  const payQ = (n: number, money: CustomQuestion["money"] = { price: 7000, notes: [1000, 2000, 5000, 10000] }, image?: string): CustomQuestion => ({ id: `m${n}`, prompt: `Trả tiền ${n}`, answers: [], kind: "money", money, ...(image ? { image } : {}) });
+
+  it("turns into a money-pay item, with the question's picture as the thing being bought", () => {
+    const item = previewItem(payQ(1, undefined, "candy"))!;
+    expect(item.minigame).toBe("money-pay");
+    expect(item.payload).toEqual({ price: 7000, notes: [1000, 2000, 5000, 10000], asset: "candy" });
+    expect(item.hints[2]).toContain("5.000 + 2.000");
+    expect(validateItem(item).ok).toBe(true);
+  });
+
+  it("needs a price the chosen notes can pay exactly", () => {
+    expect(questionProblem(payQ(1))).toBeNull();
+    expect(questionProblem(payQ(1, { price: 7000, notes: [5000, 10000] }))).toBe("money");
+    expect(questionProblem(payQ(1, { price: 7300, notes: [1000, 2000] }))).toBe("money");
+    expect(questionProblem(payQ(1, { price: 7000, notes: [1000] }))).toBe("money");
+    expect(questionProblem({ ...payQ(1), money: undefined })).toBe("money");
+  });
+
+  it("reads `Câu hỏi | trả tiền: 7000` from a pasted line, picking a wallet that fits the price", () => {
+    const r = parsePastedQuestions("Mua kẹo | trả tiền: 7000\n| trả tiền: 35.000\nSai | trả tiền: 7300");
+    expect(r.questions[0]).toMatchObject({ kind: "money", prompt: "Mua kẹo", answers: [], money: { price: 7000, notes: [1000, 2000, 5000, 10000] } });
+    expect(r.questions[1]).toMatchObject({ prompt: "Chạm vào tờ tiền để trả đúng 35.000 đồng nhé!", money: { price: 35000, notes: [1000, 2000, 5000, 10000, 20000, 50000] } });
+    expect(r.errors.map((e) => e.line)).toEqual([3]);
+  });
+
+  it("travels in question files and class sets", () => {
+    const file = parseQuestionsFile(exportQuestions([payQ(1)]));
+    expect(file.ok && file.value[0].money).toEqual({ price: 7000, notes: [1000, 2000, 5000, 10000] });
+    expect(parseSharedQuestions([payQ(2)])[0].money).toEqual({ price: 7000, notes: [1000, 2000, 5000, 10000] });
+  });
+});

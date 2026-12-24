@@ -827,6 +827,23 @@ describe("question studio", () => {
     expect(store.getState().customQuestions[0]).toMatchObject({ kind: "pattern", answers: ["mèo", "chó", "mèo", "chó", "mèo", "chó"], patternGap: 3, patternImages: ["cat", "dog", "cat", "dog", "cat", "dog"] });
   });
 
+  it("writes a paying question: a price, the notes in the wallet, and a picture of what is bought", async () => {
+    const store = await renderApp("#/parent", withChild());
+    await enterStudio();
+    fireEvent.click(await screen.findByRole("radio", { name: /Trả tiền/ }));
+    expect(document.querySelector(".studio-money-way")).toHaveTextContent("Một cách trả: 5.000 + 2.000 = 7.000 đồng.");
+    fireEvent.change(screen.getByLabelText("Giá (đồng)"), { target: { value: "4500" } });
+    expect(document.querySelector(".studio-money-way")).toHaveTextContent(/2–6 loại tờ tiền/);
+    fireEvent.click(screen.getByRole("button", { name: "Chọn ví hợp giá" }));
+    expect(screen.getByRole("checkbox", { name: "500 đồng" })).toBeChecked();
+    expect(document.querySelector(".studio-money-way")).toHaveTextContent("2.000 + 2.000 + 500 = 4.500 đồng");
+    fireEvent.click(screen.getByRole("checkbox", { name: "500 đồng" }));
+    fireEvent.click(screen.getByRole("checkbox", { name: "500 đồng" }));
+    fireEvent.click(screen.getByRole("button", { name: "Thêm câu hỏi" }));
+    await screen.findByText("Chạm vào tờ tiền để trả đúng 4.500 đồng nhé!");
+    expect(store.getState().customQuestions[0]).toMatchObject({ kind: "money", money: { price: 4500, notes: [500, 1000, 2000, 5000, 10000] } });
+  });
+
   it("lets a grown-up write every kind of question into a named set until it opens on Đảo Của Em", async () => {
     const store = await renderApp("#/parent", withChild());
     await enterStudio();
@@ -909,14 +926,14 @@ describe("question studio", () => {
     const store = await renderApp("#/parent", withChild());
     await enterStudio();
     fireEvent.click(await screen.findByRole("button", { name: /Dùng bộ mẫu “Thế giới quanh em”/ }));
-    expect(await screen.findByText(/đang mở trên Đảo Của Em với 13 câu/)).toBeInTheDocument();
+    expect(await screen.findByText(/đang mở trên Đảo Của Em với 14 câu/)).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Sửa câu: Một tuần có mấy ngày?" }));
     expect(screen.getByLabelText("Đáp số")).toHaveValue("7");
     fireEvent.change(screen.getByLabelText("Câu hỏi"), { target: { value: "Một tuần có bao nhiêu ngày?" } });
     fireEvent.click(screen.getByRole("button", { name: "Lưu thay đổi" }));
     expect(await screen.findByText("Một tuần có bao nhiêu ngày?")).toBeInTheDocument();
-    expect(store.getState().customQuestions).toHaveLength(13);
+    expect(store.getState().customQuestions).toHaveLength(14);
 
     fireEvent.click(screen.getByRole("button", { name: "Chơi thử: Con vật nào biết bay?" }));
     const preview = await screen.findByRole("dialog", { name: "Chơi thử" });
@@ -937,10 +954,12 @@ describe("question studio", () => {
     expect(within(sheet).getByRole("region", { name: "Đáp án" })).toHaveTextContent("6 cm");
     expect(within(sheet).getByText("Vẽ kim cho đồng hồ chỉ 6 giờ 30 phút.")).toBeInTheDocument();
     expect(within(sheet).getByRole("region", { name: "Đáp án" })).toHaveTextContent("6 giờ 30 phút");
+    expect(within(sheet).getByText("Khoanh các tờ tiền để trả đúng 8.000 đồng.")).toBeInTheDocument();
+    expect(within(sheet).getByRole("region", { name: "Đáp án" })).toHaveTextContent("8.000 đồng");
     fireEvent.click(within(sheet).getByRole("button", { name: "Quay lại" }));
 
     fireEvent.click(screen.getByRole("button", { name: "Xóa câu: Con mèo có mấy chân?" }));
-    expect(await screen.findByText(/với 12 câu/)).toBeInTheDocument();
+    expect(await screen.findByText(/với 13 câu/)).toBeInTheDocument();
 
     const file = new File([exportQuestions([{ id: "new", prompt: "Câu nhập?", answers: ["A", "B"] }])], "bo.json", { type: "application/json" });
     fireEvent.change(screen.getByLabelText(/Nhập file/), { target: { files: [file] } });

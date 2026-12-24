@@ -4,6 +4,7 @@ import { assetDef } from "../../../assets/theme";
 import {
   ANSWER_MAX,
   clockBoth,
+  walletFor,
   CUSTOM_KINDS,
   FALSE,
   KIND_HAS_PASSAGE,
@@ -32,6 +33,8 @@ import { RulerSvg } from "../../../minigames/ruler-read";
 import { onScale, sameScale, THERMO_CONTEXTS, THERMO_SCALES, thermoContext, thermoMarks } from "../../../content/thermo";
 import { ThermoSvg } from "../../../minigames/thermometer-read";
 import { ClockFace } from "../../../minigames/clock-set";
+import { Note } from "../../../minigames/money-pay";
+import { moneyText, payWith, VN_NOTES } from "../../../content/money";
 import { clockText } from "../../../content/clock";
 import { QuestionPreview } from "./QuestionPreview";
 
@@ -61,6 +64,11 @@ const PICTURES = [
   "obj-clock",
   "bed",
   "cup",
+  "candy",
+  "bread",
+  "milk",
+  "ice-cream",
+  "pencil",
 ];
 
 /** Số ô hiện ra: đã điền + 1 ô trống, trong khoảng [min, max]. */
@@ -166,7 +174,7 @@ export function QuestionForm({
           <input
             value={draft.prompt}
             maxLength={PROMPT_MAX}
-            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" || draft.kind === "clock" ? question.prompt : undefined}
+            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" || draft.kind === "clock" || draft.kind === "money" ? question.prompt : undefined}
             onChange={(e) => setDraft({ ...draft, prompt: e.target.value })}
           />
         </label>
@@ -374,6 +382,7 @@ export function QuestionForm({
         {draft.kind === "ruler" && <RulerFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "thermo" && <ThermoFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "clock" && <ClockFields draft={draft} setDraft={setDraft} />}
+        {draft.kind === "money" && <MoneyFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "pattern" && <PatternFields draft={draft} setDraft={setDraft} />}
 
         {KIND_HAS_PICTURE[draft.kind] && (
@@ -577,6 +586,40 @@ function PatternFields({ draft, setDraft }: { draft: Draft; setDraft(d: Draft): 
           })}
         </ol>
       )}
+    </>
+  );
+}
+
+/** Trả tiền: giá (bội 500 đồng) và các tờ có trong ví (2–6 loại); báo ngay nếu ví không trả đúng được giá, kèm một cách trả. */
+function MoneyFields({ draft, setDraft }: { draft: Draft; setDraft(d: Draft): void }) {
+  const { t } = useTranslation();
+  const { price, notes } = draft.money;
+  const set = (patch: Partial<Draft["money"]>) => setDraft({ ...draft, money: { ...draft.money, ...patch } });
+  const toggle = (v: number) => set({ notes: notes.includes(v) ? notes.filter((x) => x !== v) : [...notes, v].sort((a, b) => a - b) });
+  const plan = notes.length >= 2 && notes.length <= 6 ? payWith(price, notes) : null;
+  return (
+    <>
+      <div className="studio-ruler">
+        <label>
+          {t("studio.moneyPrice")}
+          <input type="number" inputMode="numeric" min={500} max={500000} step={500} value={price || ""} onChange={(e) => set({ price: Number(e.target.value) })} />
+        </label>
+        <button type="button" className="btn studio-money-fit" onClick={() => set({ notes: walletFor(price) })}>
+          {t("studio.moneyFit")}
+        </button>
+      </div>
+      <fieldset className="studio-notes">
+        <legend>{t("studio.moneyNotes")}</legend>
+        {VN_NOTES.map((v) => (
+          <label key={v} className="studio-note" aria-label={moneyText(v)}>
+            <input type="checkbox" checked={notes.includes(v)} onChange={() => toggle(v)} />
+            <Note value={v} />
+          </label>
+        ))}
+      </fieldset>
+      <p className="studio-help studio-money-way" role="status">
+        {plan ? t("studio.moneyWay", { way: plan.map((v) => v.toLocaleString("de-DE")).join(" + "), price: moneyText(price) }) : t("studio.problem_money")}
+      </p>
     </>
   );
 }

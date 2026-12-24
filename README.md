@@ -18,7 +18,7 @@ Lần đầu chạy E2E cần cài trình duyệt cho Playwright: `npx playwrigh
   - **Đảo Ngôn Từ (Tiếng Anh):** Chợ Cảng, Vườn Thú, Nhà Của Em, Góc Truyện Tranh, Lớp Học Vui (501 câu).
   - **Đảo Năng Lượng (Khoa học):** Hồ Chìm Nổi, Thung Lũng Nam Châm, Xưởng Ánh Sáng, Đồi Âm Thanh, Vườn Nhiệt Độ (469 câu).
   - **Đảo Cuộc Sống (Tự nhiên & Xã hội, kỹ năng an toàn):** Vườn Cơ Thể, Phố An Toàn, Rừng Thiên Nhiên, Làng Của Em, Nhà Cây Bạn Bè — cảm xúc & ứng xử (392 câu).
-- **Đảo Của Em:** do bố mẹ hoặc thầy cô tự soạn câu hỏi trong Xưởng câu hỏi — 10 dạng câu (trắc nghiệm, đúng/sai, điền số, sắp xếp, nối cặp, xếp nhóm, đọc thước, đọc nhiệt kế, tìm quy luật, chỉnh đồng hồ), dán nhiều câu một lúc, tạo nhanh đề Toán, chép từ ngân hàng câu, in phiếu bài tập.
+- **Đảo Của Em:** do bố mẹ hoặc thầy cô tự soạn câu hỏi trong Xưởng câu hỏi — 11 dạng câu (trắc nghiệm, đúng/sai, điền số, sắp xếp, nối cặp, xếp nhóm, đọc thước, đọc nhiệt kế, tìm quy luật, chỉnh đồng hồ, trả tiền), dán nhiều câu một lúc, tạo nhanh đề Toán, chép từ ngân hàng câu, in phiếu bài tập.
 - **3 dải tuổi:** Mầm 4–5 (không cần biết đọc, có giọng đọc), Chồi 6–7, Tán 8–11. Sau khi tạo hồ sơ có bài "Kiểm tra hành trang" để xếp trình độ.
 - **Mỗi vùng có các bước:** Khám phá (dạy) → Luyện tập ×3 → Thử thách Hộ Vệ (mỗi vùng một Hộ Vệ vẽ riêng, có đòn đánh). Độ khó tự điều chỉnh, có gợi ý 3 bậc, Sương Mù Lãng Quên nhắc ôn tập.
 - **18 kiểu chơi:** chọn đáp án, bàn phím số, ghép cặp, xếp thứ tự, nghe-chọn, phân loại, lật thẻ, nối số, tìm chỗ nguy hiểm, đọc thước kẻ, đọc nhiệt kế, tìm quy luật, chỉnh đồng hồ, trả tiền và 4 phòng thí nghiệm (chìm nổi, nam châm, đèn pin, âm thanh).

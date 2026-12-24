@@ -9,6 +9,8 @@ import { RulerSvg } from "../../../minigames/ruler-read";
 import { thermoContext } from "../../../content/thermo";
 import { ThermoSvg } from "../../../minigames/thermometer-read";
 import { ClockFace } from "../../../minigames/clock-set";
+import { Note } from "../../../minigames/money-pay";
+import { moneyText } from "../../../content/money";
 import { clockText } from "../../../content/clock";
 
 const LETTERS = "ABCDEF";
@@ -103,6 +105,16 @@ export function SetSheet({ set, onClose }: { set: CustomSet; onClose(): void }) 
                     </li>
                   ))}
                 </ol>
+              )}
+              {q.kind === "money" && q.money && (
+                <>
+                  <p className="sheet-help">{t("studio.moneySheet", { price: moneyText(q.money.price) })}</p>
+                  <div className="sheet-notes">
+                    {q.money.notes.flatMap((v) => [v, v]).map((v, j) => (
+                      <Note key={j} value={v} />
+                    ))}
+                  </div>
+                </>
               )}
               {q.kind === "clock" && q.clock && (
                 <div>
