@@ -1084,5 +1084,322 @@
         }
       }
     ]
+  },
+  {
+    "id": "lesson.nha-cay-ban-be.mam",
+    "regionId": "nha-cay-ban-be",
+    "tier": "mam",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Chào mừng đến Nhà Cây Bạn Bè! Ai cũng có lúc vui, lúc buồn, lúc tức giận. Mình cùng nhìn khuôn mặt nhé."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "feel-happy",
+            "count": 1
+          }
+        ],
+        "caption": "Miệng cười tươi — bạn đang vui"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "feel-sad",
+            "count": 1
+          }
+        ],
+        "caption": "Nước mắt rơi — bạn đang buồn"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.nha-cay-ban-be.mam.1",
+          "skillId": "life.feelings",
+          "tier": "mam",
+          "difficulty": 1,
+          "minigame": "listen-choose",
+          "prompt": "Nghe và chạm vào bạn đúng nhé!",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Nghe lại thật kỹ nhé!",
+            "Nhìn miệng và mắt của từng bạn.",
+            "Bạn đang vui là hình này nè!"
+          ],
+          "payload": {
+            "say": "bạn đang vui",
+            "lang": "vi-VN",
+            "choices": [
+              {
+                "id": "vui",
+                "asset": "feel-happy"
+              },
+              {
+                "id": "buon",
+                "asset": "feel-sad",
+                "errorTag": "life.feelings"
+              },
+              {
+                "id": "gian",
+                "asset": "feel-angry",
+                "errorTag": "life.feelings"
+              }
+            ],
+            "answerId": "vui"
+          }
+        }
+      },
+      {
+        "type": "say",
+        "text": "Khi bạn buồn, mình có thể hỏi han, ôm bạn một cái."
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.nha-cay-ban-be.mam.2",
+          "skillId": "life.kindness",
+          "tier": "mam",
+          "difficulty": 1,
+          "minigame": "listen-choose",
+          "prompt": "Nghe và chạm vào việc làm tử tế nhé!",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Nghe lại thật kỹ nhé!",
+            "Tử tế là làm cho bạn vui.",
+            "Ôm bạn khi bạn buồn là tử tế."
+          ],
+          "payload": {
+            "say": "ôm bạn khi bạn buồn",
+            "lang": "vi-VN",
+            "choices": [
+              {
+                "id": "trash",
+                "asset": "trash",
+                "errorTag": "life.friends"
+              },
+              {
+                "id": "hug",
+                "asset": "hug"
+              },
+              {
+                "id": "angry",
+                "asset": "feel-angry",
+                "errorTag": "life.friends"
+              }
+            ],
+            "answerId": "hug"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "lesson.nha-cay-ban-be.choi",
+    "regionId": "nha-cay-ban-be",
+    "tier": "choi",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Ba câu thần kỳ giúp mọi người vui: cảm ơn, xin lỗi và xin phép."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "obj-gift",
+            "count": 1
+          }
+        ],
+        "caption": "Được giúp, được cho quà — Cảm ơn!"
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "water-drop",
+            "count": 1
+          }
+        ],
+        "caption": "Lỡ làm bạn buồn — Xin lỗi!"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.nha-cay-ban-be.choi.1",
+          "skillId": "life.kindness",
+          "tier": "choi",
+          "difficulty": 1,
+          "minigame": "multiple-choice",
+          "prompt": "Bạn cho em mượn bút chì. Em nói gì?",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Lời nói lễ phép làm mọi người vui.",
+            "Nhận quà, được giúp thì cảm ơn; làm sai thì xin lỗi; muốn mượn thì xin phép.",
+            "Em nói: “Cảm ơn bạn nhé!”"
+          ],
+          "payload": {
+            "visuals": [
+              {
+                "asset": "pencil",
+                "count": 1
+              }
+            ],
+            "choices": [
+              {
+                "id": "a",
+                "text": "Cảm ơn bạn nhé!"
+              },
+              {
+                "id": "w0",
+                "text": "Đưa đây!",
+                "errorTag": "life.manners"
+              },
+              {
+                "id": "w1",
+                "text": "Bút xấu quá!",
+                "errorTag": "life.manners"
+              }
+            ],
+            "answerId": "a"
+          }
+        }
+      },
+      {
+        "type": "say",
+        "text": "Còn khi tức giận, em dừng lại và hít thở thật sâu nhé."
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.nha-cay-ban-be.choi.2",
+          "skillId": "life.feelings",
+          "tier": "choi",
+          "difficulty": 2,
+          "minigame": "multiple-choice",
+          "prompt": "Em đang rất tức vì thua trò chơi. Em nên làm gì?",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Nghĩ xem cách nào an toàn và tử tế nhất.",
+            "Tức giận là bình thường, nhưng không được làm đau ai.",
+            "Dừng lại, hít thở sâu rồi nói “Mình buồn vì thua”."
+          ],
+          "payload": {
+            "visuals": [
+              {
+                "asset": "feel-angry",
+                "count": 1
+              }
+            ],
+            "choices": [
+              {
+                "id": "a",
+                "text": "Dừng lại, hít thở sâu rồi nói “Mình buồn vì thua”"
+              },
+              {
+                "id": "w0",
+                "text": "Ném đồ chơi đi",
+                "errorTag": "life.calm"
+              },
+              {
+                "id": "w1",
+                "text": "Đẩy bạn thắng",
+                "errorTag": "life.calm"
+              }
+            ],
+            "answerId": "a"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "lesson.nha-cay-ban-be.tan",
+    "regionId": "nha-cay-ban-be",
+    "tier": "tan",
+    "steps": [
+      {
+        "type": "say",
+        "text": "Cảm xúc nào cũng bình thường, kể cả tức giận. Điều quan trọng là mình làm gì với cảm xúc đó."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "feel-calm",
+            "count": 1
+          }
+        ],
+        "caption": "Dừng lại → Hít thở → Nói ra → Tìm cách giải quyết"
+      },
+      {
+        "type": "say",
+        "text": "Khi nói với bạn, hãy dùng câu “Mình thấy… vì…” thay vì chê bai."
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.nha-cay-ban-be.tan.1",
+          "skillId": "life.feelings",
+          "tier": "tan",
+          "difficulty": 2,
+          "minigame": "multiple-choice",
+          "prompt": "Câu nào nói về cảm xúc của mình một cách đúng và lịch sự?",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Nói “Mình thấy… vì…” thay vì chê bai bạn.",
+            "Câu tốt nói cảm xúc của MÌNH, không gọi bạn bằng lời xấu.",
+            "Mình thấy buồn vì bạn không rủ mình chơi."
+          ],
+          "payload": {
+            "choices": [
+              {
+                "id": "w0",
+                "text": "Cậu là đồ xấu tính!",
+                "errorTag": "life.calm"
+              },
+              {
+                "id": "w1",
+                "text": "Tớ ghét cậu, không chơi nữa!",
+                "errorTag": "life.calm"
+              },
+              {
+                "id": "a",
+                "text": "Mình thấy buồn vì bạn không rủ mình chơi."
+              }
+            ],
+            "answerId": "a"
+          }
+        }
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.nha-cay-ban-be.tan.2",
+          "skillId": "life.feelings",
+          "tier": "tan",
+          "difficulty": 2,
+          "minigame": "order-sequence",
+          "prompt": "Khi đang rất tức giận, em làm theo thứ tự nào để bình tĩnh lại?",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Việc đầu tiên là dừng lại, chưa nói hay làm gì vội.",
+            "Hít thở thật sâu trước, rồi mới nói ra cảm xúc.",
+            "Dừng lại → Hít thở thật sâu → Nói ra em đang thấy gì → Cùng tìm cách giải quyết"
+          ],
+          "payload": {
+            "tokens": [
+              "Dừng lại",
+              "Hít thở thật sâu",
+              "Nói ra em đang thấy gì",
+              "Cùng tìm cách giải quyết"
+            ],
+            "lang": "vi-VN"
+          }
+        }
+      }
+    ]
   }
 ]

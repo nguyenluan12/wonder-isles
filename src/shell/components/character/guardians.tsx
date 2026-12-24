@@ -11,7 +11,7 @@ export type GuardianMood = "idle" | "proud" | "hurt" | "dizzy" | "happy";
 
 type Def = {
   p: Palette;
-  ears?: "round" | "point" | "tuft" | "crest";
+  ears?: "round" | "point" | "tuft" | "crest" | "floppy";
   snout?: "muzzle" | "beak" | "long" | "none";
   horn?: "unicorn" | "ossicones" | "antenna";
   spots?: boolean;
@@ -32,7 +32,12 @@ type Def = {
   scarf?: boolean;
   /** Mai rùa khum sau lưng, hoa văn lục giác (Rùa Vàng). */
   shell?: boolean;
+  /** Trái tim nhỏ trên bụng (Cún Bông). */
+  heart?: boolean;
 };
+
+/** Tai cụp bên trái: mọc từ đỉnh đầu, rủ xuống sát má. */
+const EAR_FLOPPY = "M40 26 C24 20 10 30 10 50 C10 64 18 72 26 66 C32 60 34 46 46 32 Z";
 
 /** Cánh dơi bên trái: từ vai xòe ra, mép dưới lượn sóng ba múi. */
 const BAT_WING = "M30 60 C20 46 8 38 1 40 C4 50 3 58 0 66 C6 64 11 68 12 74 C16 70 21 72 22 78 C25 74 28 74 31 76 Z";
@@ -76,6 +81,8 @@ export const GUARDIANS: Record<string, Def> = {
   // Gấu Koala Cô Giáo: xám bạc, tai tròn lông trắng, đeo kính (Lớp Học Vui).
   // Rùa Vàng (Kim Quy) mai xanh ngọc: thân vàng, không tai, mỏ tù (Sân Đình Câu Đố).
   "san-dinh-cau-do": { p: pal("#eab308", "#fde68a", "#a16207", "#3f2a04", "#fef9c3", "#22c55e", "#14532d", "#78350f"), snout: "muzzle", shell: true },
+  // Cún Bông: lông kem, tai cụp nâu, trái tim trên bụng (Nhà Cây Bạn Bè).
+  "nha-cay-ban-be": { p: pal("#fde7c8", "#fff7ed", "#e0b98a", "#5b3a1a", "#fffaf2", "#b7793f", "#5b3a1a", "#5b3a1a"), ears: "floppy", snout: "muzzle", heart: true },
   "lop-hoc-vui": { p: pal("#94a3b8", "#e2e8f0", "#64748b", "#1e293b", "#f8fafc", "#f9a8d4", "#9d174d", "#1e293b"), ears: "round", snout: "muzzle", glasses: true },
   "goc-truyen": { p: pal("#22c55e", "#bbf7d0", "#15803d", "#052e16", "#f0fdf4", "#f472b6", "#9d174d", "#facc15"), spots: true, cap: true },
   "nha-cua-em": { p: pal("#fb923c", "#fed7aa", "#c2410c", "#431407", "#fff7ed", "#f9a8d4", "#be185d", "#16a34a"), ears: "point", snout: "muzzle", whiskers: true },
@@ -233,6 +240,15 @@ export function GuardianArt({ regionId, mood = "idle" }: { regionId: string; moo
           </g>
         )}
         <Shine x={40} y={36} rx={10} ry={5} />
+        {def.ears === "floppy" && (
+          <g className="g-ears-floppy" fill={p.accent} stroke={p.line} strokeWidth={S} strokeLinejoin="round">
+            <path d={EAR_FLOPPY} />
+            <path d={mirror(EAR_FLOPPY)} />
+          </g>
+        )}
+        {def.heart && (
+          <path className="g-heart" d="M60 108 C52 103 48 99 49.5 95.5 C51 92 57 92 60 96 C63 92 69 92 70.5 95.5 C72 99 68 103 60 108 Z" fill="#f43f5e" stroke={p.line} strokeWidth={2} strokeLinejoin="round" />
+        )}
         {def.hood && (
           <path d="M17 72 C14 36 36 21 60 21 C84 21 106 36 103 72 C94 62 84 60 74 66 L60 58 L46 66 C36 60 26 62 17 72 Z" fill="#f8fafc" stroke={p.line} strokeWidth={1.6} strokeLinejoin="round" />
         )}

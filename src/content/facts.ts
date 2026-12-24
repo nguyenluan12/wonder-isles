@@ -122,6 +122,13 @@ export const FUN_FACTS: Record<string, readonly string[]> = {
     "Tên người và tên nơi chốn trong tiếng Anh luôn viết hoa chữ cái đầu: Tom, Lan, Ha Noi.",
     "Đọc một truyện ngắn ba lần: lần một hiểu ý chính, lần hai tìm chi tiết, lần ba đọc to thật hay.",
   ],
+  "nha-cay-ban-be": [
+    "Hít vào bằng mũi đếm 1-2-3-4, thở ra bằng miệng thật chậm — cơn giận sẽ nhỏ dần đi.",
+    "Một nụ cười có thể “lây” sang người khác: thấy bạn cười, mình cũng muốn cười theo.",
+    "Ai cũng có lúc buồn hay tức giận, kể cả người lớn. Cảm xúc nào cũng bình thường.",
+    "Chó con vẫy đuôi khi vui và cụp đuôi khi sợ — con vật cũng có cảm xúc đấy!",
+    "Nói “cảm ơn” mỗi ngày giúp cả người nói lẫn người nghe thấy vui hơn.",
+  ],
   "lang-cua-em": [
     "Ở Việt Nam, nhiều nhà có ông bà, bố mẹ và con cháu sống chung — gọi là gia đình nhiều thế hệ.",
     "Bánh chưng hình vuông tượng trưng cho đất, bánh giầy hình tròn tượng trưng cho trời — theo truyện Lang Liêu.",

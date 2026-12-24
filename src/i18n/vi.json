@@ -297,7 +297,10 @@
     "en_family": "Nhầm tên tiếng Anh người trong gia đình",
     "vi_riddle": "Chưa đoán đúng câu đố",
     "vi_idiom": "Nhầm thành ngữ so sánh",
-    "vi_proverb": "Chưa hiểu nghĩa câu tục ngữ"
+    "vi_proverb": "Chưa hiểu nghĩa câu tục ngữ",
+    "life_feelings": "Chưa nhận ra đúng cảm xúc",
+    "life_calm": "Chưa biết cách tự bình tĩnh",
+    "life_friends": "Chưa chọn cách cư xử tử tế, an toàn với bạn"
   },
   "minigame": {
     "listenAgain": "Nghe lại",
@@ -653,7 +656,8 @@
       "lang-cua-em": "Sáng nào ta cũng gáy gọi cả làng dậy: ông bà, bố mẹ, thầy cô và các bạn.",
       "vuon-nhiet-do": "Ta đứng giữa băng tuyết mà vẫn ấm — vì ta biết thứ gì giữ nhiệt, thứ gì không.",
       "lop-hoc-vui": "Lớp của ta vui lắm, nhưng chỉ bạn nào nghe hiểu lời cô dặn bằng tiếng Anh mới qua được!",
-      "san-dinh-cau-do": "Ta là Rùa Vàng giữ sân đình. Ai giải được câu đố của ông cha, ta mới mở cổng cho qua!"
+      "san-dinh-cau-do": "Ta là Rùa Vàng giữ sân đình. Ai giải được câu đố của ông cha, ta mới mở cổng cho qua!",
+      "nha-cay-ban-be": "Gâu! Nhà Cây chỉ mở cửa cho bạn nào biết lắng nghe trái tim mình và đối xử tử tế với bạn bè!"
     }
   },
   "evolve": {
@@ -825,7 +829,10 @@
     "en_family": "Xem ảnh gia đình cùng con và giới thiệu bằng tiếng Anh: “This is my mother”, “This is my grandpa”.",
     "vi_riddle": "Mỗi tối đố con một câu đố dân gian. Rồi để con tự nghĩ câu đố về một đồ vật trong nhà — tả mà không nói tên — cho bố mẹ đoán.",
     "vi_idiom": "Khi kể chuyện, dùng thành ngữ đúng chỗ: “con chạy nhanh như cắt!”, “em bé ngủ ngon như mèo”. Hỏi con: con vật nào chậm nhất, khỏe nhất?",
-    "vi_proverb": "Chọn một câu tục ngữ mỗi tuần, dán lên tủ lạnh. Kể một chuyện thật trong nhà hợp với câu đó (vd. cả nhà cùng dọn dẹp — “một cây làm chẳng nên non”)."
+    "vi_proverb": "Chọn một câu tục ngữ mỗi tuần, dán lên tủ lạnh. Kể một chuyện thật trong nhà hợp với câu đó (vd. cả nhà cùng dọn dẹp — “một cây làm chẳng nên non”).",
+    "life_feelings": "Khi đọc truyện, dừng lại hỏi: “Bạn nhỏ đang thấy thế nào? Sao con biết?”. Gọi tên cảm xúc của chính con trong ngày: vui, buồn, tức, sợ.",
+    "life_calm": "Cùng con tập “thổi nến”: hít vào bằng mũi, thở ra thật chậm. Khi con giận, ngồi bên con, đợi con bình tĩnh rồi mới nói chuyện.",
+    "life_friends": "Hỏi con mỗi tối: hôm nay con giúp ai, ai làm con buồn? Dặn con: bị trêu chọc, bắt nạt hay có điều gì làm con sợ thì luôn kể với bố mẹ, thầy cô."
   },
   "assign": {
     "title": "Giao bài",

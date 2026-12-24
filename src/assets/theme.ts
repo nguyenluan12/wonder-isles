@@ -78,6 +78,17 @@ export const THEME: Record<string, AssetDef> = {
   "island-life": { emoji: "🌱", label: "Đảo Cuộc Sống" },
   "guardian-vuon-co-the": { emoji: "🐼", label: "Gấu Trúc Hộ Vệ" },
   "guardian-lang-cua-em": { emoji: "🐓", label: "Gà Trống Hộ Vệ" },
+  "guardian-nha-cay-ban-be": { emoji: "🐶", label: "Cún Bông Hộ Vệ" },
+  // Nhà Cây Bạn Bè: khuôn mặt cảm xúc
+  "feel-happy": { emoji: "😊", label: "bạn đang vui" },
+  "feel-sad": { emoji: "😢", label: "bạn đang buồn" },
+  "feel-angry": { emoji: "😠", label: "bạn đang tức giận" },
+  "feel-scared": { emoji: "😨", label: "bạn đang sợ" },
+  "feel-surprised": { emoji: "😲", label: "bạn đang ngạc nhiên" },
+  "feel-shy": { emoji: "😳", label: "bạn đang ngại ngùng" },
+  "feel-calm": { emoji: "😌", label: "bạn đang bình tĩnh" },
+  hug: { emoji: "🫂", label: "ôm bạn" },
+  cookie: { emoji: "🍪", label: "cái bánh quy" },
   // Làng Của Em: gia đình, trường học, nghề nghiệp, lễ hội
   grandma: { emoji: "👵", label: "bà" },
   grandpa: { emoji: "👴", label: "ông" },

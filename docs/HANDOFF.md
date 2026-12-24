@@ -419,6 +419,9 @@ Kỹ năng `math.geometry` [tan], bộ sinh `subjects/math/geometry.ts`: d1–2 
 - Thẻ lỗi `heat.hotcold|safety|clothes|state|conduct|thermometer|temps` (có mẹo ở nhà). Hộ Vệ Chim Cánh Cụt quàng khăn (`scarf` trong `guardians.tsx`). Khóa hình mới: `soup`, `kettle`, `steam`, `hot-face`, `cold-face`, `chocolate`, `butter`, `shirt`.
 - Khu nhà: bộ sưu tập **Mùa Đông Ấm Áp** `mua-dong` (cốc ca cao, khăn len, găng tay len, nến thơm, nhiệt kế treo tường, người tuyết ở Vườn/Sân chơi) — xong được ở phòng khách hoặc phòng ngủ. E2E bé 8 tuổi đọc nhiệt kế ở Vườn Nhiệt Độ.
 
+## Nhà Cây Bạn Bè — vùng Cuộc Sống thứ 5 (2026-12-24)
+`nha-cay-ban-be`, kỹ năng `life.feelings` (nhận biết cảm xúc qua khuôn mặt và tình huống, cách tự bình tĩnh: dừng lại → hít thở → nói ra → giải quyết; câu “Mình thấy… vì…”) và `life.kindness` (cảm ơn / xin lỗi / xin phép, chia sẻ, rủ bạn mới, bắt nạt kể cả trên mạng → báo người lớn, “bí mật làm em sợ thì luôn kể với bố mẹ”). Mã `life.<dải>.301+` (20 câu mỗi dải). Thẻ lỗi mới `life.feelings|calm|friends` (dùng lại `life.manners`). Khóa hình `feel-happy|sad|angry|scared|surprised|shy|calm`, `hug`, `cookie`. Hộ Vệ Cún Bông — thêm tùy chọn tai `floppy` và `heart` trong `guardians.tsx`. Lưu ý: emoji ghép ZWJ (👨‍👩‍👧) và 👪 không sinh được SVG — `npm run art` báo "missing".
+
 ## Sân Đình Câu Đố — vùng Tiếng Việt thứ 5 (2026-12-24)
 `san-dinh-cau-do`, kỹ năng `vi.folk`: câu đố dân gian (Mầm nghe đố, chạm hình), thành ngữ so sánh (chậm như rùa, nhanh như cắt, hiền như bụt, nói như vẹt…), tục ngữ (Uống nước nhớ nguồn, Có công mài sắt…, Lá lành đùm lá rách, Gần mực thì đen…) — ý nghĩa, điền tiếp, ghép vế, sắp xếp. Mã `vi5.<dải>.NNN` (Mầm 18, Chồi 21, Tán 22). Thẻ lỗi `vi.riddle|idiom|proverb`. Hộ Vệ Rùa Vàng — thêm tùy chọn `shell` (mai rùa sau thân) trong `guardians.tsx`. Khóa hình mới `rooster`, `buffalo`, `parrot`, `comb`. Nội dung sinh bằng script tạm; JSON là bản gốc.
 
