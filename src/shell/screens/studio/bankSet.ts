@@ -1,12 +1,20 @@
 import { assetDef } from "../../../assets/theme";
 import { questionProblem, type CustomQuestion } from "../../../content/custom";
-import type { MultipleChoicePayload, Region, SubjectModule, Tier } from "../../../content/types";
+import type { Item, MultipleChoicePayload, Region, SubjectModule, ThermometerReadPayload, Tier } from "../../../content/types";
+import { thermoContext } from "../../../content/thermo";
 import { mulberry32, shuffle } from "../../../lib/random";
 
 const usable = (s: SubjectModule, region: Region, tier: Tier) =>
-  (s.items ?? []).filter((i) => i.minigame === "multiple-choice" && i.tier === tier && region.skills.includes(i.skillId));
+  (s.items ?? []).filter((i) => (i.minigame === "multiple-choice" || i.minigame === "thermometer-read") && i.tier === tier && region.skills.includes(i.skillId));
 
-/** Các vùng có câu trắc nghiệm soạn sẵn cho dải tuổi (Toán dùng "Tạo nhanh đề Toán" riêng). */
+/** Câu đọc nhiệt kế → câu `thermo` (thang ngoài danh sách dựng sẵn sẽ bị lọc bỏ; hình gợi ý lạ thì bỏ hình). */
+function thermoQuestion(item: Item): Omit<CustomQuestion, "id"> {
+  const { min, max, step, value, context } = item.payload as ThermometerReadPayload;
+  const hint = context && thermoContext(context.asset) ? { context: context.asset } : {};
+  return { kind: "thermo", prompt: item.prompt, answers: [], thermo: { min, max, step, value, ...hint } };
+}
+
+/** Các vùng có câu trắc nghiệm (hoặc đọc nhiệt kế) soạn sẵn cho dải tuổi (Toán dùng "Tạo nhanh đề Toán" riêng). */
 export function bankRegions(subjects: readonly SubjectModule[], tier: Tier): { subject: SubjectModule; region: Region; count: number }[] {
   return subjects.flatMap((subject) =>
     subject.regions.map((region) => ({ subject, region, count: usable(subject, region, tier).length })).filter((r) => r.count > 0),
@@ -23,7 +31,8 @@ export function bankQuestions(subjects: readonly SubjectModule[], regionId: stri
   if (!subject || !region) return [];
   const picked = shuffle(mulberry32(seed), usable(subject, region, tier));
   return picked
-    .map((item) => {
+    .map((item): Omit<CustomQuestion, "id"> => {
+    if (item.minigame === "thermometer-read") return thermoQuestion(item);
     const p = item.payload as MultipleChoicePayload;
     const ordered = [...p.choices].sort((a, b) => Number(b.id === p.answerId) - Number(a.id === p.answerId));
     const answers = ordered.map((c) => c.text ?? (c.asset ? assetDef(c.asset).label : ""));

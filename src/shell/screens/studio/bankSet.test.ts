@@ -25,6 +25,17 @@ describe("bankQuestions", () => {
     expect(pictured?.answerImages?.every(Boolean)).toBe(true);
   });
 
+  it("copies thermometer readings too, keeping the scale and a hint picture the studio knows", () => {
+    const qs = bankQuestions(SUBJECTS, "vuon-nhiet-do", "tan", 40, 2);
+    const thermo = qs.filter((q) => q.kind === "thermo");
+    expect(thermo.length).toBeGreaterThan(2);
+    for (const q of thermo) {
+      expect(questionProblem({ id: "x", ...q })).toBeNull();
+      expect(previewItem({ id: "x", ...q })!.minigame).toBe("thermometer-read");
+    }
+    expect(thermo.some((q) => q.thermo!.context)).toBe(true);
+  });
+
   it("gives what there is when asking for more than the bank has", () => {
     const inBank = bankRegions(SUBJECTS, "mam").find((r) => r.region.id === "doi-am-thanh")!.count;
     expect(inBank).toBeLessThan(20);
