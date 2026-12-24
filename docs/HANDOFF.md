@@ -159,7 +159,7 @@ Kịch bản và danh sách việc: `docs/superpowers/specs/2026-12-18-hoat-hinh
   - Chạm thú → `poke` (nói `home.petSay0-3`). Sau một lệnh của bé, thú không tự đi dạo trong 12 giây.
   - Điện thoại dọc (`useTallRoom`, cùng media query với CSS): khung 4:5. Phòng trong nhà đổi tọa độ dọc bằng `viewY`/`logicalY` (tường 59% → 40%), CSS dùng biến `--wh`/`--fh`.
 - Tiếng của đồ: `components/home/itemTunes.ts` (`ITEM_TUNES`: đàn piano, guitar, đồng hồ báo thức, vịt cao su, ếch, chuông gió) phát khi bé chạm/đặt món và thú tới dùng; thú tự đi dạo thì im (`goTo(..., quiet)`); dừng khi thú đi chỗ khác.
-- Ý tưởng tiếp: thú nằm hẳn khi ngủ (xoay hình); nhiều thú cùng phòng khi có bạn bè (giai đoạn 4); hoạt ảnh dùng đồ riêng (mở tủ lạnh…; tivi đã chớp sáng).
+- Ý tưởng tiếp (thú nằm khi ngủ đã có: `data-lying`): nhiều thú cùng phòng khi có bạn bè (giai đoạn 4); hoạt ảnh dùng đồ riêng (mở tủ lạnh…; tivi đã chớp sáng).
 
 ## Nội dung bổ sung gần nhất (2026-12-18)
 - `phys.materials` dải choi: thêm `ph.choi.101-108` (đồng xu, đinh, gương, ô kính, núi, nĩa, cùng 2 câu ghép).

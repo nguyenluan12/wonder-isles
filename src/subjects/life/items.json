@@ -11137,28 +11137,28 @@
     "tier": "mam",
     "difficulty": 1,
     "minigame": "multiple-choice",
-    "prompt": "Con nào sống dưới nước?",
+    "prompt": "Con nào sống dưới biển?",
     "promptLang": "vi-VN",
     "hints": [
-      "Con vật này có vây và đuôi để bơi.",
-      "Nó không sống được trên cạn.",
-      "Con cá sống dưới nước!"
+      "Biển có rất nhiều nước mặn.",
+      "Con vật này có tám cái chân dài, bơi dưới biển.",
+      "Con bạch tuộc sống dưới biển!"
     ],
     "payload": {
       "choices": [
         {
           "id": "w1",
-          "asset": "chicken",
+          "asset": "cow",
+          "errorTag": "life.animals"
+        },
+        {
+          "id": "w0",
+          "asset": "dog",
           "errorTag": "life.animals"
         },
         {
           "id": "a",
-          "asset": "fish"
-        },
-        {
-          "id": "w0",
-          "asset": "cat",
-          "errorTag": "life.animals"
+          "asset": "octopus"
         }
       ],
       "answerId": "a"

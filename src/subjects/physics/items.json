@@ -3770,9 +3770,9 @@
     "prompt": "Vật nào tự phát ra ánh sáng?",
     "promptLang": "vi-VN",
     "hints": [
-      "Vật tự phát sáng thì sáng cả trong phòng tối.",
-      "Mặt trăng chỉ hắt lại ánh sáng Mặt Trời, không tự phát sáng.",
-      "Tự phát sáng: mặt trời, ngọn nến đang cháy."
+      "Vật nào tự tỏa ra ánh sáng, kể cả trong phòng tối?",
+      "Mặt trăng và cái gương chỉ hắt lại ánh sáng của vật khác.",
+      "Đèn pin và ngôi sao tự phát sáng; mặt trăng và gương thì không."
     ],
     "payload": {
       "bins": [
@@ -3790,19 +3790,26 @@
       "items": [
         {
           "card": {
-            "asset": "sun"
+            "asset": "flashlight"
           },
           "bin": "sang"
         },
         {
           "card": {
-            "asset": "candle"
+            "asset": "star"
           },
           "bin": "sang"
         },
         {
           "card": {
-            "asset": "spoon"
+            "asset": "moon"
+          },
+          "bin": "khong",
+          "errorTag": "physics.moon-glows"
+        },
+        {
+          "card": {
+            "asset": "mirror"
           },
           "bin": "khong"
         }

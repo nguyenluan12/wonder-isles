@@ -66,6 +66,15 @@ describe.each(SUBJECTS.map((s) => [s.id, s] as [string, SubjectModule]))("subjec
     }
   });
 
+  it("has no two bank items that are exactly the same question", () => {
+    const seen = new Map<string, string>();
+    for (const item of subject.items ?? []) {
+      const key = JSON.stringify([item.skillId, item.tier, item.minigame, item.prompt, item.payload]);
+      expect(seen.get(key), `${item.id} lặp lại ${seen.get(key)}`).toBeUndefined();
+      seen.set(key, item.id);
+    }
+  });
+
   it("has enough bank items for a full challenge in every region and tier", () => {
     if (subject.generate) return;
     for (const region of subject.regions) {
