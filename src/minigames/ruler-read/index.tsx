@@ -95,6 +95,8 @@ export function RulerSvg({
           y={78}
           textAnchor="middle"
           className="ruler-num"
+          // Thước dài bị thu nhỏ trên điện thoại: chữ số to hơn để vẫn dễ đọc.
+          style={marks > 12 ? { fontSize: 16 } : undefined}
         >
           {cm}
         </text>
