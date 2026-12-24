@@ -15485,5 +15485,611 @@
       ],
       "answerId": "a"
     }
+  },
+  {
+    "id": "vi.mam.107",
+    "skillId": "vi.letters",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "pattern-next",
+    "prompt": "Chữ cái nào còn thiếu trong bảng chữ cái?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc to các chữ cái theo thứ tự: a, ă, â, b, c…",
+      "Hát bài bảng chữ cái thật chậm rồi dừng ở ô dấu hỏi.",
+      "Sau chữ â là chữ b."
+    ],
+    "payload": {
+      "cells": [
+        {
+          "text": "a"
+        },
+        {
+          "text": "ă"
+        },
+        {
+          "text": "â"
+        },
+        null
+      ],
+      "choices": [
+        {
+          "id": "w1",
+          "text": "c",
+          "errorTag": "vi.alphabet"
+        },
+        {
+          "id": "a",
+          "text": "b"
+        },
+        {
+          "id": "w0",
+          "text": "d",
+          "errorTag": "vi.alphabet"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.mam.108",
+    "skillId": "vi.letters",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "pattern-next",
+    "prompt": "Chữ cái nào còn thiếu trong bảng chữ cái?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc to các chữ cái theo thứ tự: a, ă, â, b, c…",
+      "Hát bài bảng chữ cái thật chậm rồi dừng ở ô dấu hỏi.",
+      "Sau chữ b là chữ c."
+    ],
+    "payload": {
+      "cells": [
+        {
+          "text": "ă"
+        },
+        {
+          "text": "â"
+        },
+        {
+          "text": "b"
+        },
+        null
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "c"
+        },
+        {
+          "id": "w0",
+          "text": "k",
+          "errorTag": "vi.alphabet"
+        },
+        {
+          "id": "w1",
+          "text": "d",
+          "errorTag": "vi.alphabet"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.mam.109",
+    "skillId": "vi.letters",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "pattern-next",
+    "prompt": "Chữ cái nào còn thiếu trong bảng chữ cái?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc to các chữ cái theo thứ tự: a, ă, â, b, c…",
+      "Hát bài bảng chữ cái thật chậm rồi dừng ở ô dấu hỏi.",
+      "Sau chữ d là chữ đ."
+    ],
+    "payload": {
+      "cells": [
+        {
+          "text": "b"
+        },
+        {
+          "text": "c"
+        },
+        {
+          "text": "d"
+        },
+        null
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "e",
+          "errorTag": "vi.alphabet"
+        },
+        {
+          "id": "w1",
+          "text": "ê",
+          "errorTag": "vi.alphabet"
+        },
+        {
+          "id": "a",
+          "text": "đ"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.mam.110",
+    "skillId": "vi.letters",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "pattern-next",
+    "prompt": "Chữ cái nào còn thiếu trong bảng chữ cái?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc to các chữ cái theo thứ tự: a, ă, â, b, c…",
+      "Hát bài bảng chữ cái thật chậm rồi dừng ở ô dấu hỏi.",
+      "Sau chữ k là chữ l."
+    ],
+    "payload": {
+      "cells": [
+        {
+          "text": "h"
+        },
+        {
+          "text": "i"
+        },
+        {
+          "text": "k"
+        },
+        null
+      ],
+      "choices": [
+        {
+          "id": "w1",
+          "text": "n",
+          "errorTag": "vi.alphabet"
+        },
+        {
+          "id": "a",
+          "text": "l"
+        },
+        {
+          "id": "w0",
+          "text": "m",
+          "errorTag": "vi.alphabet"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.mam.111",
+    "skillId": "vi.letters",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "pattern-next",
+    "prompt": "Chữ cái nào còn thiếu trong bảng chữ cái?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc to các chữ cái theo thứ tự: a, ă, â, b, c…",
+      "Hát bài bảng chữ cái thật chậm rồi dừng ở ô dấu hỏi.",
+      "Sau chữ ơ là chữ p."
+    ],
+    "payload": {
+      "cells": [
+        {
+          "text": "o"
+        },
+        {
+          "text": "ô"
+        },
+        {
+          "text": "ơ"
+        },
+        null
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "p"
+        },
+        {
+          "id": "w0",
+          "text": "q",
+          "errorTag": "vi.alphabet"
+        },
+        {
+          "id": "w1",
+          "text": "r",
+          "errorTag": "vi.alphabet"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.mam.112",
+    "skillId": "vi.letters",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "pattern-next",
+    "prompt": "Chữ cái nào còn thiếu trong bảng chữ cái?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc to các chữ cái theo thứ tự: a, ă, â, b, c…",
+      "Hát bài bảng chữ cái thật chậm rồi dừng ở ô dấu hỏi.",
+      "Sau chữ e là chữ ê."
+    ],
+    "payload": {
+      "cells": [
+        {
+          "text": "d"
+        },
+        {
+          "text": "đ"
+        },
+        {
+          "text": "e"
+        },
+        null
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "g",
+          "errorTag": "vi.alphabet"
+        },
+        {
+          "id": "w1",
+          "text": "h",
+          "errorTag": "vi.alphabet"
+        },
+        {
+          "id": "a",
+          "text": "ê"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.choi.124",
+    "skillId": "vi.letters",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "pattern-next",
+    "prompt": "Chữ cái nào còn thiếu trong bảng chữ cái?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc to các chữ cái theo thứ tự: a, ă, â, b, c…",
+      "Hát bài bảng chữ cái thật chậm rồi dừng ở ô dấu hỏi.",
+      "Sau chữ b là chữ c."
+    ],
+    "payload": {
+      "cells": [
+        {
+          "text": "â"
+        },
+        {
+          "text": "b"
+        },
+        null,
+        {
+          "text": "d"
+        },
+        {
+          "text": "đ"
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "k",
+          "errorTag": "vi.alphabet"
+        },
+        {
+          "id": "w1",
+          "text": "e",
+          "errorTag": "vi.alphabet"
+        },
+        {
+          "id": "a",
+          "text": "c"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.choi.125",
+    "skillId": "vi.letters",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "pattern-next",
+    "prompt": "Chữ cái nào còn thiếu trong bảng chữ cái?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc to các chữ cái theo thứ tự: a, ă, â, b, c…",
+      "Hát bài bảng chữ cái thật chậm rồi dừng ở ô dấu hỏi.",
+      "Sau chữ g là chữ h."
+    ],
+    "payload": {
+      "cells": [
+        {
+          "text": "e"
+        },
+        {
+          "text": "ê"
+        },
+        {
+          "text": "g"
+        },
+        null,
+        {
+          "text": "i"
+        }
+      ],
+      "choices": [
+        {
+          "id": "w1",
+          "text": "l",
+          "errorTag": "vi.alphabet"
+        },
+        {
+          "id": "a",
+          "text": "h"
+        },
+        {
+          "id": "w0",
+          "text": "k",
+          "errorTag": "vi.alphabet"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.choi.126",
+    "skillId": "vi.letters",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "pattern-next",
+    "prompt": "Chữ cái nào còn thiếu trong bảng chữ cái?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc to các chữ cái theo thứ tự: a, ă, â, b, c…",
+      "Hát bài bảng chữ cái thật chậm rồi dừng ở ô dấu hỏi.",
+      "Sau chữ k là chữ l."
+    ],
+    "payload": {
+      "cells": [
+        {
+          "text": "k"
+        },
+        null,
+        {
+          "text": "m"
+        },
+        {
+          "text": "n"
+        },
+        {
+          "text": "o"
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "l"
+        },
+        {
+          "id": "w0",
+          "text": "i",
+          "errorTag": "vi.alphabet"
+        },
+        {
+          "id": "w1",
+          "text": "ô",
+          "errorTag": "vi.alphabet"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.choi.127",
+    "skillId": "vi.letters",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "pattern-next",
+    "prompt": "Chữ cái nào còn thiếu trong bảng chữ cái?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc to các chữ cái theo thứ tự: a, ă, â, b, c…",
+      "Hát bài bảng chữ cái thật chậm rồi dừng ở ô dấu hỏi.",
+      "Sau chữ ô là chữ ơ."
+    ],
+    "payload": {
+      "cells": [
+        {
+          "text": "o"
+        },
+        {
+          "text": "ô"
+        },
+        null,
+        {
+          "text": "p"
+        },
+        {
+          "text": "q"
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "r",
+          "errorTag": "vi.alphabet"
+        },
+        {
+          "id": "w1",
+          "text": "s",
+          "errorTag": "vi.alphabet"
+        },
+        {
+          "id": "a",
+          "text": "ơ"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.choi.128",
+    "skillId": "vi.letters",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "pattern-next",
+    "prompt": "Chữ cái nào còn thiếu trong bảng chữ cái?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc to các chữ cái theo thứ tự: a, ă, â, b, c…",
+      "Hát bài bảng chữ cái thật chậm rồi dừng ở ô dấu hỏi.",
+      "Sau chữ s là chữ t."
+    ],
+    "payload": {
+      "cells": [
+        {
+          "text": "q"
+        },
+        {
+          "text": "r"
+        },
+        {
+          "text": "s"
+        },
+        null,
+        {
+          "text": "u"
+        }
+      ],
+      "choices": [
+        {
+          "id": "w1",
+          "text": "ư",
+          "errorTag": "vi.alphabet"
+        },
+        {
+          "id": "a",
+          "text": "t"
+        },
+        {
+          "id": "w0",
+          "text": "l",
+          "errorTag": "vi.alphabet"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.choi.129",
+    "skillId": "vi.letters",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "pattern-next",
+    "prompt": "Chữ cái nào còn thiếu trong bảng chữ cái?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc to các chữ cái theo thứ tự: a, ă, â, b, c…",
+      "Hát bài bảng chữ cái thật chậm rồi dừng ở ô dấu hỏi.",
+      "Trước chữ ư là chữ u."
+    ],
+    "payload": {
+      "cells": [
+        null,
+        {
+          "text": "ư"
+        },
+        {
+          "text": "v"
+        },
+        {
+          "text": "x"
+        },
+        {
+          "text": "y"
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "u"
+        },
+        {
+          "id": "w0",
+          "text": "ă",
+          "errorTag": "vi.alphabet"
+        },
+        {
+          "id": "w1",
+          "text": "t",
+          "errorTag": "vi.alphabet"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.choi.130",
+    "skillId": "vi.letters",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "pattern-next",
+    "prompt": "Chữ cái nào còn thiếu trong bảng chữ cái?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc to các chữ cái theo thứ tự: a, ă, â, b, c…",
+      "Hát bài bảng chữ cái thật chậm rồi dừng ở ô dấu hỏi.",
+      "Trước chữ e là chữ đ."
+    ],
+    "payload": {
+      "cells": [
+        null,
+        {
+          "text": "e"
+        },
+        {
+          "text": "ê"
+        },
+        {
+          "text": "g"
+        },
+        {
+          "text": "h"
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "d",
+          "errorTag": "vi.alphabet"
+        },
+        {
+          "id": "w1",
+          "text": "i",
+          "errorTag": "vi.alphabet"
+        },
+        {
+          "id": "a",
+          "text": "đ"
+        }
+      ],
+      "answerId": "a"
+    }
   }
 ]
