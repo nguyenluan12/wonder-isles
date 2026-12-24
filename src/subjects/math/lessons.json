@@ -1093,6 +1093,34 @@
             "answerId": "b"
           }
         }
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.cho-dong-ho.choi.3",
+          "skillId": "math.money",
+          "tier": "choi",
+          "difficulty": 1,
+          "minigame": "money-pay",
+          "prompt": "Mua gói kẹo giá 7.000 đồng. Chạm vào tờ tiền để trả đúng số tiền nhé!",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Chạm tờ tiền trong ví để đưa cô bán hàng; chạm tờ đã đưa để lấy lại.",
+            "Bắt đầu bằng tờ 5.000 đồng, rồi thêm tờ nhỏ hơn.",
+            "Ví dụ: 5.000 + 2.000 = 7.000."
+          ],
+          "payload": {
+            "price": 7000,
+            "notes": [
+              1000,
+              2000,
+              5000,
+              10000
+            ],
+            "asset": "candy",
+            "name": "gói kẹo"
+          }
+        }
       }
     ]
   },

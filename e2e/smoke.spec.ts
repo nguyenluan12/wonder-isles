@@ -228,7 +228,7 @@ test("a 5-year-old in Bãi Hình Khối finds the missing fruit in a repeating r
   await expect(row.locator("[data-filled]")).toBeVisible();
 });
 
-test("a 7-year-old in Chợ Đồng Hồ sets the short hand to 4 o'clock, then reads a clock", async ({ page }) => {
+test("a 7-year-old in Chợ Đồng Hồ sets the short hand to 4 o'clock, reads a clock and pays for sweets", async ({ page }) => {
   await restoreChild(page, "Ti", 7, ["rung-cong-tru", "bai-hinh-khoi", "nui-nhan-chia"]);
   await page.getByRole("button", { name: /Đảo Số Học/ }).click();
   await page.getByRole("button", { name: /Chợ Đồng Hồ/ }).click();
@@ -246,6 +246,12 @@ test("a 7-year-old in Chợ Đồng Hồ sets the short hand to 4 o'clock, then 
   await expect(next).toBeVisible();
   while (await next.isVisible()) await next.click();
   await page.getByRole("button", { name: "8 giờ" }).click();
+  // Trả đúng 7.000 đồng cho gói kẹo: 5.000 + 2.000.
+  const wallet = page.getByRole("group", { name: "Ví của em" });
+  await wallet.getByRole("button", { name: "Tờ 5.000 đồng" }).click();
+  await wallet.getByRole("button", { name: "Tờ 2.000 đồng" }).click();
+  await expect(page.getByRole("group", { name: "Em đưa" })).toContainText("7.000 đồng");
+  await page.getByRole("button", { name: "Trả tiền" }).click();
   await expect(page.getByRole("heading", { name: "Khám phá xong!" })).toBeVisible();
 });
 
