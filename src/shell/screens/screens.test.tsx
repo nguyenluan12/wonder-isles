@@ -145,6 +145,23 @@ describe("region screen", () => {
     expect(await screen.findByRole("button", { name: "Rương đã mở" })).toBeDisabled();
   });
 
+  it("offers a calm breathing break with the companion in Nhà Cây Bạn Bè only", async () => {
+    const won = { kind: "challenge" as const, firstTryCorrect: 7, firstTryTotal: 7, ratio: 1, itemsUsed: 7, stars: 3 as const, shells: 12, errorTags: [], skills: {} };
+    await renderApp("#/region/nha-cay-ban-be", async (s) => {
+      await withChild(7)(s);
+      await s.getState().finishSession("lang-cua-em", "lang-cua-em.challenge", won);
+    });
+    const story = await screen.findByRole("dialog", { name: /Chuyện ở Nhà Cây Bạn Bè/ });
+    fireEvent.click(within(story).getByRole("button", { name: "Nghe tiếp" }));
+    fireEvent.click(within(story).getByRole("button", { name: "Nghe tiếp" }));
+    fireEvent.click(within(story).getByRole("button", { name: "Lên đường!" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Thở cùng Rồng Lửa" }));
+    const dialog = await screen.findByRole("dialog", { name: "Thở cùng Rồng Lửa" });
+    expect(dialog).toHaveTextContent("Hít vào");
+    fireEvent.click(within(dialog).getByRole("button", { name: "Dừng" }));
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "Thở cùng Rồng Lửa" })).toBeNull());
+  });
+
   it("shows a unit banner with progress and a Bắt đầu tag over the current stop", async () => {
     await renderApp("#/region/rung-cong-tru", async (store) => {
       await withChild()(store);

@@ -421,6 +421,9 @@ Kỹ năng `math.geometry` [tan], bộ sinh `subjects/math/geometry.ts`: d1–2 
 - Thẻ lỗi `heat.hotcold|safety|clothes|state|conduct|thermometer|temps` (có mẹo ở nhà). Hộ Vệ Chim Cánh Cụt quàng khăn (`scarf` trong `guardians.tsx`). Khóa hình mới: `soup`, `kettle`, `steam`, `hot-face`, `cold-face`, `chocolate`, `butter`, `shirt`.
 - Khu nhà: bộ sưu tập **Mùa Đông Ấm Áp** `mua-dong` (cốc ca cao, khăn len, găng tay len, nến thơm, nhiệt kế treo tường, người tuyết ở Vườn/Sân chơi) — xong được ở phòng khách hoặc phòng ngủ. E2E bé 8 tuổi đọc nhiệt kế ở Vườn Nhiệt Độ.
 
+## Thở cùng thú (2026-12-24)
+`components/BreathingBreak.tsx`: thú phồng lên khi hít vào, xẹp xuống khi thở ra (`BREATH_PHASE_MS` 4 s, `BREATH_CYCLES` 3), giọng đọc từng nhịp; xong hỏi "Em thấy dễ chịu hơn chưa?" (Dễ chịu rồi / Thở thêm lần nữa), dừng được bất cứ lúc nào; không điểm, không thưởng. Nút "Thở cùng {thú}" ở màn vùng có trong `CALM_REGIONS` (`RegionScreen.tsx`, hiện là Nhà Cây Bạn Bè). Có thể đặt thêm ở khu nhà nếu muốn.
+
 ## Xưởng câu hỏi: dạng "Tìm quy luật" (2026-12-24)
 Kind `pattern`: `answers` = cả dãy 4–10 ô (kể cả ô ẩn), `patternGap` = ô ẩn (≥1), `patternImages` tự gắn theo tên (`withPictures`). Phương án sai: các thứ khác trong dãy (`pattern.repeat`); dãy toàn số thì ± bước (`pattern.number`). `repeatUnit` tìm nhóm lặp ngắn nhất để gợi ý bậc 2. Dán: `Câu hỏi | quy luật: táo, chuối, táo, [chuối]`. Schema `answers` nâng tối đa 10 phần tử. Phiếu in: hàng ô có hình, ô ẩn là chỗ trống. Phiếu Toán và "Tạo nhanh đề Toán" có thêm dãy số (`WorksheetProblem.sequence`, chỉ dãy có ô trống ở cuối; không cho Mầm).
 

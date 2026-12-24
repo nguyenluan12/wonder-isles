@@ -1102,5 +1102,16 @@
     "rooms": "Các phòng",
     "emptyHouse": "Bạn ấy chưa bày đồ nào. Lần sau ghé lại nhé!",
     "back": "Về các nhà"
+  },
+  "breath": {
+    "title": "Thở cùng {{name}}",
+    "open": "Thở cùng {{name}}",
+    "in": "Hít vào thật sâu…",
+    "out": "Thở ra thật chậm…",
+    "count": "Nhịp {{n}}/{{total}}",
+    "ask": "Em thấy dễ chịu hơn chưa?",
+    "better": "Dễ chịu rồi!",
+    "again": "Thở thêm lần nữa",
+    "stop": "Dừng"
   }
 }

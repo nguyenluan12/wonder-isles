@@ -4,7 +4,8 @@ import { useTranslation } from "react-i18next";
 import { Navigate, useNavigate, useParams } from "react-router";
 import { isNodeUnlocked, isRegionUnlocked } from "../../core/progression";
 import { Asset } from "../components/Asset";
-import { Companion } from "../components/Companion";
+import { Companion, SPECIES_NAMES } from "../components/Companion";
+import { BreathingBreak } from "../components/BreathingBreak";
 import { RegionStory, storySeen } from "../components/RegionStory";
 import { TopBar } from "../components/TopBar";
 import { companionOf, findRegion, regionStatus, regionsForTier, useActive } from "../hooks";
@@ -22,6 +23,8 @@ const nodePoint = (i: number): [number, number] => [SWING[i % SWING.length], 110
 const DECOS = ["deco-tree", "deco-flower", "deco-bush", "deco-mushroom", "deco-rock", "deco-butterfly"];
 /** Rương đứng cạnh lối đi, lệch về phía giữa màn hình (không đè lên sao của chặng, không chung chỗ với cây cỏ). */
 const chestSide = (x: number) => (x > 50 ? x - 30 : x < 50 ? x + 30 : 74);
+/** Vùng có nút "Thở cùng thú" (bài tự bình tĩnh) — đi cùng nội dung cảm xúc. */
+const CALM_REGIONS = new Set(["nha-cay-ban-be"]);
 const sideOf = (x: number, i: number) => (x > 50 ? 12 : x < 50 ? 88 : i % 2 ? 14 : 86);
 
 export function RegionScreen() {
@@ -29,6 +32,7 @@ export function RegionScreen() {
   const navigate = useNavigate();
   const { regionId = "" } = useParams();
   const { profile, progress } = useActive();
+  const [breathing, setBreathing] = useState(false);
   const [storyDone, setStoryDone] = useState(false);
   const found = findRegion(regionId);
   if (!found) return <Navigate to="/map" replace />;
@@ -62,6 +66,15 @@ export function RegionScreen() {
           <GuardianFace regionId={region.id} size="xxl" decorative />
         </span>
       </section>
+
+      {CALM_REGIONS.has(region.id) && (
+        <button type="button" className="btn breath-open" onClick={() => setBreathing(true)}>
+          <Asset k="feel-calm" size="sm" decorative /> {t("breath.open", { name: SPECIES_NAMES[profile.companionSpecies] })}
+        </button>
+      )}
+      {breathing && (
+        <BreathingBreak {...companionOf(profile, progress)} petName={SPECIES_NAMES[profile.companionSpecies]} onClose={() => setBreathing(false)} />
+      )}
 
       {status.foggy && (
         <div className="fog-banner">

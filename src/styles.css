@@ -1563,3 +1563,15 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .sheet-pattern { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 6px 0; }
 .sheet-pattern li { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; min-width: 52px; padding: 4px 6px; border: 2px solid #cbd5e1; border-radius: 10px; }
 .sheet-pattern .sheet-blank { min-width: 40px; }
+
+/* Thở cùng thú */
+.breath-card { width: min(420px, 100%); display: grid; justify-items: center; gap: 10px; padding: 20px; background: #f0fdfa; border-radius: var(--radius); box-shadow: 0 8px 0 #0f766e33; text-align: center; }
+.breath-card h2 { margin: 0; }
+.breath-stage { position: relative; width: 220px; height: 220px; display: grid; place-items: center; }
+.breath-ring { position: absolute; inset: 20px; border-radius: 50%; background: radial-gradient(circle, #99f6e4 0%, #5eead480 60%, transparent 72%); }
+.breath-pet { position: relative; display: grid; place-items: center; }
+.breath-say { margin: 0; font-size: 1.5rem; font-weight: 800; color: #0f766e; }
+.breath-count { margin: 0; color: var(--ink-soft); font-weight: 700; }
+.breath-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.breath-open { display: inline-flex; align-items: center; gap: 6px; margin: 0 auto 10px; }
+
