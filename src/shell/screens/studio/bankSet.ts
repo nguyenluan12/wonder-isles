@@ -1,11 +1,11 @@
 import { assetDef } from "../../../assets/theme";
 import { questionProblem, type CustomQuestion } from "../../../content/custom";
-import type { Item, MultipleChoicePayload, Region, SubjectModule, ThermometerReadPayload, Tier } from "../../../content/types";
+import type { ClockSetPayload, Item, MultipleChoicePayload, Region, SubjectModule, ThermometerReadPayload, Tier } from "../../../content/types";
 import { thermoContext } from "../../../content/thermo";
 import { mulberry32, shuffle } from "../../../lib/random";
 
 const usable = (s: SubjectModule, region: Region, tier: Tier) =>
-  (s.items ?? []).filter((i) => (i.minigame === "multiple-choice" || i.minigame === "thermometer-read") && i.tier === tier && region.skills.includes(i.skillId));
+  (s.items ?? []).filter((i) => (i.minigame === "multiple-choice" || i.minigame === "thermometer-read" || i.minigame === "clock-set") && i.tier === tier && region.skills.includes(i.skillId));
 
 /** Câu đọc nhiệt kế → câu `thermo` (thang ngoài danh sách dựng sẵn sẽ bị lọc bỏ; hình gợi ý lạ thì bỏ hình). */
 function thermoQuestion(item: Item): Omit<CustomQuestion, "id"> {
@@ -33,6 +33,10 @@ export function bankQuestions(subjects: readonly SubjectModule[], regionId: stri
   return picked
     .map((item): Omit<CustomQuestion, "id"> => {
     if (item.minigame === "thermometer-read") return thermoQuestion(item);
+    if (item.minigame === "clock-set") {
+      const { hour, minute, move } = item.payload as ClockSetPayload;
+      return { kind: "clock", prompt: item.prompt, answers: [], clock: move === "both" ? { hour, minute, both: true } : { hour, minute }, ...(item.promptLang === "en-US" ? { lang: "en-US" as const } : {}) };
+    }
     const p = item.payload as MultipleChoicePayload;
     const ordered = [...p.choices].sort((a, b) => Number(b.id === p.answerId) - Number(a.id === p.answerId));
     const answers = ordered.map((c) => c.text ?? (c.asset ? assetDef(c.asset).label : ""));

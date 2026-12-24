@@ -36,6 +36,16 @@ describe("bankQuestions", () => {
     expect(thermo.some((q) => q.thermo!.context)).toBe(true);
   });
 
+  it("copies clock questions as clock questions, keeping whether the child sets both hands", () => {
+    const qs = bankQuestions(SUBJECTS, "lop-hoc-vui", "tan", 60, 3).filter((q) => q.kind === "clock");
+    expect(qs.length).toBeGreaterThanOrEqual(3);
+    for (const q of qs) {
+      expect(questionProblem({ id: "x", ...q })).toBeNull();
+      expect(previewItem({ id: "x", ...q })!.payload).toMatchObject({ move: "both" });
+    }
+    expect(qs.some((q) => q.prompt.startsWith("Set the clock"))).toBe(true);
+  });
+
   it("gives what there is when asking for more than the bank has", () => {
     const inBank = bankRegions(SUBJECTS, "mam").find((r) => r.region.id === "doi-am-thanh")!.count;
     expect(inBank).toBeLessThan(20);
