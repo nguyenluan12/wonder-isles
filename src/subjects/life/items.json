@@ -15270,5 +15270,119 @@
         }
       ]
     }
+  },
+  {
+    "id": "life.choi.329",
+    "skillId": "life.health",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "clock-set",
+    "prompt": "Ngủ sớm cho khỏe: Na đi ngủ lúc 9 giờ tối. Chỉnh đồng hồ nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Trẻ em cần ngủ đủ giấc, khoảng 10 tiếng mỗi đêm.",
+      "Kim ngắn chỉ giờ — chạm vào một số để đặt kim ngắn.",
+      "9 giờ: chạm vào số 9."
+    ],
+    "payload": {
+      "hour": 9,
+      "minute": 0,
+      "move": "hour"
+    }
+  },
+  {
+    "id": "life.choi.330",
+    "skillId": "life.health",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "clock-set",
+    "prompt": "Bin thức dậy lúc 6 giờ sáng để tập thể dục. Chỉnh đồng hồ nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Dậy sớm tập thể dục giúp cơ thể khỏe mạnh.",
+      "Kim ngắn chỉ giờ — chạm vào một số để đặt kim ngắn.",
+      "6 giờ: chạm vào số 6."
+    ],
+    "payload": {
+      "hour": 6,
+      "minute": 0,
+      "move": "hour"
+    }
+  },
+  {
+    "id": "life.choi.331",
+    "skillId": "life.health",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "clock-set",
+    "prompt": "Cả nhà ăn trưa lúc 11 giờ 30 phút. Chỉnh đồng hồ nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Ăn đúng giờ giúp bụng khỏe, không đau dạ dày.",
+      "Kim ngắn chỉ giờ — chạm vào một số để đặt kim ngắn.",
+      "11 giờ 30 phút: chạm vào số 11."
+    ],
+    "payload": {
+      "hour": 11,
+      "minute": 30,
+      "move": "hour"
+    }
+  },
+  {
+    "id": "life.tan.329",
+    "skillId": "life.health",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "clock-set",
+    "prompt": "Em đi ngủ lúc 9 giờ 30 phút để ngủ đủ giấc. Chỉnh đồng hồ nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Ngủ đủ giấc giúp em lớn nhanh và học tốt.",
+      "Kim ngắn chỉ giờ, kim dài chỉ phút. Chọn kim rồi chạm vào số.",
+      "9 giờ 30 phút: kim ngắn chạm số 9, kim dài chạm số 6."
+    ],
+    "payload": {
+      "hour": 9,
+      "minute": 30,
+      "move": "both"
+    }
+  },
+  {
+    "id": "life.tan.330",
+    "skillId": "life.health",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "clock-set",
+    "prompt": "Em đánh răng buổi tối lúc 8 giờ 45 phút. Chỉnh đồng hồ nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đánh răng trước khi ngủ để răng không bị sâu.",
+      "Kim ngắn chỉ giờ, kim dài chỉ phút. Chọn kim rồi chạm vào số.",
+      "8 giờ 45 phút: kim ngắn chạm số 8, kim dài chạm số 9."
+    ],
+    "payload": {
+      "hour": 8,
+      "minute": 45,
+      "move": "both"
+    }
+  },
+  {
+    "id": "life.tan.331",
+    "skillId": "life.health",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "clock-set",
+    "prompt": "Giờ ra chơi vận động bắt đầu lúc 9 giờ 15 phút. Chỉnh đồng hồ nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vận động giữa giờ giúp em tỉnh táo.",
+      "Kim ngắn chỉ giờ, kim dài chỉ phút. Chọn kim rồi chạm vào số.",
+      "9 giờ 15 phút: kim ngắn chạm số 9, kim dài chạm số 3."
+    ],
+    "payload": {
+      "hour": 9,
+      "minute": 15,
+      "move": "both"
+    }
   }
 ]
