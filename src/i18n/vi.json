@@ -283,7 +283,14 @@
     "length_ruler": "Đọc thước chưa đúng (quên trừ vạch bắt đầu)",
     "viet_synonym": "Chưa chọn đúng từ cùng nghĩa",
     "viet_sentence-type": "Nhầm kiểu câu (Ai là gì? / Ai làm gì? / Ai thế nào?)",
-    "viet_comparison": "Chưa nhận ra hình ảnh so sánh"
+    "viet_comparison": "Chưa nhận ra hình ảnh so sánh",
+    "heat_hotcold": "Chưa phân biệt vật nóng, vật lạnh và nguồn nhiệt",
+    "heat_safety": "Chưa biết tránh bỏng khi gặp vật nóng",
+    "heat_clothes": "Chưa chọn đồ mặc hợp với trời nóng, lạnh",
+    "heat_state": "Nhầm sự tan chảy, đông đặc, bay hơi, ngưng tụ",
+    "heat_conduct": "Chưa phân biệt vật dẫn nhiệt tốt và dẫn nhiệt kém",
+    "heat_thermometer": "Đọc nhiệt kế chưa đúng (nhầm số độ của mỗi vạch)",
+    "heat_temps": "Chưa nhớ các mốc nhiệt độ quen thuộc"
   },
   "minigame": {
     "listenAgain": "Nghe lại",
@@ -310,7 +317,10 @@
     "hazardsLeft": "Còn {{left}} chỗ nguy hiểm — tìm tiếp nhé!",
     "hazardDone": "Giỏi quá! Em đã tìm ra hết chỗ nguy hiểm.",
     "ruler": "Thước kẻ: {{label}} đặt từ vạch {{start}} đến vạch {{end}}",
-    "rulerUnit": "Đơn vị: xăng-ti-mét (cm)"
+    "rulerUnit": "Đơn vị: xăng-ti-mét (cm)",
+    "thermo": "Nhiệt kế: từ {{min}} đến {{max}} độ C, mỗi vạch nhỏ {{step}} độ",
+    "thermoOf": "Nhiệt kế đo {{what}}: từ {{min}} đến {{max}} độ C, mỗi vạch nhỏ {{step}} độ",
+    "thermoUnit": "Đơn vị: độ C (°C)"
   },
   "placement": {
     "title": "Kiểm tra hành trang!",
@@ -633,7 +643,8 @@
       "vuon-co-the": "Ta là bác sĩ của vườn: ai muốn khỏe phải biết giữ gìn cơ thể.",
       "pho-an-toan": "Đèn trên đầu ta lúc xanh, lúc vàng, lúc đỏ — đi trên phố phải nhìn thật kỹ!",
       "rung-thien-nhien": "Ta giữ rừng qua bốn mùa nắng mưa, cây cối và muông thú đều là bạn của ta.",
-      "lang-cua-em": "Sáng nào ta cũng gáy gọi cả làng dậy: ông bà, bố mẹ, thầy cô và các bạn."
+      "lang-cua-em": "Sáng nào ta cũng gáy gọi cả làng dậy: ông bà, bố mẹ, thầy cô và các bạn.",
+      "vuon-nhiet-do": "Ta đứng giữa băng tuyết mà vẫn ấm — vì ta biết thứ gì giữ nhiệt, thứ gì không."
     }
   },
   "evolve": {
@@ -791,7 +802,14 @@
     "length_ruler": "Lấy thước kẻ và bút chì: đặt bút ở vạch 0 rồi đọc số ở đầu bút. Sau đó đặt bút bắt đầu ở vạch 2 — hỏi con: bút có dài thêm không? Đếm từng khoảng 1 cm từ đầu này đến đầu kia.",
     "viet_synonym": "Chơi “nói cách khác”: bố mẹ nói một từ (to lớn, chăm chỉ, đất nước), con tìm từ cùng nghĩa (khổng lồ, siêng năng, Tổ quốc). Đổi vai cho con đố lại.",
     "viet_sentence-type": "Đọc một câu trong truyện, hỏi con: phần sau trả lời câu hỏi nào — “là gì?”, “làm gì?” hay “thế nào?”. Mỗi tối thử 3 câu.",
-    "viet_comparison": "Cùng con ngắm đồ vật và nói câu có “như”: “Mặt trăng tròn như cái đĩa”, “Tóc bà trắng như cước”. Thi xem ai nghĩ ra so sánh hay hơn."
+    "viet_comparison": "Cùng con ngắm đồ vật và nói câu có “như”: “Mặt trăng tròn như cái đĩa”, “Tóc bà trắng như cước”. Thi xem ai nghĩ ra so sánh hay hơn.",
+    "heat_hotcold": "Cho con chạm (an toàn) vào cốc nước ấm và cốc nước mát, nói “nóng – lạnh”. Ra nắng rồi vào bóng râm để con cảm nhận Mặt Trời là nguồn nhiệt.",
+    "heat_safety": "Dạy con quy tắc “bốc khói là nóng — chờ nguội”. Để con thấy bố mẹ dùng găng tay, lót nồi khi bê đồ nóng, và giữ con xa bếp đang đun.",
+    "heat_clothes": "Mỗi sáng cùng con xem thời tiết (hoặc nhiệt kế ngoài cửa) rồi để con tự chọn áo: rét thì áo khoác, khăn, tất; nóng thì áo mỏng, mũ rộng vành.",
+    "heat_state": "Làm đá trong tủ lạnh cùng con (đông đặc), để đá ra đĩa xem tan (tan chảy), phơi khăn ướt xem khô (bay hơi), úp nắp lên nồi nước ấm xem giọt nước đọng (ngưng tụ).",
+    "heat_conduct": "Thả một thìa inox và một thìa gỗ vào cốc nước ấm, sau một phút cho con sờ cán: thìa kim loại ấm hơn — kim loại dẫn nhiệt tốt, gỗ dẫn nhiệt kém.",
+    "heat_thermometer": "Trước khi đọc, hỏi con “từ số này đến số kia có mấy khoảng? mỗi vạch là mấy độ?”. Treo một nhiệt kế trong nhà và cùng con đọc mỗi sáng.",
+    "heat_temps": "Ghi lên tủ lạnh ba mốc: nước đá 0 °C, cơ thể người 37 °C, nước sôi 100 °C. Khi con đo nhiệt độ, hỏi “cao hơn hay thấp hơn 37?”."
   },
   "assign": {
     "title": "Giao bài",

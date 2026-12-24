@@ -28,6 +28,8 @@ type Def = {
   cap?: boolean;
   /** Tai màu sẫm và quầng mắt (Gấu Trúc). */
   panda?: boolean;
+  /** Khăn len đỏ quàng cổ, một vạt buông xuống (Chim Cánh Cụt). */
+  scarf?: boolean;
 };
 
 /** Cánh dơi bên trái: từ vai xòe ra, mép dưới lượn sóng ba múi. */
@@ -63,6 +65,8 @@ export const GUARDIANS: Record<string, Def> = {
   // Hải Ly Thợ Mộc: nâu cam, tai tròn, ria, kính bảo hộ (Xưởng Thước Đo).
   "xuong-thuoc-do": { p: pal("#b45309", "#f59e0b", "#78350f", "#2b1405", "#fde68a", "#0ea5e9", "#075985", "#1e293b"), ears: "round", snout: "muzzle", whiskers: true, glasses: true },
   // Gà Trống gáy sáng: thân cam, mào đỏ, mỏ vàng (Làng Của Em).
+  // Chim Cánh Cụt quàng khăn len: thân xanh than, bụng trắng, mỏ cam (Vườn Nhiệt Độ).
+  "vuon-nhiet-do": { p: pal("#334155", "#64748b", "#1e293b", "#0f172a", "#f8fafc", "#f97316", "#9a3412", "#0f172a"), snout: "beak", scarf: true },
   "lang-cua-em": { p: pal("#f97316", "#fdba74", "#c2410c", "#431407", "#fef3c7", "#dc2626", "#7f1d1d", "#1e293b"), ears: "crest", snout: "beak" },
   // Sóc Rừng tai chỏm lông (Rừng Thiên Nhiên).
   "rung-thien-nhien": { p: pal("#c2410c", "#fb923c", "#9a3412", "#431407", "#fed7aa", "#65a30d", "#3f6212", "#451a03"), ears: "tuft", snout: "muzzle", whiskers: true },
@@ -206,6 +210,13 @@ export function GuardianArt({ regionId, mood = "idle" }: { regionId: string; moo
         {/* thân */}
         <path d={def.robot ? ROBOT : BODY} fill={u("body")} stroke={p.line} strokeWidth={S} strokeLinejoin="round" />
         {!def.robot && <ellipse cx={60} cy={90} rx={27} ry={19} fill={u("belly")} opacity={0.9} />}
+        {def.scarf && (
+          <g className="g-scarf" stroke={p.line} strokeWidth={2} strokeLinejoin="round">
+            <path d="M74 92 L80 111 L89 108 L82 90 Z" fill="#dc2626" />
+            <path d="M31 84 Q60 97 89 84 L89 93 Q60 106 31 93 Z" fill="#dc2626" />
+            <path d="M42 90 L42 98 M52 93 L52 101 M62 94 L62 102 M72 93 L72 101 M82 89 L82 97" stroke="#fecaca" strokeWidth={1.6} opacity={0.8} />
+          </g>
+        )}
         <Shine x={40} y={36} rx={10} ry={5} />
         {def.hood && (
           <path d="M17 72 C14 36 36 21 60 21 C84 21 106 36 103 72 C94 62 84 60 74 66 L60 58 L46 66 C36 60 26 62 17 72 Z" fill="#f8fafc" stroke={p.line} strokeWidth={1.6} strokeLinejoin="round" />

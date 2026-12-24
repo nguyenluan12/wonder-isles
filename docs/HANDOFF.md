@@ -413,6 +413,11 @@ Kỹ năng `math.geometry` [tan], bộ sinh `subjects/math/geometry.ts`: d1–2 
 ## Câu riêng của Hộ Vệ trong truyện mở đầu vùng (2026-12-24)
 `RegionStory`: cảnh 2 = `story.guardianIntro` + `story.region.<vùng>` + `story.guardianDare` (vùng tự soạn không có câu riêng → dùng `story.guardian` cũ). `registry.test.ts` bắt buộc mọi vùng trong `SUBJECTS` có câu riêng.
 
+## Vườn Nhiệt Độ — vùng Vật Lý thứ 5 (2026-12-24)
+`vuon-nhiet-do`, kỹ năng `phys.heat` cả 3 dải (`heat.<dải>.NNN`: Mầm 20 câu bằng hình — nóng/lạnh, mặc gì, tan chảy, an toàn khi gặp đồ nóng; Chồi 23 và Tán 23 — nhiệt kế, chuyển thể, dẫn nhiệt/cách nhiệt, mốc 0/37/100 °C, vòng tuần hoàn của nước). Script sinh ban đầu đã bỏ; JSON là bản gốc.
+- Kiểu chơi thứ 15 **`thermometer-read`**: payload `{min, max, step: 1|2|5, value, context?: {asset, label}, choices, answerId}`; thang là bội số của 10 (có số mỗi 10 độ), dài ≤ 110 độ, ≤ 60 vạch; `value` phải nằm trên một vạch. Gợi ý bậc 2 tô vạch có số ngay dưới đỉnh cột (`data-near`). Đáp án sai có lỗi "coi mỗi vạch là 1 độ".
+- Thẻ lỗi `heat.hotcold|safety|clothes|state|conduct|thermometer|temps` (có mẹo ở nhà). Hộ Vệ Chim Cánh Cụt quàng khăn (`scarf` trong `guardians.tsx`). Khóa hình mới: `soup`, `kettle`, `steam`, `hot-face`, `cold-face`, `chocolate`, `butter`, `shirt`.
+
 ## Ghi chú kỹ thuật dễ vấp
 - Máy không có giọng đọc của ngôn ngữ (thường gặp: tiếng Việt trên Android/Windows) → `createItemSource(..., playableHere)` (`shell/playable.ts`) ưu tiên câu khác thay cho câu "nghe rồi chọn"; chỉ dùng câu nghe khi vùng hết câu khác. Trong jsdom không có `speechSynthesis` nên test phiên chơi cũng né câu nghe.
 - Máy chủ dev thứ hai (khi người dùng đang chạy 5173): `npx vite --port 5188 --strictPort --bypass-lock`.

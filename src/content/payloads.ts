@@ -145,6 +145,28 @@ export const RulerReadPayloadSchema = z
   .refine((p) => p.start + p.length <= RULER_MAX_CM, "object must fit on the ruler")
   .refine(answerIdMatches, "answerId must match a choice");
 
+/** Nhiệt kế: thang dài tối đa 110 độ, tối đa 60 vạch nhỏ. */
+export const THERMO_MAX_SPAN = 110;
+
+/**
+ * Đọc nhiệt kế: thang từ `min` đến `max` (bội số của 10, có số ở mỗi 10 độ), mỗi vạch nhỏ `step` độ;
+ * cột đỏ dâng tới `value`. `context`: đang đo cái gì (cốc nước, trán bé…).
+ */
+export const ThermometerReadPayloadSchema = z
+  .object({
+    min: z.number().int().min(-30).max(90),
+    max: z.number().int().min(10).max(120),
+    step: z.union([z.literal(1), z.literal(2), z.literal(5)]),
+    value: z.number().int(),
+    context: z.object({ asset: z.string().min(1), label: z.string().min(1) }).optional(),
+    choices: z.array(ChoiceSchema).min(2).max(4),
+    answerId: z.string().min(1),
+  })
+  .refine((p) => p.min % 10 === 0 && p.max % 10 === 0 && p.max > p.min, "scale runs in tens")
+  .refine((p) => p.max - p.min <= THERMO_MAX_SPAN && (p.max - p.min) / p.step <= 60, "scale too long")
+  .refine((p) => p.value >= p.min && p.value <= p.max && (p.value - p.min) % p.step === 0, "reading must sit on a mark")
+  .refine(answerIdMatches, "answerId must match a choice");
+
 /** Tìm chỗ nguy hiểm: đồ vật đặt trên một cảnh (x, y theo % khung), bé chạm vào hết những thứ nguy hiểm. */
 export const SpotHazardPayloadSchema = z
   .object({
@@ -202,4 +224,5 @@ export const PAYLOAD_SCHEMAS: Record<MiniGameType, z.ZodType> = {
   "sound-lab": SoundLabPayloadSchema,
   "spot-hazard": SpotHazardPayloadSchema,
   "ruler-read": RulerReadPayloadSchema,
+  "thermometer-read": ThermometerReadPayloadSchema,
 };

@@ -562,6 +562,56 @@ describe("ruler-read", () => {
   });
 });
 
+describe("thermometer-read", () => {
+  const payload = {
+    min: 0,
+    max: 50,
+    step: 2,
+    value: 26,
+    context: { asset: "cup", label: "cốc nước ấm" },
+    choices: [
+      { id: "a", text: "26" },
+      { id: "w0", text: "23", errorTag: "heat.thermometer" },
+      { id: "w1", text: "28", errorTag: "heat.thermometer" },
+    ],
+    answerId: "a",
+  };
+
+  it("draws a thermometer with a numbered mark every 10 degrees and the red column up to the reading", () => {
+    renderPlugin(makeItem("thermometer-read", payload));
+    const t = screen.getByRole("img", { name: "Nhiệt kế đo cốc nước ấm: từ 0 đến 50 độ C, mỗi vạch nhỏ 2 độ" });
+    expect([...t.querySelectorAll("[data-deg]")].map((e) => e.textContent)).toEqual(["0", "10", "20", "30", "40", "50"]);
+    expect(t.querySelectorAll("[data-tick]")).toHaveLength(26);
+    const column = t.querySelector("[data-column]")!;
+    expect(Number(column.getAttribute("data-level"))).toBeCloseTo(26 / 50);
+  });
+
+  it("scores the reading and tags a misread scale", () => {
+    const { onAnswer } = renderPlugin(makeItem("thermometer-read", payload));
+    fireEvent.click(screen.getByRole("button", { name: "23" }));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "heat.thermometer" });
+    fireEvent.click(screen.getByRole("button", { name: "26" }));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: true });
+  });
+
+  it("marks the numbered line just below the column from hint level 2", () => {
+    const { rerender } = renderPlugin(makeItem("thermometer-read", payload), 1);
+    expect(document.querySelector("[data-near]")).toBeNull();
+    const { Component } = getPlugin("thermometer-read");
+    rerender(<Component item={makeItem("thermometer-read", payload)} tier="choi" hintLevel={2} onAnswer={() => {}} />);
+    expect(document.querySelector("[data-near]")!.getAttribute("data-near")).toBe("20");
+  });
+
+  it("rejects a reading off the scale or between marks, and scales that are not in tens", () => {
+    const schema = getPlugin("thermometer-read").payloadSchema;
+    expect(schema.safeParse(payload).success).toBe(true);
+    expect(schema.safeParse({ ...payload, value: 60 }).success).toBe(false);
+    expect(schema.safeParse({ ...payload, value: 27 }).success).toBe(false);
+    expect(schema.safeParse({ ...payload, max: 45 }).success).toBe(false);
+    expect(schema.safeParse({ ...payload, min: -20, max: 110 }).success).toBe(false);
+  });
+});
+
 describe("sort-bins", () => {
   const payload = {
     bins: [

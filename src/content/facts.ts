@@ -136,6 +136,13 @@ export const FUN_FACTS: Record<string, readonly string[]> = {
     "Miền Bắc Việt Nam có bốn mùa, còn miền Nam có mùa mưa và mùa khô.",
     "Nòng nọc thở bằng mang như cá, lớn lên thành ếch lại thở bằng phổi.",
   ],
+  "vuon-nhiet-do": [
+    "Thân nhiệt của người khỏe mạnh khoảng 37 độ C — kẹp nhiệt kế vào nách khoảng 5 phút để đo.",
+    "Nước sôi ở 100 độ C và đông thành đá ở 0 độ C: hai mốc này giúp người ta chia vạch trên nhiệt kế.",
+    "Chim cánh cụt hoàng đế đứng sát vào nhau thành đàn hàng nghìn con, thay phiên vào giữa để sưởi ấm.",
+    "Mặt Trời là nguồn nhiệt lớn nhất của Trái Đất: không có nó, nước biển sẽ đóng băng hết.",
+    "Cán xoong nồi làm bằng nhựa hay gỗ vì chúng dẫn nhiệt kém — cầm vào không bị bỏng.",
+  ],
   "doi-am-thanh": [
     "Dơi kêu những tiếng rất cao mà tai người không nghe được, rồi nghe tiếng vang để “nhìn” đường trong đêm.",
     "Âm thanh đi trong nước nhanh gấp khoảng 4 lần trong không khí — cá voi gọi nhau được từ rất xa.",

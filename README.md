@@ -12,16 +12,16 @@ npm run build      # bản build PWA trong dist/
 Lần đầu chạy E2E cần cài trình duyệt cho Playwright: `npx playwright install chromium`.
 
 ## Có gì trong game
-- **5 đảo, 21 vùng:**
+- **5 đảo, 22 vùng:**
   - **Đảo Số Học (Toán):** Rừng Cộng Trừ, Bãi Hình Khối (hình phẳng, khối, góc), Núi Nhân Chia, Chợ Đồng Hồ (so sánh số, xem giờ, tiền Việt Nam), Xưởng Thước Đo (so sánh to–nhỏ, đọc thước, đổi đơn vị, phân số, chu vi – diện tích). Câu hỏi sinh tự động, không giới hạn.
   - **Đảo Chữ Việt:** Làng Chữ Cái, Phố Từ Ngữ, Vườn Vần, Thư Viện Truyện (331 câu).
   - **Đảo Ngôn Từ (Tiếng Anh):** Chợ Cảng, Vườn Thú, Nhà Của Em, Góc Truyện Tranh (373 câu).
-  - **Đảo Năng Lượng (Khoa học):** Hồ Chìm Nổi, Thung Lũng Nam Châm, Xưởng Ánh Sáng, Đồi Âm Thanh (403 câu).
+  - **Đảo Năng Lượng (Khoa học):** Hồ Chìm Nổi, Thung Lũng Nam Châm, Xưởng Ánh Sáng, Đồi Âm Thanh, Vườn Nhiệt Độ (469 câu).
   - **Đảo Cuộc Sống (Tự nhiên & Xã hội, kỹ năng an toàn):** Vườn Cơ Thể, Phố An Toàn, Rừng Thiên Nhiên, Làng Của Em (258 câu).
 - **Đảo Của Em:** do bố mẹ hoặc thầy cô tự soạn câu hỏi trong Xưởng câu hỏi.
 - **3 dải tuổi:** Mầm 4–5 (không cần biết đọc, có giọng đọc), Chồi 6–7, Tán 8–11. Sau khi tạo hồ sơ có bài "Kiểm tra hành trang" để xếp trình độ.
 - **Mỗi vùng có các bước:** Khám phá (dạy) → Luyện tập ×3 → Thử thách Hộ Vệ (mỗi vùng một Hộ Vệ vẽ riêng, có đòn đánh). Độ khó tự điều chỉnh, có gợi ý 3 bậc, Sương Mù Lãng Quên nhắc ôn tập.
-- **14 kiểu chơi:** chọn đáp án, bàn phím số, ghép cặp, xếp thứ tự, nghe-chọn, phân loại, lật thẻ, nối số, tìm chỗ nguy hiểm, đọc thước kẻ và 4 phòng thí nghiệm (chìm nổi, nam châm, đèn pin, âm thanh).
+- **15 kiểu chơi:** chọn đáp án, bàn phím số, ghép cặp, xếp thứ tự, nghe-chọn, phân loại, lật thẻ, nối số, tìm chỗ nguy hiểm, đọc thước kẻ, đọc nhiệt kế và 4 phòng thí nghiệm (chìm nổi, nam châm, đèn pin, âm thanh).
 - **Thú đồng hành:** 7 loài, nở từ trứng, tiến hóa theo số sao.
 - **Ngôi Nhà Trên Đảo:** đi lại trong nhà như Avatar, mua đồ bằng vỏ sò, trang trí phòng, bộ sưu tập, vườn, ao cá, xe.
 - **Phần thưởng lành mạnh:** sao, vỏ sò (có sổ cái), huy hiệu. Không có hộp quà ngẫu nhiên hay chuỗi ngày gây áp lực.
