@@ -179,6 +179,16 @@ export const PatternNextPayloadSchema = z
   .refine((p) => p.unit === undefined || p.unit * 2 <= p.cells.length, "the repeat must show at least twice")
   .refine(answerIdMatches, "answerId must match a choice");
 
+/**
+ * Chỉnh đồng hồ: bé chạm số trên mặt đồng hồ để đặt kim. `move: "hour"` — kim dài đứng sẵn ở `minute`, chỉ đặt kim ngắn;
+ * `"both"` — đặt cả hai kim (kim dài theo vạch 5 phút: chạm số n = n×5 phút).
+ */
+export const ClockSetPayloadSchema = z.object({
+  hour: z.number().int().min(1).max(12),
+  minute: z.number().int().min(0).max(55).multipleOf(5),
+  move: z.enum(["hour", "both"]),
+});
+
 /** Tìm chỗ nguy hiểm: đồ vật đặt trên một cảnh (x, y theo % khung), bé chạm vào hết những thứ nguy hiểm. */
 export const SpotHazardPayloadSchema = z
   .object({
@@ -238,4 +248,5 @@ export const PAYLOAD_SCHEMAS: Record<MiniGameType, z.ZodType> = {
   "ruler-read": RulerReadPayloadSchema,
   "thermometer-read": ThermometerReadPayloadSchema,
   "pattern-next": PatternNextPayloadSchema,
+  "clock-set": ClockSetPayloadSchema,
 };

@@ -304,7 +304,8 @@
     "pattern_repeat": "Chưa nhìn ra nhóm hình lặp lại",
     "pattern_number": "Chưa tìm ra quy luật của dãy số",
     "en_days": "Nhầm tên hoặc thứ tự các ngày trong tuần bằng tiếng Anh",
-    "vi_alphabet": "Chưa thuộc thứ tự bảng chữ cái"
+    "vi_alphabet": "Chưa thuộc thứ tự bảng chữ cái",
+    "time_hands": "Nhầm kim giờ với kim phút"
   },
   "minigame": {
     "listenAgain": "Nghe lại",
@@ -336,7 +337,12 @@
     "thermoOf": "Nhiệt kế đo {{what}}: từ {{min}} đến {{max}} độ C, mỗi vạch nhỏ {{step}} độ",
     "thermoUnit": "Đơn vị: độ C (°C)",
     "patternRow": "Dãy có quy luật",
-    "patternGap": "ô trống"
+    "patternGap": "ô trống",
+    "clockFace": "Mặt đồng hồ",
+    "clockNumber": "Số {{n}}",
+    "clockHour": "Kim ngắn (giờ)",
+    "clockMinute": "Kim dài (phút)",
+    "clockDone": "Xong"
   },
   "placement": {
     "title": "Kiểm tra hành trang!",
@@ -861,7 +867,8 @@
     "pattern_repeat": "Xếp đồ chơi, cúc áo hay thìa đũa thành hàng theo quy luật (đỏ – xanh – đỏ – xanh…) rồi dừng lại hỏi con: tiếp theo là gì? Cho con tự xếp một quy luật để bố mẹ đoán.",
     "pattern_number": "Đếm cách 2, cách 5, cách 10 khi leo cầu thang hay xếp đồng xu. Viết 3–4 số đầu của một dãy, che số tiếp theo, để con nói xem mỗi lần tăng (giảm) bao nhiêu.",
     "en_days": "Mỗi sáng hỏi con “What day is it today?”. Dán tờ lịch tuần có tên tiếng Anh, con chỉ vào ngày hôm nay và đọc to cả tuần từ Monday đến Sunday.",
-    "vi_alphabet": "Hát bài bảng chữ cái cùng con mỗi ngày. Viết các chữ lên thẻ, xáo lên rồi cùng con xếp lại theo thứ tự — chú ý các cặp dễ nhầm a/ă/â, o/ô/ơ, u/ư, d/đ."
+    "vi_alphabet": "Hát bài bảng chữ cái cùng con mỗi ngày. Viết các chữ lên thẻ, xáo lên rồi cùng con xếp lại theo thứ tự — chú ý các cặp dễ nhầm a/ă/â, o/ô/ơ, u/ư, d/đ.",
+    "time_hands": "Chỉ cho con: kim ngắn chỉ giờ, kim dài chỉ phút. Dùng đồng hồ thật trong nhà, mỗi lần đổi giờ hỏi con “kim ngắn ở đâu, kim dài ở đâu?”."
   },
   "assign": {
     "title": "Giao bài",

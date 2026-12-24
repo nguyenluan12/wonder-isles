@@ -19,6 +19,10 @@ function answerOf(item: Item): string {
     return c.text ?? c.asset!;
   }
   if (item.minigame === "number-input") return String(p.answer);
+  if (item.minigame === "clock-set") {
+    const c = item.payload as { hour: number; minute: number };
+    return `${c.hour}:${c.minute}`;
+  }
   return p.tokens!.join(" ");
 }
 
@@ -110,6 +114,7 @@ describe("measure generator", () => {
   it("reads clocks: the clock face shown matches the answer", () => {
     let clocks = 0;
     for (const item of all("math.time", "choi", 3, 120)) {
+      if (item.minigame === "clock-set") continue;
       const p = item.payload as { visuals?: { asset: string }[]; choices: { id: string; text?: string; asset?: string }[]; answerId: string };
       const answer = p.choices.find((c) => c.id === p.answerId)!;
       const face = (answer.asset ?? p.visuals?.[0]?.asset)!;
@@ -120,6 +125,25 @@ describe("measure generator", () => {
       expect(spoken).toContain(m[2] ? `${m[1]} giờ 30 phút` : `${m[1]} giờ`);
     }
     expect(clocks).toBeGreaterThan(60);
+  });
+
+  it("sets clocks: Chồi moves only the short hand, Tán both hands, finer minutes as it gets harder", () => {
+    const sets = (tier: Tier, d: Difficulty) =>
+      all("math.time", tier, d, 200).filter((i) => i.minigame === "clock-set") as (Item & { payload: { hour: number; minute: number; move: string } })[];
+    for (const [tier, d] of [["choi", 1], ["choi", 4], ["tan", 2], ["tan", 3], ["tan", 5]] as [Tier, Difficulty][]) {
+      const items = sets(tier, d);
+      expect(items.length, `${tier} ${d}`).toBeGreaterThan(15);
+      for (const item of items) {
+        const { hour, minute, move } = item.payload;
+        expect(item.prompt).toBe(`Chỉnh đồng hồ chỉ ${hour} giờ${minute ? ` ${minute} phút` : ""}.`);
+        expect(move).toBe(tier === "choi" ? "hour" : "both");
+        if (tier === "choi") expect(minute % 30).toBe(0);
+        if (tier === "tan" && d <= 2) expect(minute % 30).toBe(0);
+        if (tier === "tan" && d === 3) expect(minute % 15).toBe(0);
+      }
+    }
+    expect(sets("choi", 1).every((i) => i.payload.minute === 0)).toBe(true);
+    expect(sets("tan", 5).some((i) => i.payload.minute % 15 !== 0)).toBe(true);
   });
 
   it("adds up money correctly and formats it the Vietnamese way", () => {

@@ -156,6 +156,28 @@ function readClock(rng: Rng, tier: Tier, d: Difficulty): Item {
   };
 }
 
+/** Chỉnh đồng hồ (kiểu chơi clock-set): Chồi đặt kim ngắn (kim dài đứng sẵn), Tán đặt cả hai kim. */
+function setClock(rng: Rng, tier: Tier, d: Difficulty): Item {
+  const hour = randInt(rng, 1, 12);
+  const both = tier === "tan";
+  const step = !both ? (d >= 3 ? 30 : 60) : d <= 2 ? 30 : d === 3 ? 15 : 5;
+  const minute = step === 60 ? 0 : randInt(rng, 0, 60 / step - 1) * step;
+  const text = `${hour} giờ${minute ? ` ${minute} phút` : ""}`;
+  const mark = minute / 5 || 12;
+  const hints: Hints = both
+    ? ["Kim ngắn chỉ giờ, kim dài chỉ phút. Chọn kim rồi chạm vào số.", `Kim dài: mỗi số là 5 phút — ${minute} phút là số ${mark}.`, `Kim ngắn chạm số ${hour}, kim dài chạm số ${mark}.`]
+    : [
+        "Kim ngắn chỉ giờ — chạm vào một số để đặt kim ngắn.",
+        minute ? "Giờ rưỡi: kim ngắn nằm giữa hai số — chạm vào số giờ đã qua." : "Kim dài đã chỉ số 12 rồi, chỉ cần đặt kim ngắn.",
+        `Chạm vào số ${hour}.`,
+      ];
+  return {
+    ...base("math.time", tier, d, `set:${hour}:${minute}`, `Chỉnh đồng hồ chỉ ${text}.`, hints),
+    minigame: "clock-set",
+    payload: { hour, minute, move: both ? "both" : "hour" },
+  };
+}
+
 function elapsed(rng: Rng, d: Difficulty): Item {
   const h = randInt(rng, 6, 18);
   const add = randInt(rng, 1, d >= 4 ? 5 : 3);
@@ -209,8 +231,9 @@ function weekday(rng: Rng, tier: Tier, d: Difficulty): Item {
 
 function generateTime(rng: Rng, tier: Tier, d: Difficulty): Item {
   const r = rng();
-  if (tier === "choi") return r < 0.8 ? readClock(rng, tier, d) : weekday(rng, tier, d);
-  if (r < 0.35) return readClock(rng, tier, Math.max(3, d) as Difficulty);
+  if (tier === "choi") return r < 0.5 ? readClock(rng, tier, d) : r < 0.8 ? setClock(rng, tier, d) : weekday(rng, tier, d);
+  if (r < 0.2) return readClock(rng, tier, Math.max(3, d) as Difficulty);
+  if (r < 0.42) return setClock(rng, tier, d);
   if (r < 0.65) return elapsed(rng, d);
   if (r < 0.85) return hoursToMinutes(rng, d);
   return weekday(rng, tier, d);

@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { Item, MiniGameType } from "../content/types";
 import { REVEAL_MS } from "./float-sink-lab";
@@ -609,6 +609,58 @@ describe("thermometer-read", () => {
     expect(schema.safeParse({ ...payload, value: 27 }).success).toBe(false);
     expect(schema.safeParse({ ...payload, max: 45 }).success).toBe(false);
     expect(schema.safeParse({ ...payload, min: -20, max: 110 }).success).toBe(false);
+  });
+});
+
+describe("clock-set", () => {
+  const dial = () => screen.getByRole("group", { name: "Mặt đồng hồ" });
+  const num = (n: number) => within(dial()).getByRole("button", { name: `Số ${n}` });
+
+  it("sets the short hand by tapping a number (the long hand already points where it should)", () => {
+    const { onAnswer } = renderPlugin(makeItem("clock-set", { hour: 3, minute: 0, move: "hour" }));
+    expect(screen.queryByRole("button", { name: /Kim dài/ })).toBeNull();
+    fireEvent.click(num(4));
+    fireEvent.click(screen.getByRole("button", { name: "Xong" }));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "time.hour" });
+    fireEvent.click(num(3));
+    fireEvent.click(screen.getByRole("button", { name: "Xong" }));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: true });
+  });
+
+  it("moves both hands, one at a time, and spots hands swapped", () => {
+    const { onAnswer } = renderPlugin(makeItem("clock-set", { hour: 2, minute: 30, move: "both" }));
+    expect(screen.getByRole("button", { name: /Kim ngắn/ })).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(num(6));
+    fireEvent.click(screen.getByRole("button", { name: /Kim dài/ }));
+    fireEvent.click(num(2));
+    fireEvent.click(screen.getByRole("button", { name: "Xong" }));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "time.hands" });
+    fireEvent.click(num(6));
+    fireEvent.click(screen.getByRole("button", { name: /Kim ngắn/ }));
+    fireEvent.click(num(2));
+    fireEvent.click(screen.getByRole("button", { name: "Xong" }));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: true });
+  });
+
+  it("tells a wrong minute from a wrong hour", () => {
+    const { onAnswer } = renderPlugin(makeItem("clock-set", { hour: 7, minute: 15, move: "both" }));
+    fireEvent.click(num(7));
+    fireEvent.click(screen.getByRole("button", { name: /Kim dài/ }));
+    fireEvent.click(num(4));
+    fireEvent.click(screen.getByRole("button", { name: "Xong" }));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "time.minute" });
+  });
+
+  it("shows where the hands go at hint level 3", () => {
+    renderPlugin(makeItem("clock-set", { hour: 9, minute: 30, move: "both" }), 3);
+    expect(num(9)).toHaveAttribute("data-hint", "true");
+    expect(num(6)).toHaveAttribute("data-hint", "true");
+    expect(num(3)).not.toHaveAttribute("data-hint");
+  });
+
+  it("rejects minutes off the five-minute marks", () => {
+    expect(getPlugin("clock-set").payloadSchema.safeParse({ hour: 3, minute: 7, move: "both" }).success).toBe(false);
+    expect(getPlugin("clock-set").payloadSchema.safeParse({ hour: 13, minute: 0, move: "hour" }).success).toBe(false);
   });
 });
 

@@ -1578,3 +1578,26 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .breath-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .breath-open { display: inline-flex; align-items: center; gap: 6px; margin: 0 auto 10px; }
 
+/* Chỉnh đồng hồ */
+.clock-set { display: grid; justify-items: center; gap: 12px; }
+.clock-pick { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.clock-pick .btn { padding: 10px 14px; font-size: 1rem; min-width: 0; }
+.clock-pick .btn[aria-pressed="true"] { outline: 4px solid currentColor; outline-offset: 1px; }
+.clock-pick-hour { color: #b91c1c; }
+.clock-pick-minute { color: #1d4ed8; }
+.clock-dial { position: relative; width: min(300px, 78vw); aspect-ratio: 1; container-type: inline-size; }
+.clock-dial svg { width: 100%; height: 100%; display: block; }
+.clock-rim { fill: #f59e0b; }
+.clock-face { fill: #fffbeb; }
+.clock-tick { stroke: #94a3b8; stroke-width: 1; }
+.clock-tick-big { stroke: #334155; stroke-width: 2.5; }
+.clock-pin { fill: #1e293b; }
+.clock-hand { transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1); }
+.clock-num { position: absolute; translate: -50% -50%; width: 15cqw; height: 15cqw; min-width: 40px; min-height: 40px; display: grid; place-items: center; padding: 0; border: none; border-radius: 50%; background: transparent; color: #1e293b; font-size: max(1.1rem, 8cqw); font-weight: 800; cursor: pointer; touch-action: manipulation; }
+.clock-num:active { background: #fde68a; }
+.clock-dial[data-active="hour"] .clock-num:hover { background: #fee2e2; }
+.clock-dial[data-active="minute"] .clock-num:hover { background: #dbeafe; }
+.clock-num[data-hint] { background: #fde047; box-shadow: 0 0 0 4px #facc15; }
+.clock-done { min-width: 140px; }
+@media (prefers-reduced-motion: reduce) { .clock-hand { transition: none; } }
+

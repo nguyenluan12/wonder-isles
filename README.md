@@ -21,7 +21,7 @@ Lần đầu chạy E2E cần cài trình duyệt cho Playwright: `npx playwrigh
 - **Đảo Của Em:** do bố mẹ hoặc thầy cô tự soạn câu hỏi trong Xưởng câu hỏi.
 - **3 dải tuổi:** Mầm 4–5 (không cần biết đọc, có giọng đọc), Chồi 6–7, Tán 8–11. Sau khi tạo hồ sơ có bài "Kiểm tra hành trang" để xếp trình độ.
 - **Mỗi vùng có các bước:** Khám phá (dạy) → Luyện tập ×3 → Thử thách Hộ Vệ (mỗi vùng một Hộ Vệ vẽ riêng, có đòn đánh). Độ khó tự điều chỉnh, có gợi ý 3 bậc, Sương Mù Lãng Quên nhắc ôn tập.
-- **16 kiểu chơi:** chọn đáp án, bàn phím số, ghép cặp, xếp thứ tự, nghe-chọn, phân loại, lật thẻ, nối số, tìm chỗ nguy hiểm, đọc thước kẻ, đọc nhiệt kế, tìm quy luật và 4 phòng thí nghiệm (chìm nổi, nam châm, đèn pin, âm thanh).
+- **17 kiểu chơi:** chọn đáp án, bàn phím số, ghép cặp, xếp thứ tự, nghe-chọn, phân loại, lật thẻ, nối số, tìm chỗ nguy hiểm, đọc thước kẻ, đọc nhiệt kế, tìm quy luật, chỉnh đồng hồ và 4 phòng thí nghiệm (chìm nổi, nam châm, đèn pin, âm thanh).
 - **Thú đồng hành:** 7 loài, nở từ trứng, tiến hóa theo số sao.
 - **Ngôi Nhà Trên Đảo:** đi lại trong nhà như Avatar, mua đồ bằng vỏ sò, trang trí phòng, bộ sưu tập, vườn, ao cá, xe.
 - **Phần thưởng lành mạnh:** sao, vỏ sò (có sổ cái), huy hiệu. Không có hộp quà ngẫu nhiên hay chuỗi ngày gây áp lực.
