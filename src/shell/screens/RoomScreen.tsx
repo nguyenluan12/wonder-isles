@@ -32,6 +32,7 @@ import { HomeRest } from "./HomeScreen";
 import { SleepScreen } from "./SleepScreen";
 import { Asset } from "../components/Asset";
 import { accessoryOf, SPECIES_NAMES } from "../components/Companion";
+import { BreathingBreak } from "../components/BreathingBreak";
 import { CompanionArt, type Mood } from "../components/CompanionArt";
 import { RoomScene } from "../components/home/RoomScene";
 import { doorsFor, floorBounds, logicalY, standAt, viewY, walkMs, walkTarget, wanderPlan, type Point } from "../components/home/walk";
@@ -104,6 +105,7 @@ function Room({ room }: { room: RoomDef }) {
   const navigate = useNavigate();
   const dressTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const [stargaze, setStargaze] = useState(false);
+  const [breathing, setBreathing] = useState(false);
   useEffect(() => () => clearTimeout(dressTimer.current), []);
   const { profile, progress } = useActive();
   const place = useGame((s) => s.placeHomeItem);
@@ -427,6 +429,12 @@ function Room({ room }: { room: RoomDef }) {
       )}
       {!editing && <CollectionCard roomId={room.id} layout={layout} />}
       {stargaze && <Stargaze onClose={() => setStargaze(false)} />}
+      {!editing && (
+        <button type="button" className="btn btn-ghost breath-open" onClick={() => setBreathing(true)}>
+          <Asset k="feel-calm" size="sm" decorative /> {t("breath.open", { name: SPECIES_NAMES[companion.species] })}
+        </button>
+      )}
+      {breathing && <BreathingBreak {...companion} petName={SPECIES_NAMES[companion.species]} onClose={() => setBreathing(false)} />}
 
       {editing && (
         <section className="deco-panel">

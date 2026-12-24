@@ -286,6 +286,18 @@ describe("home", () => {
     expect(screen.getByText("Kho trống. Mua đồ ở Cửa hàng nhé!")).toBeInTheDocument();
   });
 
+  it("lets the child take a breathing break with the companion at home, but not while decorating", async () => {
+    await renderApp("#/home/living", async (s) => {
+      await withChild()(s);
+      await s.getState().finishHomeIntro();
+    });
+    fireEvent.click(await screen.findByRole("button", { name: "Thở cùng Rồng Lửa" }));
+    expect(await screen.findByRole("dialog", { name: "Thở cùng Rồng Lửa" })).toHaveTextContent("Hít vào");
+    fireEvent.click(screen.getByRole("button", { name: "Dừng" }));
+    fireEvent.click(screen.getByRole("button", { name: /Trang trí/ }));
+    expect(screen.queryByRole("button", { name: "Thở cùng Rồng Lửa" })).toBeNull();
+  });
+
   it("tries a shop item on a spot, then buys it or saves up for it", async () => {
     const store = await renderApp("#/home/living", async (s) => {
       await withChild()(s);
