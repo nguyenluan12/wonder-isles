@@ -534,6 +534,60 @@
             "answerId": "circle"
           }
         }
+      },
+      {
+        "type": "say",
+        "text": "Các hình còn biết xếp hàng theo quy luật: táo, chuối, táo, chuối… cứ lặp đi lặp lại!"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.bai-hinh-khoi.mam.p1",
+          "skillId": "math.patterns",
+          "tier": "mam",
+          "difficulty": 1,
+          "minigame": "pattern-next",
+          "prompt": "Hình nào còn thiếu ở ô có dấu hỏi?",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Nhìn xem nhóm hình nào cứ lặp đi lặp lại.",
+            "Nhóm lặp lại là: quả táo – quả chuối.",
+            "Ô có dấu hỏi là quả chuối."
+          ],
+          "payload": {
+            "cells": [
+              {
+                "asset": "apple"
+              },
+              {
+                "asset": "banana"
+              },
+              {
+                "asset": "apple"
+              },
+              {
+                "asset": "banana"
+              },
+              {
+                "asset": "apple"
+              },
+              null
+            ],
+            "unit": 2,
+            "choices": [
+              {
+                "id": "banana",
+                "asset": "banana"
+              },
+              {
+                "id": "apple",
+                "asset": "apple",
+                "errorTag": "pattern.repeat"
+              }
+            ],
+            "answerId": "banana"
+          }
+        }
       }
     ]
   },
@@ -630,6 +684,75 @@
                 "bin": "triangle"
               }
             ]
+          }
+        }
+      },
+      {
+        "type": "say",
+        "text": "Tìm quy luật: xem nhóm nào lặp lại, hoặc mỗi số tăng thêm bao nhiêu."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "shape-circle",
+            "count": 2
+          },
+          {
+            "asset": "shape-triangle",
+            "count": 1
+          }
+        ],
+        "caption": "Tròn, tròn, tam giác — rồi lại tròn, tròn, tam giác…"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.bai-hinh-khoi.choi.p1",
+          "skillId": "math.patterns",
+          "tier": "choi",
+          "difficulty": 1,
+          "minigame": "pattern-next",
+          "prompt": "Số nào còn thiếu trong dãy?",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Xem từ một số sang số kế tiếp thì tăng bao nhiêu.",
+            "Mỗi số hơn số trước 2 đơn vị.",
+            "Số còn thiếu là 8."
+          ],
+          "payload": {
+            "cells": [
+              {
+                "text": "2"
+              },
+              {
+                "text": "4"
+              },
+              {
+                "text": "6"
+              },
+              null,
+              {
+                "text": "10"
+              }
+            ],
+            "choices": [
+              {
+                "id": "a",
+                "text": "8"
+              },
+              {
+                "id": "w0",
+                "text": "7",
+                "errorTag": "pattern.number"
+              },
+              {
+                "id": "w1",
+                "text": "12",
+                "errorTag": "pattern.number"
+              }
+            ],
+            "answerId": "a"
           }
         }
       }
@@ -739,6 +862,61 @@
               }
             ],
             "answerId": "b"
+          }
+        }
+      },
+      {
+        "type": "say",
+        "text": "Dãy số cũng có quy luật: cộng đều, trừ đều, hay gấp lên mấy lần. Tìm ra quy luật là đoán được số tiếp theo!"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.bai-hinh-khoi.tan.p1",
+          "skillId": "math.patterns",
+          "tier": "tan",
+          "difficulty": 1,
+          "minigame": "pattern-next",
+          "prompt": "Số nào còn thiếu trong dãy?",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Xem từ một số sang số kế tiếp thì thay đổi thế nào.",
+            "Mỗi số gấp 2 lần số trước.",
+            "Số còn thiếu là 48."
+          ],
+          "payload": {
+            "cells": [
+              {
+                "text": "3"
+              },
+              {
+                "text": "6"
+              },
+              {
+                "text": "12"
+              },
+              {
+                "text": "24"
+              },
+              null
+            ],
+            "choices": [
+              {
+                "id": "a",
+                "text": "48"
+              },
+              {
+                "id": "w0",
+                "text": "36",
+                "errorTag": "pattern.number"
+              },
+              {
+                "id": "w1",
+                "text": "30",
+                "errorTag": "pattern.number"
+              }
+            ],
+            "answerId": "a"
           }
         }
       }
