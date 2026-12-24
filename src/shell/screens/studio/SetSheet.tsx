@@ -8,6 +8,8 @@ import { rulerThing } from "../../../content/ruler";
 import { RulerSvg } from "../../../minigames/ruler-read";
 import { thermoContext } from "../../../content/thermo";
 import { ThermoSvg } from "../../../minigames/thermometer-read";
+import { ClockFace } from "../../../minigames/clock-set";
+import { clockText } from "../../../content/clock";
 
 const LETTERS = "ABCDEF";
 
@@ -101,6 +103,14 @@ export function SetSheet({ set, onClose }: { set: CustomSet; onClose(): void }) 
                     </li>
                   ))}
                 </ol>
+              )}
+              {q.kind === "clock" && q.clock && (
+                <div>
+                  <p className="sheet-help">{t("studio.clockSheet", { time: clockText(q.clock) })}</p>
+                  <div className="sheet-clock">
+                    <ClockFace hour={q.clock.hour} minute={q.clock.minute} hands={false} />
+                  </div>
+                </div>
               )}
               {q.kind === "thermo" && q.thermo && (
                 <div className="sheet-thermo">

@@ -1,4 +1,5 @@
 import type { Difficulty, GenerateRequest, Item, Tier } from "../../content/types";
+import { clockHints, clockPrompt } from "../../content/clock";
 import { mulberry32, pick, randInt, shuffle, type Rng } from "../../lib/random";
 
 /** Mạch "đo lường" của Chợ Đồng Hồ: so sánh số, xem giờ, tiền Việt Nam (GDPT 2018 – Toán 1–3). */
@@ -162,17 +163,8 @@ function setClock(rng: Rng, tier: Tier, d: Difficulty): Item {
   const both = tier === "tan";
   const step = !both ? (d >= 3 ? 30 : 60) : d <= 2 ? 30 : d === 3 ? 15 : 5;
   const minute = step === 60 ? 0 : randInt(rng, 0, 60 / step - 1) * step;
-  const text = `${hour} giờ${minute ? ` ${minute} phút` : ""}`;
-  const mark = minute / 5 || 12;
-  const hints: Hints = both
-    ? ["Kim ngắn chỉ giờ, kim dài chỉ phút. Chọn kim rồi chạm vào số.", `Kim dài: mỗi số là 5 phút — ${minute} phút là số ${mark}.`, `Kim ngắn chạm số ${hour}, kim dài chạm số ${mark}.`]
-    : [
-        "Kim ngắn chỉ giờ — chạm vào một số để đặt kim ngắn.",
-        minute ? "Giờ rưỡi: kim ngắn nằm giữa hai số — chạm vào số giờ đã qua." : "Kim dài đã chỉ số 12 rồi, chỉ cần đặt kim ngắn.",
-        `Chạm vào số ${hour}.`,
-      ];
   return {
-    ...base("math.time", tier, d, `set:${hour}:${minute}`, `Chỉnh đồng hồ chỉ ${text}.`, hints),
+    ...base("math.time", tier, d, `set:${hour}:${minute}`, clockPrompt({ hour, minute }), clockHints({ hour, minute }, both)),
     minigame: "clock-set",
     payload: { hour, minute, move: both ? "both" : "hour" },
   };

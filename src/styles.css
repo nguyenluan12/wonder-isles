@@ -1599,5 +1599,9 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .clock-dial[data-active="minute"] .clock-num:hover { background: #dbeafe; }
 .clock-num[data-hint] { background: #fde047; box-shadow: 0 0 0 4px #facc15; }
 .clock-done { min-width: 140px; }
+.clock-text { font-size: 20px; font-weight: 800; fill: #1e293b; }
+.clock-static { width: 100%; height: auto; display: block; }
+.studio-clock-preview { width: 150px; margin: 4px 0 8px; }
+.sheet-clock { width: 130px; margin: 6px 0; }
 @media (prefers-reduced-motion: reduce) { .clock-hand { transition: none; } }
 

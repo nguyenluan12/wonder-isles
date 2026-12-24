@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { assetDef } from "../../../assets/theme";
 import {
   ANSWER_MAX,
+  clockBoth,
   CUSTOM_KINDS,
   FALSE,
   KIND_HAS_PASSAGE,
@@ -30,6 +31,8 @@ import { RULER_THINGS, rulerThing } from "../../../content/ruler";
 import { RulerSvg } from "../../../minigames/ruler-read";
 import { onScale, sameScale, THERMO_CONTEXTS, THERMO_SCALES, thermoContext, thermoMarks } from "../../../content/thermo";
 import { ThermoSvg } from "../../../minigames/thermometer-read";
+import { ClockFace } from "../../../minigames/clock-set";
+import { clockText } from "../../../content/clock";
 import { QuestionPreview } from "./QuestionPreview";
 
 /** Hình cho phép chọn trong Xưởng câu hỏi (khóa trong theme pack). */
@@ -163,7 +166,7 @@ export function QuestionForm({
           <input
             value={draft.prompt}
             maxLength={PROMPT_MAX}
-            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" ? question.prompt : undefined}
+            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" || draft.kind === "clock" ? question.prompt : undefined}
             onChange={(e) => setDraft({ ...draft, prompt: e.target.value })}
           />
         </label>
@@ -370,6 +373,7 @@ export function QuestionForm({
 
         {draft.kind === "ruler" && <RulerFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "thermo" && <ThermoFields draft={draft} setDraft={setDraft} />}
+        {draft.kind === "clock" && <ClockFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "pattern" && <PatternFields draft={draft} setDraft={setDraft} />}
 
         {KIND_HAS_PICTURE[draft.kind] && (
@@ -573,6 +577,50 @@ function PatternFields({ draft, setDraft }: { draft: Draft; setDraft(d: Draft): 
           })}
         </ol>
       )}
+    </>
+  );
+}
+
+/** Chỉnh đồng hồ: chọn giờ, phút (vạch 5 phút) và bé có đặt cả kim dài không; đồng hồ đúng giờ hiện ngay bên cạnh. */
+function ClockFields({ draft, setDraft }: { draft: Draft; setDraft(d: Draft): void }) {
+  const { t } = useTranslation();
+  const { hour, minute } = draft.clock;
+  const set = (patch: Partial<Draft["clock"]>) => setDraft({ ...draft, clock: { ...draft.clock, ...patch } });
+  // Phút lẻ thì bé luôn phải đặt cả hai kim (kim ngắn không thể đứng một mình đúng chỗ).
+  const forced = minute % 30 !== 0;
+  const both = clockBoth(draft.clock);
+  return (
+    <>
+      <div className="studio-ruler">
+        <label>
+          {t("studio.clockHour")}
+          <select value={hour} onChange={(e) => set({ hour: Number(e.target.value) })}>
+            {Array.from({ length: 12 }, (_, i) => i + 1).map((n) => (
+              <option key={n} value={n}>
+                {n}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          {t("studio.clockMinute")}
+          <select value={minute} onChange={(e) => set({ minute: Number(e.target.value) })}>
+            {Array.from({ length: 12 }, (_, i) => i * 5).map((n) => (
+              <option key={n} value={n}>
+                {n}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <label className="studio-check">
+        <input type="checkbox" checked={both} disabled={forced} onChange={(e) => set({ both: e.target.checked })} />
+        {t("studio.clockBoth")}
+      </label>
+      <p className="studio-help">{t(both ? "studio.clockHelpBoth" : "studio.clockHelpHour")}</p>
+      <div className="studio-clock-preview">
+        <ClockFace hour={hour} minute={minute} label={clockText(draft.clock)} />
+      </div>
     </>
   );
 }

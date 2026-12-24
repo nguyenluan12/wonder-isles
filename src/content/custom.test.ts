@@ -511,3 +511,39 @@ describe("studio wording", () => {
     for (const k of CUSTOM_KINDS) for (const key of [`kind_${k}`, `help_${k}`, `problem_${k}`, `pasteEx_${k}`]) expect(vi.studio[key], key).toBeTruthy();
   });
 });
+
+describe("setting a clock", () => {
+  const clockQ = (n: number, clock: CustomQuestion["clock"] = { hour: 3, minute: 30 }): CustomQuestion => ({ id: `c${n}`, prompt: `Chỉnh đồng hồ ${n}`, answers: [], kind: "clock", clock });
+
+  it("turns into a clock-set item: the short hand only, unless the child should set both hands", () => {
+    const item = previewItem(clockQ(1))!;
+    expect(item.minigame).toBe("clock-set");
+    expect(item.payload).toEqual({ hour: 3, minute: 30, move: "hour" });
+    expect(item.hints[2]).toContain("số 3");
+    expect(validateItem(item).ok).toBe(true);
+    expect(previewItem(clockQ(2, { hour: 10, minute: 15, both: true }))!.payload).toEqual({ hour: 10, minute: 15, move: "both" });
+    // Phút lẻ (không phải giờ đúng/giờ rưỡi) thì bé phải đặt cả hai kim.
+    expect(previewItem(clockQ(3, { hour: 10, minute: 15 }))!.payload).toMatchObject({ move: "both" });
+  });
+
+  it("needs an hour 1–12 and minutes on the five-minute marks", () => {
+    expect(questionProblem(clockQ(1))).toBeNull();
+    expect(questionProblem(clockQ(1, { hour: 13, minute: 0 }))).toBe("clock");
+    expect(questionProblem(clockQ(1, { hour: 3, minute: 7 }))).toBe("clock");
+    expect(questionProblem({ ...clockQ(1), clock: undefined })).toBe("clock");
+  });
+
+  it("reads `Câu hỏi | đồng hồ: 7:30` from a pasted line, with a default question", () => {
+    const r = parsePastedQuestions("Giờ em đi ngủ | đồng hồ: 9\n| đồng hồ: 7:30\nGiờ ra chơi | đồng hồ: 9 giờ 45\nSai | đồng hồ: 14:00");
+    expect(r.questions[0]).toMatchObject({ kind: "clock", prompt: "Giờ em đi ngủ", answers: [], clock: { hour: 9, minute: 0 } });
+    expect(r.questions[1]).toMatchObject({ kind: "clock", prompt: "Chỉnh đồng hồ chỉ 7 giờ 30 phút.", clock: { hour: 7, minute: 30 } });
+    expect(r.questions[2]).toMatchObject({ clock: { hour: 9, minute: 45 } });
+    expect(r.errors.map((e) => e.line)).toEqual([4]);
+  });
+
+  it("travels in question files and class sets", () => {
+    const file = parseQuestionsFile(exportQuestions([clockQ(1, { hour: 4, minute: 20, both: true })]));
+    expect(file.ok && file.value[0].clock).toEqual({ hour: 4, minute: 20, both: true });
+    expect(parseSharedQuestions([clockQ(2)])[0].clock).toEqual({ hour: 3, minute: 30 });
+  });
+});

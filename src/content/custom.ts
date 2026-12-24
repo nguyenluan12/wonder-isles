@@ -2,11 +2,12 @@ import { z } from "zod";
 import { hashString, mulberry32, shuffle } from "../lib/random";
 import { RULER_MAX_CM } from "./payloads";
 import { RULER_THINGS, rulerHints, rulerPrompt, rulerThing, rulerWrongValues } from "./ruler";
+import { clockHints, clockOk, clockPrompt } from "./clock";
 import { onScale, sameScale, scaleFor, THERMO_PROMPT, THERMO_SCALES, thermoContext, thermoHints, thermoWrongValues } from "./thermo";
 import { TIERS, type Item, type Region, type SpeechLang, type SubjectModule, type Tier } from "./types";
 
 /** Dạng câu tự soạn, mỗi dạng ứng với một mini-game có sẵn. */
-export const CUSTOM_KINDS = ["choice", "truefalse", "number", "order", "pairs", "groups", "ruler", "thermo", "pattern"] as const;
+export const CUSTOM_KINDS = ["choice", "truefalse", "number", "order", "pairs", "groups", "ruler", "thermo", "pattern", "clock"] as const;
 export type CustomKind = (typeof CUSTOM_KINDS)[number];
 
 /**
@@ -19,6 +20,7 @@ export type CustomKind = (typeof CUSTOM_KINDS)[number];
  * - groups: `groups` là 2–3 nhóm, mỗi nhóm có tên và ít nhất 1 thẻ (cả câu 2–8 thẻ) — bé xếp thẻ vào nhóm.
  * - ruler: `ruler` là một vật (trong `RULER_THINGS`) đặt trên thước 15 cm — bé đọc độ dài; đáp án sai tự sinh.
  * - pattern: `answers` là cả dãy 4–10 ô (kể cả ô bị ẩn), `patternGap` là ô ẩn (không phải ô đầu) — bé chọn thứ còn thiếu.
+ * - clock: `clock` là giờ bé phải chỉnh trên đồng hồ (phút theo vạch 5); `both` = bé đặt cả hai kim (phút lẻ thì luôn cả hai).
  * - thermo: `thermo` là một thang dựng sẵn (`THERMO_SCALES`) và số độ cột đỏ dâng tới — bé đọc nhiệt kế; đáp án sai tự sinh.
  * `setId`/`setName`: thuộc bộ đề nào (không có = bộ mặc định của bố mẹ).
  */
@@ -37,6 +39,8 @@ export type CustomQuestion = {
   ruler?: CustomRuler;
   /** Đọc nhiệt kế: thang nào, cột đỏ ở mấy độ, hình gợi ý (khóa trong `THERMO_CONTEXTS`). */
   thermo?: CustomThermo;
+  /** Chỉnh đồng hồ: giờ cần chỉnh; `both` = bé đặt cả kim dài. */
+  clock?: CustomClock;
   /** Tìm quy luật: vị trí ô bị ẩn trong `answers`. */
   patternGap?: number;
   /** Tìm quy luật: hình cho từng ô (cùng thứ tự với `answers`; null = chỉ chữ) — tự gắn theo tên. */
@@ -57,6 +61,9 @@ export type CustomPair = { left: string; right: string; leftImage?: string; righ
 export type CustomGroup = { name: string; items: string[]; images?: (string | null)[] };
 export type CustomRuler = { asset: string; start: number; length: number };
 export type CustomThermo = { min: number; max: number; step: number; value: number; context?: string };
+export type CustomClock = { hour: number; minute: number; both?: boolean };
+/** Đồng hồ: giờ đúng / giờ rưỡi thì có thể chỉ đặt kim ngắn; phút lẻ thì bé phải đặt cả hai kim. */
+export const clockBoth = (c: CustomClock) => c.both === true || c.minute % 30 !== 0;
 
 export const CUSTOM_MIN = 6;
 export const CUSTOM_REGION_ID = "bo-cau-hoi";
@@ -67,7 +74,7 @@ export const PROMPT_MAX = 160;
 export const ANSWER_MAX = 60;
 export const PASSAGE_MAX = 500;
 /** Dạng câu hiện được đoạn văn đọc hiểu. */
-export const KIND_HAS_PASSAGE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: false, order: false, pairs: false, groups: false, ruler: false, thermo: false, pattern: false };
+export const KIND_HAS_PASSAGE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: false, order: false, pairs: false, groups: false, ruler: false, thermo: false, pattern: false, clock: false };
 export const MAX_GROUPS = 3;
 export const PATTERN_MIN = 4;
 export const PATTERN_MAX = 10;
@@ -174,6 +181,8 @@ export function questionProblem(q: CustomQuestion): CustomKind | "prompt" | null
       return rulerOk(q.ruler) ? null : kind;
     case "thermo":
       return thermoOk(q.thermo) ? null : kind;
+    case "clock":
+      return clockOk(q.clock) ? null : kind;
     case "pattern":
       return patternOk(q) ? null : kind;
   }
@@ -289,6 +298,11 @@ function toItem(q: CustomQuestion, tier: Tier, skillId: string): Item | null {
         payload: { cells: cells.map((c, i) => (i === gap ? null : card(c))), ...(unit ? { unit } : {}), choices, answerId: "a" },
       };
     }
+    case "clock": {
+      const { hour, minute } = q.clock!;
+      const both = clockBoth(q.clock!);
+      return { ...base, minigame: "clock-set", hints: clockHints({ hour, minute }, both), payload: { hour, minute, move: both ? "both" : "hour" } };
+    }
     case "thermo": {
       const { min, max, step, value, context } = q.thermo!;
       const scale = { min, max, step: step as 1 | 2 | 5 };
@@ -365,6 +379,7 @@ const RULER_PART = /^thước\s*:\s*(.+?)\s+(\d{1,2})\s*[-–]\s*(\d{1,2})$/iu;
 const PATTERN_PART = /^quy\s*luật\s*:\s*(.+)$/iu;
 
 /** "nhiệt kế: 37" — cột đỏ ở 37 độ; thang tự chọn theo số đọc (`scaleFor`). */
+const CLOCK_PART = /^đồng\s*hồ\s*:\s*(\d{1,2})\s*(?:(?::|h|giờ)\s*(\d{1,2})?)?\s*(?:phút)?$/iu;
 const THERMO_PART = /^nhiệt\s*kế\s*:\s*(-?\d{1,3})\s*(?:°\s*C?|độ)?$/iu;
 
 /** Vật trên thước theo tên gõ vào: "chìa khóa" khớp "chiếc chìa khóa". */
@@ -385,6 +400,7 @@ const GROUP_PART = /^([^:]*\p{L}[^:]*):(.+)$/u;
  * - `Câu hỏi | Dưới nước: cá, tôm | Trên cạn: mèo, chó` → xếp vào nhóm (2–3 nhóm, thẻ ngăn bằng dấu phẩy)
  * - `Câu hỏi | thước: chìa khóa 3-8` → đọc thước (vật từ vạch 3 đến vạch 8; bỏ trống câu hỏi thì dùng câu mặc định)
  * - `Câu hỏi | quy luật: táo, chuối, táo, [chuối]` → tìm quy luật (ô trong ngoặc vuông bị ẩn; bỏ trống câu hỏi thì dùng câu mặc định)
+ * - `Câu hỏi | đồng hồ: 7:30` (hoặc `7 giờ 30`) → chỉnh đồng hồ (bỏ trống câu hỏi thì dùng câu mặc định)
  * - `Câu hỏi | nhiệt kế: 37` → đọc nhiệt kế (thang tự chọn theo số đọc; bỏ trống câu hỏi thì dùng câu mặc định)
  * - `> Đoạn văn…` → đoạn văn đọc hiểu cho các câu trắc nghiệm/đúng-sai bên dưới; `>` trống để thôi
  * - `@en` → các câu bên dưới bằng tiếng Anh (đọc giọng Anh); `@vi` để trở lại tiếng Việt
@@ -413,7 +429,11 @@ export function parsePastedQuestions(text: string, set?: { setId: string; setNam
     const ruler = rest.length === 1 ? RULER_PART.exec(rest[0]) : null;
     const thermo = rest.length === 1 ? THERMO_PART.exec(rest[0]) : null;
     const pattern = rest.length === 1 ? PATTERN_PART.exec(rest[0]) : null;
-    if (pattern) {
+    const clock = rest.length === 1 ? CLOCK_PART.exec(rest[0]) : null;
+    if (clock) {
+      const time = { hour: Number(clock[1]), minute: Number(clock[2] ?? 0) };
+      q = { ...base, prompt: prompt || clockPrompt(time), kind: "clock", answers: [], clock: time };
+    } else if (pattern) {
       const parts = pattern[1]!.split(/\s*,\s*/).map((c) => c.trim());
       const hidden = parts.map((c, j) => (/^\[.*\]$/.test(c) ? j : -1)).filter((j) => j >= 0);
       const answers = parts.map((c) => c.replace(/^\[\s*|\s*\]$/g, ""));
@@ -476,6 +496,7 @@ export const SAMPLE_SETS = [
     { kind: "pattern", prompt: PATTERN_PROMPT, answers: ["mèo", "chó", "mèo", "chó", "mèo", "chó"], patternGap: 5, patternImages: ["cat", "dog", "cat", "dog", "cat", "dog"] },
     { kind: "ruler", prompt: rulerPrompt("chiếc lá"), answers: [], ruler: { asset: "leaf", start: 0, length: 6 } },
     { kind: "thermo", prompt: "Trời nắng buổi trưa nóng bao nhiêu độ C?", answers: [], thermo: { min: 0, max: 50, step: 1, value: 33, context: "sun" } },
+    { kind: "clock", prompt: "Em thức dậy lúc 6 giờ 30 phút. Chỉnh đồng hồ nhé!", answers: [], clock: { hour: 6, minute: 30 } },
   ]),
   sample("mau-tieng-viet", "Tiếng Việt lớp 1", [
     { kind: "choice", prompt: "Từ nào viết đúng chính tả?", answers: ["con nghé", "con ngé", "con nghẹ"] },
@@ -529,6 +550,7 @@ const SharedQuestionSchema = z.object({
     .optional(),
   ruler: z.object({ asset: z.string().min(1).max(40), start: z.number(), length: z.number() }).optional(),
   thermo: z.object({ min: z.number(), max: z.number(), step: z.number(), value: z.number(), context: z.string().min(1).max(40).optional() }).optional(),
+  clock: z.object({ hour: z.number(), minute: z.number(), both: z.boolean().optional() }).optional(),
   patternGap: z.number().int().min(0).max(20).optional(),
   patternImages: z.array(z.string().min(1).max(40).nullable()).max(PATTERN_MAX).optional(),
   setId: z.string().min(1).max(40).optional(),

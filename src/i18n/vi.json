@@ -626,7 +626,17 @@
     "patternCells": "Các ô, cách nhau bằng dấu phẩy",
     "patternCellsHint": "táo, chuối, táo, chuối, táo, chuối",
     "patternGap": "Ô bị ẩn",
-    "patternHelp": "Tên trùng với một hình (táo, con mèo, hình tròn…) sẽ tự có hình — bé chưa biết đọc vẫn chơi được. Đáp án sai lấy từ các thứ khác trong dãy."
+    "patternHelp": "Tên trùng với một hình (táo, con mèo, hình tròn…) sẽ tự có hình — bé chưa biết đọc vẫn chơi được. Đáp án sai lấy từ các thứ khác trong dãy.",
+    "kind_clock": "Chỉnh đồng hồ",
+    "help_clock": "Bé chạm số để đặt kim đồng hồ",
+    "problem_clock": "Chọn giờ từ 1 đến 12 và phút theo vạch 5 phút.",
+    "pasteEx_clock": "Giờ em đi học | đồng hồ: 6:30 — chỉnh đồng hồ (phút lẻ thì bé đặt cả hai kim)",
+    "clockHour": "Giờ",
+    "clockMinute": "Phút",
+    "clockBoth": "Bé tự đặt cả kim dài",
+    "clockHelpHour": "Kim dài đứng sẵn, bé chỉ đặt kim ngắn — hợp với bé mới học xem giờ đúng, giờ rưỡi.",
+    "clockHelpBoth": "Bé đặt cả hai kim: kim ngắn chạm số giờ, kim dài chạm số phút (mỗi số là 5 phút). Phiếu in có mặt đồng hồ trống để bé vẽ kim.",
+    "clockSheet": "Vẽ kim cho đồng hồ chỉ {{time}}."
   },
   "badges": {
     "title": "Bộ sưu tập huy hiệu",

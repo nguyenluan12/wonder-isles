@@ -1,5 +1,6 @@
 import { withPictures } from "./pictures";
-import { cleanGroups, FALSE, KIND_HAS_PASSAGE, MAX_GROUPS, PATTERN_PROMPT, TRUE, type CustomKind, type CustomQuestion, type CustomRuler, type CustomThermo } from "../../../content/custom";
+import { cleanGroups, FALSE, KIND_HAS_PASSAGE, MAX_GROUPS, PATTERN_PROMPT, TRUE, type CustomKind, type CustomQuestion, type CustomClock, type CustomRuler, type CustomThermo } from "../../../content/custom";
+import { clockPrompt, clockText } from "../../../content/clock";
 import { RULER_THINGS, rulerPrompt, rulerThing } from "../../../content/ruler";
 import { THERMO_PROMPT } from "../../../content/thermo";
 
@@ -22,6 +23,8 @@ export type Draft = {
   ruler: CustomRuler;
   /** Đọc nhiệt kế: thang, số độ, hình gợi ý. */
   thermo: CustomThermo;
+  /** Chỉnh đồng hồ: giờ, phút, bé đặt cả hai kim? */
+  clock: Required<CustomClock>;
   /** Tìm quy luật: các ô gõ liền, ngăn bằng dấu phẩy; `gap` = ô bị ẩn. */
   pattern: { cells: string; gap: number };
   image: string | null;
@@ -46,6 +49,7 @@ export const emptyDraft = (kind: CustomKind = "choice"): Draft => ({
   groups: Array.from({ length: MAX_GROUPS }, () => ({ name: "", cards: "" })),
   ruler: { asset: RULER_THINGS[0]!.asset, start: 0, length: 5 },
   thermo: { min: 0, max: 50, step: 2, value: 24 },
+  clock: { hour: 7, minute: 0, both: false },
   pattern: { cells: "", gap: 5 },
   image: null,
   answerImages: [null, null, null, null],
@@ -54,7 +58,7 @@ export const emptyDraft = (kind: CustomKind = "choice"): Draft => ({
   english: false,
 });
 
-export const KIND_HAS_PICTURE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: true, order: false, pairs: false, groups: false, ruler: false, thermo: false, pattern: false };
+export const KIND_HAS_PICTURE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: true, order: false, pairs: false, groups: false, ruler: false, thermo: false, pattern: false, clock: false };
 
 /** Form → câu hỏi (chưa gắn id/bộ đề). */
 export function draftToQuestion(d: Draft): Omit<CustomQuestion, "id"> {
@@ -101,6 +105,10 @@ function draftToQuestionText(d: Draft): Omit<CustomQuestion, "id"> {
     }
     case "thermo":
       return { kind: "thermo", prompt: prompt || THERMO_PROMPT, answers: [], thermo: { ...d.thermo } };
+    case "clock": {
+      const { hour, minute, both } = d.clock;
+      return { kind: "clock", prompt: prompt || clockPrompt(d.clock), answers: [], clock: both ? { hour, minute, both } : { hour, minute } };
+    }
   }
 }
 
@@ -145,6 +153,9 @@ export function questionToDraft(q: CustomQuestion): Draft {
     case "thermo":
       if (q.thermo) d.thermo = { ...q.thermo };
       break;
+    case "clock":
+      if (q.clock) d.clock = { hour: q.clock.hour, minute: q.clock.minute, both: q.clock.both === true };
+      break;
     case "pattern":
       d.pattern = { cells: q.answers.join(", "), gap: q.patternGap ?? Math.max(q.answers.length - 1, 1) };
       break;
@@ -165,6 +176,8 @@ export function answerSummary(q: CustomQuestion): string {
       return q.ruler ? `${q.ruler.length} cm` : "";
     case "thermo":
       return q.thermo ? `${q.thermo.value} °C` : "";
+    case "clock":
+      return q.clock ? clockText(q.clock) : "";
     case "pattern":
       return q.answers[q.patternGap ?? -1] ?? "";
     default:

@@ -34,6 +34,55 @@ function Hand({ angle, length, width, color }: { angle: number; length: number; 
   );
 }
 
+/** Viền, mặt và 60 vạch phút (khung 200×200). */
+function ClockBase() {
+  return (
+    <>
+      <circle cx="100" cy="100" r="96" className="clock-rim" />
+      <circle cx="100" cy="100" r="88" className="clock-face" />
+      {Array.from({ length: 60 }, (_, i) => (
+        <line
+          key={i}
+          x1="100"
+          y1={i % 5 === 0 ? 14 : 16}
+          x2="100"
+          y2="20"
+          className={i % 5 === 0 ? "clock-tick-big" : "clock-tick"}
+          style={{ transform: `rotate(${i * 6}deg)`, transformOrigin: "100px 100px" }}
+        />
+      ))}
+    </>
+  );
+}
+
+function Hands({ hour, minute }: { hour: number; minute: number }) {
+  return (
+    <>
+      <Hand angle={minute * 6} length={58} width={5} color="#2563eb" />
+      <Hand angle={((hour % 12) + minute / 60) * 30} length={38} width={8} color="#dc2626" />
+    </>
+  );
+}
+
+/** Đồng hồ tĩnh (xem trước trong Xưởng, phiếu in). `hands={false}`: mặt trống để bé vẽ kim. */
+export function ClockFace({ hour, minute, hands = true, label }: { hour: number; minute: number; hands?: boolean; label?: string }) {
+  return (
+    <svg viewBox="0 0 200 200" className="clock-static" {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true })}>
+      <ClockBase />
+      {NUMBERS.map((n) => {
+        const a = (n % 12) * 30 * (Math.PI / 180);
+        return (
+          <text key={n} x={100 + 72 * Math.sin(a)} y={100 - 72 * Math.cos(a)} textAnchor="middle" dominantBaseline="central" className="clock-text">
+            {n}
+          </text>
+        );
+      })}
+      {hands && <Hands hour={hour} minute={minute} />}
+      <circle cx="100" cy="100" r={hands ? 7 : 4} className="clock-pin" />
+    </svg>
+  );
+}
+
 /**
  * Chỉnh đồng hồ: chạm một số để đặt kim đang chọn. Kim ngắn tự nhích theo phút như đồng hồ thật (2 giờ 30 thì nằm giữa 2 và 3).
  * Gợi ý bậc 3: hai số kim cần chỉ vào sáng lên (`data-hint`).
@@ -66,21 +115,8 @@ function ClockSet({ item, hintLevel, onAnswer }: MiniGameProps<ClockSetPayload>)
       )}
       <div className="clock-dial" role="group" aria-label={t("minigame.clockFace")} data-active={active}>
         <svg viewBox="0 0 200 200" aria-hidden="true">
-          <circle cx="100" cy="100" r="96" className="clock-rim" />
-          <circle cx="100" cy="100" r="88" className="clock-face" />
-          {Array.from({ length: 60 }, (_, i) => (
-            <line
-              key={i}
-              x1="100"
-              y1={i % 5 === 0 ? 14 : 16}
-              x2="100"
-              y2="20"
-              className={i % 5 === 0 ? "clock-tick-big" : "clock-tick"}
-              style={{ transform: `rotate(${i * 6}deg)`, transformOrigin: "100px 100px" }}
-            />
-          ))}
-          <Hand angle={minute * 6} length={58} width={5} color="#2563eb" />
-          <Hand angle={((hour % 12) + minute / 60) * 30} length={38} width={8} color="#dc2626" />
+          <ClockBase />
+          <Hands hour={hour} minute={minute} />
           <circle cx="100" cy="100" r="7" className="clock-pin" />
         </svg>
         {NUMBERS.map((n) => {
