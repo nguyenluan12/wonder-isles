@@ -1018,6 +1018,28 @@
         "caption": "Kim dài chỉ số 6: 3 giờ 30 phút (3 giờ rưỡi)"
       },
       {
+        "type": "try",
+        "item": {
+          "id": "lesson.cho-dong-ho.choi.2",
+          "skillId": "math.time",
+          "tier": "choi",
+          "difficulty": 1,
+          "minigame": "clock-set",
+          "prompt": "Chỉnh đồng hồ chỉ 4 giờ.",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Kim ngắn chỉ giờ — chạm vào một số để đặt kim ngắn.",
+            "Kim dài đã chỉ số 12 rồi, chỉ cần đặt kim ngắn.",
+            "Chạm vào số 4."
+          ],
+          "payload": {
+            "hour": 4,
+            "minute": 0,
+            "move": "hour"
+          }
+        }
+      },
+      {
         "type": "say",
         "text": "Ở chợ, em dùng tiền để mua đồ: 2.000 đồng và 5.000 đồng là 7.000 đồng."
       },
@@ -1139,6 +1161,32 @@
               }
             ],
             "answerId": "a"
+          }
+        }
+      },
+      {
+        "type": "say",
+        "text": "Chợ mở cửa lúc 9 giờ 30 phút. Trên đồng hồ, kim ngắn chỉ giờ, kim dài chỉ phút — mỗi số là 5 phút."
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.cho-dong-ho.tan.2",
+          "skillId": "math.time",
+          "tier": "tan",
+          "difficulty": 2,
+          "minigame": "clock-set",
+          "prompt": "Chỉnh đồng hồ chỉ 9 giờ 30 phút.",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Kim ngắn chỉ giờ, kim dài chỉ phút. Chọn kim rồi chạm vào số.",
+            "Kim dài: mỗi số là 5 phút — 30 phút là số 6.",
+            "Kim ngắn chạm số 9, kim dài chạm số 6."
+          ],
+          "payload": {
+            "hour": 9,
+            "minute": 30,
+            "move": "both"
           }
         }
       }

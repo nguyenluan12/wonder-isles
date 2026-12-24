@@ -228,6 +228,27 @@ test("a 5-year-old in Bãi Hình Khối finds the missing fruit in a repeating r
   await expect(row.locator("[data-filled]")).toBeVisible();
 });
 
+test("a 7-year-old in Chợ Đồng Hồ sets the short hand to 4 o'clock, then reads a clock", async ({ page }) => {
+  await restoreChild(page, "Ti", 7, ["rung-cong-tru", "bai-hinh-khoi", "nui-nhan-chia"]);
+  await page.getByRole("button", { name: /Đảo Số Học/ }).click();
+  await page.getByRole("button", { name: /Chợ Đồng Hồ/ }).click();
+  await listenToStory(page, "Chợ Đồng Hồ");
+  await page.getByRole("button", { name: "Khám phá" }).click();
+  const next = page.getByRole("button", { name: /^Tiếp ▶/ });
+  await expect(next).toBeVisible();
+  while (await next.isVisible()) await next.click();
+  const dial = page.getByRole("group", { name: "Mặt đồng hồ" });
+  await dial.getByRole("button", { name: "Số 5" }).click();
+  await page.getByRole("button", { name: "Xong" }).click();
+  await expect(page.getByText("Kim ngắn chỉ giờ — chạm vào một số để đặt kim ngắn.")).toBeVisible();
+  await dial.getByRole("button", { name: "Số 4" }).click();
+  await page.getByRole("button", { name: "Xong" }).click();
+  await expect(next).toBeVisible();
+  while (await next.isVisible()) await next.click();
+  await page.getByRole("button", { name: "8 giờ" }).click();
+  await expect(page.getByRole("heading", { name: "Khám phá xong!" })).toBeVisible();
+});
+
 test("a 7-year-old reaches Làng Của Em, meets the rooster and learns who “ông nội” is", async ({ page }) => {
   await restoreChild(page, "Bin", 7, ["vuon-co-the", "pho-an-toan", "rung-thien-nhien"]);
   await page.getByRole("button", { name: /Đảo Cuộc Sống/ }).click();
