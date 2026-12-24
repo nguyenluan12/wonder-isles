@@ -11556,5 +11556,304 @@
       ],
       "answerId": "a"
     }
+  },
+  {
+    "id": "life.mam.233",
+    "skillId": "life.safety",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "spot-hazard",
+    "prompt": "Ngoài phố: chạm vào việc nguy hiểm!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Lòng đường có nhiều xe.",
+      "Có hai việc nguy hiểm.",
+      "Chơi bóng dưới đường và chạy theo xe buýt."
+    ],
+    "payload": {
+      "scene": "street",
+      "spots": [
+        {
+          "asset": "ball",
+          "label": "chơi bóng dưới lòng đường",
+          "x": 18,
+          "y": 72,
+          "danger": true,
+          "why": "Lòng đường có xe — chơi ở sân nhé."
+        },
+        {
+          "asset": "mother",
+          "label": "nắm tay mẹ",
+          "x": 50,
+          "y": 30,
+          "danger": false,
+          "errorTag": "life.crossing"
+        },
+        {
+          "asset": "bus",
+          "label": "chạy theo xe buýt",
+          "x": 82,
+          "y": 72,
+          "danger": true,
+          "why": "Xe to không nhìn thấy em đâu."
+        },
+        {
+          "asset": "helmet",
+          "label": "đội mũ bảo hiểm",
+          "x": 18,
+          "y": 30,
+          "danger": false,
+          "errorTag": "life.helmet"
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.mam.234",
+    "skillId": "life.safety",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "spot-hazard",
+    "prompt": "Bên bờ ao: chạm vào việc nguy hiểm!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nước sâu rất nguy hiểm.",
+      "Có hai việc nguy hiểm.",
+      "Một mình xuống ao và với quả bóng dưới nước."
+    ],
+    "payload": {
+      "scene": "water",
+      "spots": [
+        {
+          "asset": "swimmer",
+          "label": "một mình xuống ao",
+          "x": 18,
+          "y": 72,
+          "danger": true,
+          "why": "Chỉ xuống nước khi có người lớn bên cạnh."
+        },
+        {
+          "asset": "safety-vest",
+          "label": "mặc áo phao",
+          "x": 50,
+          "y": 30,
+          "danger": false,
+          "errorTag": "life.water"
+        },
+        {
+          "asset": "ball",
+          "label": "với quả bóng dưới nước",
+          "x": 82,
+          "y": 72,
+          "danger": true,
+          "why": "Dễ ngã xuống — gọi người lớn lấy giúp."
+        },
+        {
+          "asset": "father",
+          "label": "chơi cát cùng bố",
+          "x": 18,
+          "y": 30,
+          "danger": false,
+          "errorTag": "life.water"
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.choi.233",
+    "skillId": "life.safety",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "spot-hazard",
+    "prompt": "Trong bếp: tìm những thứ nguy hiểm!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nóng, sắc và điện đều nguy hiểm.",
+      "Có ba thứ nguy hiểm.",
+      "Chảo đang nóng, con dao sắc, ổ điện cạnh bồn nước."
+    ],
+    "payload": {
+      "scene": "kitchen",
+      "spots": [
+        {
+          "asset": "pan",
+          "label": "chảo đang nóng trên bếp",
+          "x": 18,
+          "y": 30,
+          "danger": true,
+          "why": "Chảo nóng gây bỏng — không chạm vào."
+        },
+        {
+          "asset": "broccoli",
+          "label": "rau đã rửa sạch",
+          "x": 50,
+          "y": 30,
+          "danger": false,
+          "errorTag": "life.danger"
+        },
+        {
+          "asset": "knife",
+          "label": "con dao sắc trên bàn",
+          "x": 82,
+          "y": 30,
+          "danger": true,
+          "why": "Dao sắc dễ đứt tay — để người lớn dùng."
+        },
+        {
+          "asset": "plate",
+          "label": "chồng đĩa sạch",
+          "x": 18,
+          "y": 72,
+          "danger": false
+        },
+        {
+          "asset": "plug",
+          "label": "ổ điện cạnh bồn nước",
+          "x": 50,
+          "y": 72,
+          "danger": true,
+          "why": "Nước với điện rất nguy hiểm — tay ướt không chạm ổ điện."
+        },
+        {
+          "asset": "sponge",
+          "label": "miếng rửa bát",
+          "x": 82,
+          "y": 72,
+          "danger": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.choi.234",
+    "skillId": "life.safety",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "spot-hazard",
+    "prompt": "Ở công viên: việc nào nguy hiểm?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Có ba việc nguy hiểm.",
+      "Con vật lạ, nấm lạ, cầu trượt dùng sai đều có thể làm em đau.",
+      "Trêu chó lạ, hái nấm ăn thử, đứng trên cầu trượt."
+    ],
+    "payload": {
+      "scene": "park",
+      "spots": [
+        {
+          "asset": "dog",
+          "label": "trêu chó lạ",
+          "x": 18,
+          "y": 30,
+          "danger": true,
+          "why": "Chó lạ có thể cắn — đứng yên, đi chỗ khác."
+        },
+        {
+          "asset": "kite",
+          "label": "thả diều ở bãi rộng",
+          "x": 50,
+          "y": 30,
+          "danger": false,
+          "errorTag": "life.danger"
+        },
+        {
+          "asset": "deco-mushroom",
+          "label": "hái nấm lạ ăn thử",
+          "x": 82,
+          "y": 30,
+          "danger": true,
+          "why": "Nấm lạ có thể có độc — không ăn."
+        },
+        {
+          "asset": "bench",
+          "label": "ngồi ghế đá nghỉ",
+          "x": 18,
+          "y": 72,
+          "danger": false
+        },
+        {
+          "asset": "room-playground",
+          "label": "đứng trên cầu trượt",
+          "x": 50,
+          "y": 72,
+          "danger": true,
+          "why": "Ngồi trượt xuống, đứng dễ ngã đập đầu."
+        },
+        {
+          "asset": "soap",
+          "label": "rửa tay trước khi ăn",
+          "x": 82,
+          "y": 72,
+          "danger": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.tan.233",
+    "skillId": "life.safety",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "spot-hazard",
+    "prompt": "Em ở nhà một mình: tìm tất cả việc nguy hiểm!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Có bốn việc nguy hiểm.",
+      "Người lạ, lửa, điện và chỗ cao đều cần cẩn thận.",
+      "Mở cửa cho người lạ, nghịch nến, cắm sạc khi tay ướt, trèo ghế lấy đồ."
+    ],
+    "payload": {
+      "scene": "home",
+      "spots": [
+        {
+          "asset": "door",
+          "label": "mở cửa cho người lạ",
+          "x": 18,
+          "y": 30,
+          "danger": true,
+          "why": "Không mở cửa — gọi điện cho bố mẹ."
+        },
+        {
+          "asset": "telephone",
+          "label": "gọi điện hỏi bố mẹ",
+          "x": 50,
+          "y": 30,
+          "danger": false,
+          "errorTag": "life.stranger"
+        },
+        {
+          "asset": "candle",
+          "label": "nghịch nến, diêm",
+          "x": 82,
+          "y": 30,
+          "danger": true,
+          "why": "Lửa bén vào rèm rất nhanh."
+        },
+        {
+          "asset": "plug",
+          "label": "cắm sạc khi tay ướt",
+          "x": 18,
+          "y": 72,
+          "danger": true,
+          "why": "Tay ướt dễ bị điện giật — lau khô trước."
+        },
+        {
+          "asset": "book",
+          "label": "ngồi đọc truyện",
+          "x": 50,
+          "y": 72,
+          "danger": false,
+          "errorTag": "life.danger"
+        },
+        {
+          "asset": "chair",
+          "label": "trèo ghế lấy đồ trên cao",
+          "x": 82,
+          "y": 72,
+          "danger": true,
+          "why": "Ghế dễ đổ — chờ người lớn lấy giúp."
+        }
+      ]
+    }
   }
 ]
