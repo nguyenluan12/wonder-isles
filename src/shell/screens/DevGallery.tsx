@@ -45,6 +45,11 @@ export function DevGallery() {
         <ThermoDemo />
         <GuardianFace regionId="vuon-nhiet-do" size="xxl" />
       </section>
+      <section className="dev-clock">
+        <h2>Chỉnh đồng hồ</h2>
+        <ClockDemo move="hour" />
+        <ClockDemo move="both" />
+      </section>
       <section className="dev-pattern">
         <h2>Tìm quy luật</h2>
         <PatternDemo tier="mam" />
@@ -144,6 +149,12 @@ function ThermoDemo() {
   const { Component } = getPlugin("thermometer-read");
   const item = (physicsSubject.items ?? []).find((i) => i.minigame === "thermometer-read")!;
   return <Component item={item} tier={item.tier} hintLevel={2} onAnswer={() => undefined} />;
+}
+
+function ClockDemo({ move }: { move: "hour" | "both" }) {
+  const { Component } = getPlugin("clock-set");
+  const item = { id: `dev.clock.${move}`, skillId: "math.time", tier: "tan", difficulty: 3, minigame: "clock-set", prompt: "?", hints: ["", "", ""], payload: { hour: 4, minute: move === "both" ? 45 : 30, move } };
+  return <Component item={item as never} tier="tan" hintLevel={move === "both" ? 3 : 0} onAnswer={() => undefined} />;
 }
 
 function PatternDemo({ tier }: { tier: "mam" | "tan" }) {
