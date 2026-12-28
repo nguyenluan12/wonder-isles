@@ -18646,5 +18646,307 @@
       ],
       "answerId": "a"
     }
+  },
+  {
+    "id": "vi.tan.149",
+    "skillId": "vi.tones",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Chọn từ viết đúng chính tả:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc to cả hai từ, chú ý dấu hỏi và dấu ngã.",
+      "Mẹo: “Chị Huyền mang Nặng Ngã đau, anh Ngang Sắc thuốc Hỏi đâu mà làm.”",
+      "Viết đúng là “bỡ ngỡ”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "bở ngỡ",
+          "errorTag": "viet.hoi-nga"
+        },
+        {
+          "id": "a",
+          "text": "bỡ ngỡ"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.150",
+    "skillId": "vi.tones",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Chọn từ viết đúng chính tả:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc to cả hai từ, chú ý dấu hỏi và dấu ngã.",
+      "Mẹo: “Chị Huyền mang Nặng Ngã đau, anh Ngang Sắc thuốc Hỏi đâu mà làm.”",
+      "Viết đúng là “lững thững”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "lững thững"
+        },
+        {
+          "id": "w0",
+          "text": "lửng thửng",
+          "errorTag": "viet.hoi-nga"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.151",
+    "skillId": "vi.tones",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Chọn từ viết đúng chính tả:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc to cả hai từ, chú ý dấu hỏi và dấu ngã.",
+      "Mẹo: “Chị Huyền mang Nặng Ngã đau, anh Ngang Sắc thuốc Hỏi đâu mà làm.”",
+      "Viết đúng là “vẻ đẹp”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "vẽ đẹp",
+          "errorTag": "viet.hoi-nga"
+        },
+        {
+          "id": "a",
+          "text": "vẻ đẹp"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.152",
+    "skillId": "vi.tones",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Chọn từ viết đúng chính tả:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc to cả hai từ, chú ý dấu hỏi và dấu ngã.",
+      "Mẹo: “Chị Huyền mang Nặng Ngã đau, anh Ngang Sắc thuốc Hỏi đâu mà làm.”",
+      "Viết đúng là “rủ rỉ”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "rủ rỉ"
+        },
+        {
+          "id": "w0",
+          "text": "rũ rĩ",
+          "errorTag": "viet.hoi-nga"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.153",
+    "skillId": "vi.tones",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "listen-choose",
+    "prompt": "Nghe rồi chạm vào tiếng em nghe được!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe kỹ: dấu ngã giọng gãy lên, dấu hỏi giọng trầm rồi lên.",
+      "Đọc theo rồi so với hai chữ.",
+      "Tiếng em nghe là “sữa”."
+    ],
+    "payload": {
+      "say": "sữa",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "sửa",
+          "text": "sửa",
+          "errorTag": "viet.hoi-nga"
+        },
+        {
+          "id": "sữa",
+          "text": "sữa"
+        }
+      ],
+      "answerId": "sữa"
+    }
+  },
+  {
+    "id": "vi.tan.154",
+    "skillId": "vi.tones",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "listen-choose",
+    "prompt": "Nghe rồi chạm vào tiếng em nghe được!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe kỹ: dấu ngã giọng gãy lên, dấu hỏi giọng trầm rồi lên.",
+      "Đọc theo rồi so với hai chữ.",
+      "Tiếng em nghe là “chỗ”."
+    ],
+    "payload": {
+      "say": "chỗ",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "chỗ",
+          "text": "chỗ"
+        },
+        {
+          "id": "chổ",
+          "text": "chổ",
+          "errorTag": "viet.hoi-nga"
+        }
+      ],
+      "answerId": "chỗ"
+    }
+  },
+  {
+    "id": "vi.tan.155",
+    "skillId": "vi.tones",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng nào mang dấu sắc?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhìn kỹ dấu của từng tiếng.",
+      "Dấu sắc nghiêng sang phải, đi lên.",
+      "Đáp án: “lá”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "là",
+          "errorTag": "viet.tone"
+        },
+        {
+          "id": "w1",
+          "text": "lả",
+          "errorTag": "viet.tone"
+        },
+        {
+          "id": "a",
+          "text": "lá"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.156",
+    "skillId": "vi.tones",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng nào mang dấu nặng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhìn kỹ dấu của từng tiếng.",
+      "Dấu nặng là một chấm nhỏ ở dưới chữ.",
+      "Đáp án: “mẹ”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "mẹ"
+        },
+        {
+          "id": "w0",
+          "text": "mè",
+          "errorTag": "viet.tone"
+        },
+        {
+          "id": "w1",
+          "text": "mé",
+          "errorTag": "viet.tone"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.157",
+    "skillId": "vi.tones",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "sort-bins",
+    "prompt": "Tiếng nào mang dấu hỏi, tiếng nào mang dấu ngã?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhìn dấu trên mỗi tiếng.",
+      "Dấu hỏi như móc câu, dấu ngã như làn sóng.",
+      "Hỏi: biển, mở, giỏi · Ngã: mũi, gỗ, ngã"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "hoi",
+          "label": "dấu hỏi"
+        },
+        {
+          "id": "nga",
+          "label": "dấu ngã"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "text": "biển"
+          },
+          "bin": "hoi"
+        },
+        {
+          "card": {
+            "text": "mũi"
+          },
+          "bin": "nga"
+        },
+        {
+          "card": {
+            "text": "mở"
+          },
+          "bin": "hoi"
+        },
+        {
+          "card": {
+            "text": "gỗ"
+          },
+          "bin": "nga"
+        },
+        {
+          "card": {
+            "text": "giỏi"
+          },
+          "bin": "hoi"
+        },
+        {
+          "card": {
+            "text": "ngã"
+          },
+          "bin": "nga"
+        }
+      ]
+    }
   }
 ]
