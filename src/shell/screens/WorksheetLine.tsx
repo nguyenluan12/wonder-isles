@@ -2,6 +2,7 @@ import { ClockFace } from "../../minigames/clock-set";
 import { Note } from "../../minigames/money-pay";
 import { Asset } from "../components/Asset";
 import { RulerSvg } from "../../minigames/ruler-read";
+import { NumberLineSketch } from "../../minigames/number-line";
 import { wideLine, type WorksheetProblem } from "./worksheet";
 
 /** Đáp án in ở cuối phiếu: chữ (giờ) hoặc số + đơn vị. */
@@ -24,6 +25,14 @@ export function WorksheetLine({ p }: { p: WorksheetProblem }) {
           </span>
         ))}
         <span className="ws-pic-op">=</span> <span className="ws-blank" />
+      </li>
+    );
+  }
+  if (p.line) {
+    const { target, ...scale } = p.line;
+    return (
+      <li className="ws-wide ws-line" aria-label={p.question}>
+        <NumberLineSketch {...scale} blank={target} />
       </li>
     );
   }

@@ -151,6 +151,25 @@ describe("printable worksheet", () => {
     expect(worksheetProblems("math.add", "choi", 1, 5).every((p) => !p.pictures)).toBe(true);
   });
 
+  it("prints number lines with a box under one unlabelled tick for the child to write the number", () => {
+    for (const [tier, d] of [["choi", 1], ["choi", 4], ["tan", 3], ["tan", 5]] as const) {
+      const problems = worksheetProblems("math.compare", tier, d, 3);
+      expect(problems.length, `${tier} d${d}`).toBe(6);
+      expect(new Set(problems.map((p) => JSON.stringify(p.line))).size).toBe(6);
+      for (const p of problems) {
+        const l = p.line!;
+        expect(p.answer).toBe(l.target);
+        expect(l.target % l.labelEvery).not.toBe(0);
+        expect(l.target).toBeGreaterThan(l.min);
+        expect(l.target).toBeLessThan(l.max);
+        expect((l.target - l.min) % l.step).toBe(0);
+      }
+    }
+    const ids = (tier: "mam" | "choi") => worksheetSkills(math.skills, tier, emptyProgress("p")).skills.map((k) => k.id);
+    expect(ids("choi")).toContain("math.compare");
+    expect(ids("mam")).not.toContain("math.compare");
+  });
+
   it("prints number sequences with the next number left blank, even when the child is little", () => {
     for (const [tier, d] of [["mam", 1], ["choi", 1], ["tan", 5]] as const) {
       const problems = worksheetProblems("math.patterns", tier, d, 11, 8);

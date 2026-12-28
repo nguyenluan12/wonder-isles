@@ -979,7 +979,8 @@
     "another": "Đổi đề khác",
     "print": "In phiếu",
     "answers": "Đáp án (để người lớn chấm)",
-    "cheer": "Làm xong, nhờ bố mẹ hoặc thầy cô chấm, rồi kể cho thú đồng hành nghe nhé!"
+    "cheer": "Làm xong, nhờ bố mẹ hoặc thầy cô chấm, rồi kể cho thú đồng hành nghe nhé!",
+    "lineAsk": "Viết số còn thiếu vào ô trống dưới mỗi tia số."
   },
   "tracing": {
     "open": "In vở tập tô",

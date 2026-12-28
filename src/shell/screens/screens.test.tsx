@@ -1168,6 +1168,11 @@ describe("printable worksheet", () => {
     expect(after).not.toBe(before);
     fireEvent.change(screen.getByLabelText(/Kỹ năng:/), { target: { value: "math.mul" } });
     expect(within(screen.getByRole("article", { name: "Phiếu luyện tập" })).getAllByText(/×/).length).toBeGreaterThan(5);
+    fireEvent.change(screen.getByLabelText(/Kỹ năng:/), { target: { value: "math.compare" } });
+    const lines = within(screen.getByRole("article", { name: "Phiếu luyện tập" }));
+    expect(lines.getByText("Viết số còn thiếu vào ô trống dưới mỗi tia số.")).toBeInTheDocument();
+    expect(lines.getAllByRole("listitem", { name: /^Tia số từ/ })).toHaveLength(6);
+    expect(document.querySelectorAll(".ws-line .nl-blank")).toHaveLength(6);
   });
 });
 

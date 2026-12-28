@@ -50,9 +50,10 @@ export function WorksheetPanel({ profile, progress }: { profile: Profile; progre
               </p>
               <p className="ws-meta">{t("worksheet.dateLine")}</p>
             </header>
+            {problems.some((p) => p.line) && <p className="ws-instr">{t("worksheet.lineAsk")}</p>}
             <ol className="ws-list">
-              {problems.map((p) => (
-                <WorksheetLine key={p.question} p={p} />
+              {problems.map((p, i) => (
+                <WorksheetLine key={`${i}:${p.question}`} p={p} />
               ))}
             </ol>
             <p className="ws-cheer">{t("worksheet.cheer")}</p>

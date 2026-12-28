@@ -10,6 +10,8 @@ import type { ProfileProgress } from "../../platform/storage/model";
 import { generateMath } from "../../subjects/math/generator";
 import { mulberry32, randInt } from "../../lib/random";
 import { PATTERN_SKILL } from "../../subjects/math/patterns";
+import { numberLineItem } from "../../subjects/math/numberline";
+import type { NumberLinePayload } from "../../content/types";
 
 /**
  * `unit`: đơn vị in sau ô trống (đo lường: "3 m = ___ cm").
@@ -17,6 +19,7 @@ import { PATTERN_SKILL } from "../../subjects/math/patterns";
  * `sequence`: dãy số có quy luật, bé viết số tiếp theo ("3, 6, 12, 24, ___").
  * `pictures`: phiếu của Mầm — vẽ các nhóm hình (`groups`), `crossed` hình cuối bị gạch (bớt đi); bé đếm rồi viết số.
  * `money`: vẽ tờ tiền — `pay`: các tờ trong ví (mỗi loại 2 tờ), bé khoanh tờ để trả đúng `answer` đồng; không thì bé cộng các tờ và viết tổng.
+ * `line`: tia số có ô trống dưới vạch `target` — bé viết số vào ô.
  * `clock`: vẽ mặt đồng hồ — `draw`: mặt trống, bé vẽ kim theo giờ ghi sẵn; không thì có kim, bé viết giờ. Đáp án là chữ (`answerText`).
  */
 export type WorksheetProblem = {
@@ -28,6 +31,7 @@ export type WorksheetProblem = {
   clock?: { hour: number; minute: number; draw: boolean };
   money?: { notes: number[]; pay: boolean };
   pictures?: { asset: string; groups: number[]; crossed?: number };
+  line?: NumberLinePayload;
   /** Đáp án dạng chữ (vd. "3 giờ 30 phút") — in thay cho `answer` trong phần đáp án. */
   answerText?: string;
 };
@@ -37,7 +41,9 @@ export const MAX_MONEY_LINES = 4;
 export const MAX_CLOCK_LINES = 6;
 /** Phiếu đo lường có tối đa chừng này câu thước (mỗi câu chiếm cả hàng). */
 export const MAX_RULER_LINES = 3;
-export const WORKSHEET_SKILLS = ["math.add", "math.sub", "math.mul", "math.div", "math.length", "math.area", "math.patterns", "math.time", "math.money"] as const;
+export const WORKSHEET_SKILLS = ["math.add", "math.sub", "math.mul", "math.div", "math.length", "math.area", "math.patterns", "math.time", "math.money", "math.compare"] as const;
+/** Phiếu tia số có chừng này dòng (mỗi tia chiếm cả hàng). */
+export const LINE_SHEET_LINES = 6;
 
 /**
  * Câu chu vi/diện tích là lời văn (không có `expression`): chuyển thành một dòng viết.
@@ -103,8 +109,24 @@ function pictureProblems(skillId: string, difficulty: Difficulty, seed: number):
   return out;
 }
 
+/** Tia số: 6 dòng khác nhau, mỗi dòng một vạch không ghi số để bé viết số vào ô bên dưới. */
+function lineProblems(tier: Tier, difficulty: Difficulty, seed: number): WorksheetProblem[] {
+  const rng = mulberry32(seed ^ 0x6c696e65);
+  const out: WorksheetProblem[] = [];
+  const seen = new Set<string>();
+  for (let i = 0; i < 300 && out.length < LINE_SHEET_LINES; i++) {
+    const line = numberLineItem("math.compare", tier, difficulty, rng).payload as NumberLinePayload;
+    const key = JSON.stringify(line);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push({ question: `Tia số từ ${line.min} đến ${line.max}`, answer: line.target, line });
+  }
+  return out;
+}
+
 export function worksheetProblems(skillId: string, tier: Tier, difficulty: Difficulty, seed: number, count = 12): WorksheetProblem[] {
   if (tier === "mam" && (skillId === "math.add" || skillId === "math.sub")) return pictureProblems(skillId, difficulty, seed);
+  if (skillId === "math.compare") return lineProblems(tier === "mam" ? "choi" : tier, difficulty, seed);
   const out: WorksheetProblem[] = [];
   const seen = new Set<string>();
   // Mầm làm bằng hình, không viết phép tính: phiếu dùng mức dễ nhất của Chồi.
@@ -185,7 +207,7 @@ export const wideLine = (question: string) => question.length > 18;
 /** Kỹ năng Toán viết được cho dải tuổi; mặc định là kỹ năng đã học mà thành thạo thấp nhất. */
 export function worksheetSkills(mathSkills: readonly Skill[], tier: Tier, progress: ProfileProgress): { skills: Skill[]; preferred: Skill | null } {
   // Mầm học đo lường bằng so sánh hình (to/nhỏ…), quy luật bằng dãy hình — chưa viết được.
-  const skills = mathSkills.filter((k) => (WORKSHEET_SKILLS as readonly string[]).includes(k.id) && k.tiers.includes(tier) && !(tier === "mam" && (k.id === "math.length" || k.id === PATTERN_SKILL)));
+  const skills = mathSkills.filter((k) => (WORKSHEET_SKILLS as readonly string[]).includes(k.id) && k.tiers.includes(tier) && !(tier === "mam" && (k.id === "math.length" || k.id === PATTERN_SKILL || k.id === "math.compare")));
   const started = skills.filter((k) => progress.skills[k.id]).sort((a, b) => progress.skills[a.id]!.mastery - progress.skills[b.id]!.mastery);
   return { skills, preferred: started[0] ?? skills[0] ?? null };
 }

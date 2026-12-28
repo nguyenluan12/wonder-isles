@@ -1721,4 +1721,6 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .sheet-line { margin: 6px 0; }
 .nl-sketch { width: 100%; max-width: 420px; height: auto; display: block; }
 .sheet-line-ask { margin: 2px 0 0; font-weight: 600; }
+.ws-instr { margin: 4px 0 8px; font-weight: 700; }
+.ws-line .nl-sketch { max-width: 520px; }
 

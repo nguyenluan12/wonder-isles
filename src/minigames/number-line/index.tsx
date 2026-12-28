@@ -72,11 +72,11 @@ export function NumberLine({ item, hintLevel, onAnswer }: Pick<MiniGameProps<Num
 }
 
 /** Tia số tĩnh cho phiếu in: vạch, số ghi sẵn, không có đáp án. */
-export function NumberLineSketch({ min, max, step, labelEvery }: Omit<NumberLinePayload, "target">) {
+export function NumberLineSketch({ min, max, step, labelEvery, blank }: Omit<NumberLinePayload, "target"> & { blank?: number }) {
   const n = Math.round((max - min) / step);
   const x = (k: number) => 12 + (k / n) * 296;
   return (
-    <svg className="nl-sketch" viewBox="0 0 330 46" aria-hidden="true">
+    <svg className="nl-sketch" viewBox={`0 0 330 ${blank === undefined ? 46 : 60}`} aria-hidden="true">
       <line x1="4" y1="16" x2="322" y2="16" stroke="#334155" strokeWidth="2" />
       <path d="M322 11 L330 16 L322 21 Z" fill="#334155" />
       {Array.from({ length: n + 1 }, (_, k) => {
@@ -84,7 +84,8 @@ export function NumberLineSketch({ min, max, step, labelEvery }: Omit<NumberLine
         return (
           <g key={k}>
             <line x1={x(k)} y1="9" x2={x(k)} y2="23" stroke="#334155" strokeWidth="2" />
-            {(k === 0 || k === n || v % labelEvery === 0) && (
+            {v === blank && <rect className="nl-blank" x={x(k) - 15} y="28" width="30" height="24" rx="3" fill="#fff" stroke="#334155" strokeWidth="1.5" strokeDasharray="3 2" />}
+            {v !== blank && (k === 0 || k === n || v % labelEvery === 0) && (
               <text x={x(k)} y="40" textAnchor="middle" fontSize="12" fontWeight="700" fill="#0f172a">
                 {v}
               </text>
