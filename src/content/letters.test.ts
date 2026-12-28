@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { LETTER_BOX, LETTER_STROKES, TRACE_DIGITS, TRACE_ENGLISH_EXTRA, TRACE_LETTERS, coverage, letterCheckpoints, samplePath } from "./letters";
+import { LETTER_BOX, LETTER_STROKES, TRACE_DIGITS, TRACE_ENGLISH_EXTRA, TRACE_LETTERS, TRACE_UPPER, coverage, letterCheckpoints, samplePath } from "./letters";
 
 describe("letter strokes for tracing", () => {
   it("samples a straight line evenly, ends included", () => {
@@ -46,7 +46,7 @@ describe("letter strokes for tracing", () => {
       expect(Math.max(...pts.map((p) => p.y)), digit).toBeLessThanOrEqual(112);
     }
     expect(TRACE_LETTERS.some((l) => l in { 0: 1 })).toBe(false);
-    expect(Object.keys(LETTER_STROKES)).toHaveLength(43);
+    expect(Object.keys(LETTER_STROKES)).toHaveLength(72);
   });
 
   it("adds the four English letters Vietnamese does not use, so all 26 can be traced", () => {
@@ -54,6 +54,16 @@ describe("letter strokes for tracing", () => {
     const english = "abcdefghijklmnopqrstuvwxyz".split("");
     expect(english.filter((l) => !(l in LETTER_STROKES))).toEqual([]);
     for (const l of TRACE_ENGLISH_EXTRA) expect(TRACE_LETTERS, l).not.toContain(l);
+  });
+
+  it("has the 29 capital letters, each standing on the bottom line, marks above the top line", () => {
+    expect(TRACE_UPPER).toEqual(TRACE_LETTERS.map((l) => l.toLocaleUpperCase("vi")));
+    for (const l of TRACE_UPPER) {
+      const pts = letterCheckpoints(l).flat();
+      expect(Math.max(...pts.map((p) => p.y)), l).toBeGreaterThanOrEqual(106);
+      expect(Math.max(...pts.map((p) => p.y)), l).toBeLessThanOrEqual(116);
+      expect(Math.min(...pts.map((p) => p.y)), l).toBeLessThanOrEqual(24);
+    }
   });
 
   it("counts how much of the letter the finger has passed over", () => {

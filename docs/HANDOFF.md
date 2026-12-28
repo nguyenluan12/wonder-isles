@@ -440,6 +440,8 @@ Payload `{letter, say?}`; nét của 29 chữ thường ở `content/letters.ts`
 
 **Tô chữ tiếng Anh**: thêm nét f, j, w, z (`TRACE_ENGLISH_EXTRA`, không nằm trong `TRACE_LETTERS`); payload `lang: "en-US"` đọc `say` giọng Anh. Đảo Ngôn Từ: 8 câu `en.vocab` Mầm "Trace the letter b — b is for ball!" kèm hình. Câu Xưởng bật "tiếng Anh" thì tô chữ đọc giọng Anh.
 
+**Chữ hoa**: 29 chữ hoa (`TRACE_UPPER`, khóa "A"…"Y" trong `LETTER_STROKES`, cao 20→110, dấu mũ/trăng/móc trên dòng 20). Chồi có 10 câu "Tô chữ hoa A nhé — chữ A trong “An”!". Xưởng (dán `tô: A` giữ chữ hoa) và vở tập tô chọn được chữ hoa.
+
 **Vở tập tô** (`shell/screens/TracingSheet.tsx`, nút "In vở tập tô" ở tab Bài tập cạnh phiếu luyện tập, chỉ bé Mầm/Chồi): chọn tối đa 8 chữ (mặc định Mầm o a c i l b, Chồi ă â ê ô ơ ư), mỗi chữ một dòng — chữ mẫu nét liền có số thứ tự nét (`LetterGlyph`) + 6 chữ nét chấm. CSS dùng `.trace-glyph` (`.glyph` đã là chữ bay trong nền đảo).
 
 ## Kiểu chơi thứ 19 "Chạm để đếm" (`tap-count`, 2026-12-29)

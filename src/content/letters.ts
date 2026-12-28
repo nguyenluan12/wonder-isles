@@ -18,6 +18,13 @@ const BOWL_R = "M32 72 C 38 62, 46 60, 52 60 C 66 60, 72 74, 72 85 C 72 98, 64 1
 const HAT = "M38 50 L50 38 L62 50";
 const BREVE = "M38 40 C 40 52, 60 52, 62 40";
 const E = "M30 86 L70 86 C 70 70, 62 60, 50 60 C 36 60, 28 72, 28 86 C 28 100, 38 110, 52 110 C 60 110, 66 106, 70 100";
+const CAP_A = "M24 110 L50 20 L76 110";
+const CAP_C = "M74 34 C 66 22, 58 20, 50 20 C 34 20, 26 44, 26 65 C 26 88, 34 110, 50 110 C 60 110, 68 104, 74 96";
+const CAP_D = "M30 20 L46 20 C 66 20, 74 42, 74 65 C 74 88, 66 110, 46 110 L30 110";
+const CAP_E = "M68 20 L30 20 L30 110 L70 110";
+const CAP_O = "M50 20 C 32 20, 26 44, 26 65 C 26 86, 32 110, 50 110 C 68 110, 74 86, 74 65 C 74 44, 68 20, 50 20";
+const CAP_P = "M30 20 L50 20 C 66 20, 72 32, 72 44 C 72 56, 66 68, 50 68 L30 68";
+const CAP_U = "M28 20 L28 84 C 28 102, 38 110, 50 110 C 62 110, 72 102, 72 84 L72 20";
 const ARCH = (x1: number, x2: number) => `M${x1} 80 C ${x1 + 4} 64, ${x2 - 4} 60, ${x2} 74 L${x2} 110`;
 const U = "M30 60 L30 94 C 30 106, 40 111, 50 111 C 60 111, 70 104, 70 92";
 
@@ -56,6 +63,36 @@ export const LETTER_STROKES: Record<string, string[]> = {
   j: ["M56 60 L56 124 C 56 136, 46 140, 34 132", "M56 40 L56 46"],
   w: ["M20 60 L34 110 L50 70 L66 110 L80 60"],
   z: ["M30 60 L70 60 L30 110 L72 110"],
+  // Chữ hoa cao từ dòng 20 tới dòng 110; dấu mũ, dấu trăng, móc nằm trên dòng 20.
+  A: [CAP_A, "M34 76 L66 76"],
+  Ă: [CAP_A, "M34 76 L66 76", "M38 4 C 40 16, 60 16, 62 4"],
+  Â: [CAP_A, "M34 76 L66 76", "M38 13 L50 3 L62 13"],
+  B: ["M30 20 L30 110", "M30 20 L50 20 C 64 20, 70 30, 70 41 C 70 52, 62 62, 48 62 L30 62", "M48 62 C 66 62, 74 72, 74 86 C 74 100, 66 110, 50 110 L30 110"],
+  C: [CAP_C],
+  D: ["M30 20 L30 110", CAP_D],
+  Đ: ["M30 20 L30 110", CAP_D, "M18 65 L44 65"],
+  E: [CAP_E, "M30 65 L62 65"],
+  Ê: [CAP_E, "M30 65 L62 65", "M38 13 L50 3 L62 13"],
+  G: ["M74 34 C 66 22, 58 20, 50 20 C 34 20, 26 44, 26 65 C 26 88, 34 110, 50 110 C 64 110, 74 100, 74 84 L74 68 L54 68"],
+  H: ["M28 20 L28 110", "M72 20 L72 110", "M28 65 L72 65"],
+  I: ["M50 20 L50 110", "M36 20 L64 20", "M36 110 L64 110"],
+  K: ["M30 20 L30 110", "M72 20 L30 72", "M44 58 L74 110"],
+  L: ["M32 20 L32 110 L70 110"],
+  M: ["M22 110 L22 20 L50 80 L78 20 L78 110"],
+  N: ["M28 110 L28 20 L72 110 L72 20"],
+  O: [CAP_O],
+  Ô: [CAP_O, "M38 13 L50 3 L62 13"],
+  Ơ: [CAP_O, "M68 30 C 78 28, 84 22, 82 12"],
+  P: ["M30 20 L30 110", CAP_P],
+  Q: [CAP_O, "M56 92 L76 114"],
+  R: ["M30 20 L30 110", CAP_P, "M50 68 L74 110"],
+  S: ["M70 32 C 64 22, 56 20, 50 20 C 36 20, 30 30, 30 40 C 30 56, 70 58, 70 84 C 70 100, 60 110, 48 110 C 38 110, 30 104, 28 96"],
+  T: ["M24 20 L76 20", "M50 20 L50 110"],
+  U: [CAP_U],
+  Ư: [CAP_U, "M72 20 C 80 18, 86 12, 84 4"],
+  V: ["M24 20 L50 110 L76 20"],
+  X: ["M26 20 L74 110", "M74 20 L26 110"],
+  Y: ["M26 20 L50 64 L74 20", "M50 64 L50 110"],
   // Chữ số cao từ dòng 20 tới dòng 110.
   "0": ["M50 20 C 32 20, 28 44, 28 65 C 28 86, 32 110, 50 110 C 68 110, 72 86, 72 65 C 72 44, 68 20, 50 20"],
   "1": ["M34 38 L54 20 L54 110"],
@@ -71,7 +108,9 @@ export const LETTER_STROKES: Record<string, string[]> = {
 
 /** Bảng chữ cái tiếng Việt (29 chữ) theo thứ tự bé học. */
 export const TRACE_ENGLISH_EXTRA = ["f", "j", "w", "z"];
-export const TRACE_LETTERS = Object.keys(LETTER_STROKES).filter((k) => !/\d/.test(k) && !TRACE_ENGLISH_EXTRA.includes(k));
+export const TRACE_LETTERS = Object.keys(LETTER_STROKES).filter((k) => !/\d/.test(k) && k === k.toLowerCase() && !TRACE_ENGLISH_EXTRA.includes(k));
+/** 29 chữ hoa tiếng Việt, cùng thứ tự với `TRACE_LETTERS`. */
+export const TRACE_UPPER = TRACE_LETTERS.map((l) => l.toLocaleUpperCase("vi"));
 /** Mười chữ số 0–9. */
 export const TRACE_DIGITS = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
 

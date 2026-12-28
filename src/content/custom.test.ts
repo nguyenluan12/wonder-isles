@@ -639,9 +639,11 @@ describe("trace a letter", () => {
     expect(previewItem({ ...traceQ("z"), lang: "en-US" })!.payload).toEqual({ letter: "z", say: "z", lang: "en-US" });
   });
 
-  it("needs one of the 29 lowercase letters", () => {
+  it("needs a letter or digit that has strokes — lowercase, capital or 0–9", () => {
     expect(questionProblem(traceQ("ơ"))).toBeNull();
-    expect(questionProblem(traceQ("B"))).toBe("trace");
+    expect(questionProblem(traceQ("B"))).toBeNull();
+    expect(questionProblem(traceQ("7"))).toBeNull();
+    expect(questionProblem(traceQ("#"))).toBe("trace");
     expect(questionProblem(traceQ("ab"))).toBe("trace");
     expect(questionProblem(traceQ(undefined))).toBe("trace");
   });
@@ -649,7 +651,7 @@ describe("trace a letter", () => {
   it("reads `Câu hỏi | tô: a` from a pasted line", () => {
     const r = parsePastedQuestions("Tô chữ đ thật đẹp | tô: đ\n| tô: A\nSai | tô: #");
     expect(r.questions[0]).toMatchObject({ kind: "trace", prompt: "Tô chữ đ thật đẹp", answers: [], trace: { letter: "đ" } });
-    expect(r.questions[1]).toMatchObject({ prompt: "Tô chữ a nhé! Bắt đầu ở chấm xanh số 1.", trace: { letter: "a" } });
+    expect(r.questions[1]).toMatchObject({ prompt: "Tô chữ A nhé! Bắt đầu ở chấm xanh số 1.", trace: { letter: "A" } });
     expect(r.errors.map((e) => e.line)).toEqual([3]);
   });
 

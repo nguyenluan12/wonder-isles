@@ -19530,5 +19530,185 @@
       "letter": "y",
       "say": "i dài"
     }
+  },
+  {
+    "id": "vi.choi.156",
+    "skillId": "vi.letters",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "trace-letter",
+    "prompt": "Tô chữ hoa A nhé — chữ A trong “An”!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chữ hoa cao từ dòng trên cùng xuống dòng dưới. Bắt đầu ở chấm xanh số 1 nhé.",
+      "Tô theo nét mờ: xong nét số 1 rồi mới tới nét số 2.",
+      "Nhìn chấm tím chạy, rồi tô theo nhé!"
+    ],
+    "payload": {
+      "letter": "A",
+      "say": "a"
+    }
+  },
+  {
+    "id": "vi.choi.157",
+    "skillId": "vi.letters",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "trace-letter",
+    "prompt": "Tô chữ hoa B nhé — chữ B trong “Bình”!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chữ hoa cao từ dòng trên cùng xuống dòng dưới. Bắt đầu ở chấm xanh số 1 nhé.",
+      "Tô theo nét mờ: xong nét số 1 rồi mới tới nét số 2.",
+      "Nhìn chấm tím chạy, rồi tô theo nhé!"
+    ],
+    "payload": {
+      "letter": "B",
+      "say": "bờ"
+    }
+  },
+  {
+    "id": "vi.choi.158",
+    "skillId": "vi.letters",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "trace-letter",
+    "prompt": "Tô chữ hoa C nhé — chữ C trong “Cường”!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chữ hoa cao từ dòng trên cùng xuống dòng dưới. Bắt đầu ở chấm xanh số 1 nhé.",
+      "Tô theo nét mờ: xong nét số 1 rồi mới tới nét số 2.",
+      "Nhìn chấm tím chạy, rồi tô theo nhé!"
+    ],
+    "payload": {
+      "letter": "C",
+      "say": "cờ"
+    }
+  },
+  {
+    "id": "vi.choi.159",
+    "skillId": "vi.letters",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "trace-letter",
+    "prompt": "Tô chữ hoa Đ nhé — chữ Đ trong “Đà Nẵng”!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chữ hoa cao từ dòng trên cùng xuống dòng dưới. Bắt đầu ở chấm xanh số 1 nhé.",
+      "Tô theo nét mờ: xong nét số 1 rồi mới tới nét số 2.",
+      "Nhìn chấm tím chạy, rồi tô theo nhé!"
+    ],
+    "payload": {
+      "letter": "Đ",
+      "say": "đờ"
+    }
+  },
+  {
+    "id": "vi.choi.160",
+    "skillId": "vi.letters",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "trace-letter",
+    "prompt": "Tô chữ hoa E nhé — chữ E trong “Em”!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chữ hoa cao từ dòng trên cùng xuống dòng dưới. Bắt đầu ở chấm xanh số 1 nhé.",
+      "Tô theo nét mờ: xong nét số 1 rồi mới tới nét số 2.",
+      "Nhìn chấm tím chạy, rồi tô theo nhé!"
+    ],
+    "payload": {
+      "letter": "E",
+      "say": "e"
+    }
+  },
+  {
+    "id": "vi.choi.161",
+    "skillId": "vi.letters",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "trace-letter",
+    "prompt": "Tô chữ hoa H nhé — chữ H trong “Hà Nội”!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chữ hoa cao từ dòng trên cùng xuống dòng dưới. Bắt đầu ở chấm xanh số 1 nhé.",
+      "Tô theo nét mờ: xong nét số 1 rồi mới tới nét số 2.",
+      "Nhìn chấm tím chạy, rồi tô theo nhé!"
+    ],
+    "payload": {
+      "letter": "H",
+      "say": "hờ"
+    }
+  },
+  {
+    "id": "vi.choi.162",
+    "skillId": "vi.letters",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "trace-letter",
+    "prompt": "Tô chữ hoa M nhé — chữ M trong “Mai”!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chữ hoa cao từ dòng trên cùng xuống dòng dưới. Bắt đầu ở chấm xanh số 1 nhé.",
+      "Tô theo nét mờ: xong nét số 1 rồi mới tới nét số 2.",
+      "Nhìn chấm tím chạy, rồi tô theo nhé!"
+    ],
+    "payload": {
+      "letter": "M",
+      "say": "mờ"
+    }
+  },
+  {
+    "id": "vi.choi.163",
+    "skillId": "vi.letters",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "trace-letter",
+    "prompt": "Tô chữ hoa N nhé — chữ N trong “Nam”!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chữ hoa cao từ dòng trên cùng xuống dòng dưới. Bắt đầu ở chấm xanh số 1 nhé.",
+      "Tô theo nét mờ: xong nét số 1 rồi mới tới nét số 2.",
+      "Nhìn chấm tím chạy, rồi tô theo nhé!"
+    ],
+    "payload": {
+      "letter": "N",
+      "say": "nờ"
+    }
+  },
+  {
+    "id": "vi.choi.164",
+    "skillId": "vi.letters",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "trace-letter",
+    "prompt": "Tô chữ hoa Ô nhé — chữ Ô trong “Ông”!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chữ hoa cao từ dòng trên cùng xuống dòng dưới. Bắt đầu ở chấm xanh số 1 nhé.",
+      "Tô theo nét mờ: xong nét số 1 rồi mới tới nét số 2.",
+      "Nhìn chấm tím chạy, rồi tô theo nhé!"
+    ],
+    "payload": {
+      "letter": "Ô",
+      "say": "ô"
+    }
+  },
+  {
+    "id": "vi.choi.165",
+    "skillId": "vi.letters",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "trace-letter",
+    "prompt": "Tô chữ hoa Ư nhé — chữ Ư trong “Ước”!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chữ hoa cao từ dòng trên cùng xuống dòng dưới. Bắt đầu ở chấm xanh số 1 nhé.",
+      "Tô theo nét mờ: xong nét số 1 rồi mới tới nét số 2.",
+      "Nhìn chấm tím chạy, rồi tô theo nhé!"
+    ],
+    "payload": {
+      "letter": "Ư",
+      "say": "ư"
+    }
   }
 ]
