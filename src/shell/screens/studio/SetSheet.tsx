@@ -6,6 +6,8 @@ import { answerSummary } from "./draft";
 import { Asset } from "../../components/Asset";
 import { rulerThing } from "../../../content/ruler";
 import { RulerSvg } from "../../../minigames/ruler-read";
+import { NumberLineSketch } from "../../../minigames/number-line";
+import { lineScaleOf } from "../../../content/numberline";
 import { thermoContext } from "../../../content/thermo";
 import { ThermoSvg } from "../../../minigames/thermometer-read";
 import { LetterGlyph } from "../TracingSheet";
@@ -106,6 +108,12 @@ export function SetSheet({ set, onClose }: { set: CustomSet; onClose(): void }) 
                     </li>
                   ))}
                 </ol>
+              )}
+              {q.kind === "line" && q.line && lineScaleOf(q.line) && (
+                <div className="sheet-line">
+                  <NumberLineSketch {...lineScaleOf(q.line)!} />
+                  <p className="sheet-line-ask">{t("studio.lineSheetAsk", { n: q.line.target })}</p>
+                </div>
               )}
               {q.kind === "trace" && q.trace && (
                 <div className="sheet-trace tracing-row">

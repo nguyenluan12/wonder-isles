@@ -677,10 +677,18 @@
     "countTotal": "Tất cả có {{n}} hình — bé chạm từng hình để đếm.",
     "countSheet": "Có tất cả:",
     "kind_trace": "Tô chữ",
-    "help_trace": "Bé kéo ngón tay tô theo nét một chữ cái",
-    "problem_trace": "Chọn một chữ cái thường để bé tô.",
-    "pasteEx_trace": "Tô chữ b thật đẹp nhé! | tô: b — bé kéo ngón tay theo nét chữ (29 chữ thường)",
-    "traceLetter": "Chữ cần tô:"
+    "help_trace": "Bé kéo ngón tay tô theo nét một chữ cái hoặc chữ số",
+    "problem_trace": "Chọn một chữ cái hoặc chữ số để bé tô.",
+    "pasteEx_trace": "Tô chữ b thật đẹp nhé! | tô: b — bé kéo ngón tay theo nét chữ (chữ thường, chữ hoa, f j w z hoặc số 0–9)",
+    "traceLetter": "Chữ cần tô:",
+    "kind_line": "Tia số",
+    "help_line": "Bé chạm vào vạch của một số trên tia số",
+    "problem_line": "Chọn một thang và một vạch chưa ghi số.",
+    "pasteEx_line": "Số 7 ở đâu? | tia số: 7 — bé chạm vạch số 7 (thang tự chọn theo số, từ 0–10 tới 0–10000)",
+    "lineScale": "Tia số:",
+    "lineScaleOpt": "Từ {{min}} đến {{max}}, mỗi vạch {{step}}",
+    "lineTarget": "Số cần tìm:",
+    "lineSheetAsk": "Vẽ mũi tên chỉ vào vạch số {{n}}."
   },
   "badges": {
     "title": "Bộ sưu tập huy hiệu",

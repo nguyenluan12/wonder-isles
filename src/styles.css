@@ -1717,4 +1717,8 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .nl-tick[data-hint] .nl-mark { background: #a855f7; box-shadow: 0 0 0 4px rgba(168, 85, 247, .35); }
 .nl-star { position: absolute; top: -18px; font-size: 1.3rem; }
 @media (max-width: 480px) { .nl-tick { width: 24px; margin-left: -12px; } .nl-label { font-size: .85rem; } }
+.studio-line-preview .number-line { padding: 22px 18px 8px; }
+.sheet-line { margin: 6px 0; }
+.nl-sketch { width: 100%; max-width: 420px; height: auto; display: block; }
+.sheet-line-ask { margin: 2px 0 0; font-weight: 600; }
 

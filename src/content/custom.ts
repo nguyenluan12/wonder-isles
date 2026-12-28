@@ -5,11 +5,12 @@ import { RULER_THINGS, rulerHints, rulerPrompt, rulerThing, rulerWrongValues } f
 import { clockHints, clockOk, clockPrompt } from "./clock";
 import { LETTER_STROKES } from "./letters";
 import { moneyText, payWith, VN_NOTES } from "./money";
+import { lineHints, linePrompt, lineScaleFor, lineScaleOf, lineTargets } from "./numberline";
 import { onScale, sameScale, scaleFor, THERMO_PROMPT, THERMO_SCALES, thermoContext, thermoHints, thermoWrongValues } from "./thermo";
 import { TIERS, type Item, type Region, type SpeechLang, type SubjectModule, type Tier } from "./types";
 
 /** Dạng câu tự soạn, mỗi dạng ứng với một mini-game có sẵn. */
-export const CUSTOM_KINDS = ["choice", "truefalse", "number", "order", "pairs", "groups", "ruler", "thermo", "pattern", "clock", "money", "count", "trace"] as const;
+export const CUSTOM_KINDS = ["choice", "truefalse", "number", "order", "pairs", "groups", "ruler", "thermo", "pattern", "clock", "money", "count", "trace", "line"] as const;
 export type CustomKind = (typeof CUSTOM_KINDS)[number];
 
 /**
@@ -23,6 +24,7 @@ export type CustomKind = (typeof CUSTOM_KINDS)[number];
  * - ruler: `ruler` là một vật (trong `RULER_THINGS`) đặt trên thước 15 cm — bé đọc độ dài; đáp án sai tự sinh.
  * - pattern: `answers` là cả dãy 4–10 ô (kể cả ô bị ẩn), `patternGap` là ô ẩn (không phải ô đầu) — bé chọn thứ còn thiếu.
  * - count: `count.counts` là số hình của 1–3 nhóm (tổng ≤ 10); bé chạm từng hình để đếm rồi chọn số. Hình là hình của câu hỏi (mặc định quả táo).
+ * - line: `line` là một thang dựng sẵn (`LINE_SCALES`) và số cần tìm — một vạch không ghi số; bé chạm vạch đó trên tia số.
  * - trace: `trace.letter` là một chữ hoặc chữ số có nét trong `LETTER_STROKES` (29 chữ Việt thường và hoa, f j w z, 0–9) — bé kéo ngón tay tô theo nét.
  * - money: `money` là giá tiền + các tờ trong ví; bé chạm tờ tiền để trả đúng giá (hình câu hỏi là món hàng).
  * - clock: `clock` là giờ bé phải chỉnh trên đồng hồ (phút theo vạch 5); `both` = bé đặt cả hai kim (phút lẻ thì luôn cả hai).
@@ -49,6 +51,7 @@ export type CustomQuestion = {
   money?: CustomMoney;
   count?: CustomCount;
   trace?: CustomTrace;
+  line?: CustomLine;
   /** Tìm quy luật: vị trí ô bị ẩn trong `answers`. */
   patternGap?: number;
   /** Tìm quy luật: hình cho từng ô (cùng thứ tự với `answers`; null = chỉ chữ) — tự gắn theo tên. */
@@ -73,6 +76,8 @@ export type CustomClock = { hour: number; minute: number; both?: boolean };
 export type CustomMoney = { price: number; notes: number[] };
 export type CustomCount = { counts: number[] };
 export type CustomTrace = { letter: string };
+export type CustomLine = { min: number; max: number; step: number; target: number };
+export const lineOk = (l: CustomLine | undefined) => { const s = l && lineScaleOf(l); return !!s && lineTargets(s).includes(l!.target); };
 export const tracePrompt = (letter: string) => `Tô ${/\d/.test(letter) ? "số" : "chữ"} ${letter} nhé! Bắt đầu ở chấm xanh số 1.`;
 export const traceOk = (t: CustomTrace | undefined) => !!t && Object.hasOwn(LETTER_STROKES, t.letter);
 export const COUNT_MAX = 10;
@@ -99,7 +104,7 @@ export const PROMPT_MAX = 160;
 export const ANSWER_MAX = 60;
 export const PASSAGE_MAX = 500;
 /** Dạng câu hiện được đoạn văn đọc hiểu. */
-export const KIND_HAS_PASSAGE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: false, order: false, pairs: false, groups: false, ruler: false, thermo: false, pattern: false, clock: false, money: false, count: false, trace: false };
+export const KIND_HAS_PASSAGE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: false, order: false, pairs: false, groups: false, ruler: false, thermo: false, pattern: false, clock: false, money: false, count: false, trace: false, line: false };
 export const MAX_GROUPS = 3;
 export const PATTERN_MIN = 4;
 export const PATTERN_MAX = 10;
@@ -214,6 +219,8 @@ export function questionProblem(q: CustomQuestion): CustomKind | "prompt" | null
       return countOk(q.count) ? null : kind;
     case "trace":
       return traceOk(q.trace) ? null : kind;
+    case "line":
+      return lineOk(q.line) ? null : kind;
     case "pattern":
       return patternOk(q) ? null : kind;
   }
@@ -333,6 +340,10 @@ function toItem(q: CustomQuestion, tier: Tier, skillId: string): Item | null {
       const { hour, minute } = q.clock!;
       const both = clockBoth(q.clock!);
       return { ...base, minigame: "clock-set", hints: clockHints({ hour, minute }, both), payload: { hour, minute, move: both ? "both" : "hour" } };
+    }
+    case "line": {
+      const scale = lineScaleOf(q.line!)!;
+      return { ...base, minigame: "number-line", hints: lineHints(scale, q.line!.target), payload: { ...scale, target: q.line!.target } };
     }
     case "trace": {
       const { letter } = q.trace!;
@@ -454,6 +465,8 @@ const PATTERN_PART = /^quy\s*luật\s*:\s*(.+)$/iu;
 
 /** "nhiệt kế: 37" — cột đỏ ở 37 độ; thang tự chọn theo số đọc (`scaleFor`). */
 const TRACE_PART = /^tô\s*:\s*(\S)$/iu;
+/** "tia số: 7" — thang nhỏ nhất mà 7 là một vạch không ghi số. */
+const LINE_PART = /^tia\s*số\s*:\s*(\d{1,5})$/iu;
 const COUNT_PART = /^đếm\s*:\s*(\d{1,2}(?:\s*\+\s*\d{1,2}){0,2})$/iu;
 const MONEY_PART = /^trả\s*tiền\s*:\s*([\d.]+)\s*(?:đ|đồng)?$/iu;
 const CLOCK_PART = /^đồng\s*hồ\s*:\s*(\d{1,2})\s*(?:(?::|h|giờ)\s*(\d{1,2})?)?\s*(?:phút)?$/iu;
@@ -510,7 +523,12 @@ export function parsePastedQuestions(text: string, set?: { setId: string; setNam
     const money = rest.length === 1 ? MONEY_PART.exec(rest[0]) : null;
     const count = rest.length === 1 ? COUNT_PART.exec(rest[0]) : null;
     const trace = rest.length === 1 ? TRACE_PART.exec(rest[0]) : null;
-    if (trace) {
+    const lineM = rest.length === 1 ? LINE_PART.exec(rest[0]) : null;
+    const lineScale = lineM ? lineScaleFor(Number(lineM[1])) : undefined;
+    if (lineScale) {
+      const target = Number(lineM![1]);
+      q = { ...base, prompt: prompt || linePrompt(target), kind: "line", answers: [], line: { min: lineScale.min, max: lineScale.max, step: lineScale.step, target } };
+    } else if (trace) {
       const letter = trace[1]!;
       q = { ...base, prompt: prompt || tracePrompt(letter), kind: "trace", answers: [], trace: { letter } };
     } else if (count) {
@@ -587,6 +605,7 @@ export const SAMPLE_SETS = [
     { kind: "clock", prompt: "Em thức dậy lúc 6 giờ 30 phút. Chỉnh đồng hồ nhé!", answers: [], clock: { hour: 6, minute: 30 } },
     { kind: "count", prompt: "Có tất cả bao nhiêu con vịt? Chạm vào từng con để đếm nhé!", answers: [], image: "duck", count: { counts: [3, 2] } },
     { kind: "money", prompt: "Mua ổ bánh mì giá 8.000 đồng. Chạm vào tờ tiền để trả đúng nhé!", answers: [], image: "bread", money: { price: 8000, notes: [1000, 2000, 5000, 10000] } },
+    { kind: "line", prompt: "Số 7 nằm ở vạch nào trên tia số? Chạm vào vạch đó nhé!", answers: [], line: { min: 0, max: 10, step: 1, target: 7 } },
   ]),
   sample("mau-tieng-viet", "Tiếng Việt lớp 1", [
     { kind: "trace", prompt: "Tô chữ b nhé — b là bờ trong “bà”, “bé”!", answers: [], trace: { letter: "b" } },
@@ -645,6 +664,7 @@ const SharedQuestionSchema = z.object({
   money: z.object({ price: z.number(), notes: z.array(z.number()).max(6) }).optional(),
   count: z.object({ counts: z.array(z.number()).max(3) }).optional(),
   trace: z.object({ letter: z.string().min(1).max(2) }).optional(),
+  line: z.object({ min: z.number(), max: z.number(), step: z.number(), target: z.number() }).optional(),
   patternGap: z.number().int().min(0).max(20).optional(),
   patternImages: z.array(z.string().min(1).max(40).nullable()).max(PATTERN_MAX).optional(),
   setId: z.string().min(1).max(40).optional(),

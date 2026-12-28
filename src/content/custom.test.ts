@@ -661,3 +661,38 @@ describe("trace a letter", () => {
     expect(parseSharedQuestions([traceQ("y")])[0].trace).toEqual({ letter: "y" });
   });
 });
+
+describe("number line", () => {
+  const lineQ = (line?: { min: number; max: number; step: number; target: number }): CustomQuestion => ({ id: "l1", prompt: "Số 7 ở đâu?", answers: [], kind: "line", ...(line ? { line } : {}) });
+
+  it("turns into a number-line item on a ready-made scale, the labelled numbers coming from the scale", () => {
+    const item = previewItem(lineQ({ min: 0, max: 10, step: 1, target: 7 }))!;
+    expect(item.minigame).toBe("number-line");
+    expect(item.payload).toEqual({ min: 0, max: 10, step: 1, labelEvery: 5, target: 7 });
+    expect(item.hints[2]).toBe("Từ 5 đếm sang phải 2 vạch là tới 7.");
+    expect(validateItem(item).ok).toBe(true);
+  });
+
+  it("needs a ready-made scale and a tick that has no number written on it", () => {
+    expect(questionProblem(lineQ({ min: 0, max: 100, step: 10, target: 70 }))).toBeNull();
+    expect(questionProblem(lineQ({ min: 0, max: 10, step: 1, target: 5 }))).toBe("line");
+    expect(questionProblem(lineQ({ min: 0, max: 10, step: 1, target: 11 }))).toBe("line");
+    expect(questionProblem(lineQ({ min: 0, max: 12, step: 1, target: 7 }))).toBe("line");
+    expect(questionProblem(lineQ())).toBe("line");
+  });
+
+  it("reads `Câu hỏi | tia số: 7` from a pasted line, picking the first scale where 7 is an unlabelled tick", () => {
+    const r = parsePastedQuestions("Bé tìm số 7 | tia số: 7\n| tia số: 15\n| tia số: 700\nSai | tia số: 20000");
+    expect(r.questions[0]).toMatchObject({ kind: "line", prompt: "Bé tìm số 7", answers: [], line: { min: 0, max: 10, step: 1, target: 7 } });
+    expect(r.questions[1]).toMatchObject({ prompt: "Số 15 nằm ở vạch nào trên tia số? Chạm vào vạch đó nhé!", line: { min: 0, max: 50, step: 5, target: 15 } });
+    expect(r.questions[2]).toMatchObject({ line: { min: 0, max: 1000, step: 100, target: 700 } });
+    expect(r.errors.map((e) => e.line)).toEqual([4]);
+  });
+
+  it("travels in question files and class sets", () => {
+    const line = { min: 0, max: 20, step: 2, target: 14 };
+    const file = parseQuestionsFile(exportQuestions([lineQ(line)]));
+    expect(file.ok && file.value[0].line).toEqual(line);
+    expect(parseSharedQuestions([lineQ(line)])[0].line).toEqual(line);
+  });
+});

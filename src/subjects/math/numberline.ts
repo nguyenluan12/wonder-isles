@@ -1,4 +1,5 @@
 import type { Difficulty, Item, Tier } from "../../content/types";
+import { lineHints, linePrompt } from "../../content/numberline";
 import { pick, randInt, type Rng } from "../../lib/random";
 
 /** Phần câu So sánh số của Chồi/Tán (khi xin 1 câu) là "Tia số". */
@@ -29,22 +30,15 @@ export function numberLineItem(skillId: string, tier: Tier, d: Difficulty, rng: 
   const line = lineFor(tier, d, rng);
   const inner = Array.from({ length: (line.max - line.min) / line.step - 1 }, (_, k) => line.min + (k + 1) * line.step).filter((v) => v % line.labelEvery !== 0);
   const target = pick(rng, inner);
-  const near = Math.round(target / line.labelEvery) * line.labelEvery;
-  const k = Math.abs(target - near) / line.step;
-  const dir = target > near ? "sang phải" : "sang trái";
   return {
     id: `${skillId}:${tier}:line:${line.min}-${line.max}-${line.step}:${target}`,
     skillId,
     tier,
     difficulty: d,
     minigame: "number-line",
-    prompt: `Số ${target} nằm ở vạch nào trên tia số? Chạm vào vạch đó nhé!`,
+    prompt: linePrompt(target),
     promptLang: "vi-VN",
-    hints: [
-      "Tìm một số đã ghi sẵn ở gần, rồi đếm từng vạch.",
-      `Mỗi vạch hơn vạch bên trái ${line.step}.`,
-      `Từ ${near} đếm ${dir} ${k} vạch là tới ${target}.`,
-    ],
+    hints: lineHints(line, target),
     payload: { ...line, target },
   };
 }

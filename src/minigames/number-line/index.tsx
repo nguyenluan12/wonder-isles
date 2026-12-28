@@ -10,7 +10,7 @@ import type { MiniGamePlugin, MiniGameProps } from "../types";
  * Bé chạm vạch của số `target`. Vạch sai bị khóa và hiện số của nó (lệch một vạch → `numberline.off-by-one`,
  * xa hơn → `numberline.place`). Gợi ý bậc 2 khóa các vạch ngoài đoạn giữa hai số đã ghi bao quanh đáp án; bậc 3 làm nổi bật vạch đúng.
  */
-function NumberLine({ item, hintLevel, onAnswer }: MiniGameProps<NumberLinePayload>) {
+export function NumberLine({ item, hintLevel, onAnswer }: Pick<MiniGameProps<NumberLinePayload>, "item" | "hintLevel" | "onAnswer">) {
   const { t } = useTranslation();
   const { min, max, step, labelEvery, target } = item.payload;
   const values = Array.from({ length: Math.round((max - min) / step) + 1 }, (_, k) => min + k * step);
@@ -68,6 +68,31 @@ function NumberLine({ item, hintLevel, onAnswer }: MiniGameProps<NumberLinePaylo
         })}
       </div>
     </div>
+  );
+}
+
+/** Tia số tĩnh cho phiếu in: vạch, số ghi sẵn, không có đáp án. */
+export function NumberLineSketch({ min, max, step, labelEvery }: Omit<NumberLinePayload, "target">) {
+  const n = Math.round((max - min) / step);
+  const x = (k: number) => 12 + (k / n) * 296;
+  return (
+    <svg className="nl-sketch" viewBox="0 0 330 46" aria-hidden="true">
+      <line x1="4" y1="16" x2="322" y2="16" stroke="#334155" strokeWidth="2" />
+      <path d="M322 11 L330 16 L322 21 Z" fill="#334155" />
+      {Array.from({ length: n + 1 }, (_, k) => {
+        const v = min + k * step;
+        return (
+          <g key={k}>
+            <line x1={x(k)} y1="9" x2={x(k)} y2="23" stroke="#334155" strokeWidth="2" />
+            {(k === 0 || k === n || v % labelEvery === 0) && (
+              <text x={x(k)} y="40" textAnchor="middle" fontSize="12" fontWeight="700" fill="#0f172a">
+                {v}
+              </text>
+            )}
+          </g>
+        );
+      })}
+    </svg>
   );
 }
 

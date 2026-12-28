@@ -38,6 +38,8 @@ import { onScale, sameScale, THERMO_CONTEXTS, THERMO_SCALES, thermoContext, ther
 import { ThermoSvg } from "../../../minigames/thermometer-read";
 import { ClockFace } from "../../../minigames/clock-set";
 import { Note } from "../../../minigames/money-pay";
+import { NumberLine } from "../../../minigames/number-line";
+import { LINE_SCALES, lineScaleKey, lineScaleOf, lineTargets } from "../../../content/numberline";
 import { moneyText, payWith, VN_NOTES } from "../../../content/money";
 import { clockText } from "../../../content/clock";
 import { QuestionPreview } from "./QuestionPreview";
@@ -178,7 +180,7 @@ export function QuestionForm({
           <input
             value={draft.prompt}
             maxLength={PROMPT_MAX}
-            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" || draft.kind === "clock" || draft.kind === "money" || draft.kind === "count" || draft.kind === "trace" ? question.prompt : undefined}
+            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" || draft.kind === "clock" || draft.kind === "money" || draft.kind === "count" || draft.kind === "trace" || draft.kind === "line" ? question.prompt : undefined}
             onChange={(e) => setDraft({ ...draft, prompt: e.target.value })}
           />
         </label>
@@ -389,6 +391,7 @@ export function QuestionForm({
         {draft.kind === "money" && <MoneyFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "count" && <CountFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "trace" && <TraceFields draft={draft} setDraft={setDraft} />}
+        {draft.kind === "line" && <LineFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "pattern" && <PatternFields draft={draft} setDraft={setDraft} />}
 
         {KIND_HAS_PICTURE[draft.kind] && (
@@ -647,6 +650,51 @@ function TraceFields({ draft, setDraft }: { draft: Draft; setDraft(d: Draft): vo
       </label>
       <LetterGlyph letter={letter} label={t("tracing.letter", { letter })} />
     </div>
+  );
+}
+
+/** Tia số: chọn thang dựng sẵn, rồi số cần tìm trong các vạch không ghi số; xem trước tia số với vạch đúng tô tím. */
+function LineFields({ draft, setDraft }: { draft: Draft; setDraft(d: Draft): void }) {
+  const { t } = useTranslation();
+  const scale = lineScaleOf(draft.line) ?? LINE_SCALES[0]!;
+  const targets = lineTargets(scale);
+  const target = targets.includes(draft.line.target) ? draft.line.target : targets[0]!;
+  const pickScale = (key: string) => {
+    const next = LINE_SCALES.find((s) => lineScaleKey(s) === key)!;
+    const ts = lineTargets(next);
+    // Giữ số cũ nếu vẫn là một vạch không ghi số trên thang mới, không thì lấy vạch gần nhất.
+    const kept = ts.includes(target) ? target : ts.reduce((a, b) => (Math.abs(b - target) < Math.abs(a - target) ? b : a));
+    setDraft({ ...draft, line: { min: next.min, max: next.max, step: next.step, target: kept } });
+  };
+  const payload = { ...scale, target };
+  return (
+    <>
+      <div className="studio-ruler">
+        <label>
+          {t("studio.lineScale")}
+          <select value={lineScaleKey(scale)} onChange={(e) => pickScale(e.target.value)}>
+            {LINE_SCALES.map((s) => (
+              <option key={lineScaleKey(s)} value={lineScaleKey(s)}>
+                {t("studio.lineScaleOpt", s)}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          {t("studio.lineTarget")}
+          <select value={target} onChange={(e) => setDraft({ ...draft, line: { ...draft.line, ...scale, target: Number(e.target.value) } })}>
+            {targets.map((n) => (
+              <option key={n} value={n}>
+                {n}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <div className="studio-line-preview">
+        <NumberLine key={`${lineScaleKey(scale)}:${target}`} item={{ id: "line-preview", skillId: "custom", tier: "choi", difficulty: 1, minigame: "number-line", prompt: "", hints: ["", "", ""], payload }} hintLevel={3} onAnswer={() => undefined} />
+      </div>
+    </>
   );
 }
 
