@@ -16659,5 +16659,269 @@
       ],
       "answerId": "a"
     }
+  },
+  {
+    "id": "life.mam.342",
+    "skillId": "life.health",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Em chải tóc bằng gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đồ này có nhiều răng nhỏ.",
+      "Chải tóc cho gọn gàng.",
+      "Cái lược!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "asset": "spoon",
+          "errorTag": "life.hygiene"
+        },
+        {
+          "id": "a",
+          "asset": "comb"
+        },
+        {
+          "id": "w1",
+          "asset": "pencil",
+          "errorTag": "life.hygiene"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.343",
+    "skillId": "life.health",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Bữa sáng, món nào giúp em khỏe?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bữa sáng cần món bổ dưỡng.",
+      "Trứng, sữa giúp em lớn nhanh.",
+      "Quả trứng!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "asset": "egg"
+        },
+        {
+          "id": "w0",
+          "asset": "candy",
+          "errorTag": "life.nutrition"
+        },
+        {
+          "id": "w1",
+          "asset": "soda",
+          "errorTag": "life.nutrition"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.344",
+    "skillId": "life.health",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Đi tắm, em dùng gì cho sạch?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Thứ này tạo bọt trắng.",
+      "Xà phòng giúp rửa sạch bụi bẩn.",
+      "Xà phòng!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "asset": "ball",
+          "errorTag": "life.hygiene"
+        },
+        {
+          "id": "w1",
+          "asset": "tv",
+          "errorTag": "life.hygiene"
+        },
+        {
+          "id": "a",
+          "asset": "soap"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.345",
+    "skillId": "life.body",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Em cầm bút vẽ bằng gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bộ phận này có năm ngón.",
+      "Em cầm, nắm đồ vật bằng nó.",
+      "Bàn tay!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "asset": "foot",
+          "errorTag": "life.senses"
+        },
+        {
+          "id": "a",
+          "asset": "ui-hand"
+        },
+        {
+          "id": "w1",
+          "asset": "ear",
+          "errorTag": "life.senses"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.346",
+    "skillId": "life.health",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Trời nắng to, em ra ngoài đội gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đồ này đội trên đầu.",
+      "Nó che nắng cho đầu và mặt.",
+      "Cái mũ!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "asset": "sock",
+          "errorTag": "life.hygiene"
+        },
+        {
+          "id": "w1",
+          "asset": "ball",
+          "errorTag": "life.hygiene"
+        },
+        {
+          "id": "a",
+          "asset": "hat"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.347",
+    "skillId": "life.body",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Em chạy nhảy nhiều, tim đập thế nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đặt tay lên ngực sau khi chạy nhé.",
+      "Khi chạy, tim làm việc nhiều hơn.",
+      "Tim đập nhanh hơn."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "Tim đập nhanh hơn"
+        },
+        {
+          "id": "w0",
+          "text": "Tim ngừng đập",
+          "errorTag": "life.senses"
+        },
+        {
+          "id": "w1",
+          "text": "Tim đập chậm lại",
+          "errorTag": "life.senses"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.348",
+    "skillId": "life.health",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Em bị ngã, đầu gối chảy máu. Em làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vết thương cần được rửa sạch.",
+      "Người lớn sẽ giúp em băng lại.",
+      "Em nói ngay với người lớn."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Lấy tay dụi vào",
+          "errorTag": "life.hygiene"
+        },
+        {
+          "id": "a",
+          "text": "Nói ngay với người lớn"
+        },
+        {
+          "id": "w1",
+          "text": "Giấu đi không nói",
+          "errorTag": "life.hygiene"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.349",
+    "skillId": "life.health",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Ăn cơm xong, em làm gì cho răng sạch?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Sau khi ăn, thức ăn còn dính ở răng.",
+      "Súc miệng hoặc đánh răng nhé.",
+      "Súc miệng cho sạch."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Ăn thêm kẹo",
+          "errorTag": "life.hygiene"
+        },
+        {
+          "id": "w1",
+          "text": "Đi ngủ ngay",
+          "errorTag": "life.hygiene"
+        },
+        {
+          "id": "a",
+          "text": "Súc miệng cho sạch"
+        }
+      ],
+      "answerId": "a"
+    }
   }
 ]
