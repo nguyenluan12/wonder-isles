@@ -20077,5 +20077,273 @@
       "asset": "scissors",
       "say": "kéo"
     }
+  },
+  {
+    "id": "vi.tan.158",
+    "skillId": "vi.spelling",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "spell-word",
+    "prompt": "Đây là gì? Chạm các chữ để ghép tên cho đúng chính tả nhé — cẩn thận chữ dễ nhầm!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đây là quả trứng. Đọc chậm: “trứng”.",
+      "“trứng” viết tr (tờ-rờ), dấu sắc.",
+      "Ghép lần lượt: tr – ứ – ng."
+    ],
+    "payload": {
+      "letters": [
+        "tr",
+        "ứ",
+        "ng"
+      ],
+      "distractors": [
+        "ch",
+        "ừ"
+      ],
+      "asset": "egg",
+      "say": "trứng"
+    }
+  },
+  {
+    "id": "vi.tan.159",
+    "skillId": "vi.spelling",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "spell-word",
+    "prompt": "Đây là gì? Chạm các chữ để ghép tên cho đúng chính tả nhé — cẩn thận chữ dễ nhầm!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đây là mặt trăng. Đọc chậm: “trăng”.",
+      "“trăng” viết tr, vần ăng.",
+      "Ghép lần lượt: tr – ă – ng."
+    ],
+    "payload": {
+      "letters": [
+        "tr",
+        "ă",
+        "ng"
+      ],
+      "distractors": [
+        "ch",
+        "n"
+      ],
+      "asset": "moon",
+      "say": "trăng"
+    }
+  },
+  {
+    "id": "vi.tan.160",
+    "skillId": "vi.spelling",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "spell-word",
+    "prompt": "Đây là gì? Chạm các chữ để ghép tên cho đúng chính tả nhé — cẩn thận chữ dễ nhầm!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đây là quả chuối. Đọc chậm: “chuối”.",
+      "“chuối” viết ch (chờ), dấu sắc trên ô.",
+      "Ghép lần lượt: ch – u – ố – i."
+    ],
+    "payload": {
+      "letters": [
+        "ch",
+        "u",
+        "ố",
+        "i"
+      ],
+      "distractors": [
+        "tr",
+        "ổ"
+      ],
+      "asset": "banana",
+      "say": "chuối"
+    }
+  },
+  {
+    "id": "vi.tan.161",
+    "skillId": "vi.spelling",
+    "tier": "tan",
+    "difficulty": 1,
+    "minigame": "spell-word",
+    "prompt": "Đây là gì? Chạm các chữ để ghép tên cho đúng chính tả nhé — cẩn thận chữ dễ nhầm!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đây là con chó. Đọc chậm: “chó”.",
+      "“chó” viết ch (chờ), dấu sắc.",
+      "Ghép lần lượt: ch – ó."
+    ],
+    "payload": {
+      "letters": [
+        "ch",
+        "ó"
+      ],
+      "distractors": [
+        "tr",
+        "ỏ"
+      ],
+      "asset": "dog",
+      "say": "chó"
+    }
+  },
+  {
+    "id": "vi.tan.162",
+    "skillId": "vi.spelling",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "spell-word",
+    "prompt": "Đây là gì? Chạm các chữ để ghép tên cho đúng chính tả nhé — cẩn thận chữ dễ nhầm!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đây là sữa. Đọc chậm: “sữa”.",
+      "“sữa” viết s (sờ nặng), dấu ngã.",
+      "Ghép lần lượt: s – ữ – a."
+    ],
+    "payload": {
+      "letters": [
+        "s",
+        "ữ",
+        "a"
+      ],
+      "distractors": [
+        "x",
+        "ử"
+      ],
+      "asset": "milk",
+      "say": "sữa"
+    }
+  },
+  {
+    "id": "vi.tan.163",
+    "skillId": "vi.spelling",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "spell-word",
+    "prompt": "Đây là gì? Chạm các chữ để ghép tên cho đúng chính tả nhé — cẩn thận chữ dễ nhầm!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đây là cái giỏ. Đọc chậm: “giỏ”.",
+      "“giỏ” viết gi, dấu hỏi.",
+      "Ghép lần lượt: gi – ỏ."
+    ],
+    "payload": {
+      "letters": [
+        "gi",
+        "ỏ"
+      ],
+      "distractors": [
+        "d",
+        "r",
+        "õ"
+      ],
+      "asset": "basket",
+      "say": "giỏ"
+    }
+  },
+  {
+    "id": "vi.tan.164",
+    "skillId": "vi.spelling",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "spell-word",
+    "prompt": "Đây là gì? Chạm các chữ để ghép tên cho đúng chính tả nhé — cẩn thận chữ dễ nhầm!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đây là quả dừa. Đọc chậm: “dừa”.",
+      "“dừa” viết d (dờ), dấu huyền.",
+      "Ghép lần lượt: d – ừ – a."
+    ],
+    "payload": {
+      "letters": [
+        "d",
+        "ừ",
+        "a"
+      ],
+      "distractors": [
+        "gi",
+        "r"
+      ],
+      "asset": "coconut",
+      "say": "dừa"
+    }
+  },
+  {
+    "id": "vi.tan.165",
+    "skillId": "vi.spelling",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "spell-word",
+    "prompt": "Đây là gì? Chạm các chữ để ghép tên cho đúng chính tả nhé — cẩn thận chữ dễ nhầm!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đây là đống lửa. Đọc chậm: “lửa”.",
+      "“lửa” viết l (lờ), dấu hỏi.",
+      "Ghép lần lượt: l – ử – a."
+    ],
+    "payload": {
+      "letters": [
+        "l",
+        "ử",
+        "a"
+      ],
+      "distractors": [
+        "n",
+        "ữ"
+      ],
+      "asset": "fire",
+      "say": "lửa"
+    }
+  },
+  {
+    "id": "vi.tan.166",
+    "skillId": "vi.spelling",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "spell-word",
+    "prompt": "Đây là gì? Chạm các chữ để ghép tên cho đúng chính tả nhé — cẩn thận chữ dễ nhầm!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đây là con thỏ. Đọc chậm: “thỏ”.",
+      "“thỏ” viết th, dấu hỏi.",
+      "Ghép lần lượt: th – ỏ."
+    ],
+    "payload": {
+      "letters": [
+        "th",
+        "ỏ"
+      ],
+      "distractors": [
+        "t",
+        "õ"
+      ],
+      "asset": "rabbit",
+      "say": "thỏ"
+    }
+  },
+  {
+    "id": "vi.tan.167",
+    "skillId": "vi.spelling",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "spell-word",
+    "prompt": "Đây là gì? Chạm các chữ để ghép tên cho đúng chính tả nhé — cẩn thận chữ dễ nhầm!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đây là con khỉ. Đọc chậm: “khỉ”.",
+      "“khỉ” viết kh, dấu hỏi.",
+      "Ghép lần lượt: kh – ỉ."
+    ],
+    "payload": {
+      "letters": [
+        "kh",
+        "ỉ"
+      ],
+      "distractors": [
+        "k",
+        "ĩ"
+      ],
+      "asset": "monkey",
+      "say": "khỉ"
+    }
   }
 ]
