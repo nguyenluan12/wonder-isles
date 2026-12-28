@@ -115,7 +115,7 @@ Toán: Rừng Cộng Trừ, Bãi Hình Khối (Mầm/Chồi), Núi Nhân Chia (C
 ## Việc tiếp theo (theo thứ tự)
 - **Ngôi Nhà — việc còn lại** (xem mục "Ngôi Nhà Trên Đảo" ở trên + spec mục 10):
   - Vẽ SVG riêng cho đồ nội thất và nhà. Hiện đang dùng Fluent Emoji; muốn đổi thì vẽ vào `custom-art.ts` cùng khóa `hi-*`.
-  - Thêm nội dung: 12–20 món mỗi phòng.
+  - Nội dung: ĐÃ đủ ≥ 18 món mỗi phòng (2026-12-29: ao cá 18, phòng của thú 18, gác mái 18; phòng khách/ngủ ~38). Thêm món: `item(...)` trong `core/home.ts` + khóa `hi-<id>` có emoji trong `assets/theme.ts`, rồi `npm run art` để sinh SVG Fluent.
   - Sân chơi và ao cá riêng.
   - Giai đoạn 4 bạn bè: làm theo `docs/next/ban-be.md`, cần tài khoản Supabase thử.
 0. **Tiếp đợt hoạt hình/Duolingo:** ~~vẽ Hộ Vệ SVG~~ ĐÃ làm (xem mục Lộ trình "nhà sáng tạo"). Màn đảo đã có thú nói theo tình hình: sương mù → vùng đang dở → cả đảo sáng (`island.say*`).
