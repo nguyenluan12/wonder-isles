@@ -18442,5 +18442,209 @@
       ],
       "answerId": "a"
     }
+  },
+  {
+    "id": "vi.tan.143",
+    "skillId": "vi.reading",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Khang nhặt được chiếc ví ở đâu?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại truyện thật chậm nhé.",
+      "Tìm câu trong truyện có nói tới điều này.",
+      "“…rơi dưới gốc cây phượng.”"
+    ],
+    "payload": {
+      "passage": "Giờ ra chơi, Khang thấy một chiếc ví nhỏ rơi dưới gốc cây phượng. Trong ví có ít tiền và tấm thẻ ghi tên bạn Mai lớp 3B. Khang mang ví lên phòng cô hiệu trưởng. Chiều hôm ấy, Mai tìm đến lớp cảm ơn Khang.",
+      "choices": [
+        {
+          "id": "w0",
+          "text": "trong lớp học",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "w1",
+          "text": "ở cổng trường",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "a",
+          "text": "dưới gốc cây phượng"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.144",
+    "skillId": "vi.reading",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Vì sao Khang biết chiếc ví là của Mai?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại truyện thật chậm nhé.",
+      "Tìm câu trong truyện có nói tới điều này.",
+      "“…tấm thẻ ghi tên bạn Mai lớp 3B.”"
+    ],
+    "payload": {
+      "passage": "Giờ ra chơi, Khang thấy một chiếc ví nhỏ rơi dưới gốc cây phượng. Trong ví có ít tiền và tấm thẻ ghi tên bạn Mai lớp 3B. Khang mang ví lên phòng cô hiệu trưởng. Chiều hôm ấy, Mai tìm đến lớp cảm ơn Khang.",
+      "choices": [
+        {
+          "id": "a",
+          "text": "vì trong ví có thẻ ghi tên Mai"
+        },
+        {
+          "id": "w0",
+          "text": "vì Mai đứng gần đó",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "w1",
+          "text": "vì cô giáo nói cho Khang",
+          "errorTag": "viet.reading-detail"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.145",
+    "skillId": "vi.reading",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Việc làm của Khang cho thấy bạn ấy là người thế nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại truyện thật chậm nhé.",
+      "Nghĩ xem nhân vật đã làm gì và vì sao.",
+      "Khang không giữ ví mà mang trả lại."
+    ],
+    "payload": {
+      "passage": "Giờ ra chơi, Khang thấy một chiếc ví nhỏ rơi dưới gốc cây phượng. Trong ví có ít tiền và tấm thẻ ghi tên bạn Mai lớp 3B. Khang mang ví lên phòng cô hiệu trưởng. Chiều hôm ấy, Mai tìm đến lớp cảm ơn Khang.",
+      "choices": [
+        {
+          "id": "w0",
+          "text": "nghịch ngợm",
+          "errorTag": "viet.reading-meaning"
+        },
+        {
+          "id": "a",
+          "text": "thật thà, tốt bụng"
+        },
+        {
+          "id": "w1",
+          "text": "nhút nhát",
+          "errorTag": "viet.reading-meaning"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.146",
+    "skillId": "vi.reading",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Bà nội đan cho Hiền cái gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại truyện thật chậm nhé.",
+      "Tìm câu trong truyện có nói tới điều này.",
+      "“Bà nội đan cho Hiền một chiếc khăn len…”"
+    ],
+    "payload": {
+      "passage": "Mùa đông năm ấy rét đậm. Bà nội đan cho Hiền một chiếc khăn len màu xanh. Hiền quàng khăn đi học, thấy ấm áp như có bà ở bên. Hiền hứa sẽ học thật giỏi để bà vui.",
+      "choices": [
+        {
+          "id": "w0",
+          "text": "một đôi găng tay",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "w1",
+          "text": "một chiếc mũ len",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "a",
+          "text": "một chiếc khăn len"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.147",
+    "skillId": "vi.reading",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Chiếc khăn có màu gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại truyện thật chậm nhé.",
+      "Tìm câu trong truyện có nói tới điều này.",
+      "“…một chiếc khăn len màu xanh.”"
+    ],
+    "payload": {
+      "passage": "Mùa đông năm ấy rét đậm. Bà nội đan cho Hiền một chiếc khăn len màu xanh. Hiền quàng khăn đi học, thấy ấm áp như có bà ở bên. Hiền hứa sẽ học thật giỏi để bà vui.",
+      "choices": [
+        {
+          "id": "a",
+          "text": "màu xanh"
+        },
+        {
+          "id": "w0",
+          "text": "màu đỏ",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "w1",
+          "text": "màu vàng",
+          "errorTag": "viet.reading-detail"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.148",
+    "skillId": "vi.reading",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Vì sao Hiền thấy “ấm áp như có bà ở bên”?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại truyện thật chậm nhé.",
+      "Nghĩ xem nhân vật đã làm gì và vì sao.",
+      "Chiếc khăn do chính tay bà đan cho Hiền."
+    ],
+    "payload": {
+      "passage": "Mùa đông năm ấy rét đậm. Bà nội đan cho Hiền một chiếc khăn len màu xanh. Hiền quàng khăn đi học, thấy ấm áp như có bà ở bên. Hiền hứa sẽ học thật giỏi để bà vui.",
+      "choices": [
+        {
+          "id": "w0",
+          "text": "vì bà đi học cùng Hiền",
+          "errorTag": "viet.reading-meaning"
+        },
+        {
+          "id": "a",
+          "text": "vì chiếc khăn do bà đan bằng tình yêu thương"
+        },
+        {
+          "id": "w1",
+          "text": "vì trời hết rét",
+          "errorTag": "viet.reading-meaning"
+        }
+      ],
+      "answerId": "a"
+    }
   }
 ]
