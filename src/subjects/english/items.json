@@ -20256,5 +20256,774 @@
       "say": "kite",
       "lang": "en-US"
     }
+  },
+  {
+    "id": "en5.choi.038",
+    "skillId": "en.body",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "spell-word",
+    "prompt": "What is it? Tap the letters to spell it in English!",
+    "promptLang": "en-US",
+    "hints": [
+      "Đây là cái tai — tiếng Anh là “ear”.",
+      "“ear” bắt đầu bằng chữ e.",
+      "Ghép lần lượt: e – a – r."
+    ],
+    "payload": {
+      "letters": [
+        "e",
+        "a",
+        "r"
+      ],
+      "distractors": [
+        "i"
+      ],
+      "asset": "ear",
+      "say": "ear",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en5.choi.039",
+    "skillId": "en.body",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "spell-word",
+    "prompt": "What is it? Tap the letters to spell it in English!",
+    "promptLang": "en-US",
+    "hints": [
+      "Đây là con mắt — tiếng Anh là “eye”.",
+      "“eye” bắt đầu bằng chữ e.",
+      "Ghép lần lượt: e – y – e."
+    ],
+    "payload": {
+      "letters": [
+        "e",
+        "y",
+        "e"
+      ],
+      "distractors": [
+        "a",
+        "i"
+      ],
+      "asset": "eye",
+      "say": "eye",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en5.choi.040",
+    "skillId": "en.body",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "spell-word",
+    "prompt": "What is it? Tap the letters to spell it in English!",
+    "promptLang": "en-US",
+    "hints": [
+      "Đây là cái chân — tiếng Anh là “leg”.",
+      "“leg” bắt đầu bằng chữ l.",
+      "Ghép lần lượt: l – e – g."
+    ],
+    "payload": {
+      "letters": [
+        "l",
+        "e",
+        "g"
+      ],
+      "distractors": [
+        "a",
+        "i"
+      ],
+      "asset": "leg",
+      "say": "leg",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en5.choi.041",
+    "skillId": "en.body",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "spell-word",
+    "prompt": "What is it? Tap the letters to spell it in English!",
+    "promptLang": "en-US",
+    "hints": [
+      "Đây là cái mũi — tiếng Anh là “nose”.",
+      "“nose” bắt đầu bằng chữ n.",
+      "Ghép lần lượt: n – o – s – e."
+    ],
+    "payload": {
+      "letters": [
+        "n",
+        "o",
+        "s",
+        "e"
+      ],
+      "distractors": [
+        "u",
+        "a"
+      ],
+      "asset": "nose",
+      "say": "nose",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en5.choi.042",
+    "skillId": "en.body",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "spell-word",
+    "prompt": "What is it? Tap the letters to spell it in English!",
+    "promptLang": "en-US",
+    "hints": [
+      "Đây là bàn tay — tiếng Anh là “hand”.",
+      "“hand” bắt đầu bằng chữ h.",
+      "Ghép lần lượt: h – a – n – d."
+    ],
+    "payload": {
+      "letters": [
+        "h",
+        "a",
+        "n",
+        "d"
+      ],
+      "distractors": [
+        "e",
+        "m"
+      ],
+      "asset": "hand",
+      "say": "hand",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en5.choi.043",
+    "skillId": "en.body",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "spell-word",
+    "prompt": "What is it? Tap the letters to spell it in English!",
+    "promptLang": "en-US",
+    "hints": [
+      "Đây là bàn chân — tiếng Anh là “foot”.",
+      "“foot” bắt đầu bằng chữ f.",
+      "Ghép lần lượt: f – o – o – t."
+    ],
+    "payload": {
+      "letters": [
+        "f",
+        "o",
+        "o",
+        "t"
+      ],
+      "distractors": [
+        "u",
+        "e"
+      ],
+      "asset": "foot",
+      "say": "foot",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en5.choi.044",
+    "skillId": "en.body",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "spell-word",
+    "prompt": "What is it? Tap the letters to spell it in English!",
+    "promptLang": "en-US",
+    "hints": [
+      "Đây là cái miệng — tiếng Anh là “mouth”.",
+      "“mouth” bắt đầu bằng chữ m.",
+      "Ghép lần lượt: m – o – u – t – h."
+    ],
+    "payload": {
+      "letters": [
+        "m",
+        "o",
+        "u",
+        "t",
+        "h"
+      ],
+      "distractors": [
+        "a",
+        "e"
+      ],
+      "asset": "mouth",
+      "say": "mouth",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en5.choi.045",
+    "skillId": "en.body",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "spell-word",
+    "prompt": "What is it? Tap the letters to spell it in English!",
+    "promptLang": "en-US",
+    "hints": [
+      "Đây là cái răng — tiếng Anh là “tooth”.",
+      "“tooth” bắt đầu bằng chữ t.",
+      "Ghép lần lượt: t – o – o – t – h."
+    ],
+    "payload": {
+      "letters": [
+        "t",
+        "o",
+        "o",
+        "t",
+        "h"
+      ],
+      "distractors": [
+        "a",
+        "e"
+      ],
+      "asset": "tooth",
+      "say": "tooth",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.tan.196",
+    "skillId": "en.school",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "spell-word",
+    "prompt": "What is it? Tap the letters to spell it in English!",
+    "promptLang": "en-US",
+    "hints": [
+      "Đây là bút chì — tiếng Anh là “pencil”.",
+      "“pencil” có 6 chữ cái, bắt đầu bằng p.",
+      "Ghép lần lượt: p – e – n – c – i – l."
+    ],
+    "payload": {
+      "letters": [
+        "p",
+        "e",
+        "n",
+        "c",
+        "i",
+        "l"
+      ],
+      "distractors": [
+        "s",
+        "k",
+        "a"
+      ],
+      "asset": "pencil",
+      "say": "pencil",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.tan.197",
+    "skillId": "en.school",
+    "tier": "tan",
+    "difficulty": 1,
+    "minigame": "spell-word",
+    "prompt": "What is it? Tap the letters to spell it in English!",
+    "promptLang": "en-US",
+    "hints": [
+      "Đây là quyển sách — tiếng Anh là “book”.",
+      "“book” có 4 chữ cái, bắt đầu bằng b.",
+      "Ghép lần lượt: b – o – o – k."
+    ],
+    "payload": {
+      "letters": [
+        "b",
+        "o",
+        "o",
+        "k"
+      ],
+      "distractors": [
+        "d",
+        "u",
+        "c"
+      ],
+      "asset": "book",
+      "say": "book",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.tan.198",
+    "skillId": "en.school",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "spell-word",
+    "prompt": "What is it? Tap the letters to spell it in English!",
+    "promptLang": "en-US",
+    "hints": [
+      "Đây là thước kẻ — tiếng Anh là “ruler”.",
+      "“ruler” có 5 chữ cái, bắt đầu bằng r.",
+      "Ghép lần lượt: r – u – l – e – r."
+    ],
+    "payload": {
+      "letters": [
+        "r",
+        "u",
+        "l",
+        "e",
+        "r"
+      ],
+      "distractors": [
+        "o",
+        "i",
+        "a"
+      ],
+      "asset": "ruler",
+      "say": "ruler",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.tan.199",
+    "skillId": "en.school",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "spell-word",
+    "prompt": "What is it? Tap the letters to spell it in English!",
+    "promptLang": "en-US",
+    "hints": [
+      "Đây là bút sáp màu — tiếng Anh là “crayon”.",
+      "“crayon” có 6 chữ cái, bắt đầu bằng c.",
+      "Ghép lần lượt: c – r – a – y – o – n."
+    ],
+    "payload": {
+      "letters": [
+        "c",
+        "r",
+        "a",
+        "y",
+        "o",
+        "n"
+      ],
+      "distractors": [
+        "k",
+        "i",
+        "e"
+      ],
+      "asset": "crayon",
+      "say": "crayon",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.tan.200",
+    "skillId": "en.school",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "spell-word",
+    "prompt": "What is it? Tap the letters to spell it in English!",
+    "promptLang": "en-US",
+    "hints": [
+      "Đây là cái kéo — tiếng Anh là “scissors”.",
+      "“scissors” có 8 chữ cái, bắt đầu bằng s.",
+      "Ghép lần lượt: s – c – i – s – s – o – r – s."
+    ],
+    "payload": {
+      "letters": [
+        "s",
+        "c",
+        "i",
+        "s",
+        "s",
+        "o",
+        "r",
+        "s"
+      ],
+      "distractors": [
+        "z",
+        "k",
+        "e"
+      ],
+      "asset": "scissors",
+      "say": "scissors",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.tan.201",
+    "skillId": "en.school",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "spell-word",
+    "prompt": "What is it? Tap the letters to spell it in English!",
+    "promptLang": "en-US",
+    "hints": [
+      "Đây là cô giáo — tiếng Anh là “teacher”.",
+      "“teacher” có 7 chữ cái, bắt đầu bằng t.",
+      "Ghép lần lượt: t – e – a – c – h – e – r."
+    ],
+    "payload": {
+      "letters": [
+        "t",
+        "e",
+        "a",
+        "c",
+        "h",
+        "e",
+        "r"
+      ],
+      "distractors": [
+        "i",
+        "s",
+        "k"
+      ],
+      "asset": "teacher",
+      "say": "teacher",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.tan.202",
+    "skillId": "en.vocab",
+    "tier": "tan",
+    "difficulty": 1,
+    "minigame": "spell-word",
+    "prompt": "What is it? Tap the letters to spell it in English!",
+    "promptLang": "en-US",
+    "hints": [
+      "Đây là quả táo — tiếng Anh là “apple”.",
+      "“apple” có 5 chữ cái, bắt đầu bằng a.",
+      "Ghép lần lượt: a – p – p – l – e."
+    ],
+    "payload": {
+      "letters": [
+        "a",
+        "p",
+        "p",
+        "l",
+        "e"
+      ],
+      "distractors": [
+        "b",
+        "i",
+        "o"
+      ],
+      "asset": "apple",
+      "say": "apple",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.tan.203",
+    "skillId": "en.vocab",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "spell-word",
+    "prompt": "What is it? Tap the letters to spell it in English!",
+    "promptLang": "en-US",
+    "hints": [
+      "Đây là quả chuối — tiếng Anh là “banana”.",
+      "“banana” có 6 chữ cái, bắt đầu bằng b.",
+      "Ghép lần lượt: b – a – n – a – n – a."
+    ],
+    "payload": {
+      "letters": [
+        "b",
+        "a",
+        "n",
+        "a",
+        "n",
+        "a"
+      ],
+      "distractors": [
+        "m",
+        "e",
+        "r"
+      ],
+      "asset": "banana",
+      "say": "banana",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.tan.204",
+    "skillId": "en.vocab",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "spell-word",
+    "prompt": "What is it? Tap the letters to spell it in English!",
+    "promptLang": "en-US",
+    "hints": [
+      "Đây là quả cam — tiếng Anh là “orange”.",
+      "“orange” có 6 chữ cái, bắt đầu bằng o.",
+      "Ghép lần lượt: o – r – a – n – g – e."
+    ],
+    "payload": {
+      "letters": [
+        "o",
+        "r",
+        "a",
+        "n",
+        "g",
+        "e"
+      ],
+      "distractors": [
+        "u",
+        "i",
+        "l"
+      ],
+      "asset": "orange",
+      "say": "orange",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.tan.205",
+    "skillId": "en.vocab",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "spell-word",
+    "prompt": "What is it? Tap the letters to spell it in English!",
+    "promptLang": "en-US",
+    "hints": [
+      "Đây là quả chanh — tiếng Anh là “lemon”.",
+      "“lemon” có 5 chữ cái, bắt đầu bằng l.",
+      "Ghép lần lượt: l – e – m – o – n."
+    ],
+    "payload": {
+      "letters": [
+        "l",
+        "e",
+        "m",
+        "o",
+        "n"
+      ],
+      "distractors": [
+        "a",
+        "i",
+        "r"
+      ],
+      "asset": "lemon",
+      "say": "lemon",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.tan.206",
+    "skillId": "en.vocab",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "spell-word",
+    "prompt": "What is it? Tap the letters to spell it in English!",
+    "promptLang": "en-US",
+    "hints": [
+      "Đây là củ cà rốt — tiếng Anh là “carrot”.",
+      "“carrot” có 6 chữ cái, bắt đầu bằng c.",
+      "Ghép lần lượt: c – a – r – r – o – t."
+    ],
+    "payload": {
+      "letters": [
+        "c",
+        "a",
+        "r",
+        "r",
+        "o",
+        "t"
+      ],
+      "distractors": [
+        "k",
+        "i",
+        "e"
+      ],
+      "asset": "carrot",
+      "say": "carrot",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.tan.207",
+    "skillId": "en.animals",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "spell-word",
+    "prompt": "What is it? Tap the letters to spell it in English!",
+    "promptLang": "en-US",
+    "hints": [
+      "Đây là con thỏ — tiếng Anh là “rabbit”.",
+      "“rabbit” có 6 chữ cái, bắt đầu bằng r.",
+      "Ghép lần lượt: r – a – b – b – i – t."
+    ],
+    "payload": {
+      "letters": [
+        "r",
+        "a",
+        "b",
+        "b",
+        "i",
+        "t"
+      ],
+      "distractors": [
+        "p",
+        "e",
+        "d"
+      ],
+      "asset": "rabbit",
+      "say": "rabbit",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.tan.208",
+    "skillId": "en.animals",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "spell-word",
+    "prompt": "What is it? Tap the letters to spell it in English!",
+    "promptLang": "en-US",
+    "hints": [
+      "Đây là con khỉ — tiếng Anh là “monkey”.",
+      "“monkey” có 6 chữ cái, bắt đầu bằng m.",
+      "Ghép lần lượt: m – o – n – k – e – y."
+    ],
+    "payload": {
+      "letters": [
+        "m",
+        "o",
+        "n",
+        "k",
+        "e",
+        "y"
+      ],
+      "distractors": [
+        "a",
+        "i",
+        "u"
+      ],
+      "asset": "monkey",
+      "say": "monkey",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.tan.209",
+    "skillId": "en.animals",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "spell-word",
+    "prompt": "What is it? Tap the letters to spell it in English!",
+    "promptLang": "en-US",
+    "hints": [
+      "Đây là con hổ — tiếng Anh là “tiger”.",
+      "“tiger” có 5 chữ cái, bắt đầu bằng t.",
+      "Ghép lần lượt: t – i – g – e – r."
+    ],
+    "payload": {
+      "letters": [
+        "t",
+        "i",
+        "g",
+        "e",
+        "r"
+      ],
+      "distractors": [
+        "a",
+        "o",
+        "y"
+      ],
+      "asset": "tiger",
+      "say": "tiger",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.tan.210",
+    "skillId": "en.animals",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "spell-word",
+    "prompt": "What is it? Tap the letters to spell it in English!",
+    "promptLang": "en-US",
+    "hints": [
+      "Đây là con ngựa vằn — tiếng Anh là “zebra”.",
+      "“zebra” có 5 chữ cái, bắt đầu bằng z.",
+      "Ghép lần lượt: z – e – b – r – a."
+    ],
+    "payload": {
+      "letters": [
+        "z",
+        "e",
+        "b",
+        "r",
+        "a"
+      ],
+      "distractors": [
+        "s",
+        "i",
+        "p"
+      ],
+      "asset": "zebra",
+      "say": "zebra",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.tan.211",
+    "skillId": "en.animals",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "spell-word",
+    "prompt": "What is it? Tap the letters to spell it in English!",
+    "promptLang": "en-US",
+    "hints": [
+      "Đây là con rùa — tiếng Anh là “turtle”.",
+      "“turtle” có 6 chữ cái, bắt đầu bằng t.",
+      "Ghép lần lượt: t – u – r – t – l – e."
+    ],
+    "payload": {
+      "letters": [
+        "t",
+        "u",
+        "r",
+        "t",
+        "l",
+        "e"
+      ],
+      "distractors": [
+        "d",
+        "a",
+        "i"
+      ],
+      "asset": "turtle",
+      "say": "turtle",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.tan.212",
+    "skillId": "en.animals",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "spell-word",
+    "prompt": "What is it? Tap the letters to spell it in English!",
+    "promptLang": "en-US",
+    "hints": [
+      "Đây là con rắn — tiếng Anh là “snake”.",
+      "“snake” có 5 chữ cái, bắt đầu bằng s.",
+      "Ghép lần lượt: s – n – a – k – e."
+    ],
+    "payload": {
+      "letters": [
+        "s",
+        "n",
+        "a",
+        "k",
+        "e"
+      ],
+      "distractors": [
+        "c",
+        "i",
+        "d"
+      ],
+      "asset": "snake",
+      "say": "snake",
+      "lang": "en-US"
+    }
   }
 ]
