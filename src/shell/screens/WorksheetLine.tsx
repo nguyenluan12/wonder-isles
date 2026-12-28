@@ -1,4 +1,5 @@
 import { ClockFace } from "../../minigames/clock-set";
+import { Note } from "../../minigames/money-pay";
 import { RulerSvg } from "../../minigames/ruler-read";
 import { wideLine, type WorksheetProblem } from "./worksheet";
 
@@ -7,6 +8,25 @@ export const answerLabel = (p: WorksheetProblem) => (p.answerText ?? String(p.an
 
 /** Một dòng trên phiếu in: phép tính + ô trống + đơn vị; câu đo bằng thước có hình thước phía trên (chiếm cả hàng); câu đồng hồ có mặt đồng hồ. */
 export function WorksheetLine({ p }: { p: WorksheetProblem }) {
+  if (p.money) {
+    return (
+      <li className="ws-wide ws-money">
+        <span className="ws-notes">
+          {p.money.notes.map((v, i) => (
+            <Note key={i} value={v} />
+          ))}
+        </span>
+        <span className="ws-q">{p.question}</span>
+        {!p.money.pay && (
+          <>
+            {" "}
+            <span className="ws-blank" />
+            <span className="ws-unit"> {p.unit}</span>
+          </>
+        )}
+      </li>
+    );
+  }
   if (p.clock) {
     return (
       <li className="ws-clock">
@@ -19,7 +39,7 @@ export function WorksheetLine({ p }: { p: WorksheetProblem }) {
     );
   }
   return (
-    <li className={p.ruler ? "ws-wide ws-ruler" : wideLine(p.question) ? "ws-wide" : undefined}>
+    <li className={p.ruler ? "ws-wide ws-ruler" : wideLine(p.question + (p.unit ? ` ${p.unit}` : "")) ? "ws-wide" : undefined}>
       {p.ruler && <RulerSvg {...p.ruler} edges={false} />}
       <span className="ws-q">{p.question}</span> <span className="ws-blank" />
       {p.unit && <span className="ws-unit"> {p.unit}</span>}

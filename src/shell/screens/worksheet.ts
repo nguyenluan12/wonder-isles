@@ -4,6 +4,8 @@
  */
 import type { ClockSetPayload, Difficulty, MultipleChoicePayload, NumberInputPayload, PatternNextPayload, RulerReadPayload, Skill, Tier } from "../../content/types";
 import { clockText } from "../../content/clock";
+import { payWith, sheetNotes } from "../../content/money";
+import type { MoneyPayPayload } from "../../content/types";
 import type { ProfileProgress } from "../../platform/storage/model";
 import { generateMath } from "../../subjects/math/generator";
 import { PATTERN_SKILL } from "../../subjects/math/patterns";
@@ -12,6 +14,7 @@ import { PATTERN_SKILL } from "../../subjects/math/patterns";
  * `unit`: đơn vị in sau ô trống (đo lường: "3 m = ___ cm").
  * `ruler`: vẽ thước với vật nằm trên đó — bé đọc rồi viết độ dài ("Bút chì dài ___ cm").
  * `sequence`: dãy số có quy luật, bé viết số tiếp theo ("3, 6, 12, 24, ___").
+ * `money`: vẽ tờ tiền — `pay`: các tờ trong ví (mỗi loại 2 tờ), bé khoanh tờ để trả đúng `answer` đồng; không thì bé cộng các tờ và viết tổng.
  * `clock`: vẽ mặt đồng hồ — `draw`: mặt trống, bé vẽ kim theo giờ ghi sẵn; không thì có kim, bé viết giờ. Đáp án là chữ (`answerText`).
  */
 export type WorksheetProblem = {
@@ -21,14 +24,17 @@ export type WorksheetProblem = {
   ruler?: Pick<RulerReadPayload, "asset" | "label" | "start" | "length">;
   sequence?: true;
   clock?: { hour: number; minute: number; draw: boolean };
+  money?: { notes: number[]; pay: boolean };
   /** Đáp án dạng chữ (vd. "3 giờ 30 phút") — in thay cho `answer` trong phần đáp án. */
   answerText?: string;
 };
+/** Phiếu tiền có tối đa chừng này câu vẽ tờ tiền. */
+export const MAX_MONEY_LINES = 4;
 /** Phiếu xem giờ có tối đa chừng này đồng hồ. */
 export const MAX_CLOCK_LINES = 6;
 /** Phiếu đo lường có tối đa chừng này câu thước (mỗi câu chiếm cả hàng). */
 export const MAX_RULER_LINES = 3;
-export const WORKSHEET_SKILLS = ["math.add", "math.sub", "math.mul", "math.div", "math.length", "math.area", "math.patterns", "math.time"] as const;
+export const WORKSHEET_SKILLS = ["math.add", "math.sub", "math.mul", "math.div", "math.length", "math.area", "math.patterns", "math.time", "math.money"] as const;
 
 /**
  * Câu chu vi/diện tích là lời văn (không có `expression`): chuyển thành một dòng viết.
@@ -39,6 +45,33 @@ function areaLine(prompt: string): { question: string; unit: string } | null {
   if (m) return { question: `${m[2]} ${m[1]![0]!.toLowerCase()}${m[1]!.slice(1)} =`, unit: m[2] === "Chu vi" ? "cm" : "cm²" };
   const side = /^Hình vuông có chu vi (\d+) cm\. Cạnh dài/.exec(prompt);
   return side ? { question: `Cạnh hình vuông có chu vi ${side[1]} cm =`, unit: "cm" } : null;
+}
+
+const dots = (n: number) => n.toLocaleString("de-DE");
+
+/**
+ * Câu tiền (Toán sinh, đọc từ id `math.money:<dải>:<loại>:…`) thành một dòng viết:
+ * mua hai món → "5.000 + 3.000 =" · trả lại → "10.000 − 7.000 =" · mua nhiều → "4.000 × 3 =" (đơn vị "đồng"),
+ * đếm tờ tiền → vẽ các tờ + "Có tất cả ___ đồng", trả tiền → vẽ ví + "Khoanh tiền để trả 7.000 đồng". Đổi tiền: bỏ qua.
+ */
+function moneyLine(id: string, pay: MoneyPayPayload | null): WorksheetProblem | null {
+  const [kind, ...rest] = id.split(":").slice(2);
+  const nums = rest.map(Number);
+  const written = (question: string, answer: number): WorksheetProblem => ({ question, answer, answerText: dots(answer), unit: "đồng" });
+  if (pay) {
+    const plan = payWith(pay.price, pay.notes);
+    if (!plan) return null;
+    return { question: `Khoanh tiền để trả ${dots(pay.price)} đồng`, answer: pay.price, answerText: plan.map(dots).join(" + "), money: { notes: sheetNotes(pay.price, pay.notes), pay: true } };
+  }
+  if (kind === "notes") {
+    const notes = rest[0]!.split(",").map(Number);
+    const total = notes.reduce((a, b) => a + b, 0);
+    return { question: "Có tất cả", answer: total, answerText: dots(total), unit: "đồng", money: { notes, pay: false } };
+  }
+  if (kind === "buy") return written(`${dots(nums[1]!)} + ${dots(nums[3]!)} =`, nums[1]! + nums[3]!);
+  if (kind === "change") return written(`${dots(nums[2]!)} − ${dots(nums[1]!)} =`, nums[2]! - nums[1]!);
+  if (kind === "many") return written(`${dots(nums[2]!)} × ${nums[1]} =`, nums[1]! * nums[2]!);
+  return null;
 }
 
 export function worksheetProblems(skillId: string, tier: Tier, difficulty: Difficulty, seed: number, count = 12): WorksheetProblem[] {
@@ -76,6 +109,14 @@ export function worksheetProblems(skillId: string, tier: Tier, difficulty: Diffi
       out.push({ question: draw ? `Vẽ kim: ${answerText}` : "Đồng hồ chỉ", answer: time.hour * 60 + time.minute, answerText, clock: { hour: time.hour, minute: time.minute, draw } });
       continue;
     }
+    if (item?.skillId === "math.money") {
+      const line = moneyLine(item.id, item.minigame === "money-pay" ? (item.payload as MoneyPayPayload) : null);
+      if (!line || seen.has(line.question + (line.money?.notes.join(",") ?? ""))) continue;
+      if (line.money && out.filter((x) => x.money).length >= MAX_MONEY_LINES) continue;
+      seen.add(line.question + (line.money?.notes.join(",") ?? ""));
+      out.push(line);
+      continue;
+    }
     if (item?.minigame === "ruler-read") {
       const { asset, label, start, length } = item.payload as RulerReadPayload;
       const question = `${label[0]!.toUpperCase()}${label.slice(1)} dài`;
@@ -105,11 +146,11 @@ export function worksheetProblems(skillId: string, tier: Tier, difficulty: Diffi
     out.push({ question, answer: p.answer, ...(unit ? { unit } : {}) });
   }
   // Câu thước, đồng hồ (có hình) để cuối phiếu, phép tính viết liền nhau ở trên.
-  return [...out.filter((p) => !p.ruler && !p.clock), ...out.filter((p) => p.clock), ...out.filter((p) => p.ruler)];
+  return [...out.filter((p) => !p.ruler && !p.clock && !p.money), ...out.filter((p) => p.clock || p.money), ...out.filter((p) => p.ruler)];
 }
 
-/** Dòng lời văn dài (chu vi, diện tích) chiếm cả hàng trên phiếu thay vì nửa hàng. */
-export const wideLine = (question: string) => question.length > 24;
+/** Dòng dài (lời văn chu vi/diện tích, tiền có "đồng") chiếm cả hàng trên phiếu thay vì nửa hàng. Truyền cả đơn vị. */
+export const wideLine = (question: string) => question.length > 18;
 
 /** Kỹ năng Toán viết được cho dải tuổi; mặc định là kỹ năng đã học mà thành thạo thấp nhất. */
 export function worksheetSkills(mathSkills: readonly Skill[], tier: Tier, progress: ProfileProgress): { skills: Skill[]; preferred: Skill | null } {

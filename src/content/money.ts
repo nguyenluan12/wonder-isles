@@ -31,3 +31,9 @@ export function payWith(price: number, notes: readonly number[]): number[] | nul
   for (let a = n; a > 0; a -= last[a]!) out.push(last[a]! * unit);
   return out.sort((x, y) => y - x);
 }
+
+/** Tờ tiền in trên phiếu "khoanh tiền để trả": mỗi loại trong ví ít nhất 2 tờ, đủ cho cách trả ít tờ nhất; từ nhỏ tới lớn. */
+export function sheetNotes(price: number, notes: readonly number[]): number[] {
+  const plan = payWith(price, notes) ?? [];
+  return [...notes].sort((a, b) => a - b).flatMap((v) => Array<number>(Math.max(2, plan.filter((x) => x === v).length)).fill(v));
+}

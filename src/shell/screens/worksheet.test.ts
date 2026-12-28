@@ -40,6 +40,33 @@ describe("printable worksheet", () => {
     expect(tan.filter((p) => !p.clock).every((p) => p.question.endsWith("="))).toBe(true);
   });
 
+  it("prints money: sums of prices in đồng, notes to add up, and notes to circle to pay a price", () => {
+    for (const [tier, d] of [["choi", 2], ["tan", 4]] as const) {
+      const problems = worksheetProblems("math.money", tier, d, 9);
+      expect(problems.length, tier).toBeGreaterThanOrEqual(8);
+      const pictures = problems.filter((p) => p.money);
+      expect(pictures.length).toBeGreaterThanOrEqual(2);
+      expect(pictures.length).toBeLessThanOrEqual(4);
+      for (const p of problems.filter((x) => !x.money)) {
+        expect(p.question, p.question).toMatch(/^[\d.]+ [+−×] [\d.]+ =$/);
+        expect(p.unit).toBe("đồng");
+        expect(p.answerText).toBe(p.answer.toLocaleString("de-DE"));
+      }
+      for (const p of pictures) {
+        if (p.money!.pay) {
+          expect(p.question).toBe(`Khoanh tiền để trả ${p.answer.toLocaleString("de-DE")} đồng`);
+          expect(p.answerText!.split(" + ").map((x) => Number(x.replace(/\./g, ""))).reduce((a, b) => a + b, 0)).toBe(p.answer);
+        } else {
+          expect(p.question).toBe("Có tất cả");
+          expect(p.money!.notes.reduce((a, b) => a + b, 0)).toBe(p.answer);
+          expect(p.unit).toBe("đồng");
+        }
+      }
+      // Hình để cuối phiếu.
+      expect(problems.findIndex((p) => p.money)).toBe(problems.length - pictures.length);
+    }
+  });
+
   it("prints measuring problems with the unit after the blank (3 m = ___ cm)", () => {
     const problems = worksheetProblems("math.length", "tan", 2, 3);
     expect(problems.length).toBeGreaterThanOrEqual(8);
@@ -77,6 +104,7 @@ describe("printable worksheet", () => {
     expect(ids("mam")).not.toContain("math.patterns");
     expect(ids("mam")).not.toContain("math.time");
     expect(ids("choi")).toContain("math.time");
+    expect(ids("choi")).toContain("math.money");
     expect(ids("choi")).toContain("math.patterns");
   });
 

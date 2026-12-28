@@ -10,7 +10,7 @@ import { thermoContext } from "../../../content/thermo";
 import { ThermoSvg } from "../../../minigames/thermometer-read";
 import { ClockFace } from "../../../minigames/clock-set";
 import { Note } from "../../../minigames/money-pay";
-import { moneyText } from "../../../content/money";
+import { moneyText, sheetNotes } from "../../../content/money";
 import { clockText } from "../../../content/clock";
 
 const LETTERS = "ABCDEF";
@@ -110,7 +110,7 @@ export function SetSheet({ set, onClose }: { set: CustomSet; onClose(): void }) 
                 <>
                   <p className="sheet-help">{t("studio.moneySheet", { price: moneyText(q.money.price) })}</p>
                   <div className="sheet-notes">
-                    {q.money.notes.flatMap((v) => [v, v]).map((v, j) => (
+                    {sheetNotes(q.money.price, q.money.notes).map((v, j) => (
                       <Note key={j} value={v} />
                     ))}
                   </div>
