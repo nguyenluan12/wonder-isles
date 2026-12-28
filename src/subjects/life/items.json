@@ -16923,5 +16923,569 @@
       ],
       "answerId": "a"
     }
+  },
+  {
+    "id": "life.mam.350",
+    "skillId": "life.nature",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Con vật này kêu “ộp ộp”.",
+      "“con ếch” là hình này nè!"
+    ],
+    "payload": {
+      "say": "con ếch",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "fish",
+          "asset": "fish"
+        },
+        {
+          "id": "bird",
+          "asset": "bird"
+        },
+        {
+          "id": "frog",
+          "asset": "frog"
+        }
+      ],
+      "answerId": "frog"
+    }
+  },
+  {
+    "id": "life.mam.351",
+    "skillId": "life.nature",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Con vật này có mai cứng, bò rất chậm.",
+      "“con rùa” là hình này nè!"
+    ],
+    "payload": {
+      "say": "con rùa",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "turtle",
+          "asset": "turtle"
+        },
+        {
+          "id": "snail",
+          "asset": "snail"
+        },
+        {
+          "id": "frog",
+          "asset": "frog"
+        }
+      ],
+      "answerId": "turtle"
+    }
+  },
+  {
+    "id": "life.mam.352",
+    "skillId": "life.nature",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Con gì làm ra mật ong?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Con vật nhỏ bay đi tìm hoa.",
+      "Nó kêu vo ve.",
+      "Con ong!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "asset": "butterfly",
+          "errorTag": "life.animals"
+        },
+        {
+          "id": "a",
+          "asset": "bee"
+        },
+        {
+          "id": "w1",
+          "asset": "bird",
+          "errorTag": "life.animals"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.353",
+    "skillId": "life.nature",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Con nào bò thật chậm và mang nhà trên lưng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhà của nó là cái vỏ xoắn.",
+      "Nó bò trên lá sau cơn mưa.",
+      "Con ốc sên!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "asset": "rabbit",
+          "errorTag": "life.animals"
+        },
+        {
+          "id": "w1",
+          "asset": "horse",
+          "errorTag": "life.animals"
+        },
+        {
+          "id": "a",
+          "asset": "snail"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.354",
+    "skillId": "life.nature",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Con gì thức ban đêm, kêu “cú cú”?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Con chim có đôi mắt to tròn.",
+      "Ban ngày nó ngủ, ban đêm mới bay đi.",
+      "Con cú mèo!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "asset": "owl"
+        },
+        {
+          "id": "w0",
+          "asset": "chicken",
+          "errorTag": "life.animals"
+        },
+        {
+          "id": "w1",
+          "asset": "duckling",
+          "errorTag": "life.animals"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.355",
+    "skillId": "life.weather",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Trời mưa, em ra ngoài mang gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đồ này che mưa trên đầu.",
+      "Bung ra thành hình cái nấm.",
+      "Cái ô!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "asset": "sunglasses",
+          "errorTag": "life.weather"
+        },
+        {
+          "id": "a",
+          "asset": "umbrella"
+        },
+        {
+          "id": "w1",
+          "asset": "ball",
+          "errorTag": "life.weather"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.356",
+    "skillId": "life.weather",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Mùa thu, lá cây thế nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Lá đổi màu vàng, nâu.",
+      "Lá rụng xuống đất.",
+      "Lá vàng rơi!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "asset": "snowman",
+          "errorTag": "life.seasons"
+        },
+        {
+          "id": "w1",
+          "asset": "sun",
+          "errorTag": "life.seasons"
+        },
+        {
+          "id": "a",
+          "asset": "fallen-leaf"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.357",
+    "skillId": "life.nature",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Hạt giống được tưới nước sẽ mọc thành gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Hạt nhỏ nằm trong đất.",
+      "Có nước, hạt nảy mầm.",
+      "Cây non!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "asset": "seedling"
+        },
+        {
+          "id": "w0",
+          "asset": "egg",
+          "errorTag": "life.plants"
+        },
+        {
+          "id": "w1",
+          "asset": "stone",
+          "errorTag": "life.plants"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.338",
+    "skillId": "life.safety",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Đồ nào nguy hiểm, em không được tự cầm chơi?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đồ này rất sắc.",
+      "Có thể làm đứt tay.",
+      "Con dao!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "asset": "teddy",
+          "errorTag": "life.danger"
+        },
+        {
+          "id": "w1",
+          "asset": "ball",
+          "errorTag": "life.danger"
+        },
+        {
+          "id": "a",
+          "asset": "knife"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.339",
+    "skillId": "life.safety",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Vì sao không được cho tay hay que vào ổ điện?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Trong ổ điện có dòng điện.",
+      "Điện có thể làm em bị thương nặng.",
+      "Vì có thể bị điện giật."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "plug",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Vì có thể bị điện giật"
+        },
+        {
+          "id": "w0",
+          "text": "Vì ổ điện bị bẩn",
+          "errorTag": "life.danger"
+        },
+        {
+          "id": "w1",
+          "text": "Vì ổ điện sẽ bị hỏng",
+          "errorTag": "life.danger"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.340",
+    "skillId": "life.safety",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Em thấy viên thuốc lạ trên bàn. Em làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Thuốc chỉ uống khi người lớn cho.",
+      "Thuốc lạ có thể làm em bị ốm.",
+      "Không ăn, đưa cho người lớn."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "pill",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Ăn thử vì giống kẹo",
+          "errorTag": "life.danger"
+        },
+        {
+          "id": "a",
+          "text": "Không ăn, đưa cho người lớn"
+        },
+        {
+          "id": "w1",
+          "text": "Cho em bé ăn",
+          "errorTag": "life.danger"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.341",
+    "skillId": "life.safety",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Khi có cháy trong nhà, em làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Lửa và khói rất nguy hiểm.",
+      "Phải ra khỏi nhà thật nhanh.",
+      "Bò thấp ra ngoài, hô to gọi người lớn."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "fire",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Trốn vào gầm giường",
+          "errorTag": "life.emergency"
+        },
+        {
+          "id": "w1",
+          "text": "Ở lại lấy đồ chơi",
+          "errorTag": "life.emergency"
+        },
+        {
+          "id": "a",
+          "text": "Bò thấp ra ngoài, hô to gọi người lớn"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.342",
+    "skillId": "life.safety",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Đi thuyền hoặc chơi gần sông, em cần mặc gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đồ này giúp em nổi trên nước.",
+      "Nó có màu cam sáng.",
+      "Áo phao!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "asset": "lifebuoy"
+        },
+        {
+          "id": "w0",
+          "asset": "coat",
+          "errorTag": "life.water"
+        },
+        {
+          "id": "w1",
+          "asset": "scarf",
+          "errorTag": "life.water"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.343",
+    "skillId": "life.safety",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Người lạ cho kẹo và rủ đi chơi. Em làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Không đi theo người em không quen.",
+      "Chạy đến chỗ bố mẹ hoặc cô giáo.",
+      "Lắc đầu nói “không”, chạy về báo người lớn."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "candy",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Cầm kẹo và đi theo",
+          "errorTag": "life.stranger"
+        },
+        {
+          "id": "a",
+          "text": "Nói “không” và chạy về báo người lớn"
+        },
+        {
+          "id": "w1",
+          "text": "Đi theo một lát rồi về",
+          "errorTag": "life.stranger"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.344",
+    "skillId": "life.safety",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Em bị lạc mẹ trong siêu thị. Em làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đừng chạy lung tung đi tìm.",
+      "Người mặc đồng phục của cửa hàng có thể giúp em.",
+      "Đứng yên, nhờ cô bán hàng hoặc chú bảo vệ giúp."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "store",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Ra ngoài đường tìm mẹ",
+          "errorTag": "life.stranger"
+        },
+        {
+          "id": "w1",
+          "text": "Đi theo người lạ bất kỳ",
+          "errorTag": "life.stranger"
+        },
+        {
+          "id": "a",
+          "text": "Nhờ cô bán hàng hoặc chú bảo vệ giúp"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.345",
+    "skillId": "life.safety",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Đun nước sôi xong, ấm nước còn rất nóng. Em làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Ấm nóng có thể làm bỏng tay.",
+      "Để người lớn rót nước.",
+      "Không chạm vào ấm."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "kettle",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Không chạm vào, để người lớn rót"
+        },
+        {
+          "id": "w0",
+          "text": "Cầm ấm rót thử",
+          "errorTag": "life.danger"
+        },
+        {
+          "id": "w1",
+          "text": "Thổi vào ấm cho nguội",
+          "errorTag": "life.danger"
+        }
+      ],
+      "answerId": "a"
+    }
   }
 ]
