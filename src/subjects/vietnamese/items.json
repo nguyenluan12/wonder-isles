@@ -17229,5 +17229,536 @@
       ],
       "answerId": "honey"
     }
+  },
+  {
+    "id": "vi.choi.139",
+    "skillId": "vi.rhymes",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng “bướm” có vần gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bỏ âm đầu và dấu thanh, phần còn lại là vần.",
+      "Vần là phần đứng sau âm đầu: “mèo” = m + eo.",
+      "“bướm” có vần ươm."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "ơm",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "a",
+          "text": "ươm"
+        },
+        {
+          "id": "w1",
+          "text": "um",
+          "errorTag": "viet.rhyme"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.choi.140",
+    "skillId": "vi.rhymes",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng “hoa” có vần gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bỏ âm đầu và dấu thanh, phần còn lại là vần.",
+      "Vần là phần đứng sau âm đầu: “mèo” = m + eo.",
+      "“hoa” có vần oa."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "a",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "w1",
+          "text": "o",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "a",
+          "text": "oa"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.choi.141",
+    "skillId": "vi.rhymes",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng nào có vần “uôn”?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc to từng tiếng.",
+      "Tìm tiếng có phần cuối đọc là “uôn”.",
+      "“chuồn” có vần uôn."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "chuồn"
+        },
+        {
+          "id": "w0",
+          "text": "chuông",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "w1",
+          "text": "chồn",
+          "errorTag": "viet.rhyme"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.choi.142",
+    "skillId": "vi.rhymes",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng nào có vần “oe”?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc to từng tiếng.",
+      "Tìm tiếng có phần cuối đọc là “oe”.",
+      "“khỏe” có vần oe."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "khẻ",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "a",
+          "text": "khỏe"
+        },
+        {
+          "id": "w1",
+          "text": "khó",
+          "errorTag": "viet.rhyme"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.choi.143",
+    "skillId": "vi.rhymes",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "listen-choose",
+    "prompt": "Nghe rồi chạm vào tiếng em nghe được!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe kỹ âm cuối của tiếng.",
+      "Âm cuối n và ng, t và c nghe gần giống nhau.",
+      "Tiếng em nghe là “mứt”."
+    ],
+    "payload": {
+      "say": "mứt",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "w0",
+          "text": "mức",
+          "errorTag": "viet.final"
+        },
+        {
+          "id": "a",
+          "text": "mứt"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.choi.144",
+    "skillId": "vi.rhymes",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "listen-choose",
+    "prompt": "Nghe rồi chạm vào tiếng em nghe được!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe kỹ âm cuối của tiếng.",
+      "Âm cuối n và ng, t và c nghe gần giống nhau.",
+      "Tiếng em nghe là “đàn”."
+    ],
+    "payload": {
+      "say": "đàn",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "a",
+          "text": "đàn"
+        },
+        {
+          "id": "w0",
+          "text": "đàng",
+          "errorTag": "viet.final"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.choi.145",
+    "skillId": "vi.rhymes",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Xếp tiếng vào đúng vần!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc to từng tiếng, nghe phần cuối.",
+      "“ui”: núi, túi · “uôi”: chuối, muối.",
+      "núi, túi, củi → ui · chuối, muối, suối → uôi"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "ui",
+          "label": "vần ui"
+        },
+        {
+          "id": "uoi",
+          "label": "vần uôi"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "text": "núi"
+          },
+          "bin": "ui"
+        },
+        {
+          "card": {
+            "text": "chuối"
+          },
+          "bin": "uoi"
+        },
+        {
+          "card": {
+            "text": "túi"
+          },
+          "bin": "ui"
+        },
+        {
+          "card": {
+            "text": "muối"
+          },
+          "bin": "uoi"
+        },
+        {
+          "card": {
+            "text": "củi"
+          },
+          "bin": "ui"
+        },
+        {
+          "card": {
+            "text": "suối"
+          },
+          "bin": "uoi"
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.tan.135",
+    "skillId": "vi.rhymes",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng “khuyên” có vần gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bỏ âm đầu và dấu thanh, phần còn lại là vần.",
+      "Vần là phần đứng sau âm đầu: “mèo” = m + eo.",
+      "“khuyên” có vần uyên."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "uyên"
+        },
+        {
+          "id": "w0",
+          "text": "iên",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "w1",
+          "text": "uyêt",
+          "errorTag": "viet.rhyme"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.136",
+    "skillId": "vi.rhymes",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng “ngoạm” có vần gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bỏ âm đầu và dấu thanh, phần còn lại là vần.",
+      "Vần là phần đứng sau âm đầu: “mèo” = m + eo.",
+      "“ngoạm” có vần oam."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "am",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "a",
+          "text": "oam"
+        },
+        {
+          "id": "w1",
+          "text": "oan",
+          "errorTag": "viet.rhyme"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.137",
+    "skillId": "vi.rhymes",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng “hoạch” có vần gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bỏ âm đầu và dấu thanh, phần còn lại là vần.",
+      "Vần là phần đứng sau âm đầu: “mèo” = m + eo.",
+      "“hoạch” có vần oach."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "ach",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "w1",
+          "text": "oăc",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "a",
+          "text": "oach"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.138",
+    "skillId": "vi.rhymes",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Chọn từ viết đúng chính tả:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc thật chậm, chú ý âm cuối.",
+      "Âm cuối n/ng và t/c dễ nhầm — nhớ theo nghĩa của từ.",
+      "Viết đúng là “bút chì”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "bút chì"
+        },
+        {
+          "id": "w0",
+          "text": "búc chì",
+          "errorTag": "viet.final"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.139",
+    "skillId": "vi.rhymes",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Chọn từ viết đúng chính tả:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc thật chậm, chú ý âm cuối.",
+      "Âm cuối n/ng và t/c dễ nhầm — nhớ theo nghĩa của từ.",
+      "Viết đúng là “cây bàng”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "cây bàn",
+          "errorTag": "viet.final"
+        },
+        {
+          "id": "a",
+          "text": "cây bàng"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.140",
+    "skillId": "vi.rhymes",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Chọn từ viết đúng chính tả:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc thật chậm, chú ý âm cuối.",
+      "Âm cuối n/ng và t/c dễ nhầm — nhớ theo nghĩa của từ.",
+      "Viết đúng là “bánh ngọt”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "bánh ngọt"
+        },
+        {
+          "id": "w0",
+          "text": "bánh ngọc",
+          "errorTag": "viet.final"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.141",
+    "skillId": "vi.rhymes",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Chọn từ viết đúng chính tả:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc thật chậm, chú ý âm cuối.",
+      "Âm cuối n/ng và t/c dễ nhầm — nhớ theo nghĩa của từ.",
+      "Viết đúng là “con cá diếc”."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "con cá diết",
+          "errorTag": "viet.final"
+        },
+        {
+          "id": "a",
+          "text": "con cá diếc"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.tan.142",
+    "skillId": "vi.rhymes",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "sort-bins",
+    "prompt": "Vần kết thúc bằng t hay c?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc thật chậm, chú ý môi và lưỡi ở cuối tiếng.",
+      "Âm cuối t thì đầu lưỡi chạm răng: bút, mứt.",
+      "t: bút, mứt, hạt · c: ốc, lúc, học"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "t",
+          "label": "âm cuối t"
+        },
+        {
+          "id": "c",
+          "label": "âm cuối c"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "text": "bút"
+          },
+          "bin": "t"
+        },
+        {
+          "card": {
+            "text": "ốc"
+          },
+          "bin": "c"
+        },
+        {
+          "card": {
+            "text": "mứt"
+          },
+          "bin": "t"
+        },
+        {
+          "card": {
+            "text": "lúc"
+          },
+          "bin": "c"
+        },
+        {
+          "card": {
+            "text": "hạt"
+          },
+          "bin": "t"
+        },
+        {
+          "card": {
+            "text": "học"
+          },
+          "bin": "c"
+        }
+      ]
+    }
   }
 ]
