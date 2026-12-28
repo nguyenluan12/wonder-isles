@@ -1,10 +1,10 @@
 import { assetDef } from "../../../assets/theme";
 import { questionProblem, type CustomQuestion } from "../../../content/custom";
-import type { Card, ClockSetPayload, DragMatchPayload, Item, MultipleChoicePayload, OrderSequencePayload, Region, SortBinsPayload, SubjectModule, ThermometerReadPayload, Tier } from "../../../content/types";
+import type { Card, ClockSetPayload, TapCountPayload, DragMatchPayload, Item, MultipleChoicePayload, OrderSequencePayload, Region, SortBinsPayload, SubjectModule, ThermometerReadPayload, Tier } from "../../../content/types";
 import { thermoContext } from "../../../content/thermo";
 import { mulberry32, shuffle } from "../../../lib/random";
 
-const COPYABLE = new Set(["multiple-choice", "thermometer-read", "clock-set", "order-sequence", "drag-match", "memory-flip", "sort-bins"]);
+const COPYABLE = new Set(["multiple-choice", "thermometer-read", "clock-set", "order-sequence", "drag-match", "memory-flip", "sort-bins", "tap-count"]);
 const usable = (s: SubjectModule, region: Region, tier: Tier) => (s.items ?? []).filter((i) => COPYABLE.has(i.minigame) && i.tier === tier && region.skills.includes(i.skillId));
 
 /** Chữ của một thẻ: chữ có sẵn, không thì tên hình. Thẻ lặp hình nhiều lần (3 quả táo) không chép được → null. */
@@ -13,6 +13,12 @@ const english = (item: Item) => (item.promptLang === "en-US" ? { lang: "en-US" a
 
 /** Sắp xếp → `order`; nối cặp, lật thẻ → `pairs`; xếp nhóm → `groups` (giữ hình). Không chép được thì null. */
 function structuredQuestion(item: Item): Omit<CustomQuestion, "id"> | null {
+  if (item.minigame === "tap-count") {
+    const p = item.payload as TapCountPayload;
+    const asset = p.groups[0]!.asset;
+    if (p.groups.some((g) => g.asset !== asset)) return null;
+    return { kind: "count", prompt: item.prompt, answers: [], image: asset, count: { counts: p.groups.map((g) => g.count) }, ...(p.lang === "en-US" ? { lang: "en-US" as const } : {}) };
+  }
   if (item.minigame === "order-sequence") {
     const p = item.payload as OrderSequencePayload;
     return { kind: "order", prompt: item.prompt, answers: [...p.tokens], ...(p.lang === "en-US" ? { lang: "en-US" as const } : english(item)) };

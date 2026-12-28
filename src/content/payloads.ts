@@ -195,6 +195,8 @@ export const TapCountPayloadSchema = z
   .object({
     groups: z.array(z.object({ asset: z.string().min(1), count: z.number().int().min(1).max(10) })).min(1).max(3),
     choices: z.array(z.number().int().min(0).max(20)).min(2).max(4),
+    /** Đếm to bằng ngôn ngữ nào (mặc định tiếng Việt) — Đảo Ngôn Từ đếm "one, two…". */
+    lang: SpeechLangSchema.optional(),
   })
   .refine((p) => p.groups.reduce((s, g) => s + g.count, 0) <= 10, "at most 10 things to count")
   .refine((p) => p.choices.includes(p.groups.reduce((s, g) => s + g.count, 0)), "the total must be one of the numbers")

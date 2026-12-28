@@ -9,7 +9,10 @@ import { Asset } from "../../shell/components/Asset";
 import { ChoiceGrid } from "../shared/ChoiceGrid";
 import type { MiniGamePlugin, MiniGameProps } from "../types";
 
-const WORDS = ["một", "hai", "ba", "bốn", "năm", "sáu", "bảy", "tám", "chín", "mười"];
+const WORDS = {
+  "vi-VN": ["một", "hai", "ba", "bốn", "năm", "sáu", "bảy", "tám", "chín", "mười"],
+  "en-US": ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"],
+};
 
 /**
  * Chạm để đếm: mỗi lần chạm một đồ vật chưa đếm, nó được gắn số tiếp theo và đọc to ("một", "hai"…).
@@ -19,6 +22,7 @@ const WORDS = ["một", "hai", "ba", "bốn", "năm", "sáu", "bảy", "tám", "
 function TapCount({ item, hintLevel, onAnswer }: MiniGameProps<TapCountPayload>) {
   const { t } = useTranslation();
   const { groups, choices } = item.payload;
+  const lang = item.payload.lang === "en-US" ? "en-US" : "vi-VN";
   const total = groups.reduce((s, g) => s + g.count, 0);
   // order[k] = số thứ tự đã gắn cho đồ vật thứ k (0 = chưa đếm).
   const [order, setOrder] = useState<number[]>(() => Array<number>(total).fill(0));
@@ -29,7 +33,7 @@ function TapCount({ item, hintLevel, onAnswer }: MiniGameProps<TapCountPayload>)
     const n = counted + 1;
     setOrder((o) => o.map((v, i) => (i === k ? n : v)));
     playSfx("pop");
-    speak(WORDS[n - 1] ?? String(n), "vi-VN");
+    speak(WORDS[lang][n - 1] ?? String(n), lang);
   };
 
   let k = 0;

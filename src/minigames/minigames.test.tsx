@@ -633,6 +633,17 @@ describe("tap-count", () => {
     vi.unstubAllGlobals();
   });
 
+  it("counts aloud in English when the payload says so", () => {
+    const said: { text: string; lang?: string }[] = [];
+    vi.stubGlobal("SpeechSynthesisUtterance", class { lang = ""; constructor(public text: string) {} });
+    vi.stubGlobal("speechSynthesis", { speak: (u: { text: string; lang: string }) => said.push({ text: u.text, lang: u.lang }), cancel() {}, getVoices: () => [] });
+    renderPlugin(makeItem("tap-count", { ...payload, lang: "en-US" }));
+    fireEvent.click(things()[4]!);
+    fireEvent.click(things()[2]!);
+    expect(said).toEqual([{ text: "one", lang: "en-US" }, { text: "two", lang: "en-US" }]);
+    vi.unstubAllGlobals();
+  });
+
   it("grades the number: all of them is right, only one group is its own mistake", () => {
     const { onAnswer } = renderPlugin(makeItem("tap-count", payload));
     fireEvent.click(screen.getByRole("button", { name: "3" }));

@@ -343,7 +343,7 @@ function toItem(q: CustomQuestion, tier: Tier, skillId: string): Item | null {
           two ? "Đếm hết nhóm đầu rồi đếm tiếp sang nhóm sau — đừng đếm lại từ một." : "Đếm tới hình cuối cùng được bao nhiêu thì chọn số đó.",
           two ? `${counts.join(" thêm ")} là ${total}. Chạm vào số ${total} nhé!` : `Có ${total} hình. Chạm vào số ${total} nhé!`,
         ],
-        payload: { groups: counts.map((count) => ({ asset, count })), choices },
+        payload: { groups: counts.map((count) => ({ asset, count })), choices, ...(q.lang === "en-US" ? { lang: "en-US" as const } : {}) },
       };
     }
     case "money": {

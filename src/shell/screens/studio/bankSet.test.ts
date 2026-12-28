@@ -42,6 +42,16 @@ describe("bankQuestions", () => {
     expect(en.length).toBeGreaterThan(0);
   });
 
+  it("copies tap-to-count questions as counting questions, counting aloud in English on the English island", () => {
+    const qs = bankRegions(SUBJECTS, "mam").flatMap((r) => bankQuestions(SUBJECTS, r.region.id, "mam", 500, 1)).filter((q) => q.kind === "count");
+    expect(qs.length).toBeGreaterThanOrEqual(6);
+    const en = qs.find((q) => q.lang === "en-US")!;
+    expect(en.image).toBeTruthy();
+    const item = previewItem({ id: "x", ...en })!;
+    expect(item.minigame).toBe("tap-count");
+    expect(item.payload).toMatchObject({ lang: "en-US" });
+  });
+
   it("copies thermometer readings too, keeping the scale and a hint picture the studio knows", () => {
     const qs = bankQuestions(SUBJECTS, "vuon-nhiet-do", "tan", 40, 2);
     const thermo = qs.filter((q) => q.kind === "thermo");

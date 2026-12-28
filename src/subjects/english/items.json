@@ -18768,5 +18768,305 @@
       ],
       "answerId": "ball"
     }
+  },
+  {
+    "id": "en.mam.232",
+    "skillId": "en.numbers",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "tap-count",
+    "prompt": "How many apples? Tap each one and count!",
+    "promptLang": "en-US",
+    "hints": [
+      "Chạm từng hình và nghe: one, two, three…",
+      "Mỗi hình chỉ đếm một lần.",
+      "Có 3 — three! Chạm vào số 3 nhé."
+    ],
+    "payload": {
+      "groups": [
+        {
+          "asset": "apple",
+          "count": 3
+        }
+      ],
+      "choices": [
+        3,
+        2,
+        4
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.mam.233",
+    "skillId": "en.numbers",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "tap-count",
+    "prompt": "How many ducks? Tap each one and count!",
+    "promptLang": "en-US",
+    "hints": [
+      "Chạm từng hình và nghe: one, two, three…",
+      "Mỗi hình chỉ đếm một lần.",
+      "Có 4 — four! Chạm vào số 4 nhé."
+    ],
+    "payload": {
+      "groups": [
+        {
+          "asset": "duck",
+          "count": 4
+        }
+      ],
+      "choices": [
+        5,
+        4,
+        3
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.mam.234",
+    "skillId": "en.numbers",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "tap-count",
+    "prompt": "How many stars? Tap each one and count!",
+    "promptLang": "en-US",
+    "hints": [
+      "Chạm từng hình và nghe: one, two, three…",
+      "Mỗi hình chỉ đếm một lần.",
+      "Có 5 — five! Chạm vào số 5 nhé."
+    ],
+    "payload": {
+      "groups": [
+        {
+          "asset": "star",
+          "count": 5
+        }
+      ],
+      "choices": [
+        4,
+        6,
+        5
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.mam.235",
+    "skillId": "en.numbers",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "tap-count",
+    "prompt": "How many fish? Tap each one and count!",
+    "promptLang": "en-US",
+    "hints": [
+      "Chạm từng hình và nghe: one, two, three…",
+      "Mỗi hình chỉ đếm một lần. Đếm hết nhóm này rồi đếm tiếp nhóm kia.",
+      "Có 4 — four! Chạm vào số 4 nhé."
+    ],
+    "payload": {
+      "groups": [
+        {
+          "asset": "fish",
+          "count": 2
+        },
+        {
+          "asset": "fish",
+          "count": 2
+        }
+      ],
+      "choices": [
+        4,
+        2,
+        5
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.mam.236",
+    "skillId": "en.numbers",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "tap-count",
+    "prompt": "How many balls? Tap each one and count!",
+    "promptLang": "en-US",
+    "hints": [
+      "Chạm từng hình và nghe: one, two, three…",
+      "Mỗi hình chỉ đếm một lần. Đếm hết nhóm này rồi đếm tiếp nhóm kia.",
+      "Có 6 — six! Chạm vào số 6 nhé."
+    ],
+    "payload": {
+      "groups": [
+        {
+          "asset": "ball",
+          "count": 3
+        },
+        {
+          "asset": "ball",
+          "count": 3
+        }
+      ],
+      "choices": [
+        6,
+        3,
+        7
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.mam.237",
+    "skillId": "en.numbers",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "tap-count",
+    "prompt": "How many bees? Tap each one and count!",
+    "promptLang": "en-US",
+    "hints": [
+      "Chạm từng hình và nghe: one, two, three…",
+      "Mỗi hình chỉ đếm một lần.",
+      "Có 6 — six! Chạm vào số 6 nhé."
+    ],
+    "payload": {
+      "groups": [
+        {
+          "asset": "bee",
+          "count": 6
+        }
+      ],
+      "choices": [
+        7,
+        6,
+        5
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.choi.141",
+    "skillId": "en.numbers",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "tap-count",
+    "prompt": "How many cats? Tap each one and count!",
+    "promptLang": "en-US",
+    "hints": [
+      "Chạm từng hình và nghe: one, two, three…",
+      "Mỗi hình chỉ đếm một lần.",
+      "Có 7 — seven! Chạm vào số 7 nhé."
+    ],
+    "payload": {
+      "groups": [
+        {
+          "asset": "cat",
+          "count": 7
+        }
+      ],
+      "choices": [
+        7,
+        6,
+        8
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.choi.142",
+    "skillId": "en.numbers",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "tap-count",
+    "prompt": "How many oranges? Tap each one and count!",
+    "promptLang": "en-US",
+    "hints": [
+      "Chạm từng hình và nghe: one, two, three…",
+      "Mỗi hình chỉ đếm một lần. Đếm hết nhóm này rồi đếm tiếp nhóm kia.",
+      "Có 8 — eight! Chạm vào số 8 nhé."
+    ],
+    "payload": {
+      "groups": [
+        {
+          "asset": "orange",
+          "count": 4
+        },
+        {
+          "asset": "orange",
+          "count": 4
+        }
+      ],
+      "choices": [
+        8,
+        4,
+        9
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.choi.143",
+    "skillId": "en.numbers",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "tap-count",
+    "prompt": "How many chickens? Tap each one and count!",
+    "promptLang": "en-US",
+    "hints": [
+      "Chạm từng hình và nghe: one, two, three…",
+      "Mỗi hình chỉ đếm một lần. Đếm hết nhóm này rồi đếm tiếp nhóm kia.",
+      "Có 9 — nine! Chạm vào số 9 nhé."
+    ],
+    "payload": {
+      "groups": [
+        {
+          "asset": "chicken",
+          "count": 5
+        },
+        {
+          "asset": "chicken",
+          "count": 4
+        }
+      ],
+      "choices": [
+        9,
+        5,
+        8
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.choi.144",
+    "skillId": "en.numbers",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "tap-count",
+    "prompt": "How many rabbits? Tap each one and count!",
+    "promptLang": "en-US",
+    "hints": [
+      "Chạm từng hình và nghe: one, two, three…",
+      "Mỗi hình chỉ đếm một lần. Đếm hết nhóm này rồi đếm tiếp nhóm kia.",
+      "Có 10 — ten! Chạm vào số 10 nhé."
+    ],
+    "payload": {
+      "groups": [
+        {
+          "asset": "rabbit",
+          "count": 6
+        },
+        {
+          "asset": "rabbit",
+          "count": 4
+        }
+      ],
+      "choices": [
+        10,
+        6,
+        9
+      ],
+      "lang": "en-US"
+    }
   }
 ]
