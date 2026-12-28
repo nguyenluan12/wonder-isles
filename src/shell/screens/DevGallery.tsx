@@ -50,6 +50,11 @@ export function DevGallery() {
         <ClockDemo move="hour" />
         <ClockDemo move="both" />
       </section>
+      <section className="dev-money">
+        <h2>Trả tiền · Chạm để đếm</h2>
+        <MoneyDemo />
+        <TapCountDemo />
+      </section>
       <section className="dev-pattern">
         <h2>Tìm quy luật</h2>
         <PatternDemo tier="mam" />
@@ -155,6 +160,18 @@ function ClockDemo({ move }: { move: "hour" | "both" }) {
   const { Component } = getPlugin("clock-set");
   const item = { id: `dev.clock.${move}`, skillId: "math.time", tier: "tan", difficulty: 3, minigame: "clock-set", prompt: "?", hints: ["", "", ""], payload: { hour: 4, minute: move === "both" ? 45 : 30, move } };
   return <Component item={item as never} tier="tan" hintLevel={move === "both" ? 3 : 0} onAnswer={() => undefined} />;
+}
+
+function MoneyDemo() {
+  const { Component } = getPlugin("money-pay");
+  const item = { id: "dev.money", skillId: "math.money", tier: "choi", difficulty: 2, minigame: "money-pay", prompt: "?", hints: ["", "", ""], payload: { price: 7000, notes: [1000, 2000, 5000, 10000], asset: "candy" } };
+  return <Component item={item as never} tier="choi" hintLevel={3} onAnswer={() => undefined} />;
+}
+
+function TapCountDemo() {
+  const { Component } = getPlugin("tap-count");
+  const item = { id: "dev.tap", skillId: "math.add", tier: "mam", difficulty: 3, minigame: "tap-count", prompt: "?", hints: ["", "", ""], payload: { groups: [{ asset: "duck", count: 4 }, { asset: "duck", count: 3 }], choices: [6, 7, 4] } };
+  return <Component item={item as never} tier="mam" hintLevel={0} onAnswer={() => undefined} />;
 }
 
 function PatternDemo({ tier }: { tier: "mam" | "tan" }) {
