@@ -160,6 +160,25 @@ test("a 5-year-old explores Làng Chữ Cái on Đảo Chữ Việt and meets th
   await answerUntil(page, () => lessonDone.isVisible());
 });
 
+test("a 7-year-old learns the tones in Làng Chữ Cái, then spells “gà” with the right tile", async ({ page }) => {
+  await restoreChild(page, "Ly", 7, []);
+  await page.getByRole("button", { name: /Đảo Chữ Việt/ }).click();
+  await page.getByRole("button", { name: /Làng Chữ Cái/ }).click();
+  await listenToStory(page, "Làng Chữ Cái");
+  await page.getByRole("button", { name: "Khám phá" }).click();
+  const next = page.getByRole("button", { name: /^Tiếp ▶/ });
+  await expect(next).toBeVisible();
+  while (await next.isVisible()) await next.click();
+  await page.getByRole("button", { name: "dấu sắc" }).click();
+  const tiles = page.locator(".spell-tiles");
+  await tiles.getByRole("button", { name: "Chữ g" }).click();
+  await tiles.getByRole("button", { name: "Chữ á" }).click();
+  await expect(page.locator(".spell-slot").nth(1)).toBeEmpty();
+  await tiles.getByRole("button", { name: "Chữ à" }).click();
+  await expect(page.locator(".spell-slot").nth(1)).toHaveText("à");
+  await expect(page.getByRole("heading", { name: "Khám phá xong!" })).toBeVisible();
+});
+
 test("an 8-year-old explores Vườn Cơ Thể on Đảo Cuộc Sống and matches organs to their jobs", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: /Thêm nhà thám hiểm/ }).click();

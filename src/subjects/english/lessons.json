@@ -376,6 +376,41 @@
             ]
           }
         }
+      },
+      {
+        "type": "say",
+        "text": "Mỗi con vật có tên tiếng Anh. Con mèo là “cat”: c – a – t."
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.vuon-thu.choi.2",
+          "skillId": "en.animals",
+          "tier": "choi",
+          "difficulty": 1,
+          "minigame": "spell-word",
+          "prompt": "What is it? Tap the letters to spell it in English!",
+          "promptLang": "en-US",
+          "hints": [
+            "Đây là con mèo — tiếng Anh là “cat”.",
+            "“cat” bắt đầu bằng chữ c.",
+            "Ghép lần lượt: c – a – t."
+          ],
+          "payload": {
+            "letters": [
+              "c",
+              "a",
+              "t"
+            ],
+            "distractors": [
+              "k",
+              "e"
+            ],
+            "asset": "cat",
+            "say": "cat",
+            "lang": "en-US"
+          }
+        }
       }
     ]
   },

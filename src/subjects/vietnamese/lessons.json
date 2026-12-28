@@ -185,6 +185,35 @@
             "answerId": "t0"
           }
         }
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.lang-chu-cai.choi.2",
+          "skillId": "vi.tones",
+          "tier": "choi",
+          "difficulty": 1,
+          "minigame": "spell-word",
+          "prompt": "Giờ em ghép tên con gà nhé — nhớ chọn chữ a có dấu huyền!",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Đọc chậm: gờ – a – ga – huyền – gà.",
+            "Tiếng “gà” có dấu huyền, đặt ở chữ a.",
+            "Ghép lần lượt: g – à."
+          ],
+          "payload": {
+            "letters": [
+              "g",
+              "à"
+            ],
+            "distractors": [
+              "á",
+              "a"
+            ],
+            "asset": "chicken",
+            "say": "gà"
+          }
+        }
       }
     ]
   },
