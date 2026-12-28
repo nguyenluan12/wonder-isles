@@ -19380,5 +19380,621 @@
       ],
       "answerId": "a"
     }
+  },
+  {
+    "id": "snd.choi.027",
+    "skillId": "phys.sound",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "sound-lab",
+    "prompt": "Tiếng nào CAO (thanh, lảnh lót) hơn? Chạm để nghe nhé!",
+    "hints": [
+      "Chạm từng con vật để nghe.",
+      "Con vật nhỏ thường kêu tiếng cao.",
+      "Chú gà con kêu chiếp chiếp cao nhất."
+    ],
+    "payload": {
+      "ask": "high",
+      "options": [
+        {
+          "id": "ga",
+          "asset": "chick",
+          "name": "Gà con kêu chiếp chiếp",
+          "freq": 1500,
+          "volume": 0.5
+        },
+        {
+          "id": "bo",
+          "asset": "cow",
+          "name": "Bò kêu ò ò",
+          "freq": 140,
+          "volume": 0.5
+        },
+        {
+          "id": "cho",
+          "asset": "dog",
+          "name": "Chó sủa gâu gâu",
+          "freq": 420,
+          "volume": 0.5
+        }
+      ],
+      "answerId": "ga"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "snd.choi.028",
+    "skillId": "phys.sound",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "sound-lab",
+    "prompt": "Tiếng nào TRẦM (ồm, thấp) hơn? Chạm để nghe nhé!",
+    "hints": [
+      "Chạm từng nhạc cụ để nghe.",
+      "Nhạc cụ to, dài thường kêu trầm.",
+      "Kèn tuba to kêu trầm nhất."
+    ],
+    "payload": {
+      "ask": "low",
+      "options": [
+        {
+          "id": "ken",
+          "asset": "horn",
+          "name": "Kèn tuba to",
+          "freq": 110,
+          "volume": 0.5
+        },
+        {
+          "id": "chuong",
+          "asset": "bell",
+          "name": "Chuông nhỏ",
+          "freq": 1400,
+          "volume": 0.5
+        },
+        {
+          "id": "vi",
+          "asset": "violin",
+          "name": "Đàn vi-ô-lông",
+          "freq": 660,
+          "volume": 0.5
+        }
+      ],
+      "answerId": "ken"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "snd.choi.029",
+    "skillId": "phys.sound",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "sound-lab",
+    "prompt": "Tiếng nào NHỎ hơn? Chạm từng vật để nghe nhé!",
+    "hints": [
+      "Chạm từng vật để nghe thật kỹ.",
+      "Càng ở xa, tiếng càng nhỏ.",
+      "Xe cứu thương ở tít phía xa kêu nhỏ nhất."
+    ],
+    "payload": {
+      "ask": "soft",
+      "options": [
+        {
+          "id": "gan",
+          "asset": "ambulance",
+          "name": "Xe cứu thương ngay đầu ngõ",
+          "freq": 700,
+          "volume": 0.9
+        },
+        {
+          "id": "xa",
+          "asset": "ambulance",
+          "name": "Xe cứu thương ở tít phía xa",
+          "freq": 700,
+          "volume": 0.12
+        },
+        {
+          "id": "giua",
+          "asset": "ambulance",
+          "name": "Xe cứu thương ở cuối phố",
+          "freq": 700,
+          "volume": 0.45
+        }
+      ],
+      "answerId": "xa"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "snd.choi.030",
+    "skillId": "phys.sound",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Khi em nói thầm, tiếng nói thế nào?",
+    "hints": [
+      "Nói thầm là nói thật khẽ.",
+      "Bạn ở xa có nghe được không?",
+      "Nói thầm thì tiếng nhỏ."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "ear",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "To, cả trường đều nghe"
+        },
+        {
+          "id": "w1",
+          "text": "Cao vút như tiếng còi"
+        },
+        {
+          "id": "a",
+          "text": "Nhỏ, chỉ người ở gần nghe được"
+        }
+      ],
+      "answerId": "a"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "snd.choi.031",
+    "skillId": "phys.sound",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Đổ nước vào các chai giống nhau, gõ nhẹ vào chai. Chai nào kêu khác nhau?",
+    "hints": [
+      "Thử gõ chai ít nước và chai nhiều nước.",
+      "Lượng nước khác nhau làm tiếng khác nhau.",
+      "Chai có lượng nước khác nhau kêu khác nhau."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "bottle",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Các chai có lượng nước khác nhau"
+        },
+        {
+          "id": "w0",
+          "text": "Chai nào cũng kêu y hệt nhau"
+        },
+        {
+          "id": "w1",
+          "text": "Chai không kêu được"
+        }
+      ],
+      "answerId": "a"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "snd.choi.032",
+    "skillId": "phys.sound",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Bạn đeo tai nghe nghe nhạc thật to suốt ngày. Điều gì có thể xảy ra?",
+    "hints": [
+      "Tai rất quý, cần được bảo vệ.",
+      "Tiếng quá to, quá lâu làm tai mệt.",
+      "Tai có thể bị yếu đi, nghe kém."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "headphones",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Tai thính hơn"
+        },
+        {
+          "id": "a",
+          "text": "Tai bị yếu đi, nghe kém"
+        },
+        {
+          "id": "w1",
+          "text": "Không sao cả"
+        }
+      ],
+      "answerId": "a"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "snd.choi.033",
+    "skillId": "phys.sound",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Cô giáo dùng loa cầm tay để làm gì?",
+    "hints": [
+      "Sân trường rộng, nhiều bạn.",
+      "Loa làm cho tiếng nói to hơn.",
+      "Để các bạn ở xa cũng nghe rõ."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "megaphone",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Để tiếng nói nhỏ lại"
+        },
+        {
+          "id": "w1",
+          "text": "Để thấy rõ hơn"
+        },
+        {
+          "id": "a",
+          "text": "Để tiếng nói to hơn, bạn ở xa cũng nghe rõ"
+        }
+      ],
+      "answerId": "a"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "snd.choi.034",
+    "skillId": "phys.sound",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Vì sao nói vào điện thoại, người ở xa vẫn nghe được?",
+    "hints": [
+      "Điện thoại có micrô và loa.",
+      "Tiếng nói được biến thành tín hiệu gửi đi.",
+      "Điện thoại gửi tiếng nói đi rồi phát lại."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "telephone",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Điện thoại chuyển tiếng nói đi xa rồi phát lại"
+        },
+        {
+          "id": "w0",
+          "text": "Vì em hét thật to"
+        },
+        {
+          "id": "w1",
+          "text": "Vì tiếng nói tự bay đến"
+        }
+      ],
+      "answerId": "a"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "snd.tan.027",
+    "skillId": "phys.sound",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "sound-lab",
+    "prompt": "Tiếng nào CAO (thanh, lảnh lót) hơn? Chạm để nghe nhé!",
+    "hints": [
+      "Gõ vào cốc và nghe kỹ.",
+      "Cốc ít nước rung nhanh hơn.",
+      "Cốc ít nước nhất kêu cao nhất."
+    ],
+    "payload": {
+      "ask": "high",
+      "options": [
+        {
+          "id": "it",
+          "asset": "glass-water",
+          "name": "Cốc ít nước",
+          "freq": 1300,
+          "volume": 0.5
+        },
+        {
+          "id": "vua",
+          "asset": "glass-water",
+          "name": "Cốc nửa nước",
+          "freq": 800,
+          "volume": 0.5
+        },
+        {
+          "id": "day",
+          "asset": "glass-water",
+          "name": "Cốc đầy nước",
+          "freq": 450,
+          "volume": 0.5
+        }
+      ],
+      "answerId": "it"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "snd.tan.028",
+    "skillId": "phys.sound",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "sound-lab",
+    "prompt": "Tiếng nào TRẦM (ồm, thấp) hơn? Chạm để nghe nhé!",
+    "hints": [
+      "Thước dài thò ra ngoài bàn rung chậm hơn.",
+      "Rung càng chậm, tiếng càng trầm.",
+      "Thước thò ra dài nhất kêu trầm nhất."
+    ],
+    "payload": {
+      "ask": "low",
+      "options": [
+        {
+          "id": "ngan",
+          "asset": "ruler",
+          "name": "Thước thò ra ngắn",
+          "freq": 900,
+          "volume": 0.5
+        },
+        {
+          "id": "dai",
+          "asset": "ruler",
+          "name": "Thước thò ra dài",
+          "freq": 160,
+          "volume": 0.5
+        },
+        {
+          "id": "vua",
+          "asset": "ruler",
+          "name": "Thước thò ra vừa",
+          "freq": 420,
+          "volume": 0.5
+        }
+      ],
+      "answerId": "dai"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "snd.tan.029",
+    "skillId": "phys.sound",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "sound-lab",
+    "prompt": "Tiếng nào TO hơn? Chạm từng vật để nghe nhé!",
+    "hints": [
+      "Chạm từng vật để nghe.",
+      "Gõ càng mạnh, mặt trống rung càng mạnh.",
+      "Gõ trống thật mạnh kêu to nhất."
+    ],
+    "payload": {
+      "ask": "loud",
+      "options": [
+        {
+          "id": "khe",
+          "asset": "drum",
+          "name": "Gõ trống thật khẽ",
+          "freq": 200,
+          "volume": 0.15
+        },
+        {
+          "id": "manh",
+          "asset": "drum",
+          "name": "Gõ trống thật mạnh",
+          "freq": 200,
+          "volume": 0.95
+        },
+        {
+          "id": "vua",
+          "asset": "drum",
+          "name": "Gõ trống vừa vừa",
+          "freq": 200,
+          "volume": 0.5
+        }
+      ],
+      "answerId": "manh"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "snd.tan.030",
+    "skillId": "phys.sound",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Ống nước dài trên sân chơi: em nói vào một đầu, bạn ở đầu kia nghe rõ. Vì sao?",
+    "hints": [
+      "Âm thanh đi trong ống.",
+      "Ống giữ cho âm thanh không tỏa đi mất.",
+      "Ống dẫn âm thanh đi thẳng tới bạn."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "ear",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Ống làm tiếng nói nóng lên"
+        },
+        {
+          "id": "w1",
+          "text": "Bạn đoán được em nói gì"
+        },
+        {
+          "id": "a",
+          "text": "Ống dẫn âm thanh đi, không bị tỏa ra xung quanh"
+        }
+      ],
+      "answerId": "a"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "snd.tan.031",
+    "skillId": "phys.sound",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Rung nhanh thì tiếng thế nào?",
+    "hints": [
+      "Thử bật dây đàn căng và dây chùng.",
+      "Dây căng rung nhanh, dây chùng rung chậm.",
+      "Rung càng nhanh, tiếng càng cao."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "violin",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Càng cao (thanh)"
+        },
+        {
+          "id": "w0",
+          "text": "Càng trầm (ồm)"
+        },
+        {
+          "id": "w1",
+          "text": "Không đổi"
+        }
+      ],
+      "answerId": "a"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "snd.tan.032",
+    "skillId": "phys.sound",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Vì sao voi khổng lồ thường kêu tiếng trầm, còn chim sẻ kêu tiếng cao?",
+    "hints": [
+      "Bộ phận phát tiếng của voi rất to.",
+      "Vật to rung chậm, vật nhỏ rung nhanh.",
+      "Voi to rung chậm nên tiếng trầm; chim nhỏ rung nhanh nên tiếng cao."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "elephant",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Voi lười kêu"
+        },
+        {
+          "id": "a",
+          "text": "Vật to rung chậm nên trầm, vật nhỏ rung nhanh nên cao"
+        },
+        {
+          "id": "w1",
+          "text": "Chim sẻ hét to hơn"
+        }
+      ],
+      "answerId": "a"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "snd.tan.033",
+    "skillId": "phys.sound",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Micrô trong phòng hát karaoke làm việc gì?",
+    "hints": [
+      "Micrô nhận tiếng nói.",
+      "Sau đó loa phát lại thật to.",
+      "Micrô nhận tiếng rồi gửi tới loa phát to hơn."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "microphone",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Làm tiếng nói nhỏ đi"
+        },
+        {
+          "id": "w1",
+          "text": "Ghi hình người hát"
+        },
+        {
+          "id": "a",
+          "text": "Nhận tiếng nói để loa phát to hơn"
+        }
+      ],
+      "answerId": "a"
+    },
+    "promptLang": "vi-VN"
+  },
+  {
+    "id": "snd.tan.034",
+    "skillId": "phys.sound",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Một tiếng sấm nghe được sau tia chớp 3 giây. Âm thanh đi khoảng 340 m mỗi giây. Cơn giông cách em khoảng bao xa?",
+    "hints": [
+      "Âm thanh đi 340 m trong 1 giây.",
+      "3 giây thì nhân 3.",
+      "340 × 3 = 1020 m, khoảng 1 km."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "thunder",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Khoảng 1 km"
+        },
+        {
+          "id": "w0",
+          "text": "Khoảng 10 m"
+        },
+        {
+          "id": "w1",
+          "text": "Khoảng 100 km"
+        }
+      ],
+      "answerId": "a"
+    },
+    "promptLang": "vi-VN"
   }
 ]
