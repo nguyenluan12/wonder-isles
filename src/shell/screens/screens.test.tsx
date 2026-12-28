@@ -710,6 +710,8 @@ describe("question studio", () => {
   });
 
   it("copies ready-made questions from an island's bank into the open set, pictures included", async () => {
+    // Bộ chép trộn câu theo giờ; ghim giờ để lần chọn luôn có câu trả lời bằng hình.
+    vi.spyOn(Date, "now").mockReturnValue(1_001_000);
     const store = await renderApp("#/parent", withChild());
     await enterStudio();
     fireEvent.click(await screen.findByText("Lấy câu từ ngân hàng của đảo"));
@@ -720,6 +722,7 @@ describe("question studio", () => {
     fireEvent.click(screen.getByRole("button", { name: "Chép 6 câu vào bộ đề" }));
     await waitFor(() => expect(store.getState().customQuestions).toHaveLength(6));
     expect(store.getState().customQuestions.some((q) => q.pictureOnly && q.answerImages?.length)).toBe(true);
+    vi.restoreAllMocks();
   });
 
   it("makes a ready Math set in one go: pick the operation, level and how many, preview, then add", async () => {
