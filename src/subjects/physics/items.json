@@ -18224,5 +18224,888 @@
       ],
       "answerId": "a"
     }
+  },
+  {
+    "id": "heat.mam.021",
+    "skillId": "phys.heat",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Bánh mì vừa nướng xong thì thế nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bánh vừa lấy ra khỏi lò nướng.",
+      "Lò nướng rất nóng.",
+      "Bánh mì nóng hổi."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "bread",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Nóng hổi"
+        },
+        {
+          "id": "w0",
+          "text": "Lạnh buốt",
+          "errorTag": "heat.hotcold"
+        },
+        {
+          "id": "w1",
+          "text": "Đóng băng",
+          "errorTag": "heat.hotcold"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "heat.mam.022",
+    "skillId": "phys.heat",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Bàn là đang cắm điện, còn nóng. Em làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bàn là nóng có thể làm em bỏng.",
+      "Đồ nóng thì em không chạm vào.",
+      "Em không chạm vào bàn là."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Sờ thử xem nóng không",
+          "errorTag": "heat.safety"
+        },
+        {
+          "id": "a",
+          "text": "Không chạm vào"
+        },
+        {
+          "id": "w1",
+          "text": "Cầm lên chơi",
+          "errorTag": "heat.safety"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "heat.mam.023",
+    "skillId": "phys.heat",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Tay lạnh cóng, em làm gì cho tay ấm lên?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Làm gì để tay nóng lên một chút?",
+      "Xoa tay vào nhau thấy ấm dần.",
+      "Xoa hai tay vào nhau."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "snowflake",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Cầm cục nước đá",
+          "errorTag": "heat.hotcold"
+        },
+        {
+          "id": "w1",
+          "text": "Nhúng tay vào nước lạnh",
+          "errorTag": "heat.hotcold"
+        },
+        {
+          "id": "a",
+          "text": "Xoa hai tay vào nhau"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "heat.mam.024",
+    "skillId": "phys.heat",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Trời nóng, em uống gì cho mát?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đồ uống nào làm em thấy mát?",
+      "Canh nóng, trà nóng làm em nóng thêm.",
+      "Một cốc nước mát."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "sun",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Một cốc nước mát"
+        },
+        {
+          "id": "w0",
+          "text": "Một bát canh nóng",
+          "errorTag": "heat.hotcold"
+        },
+        {
+          "id": "w1",
+          "text": "Một ấm trà nóng",
+          "errorTag": "heat.hotcold"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "heat.mam.025",
+    "skillId": "phys.heat",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Diêm và bật lửa là đồ của ai?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Lửa rất nguy hiểm.",
+      "Chỉ người lớn mới được dùng lửa.",
+      "Của người lớn, em không nghịch."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "fire",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Đồ chơi của em",
+          "errorTag": "heat.safety"
+        },
+        {
+          "id": "a",
+          "text": "Của người lớn, em không nghịch"
+        },
+        {
+          "id": "w1",
+          "text": "Để em đốt chơi",
+          "errorTag": "heat.safety"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "heat.mam.026",
+    "skillId": "phys.heat",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Trời nóng, chó con thè lưỡi ra để làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chó không đổ mồ hôi như người.",
+      "Thè lưỡi giúp chó bớt nóng.",
+      "Để cho mát."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Để chào em",
+          "errorTag": "heat.hotcold"
+        },
+        {
+          "id": "w1",
+          "text": "Để ăn cơm",
+          "errorTag": "heat.hotcold"
+        },
+        {
+          "id": "a",
+          "text": "Để cho mát"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "heat.mam.027",
+    "skillId": "phys.heat",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Ngồi gần bếp lửa trại, em thấy thế nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Lửa tỏa ra hơi nóng.",
+      "Ở gần lửa thì người ấm lên.",
+      "Em thấy ấm áp."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "fire",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Ấm áp"
+        },
+        {
+          "id": "w0",
+          "text": "Lạnh run",
+          "errorTag": "heat.hotcold"
+        },
+        {
+          "id": "w1",
+          "text": "Ướt sũng",
+          "errorTag": "heat.hotcold"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "heat.mam.028",
+    "skillId": "phys.heat",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Bát canh nóng quá. Em làm gì cho canh nguội bớt?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đợi một chút hoặc thổi nhẹ.",
+      "Thổi nhẹ làm canh nguội nhanh hơn.",
+      "Thổi nhẹ rồi chờ một lát."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "soup",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Húp ngay thật nhanh",
+          "errorTag": "heat.safety"
+        },
+        {
+          "id": "a",
+          "text": "Thổi nhẹ rồi chờ một lát"
+        },
+        {
+          "id": "w1",
+          "text": "Thò tay vào khuấy",
+          "errorTag": "heat.safety"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "heat.choi.024",
+    "skillId": "phys.heat",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "thermometer-read",
+    "prompt": "Nhiệt kế chỉ bao nhiêu độ C?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhìn đỉnh cột đỏ: nó dừng ở vạch nào?",
+      "Mỗi vạch nhỏ là 5 độ. Từ 30 đếm lên một vạch.",
+      "Cột đỏ dừng ở 35 °C."
+    ],
+    "payload": {
+      "min": 0,
+      "max": 50,
+      "step": 5,
+      "value": 35,
+      "context": {
+        "asset": "bath",
+        "label": "nước tắm ấm"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": "35"
+        },
+        {
+          "id": "w0",
+          "text": "30",
+          "errorTag": "heat.thermometer"
+        },
+        {
+          "id": "w1",
+          "text": "40",
+          "errorTag": "heat.thermometer"
+        },
+        {
+          "id": "w2",
+          "text": "25",
+          "errorTag": "heat.thermometer"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "heat.choi.025",
+    "skillId": "phys.heat",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "thermometer-read",
+    "prompt": "Nhiệt kế chỉ bao nhiêu độ C?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhìn đỉnh cột đỏ: nó dừng ở vạch nào?",
+      "Mỗi vạch nhỏ là 5 độ. Cột đỏ dừng đúng ở số 10.",
+      "Cột đỏ dừng ở 10 °C."
+    ],
+    "payload": {
+      "min": 0,
+      "max": 50,
+      "step": 5,
+      "value": 10,
+      "context": {
+        "asset": "scarf",
+        "label": "sân trường ngày rét"
+      },
+      "choices": [
+        {
+          "id": "w0",
+          "text": "5",
+          "errorTag": "heat.thermometer"
+        },
+        {
+          "id": "a",
+          "text": "10"
+        },
+        {
+          "id": "w1",
+          "text": "15",
+          "errorTag": "heat.thermometer"
+        },
+        {
+          "id": "w2",
+          "text": "20",
+          "errorTag": "heat.thermometer"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "heat.choi.026",
+    "skillId": "phys.heat",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Nước đá tan thành nước. Hiện tượng này gọi là gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chất rắn biến thành chất lỏng.",
+      "Kem, đá, sô-cô-la gặp nóng đều bị như vậy.",
+      "Đó là sự tan chảy."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "ice",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Đông đặc",
+          "errorTag": "heat.state"
+        },
+        {
+          "id": "w1",
+          "text": "Bay hơi",
+          "errorTag": "heat.state"
+        },
+        {
+          "id": "a",
+          "text": "Tan chảy"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "heat.choi.027",
+    "skillId": "phys.heat",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Mùa nào trong năm trời nóng nhất?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Mùa có nắng to, em hay đi bơi.",
+      "Mùa đông thì lạnh.",
+      "Mùa hè nóng nhất."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "sun",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Mùa hè"
+        },
+        {
+          "id": "w0",
+          "text": "Mùa đông",
+          "errorTag": "heat.temps"
+        },
+        {
+          "id": "w1",
+          "text": "Mùa thu",
+          "errorTag": "heat.temps"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "heat.choi.028",
+    "skillId": "phys.heat",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Vì sao ta thổi vào thìa cháo nóng trước khi ăn?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Hơi thở mang hơi nóng đi.",
+      "Cháo nguội bớt thì không bỏng miệng.",
+      "Để cháo nguội bớt."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Để cháo nóng thêm",
+          "errorTag": "heat.temps"
+        },
+        {
+          "id": "a",
+          "text": "Để cháo nguội bớt"
+        },
+        {
+          "id": "w1",
+          "text": "Để cháo ngọt hơn",
+          "errorTag": "heat.temps"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "heat.choi.029",
+    "skillId": "phys.heat",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "order-sequence",
+    "prompt": "Làm kem que: xếp các bước cho đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Phải có nước cam trong khuôn trước.",
+      "Tủ đá làm nước cam đông lại.",
+      "Đổ nước cam → cắm que → để vào tủ đá → chờ đông cứng rồi ăn."
+    ],
+    "payload": {
+      "tokens": [
+        "Đổ nước cam vào khuôn",
+        "Cắm que vào",
+        "Để vào tủ đá",
+        "Chờ đông cứng rồi ăn"
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "heat.choi.030",
+    "skillId": "phys.heat",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Gương trong phòng tắm bị mờ sau khi tắm nước nóng. Vì sao?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nước nóng bốc hơi trong phòng tắm.",
+      "Hơi nước gặp mặt gương mát hơn.",
+      "Hơi nước đọng lại thành giọt nhỏ trên gương."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "bath",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Hơi nước đọng lại thành giọt nhỏ trên gương"
+        },
+        {
+          "id": "w0",
+          "text": "Gương bị bẩn",
+          "errorTag": "heat.state"
+        },
+        {
+          "id": "w1",
+          "text": "Gương bị nóng chảy",
+          "errorTag": "heat.state"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "heat.choi.031",
+    "skillId": "phys.heat",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Cốc sữa nóng để trên bàn một lúc lâu sẽ thế nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Sữa nóng tỏa hơi nóng ra xung quanh.",
+      "Dần dần sữa nóng bằng không khí trong phòng.",
+      "Sữa nguội dần."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "cup",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Sữa nóng hơn",
+          "errorTag": "heat.temps"
+        },
+        {
+          "id": "a",
+          "text": "Sữa nguội dần"
+        },
+        {
+          "id": "w1",
+          "text": "Sữa đông thành đá",
+          "errorTag": "heat.temps"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "heat.tan.024",
+    "skillId": "phys.heat",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "thermometer-read",
+    "prompt": "Nhiệt kế chỉ bao nhiêu độ C?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Dưới số 0 là nhiệt độ âm: càng xuống càng lạnh.",
+      "Mỗi vạch nhỏ là 2 độ. Từ −10 đếm xuống 4 vạch.",
+      "Cột chỉ −18 °C (âm mười tám độ)."
+    ],
+    "payload": {
+      "min": -30,
+      "max": 20,
+      "step": 2,
+      "value": -18,
+      "context": {
+        "asset": "snowflake",
+        "label": "ngăn đá tủ lạnh"
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": "−18"
+        },
+        {
+          "id": "w0",
+          "text": "−16",
+          "errorTag": "heat.thermometer"
+        },
+        {
+          "id": "w1",
+          "text": "−20",
+          "errorTag": "heat.thermometer"
+        },
+        {
+          "id": "w2",
+          "text": "−22",
+          "errorTag": "heat.thermometer"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "heat.tan.025",
+    "skillId": "phys.heat",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Ngoài trời 35 °C, trong tủ lạnh 4 °C. Hai nơi chênh nhau bao nhiêu độ?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Lấy nhiệt độ cao trừ nhiệt độ thấp.",
+      "35 − 4 = ?",
+      "Chênh nhau 31 độ."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "39 độ",
+          "errorTag": "heat.temps"
+        },
+        {
+          "id": "a",
+          "text": "31 độ"
+        },
+        {
+          "id": "w1",
+          "text": "29 độ",
+          "errorTag": "heat.temps"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "heat.tan.026",
+    "skillId": "phys.heat",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Sáng nay 18 °C, đến trưa nóng thêm 9 °C. Buổi trưa bao nhiêu độ?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nóng thêm thì cộng.",
+      "18 + 9 = ?",
+      "Buổi trưa 27 °C."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "sun",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "9 °C",
+          "errorTag": "heat.temps"
+        },
+        {
+          "id": "w1",
+          "text": "25 °C",
+          "errorTag": "heat.temps"
+        },
+        {
+          "id": "a",
+          "text": "27 °C"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "heat.tan.027",
+    "skillId": "phys.heat",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Vì sao sáng sớm có những giọt sương đọng trên lá?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Ban đêm không khí lạnh đi.",
+      "Hơi nước trong không khí gặp lạnh thì ngưng tụ.",
+      "Hơi nước gặp lạnh ngưng tụ thành giọt."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "Hơi nước gặp lạnh ngưng tụ thành giọt"
+        },
+        {
+          "id": "w0",
+          "text": "Mưa đêm qua chưa khô",
+          "errorTag": "heat.state"
+        },
+        {
+          "id": "w1",
+          "text": "Lá cây tự chảy nước ra",
+          "errorTag": "heat.state"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "heat.tan.028",
+    "skillId": "phys.heat",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Đặt nồi nhôm và nồi đất lên bếp cùng lúc. Nồi nào nóng lên nhanh hơn?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Kim loại dẫn nhiệt tốt, đất nung dẫn nhiệt kém.",
+      "Nhôm là kim loại.",
+      "Nồi nhôm nóng nhanh hơn."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Nồi đất",
+          "errorTag": "heat.conduct"
+        },
+        {
+          "id": "a",
+          "text": "Nồi nhôm"
+        },
+        {
+          "id": "w1",
+          "text": "Hai nồi như nhau",
+          "errorTag": "heat.conduct"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "heat.tan.029",
+    "skillId": "phys.heat",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Vì sao đường ray tàu hỏa có khe hở nhỏ giữa các thanh sắt?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Trời nắng nóng, sắt nở ra dài thêm một chút.",
+      "Không có khe hở, thanh ray sẽ đẩy nhau cong vênh.",
+      "Vì sắt nở ra khi nóng."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Để tiết kiệm sắt",
+          "errorTag": "heat.conduct"
+        },
+        {
+          "id": "w1",
+          "text": "Để tàu chạy kêu to",
+          "errorTag": "heat.conduct"
+        },
+        {
+          "id": "a",
+          "text": "Vì sắt nở ra khi nóng"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "heat.tan.030",
+    "skillId": "phys.heat",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Xếp các nơi từ LẠNH nhất đến NÓNG nhất:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Số âm lạnh hơn số 0.",
+      "−18 < 4 < 28 < 100.",
+      "Ngăn đá → Ngăn mát → Phòng học → Nồi canh đang sôi."
+    ],
+    "payload": {
+      "tokens": [
+        "Ngăn đá (−18 °C)",
+        "Ngăn mát tủ lạnh (4 °C)",
+        "Phòng học (28 °C)",
+        "Nồi canh đang sôi (100 °C)"
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "heat.tan.031",
+    "skillId": "phys.heat",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Vì sao nhà ở vùng nắng nóng hay sơn tường màu trắng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Màu sáng và màu tối hút nắng khác nhau.",
+      "Màu trắng hắt lại phần lớn ánh nắng.",
+      "Màu trắng hắt lại nắng nên nhà mát hơn."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "sun",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Sơn trắng rẻ nhất",
+          "errorTag": "heat.clothes"
+        },
+        {
+          "id": "a",
+          "text": "Màu trắng hắt lại nắng nên nhà mát hơn"
+        },
+        {
+          "id": "w1",
+          "text": "Màu trắng làm nhà to ra",
+          "errorTag": "heat.clothes"
+        }
+      ],
+      "answerId": "a"
+    }
   }
 ]
