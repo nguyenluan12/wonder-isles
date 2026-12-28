@@ -18987,5 +18987,419 @@
       ],
       "answerId": "a"
     }
+  },
+  {
+    "id": "life.mam.364",
+    "skillId": "life.community",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Ai nấu những món ăn ngon ở nhà hàng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Người này đội mũ trắng cao.",
+      "Làm việc trong bếp.",
+      "Đáp án là hình chú đầu bếp nè!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "asset": "police",
+          "errorTag": "life.jobs"
+        },
+        {
+          "id": "a",
+          "asset": "cook"
+        },
+        {
+          "id": "w1",
+          "asset": "doctor",
+          "errorTag": "life.jobs"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.365",
+    "skillId": "life.community",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Muốn mua bánh, mua sữa, em cùng mẹ đến đâu?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Ở đó bán rất nhiều thứ.",
+      "Mẹ trả tiền ở quầy.",
+      "Cửa hàng!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "asset": "hospital",
+          "errorTag": "life.places"
+        },
+        {
+          "id": "w1",
+          "asset": "school",
+          "errorTag": "life.places"
+        },
+        {
+          "id": "a",
+          "asset": "store"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.366",
+    "skillId": "life.family",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Ai là em bé trong hình?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Em bé còn rất nhỏ.",
+      "Em bé chưa biết đi, hay bú sữa.",
+      "Đáp án là hình em bé nè!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "asset": "baby"
+        },
+        {
+          "id": "w0",
+          "asset": "grandpa",
+          "errorTag": "life.family"
+        },
+        {
+          "id": "w1",
+          "asset": "father",
+          "errorTag": "life.family"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.367",
+    "skillId": "life.school",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Đến lớp, em cất cặp sách ở đâu?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đồ dùng cần để gọn gàng.",
+      "Mỗi bạn có chỗ để cặp riêng.",
+      "Để đúng chỗ cô dặn."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "backpack",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Vứt giữa lối đi",
+          "errorTag": "life.school"
+        },
+        {
+          "id": "a",
+          "text": "Để đúng chỗ cô dặn"
+        },
+        {
+          "id": "w1",
+          "text": "Ném lên bàn cô",
+          "errorTag": "life.school"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.366",
+    "skillId": "life.family",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Em gái của bố, em gọi là gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Người này là em gái của bố.",
+      "Bên nội: em trai của bố là chú, em gái của bố là…",
+      "Em gọi là cô."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "Cô"
+        },
+        {
+          "id": "w0",
+          "text": "Dì",
+          "errorTag": "life.family"
+        },
+        {
+          "id": "w1",
+          "text": "Mợ",
+          "errorTag": "life.family"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.367",
+    "skillId": "life.community",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Ai chữa bệnh cho mọi người ở bệnh viện?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Người này mặc áo trắng.",
+      "Có ống nghe để nghe tim.",
+      "Bác sĩ!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "asset": "farmer",
+          "errorTag": "life.jobs"
+        },
+        {
+          "id": "a",
+          "asset": "doctor"
+        },
+        {
+          "id": "w1",
+          "asset": "firefighter",
+          "errorTag": "life.jobs"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.368",
+    "skillId": "life.school",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Giờ ra chơi, em thấy một bạn làm rơi tiền. Em làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đồ của bạn thì trả lại cho bạn.",
+      "Nếu không biết của ai, nhờ cô giáo.",
+      "Nhặt lên trả cho bạn."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "coin",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Cất vào túi mình",
+          "errorTag": "life.manners"
+        },
+        {
+          "id": "w1",
+          "text": "Mặc kệ",
+          "errorTag": "life.manners"
+        },
+        {
+          "id": "a",
+          "text": "Nhặt lên trả lại cho bạn"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.369",
+    "skillId": "life.community",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Ngày Tết, trẻ em thường được người lớn mừng tuổi bằng gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đựng trong phong bao màu đỏ.",
+      "Kèm lời chúc may mắn.",
+      "Phong bao lì xì!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "asset": "red-envelope"
+        },
+        {
+          "id": "w0",
+          "asset": "mooncake",
+          "errorTag": "life.festivals"
+        },
+        {
+          "id": "w1",
+          "asset": "kite",
+          "errorTag": "life.festivals"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.364",
+    "skillId": "life.family",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Em của bố là con trai, em gọi là gì? Còn vợ của người đó em gọi là gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Em trai của bố gọi là chú.",
+      "Vợ của chú gọi là thím.",
+      "Chú và thím."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Cậu và mợ",
+          "errorTag": "life.family"
+        },
+        {
+          "id": "a",
+          "text": "Chú và thím"
+        },
+        {
+          "id": "w1",
+          "text": "Bác và bác gái",
+          "errorTag": "life.family"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.365",
+    "skillId": "life.family",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Em trai của mẹ, em gọi là gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bên nội và bên ngoại có cách gọi khác nhau.",
+      "Em trai của bố là chú, còn em trai của mẹ thì…",
+      "Em gọi là cậu."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Chú",
+          "errorTag": "life.family"
+        },
+        {
+          "id": "w1",
+          "text": "Bác",
+          "errorTag": "life.family"
+        },
+        {
+          "id": "a",
+          "text": "Cậu"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.366",
+    "skillId": "life.community",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Ngày 30 tháng 4 là ngày gì của nước Việt Nam?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Ngày này năm 1975.",
+      "Đất nước được thống nhất.",
+      "Ngày Giải phóng miền Nam, thống nhất đất nước."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "Ngày Giải phóng miền Nam, thống nhất đất nước"
+        },
+        {
+          "id": "w0",
+          "text": "Ngày Nhà giáo Việt Nam",
+          "errorTag": "life.festivals"
+        },
+        {
+          "id": "w1",
+          "text": "Ngày Quốc tế Thiếu nhi",
+          "errorTag": "life.festivals"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.367",
+    "skillId": "life.community",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Khu phố tổ chức ngày Chủ nhật xanh – sạch – đẹp. Em có thể góp sức thế nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Việc nhỏ cũng có ích.",
+      "Em có thể làm việc vừa sức cùng người lớn.",
+      "Nhặt rác, tưới cây cùng mọi người."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "recycle",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Ở nhà xem tivi",
+          "errorTag": "life.places"
+        },
+        {
+          "id": "a",
+          "text": "Nhặt rác, tưới cây cùng mọi người"
+        },
+        {
+          "id": "w1",
+          "text": "Vẽ bậy lên tường cho vui",
+          "errorTag": "life.places"
+        }
+      ],
+      "answerId": "a"
+    }
   }
 ]
