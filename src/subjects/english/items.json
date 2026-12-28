@@ -19807,5 +19807,454 @@
         }
       ]
     }
+  },
+  {
+    "id": "en.choi.145",
+    "skillId": "en.animals",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "spell-word",
+    "prompt": "What is it? Tap the letters to spell it in English!",
+    "promptLang": "en-US",
+    "hints": [
+      "Đây là con mèo — tiếng Anh là “cat”.",
+      "“cat” bắt đầu bằng chữ c.",
+      "Ghép lần lượt: c – a – t."
+    ],
+    "payload": {
+      "letters": [
+        "c",
+        "a",
+        "t"
+      ],
+      "distractors": [
+        "k",
+        "e"
+      ],
+      "asset": "cat",
+      "say": "cat",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.choi.146",
+    "skillId": "en.animals",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "spell-word",
+    "prompt": "What is it? Tap the letters to spell it in English!",
+    "promptLang": "en-US",
+    "hints": [
+      "Đây là con chó — tiếng Anh là “dog”.",
+      "“dog” bắt đầu bằng chữ d.",
+      "Ghép lần lượt: d – o – g."
+    ],
+    "payload": {
+      "letters": [
+        "d",
+        "o",
+        "g"
+      ],
+      "distractors": [
+        "b"
+      ],
+      "asset": "dog",
+      "say": "dog",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.choi.147",
+    "skillId": "en.animals",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "spell-word",
+    "prompt": "What is it? Tap the letters to spell it in English!",
+    "promptLang": "en-US",
+    "hints": [
+      "Đây là con lợn (con heo) — tiếng Anh là “pig”.",
+      "“pig” bắt đầu bằng chữ p.",
+      "Ghép lần lượt: p – i – g."
+    ],
+    "payload": {
+      "letters": [
+        "p",
+        "i",
+        "g"
+      ],
+      "distractors": [
+        "q",
+        "b"
+      ],
+      "asset": "pig",
+      "say": "pig",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.choi.148",
+    "skillId": "en.animals",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "spell-word",
+    "prompt": "What is it? Tap the letters to spell it in English!",
+    "promptLang": "en-US",
+    "hints": [
+      "Đây là con bò — tiếng Anh là “cow”.",
+      "“cow” bắt đầu bằng chữ c.",
+      "Ghép lần lượt: c – o – w."
+    ],
+    "payload": {
+      "letters": [
+        "c",
+        "o",
+        "w"
+      ],
+      "distractors": [
+        "k",
+        "a"
+      ],
+      "asset": "cow",
+      "say": "cow",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.choi.149",
+    "skillId": "en.animals",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "spell-word",
+    "prompt": "What is it? Tap the letters to spell it in English!",
+    "promptLang": "en-US",
+    "hints": [
+      "Đây là con cú — tiếng Anh là “owl”.",
+      "“owl” bắt đầu bằng chữ o.",
+      "Ghép lần lượt: o – w – l."
+    ],
+    "payload": {
+      "letters": [
+        "o",
+        "w",
+        "l"
+      ],
+      "distractors": [
+        "u",
+        "e"
+      ],
+      "asset": "owl",
+      "say": "owl",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.choi.150",
+    "skillId": "en.animals",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "spell-word",
+    "prompt": "What is it? Tap the letters to spell it in English!",
+    "promptLang": "en-US",
+    "hints": [
+      "Đây là con vịt — tiếng Anh là “duck”.",
+      "“duck” bắt đầu bằng chữ d.",
+      "Ghép lần lượt: d – u – c – k."
+    ],
+    "payload": {
+      "letters": [
+        "d",
+        "u",
+        "c",
+        "k"
+      ],
+      "distractors": [
+        "b",
+        "a"
+      ],
+      "asset": "duck",
+      "say": "duck",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.choi.151",
+    "skillId": "en.animals",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "spell-word",
+    "prompt": "What is it? Tap the letters to spell it in English!",
+    "promptLang": "en-US",
+    "hints": [
+      "Đây là con cá — tiếng Anh là “fish”.",
+      "“fish” bắt đầu bằng chữ f.",
+      "Ghép lần lượt: f – i – s – h."
+    ],
+    "payload": {
+      "letters": [
+        "f",
+        "i",
+        "s",
+        "h"
+      ],
+      "distractors": [
+        "v",
+        "e"
+      ],
+      "asset": "fish",
+      "say": "fish",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.choi.152",
+    "skillId": "en.animals",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "spell-word",
+    "prompt": "What is it? Tap the letters to spell it in English!",
+    "promptLang": "en-US",
+    "hints": [
+      "Đây là con ếch — tiếng Anh là “frog”.",
+      "“frog” bắt đầu bằng chữ f.",
+      "Ghép lần lượt: f – r – o – g."
+    ],
+    "payload": {
+      "letters": [
+        "f",
+        "r",
+        "o",
+        "g"
+      ],
+      "distractors": [
+        "v",
+        "a"
+      ],
+      "asset": "frog",
+      "say": "frog",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.choi.153",
+    "skillId": "en.vocab",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "spell-word",
+    "prompt": "What is it? Tap the letters to spell it in English!",
+    "promptLang": "en-US",
+    "hints": [
+      "Đây là mặt trời — tiếng Anh là “sun”.",
+      "“sun” bắt đầu bằng chữ s.",
+      "Ghép lần lượt: s – u – n."
+    ],
+    "payload": {
+      "letters": [
+        "s",
+        "u",
+        "n"
+      ],
+      "distractors": [
+        "o"
+      ],
+      "asset": "sun",
+      "say": "sun",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.choi.154",
+    "skillId": "en.vocab",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "spell-word",
+    "prompt": "What is it? Tap the letters to spell it in English!",
+    "promptLang": "en-US",
+    "hints": [
+      "Đây là xe buýt — tiếng Anh là “bus”.",
+      "“bus” bắt đầu bằng chữ b.",
+      "Ghép lần lượt: b – u – s."
+    ],
+    "payload": {
+      "letters": [
+        "b",
+        "u",
+        "s"
+      ],
+      "distractors": [
+        "p",
+        "a"
+      ],
+      "asset": "bus",
+      "say": "bus",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.choi.155",
+    "skillId": "en.vocab",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "spell-word",
+    "prompt": "What is it? Tap the letters to spell it in English!",
+    "promptLang": "en-US",
+    "hints": [
+      "Đây là quả trứng — tiếng Anh là “egg”.",
+      "“egg” bắt đầu bằng chữ e.",
+      "Ghép lần lượt: e – g – g."
+    ],
+    "payload": {
+      "letters": [
+        "e",
+        "g",
+        "g"
+      ],
+      "distractors": [
+        "a",
+        "c"
+      ],
+      "asset": "egg",
+      "say": "egg",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.choi.156",
+    "skillId": "en.vocab",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "spell-word",
+    "prompt": "What is it? Tap the letters to spell it in English!",
+    "promptLang": "en-US",
+    "hints": [
+      "Đây là cái mũ — tiếng Anh là “hat”.",
+      "“hat” bắt đầu bằng chữ h.",
+      "Ghép lần lượt: h – a – t."
+    ],
+    "payload": {
+      "letters": [
+        "h",
+        "a",
+        "t"
+      ],
+      "distractors": [
+        "e",
+        "d"
+      ],
+      "asset": "hat",
+      "say": "hat",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.choi.157",
+    "skillId": "en.vocab",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "spell-word",
+    "prompt": "What is it? Tap the letters to spell it in English!",
+    "promptLang": "en-US",
+    "hints": [
+      "Đây là cái giường — tiếng Anh là “bed”.",
+      "“bed” bắt đầu bằng chữ b.",
+      "Ghép lần lượt: b – e – d."
+    ],
+    "payload": {
+      "letters": [
+        "b",
+        "e",
+        "d"
+      ],
+      "distractors": [
+        "a"
+      ],
+      "asset": "bed",
+      "say": "bed",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.choi.158",
+    "skillId": "en.vocab",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "spell-word",
+    "prompt": "What is it? Tap the letters to spell it in English!",
+    "promptLang": "en-US",
+    "hints": [
+      "Đây là cái cốc — tiếng Anh là “cup”.",
+      "“cup” bắt đầu bằng chữ c.",
+      "Ghép lần lượt: c – u – p."
+    ],
+    "payload": {
+      "letters": [
+        "c",
+        "u",
+        "p"
+      ],
+      "distractors": [
+        "k",
+        "a"
+      ],
+      "asset": "cup",
+      "say": "cup",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.choi.159",
+    "skillId": "en.vocab",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "spell-word",
+    "prompt": "What is it? Tap the letters to spell it in English!",
+    "promptLang": "en-US",
+    "hints": [
+      "Đây là bánh ngọt — tiếng Anh là “cake”.",
+      "“cake” bắt đầu bằng chữ c.",
+      "Ghép lần lượt: c – a – k – e."
+    ],
+    "payload": {
+      "letters": [
+        "c",
+        "a",
+        "k",
+        "e"
+      ],
+      "distractors": [
+        "i"
+      ],
+      "asset": "cake",
+      "say": "cake",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.choi.160",
+    "skillId": "en.vocab",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "spell-word",
+    "prompt": "What is it? Tap the letters to spell it in English!",
+    "promptLang": "en-US",
+    "hints": [
+      "Đây là con diều — tiếng Anh là “kite”.",
+      "“kite” bắt đầu bằng chữ k.",
+      "Ghép lần lượt: k – i – t – e."
+    ],
+    "payload": {
+      "letters": [
+        "k",
+        "i",
+        "t",
+        "e"
+      ],
+      "distractors": [
+        "c",
+        "y"
+      ],
+      "asset": "kite",
+      "say": "kite",
+      "lang": "en-US"
+    }
   }
 ]

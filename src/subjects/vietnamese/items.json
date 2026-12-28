@@ -19710,5 +19710,372 @@
       "letter": "Ư",
       "say": "ư"
     }
+  },
+  {
+    "id": "vi.choi.166",
+    "skillId": "vi.tones",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "spell-word",
+    "prompt": "Con gì đây? Chạm các chữ để ghép tên con vật nhé — nhớ chọn đúng dấu thanh!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đây là con mèo. Đọc chậm: “mèo”.",
+      "Tiếng “mèo” có dấu huyền, đặt ở chữ e.",
+      "Ghép lần lượt: m – è – o."
+    ],
+    "payload": {
+      "letters": [
+        "m",
+        "è",
+        "o"
+      ],
+      "distractors": [
+        "é",
+        "e"
+      ],
+      "asset": "cat",
+      "say": "mèo"
+    }
+  },
+  {
+    "id": "vi.choi.167",
+    "skillId": "vi.tones",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "spell-word",
+    "prompt": "Con gì đây? Chạm các chữ để ghép tên con vật nhé — nhớ chọn đúng dấu thanh!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đây là con cá. Đọc chậm: “cá”.",
+      "Tiếng “cá” có dấu sắc, đặt ở chữ a.",
+      "Ghép lần lượt: c – á."
+    ],
+    "payload": {
+      "letters": [
+        "c",
+        "á"
+      ],
+      "distractors": [
+        "à",
+        "a"
+      ],
+      "asset": "fish",
+      "say": "cá"
+    }
+  },
+  {
+    "id": "vi.choi.168",
+    "skillId": "vi.tones",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "spell-word",
+    "prompt": "Con gì đây? Chạm các chữ để ghép tên con vật nhé — nhớ chọn đúng dấu thanh!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đây là con gà. Đọc chậm: “gà”.",
+      "Tiếng “gà” có dấu huyền, đặt ở chữ a.",
+      "Ghép lần lượt: g – à."
+    ],
+    "payload": {
+      "letters": [
+        "g",
+        "à"
+      ],
+      "distractors": [
+        "á",
+        "ả"
+      ],
+      "asset": "chicken",
+      "say": "gà"
+    }
+  },
+  {
+    "id": "vi.choi.169",
+    "skillId": "vi.tones",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "spell-word",
+    "prompt": "Con gì đây? Chạm các chữ để ghép tên con vật nhé — nhớ chọn đúng dấu thanh!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đây là con bò. Đọc chậm: “bò”.",
+      "Tiếng “bò” có dấu huyền, đặt ở chữ o.",
+      "Ghép lần lượt: b – ò."
+    ],
+    "payload": {
+      "letters": [
+        "b",
+        "ò"
+      ],
+      "distractors": [
+        "ó",
+        "ỏ"
+      ],
+      "asset": "cow",
+      "say": "bò"
+    }
+  },
+  {
+    "id": "vi.choi.170",
+    "skillId": "vi.tones",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "spell-word",
+    "prompt": "Con gì đây? Chạm các chữ để ghép tên con vật nhé — nhớ chọn đúng dấu thanh!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đây là con vịt. Đọc chậm: “vịt”.",
+      "Tiếng “vịt” có dấu nặng, đặt ở chữ i.",
+      "Ghép lần lượt: v – ị – t."
+    ],
+    "payload": {
+      "letters": [
+        "v",
+        "ị",
+        "t"
+      ],
+      "distractors": [
+        "ì",
+        "i"
+      ],
+      "asset": "duck",
+      "say": "vịt"
+    }
+  },
+  {
+    "id": "vi.choi.171",
+    "skillId": "vi.tones",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "spell-word",
+    "prompt": "Con gì đây? Chạm các chữ để ghép tên con vật nhé — nhớ chọn đúng dấu thanh!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đây là con dê. Đọc chậm: “dê”.",
+      "Tiếng “dê” không có dấu thanh — chọn chữ ê không dấu.",
+      "Ghép lần lượt: d – ê."
+    ],
+    "payload": {
+      "letters": [
+        "d",
+        "ê"
+      ],
+      "distractors": [
+        "ế",
+        "ề"
+      ],
+      "asset": "goat",
+      "say": "dê"
+    }
+  },
+  {
+    "id": "vi.choi.172",
+    "skillId": "vi.tones",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "spell-word",
+    "prompt": "Con gì đây? Chạm các chữ để ghép tên con vật nhé — nhớ chọn đúng dấu thanh!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đây là con ngựa. Đọc chậm: “ngựa”.",
+      "Tiếng “ngựa” có dấu nặng, đặt ở chữ ư.",
+      "Ghép lần lượt: ng – ự – a."
+    ],
+    "payload": {
+      "letters": [
+        "ng",
+        "ự",
+        "a"
+      ],
+      "distractors": [
+        "ừ",
+        "ư"
+      ],
+      "asset": "horse",
+      "say": "ngựa"
+    }
+  },
+  {
+    "id": "vi.choi.173",
+    "skillId": "vi.tones",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "spell-word",
+    "prompt": "Con gì đây? Chạm các chữ để ghép tên con vật nhé — nhớ chọn đúng dấu thanh!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đây là con cừu. Đọc chậm: “cừu”.",
+      "Tiếng “cừu” có dấu huyền, đặt ở chữ ư.",
+      "Ghép lần lượt: c – ừ – u."
+    ],
+    "payload": {
+      "letters": [
+        "c",
+        "ừ",
+        "u"
+      ],
+      "distractors": [
+        "ứ",
+        "ư"
+      ],
+      "asset": "sheep",
+      "say": "cừu"
+    }
+  },
+  {
+    "id": "vi.choi.174",
+    "skillId": "vi.spelling",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "spell-word",
+    "prompt": "Đây là gì? Chạm các chữ để ghép tên cho đúng chính tả nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đây là con cua. Đọc chậm: “cua”.",
+      "Trước u, o, a viết c (cờ).",
+      "Ghép lần lượt: c – u – a."
+    ],
+    "payload": {
+      "letters": [
+        "c",
+        "u",
+        "a"
+      ],
+      "distractors": [
+        "k"
+      ],
+      "asset": "crab",
+      "say": "cua"
+    }
+  },
+  {
+    "id": "vi.choi.175",
+    "skillId": "vi.spelling",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "spell-word",
+    "prompt": "Đây là gì? Chạm các chữ để ghép tên cho đúng chính tả nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đây là viên kẹo. Đọc chậm: “kẹo”.",
+      "Trước e, ê, i viết k (ca).",
+      "Ghép lần lượt: k – ẹ – o."
+    ],
+    "payload": {
+      "letters": [
+        "k",
+        "ẹ",
+        "o"
+      ],
+      "distractors": [
+        "c"
+      ],
+      "asset": "candy",
+      "say": "kẹo"
+    }
+  },
+  {
+    "id": "vi.choi.176",
+    "skillId": "vi.spelling",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "spell-word",
+    "prompt": "Đây là gì? Chạm các chữ để ghép tên cho đúng chính tả nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đây là cái ghế. Đọc chậm: “ghế”.",
+      "Trước e, ê, i viết gh (gờ kép).",
+      "Ghép lần lượt: gh – ế."
+    ],
+    "payload": {
+      "letters": [
+        "gh",
+        "ế"
+      ],
+      "distractors": [
+        "g"
+      ],
+      "asset": "chair",
+      "say": "ghế"
+    }
+  },
+  {
+    "id": "vi.choi.177",
+    "skillId": "vi.spelling",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "spell-word",
+    "prompt": "Đây là gì? Chạm các chữ để ghép tên cho đúng chính tả nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đây là con gấu. Đọc chậm: “gấu”.",
+      "Trước a, ă, â, o, u viết g (gờ đơn).",
+      "Ghép lần lượt: g – ấ – u."
+    ],
+    "payload": {
+      "letters": [
+        "g",
+        "ấ",
+        "u"
+      ],
+      "distractors": [
+        "gh"
+      ],
+      "asset": "bear",
+      "say": "gấu"
+    }
+  },
+  {
+    "id": "vi.choi.178",
+    "skillId": "vi.spelling",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "spell-word",
+    "prompt": "Đây là gì? Chạm các chữ để ghép tên cho đúng chính tả nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đây là cái cây. Đọc chậm: “cây”.",
+      "Trước â viết c (cờ).",
+      "Ghép lần lượt: c – â – y."
+    ],
+    "payload": {
+      "letters": [
+        "c",
+        "â",
+        "y"
+      ],
+      "distractors": [
+        "k"
+      ],
+      "asset": "tree",
+      "say": "cây"
+    }
+  },
+  {
+    "id": "vi.choi.179",
+    "skillId": "vi.spelling",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "spell-word",
+    "prompt": "Đây là gì? Chạm các chữ để ghép tên cho đúng chính tả nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đây là cái kéo. Đọc chậm: “kéo”.",
+      "Trước e viết k (ca).",
+      "Ghép lần lượt: k – é – o."
+    ],
+    "payload": {
+      "letters": [
+        "k",
+        "é",
+        "o"
+      ],
+      "distractors": [
+        "c"
+      ],
+      "asset": "scissors",
+      "say": "kéo"
+    }
   }
 ]

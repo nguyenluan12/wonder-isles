@@ -57,6 +57,11 @@ export function DevGallery() {
         <TraceDemo letter="đ" hintLevel={2} />
         <TraceDemo letter="m" hintLevel={3} />
       </section>
+      <section className="dev-spell">
+        <h2>Ghép chữ</h2>
+        <SpellDemo hintLevel={0} />
+        <SpellDemo hintLevel={3} />
+      </section>
       <section className="dev-line">
         <h2>Tia số</h2>
         <LineDemo min={0} max={20} step={1} labelEvery={5} target={13} hintLevel={2} />
@@ -185,6 +190,12 @@ function TraceDemo({ letter, hintLevel }: { letter: string; hintLevel: 2 | 3 }) 
   const { Component } = getPlugin("trace-letter");
   const item = { id: `dev.trace.${letter}`, skillId: "vi.letters", tier: "mam", difficulty: 1, minigame: "trace-letter", prompt: "?", hints: ["", "", ""], payload: { letter } };
   return <Component item={item as never} tier="mam" hintLevel={hintLevel} onAnswer={() => undefined} />;
+}
+
+function SpellDemo({ hintLevel }: { hintLevel: 0 | 3 }) {
+  const { Component } = getPlugin("spell-word");
+  const item = { id: `dev.spell.${hintLevel}`, skillId: "vi.tones", tier: "choi", difficulty: 1, minigame: "spell-word", prompt: "?", hints: ["", "", ""], payload: { letters: ["ng", "ự", "a"], distractors: ["ừ", "ư"], asset: "horse" } };
+  return <Component item={item as never} tier="choi" hintLevel={hintLevel} onAnswer={() => undefined} />;
 }
 
 function LineDemo({ hintLevel, ...p }: { min: number; max: number; step: number; labelEvery: number; target: number; hintLevel: 2 | 3 }) {

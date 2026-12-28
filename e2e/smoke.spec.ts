@@ -79,6 +79,13 @@ async function answerUntil(page: Page, done: () => Promise<boolean>, maxTaps = 8
       await page.waitForTimeout(1000);
       continue;
     }
+    const spell = page.locator(".spell-word[data-next]").first();
+    if (await spell.isVisible().catch(() => false)) {
+      const want = await spell.getAttribute("data-next");
+      await spell.locator(".spell-tile:not([disabled])", { hasText: new RegExp(`^${want}$`) }).first().click({ timeout: 2000 }).catch(() => {});
+      await page.waitForTimeout(150);
+      continue;
+    }
     const choice = page.locator("[data-choice]:not([disabled])").first();
     if (await choice.isVisible().catch(() => false)) await choice.click({ timeout: 2000 }).catch(() => {});
     await page.waitForTimeout(150);

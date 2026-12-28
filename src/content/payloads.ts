@@ -203,6 +203,18 @@ export const TapCountPayloadSchema = z
   .refine((p) => p.choices.includes(p.groups.reduce((s, g) => s + g.count, 0)), "the total must be one of the numbers")
   .refine((p) => new Set(p.choices).size === p.choices.length, "numbers must differ");
 
+/** Ghép chữ: thẻ `letters` theo thứ tự thành từ (mỗi thẻ 1–3 kí tự: chữ, âm ghép "nh", nguyên âm có dấu "è"), thêm tối đa 4 thẻ nhiễu. */
+export const SpellWordPayloadSchema = z
+  .object({
+    letters: z.array(z.string().min(1).max(3)).min(2).max(8),
+    distractors: z.array(z.string().min(1).max(3)).max(4).optional(),
+    asset: z.string().min(1).optional(),
+    say: z.string().min(1).optional(),
+    lang: SpeechLangSchema.optional(),
+  })
+  .refine((p) => !(p.distractors ?? []).some((d) => p.letters.includes(d)), "a distractor is never one of the word's letters")
+  .refine((p) => new Set(p.distractors ?? []).size === (p.distractors ?? []).length, "distractors differ");
+
 /** Tia số: vạch cách đều `step` từ `min` tới `max` (4–20 khoảng), ghi số ở bội của `labelEvery` và hai đầu; bé chạm vạch của `target`. */
 export const NumberLinePayloadSchema = z
   .object({
@@ -303,4 +315,5 @@ export const PAYLOAD_SCHEMAS: Record<MiniGameType, z.ZodType> = {
   "tap-count": TapCountPayloadSchema,
   "trace-letter": TraceLetterPayloadSchema,
   "number-line": NumberLinePayloadSchema,
+  "spell-word": SpellWordPayloadSchema,
 };

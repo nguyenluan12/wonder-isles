@@ -965,3 +965,48 @@ describe("number-line", () => {
     expect(document.querySelector('[data-hint="true"]')?.getAttribute("data-value")).toBe("7");
   });
 });
+
+describe("spell-word", () => {
+  const payload = { letters: ["m", "è", "o"], distractors: ["e", "a"], asset: "cat", say: "mèo" };
+  const tile = (name: string) => screen.getAllByRole("button", { name: `Chữ ${name}` }).find((b) => !(b as HTMLButtonElement).disabled)!;
+  const slots = () => [...document.querySelectorAll(".spell-slot")].map((s) => s.textContent);
+
+  it("fills the slots one tap at a time; a wrong tile shakes and nothing moves", () => {
+    vi.useFakeTimers();
+    const { onAnswer } = renderPlugin(makeItem("spell-word", payload));
+    expect(screen.getAllByRole("button", { name: /^Chữ / })).toHaveLength(5);
+    expect(slots()).toEqual(["", "", ""]);
+    fireEvent.click(tile("m"));
+    expect(slots()).toEqual(["m", "", ""]);
+    fireEvent.click(tile("e"));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "spell.letter" });
+    expect(slots()).toEqual(["m", "", ""]);
+    fireEvent.click(tile("è"));
+    fireEvent.click(tile("o"));
+    expect(slots()).toEqual(["m", "è", "o"]);
+    expect(onAnswer).toHaveBeenCalledTimes(1);
+    act(() => vi.advanceTimersByTime(1000));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: true });
+  });
+
+  it("drops the extra tiles at hint 2 and lights the next tile at hint 3", () => {
+    const item = makeItem("spell-word", payload);
+    const { rerender, onAnswer } = renderPlugin(item, 2);
+    expect(screen.getAllByRole("button", { name: /^Chữ / })).toHaveLength(3);
+    const { Component } = getPlugin("spell-word");
+    rerender(<Component item={item} tier="choi" hintLevel={3} onAnswer={onAnswer} />);
+    expect(document.querySelector('[data-hint="true"]')).toHaveTextContent("m");
+    fireEvent.click(tile("m"));
+    expect(document.querySelector('[data-hint="true"]')).toHaveTextContent("è");
+  });
+
+  it("does not mark a letter wrong when the same letter is needed later", () => {
+    const { onAnswer } = renderPlugin(makeItem("spell-word", { letters: ["b", "ố", "b"], asset: "ball" }));
+    fireEvent.click(tile("b"));
+    fireEvent.click(tile("b"));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "spell.letter" });
+    fireEvent.click(tile("ố"));
+    fireEvent.click(tile("b"));
+    expect(slots()).toEqual(["b", "ố", "b"]);
+  });
+});

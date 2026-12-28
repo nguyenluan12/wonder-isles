@@ -1723,4 +1723,17 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .sheet-line-ask { margin: 2px 0 0; font-weight: 600; }
 .ws-instr { margin: 4px 0 8px; font-weight: 700; }
 .ws-line .nl-sketch { max-width: 520px; }
+/* Ghép chữ */
+.spell-word { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.spell-picture { background: #fff; border-radius: 22px; padding: 10px 18px; box-shadow: 0 4px 0 #0001; }
+.spell-slots { display: flex; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.spell-slot { width: 54px; height: 62px; border-radius: 14px; border: 3px dashed #94a3b8; background: #fff8; display: grid; place-items: center; font-size: 2rem; font-weight: 800; color: #0f172a; }
+.spell-slot[data-filled] { border-style: solid; border-color: #22c55e; background: #f0fdf4; }
+.spell-slot[data-done] { border-color: #16a34a; background: #dcfce7; }
+.spell-tiles { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 420px; }
+.spell-tile { min-width: 56px; height: 60px; padding: 0 10px; border-radius: 14px; border: none; background: #fff; box-shadow: 0 5px 0 #f59e0b; font-size: 1.9rem; font-weight: 800; color: #0f172a; transition: transform .1s; }
+.spell-tile:not(:disabled):active { transform: translateY(3px); box-shadow: 0 2px 0 #f59e0b; }
+.spell-tile[data-used] { background: #e2e8f0; box-shadow: none; }
+.spell-tile[data-hint] { box-shadow: 0 0 0 4px #a855f7, 0 5px 0 #f59e0b; }
+@media (max-width: 480px) { .spell-slot { width: 44px; height: 52px; font-size: 1.6rem; } .spell-tile { min-width: 48px; height: 52px; font-size: 1.6rem; } }
 

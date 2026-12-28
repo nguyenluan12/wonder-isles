@@ -20,6 +20,7 @@ import { moneyPayPlugin } from "./money-pay";
 import { tapCountPlugin } from "./tap-count";
 import { traceLetterPlugin } from "./trace-letter";
 import { numberLinePlugin } from "./number-line";
+import { spellWordPlugin } from "./spell-word";
 import type { MiniGamePlugin } from "./types";
 
 /** Thêm kiểu chơi mới: tạo thư mục plugin và thêm một dòng ở đây. */
@@ -45,6 +46,7 @@ const PLUGINS = {
   "tap-count": tapCountPlugin,
   "trace-letter": traceLetterPlugin,
   "number-line": numberLinePlugin,
+  "spell-word": spellWordPlugin,
 } satisfies { [K in MiniGameType]: MiniGamePlugin<never> | MiniGamePlugin<any> };
 
 export function getPlugin(type: MiniGameType): MiniGamePlugin<unknown> {
