@@ -19348,5 +19348,264 @@
       ],
       "answerId": "a"
     }
+  },
+  {
+    "id": "en5.mam.031",
+    "skillId": "en.school",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Từ này nói về đồ dùng học tập.",
+      "'pen' là cái bút."
+    ],
+    "payload": {
+      "say": "pen",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "ruler",
+          "asset": "ruler",
+          "errorTag": "en.school-things"
+        },
+        {
+          "id": "pen",
+          "asset": "pen"
+        },
+        {
+          "id": "scissors",
+          "asset": "scissors",
+          "errorTag": "en.school-things"
+        }
+      ],
+      "answerId": "pen"
+    }
+  },
+  {
+    "id": "en5.mam.032",
+    "skillId": "en.school",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Từ này nói về đồ dùng học tập.",
+      "'paper' là tờ giấy."
+    ],
+    "payload": {
+      "say": "paper",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "book",
+          "asset": "book",
+          "errorTag": "en.school-things"
+        },
+        {
+          "id": "crayon",
+          "asset": "crayon",
+          "errorTag": "en.school-things"
+        },
+        {
+          "id": "paper",
+          "asset": "paper"
+        }
+      ],
+      "answerId": "paper"
+    }
+  },
+  {
+    "id": "en5.mam.033",
+    "skillId": "en.school",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Từ này nói về nơi em đi học.",
+      "'school' là trường học."
+    ],
+    "payload": {
+      "say": "school",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "school",
+          "asset": "school"
+        },
+        {
+          "id": "hospital",
+          "asset": "hospital",
+          "errorTag": "en.school-things"
+        },
+        {
+          "id": "store",
+          "asset": "store",
+          "errorTag": "en.school-things"
+        }
+      ],
+      "answerId": "school"
+    }
+  },
+  {
+    "id": "en5.mam.034",
+    "skillId": "en.school",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Reng reng — hết giờ học rồi!",
+      "'bell' là cái chuông."
+    ],
+    "payload": {
+      "say": "bell",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "drum",
+          "asset": "drum",
+          "errorTag": "en.school-things"
+        },
+        {
+          "id": "bell",
+          "asset": "bell"
+        },
+        {
+          "id": "clock-12",
+          "asset": "clock-12",
+          "errorTag": "en.school-things"
+        }
+      ],
+      "answerId": "bell"
+    }
+  },
+  {
+    "id": "en5.mam.035",
+    "skillId": "en.school",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Từ này nói về đồ trong lớp học.",
+      "'chair' là cái ghế."
+    ],
+    "payload": {
+      "say": "chair",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "bed",
+          "asset": "bed",
+          "errorTag": "en.school-things"
+        },
+        {
+          "id": "chair",
+          "asset": "chair"
+        },
+        {
+          "id": "sofa",
+          "asset": "sofa",
+          "errorTag": "en.school-things"
+        }
+      ],
+      "answerId": "chair"
+    }
+  },
+  {
+    "id": "en5.mam.036",
+    "skillId": "en.body",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Từ này nói về người trong nhà.",
+      "'brother' là anh/em trai."
+    ],
+    "payload": {
+      "say": "brother",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "boy",
+          "asset": "boy"
+        },
+        {
+          "id": "girl",
+          "asset": "girl",
+          "errorTag": "en.body"
+        },
+        {
+          "id": "baby",
+          "asset": "baby",
+          "errorTag": "en.body"
+        }
+      ],
+      "answerId": "boy"
+    }
+  },
+  {
+    "id": "en5.mam.037",
+    "skillId": "en.school",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "memory-flip",
+    "prompt": "Lật thẻ: tìm hai hình giống nhau! Nghe tiếng Anh nhé.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Lúc đầu nhìn thật kỹ chỗ của từng hình nhé.",
+      "Lật một hình, nghe tên tiếng Anh, rồi tìm hình giống nó.",
+      "pen · bag · scissors"
+    ],
+    "payload": {
+      "lang": "en-US",
+      "pairs": [
+        {
+          "left": {
+            "asset": "pen"
+          },
+          "right": {
+            "asset": "pen",
+            "text": "pen"
+          },
+          "say": "pen"
+        },
+        {
+          "left": {
+            "asset": "backpack"
+          },
+          "right": {
+            "asset": "backpack",
+            "text": "bag"
+          },
+          "say": "bag"
+        },
+        {
+          "left": {
+            "asset": "scissors"
+          },
+          "right": {
+            "asset": "scissors",
+            "text": "scissors"
+          },
+          "say": "scissors"
+        }
+      ]
+    }
   }
 ]
