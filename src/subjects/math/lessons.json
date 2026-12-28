@@ -99,6 +99,40 @@
             "answerId": "c3"
           }
         }
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.rung-cong-tru.mam.2",
+          "skillId": "math.add",
+          "tier": "mam",
+          "difficulty": 1,
+          "minigame": "tap-count",
+          "prompt": "Có tất cả bao nhiêu con vịt? Chạm vào từng con để đếm nhé!",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Chạm vào từng con, mỗi con đếm một lần.",
+            "Đếm hết nhóm bên trái rồi đếm tiếp sang nhóm bên phải — đừng đếm lại từ một.",
+            "3 thêm 2 là 5. Chạm vào số 5 nhé!"
+          ],
+          "payload": {
+            "groups": [
+              {
+                "asset": "duck",
+                "count": 3
+              },
+              {
+                "asset": "duck",
+                "count": 2
+              }
+            ],
+            "choices": [
+              3,
+              5,
+              4
+            ]
+          }
+        }
       }
     ]
   },

@@ -211,6 +211,11 @@ describe("lesson", () => {
     fireEvent.click(screen.getByRole("button", { name: /2$/ }));
     expect(await screen.findByText("Đếm tất cả các quả táo nhé!")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /3$/ }));
+    // Chạm từng con vịt để đếm, rồi chọn số.
+    const ducks = await screen.findByRole("group", { name: "Chạm để đếm" }, { timeout: 3000 });
+    for (const duck of within(ducks).getAllByRole("button")) fireEvent.click(duck);
+    expect(within(ducks).getByRole("button", { name: "Đã đếm 5" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "5" }));
     expect(await screen.findByText("Khám phá xong!", {}, { timeout: 3000 })).toBeInTheDocument();
     expect(store.getState().profile?.shells).toBe(5);
     expect(store.getState().progress?.errorTags).toEqual({});
