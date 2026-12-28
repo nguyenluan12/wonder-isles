@@ -1506,3 +1506,32 @@ describe("online class in the teacher's corner", () => {
     expect(await screen.findByRole("region", { name: "Lớp học trên mạng" })).toBeInTheDocument();
   });
 });
+
+describe("printable spelling sheet", () => {
+  it("prints pictures with a box per tile and the tiles to use, in Vietnamese or English, with an answer key", async () => {
+    await renderApp("#/parent", withChild(7));
+    await enterAdult();
+    fireEvent.click(await screen.findByRole("tab", { name: "Bài tập" }));
+    fireEvent.click(await screen.findByRole("button", { name: "In phiếu ghép chữ" }));
+    const sheet = () => screen.getByRole("article", { name: "Phiếu ghép chữ" });
+    const rows = () => within(within(sheet()).getAllByRole("list")[0]!).getAllByRole("listitem");
+    expect(await screen.findByRole("article", { name: "Phiếu ghép chữ" })).toBeInTheDocument();
+    expect(rows()).toHaveLength(8);
+    expect(rows()[0]!.querySelectorAll(".sheet-spell-box").length).toBeGreaterThanOrEqual(2);
+    expect(within(sheet()).getByRole("region", { name: /Đáp án/ })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("radio", { name: "Tiếng Anh" }));
+    const key = within(within(sheet()).getByRole("region", { name: /Đáp án/ })).getAllByRole("listitem").map((li) => li.textContent);
+    expect(key.every((w) => /^[a-z]+$/.test(w ?? ""))).toBe(true);
+    const before = key.join();
+    fireEvent.click(screen.getByRole("button", { name: "Đổi đề khác" }));
+    expect(within(within(sheet()).getByRole("region", { name: /Đáp án/ })).getAllByRole("listitem").map((li) => li.textContent).join()).not.toBe(before);
+  });
+
+  it("is not offered to Mầm, who do not spell yet", async () => {
+    await renderApp("#/parent", withChild(5));
+    await enterAdult();
+    fireEvent.click(await screen.findByRole("tab", { name: "Bài tập" }));
+    await screen.findByRole("button", { name: "In vở tập tô" });
+    expect(screen.queryByRole("button", { name: "In phiếu ghép chữ" })).toBeNull();
+  });
+});

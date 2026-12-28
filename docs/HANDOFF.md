@@ -436,6 +436,8 @@ Kỹ năng `math.geometry` [tan], bộ sinh `subjects/math/geometry.ts`: d1–2 
 ## Kiểu chơi thứ 20 "Tô chữ" (`trace-letter`, 2026-12-29)
 Payload `{letter, say?}`; nét của 29 chữ thường ở `content/letters.ts` (`LETTER_STROKES`: đường SVG chỉ M/L/C tuyệt đối trong khung 100×140, dòng kẻ 20/60/110/138; `samplePath` lấy điểm mốc cách 6, `HIT_RADIUS` 11, xong khi ≥ `TRACE_DONE` 85% và mỗi nét ≥ 75%). Mỗi lần đặt ngón tay chỉ tính cho nét gần điểm đặt nhất (nét chạm nhau như thân chữ "a" không tô hộ). Không có đáp án sai — chưa đủ thì tô tiếp hoặc "Tô lại". Gợi ý bậc 2: đường chỉ hướng chạy; bậc 3: chấm tím chạy làm mẫu (`data-hint`). Ngân hàng: `vi.letters` Mầm 10 chữ (o a c i l b d đ e u), Chồi 10 chữ (ă â ê ô ơ ư g k m y); bài Khám phá Làng Chữ Cái Mầm kết thúc bằng tô chữ o. E2E: `traceLetter` trong `smoke.spec.ts` kéo chuột qua các `[data-cp]` theo `data-stroke`. Thêm chữ: thêm nét vào `LETTER_STROKES` (test kiểm nét nằm trong khung).
 
+**Phiếu ghép chữ** (`SpellingSheet.tsx` + hàm thuần `spellingWords.ts` — tên khác chữ hoa/thường để không đụng nhau trên macOS): Chồi/Tán, chọn Tiếng Việt/Tiếng Anh, 8 từ lấy từ câu `spell-word` trong ngân hàng (cần `ItemBankGate`), mỗi dòng hình + ô cho mỗi thẻ + các thẻ gợi ý (cả thẻ nhiễu) xếp theo bảng chữ; đáp án ở cuối; "Đổi đề khác" đổi seed.
+
 **Ghép chữ tiếng Việt Tán**: 10 câu `vi.spelling` (`vi.tan.158–167`) luyện cặp dễ nhầm tr/ch, s/x, gi/d/r, l/n, t/th, k/kh kèm hỏi/ngã (trứng, trăng, chuối, chó, sữa, giỏ, dừa, lửa, thỏ, khỉ).
 
 **Thêm câu ghép chữ tiếng Anh**: Chồi `en.body` 8 câu (ear, eye, leg, nose, hand, foot, mouth, tooth — `en5.choi.038–045`); Tán 17 câu, 2–3 thẻ nhiễu (`en.tan.196–212`: pencil… teacher, apple… carrot, rabbit… snake).

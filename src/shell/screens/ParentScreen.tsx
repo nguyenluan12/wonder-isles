@@ -22,6 +22,7 @@ import { ClassJoinBox } from "./adult/ClassJoinBox";
 import { OnlineClasses } from "./adult/OnlineClasses";
 import { Certificate } from "../components/Certificate";
 import { TracingSheetPanel } from "./TracingSheet";
+import { SpellingSheetPanel } from "./SpellingSheet";
 import { WorksheetPanel } from "./WorksheetPanel";
 import { weekSummary } from "./weekSummary";
 import { skillsForTier } from "../hooks";
@@ -212,6 +213,7 @@ function Report({ profileId, preset }: { profileId: string; preset?: ProfileRepo
           <div className="report-actions">
         <WorksheetPanel profile={profile} progress={progress} />
         <TracingSheetPanel profile={profile} />
+        <SpellingSheetPanel profile={profile} />
           </div>
         </>
       )}

@@ -1741,4 +1741,6 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .sheet-spell-boxes { display: inline-flex; gap: 6px; }
 .sheet-spell-box { width: 34px; height: 40px; border: 2px solid #334155; border-radius: 6px; }
 .sheet-spell .sheet-line-ask { flex-basis: 100%; }
+.spelling-rows { display: grid; gap: 14px; padding-left: 1.4em; }
+.spelling-tiles { font-size: 1.2rem; font-weight: 700; letter-spacing: .04em; color: #475569; }
 
