@@ -1144,6 +1144,34 @@ describe("printable worksheet", () => {
   });
 });
 
+describe("printable tracing sheet", () => {
+  it("prints a row per chosen letter: one solid letter to copy, then dotted ones to trace", async () => {
+    await renderApp("#/parent", withChild(5));
+    await enterAdult();
+    fireEvent.click(await screen.findByRole("tab", { name: "Bài tập" }));
+    fireEvent.click(await screen.findByRole("button", { name: "In vở tập tô" }));
+    const sheet = () => screen.getByRole("article", { name: "Vở tập tô" });
+    const rows = () => within(sheet()).getAllByRole("listitem");
+    expect(rows()).toHaveLength(6);
+    expect(rows()[0]!.querySelectorAll('[data-glyph="solid"]')).toHaveLength(1);
+    expect(rows()[0]!.querySelectorAll('[data-glyph="dotted"]').length).toBeGreaterThanOrEqual(5);
+    fireEvent.click(screen.getByRole("button", { name: "đ" }));
+    expect(screen.getByRole("button", { name: "đ" })).toHaveAttribute("aria-pressed", "true");
+    expect(rows()).toHaveLength(7);
+    expect(within(rows()[6]!).getByRole("img", { name: "Chữ đ" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "o" }));
+    expect(rows()).toHaveLength(6);
+  });
+
+  it("is offered only to children still learning their letters", async () => {
+    await renderApp("#/parent", withChild(9));
+    await enterAdult();
+    fireEvent.click(await screen.findByRole("tab", { name: "Bài tập" }));
+    await screen.findByRole("button", { name: "In phiếu luyện tập" });
+    expect(screen.queryByRole("button", { name: "In vở tập tô" })).toBeNull();
+  });
+});
+
 describe("certificate", () => {
   async function withConquered(hash: string) {
     const repo = new MemoryRepo();

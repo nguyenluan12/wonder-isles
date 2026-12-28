@@ -1683,4 +1683,18 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .trace-start { pointer-events: none; }
 .trace-demo { fill: #a855f7; stroke: #fff; stroke-width: 1.2; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .trace-way { animation: none; } }
+/* Vở tập tô */
+.tracing-controls { flex-direction: column; align-items: stretch; }
+.tracing-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.tracing-chip { min-width: 36px; min-height: 36px; border-radius: 10px; border: 2px solid #cbd5e1; background: #fff; font-size: 1.1rem; font-weight: 700; cursor: pointer; }
+.tracing-chip[aria-pressed="true"] { background: #fde68a; border-color: #f59e0b; }
+.tracing-rows { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 6px; }
+.tracing-row { display: flex; gap: 2px; break-inside: avoid; border-bottom: 1px dashed #e2e8f0; padding-bottom: 4px; }
+.trace-glyph { flex: 0 0 auto; width: 64px; height: 90px; display: block; }
+.glyph-rule { stroke: #93c5fd; stroke-width: 1; }
+.glyph-rule-mid { stroke-dasharray: 3 3; }
+.glyph-rule-faint { stroke: #dbeafe; }
+.glyph-ink { fill: none; stroke: #1e293b; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.glyph-dots { fill: none; stroke: #64748b; stroke-width: 4.5; stroke-linecap: round; stroke-dasharray: 0.1 8; }
+.glyph-num { font-size: 14px; font-weight: 800; fill: #16a34a; }
 
