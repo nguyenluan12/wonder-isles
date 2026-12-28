@@ -16965,5 +16965,269 @@
       ],
       "answerId": "tiger"
     }
+  },
+  {
+    "id": "vi.mam.121",
+    "skillId": "vi.reading",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe kể chuyện: Bé Tí cho mèo con uống sữa. Mèo con kêu meo meo cảm ơn Tí. Tí cho mèo uống gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Nghe thật kỹ câu có câu trả lời.",
+      "“Bé Tí cho mèo con uống sữa.”"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "apple",
+          "asset": "apple",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "milk",
+          "asset": "milk"
+        },
+        {
+          "id": "cake",
+          "asset": "cake",
+          "errorTag": "viet.reading-detail"
+        }
+      ],
+      "answerId": "milk"
+    }
+  },
+  {
+    "id": "vi.mam.122",
+    "skillId": "vi.reading",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe kể chuyện: Bé Tí cho mèo con uống sữa. Mèo con kêu meo meo cảm ơn Tí. Con gì kêu meo meo?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Nghe thật kỹ câu có câu trả lời.",
+      "“Mèo con kêu meo meo.”"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "dog",
+          "asset": "dog",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "pig",
+          "asset": "pig",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "cat",
+          "asset": "cat"
+        }
+      ],
+      "answerId": "cat"
+    }
+  },
+  {
+    "id": "vi.mam.123",
+    "skillId": "vi.reading",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe kể chuyện: Mẹ đưa Mai đi học bằng xe buýt. Đến lớp, Mai lễ phép chào cô giáo. Mai đi học bằng gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Nghe thật kỹ câu có câu trả lời.",
+      "“Mẹ đưa Mai đi học bằng xe buýt.”"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "bus",
+          "asset": "bus"
+        },
+        {
+          "id": "boat",
+          "asset": "boat",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "kite",
+          "asset": "kite",
+          "errorTag": "viet.reading-detail"
+        }
+      ],
+      "answerId": "bus"
+    }
+  },
+  {
+    "id": "vi.mam.124",
+    "skillId": "vi.reading",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe kể chuyện: Mẹ đưa Mai đi học bằng xe buýt. Đến lớp, Mai lễ phép chào cô giáo. Đến lớp, Mai chào ai?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Nghe thật kỹ câu có câu trả lời.",
+      "“Mai lễ phép chào cô giáo.”"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "police",
+          "asset": "police",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "teacher",
+          "asset": "teacher"
+        },
+        {
+          "id": "doctor",
+          "asset": "doctor",
+          "errorTag": "viet.reading-detail"
+        }
+      ],
+      "answerId": "teacher"
+    }
+  },
+  {
+    "id": "vi.mam.125",
+    "skillId": "vi.reading",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe kể chuyện: Chú voi to lớn dùng vòi phun nước tắm mát. Các bạn khỉ vỗ tay cười vui. Con gì phun nước tắm mát?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Nghe thật kỹ câu có câu trả lời.",
+      "“Chú voi to lớn dùng vòi phun nước tắm mát.”"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "monkey",
+          "asset": "monkey",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "lion",
+          "asset": "lion",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "elephant",
+          "asset": "elephant"
+        }
+      ],
+      "answerId": "elephant"
+    }
+  },
+  {
+    "id": "vi.mam.126",
+    "skillId": "vi.reading",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe kể chuyện: Chú voi to lớn dùng vòi phun nước tắm mát. Các bạn khỉ vỗ tay cười vui. Ai vỗ tay cười vui?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Nghe thật kỹ câu có câu trả lời.",
+      "“Các bạn khỉ vỗ tay cười vui.”"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "monkey",
+          "asset": "monkey"
+        },
+        {
+          "id": "elephant",
+          "asset": "elephant",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "cow",
+          "asset": "cow",
+          "errorTag": "viet.reading-detail"
+        }
+      ],
+      "answerId": "monkey"
+    }
+  },
+  {
+    "id": "vi.mam.127",
+    "skillId": "vi.reading",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe kể chuyện: Bé Nam gieo một hạt giống. Ngày nào Nam cũng tưới nước. Hạt nảy mầm thành cây non. Hạt giống mọc thành gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Nghe thật kỹ câu có câu trả lời.",
+      "“Hạt nảy mầm thành cây non.”"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "honey",
+          "asset": "honey",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "seedling",
+          "asset": "seedling"
+        },
+        {
+          "id": "chick",
+          "asset": "chick",
+          "errorTag": "viet.reading-detail"
+        }
+      ],
+      "answerId": "seedling"
+    }
+  },
+  {
+    "id": "vi.mam.128",
+    "skillId": "vi.reading",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Nghe kể chuyện: Chú ong chăm chỉ bay đi tìm hoa. Ong mang mật về tổ, làm thành mật ong thơm ngọt. Ong làm ra gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Nghe thật kỹ câu có câu trả lời.",
+      "“Ong mang mật về tổ, làm thành mật ong thơm ngọt.”"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "milk",
+          "asset": "milk",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "cake",
+          "asset": "cake",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "honey",
+          "asset": "honey"
+        }
+      ],
+      "answerId": "honey"
+    }
   }
 ]
