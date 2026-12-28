@@ -8,6 +8,7 @@ import { rulerThing } from "../../../content/ruler";
 import { RulerSvg } from "../../../minigames/ruler-read";
 import { thermoContext } from "../../../content/thermo";
 import { ThermoSvg } from "../../../minigames/thermometer-read";
+import { LetterGlyph } from "../TracingSheet";
 import { ClockFace } from "../../../minigames/clock-set";
 import { Note } from "../../../minigames/money-pay";
 import { moneyText, sheetNotes } from "../../../content/money";
@@ -105,6 +106,14 @@ export function SetSheet({ set, onClose }: { set: CustomSet; onClose(): void }) 
                     </li>
                   ))}
                 </ol>
+              )}
+              {q.kind === "trace" && q.trace && (
+                <div className="sheet-trace tracing-row">
+                  <LetterGlyph letter={q.trace.letter} label={t("tracing.letter", { letter: q.trace.letter })} />
+                  {Array.from({ length: 5 }, (_, k) => (
+                    <LetterGlyph key={k} letter={q.trace!.letter} dotted />
+                  ))}
+                </div>
               )}
               {q.kind === "count" && q.count && (
                 <div className="sheet-count">

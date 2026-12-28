@@ -1,4 +1,6 @@
 import { useState, type CSSProperties } from "react";
+import { TRACE_LETTERS } from "../../../content/letters";
+import { LetterGlyph } from "../TracingSheet";
 import { useTranslation } from "react-i18next";
 import { assetDef } from "../../../assets/theme";
 import {
@@ -176,7 +178,7 @@ export function QuestionForm({
           <input
             value={draft.prompt}
             maxLength={PROMPT_MAX}
-            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" || draft.kind === "clock" || draft.kind === "money" || draft.kind === "count" ? question.prompt : undefined}
+            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" || draft.kind === "clock" || draft.kind === "money" || draft.kind === "count" || draft.kind === "trace" ? question.prompt : undefined}
             onChange={(e) => setDraft({ ...draft, prompt: e.target.value })}
           />
         </label>
@@ -386,6 +388,7 @@ export function QuestionForm({
         {draft.kind === "clock" && <ClockFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "money" && <MoneyFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "count" && <CountFields draft={draft} setDraft={setDraft} />}
+        {draft.kind === "trace" && <TraceFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "pattern" && <PatternFields draft={draft} setDraft={setDraft} />}
 
         {KIND_HAS_PICTURE[draft.kind] && (
@@ -623,6 +626,27 @@ function CountFields({ draft, setDraft }: { draft: Draft; setDraft(d: Draft): vo
         {ok ? t("studio.countTotal", { n: total }) : t("studio.problem_count")}
       </p>
     </>
+  );
+}
+
+/** Tô chữ: chọn một trong 29 chữ thường, xem trước chữ mẫu có số thứ tự nét. */
+function TraceFields({ draft, setDraft }: { draft: Draft; setDraft(d: Draft): void }) {
+  const { t } = useTranslation();
+  const letter = draft.trace.letter;
+  return (
+    <div className="studio-trace">
+      <label>
+        {t("studio.traceLetter")}{" "}
+        <select value={letter} onChange={(e) => setDraft({ ...draft, trace: { letter: e.target.value } })}>
+          {TRACE_LETTERS.map((l) => (
+            <option key={l} value={l}>
+              {l}
+            </option>
+          ))}
+        </select>
+      </label>
+      <LetterGlyph letter={letter} label={t("tracing.letter", { letter })} />
+    </div>
   );
 }
 

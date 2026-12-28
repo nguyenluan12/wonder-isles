@@ -627,3 +627,34 @@ describe("tap to count", () => {
     expect(parseSharedQuestions([countQ([1, 3])])[0].count).toEqual({ counts: [1, 3] });
   });
 });
+
+describe("trace a letter", () => {
+  const traceQ = (letter: string | undefined): CustomQuestion => ({ id: "t1", prompt: "Tô chữ b nhé!", answers: [], kind: "trace", ...(letter !== undefined ? { trace: { letter } } : {}) });
+
+  it("turns into a trace-letter item that says the letter when done", () => {
+    const item = previewItem(traceQ("b"))!;
+    expect(item.minigame).toBe("trace-letter");
+    expect(item.payload).toEqual({ letter: "b", say: "b" });
+    expect(validateItem(item).ok).toBe(true);
+  });
+
+  it("needs one of the 29 lowercase letters", () => {
+    expect(questionProblem(traceQ("ơ"))).toBeNull();
+    expect(questionProblem(traceQ("B"))).toBe("trace");
+    expect(questionProblem(traceQ("ab"))).toBe("trace");
+    expect(questionProblem(traceQ(undefined))).toBe("trace");
+  });
+
+  it("reads `Câu hỏi | tô: a` from a pasted line", () => {
+    const r = parsePastedQuestions("Tô chữ đ thật đẹp | tô: đ\n| tô: A\nSai | tô: z");
+    expect(r.questions[0]).toMatchObject({ kind: "trace", prompt: "Tô chữ đ thật đẹp", answers: [], trace: { letter: "đ" } });
+    expect(r.questions[1]).toMatchObject({ prompt: "Tô chữ a nhé! Bắt đầu ở chấm xanh số 1.", trace: { letter: "a" } });
+    expect(r.errors.map((e) => e.line)).toEqual([3]);
+  });
+
+  it("travels in question files and class sets", () => {
+    const file = parseQuestionsFile(exportQuestions([traceQ("m")]));
+    expect(file.ok && file.value[0].trace).toEqual({ letter: "m" });
+    expect(parseSharedQuestions([traceQ("y")])[0].trace).toEqual({ letter: "y" });
+  });
+});

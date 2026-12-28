@@ -1,5 +1,5 @@
 import { withPictures } from "./pictures";
-import { cleanGroups, FALSE, KIND_HAS_PASSAGE, MAX_GROUPS, PATTERN_PROMPT, TRUE, type CustomKind, type CustomQuestion, type CustomClock, type CustomCount, type CustomMoney, type CustomRuler, walletFor, COUNT_PROMPT, type CustomThermo } from "../../../content/custom";
+import { cleanGroups, FALSE, KIND_HAS_PASSAGE, MAX_GROUPS, PATTERN_PROMPT, TRUE, type CustomKind, type CustomQuestion, type CustomClock, type CustomCount, type CustomMoney, type CustomRuler, walletFor, COUNT_PROMPT, type CustomThermo, tracePrompt } from "../../../content/custom";
 import { clockPrompt, clockText } from "../../../content/clock";
 import { moneyText } from "../../../content/money";
 import { RULER_THINGS, rulerPrompt, rulerThing } from "../../../content/ruler";
@@ -30,6 +30,8 @@ export type Draft = {
   money: CustomMoney;
   /** Chạm để đếm: số hình mỗi nhóm (0 = không có nhóm này). */
   count: CustomCount;
+  /** Tô chữ: chữ thường bé tô. */
+  trace: { letter: string };
   /** Tìm quy luật: các ô gõ liền, ngăn bằng dấu phẩy; `gap` = ô bị ẩn. */
   pattern: { cells: string; gap: number };
   image: string | null;
@@ -57,6 +59,7 @@ export const emptyDraft = (kind: CustomKind = "choice"): Draft => ({
   clock: { hour: 7, minute: 0, both: false },
   money: { price: 7000, notes: walletFor(7000) },
   count: { counts: [3, 2, 0] },
+  trace: { letter: "a" },
   pattern: { cells: "", gap: 5 },
   image: null,
   answerImages: [null, null, null, null],
@@ -65,7 +68,7 @@ export const emptyDraft = (kind: CustomKind = "choice"): Draft => ({
   english: false,
 });
 
-export const KIND_HAS_PICTURE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: true, order: false, pairs: false, groups: false, ruler: false, thermo: false, pattern: false, clock: false, money: true, count: true };
+export const KIND_HAS_PICTURE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: true, order: false, pairs: false, groups: false, ruler: false, thermo: false, pattern: false, clock: false, money: true, count: true, trace: false };
 
 /** Form → câu hỏi (chưa gắn id/bộ đề). */
 export function draftToQuestion(d: Draft): Omit<CustomQuestion, "id"> {
@@ -112,6 +115,8 @@ function draftToQuestionText(d: Draft): Omit<CustomQuestion, "id"> {
     }
     case "thermo":
       return { kind: "thermo", prompt: prompt || THERMO_PROMPT, answers: [], thermo: { ...d.thermo } };
+    case "trace":
+      return { kind: "trace", prompt: prompt || tracePrompt(d.trace.letter), answers: [], trace: { letter: d.trace.letter } };
     case "count":
       return { kind: "count", prompt: prompt || COUNT_PROMPT, answers: [], ...image, count: { counts: d.count.counts.filter((n) => n > 0) } };
     case "money":
@@ -164,6 +169,9 @@ export function questionToDraft(q: CustomQuestion): Draft {
     case "thermo":
       if (q.thermo) d.thermo = { ...q.thermo };
       break;
+    case "trace":
+      if (q.trace) d.trace = { ...q.trace };
+      break;
     case "count":
       if (q.count) d.count = { counts: [0, 1, 2].map((i) => q.count!.counts[i] ?? 0) };
       break;
@@ -197,6 +205,8 @@ export function answerSummary(q: CustomQuestion): string {
       return q.clock ? clockText(q.clock) : "";
     case "money":
       return q.money ? moneyText(q.money.price) : "";
+    case "trace":
+      return q.trace ? q.trace.letter : "";
     case "count":
       return q.count ? String(q.count.counts.reduce((a, b) => a + b, 0)) : "";
     case "pattern":

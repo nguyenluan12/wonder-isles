@@ -850,6 +850,18 @@ describe("question studio", () => {
     expect(store.getState().customQuestions[0]).toMatchObject({ kind: "count", image: "cat", count: { counts: [3, 2, 1] } });
   });
 
+  it("writes a tracing question: pick a lowercase letter and see the model with numbered strokes", async () => {
+    const store = await renderApp("#/parent", withChild());
+    await enterStudio();
+    fireEvent.click(await screen.findByRole("radio", { name: /Tô chữ/ }));
+    expect(screen.getByRole("img", { name: "Chữ a" })).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText("Chữ cần tô:"), { target: { value: "đ" } });
+    expect(screen.getByRole("img", { name: "Chữ đ" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Thêm câu hỏi" }));
+    await screen.findByText("Tô chữ đ nhé! Bắt đầu ở chấm xanh số 1.");
+    expect(store.getState().customQuestions[0]).toMatchObject({ kind: "trace", trace: { letter: "đ" } });
+  });
+
   it("writes a paying question: a price, the notes in the wallet, and a picture of what is bought", async () => {
     const store = await renderApp("#/parent", withChild());
     await enterStudio();
