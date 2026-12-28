@@ -876,6 +876,20 @@ describe("question studio", () => {
     expect(store.getState().customQuestions[0]).toMatchObject({ kind: "line", line: { min: 0, max: 100, step: 10, target: 70 } });
   });
 
+  it("writes a spelling question: the word's tiles in order, extra tiles, a picture, and a playable preview", async () => {
+    const store = await renderApp("#/parent", withChild());
+    await enterStudio();
+    fireEvent.click(await screen.findByRole("radio", { name: /Ghép chữ/ }));
+    fireEvent.change(screen.getByLabelText(/Các thẻ chữ/), { target: { value: "v - ị - t" } });
+    fireEvent.change(screen.getByLabelText(/Thẻ nhiễu/), { target: { value: "ì, i" } });
+    fireEvent.click(screen.getByRole("button", { name: "con vịt" }));
+    expect(document.querySelectorAll(".studio-spell-preview .spell-slot")).toHaveLength(3);
+    expect(document.querySelectorAll(".studio-spell-preview .spell-tile")).toHaveLength(5);
+    fireEvent.click(screen.getByRole("button", { name: "Thêm câu hỏi" }));
+    await screen.findByText("Chạm các chữ theo thứ tự để ghép thành từ nhé!");
+    expect(store.getState().customQuestions[0]).toMatchObject({ kind: "spell", image: "duckling", spell: { letters: ["v", "ị", "t"], distractors: ["ì", "i"] } });
+  });
+
   it("writes a paying question: a price, the notes in the wallet, and a picture of what is bought", async () => {
     const store = await renderApp("#/parent", withChild());
     await enterStudio();

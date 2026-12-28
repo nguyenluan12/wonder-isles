@@ -1,5 +1,5 @@
 import { withPictures } from "./pictures";
-import { cleanGroups, FALSE, KIND_HAS_PASSAGE, MAX_GROUPS, PATTERN_PROMPT, TRUE, type CustomKind, type CustomQuestion, type CustomClock, type CustomCount, type CustomMoney, type CustomRuler, walletFor, COUNT_PROMPT, type CustomThermo, tracePrompt, type CustomLine } from "../../../content/custom";
+import { cleanGroups, FALSE, KIND_HAS_PASSAGE, MAX_GROUPS, PATTERN_PROMPT, TRUE, type CustomKind, type CustomQuestion, type CustomClock, type CustomCount, type CustomMoney, type CustomRuler, walletFor, COUNT_PROMPT, type CustomThermo, tracePrompt, type CustomLine, SPELL_PROMPT, splitSpell } from "../../../content/custom";
 import { linePrompt } from "../../../content/numberline";
 import { clockPrompt, clockText } from "../../../content/clock";
 import { moneyText } from "../../../content/money";
@@ -35,6 +35,8 @@ export type Draft = {
   trace: { letter: string };
   /** Tia số: thang dựng sẵn + số cần tìm. */
   line: CustomLine;
+  /** Ghép chữ: thẻ theo thứ tự và thẻ nhiễu, gõ liền (ngăn bằng dấu gạch / dấu phẩy). */
+  spell: { letters: string; distractors: string };
   /** Tìm quy luật: các ô gõ liền, ngăn bằng dấu phẩy; `gap` = ô bị ẩn. */
   pattern: { cells: string; gap: number };
   image: string | null;
@@ -64,6 +66,7 @@ export const emptyDraft = (kind: CustomKind = "choice"): Draft => ({
   count: { counts: [3, 2, 0] },
   trace: { letter: "a" },
   line: { min: 0, max: 10, step: 1, target: 7 },
+  spell: { letters: "", distractors: "" },
   pattern: { cells: "", gap: 5 },
   image: null,
   answerImages: [null, null, null, null],
@@ -72,7 +75,7 @@ export const emptyDraft = (kind: CustomKind = "choice"): Draft => ({
   english: false,
 });
 
-export const KIND_HAS_PICTURE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: true, order: false, pairs: false, groups: false, ruler: false, thermo: false, pattern: false, clock: false, money: true, count: true, trace: false, line: false };
+export const KIND_HAS_PICTURE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: true, order: false, pairs: false, groups: false, ruler: false, thermo: false, pattern: false, clock: false, money: true, count: true, trace: false, line: false, spell: true };
 
 /** Form → câu hỏi (chưa gắn id/bộ đề). */
 export function draftToQuestion(d: Draft): Omit<CustomQuestion, "id"> {
@@ -119,6 +122,8 @@ function draftToQuestionText(d: Draft): Omit<CustomQuestion, "id"> {
     }
     case "thermo":
       return { kind: "thermo", prompt: prompt || THERMO_PROMPT, answers: [], thermo: { ...d.thermo } };
+    case "spell":
+      return { kind: "spell", prompt: prompt || SPELL_PROMPT, answers: [], ...image, spell: { letters: splitSpell(d.spell.letters), distractors: splitSpell(d.spell.distractors) } };
     case "line":
       return { kind: "line", prompt: prompt || linePrompt(d.line.target), answers: [], line: { ...d.line } };
     case "trace":
@@ -181,6 +186,9 @@ export function questionToDraft(q: CustomQuestion): Draft {
     case "line":
       if (q.line) d.line = { ...q.line };
       break;
+    case "spell":
+      if (q.spell) d.spell = { letters: q.spell.letters.join(" - "), distractors: q.spell.distractors.join(", ") };
+      break;
     case "count":
       if (q.count) d.count = { counts: [0, 1, 2].map((i) => q.count!.counts[i] ?? 0) };
       break;
@@ -218,6 +226,8 @@ export function answerSummary(q: CustomQuestion): string {
       return q.trace ? q.trace.letter : "";
     case "line":
       return q.line ? String(q.line.target) : "";
+    case "spell":
+      return q.spell ? q.spell.letters.join("") : "";
     case "count":
       return q.count ? String(q.count.counts.reduce((a, b) => a + b, 0)) : "";
     case "pattern":

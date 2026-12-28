@@ -52,6 +52,15 @@ describe("bankQuestions", () => {
     expect(item.payload).toMatchObject({ lang: "en-US" });
   });
 
+  it("copies spelling questions with their tiles, extra tiles and picture — in English on the English island", () => {
+    const qs = bankRegions(SUBJECTS, "choi").flatMap((r) => bankQuestions(SUBJECTS, r.region.id, "choi", 500, 1)).filter((q) => q.kind === "spell");
+    expect(qs.length).toBeGreaterThanOrEqual(10);
+    for (const q of qs) expect(questionProblem({ id: "x", ...q })).toBeNull();
+    const en = qs.find((q) => q.lang === "en-US")!;
+    expect(en.image).toBeTruthy();
+    expect(previewItem({ id: "x", ...en })!.payload).toMatchObject({ lang: "en-US", say: en.spell!.letters.join("") });
+  });
+
   it("copies thermometer readings too, keeping the scale and a hint picture the studio knows", () => {
     const qs = bankQuestions(SUBJECTS, "vuon-nhiet-do", "tan", 40, 2);
     const thermo = qs.filter((q) => q.kind === "thermo");

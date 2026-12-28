@@ -109,6 +109,17 @@ export function SetSheet({ set, onClose }: { set: CustomSet; onClose(): void }) 
                   ))}
                 </ol>
               )}
+              {q.kind === "spell" && q.spell && (
+                <div className="sheet-spell">
+                  {q.image && <Asset k={q.image} size="lg" decorative />}
+                  <span className="sheet-spell-boxes">
+                    {q.spell.letters.map((_, k) => (
+                      <span key={k} className="sheet-spell-box" />
+                    ))}
+                  </span>
+                  <p className="sheet-line-ask">{t("studio.spellSheetAsk", { tiles: [...q.spell.letters, ...q.spell.distractors].sort((a, b) => a.localeCompare(b, "vi")).join(" · ") })}</p>
+                </div>
+              )}
               {q.kind === "line" && q.line && lineScaleOf(q.line) && (
                 <div className="sheet-line">
                   <NumberLineSketch {...lineScaleOf(q.line)!} />

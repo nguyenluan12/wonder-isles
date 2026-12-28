@@ -16,7 +16,9 @@ import {
   PASSAGE_MAX,
   PATTERN_MAX,
   PROMPT_MAX,
+  previewItem,
   questionProblem,
+  spellOk,
   TRUE,
   type CustomQuestion,
 } from "../../../content/custom";
@@ -39,6 +41,7 @@ import { ThermoSvg } from "../../../minigames/thermometer-read";
 import { ClockFace } from "../../../minigames/clock-set";
 import { Note } from "../../../minigames/money-pay";
 import { NumberLine } from "../../../minigames/number-line";
+import { getPlugin } from "../../../minigames/registry";
 import { LINE_SCALES, lineScaleKey, lineScaleOf, lineTargets } from "../../../content/numberline";
 import { moneyText, payWith, VN_NOTES } from "../../../content/money";
 import { clockText } from "../../../content/clock";
@@ -75,6 +78,20 @@ const PICTURES = [
   "milk",
   "ice-cream",
   "pencil",
+  // Con vật, đồ vật quen thuộc để ghép chữ (mèo, gà, vịt…).
+  "chicken",
+  "duckling",
+  "cow",
+  "pig",
+  "horse",
+  "goat",
+  "frog",
+  "bear",
+  "crab",
+  "tree",
+  "chair",
+  "kite",
+  "egg",
 ];
 
 /** Số ô hiện ra: đã điền + 1 ô trống, trong khoảng [min, max]. */
@@ -180,7 +197,7 @@ export function QuestionForm({
           <input
             value={draft.prompt}
             maxLength={PROMPT_MAX}
-            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" || draft.kind === "clock" || draft.kind === "money" || draft.kind === "count" || draft.kind === "trace" || draft.kind === "line" ? question.prompt : undefined}
+            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" || draft.kind === "clock" || draft.kind === "money" || draft.kind === "count" || draft.kind === "trace" || draft.kind === "line" || draft.kind === "spell" ? question.prompt : undefined}
             onChange={(e) => setDraft({ ...draft, prompt: e.target.value })}
           />
         </label>
@@ -392,6 +409,7 @@ export function QuestionForm({
         {draft.kind === "count" && <CountFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "trace" && <TraceFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "line" && <LineFields draft={draft} setDraft={setDraft} />}
+        {draft.kind === "spell" && <SpellFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "pattern" && <PatternFields draft={draft} setDraft={setDraft} />}
 
         {KIND_HAS_PICTURE[draft.kind] && (
@@ -650,6 +668,33 @@ function TraceFields({ draft, setDraft }: { draft: Draft; setDraft(d: Draft): vo
       </label>
       <LetterGlyph letter={letter} label={t("tracing.letter", { letter })} />
     </div>
+  );
+}
+
+/** Ghép chữ: gõ các thẻ theo thứ tự và thẻ nhiễu; khi hợp lệ, chơi thử ngay bên dưới. */
+function SpellFields({ draft, setDraft, question }: { draft: Draft; setDraft(d: Draft): void; question: Omit<CustomQuestion, "id"> }) {
+  const { t } = useTranslation();
+  const set = (patch: Partial<Draft["spell"]>) => setDraft({ ...draft, spell: { ...draft.spell, ...patch } });
+  const item = spellOk(question.spell) ? previewItem({ id: "spell-preview", ...question }) : null;
+  const { Component } = getPlugin("spell-word");
+  return (
+    <>
+      <label className="studio-field">
+        {t("studio.spellLetters")}
+        <input type="text" value={draft.spell.letters} maxLength={60} placeholder="m - è - o" onChange={(e) => set({ letters: e.target.value })} />
+      </label>
+      <label className="studio-field">
+        {t("studio.spellExtra")}
+        <input type="text" value={draft.spell.distractors} maxLength={30} placeholder="é, e" onChange={(e) => set({ distractors: e.target.value })} />
+      </label>
+      {item ? (
+        <div className="studio-spell-preview">
+          <Component key={JSON.stringify(item.payload)} item={item} tier="choi" hintLevel={0} onAnswer={() => undefined} />
+        </div>
+      ) : (
+        <p className="studio-help">{t("studio.problem_spell")}</p>
+      )}
+    </>
   );
 }
 

@@ -1,10 +1,10 @@
 import { assetDef } from "../../../assets/theme";
 import { questionProblem, type CustomQuestion } from "../../../content/custom";
-import type { Card, ClockSetPayload, TapCountPayload, DragMatchPayload, Item, MultipleChoicePayload, OrderSequencePayload, Region, SortBinsPayload, SubjectModule, ThermometerReadPayload, Tier } from "../../../content/types";
+import type { Card, ClockSetPayload, SpellWordPayload, TapCountPayload, DragMatchPayload, Item, MultipleChoicePayload, OrderSequencePayload, Region, SortBinsPayload, SubjectModule, ThermometerReadPayload, Tier } from "../../../content/types";
 import { thermoContext } from "../../../content/thermo";
 import { mulberry32, shuffle } from "../../../lib/random";
 
-const COPYABLE = new Set(["multiple-choice", "thermometer-read", "clock-set", "order-sequence", "drag-match", "memory-flip", "sort-bins", "tap-count"]);
+const COPYABLE = new Set(["multiple-choice", "thermometer-read", "clock-set", "order-sequence", "drag-match", "memory-flip", "sort-bins", "tap-count", "spell-word"]);
 const usable = (s: SubjectModule, region: Region, tier: Tier) => (s.items ?? []).filter((i) => COPYABLE.has(i.minigame) && i.tier === tier && region.skills.includes(i.skillId));
 
 /** Chữ của một thẻ: chữ có sẵn, không thì tên hình. Thẻ lặp hình nhiều lần (3 quả táo) không chép được → null. */
@@ -18,6 +18,10 @@ function structuredQuestion(item: Item): Omit<CustomQuestion, "id"> | null {
     const asset = p.groups[0]!.asset;
     if (p.groups.some((g) => g.asset !== asset)) return null;
     return { kind: "count", prompt: item.prompt, answers: [], image: asset, count: { counts: p.groups.map((g) => g.count) }, ...(p.lang === "en-US" ? { lang: "en-US" as const } : {}) };
+  }
+  if (item.minigame === "spell-word") {
+    const p = item.payload as SpellWordPayload;
+    return { kind: "spell", prompt: item.prompt, answers: [], ...(p.asset ? { image: p.asset } : {}), spell: { letters: [...p.letters], distractors: [...(p.distractors ?? [])] }, ...(p.lang === "en-US" ? { lang: "en-US" as const } : {}) };
   }
   if (item.minigame === "order-sequence") {
     const p = item.payload as OrderSequencePayload;

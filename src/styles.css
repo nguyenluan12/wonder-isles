@@ -1736,4 +1736,9 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .spell-tile[data-used] { background: #e2e8f0; box-shadow: none; }
 .spell-tile[data-hint] { box-shadow: 0 0 0 4px #a855f7, 0 5px 0 #f59e0b; }
 @media (max-width: 480px) { .spell-slot { width: 44px; height: 52px; font-size: 1.6rem; } .spell-tile { min-width: 48px; height: 52px; font-size: 1.6rem; } }
+.studio-spell-preview { margin: 8px 0; padding: 10px; border-radius: 16px; background: #fffbeb; }
+.sheet-spell { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 6px 0; }
+.sheet-spell-boxes { display: inline-flex; gap: 6px; }
+.sheet-spell-box { width: 34px; height: 40px; border: 2px solid #334155; border-radius: 6px; }
+.sheet-spell .sheet-line-ask { flex-basis: 100%; }
 

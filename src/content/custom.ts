@@ -10,7 +10,7 @@ import { onScale, sameScale, scaleFor, THERMO_PROMPT, THERMO_SCALES, thermoConte
 import { TIERS, type Item, type Region, type SpeechLang, type SubjectModule, type Tier } from "./types";
 
 /** Dạng câu tự soạn, mỗi dạng ứng với một mini-game có sẵn. */
-export const CUSTOM_KINDS = ["choice", "truefalse", "number", "order", "pairs", "groups", "ruler", "thermo", "pattern", "clock", "money", "count", "trace", "line"] as const;
+export const CUSTOM_KINDS = ["choice", "truefalse", "number", "order", "pairs", "groups", "ruler", "thermo", "pattern", "clock", "money", "count", "trace", "line", "spell"] as const;
 export type CustomKind = (typeof CUSTOM_KINDS)[number];
 
 /**
@@ -24,6 +24,7 @@ export type CustomKind = (typeof CUSTOM_KINDS)[number];
  * - ruler: `ruler` là một vật (trong `RULER_THINGS`) đặt trên thước 15 cm — bé đọc độ dài; đáp án sai tự sinh.
  * - pattern: `answers` là cả dãy 4–10 ô (kể cả ô bị ẩn), `patternGap` là ô ẩn (không phải ô đầu) — bé chọn thứ còn thiếu.
  * - count: `count.counts` là số hình của 1–3 nhóm (tổng ≤ 10); bé chạm từng hình để đếm rồi chọn số. Hình là hình của câu hỏi (mặc định quả táo).
+ * - spell: `spell.letters` là 2–8 thẻ theo thứ tự (mỗi thẻ 1–3 kí tự: chữ, âm ghép, nguyên âm có dấu), `spell.distractors` tối đa 4 thẻ nhiễu không trùng — bé chạm thẻ để ghép từ; `image` là hình gợi ý.
  * - line: `line` là một thang dựng sẵn (`LINE_SCALES`) và số cần tìm — một vạch không ghi số; bé chạm vạch đó trên tia số.
  * - trace: `trace.letter` là một chữ hoặc chữ số có nét trong `LETTER_STROKES` (29 chữ Việt thường và hoa, f j w z, 0–9) — bé kéo ngón tay tô theo nét.
  * - money: `money` là giá tiền + các tờ trong ví; bé chạm tờ tiền để trả đúng giá (hình câu hỏi là món hàng).
@@ -52,6 +53,7 @@ export type CustomQuestion = {
   count?: CustomCount;
   trace?: CustomTrace;
   line?: CustomLine;
+  spell?: CustomSpell;
   /** Tìm quy luật: vị trí ô bị ẩn trong `answers`. */
   patternGap?: number;
   /** Tìm quy luật: hình cho từng ô (cùng thứ tự với `answers`; null = chỉ chữ) — tự gắn theo tên. */
@@ -76,6 +78,18 @@ export type CustomClock = { hour: number; minute: number; both?: boolean };
 export type CustomMoney = { price: number; notes: number[] };
 export type CustomCount = { counts: number[] };
 export type CustomTrace = { letter: string };
+export type CustomSpell = { letters: string[]; distractors: string[] };
+export const SPELL_PROMPT = "Chạm các chữ theo thứ tự để ghép thành từ nhé!";
+export const spellOk = (sp: CustomSpell | undefined) =>
+  !!sp &&
+  sp.letters.length >= 2 &&
+  sp.letters.length <= 8 &&
+  [...sp.letters, ...sp.distractors].every((x) => x.trim() === x && x.length >= 1 && x.length <= 3) &&
+  sp.distractors.length <= 4 &&
+  new Set(sp.distractors).size === sp.distractors.length &&
+  !sp.distractors.some((d) => sp.letters.includes(d));
+/** "m-è-o" hoặc "m è o" → ["m", "è", "o"]; "é, e" → ["é", "e"]. */
+export const splitSpell = (text: string) => text.split(/[\s,\-–]+/u).map((x) => x.trim()).filter(Boolean);
 export type CustomLine = { min: number; max: number; step: number; target: number };
 export const lineOk = (l: CustomLine | undefined) => { const s = l && lineScaleOf(l); return !!s && lineTargets(s).includes(l!.target); };
 export const tracePrompt = (letter: string) => `Tô ${/\d/.test(letter) ? "số" : "chữ"} ${letter} nhé! Bắt đầu ở chấm xanh số 1.`;
@@ -104,7 +118,7 @@ export const PROMPT_MAX = 160;
 export const ANSWER_MAX = 60;
 export const PASSAGE_MAX = 500;
 /** Dạng câu hiện được đoạn văn đọc hiểu. */
-export const KIND_HAS_PASSAGE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: false, order: false, pairs: false, groups: false, ruler: false, thermo: false, pattern: false, clock: false, money: false, count: false, trace: false, line: false };
+export const KIND_HAS_PASSAGE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: false, order: false, pairs: false, groups: false, ruler: false, thermo: false, pattern: false, clock: false, money: false, count: false, trace: false, line: false, spell: false };
 export const MAX_GROUPS = 3;
 export const PATTERN_MIN = 4;
 export const PATTERN_MAX = 10;
@@ -221,6 +235,8 @@ export function questionProblem(q: CustomQuestion): CustomKind | "prompt" | null
       return traceOk(q.trace) ? null : kind;
     case "line":
       return lineOk(q.line) ? null : kind;
+    case "spell":
+      return spellOk(q.spell) ? null : kind;
     case "pattern":
       return patternOk(q) ? null : kind;
   }
@@ -340,6 +356,15 @@ function toItem(q: CustomQuestion, tier: Tier, skillId: string): Item | null {
       const { hour, minute } = q.clock!;
       const both = clockBoth(q.clock!);
       return { ...base, minigame: "clock-set", hints: clockHints({ hour, minute }, both), payload: { hour, minute, move: both ? "both" : "hour" } };
+    }
+    case "spell": {
+      const { letters, distractors } = q.spell!;
+      return {
+        ...base,
+        minigame: "spell-word",
+        hints: ["Đọc chậm từ đó, nghe từng âm một.", `Thẻ đầu tiên là “${letters[0]}”.`, `Ghép lần lượt: ${letters.join(" – ")}.`],
+        payload: { letters, ...(distractors.length ? { distractors } : {}), ...(q.image ? { asset: q.image } : {}), say: letters.join(""), ...(q.lang === "en-US" ? { lang: "en-US" as const } : {}) },
+      };
     }
     case "line": {
       const scale = lineScaleOf(q.line!)!;
@@ -467,6 +492,8 @@ const PATTERN_PART = /^quy\s*luật\s*:\s*(.+)$/iu;
 const TRACE_PART = /^tô\s*:\s*(\S)$/iu;
 /** "tia số: 7" — thang nhỏ nhất mà 7 là một vạch không ghi số. */
 const LINE_PART = /^tia\s*số\s*:\s*(\d{1,5})$/iu;
+/** "ghép: m-è-o / é, e" — thẻ theo thứ tự, sau dấu / là thẻ nhiễu. */
+const SPELL_PART = /^ghép\s*:\s*([^/]+?)(?:\s*\/\s*(.*))?$/iu;
 const COUNT_PART = /^đếm\s*:\s*(\d{1,2}(?:\s*\+\s*\d{1,2}){0,2})$/iu;
 const MONEY_PART = /^trả\s*tiền\s*:\s*([\d.]+)\s*(?:đ|đồng)?$/iu;
 const CLOCK_PART = /^đồng\s*hồ\s*:\s*(\d{1,2})\s*(?:(?::|h|giờ)\s*(\d{1,2})?)?\s*(?:phút)?$/iu;
@@ -525,7 +552,10 @@ export function parsePastedQuestions(text: string, set?: { setId: string; setNam
     const trace = rest.length === 1 ? TRACE_PART.exec(rest[0]) : null;
     const lineM = rest.length === 1 ? LINE_PART.exec(rest[0]) : null;
     const lineScale = lineM ? lineScaleFor(Number(lineM[1])) : undefined;
-    if (lineScale) {
+    const spellM = rest.length === 1 ? SPELL_PART.exec(rest[0]) : null;
+    if (spellM) {
+      q = { ...base, prompt: prompt || SPELL_PROMPT, kind: "spell", answers: [], spell: { letters: splitSpell(spellM[1]!), distractors: splitSpell(spellM[2] ?? "") } };
+    } else if (lineScale) {
       const target = Number(lineM![1]);
       q = { ...base, prompt: prompt || linePrompt(target), kind: "line", answers: [], line: { min: lineScale.min, max: lineScale.max, step: lineScale.step, target } };
     } else if (trace) {
@@ -609,6 +639,7 @@ export const SAMPLE_SETS = [
   ]),
   sample("mau-tieng-viet", "Tiếng Việt lớp 1", [
     { kind: "trace", prompt: "Tô chữ b nhé — b là bờ trong “bà”, “bé”!", answers: [], trace: { letter: "b" } },
+    { kind: "spell", prompt: "Con gì kêu meo meo? Ghép tên con vật nhé!", answers: [], image: "cat", spell: { letters: ["m", "è", "o"], distractors: ["é", "e"] } },
     { kind: "choice", prompt: "Từ nào viết đúng chính tả?", answers: ["con nghé", "con ngé", "con nghẹ"] },
     { kind: "choice", prompt: "Chữ nào đứng đầu từ “bóng”?", answers: ["b", "d", "p"], image: "ball" },
     { kind: "truefalse", prompt: "“Mẹ” có dấu nặng.", answers: [TRUE] },
@@ -665,6 +696,7 @@ const SharedQuestionSchema = z.object({
   count: z.object({ counts: z.array(z.number()).max(3) }).optional(),
   trace: z.object({ letter: z.string().min(1).max(2) }).optional(),
   line: z.object({ min: z.number(), max: z.number(), step: z.number(), target: z.number() }).optional(),
+  spell: z.object({ letters: z.array(z.string().max(3)).max(8), distractors: z.array(z.string().max(3)).max(4) }).optional(),
   patternGap: z.number().int().min(0).max(20).optional(),
   patternImages: z.array(z.string().min(1).max(40).nullable()).max(PATTERN_MAX).optional(),
   setId: z.string().min(1).max(40).optional(),

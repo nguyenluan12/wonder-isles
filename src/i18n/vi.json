@@ -691,7 +691,14 @@
     "lineScale": "Tia số:",
     "lineScaleOpt": "Từ {{min}} đến {{max}}, mỗi vạch {{step}}",
     "lineTarget": "Số cần tìm:",
-    "lineSheetAsk": "Vẽ mũi tên chỉ vào vạch số {{n}}."
+    "lineSheetAsk": "Vẽ mũi tên chỉ vào vạch số {{n}}.",
+    "kind_spell": "Ghép chữ",
+    "help_spell": "Bé xem hình, chạm các thẻ chữ theo thứ tự để ghép thành từ",
+    "problem_spell": "Cần 2–8 thẻ chữ (mỗi thẻ 1–3 kí tự, như m, è, ng); thẻ nhiễu tối đa 4 và không trùng thẻ của từ.",
+    "pasteEx_spell": "Con gì kêu meo meo? | ghép: m-è-o / é, e — các thẻ ngăn bằng dấu gạch, sau dấu / là thẻ nhiễu (hình chọn ở ô Hình minh họa)",
+    "spellLetters": "Các thẻ chữ, theo thứ tự (ngăn bằng dấu gạch -):",
+    "spellExtra": "Thẻ nhiễu (không bắt buộc, ngăn bằng dấu phẩy):",
+    "spellSheetAsk": "Viết vào ô bằng các chữ: {{tiles}}"
   },
   "badges": {
     "title": "Bộ sưu tập huy hiệu",

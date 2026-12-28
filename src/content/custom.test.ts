@@ -696,3 +696,39 @@ describe("number line", () => {
     expect(parseSharedQuestions([lineQ(line)])[0].line).toEqual(line);
   });
 });
+
+describe("spell a word", () => {
+  const spellQ = (spell?: { letters: string[]; distractors: string[] }, extra: Partial<CustomQuestion> = {}): CustomQuestion => ({ id: "s1", prompt: "Con gì đây?", answers: [], kind: "spell", ...(spell ? { spell } : {}), ...extra });
+
+  it("turns into a spell-word item with the picture, saying the whole word when done", () => {
+    const item = previewItem(spellQ({ letters: ["m", "è", "o"], distractors: ["é"] }, { image: "cat" }))!;
+    expect(item.minigame).toBe("spell-word");
+    expect(item.payload).toEqual({ letters: ["m", "è", "o"], distractors: ["é"], asset: "cat", say: "mèo" });
+    expect(item.hints[2]).toBe("Ghép lần lượt: m – è – o.");
+    expect(validateItem(item).ok).toBe(true);
+    expect(previewItem(spellQ({ letters: ["c", "a", "t"], distractors: [] }, { lang: "en-US" }))!.payload).toEqual({ letters: ["c", "a", "t"], say: "cat", lang: "en-US" });
+  });
+
+  it("needs 2–8 short tiles, and extra tiles that are not in the word", () => {
+    expect(questionProblem(spellQ({ letters: ["ng", "ự", "a"], distractors: ["ừ", "ư"] }))).toBeNull();
+    expect(questionProblem(spellQ({ letters: ["a"], distractors: [] }))).toBe("spell");
+    expect(questionProblem(spellQ({ letters: ["m", "èooo"], distractors: [] }))).toBe("spell");
+    expect(questionProblem(spellQ({ letters: ["m", "è", "o"], distractors: ["o"] }))).toBe("spell");
+    expect(questionProblem(spellQ({ letters: ["m", "è", "o"], distractors: ["a", "b", "c", "d", "e"] }))).toBe("spell");
+    expect(questionProblem(spellQ())).toBe("spell");
+  });
+
+  it("reads `Câu hỏi | ghép: m-è-o / é, e` from a pasted line", () => {
+    const r = parsePastedQuestions("Con gì kêu meo meo? | ghép: m-è-o / é, e\n| ghép: ng-ự-a\nSai | ghép: a");
+    expect(r.questions[0]).toMatchObject({ kind: "spell", prompt: "Con gì kêu meo meo?", answers: [], spell: { letters: ["m", "è", "o"], distractors: ["é", "e"] } });
+    expect(r.questions[1]).toMatchObject({ prompt: "Chạm các chữ theo thứ tự để ghép thành từ nhé!", spell: { letters: ["ng", "ự", "a"], distractors: [] } });
+    expect(r.errors.map((e) => e.line)).toEqual([3]);
+  });
+
+  it("travels in question files and class sets", () => {
+    const spell = { letters: ["g", "à"], distractors: ["á"] };
+    const file = parseQuestionsFile(exportQuestions([spellQ(spell)]));
+    expect(file.ok && file.value[0].spell).toEqual(spell);
+    expect(parseSharedQuestions([spellQ(spell)])[0].spell).toEqual(spell);
+  });
+});
