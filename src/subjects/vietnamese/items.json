@@ -18948,5 +18948,227 @@
         }
       ]
     }
+  },
+  {
+    "id": "vi.mam.137",
+    "skillId": "vi.rhymes",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng nào cùng vần với “táo”: áo, cá hay bò?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nói to từng tiếng, nghe phần cuối của tiếng.",
+      "“táo” kết thúc bằng vần “ao”.",
+      "“táo” và “áo” cùng vần “ao”!"
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "apple",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "fish",
+          "asset": "fish",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "cow",
+          "asset": "cow",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "shirt",
+          "asset": "shirt"
+        }
+      ],
+      "answerId": "shirt"
+    }
+  },
+  {
+    "id": "vi.mam.138",
+    "skillId": "vi.rhymes",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng nào cùng vần với “gấu”: mèo, dâu hay ong?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nói to từng tiếng, nghe phần cuối của tiếng.",
+      "“gấu” kết thúc bằng vần “âu”.",
+      "“gấu” và “dâu” cùng vần “âu”!"
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "bear",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "strawberry",
+          "asset": "strawberry"
+        },
+        {
+          "id": "cat",
+          "asset": "cat",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "bee",
+          "asset": "bee",
+          "errorTag": "viet.rhyme"
+        }
+      ],
+      "answerId": "strawberry"
+    }
+  },
+  {
+    "id": "vi.mam.139",
+    "skillId": "vi.rhymes",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng nào cùng vần với “kéo”: chó, cá hay mèo?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nói to từng tiếng, nghe phần cuối của tiếng.",
+      "“kéo” kết thúc bằng vần “eo”.",
+      "“kéo” và “mèo” cùng vần “eo”!"
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "scissors",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "dog",
+          "asset": "dog",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "cat",
+          "asset": "cat"
+        },
+        {
+          "id": "fish",
+          "asset": "fish",
+          "errorTag": "viet.rhyme"
+        }
+      ],
+      "answerId": "cat"
+    }
+  },
+  {
+    "id": "vi.mam.140",
+    "skillId": "vi.rhymes",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng nào cùng vần với “mũi”: bóng, núi hay bò?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nói to từng tiếng, nghe phần cuối của tiếng.",
+      "“mũi” kết thúc bằng vần “ui”.",
+      "“mũi” và “núi” cùng vần “ui”!"
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "nose",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "ball",
+          "asset": "ball",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "cow",
+          "asset": "cow",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "obj-mountain",
+          "asset": "obj-mountain"
+        }
+      ],
+      "answerId": "obj-mountain"
+    }
+  },
+  {
+    "id": "vi.mam.141",
+    "skillId": "vi.rhymes",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng nào KHÁC vần: táo, áo hay trống?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nói to cả ba tiếng, nghe phần cuối.",
+      "Hai tiếng có vần “ao”, một tiếng thì không.",
+      "“trống” khác vần với hai tiếng kia!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "apple",
+          "asset": "apple",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "shirt",
+          "asset": "shirt",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "drum",
+          "asset": "drum"
+        }
+      ],
+      "answerId": "drum"
+    }
+  },
+  {
+    "id": "vi.mam.142",
+    "skillId": "vi.rhymes",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng nào KHÁC vần: mèo, chó hay kéo?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nói to cả ba tiếng, nghe phần cuối.",
+      "Hai tiếng có vần “eo”, một tiếng thì không.",
+      "“chó” khác vần với hai tiếng kia!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "cat",
+          "asset": "cat",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "dog",
+          "asset": "dog"
+        },
+        {
+          "id": "scissors",
+          "asset": "scissors",
+          "errorTag": "viet.rhyme"
+        }
+      ],
+      "answerId": "dog"
+    }
   }
 ]
