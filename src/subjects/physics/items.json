@@ -19107,5 +19107,278 @@
       ],
       "answerId": "a"
     }
+  },
+  {
+    "id": "snd.mam.027",
+    "skillId": "phys.sound",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe tiếng kêu rồi chạm vào con vật đó nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại tiếng kêu.",
+      "Con vật nào hay kêu “gâu gâu”?",
+      "Con chó kêu “gâu gâu”!"
+    ],
+    "payload": {
+      "say": "gâu gâu",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "cat",
+          "asset": "cat"
+        },
+        {
+          "id": "dog",
+          "asset": "dog"
+        },
+        {
+          "id": "cow",
+          "asset": "cow"
+        }
+      ],
+      "answerId": "dog"
+    }
+  },
+  {
+    "id": "snd.mam.028",
+    "skillId": "phys.sound",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe tiếng kêu rồi chạm vào con vật đó nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại tiếng kêu.",
+      "Con vật nào hay kêu “ộp ộp”?",
+      "Con ếch kêu “ộp ộp”!"
+    ],
+    "payload": {
+      "say": "ộp ộp",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "frog",
+          "asset": "frog"
+        },
+        {
+          "id": "duck",
+          "asset": "duck"
+        },
+        {
+          "id": "bird",
+          "asset": "bird"
+        }
+      ],
+      "answerId": "frog"
+    }
+  },
+  {
+    "id": "snd.mam.029",
+    "skillId": "phys.sound",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe tiếng kêu rồi chạm vào con vật đó nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại tiếng kêu.",
+      "Con vật nào hay kêu “quạc quạc”?",
+      "Con vịt kêu “quạc quạc”!"
+    ],
+    "payload": {
+      "say": "quạc quạc",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "frog",
+          "asset": "frog"
+        },
+        {
+          "id": "chicken",
+          "asset": "chicken"
+        },
+        {
+          "id": "duck",
+          "asset": "duck"
+        }
+      ],
+      "answerId": "duck"
+    }
+  },
+  {
+    "id": "snd.mam.030",
+    "skillId": "phys.sound",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe tiếng kêu rồi chạm vào con vật đó nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại tiếng kêu.",
+      "Con vật nào hay kêu “ụt ịt”?",
+      "Con lợn kêu “ụt ịt”!"
+    ],
+    "payload": {
+      "say": "ụt ịt",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "cow",
+          "asset": "cow"
+        },
+        {
+          "id": "pig",
+          "asset": "pig"
+        },
+        {
+          "id": "goat",
+          "asset": "goat"
+        }
+      ],
+      "answerId": "pig"
+    }
+  },
+  {
+    "id": "snd.mam.031",
+    "skillId": "phys.sound",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe tiếng kêu rồi chạm vào con vật đó nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại tiếng kêu.",
+      "Con vật nào hay kêu “chíp chíp”?",
+      "Con chim kêu “chíp chíp”!"
+    ],
+    "payload": {
+      "say": "chíp chíp",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "pig",
+          "asset": "pig"
+        },
+        {
+          "id": "cow",
+          "asset": "cow"
+        },
+        {
+          "id": "bird",
+          "asset": "bird"
+        }
+      ],
+      "answerId": "bird"
+    }
+  },
+  {
+    "id": "snd.mam.032",
+    "skillId": "phys.sound",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "memory-flip",
+    "prompt": "Lật thẻ: tìm con vật và tiếng kêu của nó!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe tiếng khi lật thẻ, nhớ chỗ của nó nhé.",
+      "Mỗi con vật có một tiếng kêu riêng.",
+      "mèo — meo meo · gà trống — ò ó o · dê — be be"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "asset": "cat"
+          },
+          "right": {
+            "text": "meo meo"
+          },
+          "say": "meo meo"
+        },
+        {
+          "left": {
+            "asset": "chicken"
+          },
+          "right": {
+            "text": "ò ó o"
+          },
+          "say": "ò ó o"
+        },
+        {
+          "left": {
+            "asset": "goat"
+          },
+          "right": {
+            "text": "be be"
+          },
+          "say": "be be"
+        }
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "snd.mam.033",
+    "skillId": "phys.sound",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Cái gì kêu “tích tắc, tích tắc”?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nó treo trên tường, chỉ giờ cho cả nhà.",
+      "Kim của nó chạy kêu tích tắc.",
+      "Cái đồng hồ kêu tích tắc!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "ball",
+          "asset": "ball"
+        },
+        {
+          "id": "obj-clock",
+          "asset": "obj-clock"
+        },
+        {
+          "id": "apple",
+          "asset": "apple"
+        }
+      ],
+      "answerId": "obj-clock"
+    }
+  },
+  {
+    "id": "snd.mam.034",
+    "skillId": "phys.sound",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Bạn đang kể chuyện. Em làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Khi bạn nói, em dùng tai để nghe.",
+      "Nói chen vào thì không ai nghe rõ.",
+      "Em lắng nghe bạn nói hết."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Hét to hơn bạn"
+        },
+        {
+          "id": "a",
+          "text": "Lắng nghe bạn nói hết"
+        },
+        {
+          "id": "w1",
+          "text": "Bịt tai lại"
+        }
+      ],
+      "answerId": "a"
+    }
   }
 ]
