@@ -18744,5 +18744,248 @@
       ],
       "answerId": "a"
     }
+  },
+  {
+    "id": "life.mam.358",
+    "skillId": "life.feelings",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Hôm nay sinh nhật bạn Tũn, cả nhà cùng hát mừng. Bạn ấy thấy thế nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nếu là em, em sẽ thấy thế nào?",
+      "Sinh nhật có bánh, có quà, có bài hát.",
+      "Bạn ấy thấy vui."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "cake",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "buon",
+          "asset": "feel-sad",
+          "errorTag": "life.feelings"
+        },
+        {
+          "id": "vui",
+          "asset": "feel-happy"
+        },
+        {
+          "id": "so",
+          "asset": "feel-scared",
+          "errorTag": "life.feelings"
+        }
+      ],
+      "answerId": "vui"
+    }
+  },
+  {
+    "id": "life.mam.359",
+    "skillId": "life.feelings",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Bạn Mít làm vỡ cái cốc, cúi đầu, đỏ mặt. Bạn ấy thấy thế nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nếu là em, em sẽ thấy thế nào?",
+      "Cúi đầu, đỏ mặt là đang ngại ngùng, xấu hổ.",
+      "Bạn ấy thấy ngại ngùng."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "cup",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "vui",
+          "asset": "feel-happy",
+          "errorTag": "life.feelings"
+        },
+        {
+          "id": "gian",
+          "asset": "feel-angry",
+          "errorTag": "life.feelings"
+        },
+        {
+          "id": "ngai",
+          "asset": "feel-shy"
+        }
+      ],
+      "answerId": "ngai"
+    }
+  },
+  {
+    "id": "life.mam.360",
+    "skillId": "life.feelings",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Bạn thân của Bông về quê, không chơi cùng được nữa. Bạn ấy thấy thế nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nếu là em, em sẽ thấy thế nào?",
+      "Xa bạn thân thì thấy nhớ, thấy buồn.",
+      "Bạn ấy thấy buồn."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "wave",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "buon",
+          "asset": "feel-sad"
+        },
+        {
+          "id": "vui",
+          "asset": "feel-happy",
+          "errorTag": "life.feelings"
+        },
+        {
+          "id": "ngac",
+          "asset": "feel-surprised",
+          "errorTag": "life.feelings"
+        }
+      ],
+      "answerId": "buon"
+    }
+  },
+  {
+    "id": "life.mam.361",
+    "skillId": "life.kindness",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Mẹ xách nhiều đồ quá. Em làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem bạn đang thấy thế nào.",
+      "Mẹ đang mệt, cần giúp.",
+      "Em xách đỡ mẹ một túi nhỏ."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "bag",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "asset": "feel-angry",
+          "text": "Chạy đi chơi",
+          "errorTag": "life.friends"
+        },
+        {
+          "id": "a",
+          "asset": "feel-happy",
+          "text": "Xách đỡ mẹ một túi"
+        },
+        {
+          "id": "w1",
+          "asset": "feel-sad",
+          "text": "Đòi mẹ bế",
+          "errorTag": "life.friends"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.362",
+    "skillId": "life.kindness",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Bạn mới vào lớp, đứng một mình. Em làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem bạn đang thấy thế nào.",
+      "Bạn mới chưa quen ai, chắc bạn thấy buồn.",
+      "Em rủ bạn chơi cùng."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "school",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "asset": "feel-angry",
+          "text": "Trêu bạn",
+          "errorTag": "life.friends"
+        },
+        {
+          "id": "w1",
+          "asset": "feel-sad",
+          "text": "Không để ý",
+          "errorTag": "life.friends"
+        },
+        {
+          "id": "a",
+          "asset": "feel-happy",
+          "text": "Rủ bạn chơi cùng"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.363",
+    "skillId": "life.kindness",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Em gái làm rơi đồ chơi xuống gầm ghế. Em làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem bạn đang thấy thế nào.",
+      "Em gái còn nhỏ, chưa với tới.",
+      "Em nhặt lên đưa cho em gái."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "teddy",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "asset": "feel-happy",
+          "text": "Nhặt lên đưa cho em"
+        },
+        {
+          "id": "w0",
+          "asset": "feel-angry",
+          "text": "Giấu luôn đồ chơi",
+          "errorTag": "life.friends"
+        },
+        {
+          "id": "w1",
+          "asset": "feel-sad",
+          "text": "Mặc kệ em khóc",
+          "errorTag": "life.friends"
+        }
+      ],
+      "answerId": "a"
+    }
   }
 ]
