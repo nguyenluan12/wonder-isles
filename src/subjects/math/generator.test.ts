@@ -262,3 +262,31 @@ describe("trace a digit (Mầm)", () => {
   });
 });
 
+
+describe("number line (Chồi, Tán)", () => {
+  const items = (tier: "choi" | "tan", difficulty: Difficulty, n = 400) =>
+    Array.from({ length: n }, (_, seed) => generateMath({ skillId: "math.compare", tier, difficulty, count: 1, seed })[0]!).filter((i) => i.minigame === "number-line");
+
+  it("now and then asks where a number sits on a number line, the number itself never labelled", () => {
+    for (const tier of ["choi", "tan"] as const) {
+      for (const d of [1, 3, 5] as const) {
+        const got = items(tier, d);
+        expect(got.length, `${tier} d${d}`).toBeGreaterThan(40);
+        for (const item of got) {
+          const r = validateItem(item);
+          expect(r.ok, r.ok ? "" : r.error).toBe(true);
+          const p = item.payload as { min: number; max: number; step: number; labelEvery: number; target: number };
+          expect(p.target % p.labelEvery).not.toBe(0);
+          expect(item.prompt).toContain(String(p.target));
+          if (tier === "choi") expect(p.max).toBeLessThanOrEqual(100);
+        }
+      }
+    }
+  });
+
+  it("stays out of printed worksheets and Mầm", () => {
+    const kinds = (req: Omit<Parameters<typeof generateMath>[0], "seed">) => Array.from({ length: 200 }, (_, seed) => generateMath({ ...req, seed })[0]!.minigame);
+    expect(kinds({ skillId: "math.compare", tier: "choi", difficulty: 2, count: 2 })).not.toContain("number-line");
+    expect(kinds({ skillId: "math.compare", tier: "mam", difficulty: 2, count: 1 })).not.toContain("number-line");
+  });
+});

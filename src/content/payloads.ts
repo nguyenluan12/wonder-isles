@@ -203,6 +203,19 @@ export const TapCountPayloadSchema = z
   .refine((p) => p.choices.includes(p.groups.reduce((s, g) => s + g.count, 0)), "the total must be one of the numbers")
   .refine((p) => new Set(p.choices).size === p.choices.length, "numbers must differ");
 
+/** Tia số: vạch cách đều `step` từ `min` tới `max` (4–20 khoảng), ghi số ở bội của `labelEvery` và hai đầu; bé chạm vạch của `target`. */
+export const NumberLinePayloadSchema = z
+  .object({
+    min: z.number().int().min(0),
+    max: z.number().int().max(10000),
+    step: z.number().int().min(1),
+    labelEvery: z.number().int().min(1),
+    target: z.number().int(),
+  })
+  .refine((p) => (p.max - p.min) % p.step === 0 && (p.max - p.min) / p.step >= 4 && (p.max - p.min) / p.step <= 20, "4–20 even steps")
+  .refine((p) => p.labelEvery % p.step === 0 && p.min % p.labelEvery === 0, "labels fall on ticks, starting at min")
+  .refine((p) => p.target > p.min && p.target < p.max && (p.target - p.min) % p.step === 0, "target is an inner tick");
+
 /** Tô chữ: bé kéo ngón tay theo các nét của một chữ thường (nét lấy từ `LETTER_STROKES`); `say` đọc khi tô xong. */
 export const TraceLetterPayloadSchema = z.object({
   letter: z.string().refine((l) => Object.hasOwn(LETTER_STROKES, l), "a letter or digit with strokes in content/letters.ts"),
@@ -289,4 +302,5 @@ export const PAYLOAD_SCHEMAS: Record<MiniGameType, z.ZodType> = {
   "money-pay": MoneyPayPayloadSchema,
   "tap-count": TapCountPayloadSchema,
   "trace-letter": TraceLetterPayloadSchema,
+  "number-line": NumberLinePayloadSchema,
 };

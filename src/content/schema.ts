@@ -30,6 +30,7 @@ export const MiniGameTypeSchema = z.enum([
   "money-pay",
   "tap-count",
   "trace-letter",
+  "number-line",
 ]);
 
 /** Một nhóm hình lặp lại, vd. 3 quả táo. */

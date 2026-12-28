@@ -308,7 +308,9 @@
     "time_hands": "Nhầm kim giờ với kim phút",
     "en_months": "Nhầm tên hoặc thứ tự các tháng, các mùa bằng tiếng Anh",
     "money_pay-more": "Đưa thừa tiền khi cần trả đúng giá",
-    "money_pay-less": "Đưa thiếu tiền"
+    "money_pay-less": "Đưa thiếu tiền",
+    "numberline_off-by-one": "Lệch một vạch trên tia số",
+    "numberline_place": "Chưa biết tìm vị trí của số trên tia số"
   },
   "minigame": {
     "listenAgain": "Nghe lại",
@@ -358,7 +360,10 @@
     "countAgain": "Đếm lại",
     "traceLetter": "Tô chữ {{letter}}",
     "traceAgain": "Tô lại",
-    "traceStart": "Nét {{n}} bắt đầu ở đây"
+    "traceStart": "Nét {{n}} bắt đầu ở đây",
+    "numberLine": "Tia số",
+    "tick": "Vạch thứ {{k}}",
+    "tickNumber": "Vạch số {{n}}"
   },
   "placement": {
     "title": "Kiểm tra hành trang!",
@@ -920,7 +925,9 @@
     "time_hands": "Chỉ cho con: kim ngắn chỉ giờ, kim dài chỉ phút. Dùng đồng hồ thật trong nhà, mỗi lần đổi giờ hỏi con “kim ngắn ở đâu, kim dài ở đâu?”.",
     "en_months": "Treo tờ lịch năm ở nhà, mỗi đầu tháng cùng con đọc tên tháng bằng tiếng Anh. Hỏi con sinh nhật mình vào “month” nào, và bây giờ đang là “season” nào.",
     "money_pay-more": "Chơi bán hàng ở nhà: dán giá lên đồ chơi, đưa con vài tờ tiền thật (hoặc tiền giấy tự làm) và nhờ con trả đúng giá — không thừa, không thiếu.",
-    "money_pay-less": "Khi đi chợ, để con đếm tiền trả cho một món nhỏ. Cùng con cộng từng tờ: “năm nghìn, thêm hai nghìn là bảy nghìn”."
+    "money_pay-less": "Khi đi chợ, để con đếm tiền trả cho một món nhỏ. Cùng con cộng từng tờ: “năm nghìn, thêm hai nghìn là bảy nghìn”.",
+    "numberline_off-by-one": "Kẻ tia số bằng phấn trên sân: cùng con nhảy từng vạch và đếm to. Nhắc con: đứng ở vạch 0 là chưa nhảy bước nào.",
+    "numberline_place": "Dán số 0, 5, 10 lên các bậc cầu thang. Hỏi con số 7 ở bậc nào — đứng ở số 5 rồi đếm tiếp 6, 7."
   },
   "assign": {
     "title": "Giao bài",

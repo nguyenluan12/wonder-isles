@@ -1700,4 +1700,21 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .studio-trace { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .sheet-trace { border-bottom: none; }
 .trace-things { display: flex; justify-content: center; }
+/* Tia số */
+.number-line { width: min(100%, 640px); box-sizing: border-box; margin: 0 auto; padding: 28px 22px 44px; }
+.nl-track { position: relative; height: 64px; width: 100%; align-self: stretch; }
+.nl-axis { position: absolute; left: -10px; right: -18px; top: 30px; height: 4px; background: #334155; border-radius: 2px; }
+.nl-axis::after { content: ""; position: absolute; right: -4px; top: -6px; border: 8px solid transparent; border-left: 12px solid #334155; border-right: 0; }
+.nl-tick { position: absolute; top: 0; width: 34px; height: 64px; margin-left: -17px; background: none; border: none; padding: 0; cursor: pointer; display: flex; flex-direction: column; align-items: center; }
+.nl-mark { display: block; width: 4px; height: 26px; margin-top: 19px; background: #334155; border-radius: 2px; transition: transform .15s, background .15s; }
+.nl-tick:not(:disabled):hover .nl-mark, .nl-tick:focus-visible .nl-mark { background: #f97316; transform: scaleY(1.25); }
+.nl-label { margin-top: 4px; font-weight: 800; font-size: 1.05rem; color: #0f172a; }
+.nl-tick[data-wrong] .nl-mark { background: #ef4444; }
+.nl-tick[data-wrong] .nl-label { color: #ef4444; }
+.nl-tick[data-solved] .nl-mark { background: #16a34a; transform: scaleY(1.4); }
+.nl-tick[data-solved] .nl-label { color: #16a34a; }
+.nl-tick[data-outside] { opacity: .35; }
+.nl-tick[data-hint] .nl-mark { background: #a855f7; box-shadow: 0 0 0 4px rgba(168, 85, 247, .35); }
+.nl-star { position: absolute; top: -18px; font-size: 1.3rem; }
+@media (max-width: 480px) { .nl-tick { width: 24px; margin-left: -12px; } .nl-label { font-size: .85rem; } }
 

@@ -933,3 +933,35 @@ describe("trace-letter", () => {
     expect(pad().querySelectorAll('[data-hint="true"]')).toHaveLength(1);
   });
 });
+
+describe("number-line", () => {
+  const payload = { min: 0, max: 10, step: 1, labelEvery: 5, target: 7 };
+  const ticks = () => screen.getAllByRole("button", { name: /^Vạch/ });
+
+  it("shows only some numbers; the child taps the tick where the number belongs", () => {
+    const { onAnswer } = renderPlugin(makeItem("number-line", payload));
+    expect(ticks()).toHaveLength(11);
+    expect(screen.getByText("5")).toBeInTheDocument();
+    expect(screen.queryByText("7")).toBeNull();
+    fireEvent.click(ticks()[8]!);
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "numberline.off-by-one" });
+    expect(ticks()[8]).toBeDisabled();
+    expect(screen.getByText("8")).toBeInTheDocument();
+    fireEvent.click(ticks()[2]!);
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "numberline.place" });
+    fireEvent.click(ticks()[7]!);
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: true });
+  });
+
+  it("narrows to the stretch between the known numbers at hint 2, and points at the tick at hint 3", () => {
+    const { rerender, onAnswer, Component, item } = (() => {
+      const item = makeItem("number-line", payload);
+      const r = renderPlugin(item, 2);
+      return { ...r, item, Component: getPlugin("number-line").Component };
+    })();
+    expect(ticks().filter((b) => !(b as HTMLButtonElement).disabled).map((b) => b.getAttribute("data-value"))).toEqual(["5", "6", "7", "8", "9", "10"]);
+    expect(document.querySelectorAll("[data-outside]")).toHaveLength(5);
+    rerender(<Component item={item} tier="choi" hintLevel={3} onAnswer={onAnswer} />);
+    expect(document.querySelector('[data-hint="true"]')?.getAttribute("data-value")).toBe("7");
+  });
+});
