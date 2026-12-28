@@ -17760,5 +17760,276 @@
         }
       ]
     }
+  },
+  {
+    "id": "vi.mam.129",
+    "skillId": "vi.words",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Quả này có vỏ sần sùi, tóc xanh trên đầu.",
+      "“quả dứa” là hình này nè!"
+    ],
+    "payload": {
+      "say": "quả dứa",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "pineapple",
+          "asset": "pineapple"
+        },
+        {
+          "id": "strawberry",
+          "asset": "strawberry"
+        },
+        {
+          "id": "orange",
+          "asset": "orange"
+        }
+      ],
+      "answerId": "pineapple"
+    }
+  },
+  {
+    "id": "vi.mam.130",
+    "skillId": "vi.words",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Củ này màu cam, thỏ rất thích ăn.",
+      "“củ cà rốt” là hình này nè!"
+    ],
+    "payload": {
+      "say": "củ cà rốt",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "potato",
+          "asset": "potato"
+        },
+        {
+          "id": "carrot",
+          "asset": "carrot"
+        },
+        {
+          "id": "broccoli",
+          "asset": "broccoli"
+        }
+      ],
+      "answerId": "carrot"
+    }
+  },
+  {
+    "id": "vi.mam.131",
+    "skillId": "vi.words",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Đồ này dùng để chải tóc.",
+      "“cái lược” là hình này nè!"
+    ],
+    "payload": {
+      "say": "cái lược",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "spoon",
+          "asset": "spoon"
+        },
+        {
+          "id": "fork",
+          "asset": "fork"
+        },
+        {
+          "id": "comb",
+          "asset": "comb"
+        }
+      ],
+      "answerId": "comb"
+    }
+  },
+  {
+    "id": "vi.mam.132",
+    "skillId": "vi.words",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ nhé!",
+      "Con chim này không bay, sống ở xứ lạnh.",
+      "“con chim cánh cụt” là hình này nè!"
+    ],
+    "payload": {
+      "say": "con chim cánh cụt",
+      "lang": "vi-VN",
+      "choices": [
+        {
+          "id": "penguin",
+          "asset": "penguin"
+        },
+        {
+          "id": "owl",
+          "asset": "owl"
+        },
+        {
+          "id": "bird",
+          "asset": "bird"
+        }
+      ],
+      "answerId": "penguin"
+    }
+  },
+  {
+    "id": "vi.mam.133",
+    "skillId": "vi.words",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Cái gì dùng để xúc cơm ăn?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem mỗi hình là gì nhé.",
+      "Em cầm nó trong bữa cơm.",
+      "Đáp án là hình này nè!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "comb",
+          "asset": "comb"
+        },
+        {
+          "id": "spoon",
+          "asset": "spoon"
+        },
+        {
+          "id": "sock",
+          "asset": "sock"
+        }
+      ],
+      "answerId": "spoon"
+    }
+  },
+  {
+    "id": "vi.mam.134",
+    "skillId": "vi.words",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Con gì tai dài, thích ăn cà rốt?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem mỗi hình là gì nhé.",
+      "Con vật này nhảy tưng tưng.",
+      "Đáp án là hình này nè!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "horse",
+          "asset": "horse"
+        },
+        {
+          "id": "cow",
+          "asset": "cow"
+        },
+        {
+          "id": "rabbit",
+          "asset": "rabbit"
+        }
+      ],
+      "answerId": "rabbit"
+    }
+  },
+  {
+    "id": "vi.mam.135",
+    "skillId": "vi.words",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Cái gì đội trên đầu?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem mỗi hình là gì nhé.",
+      "Đội khi trời nắng.",
+      "Đáp án là hình này nè!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "hat",
+          "asset": "hat"
+        },
+        {
+          "id": "sock",
+          "asset": "sock"
+        },
+        {
+          "id": "shirt",
+          "asset": "shirt"
+        }
+      ],
+      "answerId": "hat"
+    }
+  },
+  {
+    "id": "vi.mam.136",
+    "skillId": "vi.words",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "memory-flip",
+    "prompt": "Lật thẻ: tìm tên và hình đi cùng nhau!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhớ chỗ của từng thẻ nhé.",
+      "Lật một thẻ chữ, nghe tên rồi tìm hình.",
+      "cái ô · con thỏ · quả dứa"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "cái ô"
+          },
+          "right": {
+            "asset": "umbrella"
+          },
+          "say": "cái ô"
+        },
+        {
+          "left": {
+            "text": "con thỏ"
+          },
+          "right": {
+            "asset": "rabbit"
+          },
+          "say": "con thỏ"
+        },
+        {
+          "left": {
+            "text": "quả dứa"
+          },
+          "right": {
+            "asset": "pineapple"
+          },
+          "say": "quả dứa"
+        }
+      ],
+      "lang": "vi-VN"
+    }
   }
 ]
