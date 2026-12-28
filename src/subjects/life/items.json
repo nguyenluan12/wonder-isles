@@ -18276,5 +18276,473 @@
       ],
       "answerId": "a"
     }
+  },
+  {
+    "id": "life.choi.360",
+    "skillId": "life.body",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Răng sữa của em lung lay rồi rụng. Điều gì sẽ xảy ra?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bạn lớp 1, lớp 2 hay thay răng.",
+      "Chỗ răng rụng sẽ mọc răng mới.",
+      "Răng mới (răng vĩnh viễn) sẽ mọc lên."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "tooth",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Răng mới sẽ mọc lên"
+        },
+        {
+          "id": "w0",
+          "text": "Không bao giờ có răng nữa",
+          "errorTag": "life.senses"
+        },
+        {
+          "id": "w1",
+          "text": "Răng cũ mọc lại y hệt",
+          "errorTag": "life.senses"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.361",
+    "skillId": "life.health",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Hắt hơi, sổ mũi, em nên làm gì để không lây cho bạn?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vi khuẩn bay ra khi hắt hơi.",
+      "Che lại để bạn bên cạnh không bị lây.",
+      "Che miệng, mũi và rửa tay sạch."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "sneeze",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Hắt hơi thẳng vào bạn",
+          "errorTag": "life.hygiene"
+        },
+        {
+          "id": "a",
+          "text": "Che miệng, mũi và rửa tay"
+        },
+        {
+          "id": "w1",
+          "text": "Lấy tay quệt lên bàn",
+          "errorTag": "life.hygiene"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.362",
+    "skillId": "life.health",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Cắt móng tay thường xuyên để làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Móng dài dễ dính đất bẩn.",
+      "Đất bẩn có vi khuẩn gây đau bụng.",
+      "Để tay sạch, không giữ bụi bẩn."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "ui-hand",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Để cào bạn",
+          "errorTag": "life.hygiene"
+        },
+        {
+          "id": "w1",
+          "text": "Để móng mọc nhanh hơn",
+          "errorTag": "life.hygiene"
+        },
+        {
+          "id": "a",
+          "text": "Để tay sạch, không giữ bụi bẩn"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.363",
+    "skillId": "life.health",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Ra chơi chạy nhảy nhiều, mồ hôi nhễ nhại. Em làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Cơ thể mất nước khi ra mồ hôi.",
+      "Cần bù lại nước cho cơ thể.",
+      "Nghỉ ở chỗ mát và uống nước."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "water-drop",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Nghỉ ở chỗ mát và uống nước"
+        },
+        {
+          "id": "w0",
+          "text": "Uống thật nhiều nước ngọt có ga",
+          "errorTag": "life.nutrition"
+        },
+        {
+          "id": "w1",
+          "text": "Chạy tiếp ngoài nắng",
+          "errorTag": "life.nutrition"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.364",
+    "skillId": "life.body",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Cơ bắp khỏe lên khi nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Cơ cần được làm việc.",
+      "Chạy, nhảy, bơi giúp cơ khỏe.",
+      "Khi em vận động thường xuyên."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "muscle",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Khi nằm xem tivi cả ngày",
+          "errorTag": "life.senses"
+        },
+        {
+          "id": "a",
+          "text": "Khi em vận động thường xuyên"
+        },
+        {
+          "id": "w1",
+          "text": "Khi ăn thật nhiều kẹo",
+          "errorTag": "life.senses"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.365",
+    "skillId": "life.health",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Ăn nhiều rau xanh giúp gì cho em?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Rau có nhiều vitamin.",
+      "Vitamin giúp cơ thể khỏe, ít ốm.",
+      "Giúp cơ thể khỏe, đi vệ sinh dễ dàng."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "broccoli",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Làm sâu răng",
+          "errorTag": "life.nutrition"
+        },
+        {
+          "id": "w1",
+          "text": "Làm em béo phì",
+          "errorTag": "life.nutrition"
+        },
+        {
+          "id": "a",
+          "text": "Giúp cơ thể khỏe, đi vệ sinh dễ dàng"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.358",
+    "skillId": "life.body",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Phổi làm nhiệm vụ gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Phổi nằm trong lồng ngực.",
+      "Khi hít vào, phổi phồng lên.",
+      "Lấy khí ô-xi vào và thải khí các-bô-níc ra."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "lungs",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Bơm máu đi khắp cơ thể",
+          "errorTag": "life.senses"
+        },
+        {
+          "id": "a",
+          "text": "Lấy ô-xi vào và thải khí các-bô-níc ra"
+        },
+        {
+          "id": "w1",
+          "text": "Tiêu hóa thức ăn",
+          "errorTag": "life.senses"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.359",
+    "skillId": "life.body",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Em chạm tay vào nồi nóng và rụt tay lại ngay. Bộ phận nào ra lệnh rụt tay?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Da cảm nhận nóng và báo đi.",
+      "Dây thần kinh báo về một bộ phận điều khiển.",
+      "Bộ não (và tủy sống) ra lệnh rụt tay."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "brain",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Dạ dày",
+          "errorTag": "life.senses"
+        },
+        {
+          "id": "w1",
+          "text": "Phổi",
+          "errorTag": "life.senses"
+        },
+        {
+          "id": "a",
+          "text": "Bộ não và hệ thần kinh"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.360",
+    "skillId": "life.health",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Vì sao phải tiêm vắc-xin?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vắc-xin giúp cơ thể làm quen với mầm bệnh.",
+      "Cơ thể học cách chống lại bệnh trước.",
+      "Để phòng bệnh, cơ thể có sức chống lại bệnh."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "microbe",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Để phòng bệnh"
+        },
+        {
+          "id": "w0",
+          "text": "Để cao nhanh hơn",
+          "errorTag": "life.hygiene"
+        },
+        {
+          "id": "w1",
+          "text": "Để không phải ăn rau",
+          "errorTag": "life.hygiene"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.361",
+    "skillId": "life.health",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Thuốc của người khác có uống được không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Mỗi người có bệnh và cân nặng khác nhau.",
+      "Thuốc chỉ đúng với người được bác sĩ kê.",
+      "Không, chỉ uống thuốc khi người lớn hoặc bác sĩ cho."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "pill",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Có, thuốc nào cũng giống nhau",
+          "errorTag": "life.hygiene"
+        },
+        {
+          "id": "a",
+          "text": "Không, chỉ uống khi người lớn, bác sĩ cho"
+        },
+        {
+          "id": "w1",
+          "text": "Có, nếu thấy viên thuốc đẹp",
+          "errorTag": "life.hygiene"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.362",
+    "skillId": "life.health",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Bữa ăn nào cân đối nhất?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bữa ăn cần đủ các nhóm chất.",
+      "Tinh bột, đạm, rau quả đều cần.",
+      "Cơm, cá, rau luộc và một quả chuối."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "rice",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Khoai tây chiên và nước ngọt",
+          "errorTag": "life.nutrition"
+        },
+        {
+          "id": "w1",
+          "text": "Chỉ ăn một bát cơm trắng",
+          "errorTag": "life.nutrition"
+        },
+        {
+          "id": "a",
+          "text": "Cơm, cá, rau luộc và một quả chuối"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.363",
+    "skillId": "life.health",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "multiple-choice",
+    "prompt": "Thân nhiệt bình thường của người khỏe khoảng bao nhiêu độ?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đo nhiệt độ bằng nhiệt kế.",
+      "Trên 38 °C là bị sốt.",
+      "Khoảng 37 °C."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "thermometer",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Khoảng 37 °C"
+        },
+        {
+          "id": "w0",
+          "text": "Khoảng 20 °C",
+          "errorTag": "life.hygiene"
+        },
+        {
+          "id": "w1",
+          "text": "Khoảng 45 °C",
+          "errorTag": "life.hygiene"
+        }
+      ],
+      "answerId": "a"
+    }
   }
 ]
