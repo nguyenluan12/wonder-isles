@@ -205,8 +205,10 @@ export const TapCountPayloadSchema = z
 
 /** Tô chữ: bé kéo ngón tay theo các nét của một chữ thường (nét lấy từ `LETTER_STROKES`); `say` đọc khi tô xong. */
 export const TraceLetterPayloadSchema = z.object({
-  letter: z.string().refine((l) => l in LETTER_STROKES, "a letter with strokes in content/letters.ts"),
+  letter: z.string().refine((l) => Object.hasOwn(LETTER_STROKES, l), "a letter or digit with strokes in content/letters.ts"),
   say: z.string().min(1).optional(),
+  /** Hình để đếm phía trên (vd. 3 quả táo khi tô số 3). */
+  visuals: z.array(VisualSchema).min(1).max(2).optional(),
 });
 
 /** Trả tiền: bé chạm các tờ trong ví (mỗi loại dùng bao nhiêu tờ cũng được) để trả đúng `price`; có hình món hàng. */

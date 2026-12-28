@@ -73,7 +73,7 @@ export type CustomClock = { hour: number; minute: number; both?: boolean };
 export type CustomMoney = { price: number; notes: number[] };
 export type CustomCount = { counts: number[] };
 export type CustomTrace = { letter: string };
-export const tracePrompt = (letter: string) => `Tô chữ ${letter} nhé! Bắt đầu ở chấm xanh số 1.`;
+export const tracePrompt = (letter: string) => `Tô ${/\d/.test(letter) ? "số" : "chữ"} ${letter} nhé! Bắt đầu ở chấm xanh số 1.`;
 export const traceOk = (t: CustomTrace | undefined) => !!t && Object.hasOwn(LETTER_STROKES, t.letter);
 export const COUNT_MAX = 10;
 export const COUNT_PROMPT = "Có tất cả bao nhiêu? Chạm vào từng hình để đếm nhé!";

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { LETTER_BOX, LETTER_STROKES, TRACE_LETTERS, coverage, letterCheckpoints, samplePath } from "./letters";
+import { LETTER_BOX, LETTER_STROKES, TRACE_DIGITS, TRACE_LETTERS, coverage, letterCheckpoints, samplePath } from "./letters";
 
 describe("letter strokes for tracing", () => {
   it("samples a straight line evenly, ends included", () => {
@@ -34,6 +34,19 @@ describe("letter strokes for tracing", () => {
         }
       }
     }
+  });
+
+  it("has the ten digits too, standing from the top line to the bottom line", () => {
+    expect(TRACE_DIGITS).toEqual(["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]);
+    for (const digit of TRACE_DIGITS) {
+      const pts = letterCheckpoints(digit).flat();
+      expect(pts.length, digit).toBeGreaterThan(5);
+      expect(Math.min(...pts.map((p) => p.y)), digit).toBeLessThanOrEqual(24);
+      expect(Math.max(...pts.map((p) => p.y)), digit).toBeGreaterThanOrEqual(106);
+      expect(Math.max(...pts.map((p) => p.y)), digit).toBeLessThanOrEqual(112);
+    }
+    expect(TRACE_LETTERS.some((l) => l in { 0: 1 })).toBe(false);
+    expect(Object.keys(LETTER_STROKES)).toHaveLength(39);
   });
 
   it("counts how much of the letter the finger has passed over", () => {

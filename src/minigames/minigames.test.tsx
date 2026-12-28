@@ -909,6 +909,12 @@ describe("trace-letter", () => {
     expect(onAnswer).not.toHaveBeenCalled();
   });
 
+  it("shows the things to count above a digit to trace", () => {
+    renderPlugin(makeItem("trace-letter", { letter: "3", say: "ba", visuals: [{ asset: "apple", count: 3 }] }));
+    expect(screen.getByRole("img", { name: "Tô chữ 3" })).toBeInTheDocument();
+    expect(document.querySelectorAll(".trace-things [data-asset]")).toHaveLength(3);
+  });
+
   it("numbers where each stroke starts, and shows the way at the top hint", () => {
     renderPlugin(makeItem("trace-letter", { letter: "t" }), 3);
     expect(pad().querySelectorAll(".trace-start")).toHaveLength(2);

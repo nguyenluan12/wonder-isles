@@ -5,6 +5,7 @@ import { TraceLetterPayloadSchema } from "../../content/payloads";
 import type { TraceLetterPayload } from "../../content/types";
 import { speak } from "../../platform/audio";
 import { playSfx } from "../../platform/sfx";
+import { VisualRow } from "../../shell/components/VisualRow";
 import type { MiniGamePlugin, MiniGameProps } from "../types";
 
 /** Một nét coi là đã tô khi ngón tay đi qua chừng này phần điểm mốc của nét. */
@@ -125,6 +126,11 @@ function TraceLetter({ item, hintLevel, onAnswer }: MiniGameProps<TraceLetterPay
 
   return (
     <div className="minigame trace-letter">
+      {item.payload.visuals && (
+        <div className="trace-things">
+          <VisualRow visuals={item.payload.visuals} />
+        </div>
+      )}
       <svg
         ref={svgRef}
         className="trace-pad"
@@ -157,7 +163,8 @@ function TraceLetter({ item, hintLevel, onAnswer }: MiniGameProps<TraceLetterPay
         {checkpoints.map((stroke, s) =>
           stroke.map((cp, c) => <circle key={`cp${s}-${c}`} className="trace-cp" data-cp="true" data-stroke={s} data-hit={hits[s]?.[c] ? "true" : undefined} cx={cp.x} cy={cp.y} r={1.6} />),
         )}
-        {checkpoints.map((stroke, s) =>
+        {/* Vẽ ngược để chấm số nhỏ nằm trên khi hai nét bắt đầu cùng chỗ (số 5, chữ p). */}
+        {[...checkpoints.entries()].reverse().map(([s, stroke]) =>
           stroke.length && !strokeDone[s] ? (
             <g key={`start${s}`} className="trace-start" aria-label={t("minigame.traceStart", { n: s + 1 })}>
               <circle cx={stroke[0]!.x} cy={stroke[0]!.y} r={5.5} />

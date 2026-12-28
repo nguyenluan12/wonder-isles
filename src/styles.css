@@ -1699,4 +1699,5 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .glyph-num { font-size: 14px; font-weight: 800; fill: #16a34a; }
 .studio-trace { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .sheet-trace { border-bottom: none; }
+.trace-things { display: flex; justify-content: center; }
 
