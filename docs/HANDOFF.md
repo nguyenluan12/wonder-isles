@@ -398,6 +398,9 @@ Dạng tự soạn thứ 6 `groups` (`content/custom.ts`): `groups: {name, items
 
 **Vườn Vần cho Mầm** (cùng ngày): `vi.rhymes` thêm dải `mam`, 15 câu `vi.mam.076–090` "Tiếng nào cùng vần với “mèo”: chó, kẹo hay cá?" — prompt đọc to cả ba tiếng theo đúng thứ tự hình trên màn; hình của tiếng gốc ở `visuals`. Thẻ lỗi `viet.rhyme`. Bài `lesson.vuon-van.mam`. Giờ Mầm chơi được cả 4 vùng Đảo Chữ Việt.
 
+## Ngân hàng mỏng được bổ sung (2026-12-29)
+Mọi vùng × dải giờ có ≥ 30 câu (đo bằng đoạn Python đếm `skillId` của vùng trong `subjects/*/index.ts`). Đợt này: Đồi Âm Thanh Chồi/Tán (`snd.<dải>.027+`), Phố An Toàn Chồi, Rừng Thiên Nhiên Mầm/Chồi, Vườn Cơ Thể cả 3 dải, Nhà Cây Bạn Bè Chồi/Tán (`life.*.338+`), Vườn Nhiệt Độ Mầm (`heat.mam.029+`), Vườn Vần Chồi/Tán, Thư Viện Truyện Mầm/Tán, Phố Từ Ngữ Mầm, Sân Đình Câu Đố Chồi/Tán (`vi5.*.029+`), Làng Chữ Cái Tán (hỏi/ngã), Góc Truyện Tán (`en.tan.188+`), đếm số tiếng Anh bằng Chạm để đếm. Test `screens.test` "copies ready-made questions…" ghim `Date.now` vì bộ chép trộn câu theo giờ.
+
 ## Ngân hàng mỏng được bổ sung (2026-12-24)
 Vườn Vần Mầm +7 (`vi.mam.091–097`), Thư Viện Truyện Mầm +9 (`vi.mam.098–106`, 5 truyện), Góc Truyện Tranh Mầm +8 (`en.mam.216–223`), Chồi +6 (`en.choi.127–132`, 3 truyện). Cách đo nhanh vùng mỏng: đếm câu theo `skillId` của vùng × dải (Làng Của Em +5 mỗi dải `life.<dải>.220–224`; Vườn Cơ Thể `life.<dải>.225–228`, Rừng Thiên Nhiên `.229–232`). `registry.test.ts` → "pictures": mọi `asset` trong ngân hàng, bài học và câu Toán sinh tự động phải có trong `THEME`).
 
