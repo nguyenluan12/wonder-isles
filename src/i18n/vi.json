@@ -660,7 +660,14 @@
     "moneyFit": "Chọn ví hợp giá",
     "moneyWay": "Một cách trả: {{way}} = {{price}}.",
     "moneySheet": "Khoanh các tờ tiền để trả đúng {{price}}.",
-    "mathMoney": "Trả tiền"
+    "mathMoney": "Trả tiền",
+    "kind_count": "Chạm để đếm",
+    "help_count": "Bé chạm từng hình để đếm rồi chọn số",
+    "problem_count": "Nhóm 1 cần ít nhất 1 hình, tổng cả các nhóm không quá 10.",
+    "pasteEx_count": "Có bao nhiêu quả táo? | đếm: 3 + 2 — bé chạm từng hình để đếm (hình chọn ở ô Hình minh họa, mặc định là táo)",
+    "countGroup": "Nhóm {{n}}",
+    "countTotal": "Tất cả có {{n}} hình — bé chạm từng hình để đếm.",
+    "countSheet": "Có tất cả:"
   },
   "badges": {
     "title": "Bộ sưu tập huy hiệu",

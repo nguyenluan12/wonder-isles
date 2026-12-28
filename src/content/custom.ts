@@ -8,7 +8,7 @@ import { onScale, sameScale, scaleFor, THERMO_PROMPT, THERMO_SCALES, thermoConte
 import { TIERS, type Item, type Region, type SpeechLang, type SubjectModule, type Tier } from "./types";
 
 /** Dạng câu tự soạn, mỗi dạng ứng với một mini-game có sẵn. */
-export const CUSTOM_KINDS = ["choice", "truefalse", "number", "order", "pairs", "groups", "ruler", "thermo", "pattern", "clock", "money"] as const;
+export const CUSTOM_KINDS = ["choice", "truefalse", "number", "order", "pairs", "groups", "ruler", "thermo", "pattern", "clock", "money", "count"] as const;
 export type CustomKind = (typeof CUSTOM_KINDS)[number];
 
 /**
@@ -21,6 +21,7 @@ export type CustomKind = (typeof CUSTOM_KINDS)[number];
  * - groups: `groups` là 2–3 nhóm, mỗi nhóm có tên và ít nhất 1 thẻ (cả câu 2–8 thẻ) — bé xếp thẻ vào nhóm.
  * - ruler: `ruler` là một vật (trong `RULER_THINGS`) đặt trên thước 15 cm — bé đọc độ dài; đáp án sai tự sinh.
  * - pattern: `answers` là cả dãy 4–10 ô (kể cả ô bị ẩn), `patternGap` là ô ẩn (không phải ô đầu) — bé chọn thứ còn thiếu.
+ * - count: `count.counts` là số hình của 1–3 nhóm (tổng ≤ 10); bé chạm từng hình để đếm rồi chọn số. Hình là hình của câu hỏi (mặc định quả táo).
  * - money: `money` là giá tiền + các tờ trong ví; bé chạm tờ tiền để trả đúng giá (hình câu hỏi là món hàng).
  * - clock: `clock` là giờ bé phải chỉnh trên đồng hồ (phút theo vạch 5); `both` = bé đặt cả hai kim (phút lẻ thì luôn cả hai).
  * - thermo: `thermo` là một thang dựng sẵn (`THERMO_SCALES`) và số độ cột đỏ dâng tới — bé đọc nhiệt kế; đáp án sai tự sinh.
@@ -44,6 +45,7 @@ export type CustomQuestion = {
   /** Chỉnh đồng hồ: giờ cần chỉnh; `both` = bé đặt cả kim dài. */
   clock?: CustomClock;
   money?: CustomMoney;
+  count?: CustomCount;
   /** Tìm quy luật: vị trí ô bị ẩn trong `answers`. */
   patternGap?: number;
   /** Tìm quy luật: hình cho từng ô (cùng thứ tự với `answers`; null = chỉ chữ) — tự gắn theo tên. */
@@ -66,6 +68,11 @@ export type CustomRuler = { asset: string; start: number; length: number };
 export type CustomThermo = { min: number; max: number; step: number; value: number; context?: string };
 export type CustomClock = { hour: number; minute: number; both?: boolean };
 export type CustomMoney = { price: number; notes: number[] };
+export type CustomCount = { counts: number[] };
+export const COUNT_MAX = 10;
+export const COUNT_PROMPT = "Có tất cả bao nhiêu? Chạm vào từng hình để đếm nhé!";
+export const countOk = (c: CustomCount | undefined) =>
+  !!c && c.counts.length >= 1 && c.counts.length <= 3 && c.counts.every((n) => Number.isInteger(n) && n >= 1) && c.counts.reduce((a, b) => a + b, 0) <= COUNT_MAX;
 /** Ví hợp với giá (tối đa 6 loại, luôn trả đúng được): tiền lẻ tới 10.000 cho giá nhỏ, thêm 20.000/50.000, rồi 100.000 cho giá trên 100.000; có tờ 500 nếu giá lẻ 500. */
 export function walletFor(price: number): number[] {
   const notes = price <= 10000 ? [1000, 2000, 5000, 10000] : price <= 100000 ? [1000, 2000, 5000, 10000, 20000, 50000] : [1000, 2000, 5000, 10000, 50000, 100000];
@@ -86,7 +93,7 @@ export const PROMPT_MAX = 160;
 export const ANSWER_MAX = 60;
 export const PASSAGE_MAX = 500;
 /** Dạng câu hiện được đoạn văn đọc hiểu. */
-export const KIND_HAS_PASSAGE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: false, order: false, pairs: false, groups: false, ruler: false, thermo: false, pattern: false, clock: false, money: false };
+export const KIND_HAS_PASSAGE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: false, order: false, pairs: false, groups: false, ruler: false, thermo: false, pattern: false, clock: false, money: false, count: false };
 export const MAX_GROUPS = 3;
 export const PATTERN_MIN = 4;
 export const PATTERN_MAX = 10;
@@ -197,6 +204,8 @@ export function questionProblem(q: CustomQuestion): CustomKind | "prompt" | null
       return clockOk(q.clock) ? null : kind;
     case "money":
       return moneyOk(q.money) ? null : kind;
+    case "count":
+      return countOk(q.count) ? null : kind;
     case "pattern":
       return patternOk(q) ? null : kind;
   }
@@ -317,6 +326,26 @@ function toItem(q: CustomQuestion, tier: Tier, skillId: string): Item | null {
       const both = clockBoth(q.clock!);
       return { ...base, minigame: "clock-set", hints: clockHints({ hour, minute }, both), payload: { hour, minute, move: both ? "both" : "hour" } };
     }
+    case "count": {
+      const { counts } = q.count!;
+      const total = counts.reduce((a, b) => a + b, 0);
+      const asset = q.image ?? "apple";
+      const rng = mulberry32(hashString(q.id));
+      const near = shuffle(rng, [total - 1, total + 1, total + 2, total - 2].filter((n) => n >= 1 && n <= 12 && n !== total));
+      const group = counts.length > 1 ? counts.filter((n) => n !== total) : [];
+      const choices = shuffle(rng, [total, ...[...new Set([...group.slice(0, 1), ...near])].slice(0, 2)]);
+      const two = counts.length > 1;
+      return {
+        ...base,
+        minigame: "tap-count",
+        hints: [
+          "Chạm vào từng hình, mỗi hình đếm một lần.",
+          two ? "Đếm hết nhóm đầu rồi đếm tiếp sang nhóm sau — đừng đếm lại từ một." : "Đếm tới hình cuối cùng được bao nhiêu thì chọn số đó.",
+          two ? `${counts.join(" thêm ")} là ${total}. Chạm vào số ${total} nhé!` : `Có ${total} hình. Chạm vào số ${total} nhé!`,
+        ],
+        payload: { groups: counts.map((count) => ({ asset, count })), choices },
+      };
+    }
     case "money": {
       const { price, notes } = q.money!;
       const plan = payWith(price, notes)!;
@@ -407,6 +436,7 @@ const RULER_PART = /^thước\s*:\s*(.+?)\s+(\d{1,2})\s*[-–]\s*(\d{1,2})$/iu;
 const PATTERN_PART = /^quy\s*luật\s*:\s*(.+)$/iu;
 
 /** "nhiệt kế: 37" — cột đỏ ở 37 độ; thang tự chọn theo số đọc (`scaleFor`). */
+const COUNT_PART = /^đếm\s*:\s*(\d{1,2}(?:\s*\+\s*\d{1,2}){0,2})$/iu;
 const MONEY_PART = /^trả\s*tiền\s*:\s*([\d.]+)\s*(?:đ|đồng)?$/iu;
 const CLOCK_PART = /^đồng\s*hồ\s*:\s*(\d{1,2})\s*(?:(?::|h|giờ)\s*(\d{1,2})?)?\s*(?:phút)?$/iu;
 const THERMO_PART = /^nhiệt\s*kế\s*:\s*(-?\d{1,3})\s*(?:°\s*C?|độ)?$/iu;
@@ -460,7 +490,10 @@ export function parsePastedQuestions(text: string, set?: { setId: string; setNam
     const pattern = rest.length === 1 ? PATTERN_PART.exec(rest[0]) : null;
     const clock = rest.length === 1 ? CLOCK_PART.exec(rest[0]) : null;
     const money = rest.length === 1 ? MONEY_PART.exec(rest[0]) : null;
-    if (money) {
+    const count = rest.length === 1 ? COUNT_PART.exec(rest[0]) : null;
+    if (count) {
+      q = { ...base, prompt: prompt || COUNT_PROMPT, kind: "count", answers: [], count: { counts: count[1]!.split("+").map((x) => Number(x.trim())) } };
+    } else if (money) {
       const price = Number(money[1]!.replace(/\./g, ""));
       q = { ...base, prompt: prompt || `Chạm vào tờ tiền để trả đúng ${moneyText(price)} nhé!`, kind: "money", answers: [], money: { price, notes: walletFor(price) } };
     } else if (clock) {
@@ -530,6 +563,7 @@ export const SAMPLE_SETS = [
     { kind: "ruler", prompt: rulerPrompt("chiếc lá"), answers: [], ruler: { asset: "leaf", start: 0, length: 6 } },
     { kind: "thermo", prompt: "Trời nắng buổi trưa nóng bao nhiêu độ C?", answers: [], thermo: { min: 0, max: 50, step: 1, value: 33, context: "sun" } },
     { kind: "clock", prompt: "Em thức dậy lúc 6 giờ 30 phút. Chỉnh đồng hồ nhé!", answers: [], clock: { hour: 6, minute: 30 } },
+    { kind: "count", prompt: "Có tất cả bao nhiêu con vịt? Chạm vào từng con để đếm nhé!", answers: [], image: "duck", count: { counts: [3, 2] } },
     { kind: "money", prompt: "Mua ổ bánh mì giá 8.000 đồng. Chạm vào tờ tiền để trả đúng nhé!", answers: [], image: "bread", money: { price: 8000, notes: [1000, 2000, 5000, 10000] } },
   ]),
   sample("mau-tieng-viet", "Tiếng Việt lớp 1", [
@@ -586,6 +620,7 @@ const SharedQuestionSchema = z.object({
   thermo: z.object({ min: z.number(), max: z.number(), step: z.number(), value: z.number(), context: z.string().min(1).max(40).optional() }).optional(),
   clock: z.object({ hour: z.number(), minute: z.number(), both: z.boolean().optional() }).optional(),
   money: z.object({ price: z.number(), notes: z.array(z.number()).max(6) }).optional(),
+  count: z.object({ counts: z.array(z.number()).max(3) }).optional(),
   patternGap: z.number().int().min(0).max(20).optional(),
   patternImages: z.array(z.string().min(1).max(40).nullable()).max(PATTERN_MAX).optional(),
   setId: z.string().min(1).max(40).optional(),

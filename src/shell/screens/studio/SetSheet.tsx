@@ -106,6 +106,21 @@ export function SetSheet({ set, onClose }: { set: CustomSet; onClose(): void }) 
                   ))}
                 </ol>
               )}
+              {q.kind === "count" && q.count && (
+                <div className="sheet-count">
+                  {q.count.counts.map((n, g) => (
+                    <span key={g} className="sheet-count-group">
+                      {g > 0 && <span className="sheet-count-plus">+</span>}
+                      {Array.from({ length: n }, (_, j) => (
+                        <Asset key={j} k={q.image ?? "apple"} size="sm" decorative />
+                      ))}
+                    </span>
+                  ))}
+                  <span className="sheet-help">
+                    {t("studio.countSheet")} <span className="ws-blank sheet-blank" />
+                  </span>
+                </div>
+              )}
               {q.kind === "money" && q.money && (
                 <>
                   <p className="sheet-help">{t("studio.moneySheet", { price: moneyText(q.money.price) })}</p>

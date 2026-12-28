@@ -5,6 +5,8 @@ import {
   ANSWER_MAX,
   clockBoth,
   walletFor,
+  countOk,
+  COUNT_MAX,
   CUSTOM_KINDS,
   FALSE,
   KIND_HAS_PASSAGE,
@@ -174,7 +176,7 @@ export function QuestionForm({
           <input
             value={draft.prompt}
             maxLength={PROMPT_MAX}
-            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" || draft.kind === "clock" || draft.kind === "money" ? question.prompt : undefined}
+            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" || draft.kind === "clock" || draft.kind === "money" || draft.kind === "count" ? question.prompt : undefined}
             onChange={(e) => setDraft({ ...draft, prompt: e.target.value })}
           />
         </label>
@@ -383,6 +385,7 @@ export function QuestionForm({
         {draft.kind === "thermo" && <ThermoFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "clock" && <ClockFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "money" && <MoneyFields draft={draft} setDraft={setDraft} />}
+        {draft.kind === "count" && <CountFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "pattern" && <PatternFields draft={draft} setDraft={setDraft} />}
 
         {KIND_HAS_PICTURE[draft.kind] && (
@@ -586,6 +589,39 @@ function PatternFields({ draft, setDraft }: { draft: Draft; setDraft(d: Draft): 
           })}
         </ol>
       )}
+    </>
+  );
+}
+
+/** Chạm để đếm: số hình của tối đa 3 nhóm (nhóm 2, 3 có thể bỏ trống); hình là hình minh họa của câu (mặc định quả táo). */
+function CountFields({ draft, setDraft }: { draft: Draft; setDraft(d: Draft): void }) {
+  const { t } = useTranslation();
+  const counts = draft.count.counts;
+  const set = (i: number, n: number) => setDraft({ ...draft, count: { counts: counts.map((v, j) => (j === i ? n : v)) } });
+  const used = counts.filter((n) => n > 0);
+  const total = used.reduce((a, b) => a + b, 0);
+  const ok = countOk({ counts: used }) && counts[0]! > 0;
+  return (
+    <>
+      <div className="studio-ruler">
+        {counts.map((n, i) => (
+          <label key={i}>
+            {t("studio.countGroup", { n: i + 1 })}
+            <select value={n} onChange={(e) => set(i, Number(e.target.value))}>
+              {Array.from({ length: COUNT_MAX + 1 }, (_, k) => k)
+                .filter((k) => i > 0 || k > 0)
+                .map((k) => (
+                  <option key={k} value={k}>
+                    {k === 0 ? "—" : k}
+                  </option>
+                ))}
+            </select>
+          </label>
+        ))}
+      </div>
+      <p className="studio-help studio-count-total" role="status">
+        {ok ? t("studio.countTotal", { n: total }) : t("studio.problem_count")}
+      </p>
     </>
   );
 }

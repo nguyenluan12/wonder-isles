@@ -1654,4 +1654,7 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .tap-count-thing:active { transform: scale(0.92); }
 .tap-count-thing[data-counted] { background: #dcfce7; }
 .tap-count-badge { position: absolute; top: -6px; right: -6px; min-width: 26px; height: 26px; display: grid; place-items: center; border-radius: 13px; background: #16a34a; color: #fff; font-weight: 800; font-size: 0.95rem; box-shadow: 0 2px 0 #0003; }
+.sheet-count { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0; }
+.sheet-count-group { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px; }
+.sheet-count-plus { font-weight: 800; font-size: 1.3rem; margin: 0 6px; }
 

@@ -588,3 +588,42 @@ describe("paying with banknotes", () => {
     expect(parseSharedQuestions([payQ(2)])[0].money).toEqual({ price: 7000, notes: [1000, 2000, 5000, 10000] });
   });
 });
+
+describe("tap to count", () => {
+  const countQ = (counts: number[] | undefined, image?: string): CustomQuestion => ({ id: "c1", prompt: "Có bao nhiêu?", answers: [], kind: "count", ...(counts ? { count: { counts } } : {}), ...(image ? { image } : {}) });
+
+  it("turns into a tap-count item with the question's picture (apples by default) and nearby numbers", () => {
+    const item = previewItem(countQ([3, 2], "duck"))!;
+    expect(item.minigame).toBe("tap-count");
+    const p = item.payload as { groups: { asset: string; count: number }[]; choices: number[] };
+    expect(p.groups).toEqual([{ asset: "duck", count: 3 }, { asset: "duck", count: 2 }]);
+    expect(p.choices).toContain(5);
+    expect(p.choices).toContain(3);
+    expect(item.hints[2]).toContain("3 thêm 2 là 5");
+    expect(validateItem(item).ok).toBe(true);
+    expect((previewItem(countQ([4]))!.payload as { groups: { asset: string }[] }).groups[0]!.asset).toBe("apple");
+    expect(previewItem(countQ([4]))).toEqual(previewItem(countQ([4])));
+  });
+
+  it("needs 1–3 groups of at least one, at most 10 in all", () => {
+    expect(questionProblem(countQ([3, 2]))).toBeNull();
+    expect(questionProblem(countQ([10]))).toBeNull();
+    expect(questionProblem(countQ([7, 4]))).toBe("count");
+    expect(questionProblem(countQ([0, 2]))).toBe("count");
+    expect(questionProblem(countQ([1, 1, 1, 1]))).toBe("count");
+    expect(questionProblem(countQ(undefined))).toBe("count");
+  });
+
+  it("reads `Câu hỏi | đếm: 3 + 2` from a pasted line", () => {
+    const r = parsePastedQuestions("Có bao nhiêu quả táo? | đếm: 3 + 2\n| đếm: 6\nSai | đếm: 8 + 5");
+    expect(r.questions[0]).toMatchObject({ kind: "count", prompt: "Có bao nhiêu quả táo?", answers: [], count: { counts: [3, 2] } });
+    expect(r.questions[1]).toMatchObject({ prompt: "Có tất cả bao nhiêu? Chạm vào từng hình để đếm nhé!", count: { counts: [6] } });
+    expect(r.errors.map((e) => e.line)).toEqual([3]);
+  });
+
+  it("travels in question files and class sets", () => {
+    const file = parseQuestionsFile(exportQuestions([countQ([2, 2])]));
+    expect(file.ok && file.value[0].count).toEqual({ counts: [2, 2] });
+    expect(parseSharedQuestions([countQ([1, 3])])[0].count).toEqual({ counts: [1, 3] });
+  });
+});
