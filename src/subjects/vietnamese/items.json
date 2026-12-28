@@ -16091,5 +16091,335 @@
       ],
       "answerId": "a"
     }
+  },
+  {
+    "id": "vi.mam.113",
+    "skillId": "vi.rhymes",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "memory-flip",
+    "prompt": "Lật thẻ: tìm hai hình có tên cùng vần!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe tên hình khi lật thẻ, nhớ chỗ của nó nhé.",
+      "Hai tiếng cùng vần thì nghe phần cuối giống nhau.",
+      "mèo — kẹo · trăng — răng · sao — dao"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "asset": "cat"
+          },
+          "right": {
+            "asset": "candy"
+          },
+          "say": "mèo, kẹo"
+        },
+        {
+          "left": {
+            "asset": "moon"
+          },
+          "right": {
+            "asset": "tooth"
+          },
+          "say": "trăng, răng"
+        },
+        {
+          "left": {
+            "asset": "star"
+          },
+          "right": {
+            "asset": "knife"
+          },
+          "say": "sao, dao"
+        }
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "vi.mam.114",
+    "skillId": "vi.rhymes",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "memory-flip",
+    "prompt": "Lật thẻ: tìm hai hình có tên cùng vần!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe tên hình khi lật thẻ, nhớ chỗ của nó nhé.",
+      "Hai tiếng cùng vần thì nghe phần cuối giống nhau.",
+      "đèn — kèn · cua — rùa · chim — tim"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "asset": "bulb"
+          },
+          "right": {
+            "asset": "trumpet"
+          },
+          "say": "đèn, kèn"
+        },
+        {
+          "left": {
+            "asset": "crab"
+          },
+          "right": {
+            "asset": "turtle"
+          },
+          "say": "cua, rùa"
+        },
+        {
+          "left": {
+            "asset": "bird"
+          },
+          "right": {
+            "asset": "shape-heart"
+          },
+          "say": "chim, tim"
+        }
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "vi.mam.115",
+    "skillId": "vi.rhymes",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "memory-flip",
+    "prompt": "Lật thẻ: tìm hai hình có tên cùng vần!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe tên hình khi lật thẻ, nhớ chỗ của nó nhé.",
+      "Hai tiếng cùng vần thì nghe phần cuối giống nhau.",
+      "cốc — ốc · lửa — cửa · nai — tai · ghế — dê"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "asset": "cup"
+          },
+          "right": {
+            "asset": "snail"
+          },
+          "say": "cốc, ốc"
+        },
+        {
+          "left": {
+            "asset": "fire"
+          },
+          "right": {
+            "asset": "door"
+          },
+          "say": "lửa, cửa"
+        },
+        {
+          "left": {
+            "asset": "deer"
+          },
+          "right": {
+            "asset": "ear"
+          },
+          "say": "nai, tai"
+        },
+        {
+          "left": {
+            "asset": "chair"
+          },
+          "right": {
+            "asset": "goat"
+          },
+          "say": "ghế, dê"
+        }
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "vi.mam.116",
+    "skillId": "vi.rhymes",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "drag-match",
+    "prompt": "Ghép hai hình có tên cùng vần!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nói to tên từng hình.",
+      "Nghe phần cuối của tiếng: “bóng” có vần giống tiếng nào?",
+      "bóng ↔ ong · ngựa ↔ dưa · chanh ↔ bánh"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "asset": "ball"
+          },
+          "right": {
+            "asset": "bee"
+          }
+        },
+        {
+          "left": {
+            "asset": "horse"
+          },
+          "right": {
+            "asset": "watermelon"
+          }
+        },
+        {
+          "left": {
+            "asset": "lemon"
+          },
+          "right": {
+            "asset": "bread"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.mam.117",
+    "skillId": "vi.rhymes",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "drag-match",
+    "prompt": "Ghép hai hình có tên cùng vần!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nói to tên từng hình.",
+      "Nghe phần cuối của tiếng: “dừa” có vần giống tiếng nào?",
+      "dừa ↔ sữa · hổ ↔ ô · thỏ ↔ bò"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "asset": "coconut"
+          },
+          "right": {
+            "asset": "milk"
+          }
+        },
+        {
+          "left": {
+            "asset": "tiger"
+          },
+          "right": {
+            "asset": "umbrella"
+          }
+        },
+        {
+          "left": {
+            "asset": "rabbit"
+          },
+          "right": {
+            "asset": "cow"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.mam.118",
+    "skillId": "vi.rhymes",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng nào KHÁC vần: trăng, mèo hay răng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nói to cả ba tiếng, nghe phần cuối.",
+      "Hai tiếng có vần “ăng”, một tiếng thì không.",
+      "“mèo” khác vần với hai tiếng kia!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "moon",
+          "asset": "moon",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "cat",
+          "asset": "cat"
+        },
+        {
+          "id": "tooth",
+          "asset": "tooth",
+          "errorTag": "viet.rhyme"
+        }
+      ],
+      "answerId": "cat"
+    }
+  },
+  {
+    "id": "vi.mam.119",
+    "skillId": "vi.rhymes",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng nào KHÁC vần: cua, rùa hay cá?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nói to cả ba tiếng, nghe phần cuối.",
+      "Hai tiếng có vần “ua”, một tiếng thì không.",
+      "“cá” khác vần với hai tiếng kia!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "crab",
+          "asset": "crab",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "turtle",
+          "asset": "turtle",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "fish",
+          "asset": "fish"
+        }
+      ],
+      "answerId": "fish"
+    }
+  },
+  {
+    "id": "vi.mam.120",
+    "skillId": "vi.rhymes",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Tiếng nào KHÁC vần: ong, chó hay bóng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nói to cả ba tiếng, nghe phần cuối.",
+      "Hai tiếng có vần “ong”, một tiếng thì không.",
+      "“chó” khác vần với hai tiếng kia!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "bee",
+          "asset": "bee",
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "dog",
+          "asset": "dog"
+        },
+        {
+          "id": "ball",
+          "asset": "ball",
+          "errorTag": "viet.rhyme"
+        }
+      ],
+      "answerId": "dog"
+    }
   }
 ]
