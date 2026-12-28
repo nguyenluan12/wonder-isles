@@ -254,7 +254,7 @@ test("a 5-year-old in Bãi Hình Khối finds the missing fruit in a repeating r
   await expect(row.locator("[data-filled]")).toBeVisible();
 });
 
-test("a 7-year-old in Chợ Đồng Hồ sets the short hand to 4 o'clock, reads a clock and pays for sweets", async ({ page }) => {
+test("a 7-year-old in Chợ Đồng Hồ sets the short hand to 4 o'clock, reads a clock, pays for sweets and finds 7 on the number line", async ({ page }) => {
   await restoreChild(page, "Ti", 7, ["rung-cong-tru", "bai-hinh-khoi", "nui-nhan-chia"]);
   await page.getByRole("button", { name: /Đảo Số Học/ }).click();
   await page.getByRole("button", { name: /Chợ Đồng Hồ/ }).click();
@@ -278,6 +278,13 @@ test("a 7-year-old in Chợ Đồng Hồ sets the short hand to 4 o'clock, reads
   await wallet.getByRole("button", { name: "Tờ 2.000 đồng" }).click();
   await expect(page.getByRole("group", { name: "Em đưa" })).toContainText("7.000 đồng");
   await page.getByRole("button", { name: "Trả tiền" }).click();
+  // Tia số: chạm nhầm vạch số 8 (hiện số), rồi chạm đúng vạch số 7.
+  await expect(next).toBeVisible();
+  while (await next.isVisible()) await next.click();
+  const line = page.getByRole("group", { name: "Tia số" });
+  await line.getByRole("button", { name: "Vạch thứ 9" }).click();
+  await expect(line.getByText("8", { exact: true })).toBeVisible();
+  await line.getByRole("button", { name: "Vạch thứ 8" }).click();
   await expect(page.getByRole("heading", { name: "Khám phá xong!" })).toBeVisible();
 });
 

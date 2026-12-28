@@ -57,6 +57,11 @@ export function DevGallery() {
         <TraceDemo letter="đ" hintLevel={2} />
         <TraceDemo letter="m" hintLevel={3} />
       </section>
+      <section className="dev-line">
+        <h2>Tia số</h2>
+        <LineDemo min={0} max={20} step={1} labelEvery={5} target={13} hintLevel={2} />
+        <LineDemo min={0} max={1000} step={100} labelEvery={500} target={700} hintLevel={3} />
+      </section>
       <section className="dev-pattern">
         <h2>Tìm quy luật</h2>
         <PatternDemo tier="mam" />
@@ -180,6 +185,12 @@ function TraceDemo({ letter, hintLevel }: { letter: string; hintLevel: 2 | 3 }) 
   const { Component } = getPlugin("trace-letter");
   const item = { id: `dev.trace.${letter}`, skillId: "vi.letters", tier: "mam", difficulty: 1, minigame: "trace-letter", prompt: "?", hints: ["", "", ""], payload: { letter } };
   return <Component item={item as never} tier="mam" hintLevel={hintLevel} onAnswer={() => undefined} />;
+}
+
+function LineDemo({ hintLevel, ...p }: { min: number; max: number; step: number; labelEvery: number; target: number; hintLevel: 2 | 3 }) {
+  const { Component } = getPlugin("number-line");
+  const item = { id: `dev.line.${p.max}`, skillId: "math.compare", tier: "choi", difficulty: 3, minigame: "number-line", prompt: "?", hints: ["", "", ""], payload: p };
+  return <Component item={item as never} tier="choi" hintLevel={hintLevel} onAnswer={() => undefined} />;
 }
 
 function PatternDemo({ tier }: { tier: "mam" | "tan" }) {

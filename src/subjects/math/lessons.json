@@ -1019,6 +1019,33 @@
             "answerId": "b"
           }
         }
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.cho-dong-ho.mam.2",
+          "skillId": "math.compare",
+          "tier": "mam",
+          "difficulty": 1,
+          "minigame": "trace-letter",
+          "prompt": "Rổ nhiều hơn có 5 quả táo. Mình tô số 5 nhé — bắt đầu ở chấm xanh số 1!",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Bắt đầu ở chấm xanh số 1 nhé.",
+            "Tô nét ngang trước, rồi tới nét số 2 — đi xuống và cong như cái bụng.",
+            "Nhìn chấm tím chạy, rồi tô theo nhé!"
+          ],
+          "payload": {
+            "letter": "5",
+            "say": "năm",
+            "visuals": [
+              {
+                "asset": "apple",
+                "count": 5
+              }
+            ]
+          }
+        }
       }
     ]
   },
@@ -1153,6 +1180,34 @@
             ],
             "asset": "candy",
             "name": "gói kẹo"
+          }
+        }
+      },
+      {
+        "type": "say",
+        "text": "Trên tia số, các số xếp từ bé đến lớn: số càng lớn càng nằm xa về bên phải."
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.cho-dong-ho.choi.4",
+          "skillId": "math.compare",
+          "tier": "choi",
+          "difficulty": 1,
+          "minigame": "number-line",
+          "prompt": "Số 7 nằm ở vạch nào trên tia số? Chạm vào vạch đó nhé!",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Tìm một số đã ghi sẵn ở gần, rồi đếm từng vạch.",
+            "Mỗi vạch hơn vạch bên trái 1.",
+            "Từ 5 đếm sang phải 2 vạch là tới 7."
+          ],
+          "payload": {
+            "min": 0,
+            "max": 10,
+            "step": 1,
+            "labelEvery": 5,
+            "target": 7
           }
         }
       }
