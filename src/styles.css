@@ -1657,4 +1657,10 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .sheet-count { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0; }
 .sheet-count-group { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px; }
 .sheet-count-plus { font-weight: 800; font-size: 1.3rem; margin: 0 6px; }
+.ws-list li.ws-pictures { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; break-inside: avoid; }
+.ws-pic-group { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px; }
+.ws-pic-op { font-weight: 800; font-size: 1.3rem; margin: 0 6px; }
+.ws-pic { position: relative; display: inline-flex; }
+.ws-pic[data-crossed]::after { content: ""; position: absolute; left: -2px; right: -2px; top: 50%; height: 3px; background: #dc2626; transform: rotate(-35deg); border-radius: 2px; }
+.ws-list li.ws-pictures .ws-blank { flex: 0 0 64px; min-width: 64px; }
 

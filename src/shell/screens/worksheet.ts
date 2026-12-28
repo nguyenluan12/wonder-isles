@@ -8,12 +8,14 @@ import { payWith, sheetNotes } from "../../content/money";
 import type { MoneyPayPayload } from "../../content/types";
 import type { ProfileProgress } from "../../platform/storage/model";
 import { generateMath } from "../../subjects/math/generator";
+import { mulberry32, randInt } from "../../lib/random";
 import { PATTERN_SKILL } from "../../subjects/math/patterns";
 
 /**
  * `unit`: đơn vị in sau ô trống (đo lường: "3 m = ___ cm").
  * `ruler`: vẽ thước với vật nằm trên đó — bé đọc rồi viết độ dài ("Bút chì dài ___ cm").
  * `sequence`: dãy số có quy luật, bé viết số tiếp theo ("3, 6, 12, 24, ___").
+ * `pictures`: phiếu của Mầm — vẽ các nhóm hình (`groups`), `crossed` hình cuối bị gạch (bớt đi); bé đếm rồi viết số.
  * `money`: vẽ tờ tiền — `pay`: các tờ trong ví (mỗi loại 2 tờ), bé khoanh tờ để trả đúng `answer` đồng; không thì bé cộng các tờ và viết tổng.
  * `clock`: vẽ mặt đồng hồ — `draw`: mặt trống, bé vẽ kim theo giờ ghi sẵn; không thì có kim, bé viết giờ. Đáp án là chữ (`answerText`).
  */
@@ -25,6 +27,7 @@ export type WorksheetProblem = {
   sequence?: true;
   clock?: { hour: number; minute: number; draw: boolean };
   money?: { notes: number[]; pay: boolean };
+  pictures?: { asset: string; groups: number[]; crossed?: number };
   /** Đáp án dạng chữ (vd. "3 giờ 30 phút") — in thay cho `answer` trong phần đáp án. */
   answerText?: string;
 };
@@ -74,7 +77,34 @@ function moneyLine(id: string, pay: MoneyPayPayload | null): WorksheetProblem | 
   return null;
 }
 
+/** Mầm cộng/trừ bằng hình: 8 câu, tổng trong 5 (mức 1), 7 (mức 2), 10 (từ mức 3). */
+const MAM_SHEET_LINES = 8;
+const MAM_THINGS = ["apple", "fish", "star", "duck", "ball", "orange", "bee", "chicken"];
+function pictureProblems(skillId: string, difficulty: Difficulty, seed: number): WorksheetProblem[] {
+  const rng = mulberry32(seed ^ 0x6d616d);
+  const max = difficulty === 1 ? 5 : difficulty === 2 ? 7 : 10;
+  const out: WorksheetProblem[] = [];
+  for (let i = 0; i < 200 && out.length < MAM_SHEET_LINES; i++) {
+    const asset = MAM_THINGS[i % MAM_THINGS.length]!;
+    if (skillId === "math.add") {
+      const a = randInt(rng, 1, max - 1);
+      const b = randInt(rng, 1, max - a);
+      const question = `${a} + ${b} =`;
+      if (out.some((p) => p.question === question)) continue;
+      out.push({ question, answer: a + b, pictures: { asset, groups: [a, b] } });
+    } else {
+      const a = randInt(rng, 2, max);
+      const b = randInt(rng, 1, a - 1);
+      const question = `${a} − ${b} =`;
+      if (out.some((p) => p.question === question)) continue;
+      out.push({ question, answer: a - b, pictures: { asset, groups: [a], crossed: b } });
+    }
+  }
+  return out;
+}
+
 export function worksheetProblems(skillId: string, tier: Tier, difficulty: Difficulty, seed: number, count = 12): WorksheetProblem[] {
+  if (tier === "mam" && (skillId === "math.add" || skillId === "math.sub")) return pictureProblems(skillId, difficulty, seed);
   const out: WorksheetProblem[] = [];
   const seen = new Set<string>();
   // Mầm làm bằng hình, không viết phép tính: phiếu dùng mức dễ nhất của Chồi.

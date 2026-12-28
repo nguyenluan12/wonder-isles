@@ -127,6 +127,30 @@ describe("printable worksheet", () => {
     }
   });
 
+  it("gives a Mầm child pictures to count instead of written sums: groups to add, crossed-out ones to take away", () => {
+    for (const d of [1, 3] as const) {
+      const add = worksheetProblems("math.add", "mam", d, 5);
+      expect(add).toHaveLength(8);
+      expect(new Set(add.map((p) => p.question)).size).toBe(8);
+      for (const p of add) {
+        const pic = p.pictures!;
+        expect(pic.groups).toHaveLength(2);
+        expect(pic.crossed).toBeUndefined();
+        expect(pic.groups[0]! + pic.groups[1]!).toBe(p.answer);
+        expect(p.answer).toBeLessThanOrEqual(d === 1 ? 5 : 10);
+      }
+      const sub = worksheetProblems("math.sub", "mam", d, 5);
+      for (const p of sub) {
+        const pic = p.pictures!;
+        expect(pic.groups).toHaveLength(1);
+        expect(pic.crossed).toBeGreaterThanOrEqual(1);
+        expect(pic.groups[0]! - pic.crossed!).toBe(p.answer);
+        expect(p.answer).toBeGreaterThanOrEqual(1);
+      }
+    }
+    expect(worksheetProblems("math.add", "choi", 1, 5).every((p) => !p.pictures)).toBe(true);
+  });
+
   it("prints number sequences with the next number left blank, even when the child is little", () => {
     for (const [tier, d] of [["mam", 1], ["choi", 1], ["tan", 5]] as const) {
       const problems = worksheetProblems("math.patterns", tier, d, 11, 8);

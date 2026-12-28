@@ -1,5 +1,6 @@
 import { ClockFace } from "../../minigames/clock-set";
 import { Note } from "../../minigames/money-pay";
+import { Asset } from "../components/Asset";
 import { RulerSvg } from "../../minigames/ruler-read";
 import { wideLine, type WorksheetProblem } from "./worksheet";
 
@@ -8,6 +9,24 @@ export const answerLabel = (p: WorksheetProblem) => (p.answerText ?? String(p.an
 
 /** Một dòng trên phiếu in: phép tính + ô trống + đơn vị; câu đo bằng thước có hình thước phía trên (chiếm cả hàng); câu đồng hồ có mặt đồng hồ. */
 export function WorksheetLine({ p }: { p: WorksheetProblem }) {
+  if (p.pictures) {
+    const { asset, groups, crossed = 0 } = p.pictures;
+    return (
+      <li className="ws-wide ws-pictures" aria-label={p.question}>
+        {groups.map((n, g) => (
+          <span key={g} className="ws-pic-group">
+            {g > 0 && <span className="ws-pic-op">+</span>}
+            {Array.from({ length: n }, (_, j) => (
+              <span key={j} className="ws-pic" data-crossed={g === 0 && j >= n - crossed ? "true" : undefined}>
+                <Asset k={asset} size="sm" decorative />
+              </span>
+            ))}
+          </span>
+        ))}
+        <span className="ws-pic-op">=</span> <span className="ws-blank" />
+      </li>
+    );
+  }
   if (p.money) {
     return (
       <li className="ws-wide ws-money">
