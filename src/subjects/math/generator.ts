@@ -17,6 +17,7 @@ import { generateShapes } from "./shapes";
 import { generatePatterns, PATTERN_SKILL } from "./patterns";
 import { generateMeasure, MEASURE_SKILLS } from "./measure";
 import { generateWorkshop, WORKSHOP_SKILLS } from "./workshop";
+import { TAP_SHARE, tapCountItem } from "./tapcount";
 
 export type MathOp = "+" | "-";
 export type Problem = { op: MathOp; a: number; b: number; answer: number; word: boolean };
@@ -230,6 +231,9 @@ export function generateMath(req: GenerateRequest): Item[] {
     if (req.tier === "mam" && (req.skillId === "math.add" || req.skillId === "math.sub") && dots() < DOTS_SHARE) {
       return [dotsItem(req.skillId, req.difficulty, dots)];
     }
+    // Bộ sinh riêng để các câu theo seed cũ giữ nguyên.
+    const tap = mulberry32(req.seed ^ 0x7a9c3b15);
+    if (req.tier === "mam" && req.skillId === "math.add" && tap() < TAP_SHARE) return [tapCountItem(req.skillId, req.difficulty, tap)];
   }
   if (req.skillId === "math.mul" || req.skillId === "math.div") return generateMulDiv(req);
   if (req.skillId === "math.shapes") return generateShapes(req);

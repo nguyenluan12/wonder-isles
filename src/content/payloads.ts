@@ -190,6 +190,16 @@ export const ClockSetPayloadSchema = z.object({
   move: z.enum(["hour", "both"]),
 });
 
+/** Chạm để đếm: 1–3 nhóm đồ vật (tổng ≤ 10), bé chạm từng cái để đếm rồi chọn số trong `choices` (có tổng, không trùng). */
+export const TapCountPayloadSchema = z
+  .object({
+    groups: z.array(z.object({ asset: z.string().min(1), count: z.number().int().min(1).max(10) })).min(1).max(3),
+    choices: z.array(z.number().int().min(0).max(20)).min(2).max(4),
+  })
+  .refine((p) => p.groups.reduce((s, g) => s + g.count, 0) <= 10, "at most 10 things to count")
+  .refine((p) => p.choices.includes(p.groups.reduce((s, g) => s + g.count, 0)), "the total must be one of the numbers")
+  .refine((p) => new Set(p.choices).size === p.choices.length, "numbers must differ");
+
 /** Trả tiền: bé chạm các tờ trong ví (mỗi loại dùng bao nhiêu tờ cũng được) để trả đúng `price`; có hình món hàng. */
 export const MoneyPayPayloadSchema = z
   .object({
@@ -264,4 +274,5 @@ export const PAYLOAD_SCHEMAS: Record<MiniGameType, z.ZodType> = {
   "pattern-next": PatternNextPayloadSchema,
   "clock-set": ClockSetPayloadSchema,
   "money-pay": MoneyPayPayloadSchema,
+  "tap-count": TapCountPayloadSchema,
 };

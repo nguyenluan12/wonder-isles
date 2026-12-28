@@ -612,6 +612,53 @@ describe("thermometer-read", () => {
   });
 });
 
+describe("tap-count", () => {
+  const payload = { groups: [{ asset: "apple", count: 3 }, { asset: "apple", count: 2 }], choices: [4, 5, 3] };
+  const things = () => within(screen.getByRole("group", { name: "Chạm để đếm" })).getAllByRole("button");
+
+  it("numbers each thing as the child taps it and says the number aloud; tapping again does not count twice", () => {
+    const said: string[] = [];
+    vi.stubGlobal("SpeechSynthesisUtterance", class { constructor(public text: string) {} });
+    vi.stubGlobal("speechSynthesis", { speak: (u: { text: string }) => said.push(u.text), cancel() {}, getVoices: () => [] });
+    renderPlugin(makeItem("tap-count", payload));
+    expect(things()).toHaveLength(5);
+    fireEvent.click(things()[0]!);
+    fireEvent.click(things()[0]!);
+    fireEvent.click(things()[3]!);
+    expect(screen.getByRole("button", { name: "Đã đếm 1" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Đã đếm 2" })).toBeInTheDocument();
+    expect(said).toEqual(["một", "hai"]);
+    fireEvent.click(screen.getByRole("button", { name: "Đếm lại" }));
+    expect(screen.queryByRole("button", { name: "Đã đếm 1" })).toBeNull();
+    vi.unstubAllGlobals();
+  });
+
+  it("grades the number: all of them is right, only one group is its own mistake", () => {
+    const { onAnswer } = renderPlugin(makeItem("tap-count", payload));
+    fireEvent.click(screen.getByRole("button", { name: "3" }));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "count.only-one-group" });
+    fireEvent.click(screen.getByRole("button", { name: "4" }));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "count.sequence" });
+    fireEvent.click(screen.getByRole("button", { name: "5" }));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: true });
+  });
+
+  it("at hint level 3 drops a wrong number and lights up the answer", () => {
+    renderPlugin(makeItem("tap-count", payload), 3);
+    expect(screen.getByRole("button", { name: "5" })).toHaveAttribute("data-hint", "true");
+    // Bậc 2 trở lên bỏ bớt một số sai.
+    expect(screen.queryByRole("button", { name: "4" })).toBeNull();
+    expect(screen.getByRole("button", { name: "3" })).not.toHaveAttribute("data-hint");
+  });
+
+  it("keeps to at most 10 things and the answer among the numbers", () => {
+    const schema = getPlugin("tap-count").payloadSchema;
+    expect(schema.safeParse(payload).success).toBe(true);
+    expect(schema.safeParse({ ...payload, choices: [4, 6, 3] }).success).toBe(false);
+    expect(schema.safeParse({ groups: [{ asset: "apple", count: 7 }, { asset: "pear", count: 4 }], choices: [11, 10] }).success).toBe(false);
+  });
+});
+
 describe("money-pay", () => {
   const payload = { price: 7000, notes: [1000, 2000, 5000, 10000], asset: "candy", name: "gói kẹo" };
   const wallet = () => screen.getByRole("group", { name: "Ví của em" });

@@ -204,3 +204,32 @@ describe("connect-the-dots", () => {
     expect(kinds({ skillId: "math.add", tier: "tan", difficulty: 2, count: 1 })).not.toContain("connect-dots");
   });
 });
+
+describe("tap to count (Mầm)", () => {
+  const items = (difficulty: Difficulty, n = 400) =>
+    Array.from({ length: n }, (_, seed) => generateMath({ skillId: "math.add", tier: "mam", difficulty, count: 1, seed })[0]!).filter((i) => i.minigame === "tap-count");
+
+  it("asks a Mầm child to tap and count now and then: one group at first, two groups to add later, never past 10", () => {
+    for (const d of [1, 2, 3, 4, 5] as const) {
+      const got = items(d);
+      expect(got.length, `d${d}`).toBeGreaterThan(40);
+      for (const item of got) {
+        const r = validateItem(item);
+        expect(r.ok, r.ok ? "" : r.error).toBe(true);
+        const p = item.payload as { groups: { count: number }[]; choices: number[] };
+        const total = p.groups.reduce((s, g) => s + g.count, 0);
+        expect(total).toBeLessThanOrEqual(d === 1 ? 5 : d === 2 ? 7 : 10);
+        expect(p.groups).toHaveLength(d === 1 ? 1 : 2);
+        expect(item.prompt).not.toMatch(/\d/);
+        expect(item.hints[2]).toContain(String(total));
+      }
+    }
+  });
+
+  it("stays out of printed worksheets and other tiers", () => {
+    const kinds = (req: Omit<Parameters<typeof generateMath>[0], "seed">) => Array.from({ length: 200 }, (_, seed) => generateMath({ ...req, seed })[0]!.minigame);
+    expect(kinds({ skillId: "math.add", tier: "mam", difficulty: 2, count: 2 })).not.toContain("tap-count");
+    expect(kinds({ skillId: "math.add", tier: "choi", difficulty: 2, count: 1 })).not.toContain("tap-count");
+    expect(kinds({ skillId: "math.sub", tier: "mam", difficulty: 2, count: 1 })).not.toContain("tap-count");
+  });
+});
