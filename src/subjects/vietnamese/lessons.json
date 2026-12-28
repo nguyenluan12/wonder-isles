@@ -74,6 +74,27 @@
             "answerId": "fish"
           }
         }
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.lang-chu-cai.mam.2",
+          "skillId": "vi.letters",
+          "tier": "mam",
+          "difficulty": 1,
+          "minigame": "trace-letter",
+          "prompt": "Tô chữ o nhé — chữ o tròn như quả trứng! Bắt đầu ở chấm xanh rồi kéo ngón tay một vòng.",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Bắt đầu ở chấm xanh số 1 nhé.",
+            "Tô theo nét mờ: xong nét số 1 rồi mới tới nét số 2.",
+            "Nhìn chấm tím chạy, rồi tô theo nhé!"
+          ],
+          "payload": {
+            "letter": "o",
+            "say": "o"
+          }
+        }
       }
     ]
   },

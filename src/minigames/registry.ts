@@ -18,6 +18,7 @@ import { patternNextPlugin } from "./pattern-next";
 import { clockSetPlugin } from "./clock-set";
 import { moneyPayPlugin } from "./money-pay";
 import { tapCountPlugin } from "./tap-count";
+import { traceLetterPlugin } from "./trace-letter";
 import type { MiniGamePlugin } from "./types";
 
 /** Thêm kiểu chơi mới: tạo thư mục plugin và thêm một dòng ở đây. */
@@ -41,6 +42,7 @@ const PLUGINS = {
   "clock-set": clockSetPlugin,
   "money-pay": moneyPayPlugin,
   "tap-count": tapCountPlugin,
+  "trace-letter": traceLetterPlugin,
 } satisfies { [K in MiniGameType]: MiniGamePlugin<never> | MiniGamePlugin<any> };
 
 export function getPlugin(type: MiniGameType): MiniGamePlugin<unknown> {

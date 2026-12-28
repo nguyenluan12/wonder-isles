@@ -19170,5 +19170,365 @@
       ],
       "answerId": "dog"
     }
+  },
+  {
+    "id": "vi.mam.143",
+    "skillId": "vi.letters",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "trace-letter",
+    "prompt": "Tô chữ o nhé! Kéo ngón tay theo nét mờ.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bắt đầu ở chấm xanh số 1 nhé.",
+      "Tô theo nét mờ: xong nét số 1 rồi mới tới nét số 2.",
+      "Nhìn chấm tím chạy, rồi tô theo nhé!"
+    ],
+    "payload": {
+      "letter": "o",
+      "say": "o"
+    }
+  },
+  {
+    "id": "vi.mam.144",
+    "skillId": "vi.letters",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "trace-letter",
+    "prompt": "Tô chữ a nhé! Kéo ngón tay theo nét mờ.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bắt đầu ở chấm xanh số 1 nhé.",
+      "Tô theo nét mờ: xong nét số 1 rồi mới tới nét số 2.",
+      "Nhìn chấm tím chạy, rồi tô theo nhé!"
+    ],
+    "payload": {
+      "letter": "a",
+      "say": "a"
+    }
+  },
+  {
+    "id": "vi.mam.145",
+    "skillId": "vi.letters",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "trace-letter",
+    "prompt": "Tô chữ c nhé! Kéo ngón tay theo nét mờ.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bắt đầu ở chấm xanh số 1 nhé.",
+      "Tô theo nét mờ: xong nét số 1 rồi mới tới nét số 2.",
+      "Nhìn chấm tím chạy, rồi tô theo nhé!"
+    ],
+    "payload": {
+      "letter": "c",
+      "say": "cờ"
+    }
+  },
+  {
+    "id": "vi.mam.146",
+    "skillId": "vi.letters",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "trace-letter",
+    "prompt": "Tô chữ i nhé! Kéo ngón tay theo nét mờ.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bắt đầu ở chấm xanh số 1 nhé.",
+      "Tô theo nét mờ: xong nét số 1 rồi mới tới nét số 2.",
+      "Nhìn chấm tím chạy, rồi tô theo nhé!"
+    ],
+    "payload": {
+      "letter": "i",
+      "say": "i"
+    }
+  },
+  {
+    "id": "vi.mam.147",
+    "skillId": "vi.letters",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "trace-letter",
+    "prompt": "Tô chữ l nhé! Kéo ngón tay theo nét mờ.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bắt đầu ở chấm xanh số 1 nhé.",
+      "Tô theo nét mờ: xong nét số 1 rồi mới tới nét số 2.",
+      "Nhìn chấm tím chạy, rồi tô theo nhé!"
+    ],
+    "payload": {
+      "letter": "l",
+      "say": "lờ"
+    }
+  },
+  {
+    "id": "vi.mam.148",
+    "skillId": "vi.letters",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "trace-letter",
+    "prompt": "Tô chữ b nhé! Kéo ngón tay theo nét mờ.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bắt đầu ở chấm xanh số 1 nhé.",
+      "Tô theo nét mờ: xong nét số 1 rồi mới tới nét số 2.",
+      "Nhìn chấm tím chạy, rồi tô theo nhé!"
+    ],
+    "payload": {
+      "letter": "b",
+      "say": "bờ"
+    }
+  },
+  {
+    "id": "vi.mam.149",
+    "skillId": "vi.letters",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "trace-letter",
+    "prompt": "Tô chữ d nhé! Kéo ngón tay theo nét mờ.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bắt đầu ở chấm xanh số 1 nhé.",
+      "Tô theo nét mờ: xong nét số 1 rồi mới tới nét số 2.",
+      "Nhìn chấm tím chạy, rồi tô theo nhé!"
+    ],
+    "payload": {
+      "letter": "d",
+      "say": "dờ"
+    }
+  },
+  {
+    "id": "vi.mam.150",
+    "skillId": "vi.letters",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "trace-letter",
+    "prompt": "Tô chữ đ nhé! Kéo ngón tay theo nét mờ.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bắt đầu ở chấm xanh số 1 nhé.",
+      "Tô theo nét mờ: xong nét số 1 rồi mới tới nét số 2.",
+      "Nhìn chấm tím chạy, rồi tô theo nhé!"
+    ],
+    "payload": {
+      "letter": "đ",
+      "say": "đờ"
+    }
+  },
+  {
+    "id": "vi.mam.151",
+    "skillId": "vi.letters",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "trace-letter",
+    "prompt": "Tô chữ e nhé! Kéo ngón tay theo nét mờ.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bắt đầu ở chấm xanh số 1 nhé.",
+      "Tô theo nét mờ: xong nét số 1 rồi mới tới nét số 2.",
+      "Nhìn chấm tím chạy, rồi tô theo nhé!"
+    ],
+    "payload": {
+      "letter": "e",
+      "say": "e"
+    }
+  },
+  {
+    "id": "vi.mam.152",
+    "skillId": "vi.letters",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "trace-letter",
+    "prompt": "Tô chữ u nhé! Kéo ngón tay theo nét mờ.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bắt đầu ở chấm xanh số 1 nhé.",
+      "Tô theo nét mờ: xong nét số 1 rồi mới tới nét số 2.",
+      "Nhìn chấm tím chạy, rồi tô theo nhé!"
+    ],
+    "payload": {
+      "letter": "u",
+      "say": "u"
+    }
+  },
+  {
+    "id": "vi.choi.146",
+    "skillId": "vi.letters",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "trace-letter",
+    "prompt": "Tô chữ ă nhé! Kéo ngón tay theo nét mờ.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bắt đầu ở chấm xanh số 1 nhé.",
+      "Tô theo nét mờ: xong nét số 1 rồi mới tới nét số 2.",
+      "Nhìn chấm tím chạy, rồi tô theo nhé!"
+    ],
+    "payload": {
+      "letter": "ă",
+      "say": "á"
+    }
+  },
+  {
+    "id": "vi.choi.147",
+    "skillId": "vi.letters",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "trace-letter",
+    "prompt": "Tô chữ â nhé! Kéo ngón tay theo nét mờ.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bắt đầu ở chấm xanh số 1 nhé.",
+      "Tô theo nét mờ: xong nét số 1 rồi mới tới nét số 2.",
+      "Nhìn chấm tím chạy, rồi tô theo nhé!"
+    ],
+    "payload": {
+      "letter": "â",
+      "say": "ớ"
+    }
+  },
+  {
+    "id": "vi.choi.148",
+    "skillId": "vi.letters",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "trace-letter",
+    "prompt": "Tô chữ ê nhé! Kéo ngón tay theo nét mờ.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bắt đầu ở chấm xanh số 1 nhé.",
+      "Tô theo nét mờ: xong nét số 1 rồi mới tới nét số 2.",
+      "Nhìn chấm tím chạy, rồi tô theo nhé!"
+    ],
+    "payload": {
+      "letter": "ê",
+      "say": "ê"
+    }
+  },
+  {
+    "id": "vi.choi.149",
+    "skillId": "vi.letters",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "trace-letter",
+    "prompt": "Tô chữ ô nhé! Kéo ngón tay theo nét mờ.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bắt đầu ở chấm xanh số 1 nhé.",
+      "Tô theo nét mờ: xong nét số 1 rồi mới tới nét số 2.",
+      "Nhìn chấm tím chạy, rồi tô theo nhé!"
+    ],
+    "payload": {
+      "letter": "ô",
+      "say": "ô"
+    }
+  },
+  {
+    "id": "vi.choi.150",
+    "skillId": "vi.letters",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "trace-letter",
+    "prompt": "Tô chữ ơ nhé! Kéo ngón tay theo nét mờ.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bắt đầu ở chấm xanh số 1 nhé.",
+      "Tô theo nét mờ: xong nét số 1 rồi mới tới nét số 2.",
+      "Nhìn chấm tím chạy, rồi tô theo nhé!"
+    ],
+    "payload": {
+      "letter": "ơ",
+      "say": "ơ"
+    }
+  },
+  {
+    "id": "vi.choi.151",
+    "skillId": "vi.letters",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "trace-letter",
+    "prompt": "Tô chữ ư nhé! Kéo ngón tay theo nét mờ.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bắt đầu ở chấm xanh số 1 nhé.",
+      "Tô theo nét mờ: xong nét số 1 rồi mới tới nét số 2.",
+      "Nhìn chấm tím chạy, rồi tô theo nhé!"
+    ],
+    "payload": {
+      "letter": "ư",
+      "say": "ư"
+    }
+  },
+  {
+    "id": "vi.choi.152",
+    "skillId": "vi.letters",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "trace-letter",
+    "prompt": "Tô chữ g nhé! Kéo ngón tay theo nét mờ.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bắt đầu ở chấm xanh số 1 nhé.",
+      "Tô theo nét mờ: xong nét số 1 rồi mới tới nét số 2.",
+      "Nhìn chấm tím chạy, rồi tô theo nhé!"
+    ],
+    "payload": {
+      "letter": "g",
+      "say": "gờ"
+    }
+  },
+  {
+    "id": "vi.choi.153",
+    "skillId": "vi.letters",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "trace-letter",
+    "prompt": "Tô chữ k nhé! Kéo ngón tay theo nét mờ.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bắt đầu ở chấm xanh số 1 nhé.",
+      "Tô theo nét mờ: xong nét số 1 rồi mới tới nét số 2.",
+      "Nhìn chấm tím chạy, rồi tô theo nhé!"
+    ],
+    "payload": {
+      "letter": "k",
+      "say": "ca"
+    }
+  },
+  {
+    "id": "vi.choi.154",
+    "skillId": "vi.letters",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "trace-letter",
+    "prompt": "Tô chữ m nhé! Kéo ngón tay theo nét mờ.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bắt đầu ở chấm xanh số 1 nhé.",
+      "Tô theo nét mờ: xong nét số 1 rồi mới tới nét số 2.",
+      "Nhìn chấm tím chạy, rồi tô theo nhé!"
+    ],
+    "payload": {
+      "letter": "m",
+      "say": "mờ"
+    }
+  },
+  {
+    "id": "vi.choi.155",
+    "skillId": "vi.letters",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "trace-letter",
+    "prompt": "Tô chữ y nhé! Kéo ngón tay theo nét mờ.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bắt đầu ở chấm xanh số 1 nhé.",
+      "Tô theo nét mờ: xong nét số 1 rồi mới tới nét số 2.",
+      "Nhìn chấm tím chạy, rồi tô theo nhé!"
+    ],
+    "payload": {
+      "letter": "y",
+      "say": "i dài"
+    }
   }
 ]

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { LETTER_STROKES } from "./letters";
 import { MONEY_MAX, payWith, VN_NOTES } from "./money";
 import { SpeechLangSchema, VisualSchema } from "./schema";
 import type { MiniGameType } from "./types";
@@ -202,6 +203,12 @@ export const TapCountPayloadSchema = z
   .refine((p) => p.choices.includes(p.groups.reduce((s, g) => s + g.count, 0)), "the total must be one of the numbers")
   .refine((p) => new Set(p.choices).size === p.choices.length, "numbers must differ");
 
+/** Tô chữ: bé kéo ngón tay theo các nét của một chữ thường (nét lấy từ `LETTER_STROKES`); `say` đọc khi tô xong. */
+export const TraceLetterPayloadSchema = z.object({
+  letter: z.string().refine((l) => l in LETTER_STROKES, "a letter with strokes in content/letters.ts"),
+  say: z.string().min(1).optional(),
+});
+
 /** Trả tiền: bé chạm các tờ trong ví (mỗi loại dùng bao nhiêu tờ cũng được) để trả đúng `price`; có hình món hàng. */
 export const MoneyPayPayloadSchema = z
   .object({
@@ -277,4 +284,5 @@ export const PAYLOAD_SCHEMAS: Record<MiniGameType, z.ZodType> = {
   "clock-set": ClockSetPayloadSchema,
   "money-pay": MoneyPayPayloadSchema,
   "tap-count": TapCountPayloadSchema,
+  "trace-letter": TraceLetterPayloadSchema,
 };

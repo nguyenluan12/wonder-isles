@@ -867,3 +867,51 @@ describe("sort-bins", () => {
     expect(bin(/^Bị hút/)).toHaveAttribute("data-hint", "true");
   });
 });
+
+describe("trace-letter", () => {
+  const pad = () => screen.getByRole("img", { name: /Tô chữ/ }) as unknown as SVGSVGElement;
+  const fitPad = () => {
+    // Khung SVG 100×140 trùng tọa độ màn hình, để điểm chạm = điểm trong khung.
+    pad().getBoundingClientRect = () => ({ left: 0, top: 0, width: 100, height: 140, right: 100, bottom: 140, x: 0, y: 0, toJSON() {} }) as DOMRect;
+  };
+  const traceStroke = (stroke: { x: number; y: number }[]) => {
+    fireEvent.pointerDown(pad(), { clientX: stroke[0]!.x, clientY: stroke[0]!.y, pointerId: 1 });
+    for (const p of stroke.slice(1)) fireEvent.pointerMove(pad(), { clientX: p.x, clientY: p.y, pointerId: 1 });
+    fireEvent.pointerUp(pad(), { pointerId: 1 });
+  };
+
+  it("finishes the letter once the finger has gone over every stroke", async () => {
+    const { letterCheckpoints } = await import("../content/letters");
+    vi.useFakeTimers();
+    const { onAnswer } = renderPlugin(makeItem("trace-letter", { letter: "a", say: "a" }));
+    fitPad();
+    const [bowl, stem] = letterCheckpoints("a");
+    traceStroke(bowl!);
+    expect(pad().querySelectorAll('[data-stroke-done="true"]')).toHaveLength(1);
+    act(() => vi.advanceTimersByTime(2000));
+    expect(onAnswer).not.toHaveBeenCalled();
+    traceStroke(stem!);
+    act(() => vi.advanceTimersByTime(2000));
+    expect(onAnswer).toHaveBeenCalledWith({ correct: true });
+    vi.useRealTimers();
+  });
+
+  it("does not count a scribble far from the letter, and can start again", async () => {
+    const { letterCheckpoints } = await import("../content/letters");
+    const { onAnswer } = renderPlugin(makeItem("trace-letter", { letter: "l" }));
+    fitPad();
+    traceStroke([{ x: 90, y: 10 }, { x: 95, y: 130 }]);
+    expect(pad().querySelectorAll('[data-hit="true"]')).toHaveLength(0);
+    traceStroke(letterCheckpoints("l")[0]!.slice(0, 5));
+    expect(pad().querySelectorAll('[data-hit="true"]').length).toBeGreaterThan(0);
+    fireEvent.click(screen.getByRole("button", { name: "Tô lại" }));
+    expect(pad().querySelectorAll('[data-hit="true"]')).toHaveLength(0);
+    expect(onAnswer).not.toHaveBeenCalled();
+  });
+
+  it("numbers where each stroke starts, and shows the way at the top hint", () => {
+    renderPlugin(makeItem("trace-letter", { letter: "t" }), 3);
+    expect(pad().querySelectorAll(".trace-start")).toHaveLength(2);
+    expect(pad().querySelectorAll('[data-hint="true"]')).toHaveLength(1);
+  });
+});

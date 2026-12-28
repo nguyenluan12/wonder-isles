@@ -51,9 +51,11 @@ export function DevGallery() {
         <ClockDemo move="both" />
       </section>
       <section className="dev-money">
-        <h2>Trả tiền · Chạm để đếm</h2>
+        <h2>Trả tiền · Chạm để đếm · Tô chữ</h2>
         <MoneyDemo />
         <TapCountDemo />
+        <TraceDemo letter="đ" hintLevel={2} />
+        <TraceDemo letter="m" hintLevel={3} />
       </section>
       <section className="dev-pattern">
         <h2>Tìm quy luật</h2>
@@ -172,6 +174,12 @@ function TapCountDemo() {
   const { Component } = getPlugin("tap-count");
   const item = { id: "dev.tap", skillId: "math.add", tier: "mam", difficulty: 3, minigame: "tap-count", prompt: "?", hints: ["", "", ""], payload: { groups: [{ asset: "duck", count: 4 }, { asset: "duck", count: 3 }], choices: [6, 7, 4] } };
   return <Component item={item as never} tier="mam" hintLevel={0} onAnswer={() => undefined} />;
+}
+
+function TraceDemo({ letter, hintLevel }: { letter: string; hintLevel: 2 | 3 }) {
+  const { Component } = getPlugin("trace-letter");
+  const item = { id: `dev.trace.${letter}`, skillId: "vi.letters", tier: "mam", difficulty: 1, minigame: "trace-letter", prompt: "?", hints: ["", "", ""], payload: { letter } };
+  return <Component item={item as never} tier="mam" hintLevel={hintLevel} onAnswer={() => undefined} />;
 }
 
 function PatternDemo({ tier }: { tier: "mam" | "tan" }) {

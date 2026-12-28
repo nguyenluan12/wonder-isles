@@ -30,6 +30,7 @@ import type {
   ClockSetPayloadSchema,
   MoneyPayPayloadSchema,
   TapCountPayloadSchema,
+  TraceLetterPayloadSchema,
   FloatSinkPayloadSchema,
   ListenChoosePayloadSchema,
   MultipleChoicePayloadSchema,
@@ -70,6 +71,7 @@ export type PatternNextPayload = z.infer<typeof PatternNextPayloadSchema>;
 export type ClockSetPayload = z.infer<typeof ClockSetPayloadSchema>;
 export type MoneyPayPayload = z.infer<typeof MoneyPayPayloadSchema>;
 export type TapCountPayload = z.infer<typeof TapCountPayloadSchema>;
+export type TraceLetterPayload = z.infer<typeof TraceLetterPayloadSchema>;
 export type OrderSequencePayload = z.infer<typeof OrderSequencePayloadSchema>;
 export type ListenChoosePayload = z.infer<typeof ListenChoosePayloadSchema>;
 export type FloatSinkPayload = z.infer<typeof FloatSinkPayloadSchema>;

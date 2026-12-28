@@ -355,7 +355,10 @@
     "tapCount": "Chạm để đếm",
     "countMe": "Chạm để đếm",
     "counted": "Đã đếm {{n}}",
-    "countAgain": "Đếm lại"
+    "countAgain": "Đếm lại",
+    "traceLetter": "Tô chữ {{letter}}",
+    "traceAgain": "Tô lại",
+    "traceStart": "Nét {{n}} bắt đầu ở đây"
   },
   "placement": {
     "title": "Kiểm tra hành trang!",

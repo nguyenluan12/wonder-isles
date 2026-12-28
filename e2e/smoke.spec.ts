@@ -33,6 +33,27 @@ test.beforeEach(async ({ page }) => {
  * Chạm lựa chọn còn bật đầu tiên cho đến khi `done` xuất hiện (lựa chọn sai sẽ bị khóa).
  * Lật thẻ: lật thẻ úp đầu tiên rồi dò lần lượt các thẻ úp khác (cặp sai tự úp lại).
  */
+/** Tô chữ: kéo chuột qua các điểm mốc của từng nét (theo thứ tự nét). */
+async function traceLetter(page: Page) {
+  const pad = page.locator(".trace-pad:not([data-finished])").first();
+  const strokes = await pad.locator("[data-cp]").evaluateAll((els) => {
+    const by: Record<string, [number, number][]> = {};
+    for (const e of els as HTMLElement[]) {
+      const r = e.getBoundingClientRect();
+      (by[e.dataset.stroke!] ??= []).push([r.x + r.width / 2, r.y + r.height / 2]);
+    }
+    return Object.keys(by)
+      .sort((a, b) => Number(a) - Number(b))
+      .map((k) => by[k]!);
+  });
+  for (const pts of strokes) {
+    await page.mouse.move(pts[0]![0], pts[0]![1]);
+    await page.mouse.down();
+    for (const [x, y] of pts.slice(1)) await page.mouse.move(x, y, { steps: 2 });
+    await page.mouse.up();
+  }
+}
+
 async function answerUntil(page: Page, done: () => Promise<boolean>, maxTaps = 80) {
   let probe = 0;
   let peeks = 0;
@@ -51,6 +72,11 @@ async function answerUntil(page: Page, done: () => Promise<boolean>, maxTaps = 8
       await down[0]!.click();
       await down[1 + (probe++ % (down.length - 1))]!.click();
       await page.waitForTimeout(1100);
+      continue;
+    }
+    if (await page.locator(".trace-pad:not([data-finished])").first().isVisible().catch(() => false)) {
+      await traceLetter(page);
+      await page.waitForTimeout(1000);
       continue;
     }
     const choice = page.locator("[data-choice]:not([disabled])").first();
