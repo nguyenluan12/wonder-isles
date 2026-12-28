@@ -17487,5 +17487,305 @@
       ],
       "answerId": "a"
     }
+  },
+  {
+    "id": "life.choi.346",
+    "skillId": "life.nature",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Sâu bướm lớn lên sẽ biến thành con gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Sâu nằm trong kén một thời gian.",
+      "Khi ra khỏi kén, nó có đôi cánh đẹp.",
+      "Con bướm!"
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "caterpillar",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "asset": "bee",
+          "errorTag": "life.animals"
+        },
+        {
+          "id": "a",
+          "asset": "butterfly"
+        },
+        {
+          "id": "w1",
+          "asset": "bird",
+          "errorTag": "life.animals"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.347",
+    "skillId": "life.nature",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Con nào sống được ở sa mạc nóng và khô?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nơi đó rất ít nước.",
+      "Con vật này có bướu trên lưng.",
+      "Con lạc đà!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "asset": "penguin",
+          "errorTag": "life.animals"
+        },
+        {
+          "id": "w1",
+          "asset": "fish",
+          "errorTag": "life.animals"
+        },
+        {
+          "id": "a",
+          "asset": "camel"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.348",
+    "skillId": "life.nature",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Con nào sống ở nơi băng tuyết lạnh giá?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nơi đó trắng xóa toàn băng.",
+      "Con vật có bộ lông trắng, dày.",
+      "Gấu trắng Bắc Cực!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "asset": "polar-bear"
+        },
+        {
+          "id": "w0",
+          "asset": "camel",
+          "errorTag": "life.animals"
+        },
+        {
+          "id": "w1",
+          "asset": "lizard",
+          "errorTag": "life.animals"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.349",
+    "skillId": "life.nature",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Em làm gì để giữ cho rừng và công viên sạch đẹp?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Rác làm bẩn đất và nước.",
+      "Con vật có thể ăn phải rác.",
+      "Bỏ rác đúng nơi quy định."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "trash",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Vứt rác xuống suối",
+          "errorTag": "life.plants"
+        },
+        {
+          "id": "a",
+          "text": "Bỏ rác đúng nơi quy định"
+        },
+        {
+          "id": "w1",
+          "text": "Bẻ cành cây chơi",
+          "errorTag": "life.plants"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.350",
+    "skillId": "life.nature",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Vì sao không nên bắt chim non ra khỏi tổ?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chim non còn nhỏ, chưa biết bay.",
+      "Chim mẹ mang mồi về nuôi con.",
+      "Chim non cần chim mẹ chăm sóc."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "bird",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Vì chim non biết bay rồi",
+          "errorTag": "life.animals"
+        },
+        {
+          "id": "w1",
+          "text": "Vì tổ chim rất đẹp",
+          "errorTag": "life.animals"
+        },
+        {
+          "id": "a",
+          "text": "Vì chim non cần chim mẹ chăm sóc"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.351",
+    "skillId": "life.weather",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Mặt Trời mọc ở hướng nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Buổi sáng, Mặt Trời hiện ra ở một phía.",
+      "Buổi chiều nó lặn ở phía ngược lại.",
+      "Mặt Trời mọc ở hướng Đông."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "sun",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Hướng Đông"
+        },
+        {
+          "id": "w0",
+          "text": "Hướng Tây",
+          "errorTag": "life.weather"
+        },
+        {
+          "id": "w1",
+          "text": "Hướng Bắc",
+          "errorTag": "life.weather"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.352",
+    "skillId": "life.weather",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Nước mưa từ đâu mà có?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nước ở sông, biển bay hơi lên cao.",
+      "Hơi nước tụ lại thành mây.",
+      "Mây nặng hạt thì rơi xuống thành mưa."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "rain",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Từ Mặt Trăng rơi xuống",
+          "errorTag": "life.weather"
+        },
+        {
+          "id": "a",
+          "text": "Từ hơi nước tụ thành mây"
+        },
+        {
+          "id": "w1",
+          "text": "Từ cây xanh phun lên",
+          "errorTag": "life.weather"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.353",
+    "skillId": "life.weather",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Bão sắp đến, gia đình em nên làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bão có gió rất mạnh và mưa to.",
+      "Cần chuẩn bị và ở nơi an toàn.",
+      "Ở trong nhà, chằng chống cửa, nghe tin thời tiết."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "wind",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Ra biển ngắm sóng",
+          "errorTag": "life.weather"
+        },
+        {
+          "id": "w1",
+          "text": "Đi thả diều",
+          "errorTag": "life.weather"
+        },
+        {
+          "id": "a",
+          "text": "Ở trong nhà, chằng chống cửa, nghe tin thời tiết"
+        }
+      ],
+      "answerId": "a"
+    }
   }
 ]
