@@ -1,11 +1,48 @@
 import { assetDef } from "../../../assets/theme";
 import { questionProblem, type CustomQuestion } from "../../../content/custom";
-import type { ClockSetPayload, Item, MultipleChoicePayload, Region, SubjectModule, ThermometerReadPayload, Tier } from "../../../content/types";
+import type { Card, ClockSetPayload, DragMatchPayload, Item, MultipleChoicePayload, OrderSequencePayload, Region, SortBinsPayload, SubjectModule, ThermometerReadPayload, Tier } from "../../../content/types";
 import { thermoContext } from "../../../content/thermo";
 import { mulberry32, shuffle } from "../../../lib/random";
 
-const usable = (s: SubjectModule, region: Region, tier: Tier) =>
-  (s.items ?? []).filter((i) => (i.minigame === "multiple-choice" || i.minigame === "thermometer-read" || i.minigame === "clock-set") && i.tier === tier && region.skills.includes(i.skillId));
+const COPYABLE = new Set(["multiple-choice", "thermometer-read", "clock-set", "order-sequence", "drag-match", "memory-flip", "sort-bins"]);
+const usable = (s: SubjectModule, region: Region, tier: Tier) => (s.items ?? []).filter((i) => COPYABLE.has(i.minigame) && i.tier === tier && region.skills.includes(i.skillId));
+
+/** Chữ của một thẻ: chữ có sẵn, không thì tên hình. Thẻ lặp hình nhiều lần (3 quả táo) không chép được → null. */
+const cardText = (c: Card) => ((c.count ?? 1) > 1 ? null : (c.text ?? (c.asset ? assetDef(c.asset).label : null)));
+const english = (item: Item) => (item.promptLang === "en-US" ? { lang: "en-US" as const } : {});
+
+/** Sắp xếp → `order`; nối cặp, lật thẻ → `pairs`; xếp nhóm → `groups` (giữ hình). Không chép được thì null. */
+function structuredQuestion(item: Item): Omit<CustomQuestion, "id"> | null {
+  if (item.minigame === "order-sequence") {
+    const p = item.payload as OrderSequencePayload;
+    return { kind: "order", prompt: item.prompt, answers: [...p.tokens], ...(p.lang === "en-US" ? { lang: "en-US" as const } : english(item)) };
+  }
+  if (item.minigame === "drag-match" || item.minigame === "memory-flip") {
+    const pairs = (item.payload as DragMatchPayload).pairs.map((p) => {
+      const left = cardText(p.left);
+      const right = cardText(p.right);
+      return left && right ? { left, right, ...(p.left.asset ? { leftImage: p.left.asset } : {}), ...(p.right.asset ? { rightImage: p.right.asset } : {}) } : null;
+    });
+    if (pairs.some((p) => !p)) return null;
+    return { kind: "pairs", prompt: item.prompt, answers: [], pairs: pairs as NonNullable<(typeof pairs)[number]>[], ...english(item) };
+  }
+  if (item.minigame === "sort-bins") {
+    const p = item.payload as SortBinsPayload;
+    const groups = p.bins.map((b) => {
+      const cards = p.items.filter((i) => i.bin === b.id).map((i) => ({ text: cardText(i.card), image: i.card.asset ?? null }));
+      return { name: b.label, items: cards.map((c) => c.text), images: cards.map((c) => c.image) };
+    });
+    if (groups.some((g) => g.items.some((t) => !t))) return null;
+    return {
+      kind: "groups",
+      prompt: item.prompt,
+      answers: [],
+      groups: groups.map((g) => ({ name: g.name, items: g.items as string[], ...(g.images.some(Boolean) ? { images: g.images } : {}) })),
+      ...english(item),
+    };
+  }
+  return null;
+}
 
 /** Câu đọc nhiệt kế → câu `thermo` (thang ngoài danh sách dựng sẵn sẽ bị lọc bỏ; hình gợi ý lạ thì bỏ hình). */
 function thermoQuestion(item: Item): Omit<CustomQuestion, "id"> {
@@ -14,7 +51,7 @@ function thermoQuestion(item: Item): Omit<CustomQuestion, "id"> {
   return { kind: "thermo", prompt: item.prompt, answers: [], thermo: { min, max, step, value, ...hint } };
 }
 
-/** Các vùng có câu trắc nghiệm (hoặc đọc nhiệt kế) soạn sẵn cho dải tuổi (Toán dùng "Tạo nhanh đề Toán" riêng). */
+/** Các vùng có câu chép được (trắc nghiệm, nhiệt kế, đồng hồ, sắp xếp, nối cặp, lật thẻ, xếp nhóm) soạn sẵn cho dải tuổi (Toán dùng "Tạo nhanh đề Toán" riêng). */
 export function bankRegions(subjects: readonly SubjectModule[], tier: Tier): { subject: SubjectModule; region: Region; count: number }[] {
   return subjects.flatMap((subject) =>
     subject.regions.map((region) => ({ subject, region, count: usable(subject, region, tier).length })).filter((r) => r.count > 0),
@@ -31,8 +68,9 @@ export function bankQuestions(subjects: readonly SubjectModule[], regionId: stri
   if (!subject || !region) return [];
   const picked = shuffle(mulberry32(seed), usable(subject, region, tier));
   return picked
-    .map((item): Omit<CustomQuestion, "id"> => {
+    .map((item): Omit<CustomQuestion, "id"> | null => {
     if (item.minigame === "thermometer-read") return thermoQuestion(item);
+    if (item.minigame !== "multiple-choice" && item.minigame !== "clock-set") return structuredQuestion(item);
     if (item.minigame === "clock-set") {
       const { hour, minute, move } = item.payload as ClockSetPayload;
       return { kind: "clock", prompt: item.prompt, answers: [], clock: move === "both" ? { hour, minute, both: true } : { hour, minute }, ...(item.promptLang === "en-US" ? { lang: "en-US" as const } : {}) };
@@ -53,6 +91,6 @@ export function bankQuestions(subjects: readonly SubjectModule[], regionId: stri
       ...(p.passage ? { passage: p.passage } : {}),
     };
     })
-    .filter((q) => questionProblem({ id: "check", ...q }) === null)
+    .filter((q): q is Omit<CustomQuestion, "id"> => q !== null && questionProblem({ id: "check", ...q }) === null)
     .slice(0, count);
 }

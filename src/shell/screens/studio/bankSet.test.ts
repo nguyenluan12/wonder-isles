@@ -13,7 +13,7 @@ describe("bankQuestions", () => {
   });
 
   it("copies picture questions as picture-only answers, keeping the right answer first and playable", () => {
-    const qs = bankQuestions(SUBJECTS, "vuon-thu", "choi", 10, 1);
+    const qs = bankQuestions(SUBJECTS, "vuon-thu", "choi", 60, 1).filter((q) => (q.kind ?? "choice") === "choice").slice(0, 10);
     expect(qs).toHaveLength(10);
     expect(new Set(qs.map((q) => q.prompt)).size).toBe(10);
     for (const q of qs) {
@@ -23,6 +23,23 @@ describe("bankQuestions", () => {
     }
     const pictured = qs.find((q) => q.pictureOnly);
     expect(pictured?.answerImages?.every(Boolean)).toBe(true);
+  });
+
+  it("copies ordering, matching, flipping and sorting questions as order, pairs and groups — pictures kept", () => {
+    const all = bankRegions(SUBJECTS, "choi").flatMap((r) => bankQuestions(SUBJECTS, r.region.id, "choi", 500, 1));
+    const kinds = new Set(all.map((q) => q.kind ?? "choice"));
+    for (const k of ["choice", "order", "pairs", "groups"]) expect(kinds, k).toContain(k);
+    for (const q of all) expect(questionProblem({ id: "x", ...q }), q.prompt).toBeNull();
+    const steps = all.find((q) => q.kind === "order")!;
+    expect(previewItem({ id: "x", ...steps })!.minigame).toBe("order-sequence");
+    const pictured = all.find((q) => q.kind === "pairs" && q.pairs!.some((p) => p.leftImage));
+    expect(pictured).toBeDefined();
+    expect(pictured!.pairs!.every((p) => p.left.trim() && p.right.trim())).toBe(true);
+    const groups = all.find((q) => q.kind === "groups" && q.groups!.some((g) => g.images?.some(Boolean)));
+    expect(groups).toBeDefined();
+    // Tiếng Anh: các bước đọc bằng giọng Anh.
+    const en = bankRegions(SUBJECTS, "tan").flatMap((r) => bankQuestions(SUBJECTS, r.region.id, "tan", 500, 1)).filter((q) => q.kind === "order" && q.lang === "en-US");
+    expect(en.length).toBeGreaterThan(0);
   });
 
   it("copies thermometer readings too, keeping the scale and a hint picture the studio knows", () => {
@@ -53,7 +70,7 @@ describe("bankQuestions", () => {
   });
 
   it("keeps the reading passage of reading questions (Thư Viện Truyện)", () => {
-    const qs = bankQuestions(SUBJECTS, "thu-vien-truyen", "tan", 20, 1);
+    const qs = bankQuestions(SUBJECTS, "thu-vien-truyen", "tan", 40, 1).filter((q) => (q.kind ?? "choice") === "choice");
     expect(qs.length).toBeGreaterThanOrEqual(6);
     expect(qs.every((q) => q.passage && q.passage.length > 20)).toBe(true);
   });
