@@ -15384,5 +15384,589 @@
       "minute": 15,
       "move": "both"
     }
+  },
+  {
+    "id": "life.mam.329",
+    "skillId": "life.family",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Ai là ông của em?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Ông là bố của bố hoặc bố của mẹ.",
+      "Ông có tóc bạc, là người lớn tuổi.",
+      "Đây là ông!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "asset": "baby",
+          "errorTag": "life.family"
+        },
+        {
+          "id": "a",
+          "asset": "grandpa"
+        },
+        {
+          "id": "w1",
+          "asset": "teacher",
+          "errorTag": "life.family"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.330",
+    "skillId": "life.family",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Ăn cơm xong, em giúp mẹ việc nào vừa sức?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Việc nhẹ, không có dao, không có lửa.",
+      "Bát đũa thì em mang giúp được.",
+      "Em xếp bát vào chậu giúp mẹ."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Rửa dao sắc",
+          "errorTag": "life.chores"
+        },
+        {
+          "id": "w1",
+          "text": "Bật bếp ga",
+          "errorTag": "life.chores"
+        },
+        {
+          "id": "a",
+          "text": "Xếp bát vào chậu"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.331",
+    "skillId": "life.school",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Cô giáo đang giảng bài. Em làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Lúc cô nói là lúc em nghe.",
+      "Ngồi yên thì em nghe rõ hơn.",
+      "Em ngồi ngay ngắn và lắng nghe."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "Ngồi ngay ngắn, lắng nghe"
+        },
+        {
+          "id": "w0",
+          "text": "Nói chuyện với bạn",
+          "errorTag": "life.school"
+        },
+        {
+          "id": "w1",
+          "text": "Chạy quanh lớp",
+          "errorTag": "life.school"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.332",
+    "skillId": "life.school",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Ở trường, đi vệ sinh xong em làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Tay cần sạch sẽ.",
+      "Xà phòng giúp rửa sạch vi khuẩn.",
+      "Em rửa tay bằng xà phòng."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Chạy ra sân ngay",
+          "errorTag": "life.school"
+        },
+        {
+          "id": "a",
+          "text": "Rửa tay bằng xà phòng"
+        },
+        {
+          "id": "w1",
+          "text": "Lau tay vào áo",
+          "errorTag": "life.school"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.333",
+    "skillId": "life.community",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Muốn gửi thư cho bà, em đến đâu?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nơi này nhận thư và gửi thư đi xa.",
+      "Đó là bưu điện.",
+      "Đây là bưu điện!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "asset": "hospital",
+          "errorTag": "life.places"
+        },
+        {
+          "id": "w1",
+          "asset": "library",
+          "errorTag": "life.places"
+        },
+        {
+          "id": "a",
+          "asset": "post-office"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.334",
+    "skillId": "life.community",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Ngày Tết, em chúc ông bà thế nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Ngày Tết, mọi người chúc nhau điều tốt đẹp.",
+      "Em mong ông bà khỏe mạnh.",
+      "Cháu chúc ông bà mạnh khỏe!"
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "Cháu chúc ông bà mạnh khỏe"
+        },
+        {
+          "id": "w0",
+          "text": "Ông bà cho cháu tiền đi",
+          "errorTag": "life.festivals"
+        },
+        {
+          "id": "w1",
+          "text": "Không nói gì cả",
+          "errorTag": "life.festivals"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.332",
+    "skillId": "life.family",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Bố mẹ đi làm về rất mệt. Em làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bố mẹ mệt thì cần nghỉ ngơi.",
+      "Một việc nhỏ cũng làm bố mẹ vui.",
+      "Em mời bố mẹ cốc nước."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Đòi bố mẹ chơi cùng ngay",
+          "errorTag": "life.family"
+        },
+        {
+          "id": "a",
+          "text": "Mời bố mẹ cốc nước"
+        },
+        {
+          "id": "w1",
+          "text": "Bật tivi thật to",
+          "errorTag": "life.family"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.333",
+    "skillId": "life.family",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "order-sequence",
+    "prompt": "Giúp ông tưới cây: xếp các bước cho đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Muốn tưới thì phải có bình và có nước.",
+      "Tưới xong thì cất đồ gọn gàng.",
+      "Lấy bình → hứng nước → tưới vào gốc cây → cất bình."
+    ],
+    "payload": {
+      "tokens": [
+        "Lấy bình tưới",
+        "Hứng nước vào bình",
+        "Tưới vào gốc cây",
+        "Cất bình tưới"
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "life.choi.334",
+    "skillId": "life.school",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Em lỡ làm rơi hộp bút của bạn. Em nên làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Mình làm rơi thì mình sửa lại.",
+      "Nói lời xin lỗi khi mình làm sai.",
+      "Em nhặt lên và xin lỗi bạn."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Đi chỗ khác",
+          "errorTag": "life.manners"
+        },
+        {
+          "id": "w1",
+          "text": "Cười bạn",
+          "errorTag": "life.manners"
+        },
+        {
+          "id": "a",
+          "text": "Nhặt lên và xin lỗi bạn"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.335",
+    "skillId": "life.school",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Hôm nay em trực nhật lớp. Em làm việc gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Trực nhật là giữ lớp sạch, gọn.",
+      "Bảng sạch, bàn ghế ngay hàng.",
+      "Em lau bảng, xếp bàn ghế ngay ngắn."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "Lau bảng, xếp bàn ghế ngay ngắn"
+        },
+        {
+          "id": "w0",
+          "text": "Vẽ lên bàn",
+          "errorTag": "life.school"
+        },
+        {
+          "id": "w1",
+          "text": "Về nhà sớm",
+          "errorTag": "life.school"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.336",
+    "skillId": "life.community",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Đi xe buýt, em làm gì cho đúng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Mọi người cùng đi nên cần trật tự.",
+      "Xếp hàng, không chen lấn, không thò tay ra ngoài.",
+      "Em xếp hàng lên xe và ngồi ngay ngắn."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Chen lên trước",
+          "errorTag": "life.manners"
+        },
+        {
+          "id": "a",
+          "text": "Xếp hàng lên xe, ngồi ngay ngắn"
+        },
+        {
+          "id": "w1",
+          "text": "Thò tay ra cửa sổ",
+          "errorTag": "life.manners"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.choi.337",
+    "skillId": "life.community",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Ngày 8 tháng 3 là ngày gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Ngày này em tặng hoa cho bà, mẹ, cô giáo.",
+      "Đó là ngày của phụ nữ.",
+      "Ngày Quốc tế Phụ nữ."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Tết Trung thu",
+          "errorTag": "life.festivals"
+        },
+        {
+          "id": "w1",
+          "text": "Ngày Nhà giáo Việt Nam",
+          "errorTag": "life.festivals"
+        },
+        {
+          "id": "a",
+          "text": "Ngày Quốc tế Phụ nữ"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.332",
+    "skillId": "life.family",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Em được nhờ nấu cơm bằng nồi cơm điện. Việc nào ĐÚNG?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nước và điện gặp nhau rất nguy hiểm.",
+      "Tay phải khô khi chạm vào phích điện.",
+      "Lau khô tay rồi mới cắm điện."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Cắm điện khi tay còn ướt",
+          "errorTag": "life.chores"
+        },
+        {
+          "id": "a",
+          "text": "Lau khô tay rồi mới cắm điện"
+        },
+        {
+          "id": "w1",
+          "text": "Mở nắp nồi đang sôi để xem",
+          "errorTag": "life.chores"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.333",
+    "skillId": "life.family",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Ông bà ở quê bị ốm. Em làm gì để quan tâm ông bà?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Ở xa vẫn có thể hỏi thăm.",
+      "Một cuộc gọi, một bức tranh làm ông bà vui.",
+      "Gọi điện hỏi thăm, vẽ tranh tặng ông bà."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "Gọi điện hỏi thăm, vẽ tranh tặng ông bà"
+        },
+        {
+          "id": "w0",
+          "text": "Không cần hỏi thăm",
+          "errorTag": "life.family"
+        },
+        {
+          "id": "w1",
+          "text": "Đợi ông bà khỏi rồi mới gọi",
+          "errorTag": "life.family"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.334",
+    "skillId": "life.school",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Lớp em quyên góp sách cũ cho các bạn vùng khó khăn. Em góp sách thế nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Món quà cần dùng được và gửi tặng bằng tấm lòng.",
+      "Sách rách, viết bẩn thì bạn không dùng được.",
+      "Sách còn dùng được, gói cẩn thận."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Sách rách nát, viết bẩn",
+          "errorTag": "life.school"
+        },
+        {
+          "id": "w1",
+          "text": "Lấy sách của bạn khác",
+          "errorTag": "life.school"
+        },
+        {
+          "id": "a",
+          "text": "Sách còn dùng được, gói cẩn thận"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.335",
+    "skillId": "life.school",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Trong giờ kiểm tra, bạn bên cạnh hỏi đáp án. Em làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bài kiểm tra để biết mỗi bạn đã hiểu đến đâu.",
+      "Cho chép là không giúp bạn thật sự.",
+      "Nhẹ nhàng từ chối, tự làm bài của mình."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Cho bạn chép bài",
+          "errorTag": "life.manners"
+        },
+        {
+          "id": "a",
+          "text": "Nhẹ nhàng từ chối, tự làm bài của mình"
+        },
+        {
+          "id": "w1",
+          "text": "Nói to cho cả lớp nghe",
+          "errorTag": "life.manners"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.336",
+    "skillId": "life.community",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Em đi cùng mẹ nhưng bị lạc ở chợ. Em nên hỏi ai?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Hỏi người làm việc ở đó, đừng đi theo người lạ.",
+      "Cô bán hàng hoặc chú bảo vệ giúp em tìm mẹ.",
+      "Hỏi cô bán hàng hoặc chú bảo vệ, đứng yên chờ mẹ."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "Hỏi cô bán hàng hoặc chú bảo vệ, đứng yên chờ mẹ"
+        },
+        {
+          "id": "w0",
+          "text": "Đi theo người lạ rủ đi tìm mẹ",
+          "errorTag": "life.places"
+        },
+        {
+          "id": "w1",
+          "text": "Chạy lung tung khắp chợ",
+          "errorTag": "life.places"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.337",
+    "skillId": "life.community",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Tết Trung thu là ngày rằm tháng mấy âm lịch?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Trung thu là giữa mùa thu.",
+      "Rằm là ngày 15.",
+      "Rằm tháng Tám."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Rằm tháng Giêng",
+          "errorTag": "life.festivals"
+        },
+        {
+          "id": "w1",
+          "text": "Rằm tháng Ba",
+          "errorTag": "life.festivals"
+        },
+        {
+          "id": "a",
+          "text": "Rằm tháng Tám"
+        }
+      ],
+      "answerId": "a"
+    }
   }
 ]
