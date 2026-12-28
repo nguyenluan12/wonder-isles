@@ -15968,5 +15968,457 @@
       ],
       "answerId": "a"
     }
+  },
+  {
+    "id": "life.mam.335",
+    "skillId": "life.traffic",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Ngồi trong ô tô, bé phải làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Ô tô có dây để giữ bé ngồi yên.",
+      "Dây an toàn giữ bé khi xe phanh gấp.",
+      "Bé thắt dây an toàn."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Đứng lên ghế",
+          "errorTag": "life.danger"
+        },
+        {
+          "id": "a",
+          "text": "Thắt dây an toàn"
+        },
+        {
+          "id": "w1",
+          "text": "Thò đầu ra cửa sổ",
+          "errorTag": "life.danger"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.336",
+    "skillId": "life.traffic",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Đi bộ ngoài đường, bé nắm tay ai?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Ngoài đường có nhiều xe.",
+      "Người lớn dắt bé đi cho an toàn.",
+      "Bé nắm tay bố mẹ hoặc người lớn."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Tự chạy một mình",
+          "errorTag": "life.crossing"
+        },
+        {
+          "id": "w1",
+          "text": "Chạy theo quả bóng",
+          "errorTag": "life.crossing"
+        },
+        {
+          "id": "a",
+          "text": "Nắm tay bố mẹ"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.337",
+    "skillId": "life.safety",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Ổ cắm điện có lỗ nhỏ. Bé làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Điện rất nguy hiểm, không nhìn thấy được.",
+      "Không cho tay hay đồ vật vào ổ điện.",
+      "Bé không chạm vào ổ điện."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "Không chạm vào ổ điện"
+        },
+        {
+          "id": "w0",
+          "text": "Lấy que chọc vào",
+          "errorTag": "life.danger"
+        },
+        {
+          "id": "w1",
+          "text": "Cho ngón tay vào thử",
+          "errorTag": "life.danger"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.338",
+    "skillId": "life.safety",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Bé chơi gần ban công cao. Việc nào nguy hiểm?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Ở trên cao rất dễ ngã.",
+      "Không trèo lên lan can, ghế cạnh ban công.",
+      "Trèo lên lan can là nguy hiểm."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Ngồi chơi trong phòng",
+          "errorTag": "life.danger"
+        },
+        {
+          "id": "a",
+          "text": "Trèo lên lan can"
+        },
+        {
+          "id": "w1",
+          "text": "Chơi cùng bố mẹ",
+          "errorTag": "life.danger"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.339",
+    "skillId": "life.safety",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Bé thấy một chai nước lạ, không có nhãn. Bé làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chai lạ có thể là thuốc hay hóa chất.",
+      "Không uống, không ngửi thứ lạ.",
+      "Bé không uống, đưa cho người lớn."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Mở ra uống thử",
+          "errorTag": "life.danger"
+        },
+        {
+          "id": "w1",
+          "text": "Ngửi thật gần",
+          "errorTag": "life.danger"
+        },
+        {
+          "id": "a",
+          "text": "Không uống, đưa cho người lớn"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.340",
+    "skillId": "life.safety",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Có người lạ gõ cửa khi bé ở nhà. Bé làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Người lạ thì bé không tự mở cửa.",
+      "Gọi bố mẹ, người lớn trong nhà.",
+      "Bé không mở cửa, gọi người lớn."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "Không mở cửa, gọi người lớn"
+        },
+        {
+          "id": "w0",
+          "text": "Mở cửa ngay",
+          "errorTag": "life.stranger"
+        },
+        {
+          "id": "w1",
+          "text": "Ra ngoài nói chuyện",
+          "errorTag": "life.stranger"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.mam.341",
+    "skillId": "life.safety",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Ăn cá, bé cần cẩn thận gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Cá có những chiếc xương nhỏ.",
+      "Nhờ người lớn gỡ xương giúp.",
+      "Bé cẩn thận xương cá, nhờ người lớn gỡ."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Nuốt thật nhanh",
+          "errorTag": "life.danger"
+        },
+        {
+          "id": "a",
+          "text": "Cẩn thận xương cá"
+        },
+        {
+          "id": "w1",
+          "text": "Vừa ăn vừa chạy",
+          "errorTag": "life.danger"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.338",
+    "skillId": "life.traffic",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Đi bộ ở nơi không có vỉa hè, em đi thế nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Không có vỉa hè thì đi sát mép đường.",
+      "Ở Việt Nam, xe đi bên phải.",
+      "Đi sát mép đường bên phải, chú ý xe."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Đi giữa lòng đường",
+          "errorTag": "life.crossing"
+        },
+        {
+          "id": "a",
+          "text": "Đi sát mép đường bên phải"
+        },
+        {
+          "id": "w1",
+          "text": "Vừa đi vừa chơi điện thoại",
+          "errorTag": "life.crossing"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.339",
+    "skillId": "life.traffic",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Vì sao trẻ em dưới 10 tuổi nên ngồi ghế sau ô tô?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Ghế trước có túi khí bung ra rất mạnh.",
+      "Ghế sau an toàn hơn cho trẻ nhỏ.",
+      "Ghế sau an toàn hơn khi xe phanh gấp hay va chạm."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "Ghế sau an toàn hơn khi va chạm"
+        },
+        {
+          "id": "w0",
+          "text": "Ghế sau êm hơn",
+          "errorTag": "life.danger"
+        },
+        {
+          "id": "w1",
+          "text": "Ghế trước để chở đồ",
+          "errorTag": "life.danger"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.340",
+    "skillId": "life.traffic",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Đèn tín hiệu cho người đi bộ hiện hình người màu đỏ. Em làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đèn người đi bộ cũng có xanh và đỏ.",
+      "Hình người đỏ nghĩa là chưa được đi.",
+      "Đứng chờ trên vỉa hè đến khi hình người xanh."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Chạy thật nhanh qua đường",
+          "errorTag": "life.traffic-light"
+        },
+        {
+          "id": "w1",
+          "text": "Đi theo người lớn đang vượt đèn",
+          "errorTag": "life.traffic-light"
+        },
+        {
+          "id": "a",
+          "text": "Đứng chờ trên vỉa hè"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.341",
+    "skillId": "life.safety",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Khi có cháy: xếp các việc cần làm theo thứ tự.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Việc đầu tiên là báo cho mọi người biết.",
+      "Khói bốc lên cao nên phải cúi thấp người.",
+      "Hô báo cháy → che mũi miệng → cúi thấp thoát ra → gọi 114."
+    ],
+    "payload": {
+      "tokens": [
+        "Hô to báo cháy",
+        "Lấy khăn ướt che mũi miệng",
+        "Cúi thấp, đi theo lối thoát hiểm",
+        "Gọi 114 khi đã ra ngoài an toàn"
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "life.tan.342",
+    "skillId": "life.safety",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Thấy bạn bị đuối nước, em không biết bơi cứu người. Em làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhảy xuống khi không biết cứu dễ bị đuối theo.",
+      "Ném vật nổi và gọi người lớn ngay.",
+      "Hô to gọi người lớn, ném phao hoặc vật nổi cho bạn."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Nhảy xuống kéo bạn",
+          "errorTag": "life.water"
+        },
+        {
+          "id": "a",
+          "text": "Gọi người lớn, ném vật nổi cho bạn"
+        },
+        {
+          "id": "w1",
+          "text": "Chạy về nhà không nói ai",
+          "errorTag": "life.water"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.343",
+    "skillId": "life.safety",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Chơi diều, em nên thả diều ở đâu?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Dây diều vướng dây điện rất nguy hiểm.",
+      "Chọn bãi rộng, xa đường và dây điện.",
+      "Bãi đất rộng, xa dây điện và đường xe."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "a",
+          "text": "Bãi rộng, xa dây điện và đường xe"
+        },
+        {
+          "id": "w0",
+          "text": "Gần cột điện cao thế",
+          "errorTag": "life.danger"
+        },
+        {
+          "id": "w1",
+          "text": "Trên mái nhà",
+          "errorTag": "life.danger"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "life.tan.344",
+    "skillId": "life.safety",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Một người quen của bố mẹ đến đón em, nhưng bố mẹ chưa dặn trước. Em làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Người quen cũng có thể chưa được bố mẹ nhờ.",
+      "Hỏi cô giáo gọi điện cho bố mẹ để chắc chắn.",
+      "Nhờ cô giáo gọi cho bố mẹ, chưa đi theo."
+    ],
+    "payload": {
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Đi theo luôn vì là người quen",
+          "errorTag": "life.stranger"
+        },
+        {
+          "id": "w1",
+          "text": "Tự đi bộ về nhà",
+          "errorTag": "life.stranger"
+        },
+        {
+          "id": "a",
+          "text": "Nhờ cô giáo gọi cho bố mẹ, chưa đi theo"
+        }
+      ],
+      "answerId": "a"
+    }
   }
 ]
