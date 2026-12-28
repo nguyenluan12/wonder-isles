@@ -23,7 +23,7 @@ export type CustomKind = (typeof CUSTOM_KINDS)[number];
  * - ruler: `ruler` là một vật (trong `RULER_THINGS`) đặt trên thước 15 cm — bé đọc độ dài; đáp án sai tự sinh.
  * - pattern: `answers` là cả dãy 4–10 ô (kể cả ô bị ẩn), `patternGap` là ô ẩn (không phải ô đầu) — bé chọn thứ còn thiếu.
  * - count: `count.counts` là số hình của 1–3 nhóm (tổng ≤ 10); bé chạm từng hình để đếm rồi chọn số. Hình là hình của câu hỏi (mặc định quả táo).
- * - trace: `trace.letter` là một chữ thường (trong `LETTER_STROKES`, 29 chữ) — bé kéo ngón tay tô theo nét.
+ * - trace: `trace.letter` là một chữ thường hoặc chữ số có nét trong `LETTER_STROKES` (29 chữ Việt + f j w z + 0–9) — bé kéo ngón tay tô theo nét.
  * - money: `money` là giá tiền + các tờ trong ví; bé chạm tờ tiền để trả đúng giá (hình câu hỏi là món hàng).
  * - clock: `clock` là giờ bé phải chỉnh trên đồng hồ (phút theo vạch 5); `both` = bé đặt cả hai kim (phút lẻ thì luôn cả hai).
  * - thermo: `thermo` là một thang dựng sẵn (`THERMO_SCALES`) và số độ cột đỏ dâng tới — bé đọc nhiệt kế; đáp án sai tự sinh.
@@ -340,7 +340,7 @@ function toItem(q: CustomQuestion, tier: Tier, skillId: string): Item | null {
         ...base,
         minigame: "trace-letter",
         hints: ["Bắt đầu ở chấm xanh số 1 nhé.", "Tô theo nét mờ: xong nét số 1 rồi mới tới nét số 2.", "Nhìn chấm tím chạy, rồi tô theo nhé!"],
-        payload: { letter, say: letter },
+        payload: { letter, say: letter, ...(q.lang === "en-US" ? { lang: "en-US" as const } : {}) },
       };
     }
     case "count": {

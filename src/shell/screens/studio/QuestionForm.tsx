@@ -1,5 +1,5 @@
 import { useState, type CSSProperties } from "react";
-import { TRACE_DIGITS, TRACE_LETTERS } from "../../../content/letters";
+import { TRACE_DIGITS, TRACE_ENGLISH_EXTRA, TRACE_LETTERS } from "../../../content/letters";
 import { LetterGlyph } from "../TracingSheet";
 import { useTranslation } from "react-i18next";
 import { assetDef } from "../../../assets/theme";
@@ -638,7 +638,7 @@ function TraceFields({ draft, setDraft }: { draft: Draft; setDraft(d: Draft): vo
       <label>
         {t("studio.traceLetter")}{" "}
         <select value={letter} onChange={(e) => setDraft({ ...draft, trace: { letter: e.target.value } })}>
-          {[...TRACE_LETTERS, ...TRACE_DIGITS].map((l) => (
+          {[...TRACE_LETTERS, ...TRACE_ENGLISH_EXTRA, ...TRACE_DIGITS].map((l) => (
             <option key={l} value={l}>
               {l}
             </option>

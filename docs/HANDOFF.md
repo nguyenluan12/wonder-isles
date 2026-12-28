@@ -438,6 +438,8 @@ Payload `{letter, say?}`; nét của 29 chữ thường ở `content/letters.ts`
 
 **Tô chữ số** (2026-12-29): `LETTER_STROKES` có thêm "0"–"9" (`TRACE_DIGITS`; `TRACE_LETTERS` chỉ 29 chữ cái). Payload có thể kèm `visuals` (hình để đếm phía trên khung). Bộ sinh Toán: Mầm `math.compare` (Chợ Đồng Hồ), khi xin 1 câu, `TRACE_SHARE` 25% là "Có 3 quả táo. Đếm lại rồi tô số 3 nhé!" (`subjects/math/tracedigit.ts`; mức 1 số 1–5, từ mức 2 tới 9, từ mức 4 có số 0). Xưởng và vở tập tô cũng chọn được chữ số. Chấm xuất phát vẽ ngược thứ tự để chấm số nhỏ nằm trên.
 
+**Tô chữ tiếng Anh**: thêm nét f, j, w, z (`TRACE_ENGLISH_EXTRA`, không nằm trong `TRACE_LETTERS`); payload `lang: "en-US"` đọc `say` giọng Anh. Đảo Ngôn Từ: 8 câu `en.vocab` Mầm "Trace the letter b — b is for ball!" kèm hình. Câu Xưởng bật "tiếng Anh" thì tô chữ đọc giọng Anh.
+
 **Vở tập tô** (`shell/screens/TracingSheet.tsx`, nút "In vở tập tô" ở tab Bài tập cạnh phiếu luyện tập, chỉ bé Mầm/Chồi): chọn tối đa 8 chữ (mặc định Mầm o a c i l b, Chồi ă â ê ô ơ ư), mỗi chữ một dòng — chữ mẫu nét liền có số thứ tự nét (`LetterGlyph`) + 6 chữ nét chấm. CSS dùng `.trace-glyph` (`.glyph` đã là chữ bay trong nền đảo).
 
 ## Kiểu chơi thứ 19 "Chạm để đếm" (`tap-count`, 2026-12-29)

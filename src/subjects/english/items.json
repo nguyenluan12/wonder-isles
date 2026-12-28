@@ -19607,5 +19607,205 @@
         }
       ]
     }
+  },
+  {
+    "id": "en.mam.238",
+    "skillId": "en.vocab",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "trace-letter",
+    "prompt": "Trace the letter a — a is for apple!",
+    "promptLang": "en-US",
+    "hints": [
+      "Bắt đầu ở chấm xanh số 1 nhé.",
+      "Tô theo nét mờ. “apple” (quả táo) bắt đầu bằng chữ a.",
+      "Nhìn chấm tím chạy, rồi tô theo nhé!"
+    ],
+    "payload": {
+      "letter": "a",
+      "say": "a, apple",
+      "lang": "en-US",
+      "visuals": [
+        {
+          "asset": "apple",
+          "count": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "en.mam.239",
+    "skillId": "en.vocab",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "trace-letter",
+    "prompt": "Trace the letter b — b is for ball!",
+    "promptLang": "en-US",
+    "hints": [
+      "Bắt đầu ở chấm xanh số 1 nhé.",
+      "Tô theo nét mờ. “ball” (quả bóng) bắt đầu bằng chữ b.",
+      "Nhìn chấm tím chạy, rồi tô theo nhé!"
+    ],
+    "payload": {
+      "letter": "b",
+      "say": "b, ball",
+      "lang": "en-US",
+      "visuals": [
+        {
+          "asset": "ball",
+          "count": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "en.mam.240",
+    "skillId": "en.vocab",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "trace-letter",
+    "prompt": "Trace the letter c — c is for cat!",
+    "promptLang": "en-US",
+    "hints": [
+      "Bắt đầu ở chấm xanh số 1 nhé.",
+      "Tô theo nét mờ. “cat” (con mèo) bắt đầu bằng chữ c.",
+      "Nhìn chấm tím chạy, rồi tô theo nhé!"
+    ],
+    "payload": {
+      "letter": "c",
+      "say": "c, cat",
+      "lang": "en-US",
+      "visuals": [
+        {
+          "asset": "cat",
+          "count": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "en.mam.241",
+    "skillId": "en.vocab",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "trace-letter",
+    "prompt": "Trace the letter d — d is for dog!",
+    "promptLang": "en-US",
+    "hints": [
+      "Bắt đầu ở chấm xanh số 1 nhé.",
+      "Tô theo nét mờ. “dog” (con chó) bắt đầu bằng chữ d.",
+      "Nhìn chấm tím chạy, rồi tô theo nhé!"
+    ],
+    "payload": {
+      "letter": "d",
+      "say": "d, dog",
+      "lang": "en-US",
+      "visuals": [
+        {
+          "asset": "dog",
+          "count": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "en.mam.242",
+    "skillId": "en.vocab",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "trace-letter",
+    "prompt": "Trace the letter e — e is for egg!",
+    "promptLang": "en-US",
+    "hints": [
+      "Bắt đầu ở chấm xanh số 1 nhé.",
+      "Tô theo nét mờ. “egg” (quả trứng) bắt đầu bằng chữ e.",
+      "Nhìn chấm tím chạy, rồi tô theo nhé!"
+    ],
+    "payload": {
+      "letter": "e",
+      "say": "e, egg",
+      "lang": "en-US",
+      "visuals": [
+        {
+          "asset": "egg",
+          "count": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "en.mam.243",
+    "skillId": "en.vocab",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "trace-letter",
+    "prompt": "Trace the letter f — f is for fish!",
+    "promptLang": "en-US",
+    "hints": [
+      "Bắt đầu ở chấm xanh số 1 nhé.",
+      "Tô theo nét mờ. “fish” (con cá) bắt đầu bằng chữ f.",
+      "Nhìn chấm tím chạy, rồi tô theo nhé!"
+    ],
+    "payload": {
+      "letter": "f",
+      "say": "f, fish",
+      "lang": "en-US",
+      "visuals": [
+        {
+          "asset": "fish",
+          "count": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "en.mam.244",
+    "skillId": "en.vocab",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "trace-letter",
+    "prompt": "Trace the letter w — w is for whale!",
+    "promptLang": "en-US",
+    "hints": [
+      "Bắt đầu ở chấm xanh số 1 nhé.",
+      "Tô theo nét mờ. “whale” (cá voi) bắt đầu bằng chữ w.",
+      "Nhìn chấm tím chạy, rồi tô theo nhé!"
+    ],
+    "payload": {
+      "letter": "w",
+      "say": "w, whale",
+      "lang": "en-US",
+      "visuals": [
+        {
+          "asset": "whale",
+          "count": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "en.mam.245",
+    "skillId": "en.vocab",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "trace-letter",
+    "prompt": "Trace the letter z — z is for zebra!",
+    "promptLang": "en-US",
+    "hints": [
+      "Bắt đầu ở chấm xanh số 1 nhé.",
+      "Tô theo nét mờ. “zebra” (ngựa vằn) bắt đầu bằng chữ z.",
+      "Nhìn chấm tím chạy, rồi tô theo nhé!"
+    ],
+    "payload": {
+      "letter": "z",
+      "say": "z, zebra",
+      "lang": "en-US",
+      "visuals": [
+        {
+          "asset": "zebra",
+          "count": 1
+        }
+      ]
+    }
   }
 ]

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { LETTER_BOX, LETTER_STROKES, TRACE_DIGITS, TRACE_LETTERS, coverage, letterCheckpoints, samplePath } from "./letters";
+import { LETTER_BOX, LETTER_STROKES, TRACE_DIGITS, TRACE_ENGLISH_EXTRA, TRACE_LETTERS, coverage, letterCheckpoints, samplePath } from "./letters";
 
 describe("letter strokes for tracing", () => {
   it("samples a straight line evenly, ends included", () => {
@@ -46,7 +46,14 @@ describe("letter strokes for tracing", () => {
       expect(Math.max(...pts.map((p) => p.y)), digit).toBeLessThanOrEqual(112);
     }
     expect(TRACE_LETTERS.some((l) => l in { 0: 1 })).toBe(false);
-    expect(Object.keys(LETTER_STROKES)).toHaveLength(39);
+    expect(Object.keys(LETTER_STROKES)).toHaveLength(43);
+  });
+
+  it("adds the four English letters Vietnamese does not use, so all 26 can be traced", () => {
+    expect(TRACE_ENGLISH_EXTRA).toEqual(["f", "j", "w", "z"]);
+    const english = "abcdefghijklmnopqrstuvwxyz".split("");
+    expect(english.filter((l) => !(l in LETTER_STROKES))).toEqual([]);
+    for (const l of TRACE_ENGLISH_EXTRA) expect(TRACE_LETTERS, l).not.toContain(l);
   });
 
   it("counts how much of the letter the finger has passed over", () => {

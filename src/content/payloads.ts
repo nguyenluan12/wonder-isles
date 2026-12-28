@@ -207,6 +207,8 @@ export const TapCountPayloadSchema = z
 export const TraceLetterPayloadSchema = z.object({
   letter: z.string().refine((l) => Object.hasOwn(LETTER_STROKES, l), "a letter or digit with strokes in content/letters.ts"),
   say: z.string().min(1).optional(),
+  /** Đọc `say` bằng giọng nào (mặc định tiếng Việt) — Đảo Ngôn Từ đọc "b, ball". */
+  lang: SpeechLangSchema.optional(),
   /** Hình để đếm phía trên (vd. 3 quả táo khi tô số 3). */
   visuals: z.array(VisualSchema).min(1).max(2).optional(),
 });

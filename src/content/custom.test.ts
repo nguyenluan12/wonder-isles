@@ -636,6 +636,7 @@ describe("trace a letter", () => {
     expect(item.minigame).toBe("trace-letter");
     expect(item.payload).toEqual({ letter: "b", say: "b" });
     expect(validateItem(item).ok).toBe(true);
+    expect(previewItem({ ...traceQ("z"), lang: "en-US" })!.payload).toEqual({ letter: "z", say: "z", lang: "en-US" });
   });
 
   it("needs one of the 29 lowercase letters", () => {
@@ -646,7 +647,7 @@ describe("trace a letter", () => {
   });
 
   it("reads `Câu hỏi | tô: a` from a pasted line", () => {
-    const r = parsePastedQuestions("Tô chữ đ thật đẹp | tô: đ\n| tô: A\nSai | tô: z");
+    const r = parsePastedQuestions("Tô chữ đ thật đẹp | tô: đ\n| tô: A\nSai | tô: #");
     expect(r.questions[0]).toMatchObject({ kind: "trace", prompt: "Tô chữ đ thật đẹp", answers: [], trace: { letter: "đ" } });
     expect(r.questions[1]).toMatchObject({ prompt: "Tô chữ a nhé! Bắt đầu ở chấm xanh số 1.", trace: { letter: "a" } });
     expect(r.errors.map((e) => e.line)).toEqual([3]);

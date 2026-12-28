@@ -46,8 +46,8 @@ function TraceLetter({ item, hintLevel, onAnswer }: MiniGameProps<TraceLetterPay
     answered.current = true;
     setFinished(true);
     playSfx("pop");
-    speak(say ?? letter, "vi-VN");
-  }, [complete, letter, say]);
+    speak(say ?? letter, item.payload.lang ?? "vi-VN");
+  }, [complete, letter, say, item.payload.lang]);
   useEffect(() => {
     if (!finished) return;
     const timer = setTimeout(() => answer.current({ correct: true }), TRACE_FINISH_MS);

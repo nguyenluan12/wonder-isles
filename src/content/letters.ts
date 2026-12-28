@@ -51,6 +51,11 @@ export const LETTER_STROKES: Record<string, string[]> = {
   v: ["M28 60 L50 110 L72 60"],
   x: ["M30 60 L70 110", "M70 60 L30 110"],
   y: ["M28 60 L50 108", "M72 60 L44 136"],
+  // Bốn chữ tiếng Anh không có trong bảng chữ cái tiếng Việt.
+  f: ["M66 26 C 60 18, 44 18, 44 34 L44 110", "M30 60 L62 60"],
+  j: ["M56 60 L56 124 C 56 136, 46 140, 34 132", "M56 40 L56 46"],
+  w: ["M20 60 L34 110 L50 70 L66 110 L80 60"],
+  z: ["M30 60 L70 60 L30 110 L72 110"],
   // Chữ số cao từ dòng 20 tới dòng 110.
   "0": ["M50 20 C 32 20, 28 44, 28 65 C 28 86, 32 110, 50 110 C 68 110, 72 86, 72 65 C 72 44, 68 20, 50 20"],
   "1": ["M34 38 L54 20 L54 110"],
@@ -65,7 +70,8 @@ export const LETTER_STROKES: Record<string, string[]> = {
 };
 
 /** Bảng chữ cái tiếng Việt (29 chữ) theo thứ tự bé học. */
-export const TRACE_LETTERS = Object.keys(LETTER_STROKES).filter((k) => !/\d/.test(k));
+export const TRACE_ENGLISH_EXTRA = ["f", "j", "w", "z"];
+export const TRACE_LETTERS = Object.keys(LETTER_STROKES).filter((k) => !/\d/.test(k) && !TRACE_ENGLISH_EXTRA.includes(k));
 /** Mười chữ số 0–9. */
 export const TRACE_DIGITS = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
 

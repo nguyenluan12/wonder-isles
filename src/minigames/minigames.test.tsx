@@ -909,6 +909,18 @@ describe("trace-letter", () => {
     expect(onAnswer).not.toHaveBeenCalled();
   });
 
+  it("says the letter in English when the payload is English", async () => {
+    const { letterCheckpoints } = await import("../content/letters");
+    const said: { text: string; lang?: string }[] = [];
+    vi.stubGlobal("SpeechSynthesisUtterance", class { lang = ""; constructor(public text: string) {} });
+    vi.stubGlobal("speechSynthesis", { speak: (u: { text: string; lang: string }) => said.push({ text: u.text, lang: u.lang }), cancel() {}, getVoices: () => [] });
+    renderPlugin(makeItem("trace-letter", { letter: "z", say: "z, zebra", lang: "en-US" }));
+    fitPad();
+    for (const stroke of letterCheckpoints("z")) traceStroke(stroke);
+    expect(said.at(-1)).toEqual({ text: "z, zebra", lang: "en-US" });
+    vi.unstubAllGlobals();
+  });
+
   it("shows the things to count above a digit to trace", () => {
     renderPlugin(makeItem("trace-letter", { letter: "3", say: "ba", visuals: [{ asset: "apple", count: 3 }] }));
     expect(screen.getByRole("img", { name: "Tô chữ 3" })).toBeInTheDocument();
