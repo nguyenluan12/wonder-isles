@@ -18181,5 +18181,285 @@
         }
       ]
     }
+  },
+  {
+    "id": "en.mam.224",
+    "skillId": "en.reading",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe truyện tiếng Anh và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Con vật nào thích ăn chuối?",
+      "“The monkey eats a banana.” — monkey là con khỉ."
+    ],
+    "payload": {
+      "say": "The monkey eats a banana.",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "elephant",
+          "asset": "elephant",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "lion",
+          "asset": "lion",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "monkey",
+          "asset": "monkey"
+        }
+      ],
+      "answerId": "monkey"
+    }
+  },
+  {
+    "id": "en.mam.225",
+    "skillId": "en.reading",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe truyện tiếng Anh và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Con vật rất to: the …",
+      "“Look! The elephant is very big.” — elephant là con voi."
+    ],
+    "payload": {
+      "say": "Look! The elephant is very big.",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "elephant",
+          "asset": "elephant"
+        },
+        {
+          "id": "pig",
+          "asset": "pig",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "rabbit",
+          "asset": "rabbit",
+          "errorTag": "en.reading-detail"
+        }
+      ],
+      "answerId": "elephant"
+    }
+  },
+  {
+    "id": "en.mam.226",
+    "skillId": "en.reading",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe truyện tiếng Anh và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Con vật kêu “oink oink”.",
+      "“The pig says oink oink.” — pig là con lợn."
+    ],
+    "payload": {
+      "say": "The pig says oink oink.",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "cow",
+          "asset": "cow",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "pig",
+          "asset": "pig"
+        },
+        {
+          "id": "sheep",
+          "asset": "sheep",
+          "errorTag": "en.reading-detail"
+        }
+      ],
+      "answerId": "pig"
+    }
+  },
+  {
+    "id": "en.mam.227",
+    "skillId": "en.reading",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "listen-choose",
+    "prompt": "Nghe truyện tiếng Anh và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Thứ gì bay trên trời?",
+      "“I fly my kite in the sky.” — kite là con diều."
+    ],
+    "payload": {
+      "say": "I fly my kite in the sky.",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "boat",
+          "asset": "boat",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "ball",
+          "asset": "ball",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "kite",
+          "asset": "kite"
+        }
+      ],
+      "answerId": "kite"
+    }
+  },
+  {
+    "id": "en.mam.228",
+    "skillId": "en.reading",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe truyện tiếng Anh và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Thứ gì nằm trên mặt nước?",
+      "“The boat is on the water.” — boat là cái thuyền."
+    ],
+    "payload": {
+      "say": "The boat is on the water.",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "boat",
+          "asset": "boat"
+        },
+        {
+          "id": "bus",
+          "asset": "bus",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "kite",
+          "asset": "kite",
+          "errorTag": "en.reading-detail"
+        }
+      ],
+      "answerId": "boat"
+    }
+  },
+  {
+    "id": "en.mam.229",
+    "skillId": "en.reading",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe truyện tiếng Anh và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Con thỏ ăn gì?",
+      "“The rabbit eats a carrot. Yum!” — carrot là củ cà rốt."
+    ],
+    "payload": {
+      "say": "The rabbit eats a carrot. Yum!",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "cookie",
+          "asset": "cookie",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "carrot",
+          "asset": "carrot"
+        },
+        {
+          "id": "orange",
+          "asset": "orange",
+          "errorTag": "en.reading-detail"
+        }
+      ],
+      "answerId": "carrot"
+    }
+  },
+  {
+    "id": "en.mam.230",
+    "skillId": "en.reading",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe truyện tiếng Anh và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Bạn nhỏ có quả gì?",
+      "“I have an orange. It is round.” — orange là quả cam."
+    ],
+    "payload": {
+      "say": "I have an orange. It is round.",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "apple",
+          "asset": "apple",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "banana",
+          "asset": "banana",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "orange",
+          "asset": "orange"
+        }
+      ],
+      "answerId": "orange"
+    }
+  },
+  {
+    "id": "en.mam.231",
+    "skillId": "en.reading",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "listen-choose",
+    "prompt": "Nghe truyện tiếng Anh và chạm vào hình đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Con vật nào đang ngủ?",
+      "“The lion is sleeping. Shh!” — lion là con sư tử."
+    ],
+    "payload": {
+      "say": "The lion is sleeping. Shh!",
+      "lang": "en-US",
+      "choices": [
+        {
+          "id": "monkey",
+          "asset": "monkey",
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "lion",
+          "asset": "lion"
+        },
+        {
+          "id": "horse",
+          "asset": "horse",
+          "errorTag": "en.reading-detail"
+        }
+      ],
+      "answerId": "lion"
+    }
   }
 ]
