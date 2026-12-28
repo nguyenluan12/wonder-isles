@@ -75,6 +75,20 @@ describe.each(SUBJECTS.map((s) => [s.id, s] as [string, SubjectModule]))("subjec
     }
   });
 
+  it("never asks the same written question twice in a tier with the same right answer", () => {
+    const seen = new Map<string, string>();
+    for (const item of subject.items ?? []) {
+      if (item.minigame !== "multiple-choice") continue;
+      const p = item.payload as { choices: { id: string; text?: string }[]; answerId: string; passage?: string };
+      // Câu chọn hình (cùng đáp án, khác hình sai) là luyện lại có chủ ý — chỉ xét đáp án bằng chữ.
+      const right = p.choices.find((c) => c.id === p.answerId);
+      if (!right?.text) continue;
+      const key = JSON.stringify([item.tier, item.prompt, p.passage ?? "", right.text]);
+      expect(seen.get(key), `${item.id} hỏi lại câu của ${seen.get(key)}`).toBeUndefined();
+      seen.set(key, item.id);
+    }
+  });
+
   it("has enough bank items for a full challenge in every region and tier", () => {
     if (subject.generate) return;
     for (const region of subject.regions) {

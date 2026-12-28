@@ -6064,12 +6064,12 @@
     "tier": "tan",
     "difficulty": 4,
     "minigame": "multiple-choice",
-    "prompt": "What color are grapes?",
+    "prompt": "What color is a carrot?",
     "promptLang": "en-US",
     "hints": [
-      "Nghĩ đến màu của đồ vật ngoài đời nhé.",
+      "Nghĩ đến màu của củ cà rốt ngoài đời nhé.",
       "Chọn tên màu bằng tiếng Anh.",
-      "The answer is 'purple'."
+      "The answer is 'orange'."
     ],
     "payload": {
       "choices": [
@@ -6078,15 +6078,15 @@
           "text": "purple"
         },
         {
-          "id": "yellow",
-          "text": "yellow"
+          "id": "orange",
+          "text": "orange"
         },
         {
           "id": "blue",
           "text": "blue"
         }
       ],
-      "answerId": "purple"
+      "answerId": "orange"
     }
   },
   {
