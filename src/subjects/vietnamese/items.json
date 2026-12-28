@@ -16421,5 +16421,259 @@
       ],
       "answerId": "dog"
     }
+  },
+  {
+    "id": "vi.choi.131",
+    "skillId": "vi.reading",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Bi và chị Na làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại thật chậm, hoặc bấm loa để nghe.",
+      "Câu trả lời nằm ngay trong truyện.",
+      "“Bi và chị Na ra đồng thả diều.”"
+    ],
+    "payload": {
+      "passage": "Chiều nay trời có gió. Bi và chị Na ra đồng thả diều. Con diều bay cao, cao mãi.",
+      "choices": [
+        {
+          "id": "ball",
+          "asset": "ball",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "kite",
+          "asset": "kite"
+        },
+        {
+          "id": "boat",
+          "asset": "boat",
+          "errorTag": "viet.reading-detail"
+        }
+      ],
+      "answerId": "kite"
+    }
+  },
+  {
+    "id": "vi.choi.132",
+    "skillId": "vi.reading",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Ai ra đồng cùng Bi?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại thật chậm, hoặc bấm loa để nghe.",
+      "Câu trả lời nằm ngay trong truyện.",
+      "“Bi và chị Na ra đồng thả diều.”"
+    ],
+    "payload": {
+      "passage": "Chiều nay trời có gió. Bi và chị Na ra đồng thả diều. Con diều bay cao, cao mãi.",
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Mẹ",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "w1",
+          "text": "Ông",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "a",
+          "text": "Chị Na"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.choi.133",
+    "skillId": "vi.reading",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Vì sao con diều bay được?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại thật chậm, hoặc bấm loa để nghe.",
+      "Đọc câu đầu tiên: trời hôm nay thế nào?",
+      "“Chiều nay trời có gió.” — gió đưa diều lên cao."
+    ],
+    "payload": {
+      "passage": "Chiều nay trời có gió. Bi và chị Na ra đồng thả diều. Con diều bay cao, cao mãi.",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Vì trời có gió"
+        },
+        {
+          "id": "w0",
+          "text": "Vì trời mưa",
+          "errorTag": "viet.reading-meaning"
+        },
+        {
+          "id": "w1",
+          "text": "Vì diều biết vỗ cánh",
+          "errorTag": "viet.reading-meaning"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.choi.134",
+    "skillId": "vi.reading",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Bà cho Mai quả gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại thật chậm, hoặc bấm loa để nghe.",
+      "Câu trả lời nằm ngay trong truyện.",
+      "“Bà cho Mai một nải chuối.”"
+    ],
+    "payload": {
+      "passage": "Bà cho Mai một nải chuối. Mai chia cho em Tí một quả. Tí cười rất tươi.",
+      "choices": [
+        {
+          "id": "banana",
+          "asset": "banana"
+        },
+        {
+          "id": "apple",
+          "asset": "apple",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "orange",
+          "asset": "orange",
+          "errorTag": "viet.reading-detail"
+        }
+      ],
+      "answerId": "banana"
+    }
+  },
+  {
+    "id": "vi.choi.135",
+    "skillId": "vi.reading",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Mai chia chuối cho ai?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại thật chậm, hoặc bấm loa để nghe.",
+      "Câu trả lời nằm ngay trong truyện.",
+      "“Mai chia cho em Tí một quả.”"
+    ],
+    "payload": {
+      "passage": "Bà cho Mai một nải chuối. Mai chia cho em Tí một quả. Tí cười rất tươi.",
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Bạn Lan",
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "a",
+          "text": "Em Tí"
+        },
+        {
+          "id": "w1",
+          "text": "Bố",
+          "errorTag": "viet.reading-detail"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.choi.136",
+    "skillId": "vi.reading",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "multiple-choice",
+    "prompt": "Đọc truyện rồi trả lời: Vì sao Tí cười rất tươi?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại thật chậm, hoặc bấm loa để nghe.",
+      "Ngay trước khi Tí cười, chuyện gì đã xảy ra?",
+      "Tí được chị Mai chia chuối nên vui."
+    ],
+    "payload": {
+      "passage": "Bà cho Mai một nải chuối. Mai chia cho em Tí một quả. Tí cười rất tươi.",
+      "choices": [
+        {
+          "id": "w0",
+          "text": "Vì bị ngã",
+          "errorTag": "viet.reading-meaning"
+        },
+        {
+          "id": "w1",
+          "text": "Vì trời mưa",
+          "errorTag": "viet.reading-meaning"
+        },
+        {
+          "id": "a",
+          "text": "Vì được chị chia chuối"
+        }
+      ],
+      "answerId": "a"
+    }
+  },
+  {
+    "id": "vi.choi.137",
+    "skillId": "vi.reading",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu đúng:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu bắt đầu bằng chữ viết hoa “Mai”.",
+      "Mai làm gì? — chia chuối cho em.",
+      "Câu đúng: Mai chia chuối cho em."
+    ],
+    "payload": {
+      "tokens": [
+        "Mai",
+        "chia",
+        "chuối",
+        "cho",
+        "em",
+        "."
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "vi.choi.138",
+    "skillId": "vi.reading",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu đúng:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu bắt đầu bằng chữ viết hoa “Con”.",
+      "Con gì bay? — con diều bay rất cao.",
+      "Câu đúng: Con diều bay rất cao."
+    ],
+    "payload": {
+      "tokens": [
+        "Con",
+        "diều",
+        "bay",
+        "rất",
+        "cao",
+        "."
+      ],
+      "lang": "vi-VN"
+    }
   }
 ]
