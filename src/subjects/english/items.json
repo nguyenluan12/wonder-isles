@@ -22778,5 +22778,312 @@
         }
       ]
     }
+  },
+  {
+    "id": "en4.tan.032",
+    "skillId": "en.sentences",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Xếp lại cuộc trò chuyện ở cửa hàng cho đúng thứ tự:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Người bán chào và hỏi trước.",
+      "Mua xong mới hỏi giá, rồi cảm ơn.",
+      "Can I help you? → I would like two apples. → Here you are. → How much are they? → Ten thousand dong. → Thank you!"
+    ],
+    "payload": {
+      "tokens": [
+        "Can I help you?",
+        "I would like two apples.",
+        "Here you are.",
+        "How much are they?",
+        "Ten thousand dong.",
+        "Thank you!"
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en4.tan.033",
+    "skillId": "en.sentences",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "drag-match",
+    "prompt": "Nối mỗi câu hỏi với câu trả lời đúng:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc từ để hỏi: How much (giá), How many (số lượng), What (cái gì).",
+      "“How much is it?” hỏi giá tiền.",
+      "How much is it? → Five thousand dong. · How many apples? → Three, please. · What would you like? → Some milk, please."
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "How much is it?"
+          },
+          "right": {
+            "text": "Five thousand dong."
+          }
+        },
+        {
+          "left": {
+            "text": "How many apples?"
+          },
+          "right": {
+            "text": "Three, please."
+          }
+        },
+        {
+          "left": {
+            "text": "What would you like?"
+          },
+          "right": {
+            "text": "Some milk, please."
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "en4.tan.034",
+    "skillId": "en.sentences",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "drag-match",
+    "prompt": "Nối câu tiếng Anh với nghĩa tiếng Việt:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc chậm từng câu.",
+      "“Here you are” là khi đưa đồ cho ai đó.",
+      "Here you are. → Của bạn đây. · Anything else? → Còn gì nữa không? · That's all. → Thế thôi ạ."
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "Here you are."
+          },
+          "right": {
+            "text": "Của bạn đây."
+          }
+        },
+        {
+          "left": {
+            "text": "Anything else?"
+          },
+          "right": {
+            "text": "Còn gì nữa không?"
+          }
+        },
+        {
+          "left": {
+            "text": "That's all."
+          },
+          "right": {
+            "text": "Thế thôi ạ."
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "en4.tan.035",
+    "skillId": "en.sentences",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "pick-all",
+    "prompt": "Chọn TẤT CẢ câu lịch sự khi đi mua hàng, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu lịch sự thường có “please”, “thank you”, “Can I…?”, “I would like…”.",
+      "“Give me that!” nghe như ra lệnh.",
+      "Chọn: Can I have a banana, please? · I would like some bread. · Thank you very much!"
+    ],
+    "payload": {
+      "lang": "en-US",
+      "cards": [
+        {
+          "id": "c0",
+          "text": "Can I have a banana, please?",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "Give me that!",
+          "ok": false
+        },
+        {
+          "id": "c2",
+          "text": "I would like some bread.",
+          "ok": true
+        },
+        {
+          "id": "c3",
+          "text": "Thank you very much!",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "text": "Hurry up!",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "en4.tan.036",
+    "skillId": "en.sentences",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Câu nào người BÁN nói, câu nào người MUA nói?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Người bán mời, đưa hàng và nói giá; người mua xin và hỏi giá.",
+      "“Can I help you?” là người bán; “How much is it?” là người mua.",
+      "Người bán: Can I help you?, Here you are., It's ten thousand dong. · Người mua: I would like an orange., How much is it?"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "sell",
+          "label": "Người bán"
+        },
+        {
+          "id": "buy",
+          "label": "Người mua"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "text": "Can I help you?"
+          },
+          "bin": "sell"
+        },
+        {
+          "card": {
+            "text": "Here you are."
+          },
+          "bin": "sell"
+        },
+        {
+          "card": {
+            "text": "It's ten thousand dong."
+          },
+          "bin": "sell"
+        },
+        {
+          "card": {
+            "text": "I would like an orange."
+          },
+          "bin": "buy"
+        },
+        {
+          "card": {
+            "text": "How much is it?"
+          },
+          "bin": "buy"
+        }
+      ]
+    }
+  },
+  {
+    "id": "en4.tan.037",
+    "skillId": "en.sentences",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu: \"Bạn có muốn thêm gì nữa không\"",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu hỏi bắt đầu bằng từ để hỏi hoặc động từ (Would, How, Do…).",
+      "Đọc nghĩa tiếng Việt, tìm từ đầu tiên trước.",
+      "Would you like anything else"
+    ],
+    "payload": {
+      "tokens": [
+        "Would",
+        "you",
+        "like",
+        "anything",
+        "else"
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en4.tan.038",
+    "skillId": "en.sentences",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu: \"Tôi muốn mua ba cái bút chì\"",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu hỏi bắt đầu bằng từ để hỏi hoặc động từ (Would, How, Do…).",
+      "Đọc nghĩa tiếng Việt, tìm từ đầu tiên trước.",
+      "I want to buy three pencils"
+    ],
+    "payload": {
+      "tokens": [
+        "I",
+        "want",
+        "to",
+        "buy",
+        "three",
+        "pencils"
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en4.tan.039",
+    "skillId": "en.sentences",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu: \"Những quả táo này giá bao nhiêu\"",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu hỏi bắt đầu bằng từ để hỏi hoặc động từ (Would, How, Do…).",
+      "Đọc nghĩa tiếng Việt, tìm từ đầu tiên trước.",
+      "How much are these apples"
+    ],
+    "payload": {
+      "tokens": [
+        "How",
+        "much",
+        "are",
+        "these",
+        "apples"
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en4.tan.040",
+    "skillId": "en.sentences",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu: \"Đây là tiền của bạn\"",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu hỏi bắt đầu bằng từ để hỏi hoặc động từ (Would, How, Do…).",
+      "Đọc nghĩa tiếng Việt, tìm từ đầu tiên trước.",
+      "Here is your money"
+    ],
+    "payload": {
+      "tokens": [
+        "Here",
+        "is",
+        "your",
+        "money"
+      ],
+      "lang": "en-US"
+    }
   }
 ]
