@@ -53,6 +53,7 @@ export const MiniGameTypeSchema = z.enum([
   "spot-difference",
   "code-path",
   "word-search",
+  "ten-frame",
 ]);
 
 /** Một nhóm hình lặp lại, vd. 3 quả táo. */

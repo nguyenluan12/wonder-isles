@@ -2131,3 +2131,14 @@ button.sd-cell { cursor: pointer; }
 .ws-cell[aria-pressed="true"] { border-color: #f97316; box-shadow: 0 0 0 3px #fdba74; }
 .ws-cell[data-hint="true"] { border-color: #f59e0b; animation: pi-glow 1s ease-in-out infinite; }
 .ws-cell:disabled { cursor: default; }
+/* Khung mười */
+.ten-frame { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.tf-frame { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; width: min(100%, 360px); border: 4px solid #1e3a8a; border-radius: 10px; overflow: hidden; background: #fff; box-sizing: border-box; }
+.tf-cell { aspect-ratio: 1; min-width: 0; padding: 0; display: grid; place-items: center; border: 0; border-right: 3px solid #93c5fd; border-bottom: 3px solid #93c5fd; background: #fff; cursor: pointer; }
+.tf-cell:nth-child(5n) { border-right: 0; }
+.tf-cell:nth-child(n + 6) { border-bottom: 0; }
+.tf-cell[data-given] { background: #f1f5f9; cursor: default; }
+.tf-cell[data-given] .tf-dot { background: #64748b; }
+.tf-cell[data-hint="true"] { background: #fef3c7; animation: pi-glow 1s ease-in-out infinite; }
+.tf-dot { width: 62%; aspect-ratio: 1; border-radius: 50%; background: #ef4444; box-shadow: inset -3px -4px 0 rgba(0, 0, 0, 0.18); }
+.ten-frame[data-done] .tf-frame { border-color: #16a34a; }

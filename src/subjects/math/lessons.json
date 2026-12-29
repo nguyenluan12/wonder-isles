@@ -228,6 +228,32 @@
             ]
           }
         }
+      },
+      {
+        "type": "say",
+        "text": "Đây là khung mười: 2 hàng, mỗi hàng 5 ô — khung đầy là 10. Muốn cộng qua 10, ta lấp đầy khung đầu trước rồi mới sang khung sau."
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.rung-cong-tru.choi.frame",
+          "skillId": "math.add",
+          "tier": "choi",
+          "difficulty": 2,
+          "minigame": "ten-frame",
+          "prompt": "8 + 5 = ? Khung đầu có 8 chấm. Thêm 5 chấm nữa — lấp đầy khung đầu rồi sang khung sau.",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Lấp đầy khung đầu trước: khung đầy là 10.",
+            "8 thêm 2 là 10, còn 3 chấm đặt sang khung sau.",
+            "8 + 5 = 13. Thêm 5 chấm rồi bấm Xong."
+          ],
+          "payload": {
+            "frames": 2,
+            "given": 8,
+            "target": 13
+          }
+        }
       }
     ]
   },

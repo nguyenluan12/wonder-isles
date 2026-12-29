@@ -356,7 +356,15 @@
     "wsWordsEn": "Words to find",
     "wsLeftEn": "{{n}} words to find",
     "wsLeftEnOne": "1 word to find",
-    "wsAllEn": "You found them all!"
+    "wsAllEn": "You found them all!",
+    "frameGroup": "Khung mười",
+    "frameGroup2": "Khung mười thứ hai",
+    "frameCell": "Ô {{n}}",
+    "frameGiven": "Ô {{n}}, có sẵn",
+    "frameGroupEn": "Ten frame",
+    "frameGroup2En": "Second ten frame",
+    "frameCellEn": "Box {{n}}",
+    "frameGivenEn": "Box {{n}}, already filled"
   },
   "placement": {
     "title": "Kiểm tra hành trang!",

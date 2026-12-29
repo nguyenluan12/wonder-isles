@@ -21,6 +21,7 @@ import { SIZE_MS } from "./size-order";
 import { SPOT_MS } from "./spot-difference";
 import { CODE_MS, CODE_STEP_MS } from "./code-path";
 import { WS_MS } from "./word-search";
+import { FRAME_MS } from "./ten-frame";
 import { BODY_PARTS } from "../content/body";
 import { validateItem } from "../content/validate";
 import { getPlugin } from "./registry";
@@ -2098,5 +2099,44 @@ describe("word-search", () => {
     const schema = getPlugin("word-search").payloadSchema;
     expect(schema.safeParse(payload).success).toBe(true);
     expect(schema.safeParse({ ...payload, words: [...payload.words.slice(0, 2), { text: "dog", at: [0, 2], dir: "d" }] }).success).toBe(false);
+  });
+});
+
+describe("ten-frame", () => {
+  const cells = () => within(screen.getByRole("group", { name: "Khung mười" })).getAllByRole("button");
+
+  it("starts with the given counters locked; tap empty cells to add, tap again to take back; Xong checks the total", () => {
+    vi.useFakeTimers();
+    const { onAnswer } = renderPlugin(makeItem("ten-frame", { frames: 1, given: 6, target: 10 }));
+    expect(cells()).toHaveLength(10);
+    expect(cells().filter((c) => c.hasAttribute("disabled"))).toHaveLength(6);
+    fireEvent.click(cells()[6]!);
+    fireEvent.click(cells()[7]!);
+    fireEvent.click(cells()[8]!);
+    fireEvent.click(screen.getByRole("button", { name: "Xong" }));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "frame.count" });
+    fireEvent.click(cells()[8]!);
+    expect(cells()[8]).toHaveAttribute("aria-pressed", "false");
+    fireEvent.click(cells()[8]!);
+    fireEvent.click(cells()[9]!);
+    fireEvent.click(screen.getByRole("button", { name: "Xong" }));
+    act(() => vi.advanceTimersByTime(FRAME_MS));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: true });
+  });
+
+  it("has two frames for numbers past ten, and lights the cells still needed at hint 3", () => {
+    renderPlugin(makeItem("ten-frame", { frames: 2, given: 8, target: 13 }), 3);
+    const second = within(screen.getByRole("group", { name: "Khung mười thứ hai" })).getAllByRole("button");
+    expect(second).toHaveLength(10);
+    expect(document.querySelectorAll('[data-hint="true"]')).toHaveLength(5);
+  });
+
+  it("speaks English and refuses a target past the frames", () => {
+    renderPlugin(makeItem("ten-frame", { frames: 1, given: 0, target: 4, lang: "en-US" }));
+    expect(screen.getByRole("group", { name: "Ten frame" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Done" })).toBeInTheDocument();
+    const schema = getPlugin("ten-frame").payloadSchema;
+    expect(schema.safeParse({ frames: 1, given: 3, target: 12 }).success).toBe(false);
+    expect(schema.safeParse({ frames: 1, given: 5, target: 5 }).success).toBe(false);
   });
 });

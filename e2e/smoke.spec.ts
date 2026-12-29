@@ -91,6 +91,15 @@ async function answerUntil(page: Page, done: () => Promise<boolean>, maxTaps = 8
       await page.waitForTimeout(150);
       continue;
     }
+    const frame = page.locator(".ten-frame:not([data-done])").first();
+    if (await frame.isVisible().catch(() => false)) {
+      const need = Number(await frame.getAttribute("data-target")) - Number(await frame.getAttribute("data-total"));
+      const empty = frame.locator('.tf-cell:not([data-given])[aria-pressed="false"]');
+      for (let k = 0; k < need; k++) await empty.first().click({ timeout: 2000 }).catch(() => {});
+      await frame.locator(".btn-primary").click({ timeout: 2000 }).catch(() => {});
+      await page.waitForTimeout(150);
+      continue;
+    }
     const words = page.locator(".word-search:not([data-done])").first();
     if (await words.isVisible().catch(() => false)) {
       // data-next="r,c;r,c": chữ đầu và chữ cuối của một từ còn giấu (đếm từ 0).
@@ -513,6 +522,37 @@ test("a 9-year-old in Vườn Thú hunts for animal words in a letter grid", asy
   await pick([2, 4], [4, 4]);
   await expect(page.getByText("1 word to find")).toBeVisible();
   await pick([5, 1], [5, 4]);
+  await expect(page.getByRole("heading", { name: "Khám phá xong!" })).toBeVisible();
+});
+
+test("a 7-year-old in Rừng Cộng Trừ adds 8 + 5 on two ten frames — fill the first, then move on", async ({ page }) => {
+  await restoreChild(page, "Vy", 7, []);
+  await page.getByRole("button", { name: /Đảo Số Học/ }).click();
+  await page.getByRole("button", { name: /Rừng Cộng Trừ/ }).click();
+  await listenToStory(page, "Rừng Cộng Trừ");
+  await page.getByRole("button", { name: "Khám phá" }).click();
+  const next = page.getByRole("button", { name: /^Tiếp ▶/ });
+  await expect(next).toBeVisible();
+  while (await next.isVisible()) await next.click();
+  // Hai câu tính nhẩm trước: 7 + 6 và 15 − 7.
+  const type = async (digits: string) => {
+    for (const d of digits) await page.getByRole("button", { name: d, exact: true }).click();
+    await page.getByRole("button", { name: "OK" }).click();
+  };
+  await type("13");
+  await expect(page.getByText("Tính 15 − 7")).toBeVisible();
+  await type("8");
+  await expect(next).toBeVisible();
+  while (await next.isVisible()) await next.click();
+  const frame = page.getByRole("group", { name: "Khung mười", exact: true });
+  await frame.getByRole("button", { name: "Ô 9" }).click();
+  await frame.getByRole("button", { name: "Ô 10" }).click();
+  // Chỉ thêm 2: chưa đủ 13.
+  await page.getByRole("button", { name: "Xong" }).click();
+  const second = page.getByRole("group", { name: "Khung mười thứ hai" });
+  await expect(second.getByRole("button", { name: "Ô 11" })).toBeEnabled();
+  for (const n of [11, 12, 13]) await second.getByRole("button", { name: `Ô ${n}` }).click();
+  await page.getByRole("button", { name: "Xong" }).click();
   await expect(page.getByRole("heading", { name: "Khám phá xong!" })).toBeVisible();
 });
 

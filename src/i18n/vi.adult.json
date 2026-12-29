@@ -167,7 +167,8 @@
     "spot_miss": "Chơi “Cái gì biến mất?”: bày 5 đồ vật, con nhắm mắt, bố mẹ cất đi một món hoặc đổi chỗ — con mở mắt tìm xem khác chỗ nào. So từng món một, từ trái sang phải.",
     "code_wall": "Chơi “Rô-bốt nghe lệnh”: con là rô-bốt, bố mẹ đọc lệnh “tiến 2 bước, quay phải…” để con đi tới đồ chơi; rồi đổi vai. Trước khi đi, chỉ tay theo từng lệnh xem có vướng ghế bàn không.",
     "code_miss": "Cùng con vẽ một bản đồ ô vuông trên giấy, đặt đồ chơi ở đích. Con đếm số ô cần đi theo từng hướng rồi viết mũi tên ra giấy, sau đó đi thử bằng ngón tay để xem đã tới đích chưa.",
-    "search_miss": "Viết một từ quen thuộc lên giấy rồi chơi “tìm từ trên báo”: con dò từng dòng tìm đúng chữ cái đầu, rồi đọc tiếp xem các chữ sau có khớp không. Đánh vần to từng chữ giúp con không bỏ sót."
+    "search_miss": "Viết một từ quen thuộc lên giấy rồi chơi “tìm từ trên báo”: con dò từng dòng tìm đúng chữ cái đầu, rồi đọc tiếp xem các chữ sau có khớp không. Đánh vần to từng chữ giúp con không bỏ sót.",
+    "frame_count": "Vẽ một khung 2 hàng × 5 ô lên giấy và dùng hạt đậu: “Có 7 hạt rồi, thiếu mấy ô nữa thì đầy?” Khung đầy là 10, một hàng đầy là 5 — con sẽ nhìn ra số mà không phải đếm từng hạt."
   },
   "errorTags": {
     "add_forgot-carry": "Quên nhớ khi cộng",
@@ -337,7 +338,8 @@
     "spot_miss": "Chạm nhầm chỗ giống nhau khi tìm điểm khác",
     "code_wall": "Lập trình đường đi: cho nhân vật đâm vào đá hoặc ra ngoài bản đồ",
     "code_miss": "Lập trình đường đi: chương trình dừng khi chưa tới đích",
-    "search_miss": "Tìm chữ: chọn một dãy chữ không phải từ cần tìm"
+    "search_miss": "Tìm chữ: chọn một dãy chữ không phải từ cần tìm",
+    "frame_count": "Khung mười: thêm thừa hoặc thiếu chấm"
   },
   "studio": {
     "tab": "Soạn bài",

@@ -64,6 +64,10 @@ export function DevGallery() {
         <BuildDemo seed={2} hintLevel={0} />
         <BuildDemo seed={7} hintLevel={3} />
       </section>
+      <section className="dev-tf">
+        <h2>Khung mười</h2>
+        <TenFrameDemo />
+      </section>
       <section className="dev-ws">
         <h2>Tìm chữ</h2>
         <WordSearchDemo />
@@ -307,6 +311,12 @@ function BuildDemo({ seed, hintLevel }: { seed: number; hintLevel: 0 | 3 }) {
   const { Component } = getPlugin("shape-build");
   const item = shapeBuildItem("math.shapes", "choi", 5, mulberry32(seed));
   return <Component item={item} tier="choi" hintLevel={hintLevel} onAnswer={() => undefined} />;
+}
+
+function TenFrameDemo() {
+  const { Component } = getPlugin("ten-frame");
+  const item = { id: "dev.tf", skillId: "math.add", tier: "choi", difficulty: 3, minigame: "ten-frame", prompt: "?", hints: ["", "", ""], payload: { frames: 2, given: 8, target: 13 } };
+  return <Component item={item as never} tier="choi" hintLevel={0} onAnswer={() => undefined} />;
 }
 
 function WordSearchDemo() {
