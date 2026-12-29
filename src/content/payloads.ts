@@ -187,17 +187,23 @@ export const BodyMapPayloadSchema = z
   .object({ asks: z.array(z.enum(BODY_PART_IDS)).min(1).max(4), lang: z.enum(["vi-VN", "en-US"]).optional() })
   .refine((p) => new Set(p.asks).size === p.asks.length, "each part asked once");
 
-/** Khung mười: `frames` khung 2×5; `given` chấm có sẵn (khóa), bé thêm chấm cho đủ `target`. `asset`: thay chấm bằng hình. */
+/**
+ * Khung mười: `frames` khung 2×5; `given` chấm có sẵn (khóa), bé thêm chấm cho đủ `target`. `asset`: thay chấm bằng hình.
+ * `take`: phép trừ — bé chạm chấm có sẵn để gạch bớt, còn lại đúng `target` (ô trống khóa).
+ */
 export const TenFramePayloadSchema = z
   .object({
     frames: z.union([z.literal(1), z.literal(2)]),
     given: z.number().int().min(0).max(19),
-    target: z.number().int().min(1).max(20),
+    target: z.number().int().min(0).max(20),
     asset: z.string().min(1).optional(),
+    take: z.literal(true).optional(),
     /** "en-US": chữ trên màn bằng tiếng Anh (đảo Ngôn Từ). */
     lang: SpeechLangSchema.optional(),
   })
-  .refine((p) => p.given < p.target && p.target <= p.frames * 10, { message: "given < target ≤ 10 × frames" });
+  .refine((p) => (p.take ? p.target < p.given && p.given <= p.frames * 10 : p.given < p.target && p.target <= p.frames * 10), {
+    message: "thêm: given < target ≤ 10 × frames; bớt: target < given ≤ 10 × frames",
+  });
 
 /** Tìm chữ: bảng chữ 4–7 × 4–7, 2–5 từ nằm ngang (`r`) hoặc dọc (`d`) đúng chỗ ghi trong `words`. */
 const WsCell = z.tuple([z.number().int().min(0).max(6), z.number().int().min(0).max(6)]);

@@ -2131,6 +2131,21 @@ describe("ten-frame", () => {
     expect(document.querySelectorAll('[data-hint="true"]')).toHaveLength(5);
   });
 
+  it("take-away mode: tap given counters to cross them out; empty cells stay shut", () => {
+    vi.useFakeTimers();
+    const { onAnswer } = renderPlugin(makeItem("ten-frame", { frames: 2, given: 13, target: 8, take: true }), 3);
+    const all = [...within(screen.getByRole("group", { name: "Khung mười" })).getAllByRole("button"), ...within(screen.getByRole("group", { name: "Khung mười thứ hai" })).getAllByRole("button")];
+    expect(all.filter((c) => c.hasAttribute("disabled"))).toHaveLength(7);
+    // Gợi ý: sáng 5 chấm cuối cần bớt.
+    expect(document.querySelectorAll('[data-hint="true"]')).toHaveLength(5);
+    for (const i of [12, 11, 10, 9, 8]) fireEvent.click(all[i]!);
+    expect(all[12]).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(screen.getByRole("button", { name: "Xong" }));
+    act(() => vi.advanceTimersByTime(FRAME_MS));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: true });
+    expect(getPlugin("ten-frame").payloadSchema.safeParse({ frames: 1, given: 4, target: 6, take: true }).success).toBe(false);
+  });
+
   it("speaks English and refuses a target past the frames", () => {
     renderPlugin(makeItem("ten-frame", { frames: 1, given: 0, target: 4, lang: "en-US" }));
     expect(screen.getByRole("group", { name: "Ten frame" })).toBeInTheDocument();

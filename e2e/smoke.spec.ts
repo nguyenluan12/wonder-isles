@@ -94,8 +94,9 @@ async function answerUntil(page: Page, done: () => Promise<boolean>, maxTaps = 8
     const frame = page.locator(".ten-frame:not([data-done])").first();
     if (await frame.isVisible().catch(() => false)) {
       const need = Number(await frame.getAttribute("data-target")) - Number(await frame.getAttribute("data-total"));
-      const empty = frame.locator('.tf-cell:not([data-given])[aria-pressed="false"]');
-      for (let k = 0; k < need; k++) await empty.first().click({ timeout: 2000 }).catch(() => {});
+      // Thêm: chạm ô trống; bớt (need < 0): chạm chấm chưa gạch — cả hai đều là ô aria-pressed="false" bấm được.
+      const open = frame.locator('.tf-cell:not([data-given])[aria-pressed="false"]');
+      for (let k = 0; k < Math.abs(need); k++) await open.first().click({ timeout: 2000 }).catch(() => {});
       await frame.locator(".btn-primary").click({ timeout: 2000 }).catch(() => {});
       await page.waitForTimeout(150);
       continue;

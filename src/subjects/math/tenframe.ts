@@ -1,7 +1,7 @@
 import type { Difficulty, Item, Tier } from "../../content/types";
 import { pick, randInt, type Rng } from "../../lib/random";
 
-/** Phần câu Cộng của Mầm/Chồi (khi xin 1 câu) là "Khung mười". */
+/** Phần câu Cộng/Trừ của Mầm/Chồi (khi xin 1 câu) là "Khung mười". */
 export const TEN_SHARE = 0.2;
 
 const THINGS = [
@@ -18,6 +18,7 @@ const THINGS = [
  */
 export function tenFrameItem(skillId: string, tier: Tier, d: Difficulty, rng: Rng): Item {
   const base = { skillId, tier, difficulty: d, minigame: "ten-frame" as const, promptLang: "vi-VN" as const };
+  if (skillId === "math.sub") return takeAwayItem(base, tier, d, rng);
   if (tier === "mam") {
     if (d <= 2) {
       const n = d === 1 ? randInt(rng, 2, 5) : randInt(rng, 6, 10);
@@ -65,3 +66,32 @@ export function tenFrameItem(skillId: string, tier: Tier, d: Difficulty, rng: Rn
     payload: { frames: 2, given: a, target: a + b },
   };
 }
+
+/**
+ * Bớt trên khung mười. Mầm: có a chấm (≤ 5, rồi ≤ 10), gạch bớt b. Chồi mức 1–2: một khung, mức 3+: hai khung, a − b qua 10
+ * (gạch hết khung sau rồi gạch tiếp ở khung đầu).
+ */
+function takeAwayItem(base: Omit<Item, "id" | "prompt" | "hints" | "payload">, tier: Tier, d: Difficulty, rng: Rng): Item {
+  if (tier === "mam" || d <= 2) {
+    const a = tier === "mam" ? randInt(rng, d === 1 ? 3 : 5, d === 1 ? 5 : 10) : randInt(rng, 6, 10);
+    const b = randInt(rng, 1, a - 1);
+    return {
+      ...base,
+      id: `${base.skillId}:${tier}:frame:${a}-${b}`,
+      prompt: `Khung có ${a} chấm. Bớt đi ${b} chấm nhé! Chạm vào chấm để gạch đi.`,
+      hints: ["Chạm vào một chấm là gạch nó đi.", `Gạch từng chấm và đếm: một, hai… tới ${b} thì dừng.`, `${a} bớt ${b} còn ${a - b}. Gạch ${b} chấm rồi bấm Xong.`],
+      payload: { frames: 1, given: a, target: a - b, take: true },
+    };
+  }
+  const a = randInt(rng, 11, d === 3 ? 14 : 18);
+  const b = randInt(rng, a - 9, 9);
+  const over = a - 10;
+  return {
+    ...base,
+    id: `${base.skillId}:choi:frame:${a}-${b}`,
+    prompt: `${a} − ${b} = ? Có ${a} chấm trên hai khung. Gạch bớt ${b} chấm — gạch hết khung sau rồi gạch tiếp ở khung đầu.`,
+    hints: [`Khung sau có ${over} chấm: gạch hết là bớt được ${over}.`, `Còn phải bớt ${b - over} nữa ở khung đầu: 10 − ${b - over} = ${10 - (b - over)}.`, `${a} − ${b} = ${a - b}. Gạch ${b} chấm rồi bấm Xong.`],
+    payload: { frames: 2, given: a, target: a - b, take: true },
+  };
+}
+

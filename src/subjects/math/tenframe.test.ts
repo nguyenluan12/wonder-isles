@@ -16,5 +16,14 @@ describe("ten-frame items", () => {
           if (tier === "choi" && d <= 2) expect(p.target).toBe(10);
           if (tier === "choi" && d >= 3) expect(p.frames === 2 && p.given < 10 && p.target > 10).toBe(true);
         }
+    for (const tier of ["mam", "choi"] as Tier[])
+      for (let d = 1; d <= 5; d++)
+        for (let s = 0; s < 30; s++) {
+          const item = tenFrameItem("math.sub", tier, d as Difficulty, mulberry32(s * 17 + d));
+          expect(validateItem(item).ok, item.id).toBe(true);
+          const p = item.payload as { given: number; target: number; take?: boolean };
+          expect(p.take && p.target < p.given).toBe(true);
+          if (tier === "choi" && d >= 3) expect(p.given > 10 && p.target < 10).toBe(true);
+        }
   });
 });

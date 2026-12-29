@@ -2147,4 +2147,7 @@ button.sd-cell { cursor: pointer; }
 .sheet-frame span { height: 1.7rem; display: grid; place-items: center; border-right: 1px solid #000; border-bottom: 1px solid #000; font-size: 1.1rem; }
 .sheet-frame span:nth-child(5n) { border-right: 0; }
 .sheet-frame span:nth-child(n + 6) { border-bottom: 0; }
+.tf-cell[data-crossed] { position: relative; }
+.tf-cell[data-crossed] > * { opacity: 0.35; }
+.tf-cell[data-crossed]::after { content: ""; position: absolute; inset: 18%; background: linear-gradient(45deg, transparent 44%, #1e293b 44%, #1e293b 56%, transparent 56%), linear-gradient(-45deg, transparent 44%, #1e293b 44%, #1e293b 56%, transparent 56%); pointer-events: none; }
 

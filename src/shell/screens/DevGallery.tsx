@@ -67,6 +67,7 @@ export function DevGallery() {
       <section className="dev-tf">
         <h2>Khung mười</h2>
         <TenFrameDemo />
+        <TenFrameDemo take />
       </section>
       <section className="dev-ws">
         <h2>Tìm chữ</h2>
@@ -313,9 +314,10 @@ function BuildDemo({ seed, hintLevel }: { seed: number; hintLevel: 0 | 3 }) {
   return <Component item={item} tier="choi" hintLevel={hintLevel} onAnswer={() => undefined} />;
 }
 
-function TenFrameDemo() {
+function TenFrameDemo({ take }: { take?: boolean }) {
   const { Component } = getPlugin("ten-frame");
-  const item = { id: "dev.tf", skillId: "math.add", tier: "choi", difficulty: 3, minigame: "ten-frame", prompt: "?", hints: ["", "", ""], payload: { frames: 2, given: 8, target: 13 } };
+  const payload = take ? { frames: 2, given: 13, target: 8, take: true } : { frames: 2, given: 8, target: 13 };
+  const item = { id: take ? "dev.tf.take" : "dev.tf", skillId: "math.add", tier: "choi", difficulty: 3, minigame: "ten-frame", prompt: "?", hints: ["", "", ""], payload };
   return <Component item={item as never} tier="choi" hintLevel={0} onAnswer={() => undefined} />;
 }
 
