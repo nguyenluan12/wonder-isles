@@ -110,6 +110,26 @@ export const BalanceComparePayloadSchema = z.object({
 });
 export const BalanceScalePayloadSchema = z.union([BalanceWeighPayloadSchema, BalanceComparePayloadSchema]);
 
+/** Ghép hình: các hình cơ bản (khung 200 × 200). Hai mảnh "vừa" nhau khi cùng hình, cùng cỡ, cùng góc xoay. */
+export const SHAPE_KINDS = ["circle", "square", "rect", "triangle", "semicircle"] as const;
+const ShapePiece = z.object({
+  shape: z.enum(SHAPE_KINDS),
+  w: z.number().min(4).max(200),
+  h: z.number().min(4).max(200),
+  rot: z.number().min(-180).max(180).optional(),
+  color: z.string().min(1),
+});
+export const shapeKey = (p: { shape: string; w: number; h: number; rot?: number }) => `${p.shape}:${p.w}x${p.h}:${p.rot ?? 0}`;
+/** Ghép hình: 2–7 chỗ trống (hình mờ) trong khung 200 × 200, thêm 0–3 mảnh thừa không vừa chỗ nào. */
+export const ShapeBuildPayloadSchema = z
+  .object({
+    name: z.string().min(1),
+    slots: z.array(ShapePiece.extend({ id: z.string().min(1), x: z.number().min(0).max(200), y: z.number().min(0).max(200) })).min(2).max(7),
+    extras: z.array(ShapePiece).max(3).optional(),
+  })
+  .refine((p) => new Set(p.slots.map((s) => s.id)).size === p.slots.length, "slot ids differ")
+  .refine((p) => (p.extras ?? []).every((e) => !p.slots.some((s) => shapeKey(s) === shapeKey(e))), "an extra piece fits no slot");
+
 /** Chọn hết: 3–8 thẻ (hình và/hoặc chữ), ít nhất 2 thẻ đúng và 1 thẻ sai; bé chọn mọi thẻ đúng rồi bấm Xong. */
 export const PickAllPayloadSchema = z
   .object({
@@ -374,4 +394,5 @@ export const PAYLOAD_SCHEMAS: Record<MiniGameType, z.ZodType> = {
   "fraction-shade": FractionShadePayloadSchema,
   "pick-all": PickAllPayloadSchema,
   "balance-scale": BalanceScalePayloadSchema,
+  "shape-build": ShapeBuildPayloadSchema,
 };

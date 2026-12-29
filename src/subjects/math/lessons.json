@@ -622,6 +622,59 @@
             "answerId": "banana"
           }
         }
+      },
+      {
+        "type": "say",
+        "text": "Các hình ghép lại thành đồ vật đấy: hình vuông với hình tam giác thành ngôi nhà!"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.bai-hinh-khoi.mam.3",
+          "skillId": "math.shapes",
+          "tier": "mam",
+          "difficulty": 1,
+          "minigame": "shape-build",
+          "prompt": "Ghép các hình thành ngôi nhà nhé! Chạm một hình, rồi chạm vào chỗ của nó.",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Nhìn hình dạng của từng chỗ trống: tròn, vuông, tam giác hay chữ nhật?",
+            "Mái nhà là hình tam giác, thân nhà là hình vuông, cửa là hình chữ nhật.",
+            "Chọn hình đang sáng rồi đặt vào chỗ đang sáng nhé!"
+          ],
+          "payload": {
+            "name": "ngôi nhà",
+            "slots": [
+              {
+                "id": "body",
+                "shape": "square",
+                "x": 55,
+                "y": 90,
+                "w": 90,
+                "h": 90,
+                "color": "#fbbf24"
+              },
+              {
+                "id": "roof",
+                "shape": "triangle",
+                "x": 45,
+                "y": 30,
+                "w": 110,
+                "h": 60,
+                "color": "#ef4444"
+              },
+              {
+                "id": "door",
+                "shape": "rect",
+                "x": 88,
+                "y": 130,
+                "w": 24,
+                "h": 50,
+                "color": "#92400e"
+              }
+            ]
+          }
+        }
       }
     ]
   },

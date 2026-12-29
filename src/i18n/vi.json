@@ -206,7 +206,19 @@
     "balanceRight": "Bên quả cân nặng hơn — bớt ra nhé.",
     "balanceScale": "Cái cân: bên trái là {{name}}, bên phải là quả cân",
     "balanceCompare": "Cái cân: bên trái là {{left}}, bên phải là {{right}}",
-    "balanceHeavier": "Đĩa có {{name}} hạ xuống — {{name}} nặng hơn!"
+    "balanceHeavier": "Đĩa có {{name}} hạ xuống — {{name}} nặng hơn!",
+    "buildTray": "Các hình",
+    "buildSlot": "Chỗ trống {{n}}",
+    "buildPicture": "Bức hình {{name}}",
+    "shape_circle": "Hình tròn",
+    "shape_square": "Hình vuông",
+    "shape_rect": "Hình chữ nhật",
+    "shape_triangle": "Hình tam giác",
+    "shape_semicircle": "Nửa hình tròn",
+    "size_big": "to",
+    "size_mid": "vừa",
+    "size_small": "nhỏ",
+    "buildDone": "Xong rồi! Em đã ghép được {{name}}."
   },
   "placement": {
     "title": "Kiểm tra hành trang!",

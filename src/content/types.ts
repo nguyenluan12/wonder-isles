@@ -38,6 +38,7 @@ import type {
   PickAllPayloadSchema,
   BalanceScalePayloadSchema,
   BalanceWeighPayloadSchema,
+  ShapeBuildPayloadSchema,
   FloatSinkPayloadSchema,
   ListenChoosePayloadSchema,
   MultipleChoicePayloadSchema,
@@ -86,6 +87,7 @@ export type FractionShadePayload = z.infer<typeof FractionShadePayloadSchema>;
 export type PickAllPayload = z.infer<typeof PickAllPayloadSchema>;
 export type BalanceScalePayload = z.infer<typeof BalanceScalePayloadSchema>;
 export type BalanceWeighPayload = z.infer<typeof BalanceWeighPayloadSchema>;
+export type ShapeBuildPayload = z.infer<typeof ShapeBuildPayloadSchema>;
 export type OrderSequencePayload = z.infer<typeof OrderSequencePayloadSchema>;
 export type ListenChoosePayload = z.infer<typeof ListenChoosePayloadSchema>;
 export type FloatSinkPayload = z.infer<typeof FloatSinkPayloadSchema>;

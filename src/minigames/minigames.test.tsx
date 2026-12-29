@@ -7,6 +7,7 @@ import { PULL_MS } from "./magnet-lab";
 import { SHINE_MS } from "./light-lab";
 import { DOTS_REVEAL_MS } from "./connect-dots";
 import { BALANCE_MS } from "./balance-scale";
+import { BUILD_FINISH_MS } from "./shape-build";
 import { validateItem } from "../content/validate";
 import { getPlugin } from "./registry";
 import type { HintLevel } from "./types";
@@ -1217,5 +1218,55 @@ describe("balance-scale: which is heavier (Mầm)", () => {
     renderPlugin(makeItem("balance-scale", { compare: { ...payload.compare, ask: "lighter" } }), 3);
     expect(screen.getByRole("button", { name: /chiếc lông vũ/ })).toHaveAttribute("data-hint", "true");
     expect(screen.getByRole("button", { name: /quả dưa hấu/ })).not.toHaveAttribute("data-hint");
+  });
+});
+
+describe("shape-build", () => {
+  const payload = {
+    name: "ngôi nhà",
+    slots: [
+      { id: "body", shape: "square", x: 50, y: 90, w: 100, h: 90, color: "#fbbf24" },
+      { id: "roof", shape: "triangle", x: 40, y: 30, w: 120, h: 60, color: "#ef4444" },
+      { id: "door", shape: "rect", x: 88, y: 130, w: 24, h: 50, color: "#92400e" },
+    ],
+    extras: [{ shape: "circle", w: 40, h: 40, color: "#22c55e" }],
+  };
+  const tray = () => screen.getByRole("group", { name: "Các hình" });
+
+  it("places a piece when its outline is tapped, counts a wrong outline as a mistake, and is right when the picture is whole", () => {
+    vi.useFakeTimers();
+    const { onAnswer } = renderPlugin(makeItem("shape-build", payload));
+    expect(within(tray()).getAllByRole("button")).toHaveLength(4);
+    fireEvent.click(within(tray()).getByRole("button", { name: "Hình tam giác" }));
+    expect(within(tray()).getByRole("button", { name: "Hình tam giác" })).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(screen.getByRole("button", { name: "Chỗ trống 1" }));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "shapes.build" });
+    fireEvent.click(screen.getByRole("button", { name: "Chỗ trống 2" }));
+    expect(screen.queryByRole("button", { name: "Chỗ trống 2" })).toBeNull();
+    expect(within(tray()).queryByRole("button", { name: "Hình tam giác" })).toBeNull();
+    fireEvent.click(within(tray()).getByRole("button", { name: "Hình vuông" }));
+    fireEvent.click(screen.getByRole("button", { name: "Chỗ trống 1" }));
+    fireEvent.click(within(tray()).getByRole("button", { name: "Hình chữ nhật" }));
+    fireEvent.click(screen.getByRole("button", { name: "Chỗ trống 3" }));
+    act(() => vi.advanceTimersByTime(BUILD_FINISH_MS));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: true });
+    expect(onAnswer).toHaveBeenCalledTimes(2);
+    vi.useRealTimers();
+  });
+
+  it("drops the extra pieces at hint 2 and lights a piece and its place at hint 3", () => {
+    const item = makeItem("shape-build", payload);
+    const { rerender, onAnswer } = renderPlugin(item, 2);
+    expect(within(tray()).getAllByRole("button")).toHaveLength(3);
+    const { Component } = getPlugin("shape-build");
+    rerender(<Component item={item} tier="mam" hintLevel={3} onAnswer={onAnswer} />);
+    const lit = document.querySelectorAll('[data-hint="true"]');
+    expect(lit).toHaveLength(2);
+  });
+
+  it("tells pieces of the same shape apart by size", () => {
+    renderPlugin(makeItem("shape-build", { name: "người tuyết", slots: [{ id: "a", shape: "circle", x: 60, y: 100, w: 80, h: 80, color: "#fff" }, { id: "b", shape: "circle", x: 75, y: 50, w: 50, h: 50, color: "#fff" }] }));
+    expect(within(tray()).getByRole("button", { name: "Hình tròn to" })).toBeInTheDocument();
+    expect(within(tray()).getByRole("button", { name: "Hình tròn nhỏ" })).toBeInTheDocument();
   });
 });

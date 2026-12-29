@@ -136,7 +136,8 @@
     "pick_missed": "Chơi “tìm hết”: bày 6–8 món đồ, nhờ con nhặt TẤT CẢ món dùng khi trời mưa (hoặc món ăn tốt cho răng). Xong hỏi lại: còn sót món nào không?",
     "weather_dress": "Mỗi sáng nhìn trời cùng con rồi để con tự chọn đồ: nắng thì mũ, kính râm; mưa thì ô, ủng; lạnh thì áo ấm, khăn.",
     "balance_too-little": "Chơi “cân bằng tay”: mỗi tay cầm một món, đoán món nào nặng hơn rồi thử bằng cân nhà bếp. Thêm dần cho tới khi bằng nhau.",
-    "balance_too-much": "Cùng con cân rau quả ở chợ hoặc trong bếp: nếu kim vượt quá thì bớt ra một ít — tập nghĩ “nhiều quá thì bớt, ít quá thì thêm”."
+    "balance_too-much": "Cùng con cân rau quả ở chợ hoặc trong bếp: nếu kim vượt quá thì bớt ra một ít — tập nghĩ “nhiều quá thì bớt, ít quá thì thêm”.",
+    "shapes_build": "Cắt giấy màu thành hình tròn, vuông, tam giác, chữ nhật; cùng con xếp thành ngôi nhà, ô tô, cái cây — vừa xếp vừa gọi tên từng hình."
   },
   "errorTags": {
     "add_forgot-carry": "Quên nhớ khi cộng",
@@ -275,7 +276,8 @@
     "pick_missed": "Chọn chưa đủ (còn sót thứ đúng)",
     "weather_dress": "Chọn đồ chưa hợp thời tiết",
     "balance_too-little": "Đặt quả cân chưa đủ nặng",
-    "balance_too-much": "Đặt quả cân nặng quá"
+    "balance_too-much": "Đặt quả cân nặng quá",
+    "shapes_build": "Đặt hình chưa đúng chỗ"
   },
   "studio": {
     "tab": "Soạn bài",

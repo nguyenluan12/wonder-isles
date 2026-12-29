@@ -25,6 +25,7 @@ import { circuitLabPlugin } from "./circuit-lab";
 import { fractionShadePlugin } from "./fraction-shade";
 import { pickAllPlugin } from "./pick-all";
 import { balanceScalePlugin } from "./balance-scale";
+import { shapeBuildPlugin } from "./shape-build";
 import type { MiniGamePlugin } from "./types";
 
 /** Thêm kiểu chơi mới: tạo thư mục plugin và thêm một dòng ở đây. */
@@ -55,6 +56,7 @@ const PLUGINS = {
   "fraction-shade": fractionShadePlugin,
   "pick-all": pickAllPlugin,
   "balance-scale": balanceScalePlugin,
+  "shape-build": shapeBuildPlugin,
 } satisfies { [K in MiniGameType]: MiniGamePlugin<never> | MiniGamePlugin<any> };
 
 export function getPlugin(type: MiniGameType): MiniGamePlugin<unknown> {

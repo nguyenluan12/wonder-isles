@@ -1,3 +1,4 @@
+import { shapeBuildItem } from "../../subjects/math/shapebuild";
 import { physicsSubject } from "../../subjects/physics";
 import { DOTS_SHAPES } from "../../subjects/math/dots";
 import { LighthouseCinematic } from "../components/LighthouseCinematic";
@@ -56,6 +57,11 @@ export function DevGallery() {
         <TapCountDemo />
         <TraceDemo letter="đ" hintLevel={2} />
         <TraceDemo letter="m" hintLevel={3} />
+      </section>
+      <section className="dev-build">
+        <h2>Ghép hình</h2>
+        <BuildDemo seed={2} hintLevel={0} />
+        <BuildDemo seed={7} hintLevel={3} />
       </section>
       <section className="dev-balance">
         <h2>Cân đĩa</h2>
@@ -211,6 +217,12 @@ function TraceDemo({ letter, hintLevel }: { letter: string; hintLevel: 2 | 3 }) 
   const { Component } = getPlugin("trace-letter");
   const item = { id: `dev.trace.${letter}`, skillId: "vi.letters", tier: "mam", difficulty: 1, minigame: "trace-letter", prompt: "?", hints: ["", "", ""], payload: { letter } };
   return <Component item={item as never} tier="mam" hintLevel={hintLevel} onAnswer={() => undefined} />;
+}
+
+function BuildDemo({ seed, hintLevel }: { seed: number; hintLevel: 0 | 3 }) {
+  const { Component } = getPlugin("shape-build");
+  const item = shapeBuildItem("math.shapes", "choi", 5, mulberry32(seed));
+  return <Component item={item} tier="choi" hintLevel={hintLevel} onAnswer={() => undefined} />;
 }
 
 function BalanceCompareDemo() {

@@ -405,3 +405,30 @@ describe("which is heavier on the scale (Mầm)", () => {
     expect(items(4).some((i) => (i.payload as P).compare.ask === "lighter")).toBe(true);
   });
 });
+
+describe("build a picture from shapes (Mầm, Chồi)", () => {
+  type P = { name: string; slots: { shape: string }[]; extras?: unknown[] };
+  const items = (tier: Tier, difficulty: Difficulty, n = 300) =>
+    Array.from({ length: n }, (_, seed) => generateMath({ skillId: "math.shapes", tier, difficulty, count: 1, seed })[0]!).filter((i) => i.minigame === "shape-build");
+
+  it("now and then asks to build a house, a car, a rocket… — more pieces and spare ones as levels rise", () => {
+    for (const tier of ["mam", "choi"] as const) {
+      for (const d of [1, 3, 5] as const) {
+        const got = items(tier, d);
+        expect(got.length, `${tier} d${d}`).toBeGreaterThan(40);
+        for (const item of got) {
+          const r = validateItem(item);
+          expect(r.ok, r.ok ? "" : r.error).toBe(true);
+          const p = item.payload as P;
+          expect(item.prompt).toContain(p.name);
+          if (tier === "mam" && d === 1) {
+            expect(p.slots.length).toBeLessThanOrEqual(3);
+            expect(p.extras ?? []).toHaveLength(0);
+          }
+        }
+      }
+    }
+    expect(items("choi", 5).some((i) => ((i.payload as P).extras ?? []).length >= 2)).toBe(true);
+    expect(new Set(items("choi", 5).map((i) => (i.payload as P).name)).size).toBeGreaterThanOrEqual(5);
+  });
+});

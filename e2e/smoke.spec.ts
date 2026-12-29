@@ -79,6 +79,18 @@ async function answerUntil(page: Page, done: () => Promise<boolean>, maxTaps = 8
       await page.waitForTimeout(1000);
       continue;
     }
+    const build = page.locator(".shape-build:not([data-solved])").first();
+    if (await build.isVisible().catch(() => false)) {
+      // Chỗ vẽ sau cùng nằm trên cùng: tâm của nó không bị chỗ khác che.
+      const slot = build.locator(".sb-slot").last();
+      const key = await slot.getAttribute("data-key").catch(() => null);
+      if (key) {
+        await build.locator(`.sb-piece[data-key="${key}"]`).first().click({ timeout: 2000 }).catch(() => {});
+        await slot.click({ timeout: 2000 }).catch(() => {});
+      }
+      await page.waitForTimeout(150);
+      continue;
+    }
     const scale = page.locator(".balance-scale:not([data-solved])").first();
     if (await scale.isVisible().catch(() => false)) {
       for (const w of await scale.locator(".bal-pan .bal-weight:not([data-right])").all()) await w.click();
@@ -306,7 +318,7 @@ test("an 8-year-old in Vườn Nhiệt Độ meets the penguin and reads a therm
   await expect(next).toBeVisible();
 });
 
-test("a 5-year-old in Bãi Hình Khối finds the missing fruit in a repeating row", async ({ page }) => {
+test("a 5-year-old in Bãi Hình Khối finds the missing fruit in a repeating row, then builds a house from shapes", async ({ page }) => {
   await restoreChild(page, "Na", 5, ["rung-cong-tru"]);
   await page.getByRole("button", { name: /Đảo Số Học/ }).click();
   await page.getByRole("button", { name: /Bãi Hình Khối/ }).click();
@@ -324,6 +336,21 @@ test("a 5-year-old in Bãi Hình Khối finds the missing fruit in a repeating r
   await page.getByRole("button", { name: "quả táo" }).click();
   await page.getByRole("button", { name: "quả chuối" }).click();
   await expect(row.locator("[data-filled]")).toBeVisible();
+  // Ghép ngôi nhà: hình chữ nhật không vừa thân nhà; đặt đúng cả ba hình thì xong.
+  await expect(next).toBeVisible();
+  while (await next.isVisible()) await next.click();
+  const tray = page.getByRole("group", { name: "Các hình" });
+  // Cửa nằm đè giữa thân nhà: chạm thân nhà ở góc trên bên trái.
+  const corner = { position: { x: 12, y: 12 } };
+  await tray.getByRole("button", { name: "Hình chữ nhật" }).click();
+  await page.getByRole("button", { name: "Chỗ trống 1" }).click(corner);
+  await expect(page.getByRole("button", { name: "Chỗ trống 1" })).toBeVisible();
+  await page.getByRole("button", { name: "Chỗ trống 3" }).click();
+  await tray.getByRole("button", { name: "Hình vuông" }).click();
+  await page.getByRole("button", { name: "Chỗ trống 1" }).click(corner);
+  await tray.getByRole("button", { name: "Hình tam giác" }).click();
+  await page.getByRole("button", { name: "Chỗ trống 2" }).click();
+  await expect(page.getByRole("heading", { name: "Khám phá xong!" })).toBeVisible();
 });
 
 test("a 7-year-old in Chợ Đồng Hồ sets the short hand to 4 o'clock, reads a clock, pays for sweets and finds 7 on the number line", async ({ page }) => {
