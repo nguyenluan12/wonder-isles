@@ -1,7 +1,7 @@
 import { SHAPE_PICTURES } from "../../../content/shapes";
 import { SPOT_THEME_IDS } from "../../../content/spot";
 import { daysInMonth, shiftPhrase, WEEKDAYS } from "../../../content/calendar";
-import { areaOk, calendarOk, shareOk, sizeOk, spotOk, codeArt, codeOk, codeSteps, CODE_SPARE, type CustomCode, type CustomCalendar, type CustomMap, MAP_PLACES_MAX, mapOk, BODY_MAX, chartDefaultStart, type CustomArea, GRAPH_ROWS_MAX, graphOk, LAB_KINDS, labOk, pathOk, placeOk, toneOk } from "../../../content/custom";
+import { areaOk, calendarOk, shareOk, sizeOk, spotOk, codeArt, codeOk, codeSteps, wordsOk, CODE_SPARE, type CustomCode, type CustomCalendar, type CustomMap, MAP_PLACES_MAX, mapOk, BODY_MAX, chartDefaultStart, type CustomArea, GRAPH_ROWS_MAX, graphOk, LAB_KINDS, labOk, pathOk, placeOk, toneOk } from "../../../content/custom";
 import { GRAPH_MAX } from "../../../content/payloads";
 import { PLACE_IDS, PLACES, SPOTS, type PlaceId, type Spot } from "../../../content/place";
 import { BODY_PARTS } from "../../../content/body";
@@ -213,7 +213,7 @@ export function QuestionForm({
           <input
             value={draft.prompt}
             maxLength={PROMPT_MAX}
-            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" || draft.kind === "clock" || draft.kind === "money" || draft.kind === "count" || draft.kind === "trace" || draft.kind === "line" || draft.kind === "spell" || draft.kind === "fraction" || draft.kind === "pick" || draft.kind === "balance" || draft.kind === "build" || draft.kind === "path" || draft.kind === "chart" || draft.kind === "body" || draft.kind === "lab" || draft.kind === "place" || draft.kind === "tone" || draft.kind === "graph" || draft.kind === "area" || draft.kind === "shadow" || draft.kind === "map" || draft.kind === "calendar" || draft.kind === "share" || draft.kind === "size" || draft.kind === "spot" || draft.kind === "code" ? question.prompt : undefined}
+            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" || draft.kind === "clock" || draft.kind === "money" || draft.kind === "count" || draft.kind === "trace" || draft.kind === "line" || draft.kind === "spell" || draft.kind === "fraction" || draft.kind === "pick" || draft.kind === "balance" || draft.kind === "build" || draft.kind === "path" || draft.kind === "chart" || draft.kind === "body" || draft.kind === "lab" || draft.kind === "place" || draft.kind === "tone" || draft.kind === "graph" || draft.kind === "area" || draft.kind === "shadow" || draft.kind === "map" || draft.kind === "calendar" || draft.kind === "share" || draft.kind === "size" || draft.kind === "spot" || draft.kind === "code" || draft.kind === "words" ? question.prompt : undefined}
             onChange={(e) => setDraft({ ...draft, prompt: e.target.value })}
           />
         </label>
@@ -425,6 +425,7 @@ export function QuestionForm({
         {draft.kind === "count" && <CountFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "trace" && <TraceFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "line" && <LineFields draft={draft} setDraft={setDraft} />}
+        {draft.kind === "words" && <WordsFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "code" && <CodeFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "spot" && <SpotFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "size" && <SizeFields draft={draft} setDraft={setDraft} question={question} />}
@@ -707,6 +708,30 @@ function TraceFields({ draft, setDraft }: { draft: Draft; setDraft(d: Draft): vo
 }
 
 /** Ghép hình: chọn bức hình và số mảnh thừa; chơi thử ngay bên dưới. */
+/** Tìm chữ: các từ (cách nhau bằng dấu phẩy); "Đổi bảng khác" đổi `seed`; chơi thử ngay. */
+function WordsFields({ draft, setDraft, question }: { draft: Draft; setDraft(d: Draft): void; question: Omit<CustomQuestion, "id"> }) {
+  const { t } = useTranslation();
+  const w = draft.words;
+  const item = wordsOk(question.words, question.lang) ? previewItem({ id: "words-preview", ...question }) : null;
+  const plugin = item ? getPlugin(item.minigame) : null;
+  return (
+    <>
+      <label className="studio-field">
+        {t("studio.wordsList")}
+        <input type="text" value={w.text} maxLength={80} placeholder="mèo, vịt, thỏ" onChange={(e) => setDraft({ ...draft, words: { ...w, text: e.target.value } })} />
+      </label>
+      <button type="button" className="btn-secondary" onClick={() => setDraft({ ...draft, words: { ...w, seed: (w.seed * 7919 + 104729) % 100000 } })}>
+        {t("studio.wordsShuffle")}
+      </button>
+      {item && plugin && (
+        <div className="studio-build-preview">
+          <plugin.Component key={JSON.stringify(item.payload)} item={item} tier="tan" hintLevel={0} onAnswer={() => undefined} />
+        </div>
+      )}
+    </>
+  );
+}
+
 /** Lập trình đường đi: cỡ bản đồ, rồi chọn công cụ (thỏ / cà rốt / đá) và chạm ô để đặt; báo số bước ngắn nhất; chơi thử ngay. */
 function CodeFields({ draft, setDraft, question }: { draft: Draft; setDraft(d: Draft): void; question: Omit<CustomQuestion, "id"> }) {
   const { t } = useTranslation();

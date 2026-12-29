@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { isRegionUnlocked } from "../core/progression";
-import { areaPrompt, BALANCE_THING, balancePrompt, BODY_PROMPT, buildCustomSubject, calendarPrompt, buildPrompt, chartPrompt, GRAPH_PROMPT, labPrompt, mapPrompt, PATH_PROMPT, PLACE_FALLBACK_ASSET, PLACE_PROMPT, shadowPrompt, sharePrompt, SIZE_SHUFFLES, sizePrompt, spotPrompt, CODE_PROMPT, CODE_SCHOOL_PROMPT, codeSteps, TONE_PROMPT, CUSTOM_KINDS, CUSTOM_MIN, KIND_GROUPS, PASSAGE_MAX, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, walletFor, type CustomQuestion } from "./custom";
+import { areaPrompt, BALANCE_THING, balancePrompt, BODY_PROMPT, buildCustomSubject, calendarPrompt, buildPrompt, chartPrompt, GRAPH_PROMPT, labPrompt, mapPrompt, PATH_PROMPT, PLACE_FALLBACK_ASSET, PLACE_PROMPT, shadowPrompt, sharePrompt, SIZE_SHUFFLES, sizePrompt, spotPrompt, CODE_PROMPT, CODE_SCHOOL_PROMPT, codeSteps, WORDS_PROMPT, TONE_PROMPT, CUSTOM_KINDS, CUSTOM_MIN, KIND_GROUPS, PASSAGE_MAX, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, walletFor, type CustomQuestion } from "./custom";
 import type { MultipleChoicePayload } from "./types";
 import { validateItem } from "./validate";
 
@@ -1501,5 +1501,39 @@ describe("code-a-path questions", () => {
   it("travels in question files", () => {
     const file = parseQuestionsFile(exportQuestions([codeQ(code)]));
     expect(file.ok && file.value[0].code).toEqual(code);
+  });
+});
+
+describe("word-search questions", () => {
+  const wsQ = (words?: CustomQuestion["words"], extra: Partial<CustomQuestion> = {}): CustomQuestion => ({ id: "w1", prompt: WORDS_PROMPT, answers: [], kind: "words", ...(words ? { words } : {}), ...extra });
+
+  it("hides the words in a grid the same way every time for one seed; English questions fill with English letters", () => {
+    const q = wsQ({ list: ["mèo", "vịt", "thỏ"], size: 5, seed: 3 });
+    const item = previewItem(q)!;
+    expect(item.minigame).toBe("word-search");
+    expect(validateItem(item).ok).toBe(true);
+    expect(previewItem({ ...q, id: "other" })!.payload).toEqual(item.payload);
+    const en = previewItem(wsQ({ list: ["cat", "dog"], size: 5, seed: 3 }, { lang: "en-US" }))!;
+    expect((en.payload as { lang?: string; grid: string[][] }).lang).toBe("en-US");
+    for (const ch of (en.payload as { grid: string[][] }).grid.flat()) expect(ch).toMatch(/^[A-Z]$/);
+  });
+
+  it("needs 2–5 words of 2–7 letters that fit the grid", () => {
+    expect(questionProblem(wsQ({ list: ["mèo"], size: 5, seed: 1 }))).toBe("words");
+    expect(questionProblem(wsQ({ list: ["elephant", "cat"], size: 7, seed: 1 }))).toBe("words");
+    expect(questionProblem(wsQ({ list: ["horse", "zebra"], size: 4, seed: 1 }))).toBe("words");
+    expect(questionProblem(wsQ({ list: ["con mèo", "cá"], size: 5, seed: 1 }))).toBe("words");
+  });
+
+  it("reads `| tìm chữ: mèo, vịt, thỏ` (grid sized to the longest word)", () => {
+    const r = parsePastedQuestions("| tìm chữ: mèo, vịt, thỏ\n| tìm chữ: apple, lemon, pear, fig");
+    expect(r.questions[0]!.words).toMatchObject({ list: ["mèo", "vịt", "thỏ"], size: 5 });
+    expect(r.questions[1]!.words).toMatchObject({ list: ["apple", "lemon", "pear", "fig"], size: 6 });
+    expect(r.errors).toEqual([]);
+  });
+
+  it("travels in question files", () => {
+    const file = parseQuestionsFile(exportQuestions([wsQ({ list: ["cat", "dog"], size: 5, seed: 9 })]));
+    expect(file.ok && file.value[0].words).toEqual({ list: ["cat", "dog"], size: 5, seed: 9 });
   });
 });

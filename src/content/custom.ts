@@ -4,6 +4,7 @@ import { DIR_WORDS, DIRS, directionOf, placeAsset, stepsPhrase, walkTo } from ".
 import { hashString, mulberry32, shuffle } from "../lib/random";
 import { SPOT_GLYPH_THEMES, SPOT_THEME_IDS, SPOT_THEMES, spotPictures, type SpotTheme } from "./spot";
 import { shortestPath } from "./codepath";
+import { buildWordSearch, letters } from "./wordsearch";
 import { RULER_MAX_CM } from "./payloads";
 import { RULER_THINGS, rulerHints, rulerPrompt, rulerThing, rulerWrongValues } from "./ruler";
 import { clockHints, clockOk, clockPrompt } from "./clock";
@@ -22,12 +23,12 @@ import { onScale, sameScale, scaleFor, THERMO_PROMPT, THERMO_SCALES, thermoConte
 import { TIERS, type Item, type Region, type SpeechLang, type SubjectModule, type Tier } from "./types";
 
 /** Dạng câu tự soạn, mỗi dạng ứng với một mini-game có sẵn. */
-export const CUSTOM_KINDS = ["choice", "truefalse", "number", "order", "pairs", "groups", "ruler", "thermo", "pattern", "clock", "money", "count", "trace", "line", "spell", "fraction", "pick", "balance", "build", "path", "chart", "body", "lab", "place", "tone", "graph", "area", "shadow", "map", "calendar", "share", "size", "spot", "code"] as const;
+export const CUSTOM_KINDS = ["choice", "truefalse", "number", "order", "pairs", "groups", "ruler", "thermo", "pattern", "clock", "money", "count", "trace", "line", "spell", "fraction", "pick", "balance", "build", "path", "chart", "body", "lab", "place", "tone", "graph", "area", "shadow", "map", "calendar", "share", "size", "spot", "code", "words"] as const;
 /** Nhóm dạng câu trong Xưởng (để giáo viên dễ tìm). Mỗi dạng thuộc đúng một nhóm — có test kiểm. */
 export const KIND_GROUPS: readonly { id: "basic" | "math" | "words" | "world"; kinds: readonly CustomKind[] }[] = [
   { id: "basic", kinds: ["choice", "truefalse", "number", "order", "pairs", "groups", "pick"] },
   { id: "math", kinds: ["count", "line", "chart", "pattern", "fraction", "build", "ruler", "thermo", "clock", "calendar", "money", "balance", "share", "size", "spot", "code", "graph", "area"] },
-  { id: "words", kinds: ["trace", "spell", "tone"] },
+  { id: "words", kinds: ["trace", "spell", "tone", "words"] },
   { id: "world", kinds: ["path", "body", "lab", "place", "shadow", "map"] },
 ];
 export type CustomKind = (typeof CUSTOM_KINDS)[number];
@@ -44,6 +45,7 @@ export type CustomKind = (typeof CUSTOM_KINDS)[number];
  * - pattern: `answers` là cả dãy 4–10 ô (kể cả ô bị ẩn), `patternGap` là ô ẩn (không phải ô đầu) — bé chọn thứ còn thiếu.
  * - count: `count.counts` là số hình của 1–3 nhóm (tổng ≤ 10); bé chạm từng hình để đếm rồi chọn số. Hình là hình của câu hỏi (mặc định quả táo).
  * - pick: `pick.right` (≥ 2) và `pick.wrong` (≥ 1), tổng 3–8 thẻ chữ không trùng — bé chọn mọi thẻ đúng rồi bấm Xong; `image` là hình cảnh.
+ * - words: `words` {list 2–5 từ, size 4–7, seed} — tìm chữ; bảng dựng cố định từ `seed` (`buildWordSearch`).
  * - code: `code` {cols, rows, start, goal, walls} — lập trình đường đi; được dư `CODE_SPARE` bước so với đường ngắn nhất.
  * - spot: `spot` {cols 2–5, rows 2–4, diffs 1–5, theme, seed} — tìm điểm khác nhau; tranh dựng cố định từ `seed` (`content/spot.ts`).
  * - size: `size` {count 3–5, order, tower?, name?} + `image` — xếp theo thứ tự lớn nhỏ (cỡ xáo theo `SIZE_SHUFFLES`).
@@ -111,6 +113,7 @@ export type CustomQuestion = {
   size?: CustomSize;
   spot?: CustomSpot;
   code?: CustomCode;
+  words?: CustomWords;
   /** Tìm quy luật: vị trí ô bị ẩn trong `answers`. */
   patternGap?: number;
   /** Tìm quy luật: hình cho từng ô (cùng thứ tự với `answers`; null = chỉ chữ) — tự gắn theo tên. */
@@ -136,6 +139,21 @@ export type CustomMoney = { price: number; notes: number[] };
 export type CustomCount = { counts: number[] };
 export type CustomTrace = { letter: string };
 /** `goalAsset`: hình ở đích khi chép từ ngân hàng (bệnh viện, công viên…); mặc định trường học. */
+export type CustomWords = { list: string[]; size: number; seed: number };
+export const WORDS_PROMPT = "Tìm các từ trốn trong bảng chữ: chạm chữ đầu rồi chữ cuối của mỗi từ (nằm ngang hoặc dọc) nhé!";
+/** Chữ điền vào ô trống: tiếng Anh A–Z; tiếng Việt có cả chữ có dấu để không lộ từ. */
+const WS_ABC_EN = "ABCDEFGHIJKLMNOPRSTUVWY";
+const WS_ABC_VI = "ABCDEGHIKLMNOPQRSTUVXYĂÂĐÊÔƠƯÀÁẢẠÈÉỊÍÒÓỎỌÙÚỤỜỚỞỂẾỘỐỨỪẰẤẬ";
+/** Bảng vuông vừa từ dài nhất: ít nhất 5 ô, 6 ô khi có từ 4 từ trở lên. */
+export const wordsSize = (list: string[]) => Math.min(7, Math.max(list.length >= 4 ? 6 : 5, ...list.map((w) => letters(w).length)));
+const wordsGrid = (w: CustomWords, lang?: "en-US") => {
+  const list = w.list.map((x) => x.trim()).filter(Boolean);
+  if (list.length < 2 || list.length > 5 || w.size < 4 || w.size > 7) return null;
+  if (list.some((x) => !/^\p{L}+$/u.test(x) || letters(x).length < 2 || letters(x).length > Math.min(7, w.size))) return null;
+  if (new Set(list.map((x) => letters(x).join(""))).size !== list.length) return null;
+  return buildWordSearch(mulberry32(w.seed), list, w.size, w.size, lang === "en-US" ? WS_ABC_EN : WS_ABC_VI);
+};
+export const wordsOk = (w: CustomWords | undefined, lang?: "en-US") => !!w && wordsGrid(w, lang) !== null;
 export type CustomCode = { cols: number; rows: number; start: [number, number]; goal: [number, number]; walls: [number, number][]; scene?: "school" };
 export const CODE_SCHOOL_PROMPT = "Chỉ đường cho bạn nhỏ tới trường: xếp các mũi tên rồi bấm Chạy — đi vòng qua hàng cây nhé!";
 export const CODE_SCHOOL = { hero: "girl", goalAsset: "school", wallAsset: "tree" } as const;
@@ -354,7 +372,7 @@ export const PROMPT_MAX = 160;
 export const ANSWER_MAX = 60;
 export const PASSAGE_MAX = 500;
 /** Dạng câu hiện được đoạn văn đọc hiểu. */
-export const KIND_HAS_PASSAGE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: false, order: true, pairs: true, groups: true, ruler: false, thermo: false, pattern: false, clock: false, money: false, count: false, trace: false, line: false, spell: false, fraction: false, pick: true, balance: false, build: false, path: false, chart: false, body: false, lab: false, place: false, tone: false, graph: false, area: false, shadow: false, map: false, calendar: false, share: false, size: false, spot: false, code: false };
+export const KIND_HAS_PASSAGE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: false, order: true, pairs: true, groups: true, ruler: false, thermo: false, pattern: false, clock: false, money: false, count: false, trace: false, line: false, spell: false, fraction: false, pick: true, balance: false, build: false, path: false, chart: false, body: false, lab: false, place: false, tone: false, graph: false, area: false, shadow: false, map: false, calendar: false, share: false, size: false, spot: false, code: false, words: false };
 export const MAX_GROUPS = 3;
 export const PATTERN_MIN = 4;
 export const PATTERN_MAX = 10;
@@ -511,6 +529,8 @@ export function questionProblem(q: CustomQuestion): CustomKind | "prompt" | null
       return spotOk(q.spot) ? null : kind;
     case "code":
       return codeOk(q.code) ? null : kind;
+    case "words":
+      return wordsOk(q.words, q.lang) ? null : kind;
     case "pattern":
       return patternOk(q) ? null : kind;
   }
@@ -654,6 +674,18 @@ function toItemCore(q: CustomQuestion, tier: Tier, skillId: string): Item | null
       if (l.lab === "circuit")
         return { ...base, minigame: "circuit-lab", hints: ["Kim loại (sắt, đồng, nhôm) dẫn điện.", "Nhựa, gỗ, cao su, giấy, thủy tinh không dẫn điện.", `${object.name} ${l.yes ? "dẫn điện — đèn sáng" : "không dẫn điện — đèn tắt"}.`], payload: { object, conducts: l.yes } };
       return { ...base, minigame: "melt-lab", hints: ["Nước đá, kem, bơ, sô-cô-la, sáp dễ tan khi gặp nóng.", "Đá, sắt, gỗ, vải không tan vì chút nóng như vậy.", `${object.name} ${l.yes ? "tan chảy" : "vẫn cứng"}.`], payload: { object, melts: l.yes, ...(l.heat === "fire" ? { heat: "fire" as const } : {}) } };
+    }
+    case "words": {
+      const ws = wordsGrid(q.words!, q.lang)!;
+      const en = q.lang === "en-US";
+      return {
+        ...base,
+        minigame: "word-search",
+        hints: en
+          ? ["Look along each row, then down each column.", "Find the first letter of a word, then check the letters after it.", "Tap the shining letter, then the last letter of that word!"]
+          : ["Dò từng hàng ngang, rồi từng cột dọc.", "Tìm chữ cái đầu của từ, rồi xem các chữ tiếp theo có đúng không — để ý dấu thanh!", "Chạm chữ đang sáng, rồi chạm chữ cuối của từ đó nhé!"],
+        payload: { grid: ws.grid, words: ws.words, ...(en ? { lang: "en-US" as const } : {}) },
+      };
     }
     case "code": {
       const steps = codeSteps(q.code!)!;
@@ -995,6 +1027,8 @@ const LINE_PART = /^tia\s*số\s*:\s*(\d{1,5})$/iu;
 /** "tô phân số: 3/4" (bánh chia 4) hoặc "tô phân số: 1/2 trên 8" (bánh chia 8). */
 /** "thí nghiệm: nổi / khúc gỗ", "không hút / nhẫn vàng", "tan chảy / cây nến / gần lửa". */
 const LAB_PART = /^thí\s*nghiệm\s*:\s*(nổi|chìm|hút|không\s*hút|tan(?:\s*chảy)?|không\s*tan(?:\s*chảy)?|trong\s*suốt|chắn\s*sáng|dẫn\s*điện|không\s*dẫn\s*điện)\s*\/\s*([^/]+?)(?:\s*\/\s*(gần\s*lửa|dưới\s*nắng))?$/iu;
+/** "tìm chữ: mèo, vịt, thỏ" — bảng vuông vừa từ dài nhất. */
+const WORDS_PART = /^tìm\s*chữ\s*:\s*(.+)$/iu;
 /** "lập trình: 4x3; thỏ 3,1; cà rốt 1,4; đá 2,2 3,3" — hàng, cột tính từ 1. */
 const CODE_PART = /^lập\s*trình\s*:\s*(\d)\s*[x×]\s*(\d)\s*;\s*thỏ\s*(\d)\s*,\s*(\d)\s*;\s*cà\s*rốt\s*(\d)\s*,\s*(\d)\s*(?:;\s*đá\s*((?:\d\s*,\s*\d\s*)+))?(;\s*trường)?$/iu;
 /** "điểm khác: 3x3, 2 chỗ, con vật" (chủ đề: hình khối · con vật · hoa quả/trái cây · đồ chơi; bỏ trống = hình khối). */
@@ -1159,7 +1193,12 @@ export function parsePastedQuestions(text: string, set?: { setId: string; setNam
     const sizeM = rest.length === 1 ? SIZE_PART.exec(rest[0]) : null;
     const spotM = rest.length === 1 ? SPOT_PART.exec(rest[0]) : null;
     const codeM = rest.length === 1 ? CODE_PART.exec(rest[0]) : null;
-    if (codeM) {
+    const wordsM = rest.length === 1 && !codeM ? WORDS_PART.exec(rest[0]!) : null;
+    if (wordsM) {
+      const list = wordsM[1]!.split(/[,;]/).map((x) => x.trim()).filter(Boolean);
+      const words: CustomWords = { list, size: wordsSize(list), seed: hashString(rest[0]!) % 100000 };
+      q = { ...base, prompt: prompt || WORDS_PROMPT, kind: "words", answers: [], words };
+    } else if (codeM) {
       const n = codeM.slice(1, 7).map(Number);
       const walls = [...(codeM[7] ?? "").matchAll(/(\d)\s*,\s*(\d)/g)].map((m) => [Number(m[1]) - 1, Number(m[2]) - 1] as [number, number]);
       const code: CustomCode = { cols: n[0]!, rows: n[1]!, start: [n[2]! - 1, n[3]! - 1], goal: [n[4]! - 1, n[5]! - 1], walls, ...(codeM[8] ? { scene: "school" as const } : {}) };
@@ -1311,6 +1350,7 @@ export const SAMPLE_SETS = [
     { kind: "count", prompt: "Có tất cả bao nhiêu con vịt? Chạm vào từng con để đếm nhé!", answers: [], image: "duck", count: { counts: [3, 2] } },
     { kind: "money", prompt: "Mua ổ bánh mì giá 8.000 đồng. Chạm vào tờ tiền để trả đúng nhé!", answers: [], image: "bread", money: { price: 8000, notes: [1000, 2000, 5000, 10000] } },
     { kind: "line", prompt: "Số 7 nằm ở vạch nào trên tia số? Chạm vào vạch đó nhé!", answers: [], line: { min: 0, max: 10, step: 1, target: 7 } },
+    { kind: "words", prompt: WORDS_PROMPT, answers: [], words: { list: ["mèo", "vịt", "thỏ"], size: 5, seed: 2027 } },
     { kind: "code", prompt: CODE_PROMPT, answers: [], code: { cols: 4, rows: 3, start: [2, 0], goal: [0, 3], walls: [[1, 1], [2, 2]] } },
     { kind: "spot", prompt: spotPrompt(2), answers: [], spot: { cols: 3, rows: 3, diffs: 2, theme: "animals", seed: 2026 } },
     { kind: "size", prompt: sizePrompt({ count: 4, order: "small-first", tower: true }), answers: [], size: { count: 4, order: "small-first", tower: true } },
@@ -1392,6 +1432,7 @@ const SharedQuestionSchema = z.object({
   line: z.object({ min: z.number(), max: z.number(), step: z.number(), target: z.number() }).optional(),
   spell: z.object({ letters: z.array(z.string().max(3)).max(8), distractors: z.array(z.string().max(3)).max(4) }).optional(),
   fraction: z.object({ parts: z.number(), num: z.number(), den: z.number(), shape: z.enum(["circle", "bar"]) }).optional(),
+  words: z.object({ list: z.array(z.string().max(20)).max(5), size: z.number().int(), seed: z.number().int() }).optional(),
   code: z.object({ cols: z.number().int(), rows: z.number().int(), start: z.tuple([z.number().int(), z.number().int()]), goal: z.tuple([z.number().int(), z.number().int()]), walls: z.array(z.tuple([z.number().int(), z.number().int()])).max(30), scene: z.literal("school").optional() }).optional(),
   spot: z.object({ cols: z.number().int(), rows: z.number().int(), diffs: z.number().int(), theme: z.enum(["shapes", "animals", "fruits", "toys", "letters"]), seed: z.number().int() }).optional(),
   size: z.object({ count: z.number().int(), order: z.enum(["small-first", "big-first"]), tower: z.boolean().optional(), name: z.string().max(30).optional() }).optional(),

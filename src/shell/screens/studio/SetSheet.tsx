@@ -6,7 +6,7 @@ import { GRAPH_MAX } from "../../../content/payloads";
 import { hashString, mulberry32, shuffle } from "../../../lib/random";
 import { answerSummary, labAnswerText } from "./draft";
 import { Asset } from "../../components/Asset";
-import type { SpotDifferencePayload } from "../../../content/types";
+import type { SpotDifferencePayload, WordSearchPayload } from "../../../content/types";
 import { rulerThing } from "../../../content/ruler";
 import { RulerSvg } from "../../../minigames/ruler-read";
 import { NumberLineSketch } from "../../../minigames/number-line";
@@ -138,6 +138,7 @@ export function SetSheet({ set, onClose }: { set: CustomSet; onClose(): void }) 
               )}
               {q.kind === "spot" && q.spot && <SpotSheet q={q} />}
               {q.kind === "code" && q.code && <CodeSheet q={q} />}
+              {q.kind === "words" && q.words && <WordsSheet q={q} />}
               {q.kind === "size" && q.size && (
                 <p className="sheet-balance">{t("studio.sizeSheet", { n: q.size.count })}</p>
               )}
@@ -442,6 +443,25 @@ function CodeSheet({ q }: { q: CustomQuestion }) {
       <div className="sheet-code-boxes" aria-hidden="true">
         {Array.from({ length: steps + CODE_SPARE }, (_, i) => (
           <span key={i} />
+        ))}
+      </div>
+    </>
+  );
+}
+
+/** Bảng chữ in và danh sách từ để em khoanh. */
+function WordsSheet({ q }: { q: CustomQuestion }) {
+  const { t } = useTranslation();
+  const p = previewItem(q)?.payload as WordSearchPayload | undefined;
+  if (!p) return null;
+  return (
+    <>
+      <p className="sheet-balance">{t("studio.wordsSheet", { words: p.words.map((w) => w.text).join(", ") })}</p>
+      <div className="sheet-spot-pic" style={{ gridTemplateColumns: `repeat(${p.grid[0]!.length}, 1.8rem)` }} aria-hidden="true">
+        {p.grid.flat().map((ch, i) => (
+          <span key={i} className="sheet-code-cell">
+            <b className="sheet-glyph">{ch}</b>
+          </span>
         ))}
       </div>
     </>
