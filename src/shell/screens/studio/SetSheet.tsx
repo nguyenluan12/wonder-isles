@@ -135,6 +135,9 @@ export function SetSheet({ set, onClose }: { set: CustomSet; onClose(): void }) 
                   </span>
                 </div>
               )}
+              {q.kind === "size" && q.size && (
+                <p className="sheet-balance">{t("studio.sizeSheet", { n: q.size.count })}</p>
+              )}
               {q.kind === "share" && q.share && (
                 <div className="sheet-share" aria-hidden="true">
                   {Array.from({ length: q.share.groups }, (_, k) => (

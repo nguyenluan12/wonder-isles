@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { isRegionUnlocked } from "../core/progression";
-import { areaPrompt, BALANCE_THING, balancePrompt, BODY_PROMPT, buildCustomSubject, calendarPrompt, buildPrompt, chartPrompt, GRAPH_PROMPT, labPrompt, mapPrompt, PATH_PROMPT, PLACE_FALLBACK_ASSET, PLACE_PROMPT, shadowPrompt, sharePrompt, TONE_PROMPT, CUSTOM_KINDS, CUSTOM_MIN, KIND_GROUPS, PASSAGE_MAX, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, walletFor, type CustomQuestion } from "./custom";
+import { areaPrompt, BALANCE_THING, balancePrompt, BODY_PROMPT, buildCustomSubject, calendarPrompt, buildPrompt, chartPrompt, GRAPH_PROMPT, labPrompt, mapPrompt, PATH_PROMPT, PLACE_FALLBACK_ASSET, PLACE_PROMPT, shadowPrompt, sharePrompt, SIZE_SHUFFLES, sizePrompt, TONE_PROMPT, CUSTOM_KINDS, CUSTOM_MIN, KIND_GROUPS, PASSAGE_MAX, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, walletFor, type CustomQuestion } from "./custom";
 import type { MultipleChoicePayload } from "./types";
 import { validateItem } from "./validate";
 
@@ -1364,5 +1364,40 @@ describe("share-equally questions", () => {
     const file = parseQuestionsFile(exportQuestions([shareQ({ total: 9, groups: 3, name: "quả dâu" })]));
     expect(file.ok && file.value[0].share).toEqual({ total: 9, groups: 3, name: "quả dâu" });
     expect(parseSharedQuestions([shareQ({ total: 9, groups: 3 })])[0].share).toEqual({ total: 9, groups: 3 });
+  });
+});
+
+describe("size-order questions", () => {
+  const sizeQ = (size?: CustomQuestion["size"], extra: Partial<CustomQuestion> = {}): CustomQuestion => ({ id: "z1", prompt: size ? sizePrompt(size) : "Xếp", answers: [], kind: "size", ...(size ? { size } : {}), ...extra });
+
+  it("turns into the size game, sizes mixed up; towers when asked", () => {
+    expect(sizePrompt({ count: 4, order: "small-first", name: "gấu bông" })).toBe("Chạm vào các gấu bông từ nhỏ nhất đến lớn nhất nhé!");
+    expect(sizePrompt({ count: 3, order: "big-first", tower: true })).toBe("Chạm vào các tháp từ cao nhất đến thấp nhất nhé!");
+    const item = previewItem(sizeQ({ count: 4, order: "small-first", name: "gấu bông" }, { image: "teddy" }))!;
+    expect(item).toMatchObject({ minigame: "size-order", payload: { asset: "teddy", name: "gấu bông", order: "small-first", sizes: SIZE_SHUFFLES[4] } });
+    const tower = previewItem(sizeQ({ count: 5, order: "big-first", tower: true }))!;
+    expect(tower.payload).toMatchObject({ style: "tower", sizes: SIZE_SHUFFLES[5] });
+    for (const i of [item, tower]) expect(validateItem(i).ok).toBe(true);
+  });
+
+  it("needs 3 to 5 things", () => {
+    expect(questionProblem(sizeQ({ count: 6, order: "small-first" }))).toBe("size");
+    expect(questionProblem(sizeQ())).toBe("size");
+  });
+
+  it("reads `| xếp cỡ: 4 gấu bông / nhỏ trước` and `| xếp cỡ: 5 tháp / cao trước`", () => {
+    const r = parsePastedQuestions("| xếp cỡ: 4 gấu bông / nhỏ trước\n| xếp cỡ: 5 tháp / cao trước\n| xếp cỡ: 3 quả bóng / lớn trước\n| xếp cỡ: 7 quả bóng / lớn trước");
+    expect(r.questions.map((q) => q.size)).toEqual([
+      { count: 4, order: "small-first", name: "gấu bông" },
+      { count: 5, order: "big-first", tower: true },
+      { count: 3, order: "big-first", name: "quả bóng" },
+    ]);
+    expect(r.errors.map((e) => e.line)).toEqual([4]);
+  });
+
+  it("travels in question files and class sets", () => {
+    const file = parseQuestionsFile(exportQuestions([sizeQ({ count: 3, order: "big-first", tower: true })]));
+    expect(file.ok && file.value[0].size).toEqual({ count: 3, order: "big-first", tower: true });
+    expect(parseSharedQuestions([sizeQ({ count: 4, order: "small-first", name: "cá" })])[0].size).toEqual({ count: 4, order: "small-first", name: "cá" });
   });
 });

@@ -1,6 +1,6 @@
 import { SHAPE_PICTURES } from "../../../content/shapes";
 import { daysInMonth, shiftPhrase, WEEKDAYS } from "../../../content/calendar";
-import { areaOk, calendarOk, shareOk, type CustomCalendar, type CustomMap, MAP_PLACES_MAX, mapOk, BODY_MAX, chartDefaultStart, type CustomArea, GRAPH_ROWS_MAX, graphOk, LAB_KINDS, labOk, pathOk, placeOk, toneOk } from "../../../content/custom";
+import { areaOk, calendarOk, shareOk, sizeOk, type CustomCalendar, type CustomMap, MAP_PLACES_MAX, mapOk, BODY_MAX, chartDefaultStart, type CustomArea, GRAPH_ROWS_MAX, graphOk, LAB_KINDS, labOk, pathOk, placeOk, toneOk } from "../../../content/custom";
 import { GRAPH_MAX } from "../../../content/payloads";
 import { PLACE_IDS, PLACES, SPOTS, type PlaceId, type Spot } from "../../../content/place";
 import { BODY_PARTS } from "../../../content/body";
@@ -212,7 +212,7 @@ export function QuestionForm({
           <input
             value={draft.prompt}
             maxLength={PROMPT_MAX}
-            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" || draft.kind === "clock" || draft.kind === "money" || draft.kind === "count" || draft.kind === "trace" || draft.kind === "line" || draft.kind === "spell" || draft.kind === "fraction" || draft.kind === "pick" || draft.kind === "balance" || draft.kind === "build" || draft.kind === "path" || draft.kind === "chart" || draft.kind === "body" || draft.kind === "lab" || draft.kind === "place" || draft.kind === "tone" || draft.kind === "graph" || draft.kind === "area" || draft.kind === "shadow" || draft.kind === "map" || draft.kind === "calendar" || draft.kind === "share" ? question.prompt : undefined}
+            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" || draft.kind === "clock" || draft.kind === "money" || draft.kind === "count" || draft.kind === "trace" || draft.kind === "line" || draft.kind === "spell" || draft.kind === "fraction" || draft.kind === "pick" || draft.kind === "balance" || draft.kind === "build" || draft.kind === "path" || draft.kind === "chart" || draft.kind === "body" || draft.kind === "lab" || draft.kind === "place" || draft.kind === "tone" || draft.kind === "graph" || draft.kind === "area" || draft.kind === "shadow" || draft.kind === "map" || draft.kind === "calendar" || draft.kind === "share" || draft.kind === "size" ? question.prompt : undefined}
             onChange={(e) => setDraft({ ...draft, prompt: e.target.value })}
           />
         </label>
@@ -424,6 +424,7 @@ export function QuestionForm({
         {draft.kind === "count" && <CountFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "trace" && <TraceFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "line" && <LineFields draft={draft} setDraft={setDraft} />}
+        {draft.kind === "size" && <SizeFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "share" && <ShareFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "calendar" && <CalendarFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "map" && <MapFields draft={draft} setDraft={setDraft} question={question} />}
@@ -703,6 +704,59 @@ function TraceFields({ draft, setDraft }: { draft: Draft; setDraft(d: Draft): vo
 }
 
 /** Ghép hình: chọn bức hình và số mảnh thừa; chơi thử ngay bên dưới. */
+/** Xếp lớn nhỏ: số vật (3–5), từ nhỏ hay từ lớn, hình (tên tự gắn hình) hay tháp khối; chơi thử ngay. */
+function SizeFields({ draft, setDraft, question }: { draft: Draft; setDraft(d: Draft): void; question: Omit<CustomQuestion, "id"> }) {
+  const { t } = useTranslation();
+  const s = draft.size;
+  const set = (patch: Partial<Draft["size"]>) => setDraft({ ...draft, size: { ...s, ...patch } });
+  const setName = (name: string) => {
+    const auto = pictureFor(s.name);
+    const image = !draft.image || draft.image === auto ? pictureFor(name) : draft.image;
+    setDraft({ ...draft, image, size: { ...s, name } });
+  };
+  const item = sizeOk(question.size) ? previewItem({ id: "size-preview", ...question }) : null;
+  const plugin = item ? getPlugin(item.minigame) : null;
+  return (
+    <>
+      <div className="studio-ruler">
+        <label>
+          {t("studio.sizeCount")}
+          <select value={s.count} onChange={(e) => set({ count: Number(e.target.value) })}>
+            {[3, 4, 5].map((k) => (
+              <option key={k} value={k}>
+                {k}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <div className="studio-radios" role="radiogroup" aria-label={t("studio.sizeOrder")}>
+        {(["small-first", "big-first"] as const).map((o) => (
+          <label key={o} className="studio-check">
+            <input type="radio" name="size-order" checked={s.order === o} onChange={() => set({ order: o })} />
+            {t(`studio.sizeOrder_${o}`)}
+          </label>
+        ))}
+      </div>
+      <label className="studio-check">
+        <input type="checkbox" checked={s.tower} onChange={(e) => set({ tower: e.target.checked })} />
+        {t("studio.sizeTower")}
+      </label>
+      {!s.tower && (
+        <label className="studio-field">
+          {t("studio.sizeName")}
+          <input type="text" value={s.name} maxLength={30} placeholder="gấu bông" onChange={(e) => setName(e.target.value)} />
+        </label>
+      )}
+      {item && plugin && (
+        <div className="studio-build-preview">
+          <plugin.Component key={JSON.stringify(item.payload)} item={item} tier="mam" hintLevel={0} onAnswer={() => undefined} />
+        </div>
+      )}
+    </>
+  );
+}
+
 /** Chia đều: số đồ vật, số bạn, tên đồ vật (tự gắn hình; trống = cái kẹo); không chia hết thì phần dư để lại trong bát. */
 function ShareFields({ draft, setDraft, question }: { draft: Draft; setDraft(d: Draft): void; question: Omit<CustomQuestion, "id"> }) {
   const { t } = useTranslation();
