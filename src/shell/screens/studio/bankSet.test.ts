@@ -183,6 +183,9 @@ describe("bankQuestions", () => {
     const code = byKind("code");
     expect(code.length).toBeGreaterThan(0);
     expect(previewItem({ id: "x", ...code[0]! })!.minigame).toBe("code-path");
+    const size = byKind("size");
+    expect(size.length).toBeGreaterThan(0);
+    expect(size.some((q) => q.lang === "en-US")).toBe(true);
   });
 
   it("gives what there is when asking for more than the bank has", () => {
