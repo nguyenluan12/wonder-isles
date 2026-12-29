@@ -11,11 +11,13 @@ import type { MiniGamePlugin, MiniGameProps } from "../types";
 /** Thời gian ngắm bé đã tới đích trước khi chấm đúng. */
 export const PATH_FINISH_MS = 900;
 
+const ARROWS: Record<string, Cell> = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] };
 const CHAR_CLASS: Record<string, string> = { ".": "walk", Z: "zebra", R: "road", W: "water", X: "works" };
 
 /**
  * Đường an toàn: bé chạm ô liền kề (trên/dưới/trái/phải) để đi từng bước tới đích, chỉ trên vỉa hè và vạch kẻ đường.
  * Bước xuống lòng đường → `path.road`, xuống nước/công trường → `path.hazard` (bé đứng yên, chơi tiếp). Chạm ô không liền kề: không đi.
+ * Phím mũi tên cũng đi được (khi đang ở trong bản đồ).
  * Gợi ý bậc 2 viền đỏ mọi ô nguy hiểm; bậc 3 làm sáng bước kế tiếp. `data-next` luôn ghi bước kế tiếp (cho E2E).
  */
 function SafePath({ item, hintLevel, onAnswer }: MiniGameProps<SafePathPayload>) {
@@ -39,7 +41,7 @@ function SafePath({ item, hintLevel, onAnswer }: MiniGameProps<SafePathPayload>)
   const nextKey = next?.join("-");
 
   const tap = (cell: Cell) => {
-    if (done || !adjacent(here, cell)) return;
+    if (done || !adjacent(here, cell) || rows[cell[0]]?.[cell[1]] === undefined) return;
     const tag = stepTag(rows[cell[0]]![cell[1]]!);
     if (tag) {
       setOops({ cell: cell.join("-"), tag });
@@ -54,7 +56,18 @@ function SafePath({ item, hintLevel, onAnswer }: MiniGameProps<SafePathPayload>)
 
   return (
     <div className="minigame safe-path" data-solved={done ? "true" : undefined} data-next={nextKey}>
-      <div className="sp-grid" role="group" aria-label={t("minigame.pathMap")} style={{ gridTemplateColumns: `repeat(${rows[0]!.length}, 1fr)` }}>
+      <div
+        className="sp-grid"
+        role="group"
+        aria-label={t("minigame.pathMap")}
+        style={{ gridTemplateColumns: `repeat(${rows[0]!.length}, 1fr)` }}
+        onKeyDown={(e) => {
+          const d = ARROWS[e.key];
+          if (!d) return;
+          e.preventDefault();
+          tap([here[0] + d[0], here[1] + d[1]]);
+        }}
+      >
         {rows.flatMap((row, r) =>
           [...row].map((ch, c) => {
             const k = `${r}-${c}`;

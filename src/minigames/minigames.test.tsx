@@ -1299,6 +1299,18 @@ describe("safe-path", () => {
     vi.useRealTimers();
   });
 
+  it("walks with the arrow keys too", () => {
+    const { onAnswer } = renderPlugin(makeItem("safe-path", payload));
+    const map = screen.getByRole("group", { name: "Bản đồ đường đi" });
+    fireEvent.keyDown(map, { key: "ArrowRight" });
+    expect(cell(0, 1)).toHaveAttribute("data-here", "true");
+    fireEvent.keyDown(map, { key: "ArrowDown" });
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "path.road" });
+    fireEvent.keyDown(map, { key: "ArrowUp" }); // ra ngoài bản đồ: đứng yên
+    expect(cell(0, 1)).toHaveAttribute("data-here", "true");
+    expect(onAnswer).toHaveBeenCalledTimes(1);
+  });
+
   it("calls water and building sites hazards", () => {
     const { onAnswer } = renderPlugin(makeItem("safe-path", { rows: [".W", "X."], start: [0, 0], goal: [1, 1] }));
     fireEvent.click(cell(0, 1));
