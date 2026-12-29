@@ -31,12 +31,12 @@ const box = (p: Shape) => (Math.abs((p.rot ?? 0) % 180) === 90 ? { w: p.h, h: p.
  */
 function ShapeBuild({ item, hintLevel, onAnswer }: MiniGameProps<ShapeBuildPayload>) {
   const { t } = useTranslation();
-  const { name, slots, extras = [] } = item.payload;
+  const { name, slots, extras } = item.payload;
   const pieces = useMemo(
     () =>
       shuffle(mulberry32(hashString(item.id)), [
         ...slots.map((s) => ({ id: `s:${s.id}`, extra: false, shape: s.shape, w: s.w, h: s.h, rot: s.rot, color: s.color })),
-        ...extras.map((e, i) => ({ id: `x:${i}`, extra: true, ...e })),
+        ...(extras ?? []).map((e, i) => ({ id: `x:${i}`, extra: true, ...e })),
       ]),
     [item.id, slots, extras],
   );
@@ -109,7 +109,11 @@ function ShapeBuild({ item, hintLevel, onAnswer }: MiniGameProps<ShapeBuildPaylo
               data-hint={hintSlot === s ? "true" : undefined}
               data-shaking={shaking === s.id ? "true" : undefined}
               onClick={() => tapSlot(s.id)}
-              onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && tapSlot(s.id)}
+              onKeyDown={(e) => {
+                if (e.key !== "Enter" && e.key !== " ") return;
+                e.preventDefault();
+                tapSlot(s.id);
+              }}
             >
               <ShapeSvg {...s} />
             </g>

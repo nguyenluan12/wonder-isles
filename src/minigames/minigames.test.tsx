@@ -1264,6 +1264,13 @@ describe("shape-build", () => {
     expect(lit).toHaveLength(2);
   });
 
+  it("places a piece with the keyboard too (Enter or Space on an outline)", () => {
+    renderPlugin(makeItem("shape-build", payload));
+    fireEvent.click(within(tray()).getByRole("button", { name: "Hình tam giác" }));
+    fireEvent.keyDown(screen.getByRole("button", { name: "Chỗ trống 2" }), { key: " " });
+    expect(screen.queryByRole("button", { name: "Chỗ trống 2" })).toBeNull();
+  });
+
   it("tells pieces of the same shape apart by size", () => {
     renderPlugin(makeItem("shape-build", { name: "người tuyết", slots: [{ id: "a", shape: "circle", x: 60, y: 100, w: 80, h: 80, color: "#fff" }, { id: "b", shape: "circle", x: 75, y: 50, w: 50, h: 50, color: "#fff" }] }));
     expect(within(tray()).getByRole("button", { name: "Hình tròn to" })).toBeInTheDocument();
