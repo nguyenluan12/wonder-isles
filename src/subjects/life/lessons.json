@@ -371,6 +371,42 @@
             ]
           }
         }
+      },
+      {
+        "type": "say",
+        "text": "Giờ em đưa bạn nhỏ tới trường nhé: chỉ đi trên vỉa hè, qua đường ở vạch kẻ trắng đen."
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.pho-an-toan.mam.3",
+          "skillId": "life.traffic",
+          "tier": "mam",
+          "difficulty": 1,
+          "minigame": "safe-path",
+          "prompt": "Chạm vào ô bên cạnh để đi từng bước tới trường.",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Chỉ đi trên ô xám (vỉa hè) và vạch kẻ trắng đen.",
+            "Qua đường ở chỗ có vạch kẻ trắng đen nhé.",
+            "Đi theo ô đang sáng."
+          ],
+          "payload": {
+            "rows": [
+              "...",
+              "RZR",
+              "..."
+            ],
+            "start": [
+              0,
+              0
+            ],
+            "goal": [
+              2,
+              2
+            ]
+          }
+        }
       }
     ]
   },

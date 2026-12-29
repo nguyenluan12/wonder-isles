@@ -218,7 +218,19 @@
     "size_big": "to",
     "size_mid": "vừa",
     "size_small": "nhỏ",
-    "buildDone": "Xong rồi! Em đã ghép được {{name}}."
+    "buildDone": "Xong rồi! Em đã ghép được {{name}}.",
+    "pathMap": "Bản đồ đường đi",
+    "pathCell_.": "vỉa hè",
+    "pathCell_Z": "vạch kẻ đường",
+    "pathCell_R": "lòng đường",
+    "pathCell_W": "nước",
+    "pathCell_X": "công trường",
+    "pathCell": "Hàng {{r}}, cột {{c}}: {{kind}}",
+    "pathHere": "Em đang ở đây",
+    "pathGoal": "Đích đến",
+    "pathDone": "Tới nơi an toàn rồi!",
+    "pathOops_road": "Ôi, lòng đường nhiều xe lắm! Đi trên vỉa hè hoặc vạch kẻ đường nhé.",
+    "pathOops_hazard": "Chỗ đó nguy hiểm! Tìm lối khác nhé."
   },
   "placement": {
     "title": "Kiểm tra hành trang!",

@@ -8,6 +8,7 @@ import { SHINE_MS } from "./light-lab";
 import { DOTS_REVEAL_MS } from "./connect-dots";
 import { BALANCE_MS } from "./balance-scale";
 import { BUILD_FINISH_MS } from "./shape-build";
+import { PATH_FINISH_MS } from "./safe-path";
 import { validateItem } from "../content/validate";
 import { getPlugin } from "./registry";
 import type { HintLevel } from "./types";
@@ -1275,5 +1276,43 @@ describe("shape-build", () => {
     renderPlugin(makeItem("shape-build", { name: "người tuyết", slots: [{ id: "a", shape: "circle", x: 60, y: 100, w: 80, h: 80, color: "#fff" }, { id: "b", shape: "circle", x: 75, y: 50, w: 50, h: 50, color: "#fff" }] }));
     expect(within(tray()).getByRole("button", { name: "Hình tròn to" })).toBeInTheDocument();
     expect(within(tray()).getByRole("button", { name: "Hình tròn nhỏ" })).toBeInTheDocument();
+  });
+});
+
+describe("safe-path", () => {
+  const payload = { rows: [".....", "RRZRR", "....."], start: [0, 0], goal: [2, 4] };
+  const cell = (r: number, c: number) => document.querySelector(`[data-cell="${r}-${c}"]`) as HTMLElement;
+
+  it("walks one step at a time onto the pavement and the crossing; stepping on the road is a mistake; reaching school is right", () => {
+    vi.useFakeTimers();
+    const { onAnswer } = renderPlugin(makeItem("safe-path", payload));
+    expect(cell(0, 0)).toHaveAttribute("data-here", "true");
+    fireEvent.click(cell(1, 0));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "path.road" });
+    expect(cell(0, 0)).toHaveAttribute("data-here", "true");
+    fireEvent.click(cell(2, 4)); // không liền kề: không đi
+    expect(cell(0, 0)).toHaveAttribute("data-here", "true");
+    for (const [r, c] of [[0, 1], [0, 2], [1, 2], [2, 2], [2, 3], [2, 4]] as const) fireEvent.click(cell(r, c));
+    act(() => vi.advanceTimersByTime(PATH_FINISH_MS));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: true });
+    expect(onAnswer).toHaveBeenCalledTimes(2);
+    vi.useRealTimers();
+  });
+
+  it("calls water and building sites hazards", () => {
+    const { onAnswer } = renderPlugin(makeItem("safe-path", { rows: [".W", "X."], start: [0, 0], goal: [1, 1] }));
+    fireEvent.click(cell(0, 1));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "path.hazard" });
+  });
+
+  it("lights the next step of a safe way at hint 3, and always tells the next step for tests", () => {
+    renderPlugin(makeItem("safe-path", payload), 3);
+    expect(document.querySelector(".safe-path")).toHaveAttribute("data-next", "0-1");
+    expect(cell(0, 1)).toHaveAttribute("data-hint", "true");
+  });
+
+  it("rejects maps with no safe way through", () => {
+    expect(validateItem(makeItem("safe-path", { rows: ["...", "RRR", "..."], start: [0, 0], goal: [2, 2] })).ok).toBe(false);
+    expect(validateItem(makeItem("safe-path", payload)).ok).toBe(true);
   });
 });

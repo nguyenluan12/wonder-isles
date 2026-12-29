@@ -79,6 +79,13 @@ async function answerUntil(page: Page, done: () => Promise<boolean>, maxTaps = 8
       await page.waitForTimeout(1000);
       continue;
     }
+    const path = page.locator(".safe-path:not([data-solved])").first();
+    if (await path.isVisible().catch(() => false)) {
+      const step = await path.getAttribute("data-next").catch(() => null);
+      if (step) await path.locator(`[data-cell="${step}"]`).click({ timeout: 2000 }).catch(() => {});
+      await page.waitForTimeout(100);
+      continue;
+    }
     const build = page.locator(".shape-build:not([data-solved])").first();
     if (await build.isVisible().catch(() => false)) {
       // Chỗ vẽ sau cùng nằm trên cùng: tâm của nó không bị chỗ khác che.
@@ -468,7 +475,7 @@ test("a 7-year-old in Xưởng Thước Đo picks the unit, reads a pencil off t
   await expect(page.getByRole("heading", { name: "Khám phá xong!" })).toBeVisible();
 });
 
-test("a 4-year-old on Phố An Toàn finds the dangerous things at home and hears why", async ({ page }) => {
+test("a 4-year-old on Phố An Toàn finds the dangerous things at home, hears why, then walks to school on the pavement", async ({ page }) => {
   await restoreChild(page, "Na", 4, ["vuon-co-the"]);
   await page.getByRole("button", { name: /Đảo Cuộc Sống/ }).click();
   await page.getByRole("button", { name: /Phố An Toàn/ }).click();
@@ -484,6 +491,12 @@ test("a 4-year-old on Phố An Toàn finds the dangerous things at home and hear
   await page.getByRole("button", { name: /con dao/ }).click();
   await expect(page.getByText("Dao sắc làm đứt tay — để người lớn dùng.")).toBeVisible();
   await page.getByRole("button", { name: /ổ cắm điện/ }).click();
+  // Đường an toàn: bước xuống lòng đường thì bị nhắc; đi vỉa hè → vạch kẻ → vỉa hè thì tới trường.
+  await expect(next).toBeVisible();
+  while (await next.isVisible()) await next.click();
+  await page.getByRole("button", { name: "Hàng 2, cột 1: lòng đường" }).click();
+  await expect(page.getByText(/lòng đường nhiều xe lắm/)).toBeVisible();
+  for (const name of ["Hàng 1, cột 2: vỉa hè", "Hàng 2, cột 2: vạch kẻ đường", "Hàng 3, cột 2: vỉa hè", /Hàng 3, cột 3: vỉa hè — Đích đến/]) await page.getByRole("button", { name }).click();
   await expect(page.getByRole("heading", { name: "Khám phá xong!" })).toBeVisible();
 });
 

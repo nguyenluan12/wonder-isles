@@ -1,3 +1,4 @@
+import { nextSafeStep, PATH_CHARS, SAFE_CELLS } from "./safepath";
 import { reachableMasses } from "./balance";
 import { z } from "zod";
 import { LETTER_STROKES } from "./letters";
@@ -129,6 +130,20 @@ export const ShapeBuildPayloadSchema = z
   })
   .refine((p) => new Set(p.slots.map((s) => s.id)).size === p.slots.length, "slot ids differ")
   .refine((p) => (p.extras ?? []).every((e) => !p.slots.some((s) => shapeKey(s) === shapeKey(e))), "an extra piece fits no slot");
+
+/** Đường an toàn: 2–7 hàng × 2–7 cột (kí tự `.ZRWX`, xem `safepath.ts`); bé đi từng ô từ `start` tới `goal` mà không bước xuống chỗ nguy hiểm. */
+const CellSchema = z.tuple([z.number().int().min(0), z.number().int().min(0)]);
+export const SafePathPayloadSchema = z
+  .object({
+    rows: z.array(z.string().regex(PATH_CHARS).min(2).max(7)).min(2).max(7),
+    start: CellSchema,
+    goal: CellSchema,
+    /** Hình ở đích (mặc định trường học). */
+    goalAsset: z.string().min(1).optional(),
+  })
+  .refine((p) => p.rows.every((r) => r.length === p.rows[0]!.length), "rows have the same length")
+  .refine((p) => [p.start, p.goal].every(([r, c]) => SAFE_CELLS.has(p.rows[r]?.[c] ?? "")), "start and goal are safe cells")
+  .refine((p) => p.start.join() !== p.goal.join() && nextSafeStep(p.rows, p.start, p.goal) !== null, "a safe way leads from start to goal");
 
 /** Chọn hết: 3–8 thẻ (hình và/hoặc chữ), ít nhất 2 thẻ đúng và 1 thẻ sai; bé chọn mọi thẻ đúng rồi bấm Xong. */
 export const PickAllPayloadSchema = z
@@ -395,4 +410,5 @@ export const PAYLOAD_SCHEMAS: Record<MiniGameType, z.ZodType> = {
   "pick-all": PickAllPayloadSchema,
   "balance-scale": BalanceScalePayloadSchema,
   "shape-build": ShapeBuildPayloadSchema,
+  "safe-path": SafePathPayloadSchema,
 };

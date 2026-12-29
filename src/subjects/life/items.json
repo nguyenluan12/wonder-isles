@@ -20392,5 +20392,383 @@
       ],
       "lang": "vi-VN"
     }
+  },
+  {
+    "id": "life.mam.377",
+    "skillId": "life.traffic",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "safe-path",
+    "prompt": "Đưa bạn nhỏ tới trường: chạm vào ô bên cạnh để đi từng bước, nhớ qua đường ở vạch kẻ nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chỉ đi trên ô xám (vỉa hè) và vạch kẻ trắng đen.",
+      "Qua đường ở chỗ có vạch kẻ trắng đen nhé.",
+      "Đi theo ô đang sáng."
+    ],
+    "payload": {
+      "rows": [
+        "....",
+        "RZRR",
+        "...."
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "goal": [
+        2,
+        3
+      ]
+    }
+  },
+  {
+    "id": "life.mam.378",
+    "skillId": "life.traffic",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "safe-path",
+    "prompt": "Đi tới trường an toàn nào! Chạm ô bên cạnh để bước.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chỉ đi trên ô xám (vỉa hè) và vạch kẻ trắng đen.",
+      "Qua đường ở chỗ có vạch kẻ trắng đen nhé.",
+      "Đi theo ô đang sáng."
+    ],
+    "payload": {
+      "rows": [
+        ".....",
+        "RRRZR",
+        "....."
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "goal": [
+        2,
+        0
+      ]
+    }
+  },
+  {
+    "id": "life.mam.379",
+    "skillId": "life.traffic",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "safe-path",
+    "prompt": "Bạn nhỏ muốn ra công viên. Đi đường nào an toàn?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chỉ đi trên ô xám (vỉa hè) và vạch kẻ trắng đen.",
+      "Qua đường ở chỗ có vạch kẻ trắng đen nhé.",
+      "Đi theo ô đang sáng."
+    ],
+    "payload": {
+      "rows": [
+        "...",
+        "ZRR",
+        "...",
+        "RRZ",
+        "..."
+      ],
+      "start": [
+        0,
+        2
+      ],
+      "goal": [
+        4,
+        0
+      ],
+      "goalAsset": "tree"
+    }
+  },
+  {
+    "id": "life.mam.380",
+    "skillId": "life.traffic",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "safe-path",
+    "prompt": "Tới cửa hàng mua sữa: đi trên vỉa hè, tránh vũng nước nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chỉ đi trên ô xám (vỉa hè) và vạch kẻ trắng đen.",
+      "Qua đường ở chỗ có vạch kẻ trắng đen nhé.",
+      "Đi theo ô đang sáng."
+    ],
+    "payload": {
+      "rows": [
+        "...W",
+        "RRZR",
+        "W..."
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "goal": [
+        2,
+        3
+      ],
+      "goalAsset": "store"
+    }
+  },
+  {
+    "id": "life.choi.378",
+    "skillId": "life.traffic",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "safe-path",
+    "prompt": "Tìm đường an toàn tới trường: tránh lòng đường, vũng nước và công trường.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Lòng đường có xe chạy; nước và công trường rất nguy hiểm.",
+      "Tìm chỗ có vạch kẻ đường để qua đường.",
+      "Đi theo ô đang sáng nhé."
+    ],
+    "payload": {
+      "rows": [
+        "...X.",
+        "RRZRR",
+        ".W...",
+        "....."
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "goal": [
+        3,
+        0
+      ]
+    }
+  },
+  {
+    "id": "life.choi.379",
+    "skillId": "life.traffic",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "safe-path",
+    "prompt": "Đưa bạn nhỏ tới bệnh viện thăm bà — chỉ đi trên vỉa hè và vạch kẻ đường.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Lòng đường có xe chạy; nước và công trường rất nguy hiểm.",
+      "Tìm chỗ có vạch kẻ đường để qua đường.",
+      "Đi theo ô đang sáng nhé."
+    ],
+    "payload": {
+      "rows": [
+        ".....",
+        "RZRRR",
+        "....X",
+        "RRRZR",
+        "....."
+      ],
+      "start": [
+        0,
+        4
+      ],
+      "goal": [
+        4,
+        4
+      ],
+      "goalAsset": "hospital"
+    }
+  },
+  {
+    "id": "life.choi.380",
+    "skillId": "life.traffic",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "safe-path",
+    "prompt": "Đi tới trường mà không bước xuống nước hay công trường nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Lòng đường có xe chạy; nước và công trường rất nguy hiểm.",
+      "Tìm chỗ có vạch kẻ đường để qua đường.",
+      "Đi theo ô đang sáng nhé."
+    ],
+    "payload": {
+      "rows": [
+        "..W..",
+        ".XW..",
+        "....X",
+        "RRZRR",
+        "....."
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "goal": [
+        4,
+        4
+      ]
+    }
+  },
+  {
+    "id": "life.choi.381",
+    "skillId": "life.traffic",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "safe-path",
+    "prompt": "Ra công viên chơi: đường nào an toàn?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Lòng đường có xe chạy; nước và công trường rất nguy hiểm.",
+      "Tìm chỗ có vạch kẻ đường để qua đường.",
+      "Đi theo ô đang sáng nhé."
+    ],
+    "payload": {
+      "rows": [
+        ".....X",
+        "RRRRZR",
+        "W.....",
+        "..XX..",
+        "ZRRRRR",
+        "......"
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "goal": [
+        5,
+        5
+      ],
+      "goalAsset": "tree"
+    }
+  },
+  {
+    "id": "life.tan.374",
+    "skillId": "life.traffic",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "safe-path",
+    "prompt": "Tìm đường an toàn ngắn nhất tới trường (chỉ vỉa hè và vạch kẻ đường).",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Lòng đường có xe chạy; nước và công trường rất nguy hiểm.",
+      "Tìm chỗ có vạch kẻ đường để qua đường.",
+      "Đi theo ô đang sáng nhé."
+    ],
+    "payload": {
+      "rows": [
+        "W......",
+        "RZRRRRR",
+        ".....X.",
+        "XX.W...",
+        "RRRRRZR",
+        "......."
+      ],
+      "start": [
+        0,
+        6
+      ],
+      "goal": [
+        5,
+        0
+      ]
+    }
+  },
+  {
+    "id": "life.tan.375",
+    "skillId": "life.traffic",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "safe-path",
+    "prompt": "Tới thư viện: hai con đường, công trường chắn lối — em đi thế nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Lòng đường có xe chạy; nước và công trường rất nguy hiểm.",
+      "Tìm chỗ có vạch kẻ đường để qua đường.",
+      "Đi theo ô đang sáng nhé."
+    ],
+    "payload": {
+      "rows": [
+        "....X..",
+        "RRRRRZR",
+        "W...X..",
+        "..W....",
+        "RZRRRRR",
+        ".....W."
+      ],
+      "start": [
+        0,
+        6
+      ],
+      "goal": [
+        5,
+        0
+      ],
+      "goalAsset": "book"
+    }
+  },
+  {
+    "id": "life.tan.376",
+    "skillId": "life.traffic",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "safe-path",
+    "prompt": "Đi chợ cùng mẹ: tránh lòng đường, ao nước và công trường.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Lòng đường có xe chạy; nước và công trường rất nguy hiểm.",
+      "Tìm chỗ có vạch kẻ đường để qua đường.",
+      "Đi theo ô đang sáng nhé."
+    ],
+    "payload": {
+      "rows": [
+        ".....X.",
+        "RRZRRRR",
+        "...WW..",
+        "X......",
+        "RRRRRZR",
+        "W......",
+        "......."
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "goal": [
+        6,
+        0
+      ],
+      "goalAsset": "store"
+    }
+  },
+  {
+    "id": "life.tan.377",
+    "skillId": "life.traffic",
+    "tier": "tan",
+    "difficulty": 5,
+    "minigame": "safe-path",
+    "prompt": "Đường tới trường hôm nay có công trường. Tìm lối khác nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Lòng đường có xe chạy; nước và công trường rất nguy hiểm.",
+      "Tìm chỗ có vạch kẻ đường để qua đường.",
+      "Đi theo ô đang sáng nhé."
+    ],
+    "payload": {
+      "rows": [
+        "......X",
+        "RRRRRZR",
+        "..XX...",
+        "W...W.X",
+        "..W....",
+        "ZRRRRRR",
+        "......."
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "goal": [
+        6,
+        6
+      ]
+    }
   }
 ]

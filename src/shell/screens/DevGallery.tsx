@@ -63,6 +63,11 @@ export function DevGallery() {
         <BuildDemo seed={2} hintLevel={0} />
         <BuildDemo seed={7} hintLevel={3} />
       </section>
+      <section className="dev-path">
+        <h2>Đường an toàn</h2>
+        <PathDemo hintLevel={0} />
+        <PathDemo hintLevel={3} />
+      </section>
       <section className="dev-balance">
         <h2>Cân đĩa</h2>
         <BalanceDemo hintLevel={0} unit="kg" />
@@ -223,6 +228,13 @@ function BuildDemo({ seed, hintLevel }: { seed: number; hintLevel: 0 | 3 }) {
   const { Component } = getPlugin("shape-build");
   const item = shapeBuildItem("math.shapes", "choi", 5, mulberry32(seed));
   return <Component item={item} tier="choi" hintLevel={hintLevel} onAnswer={() => undefined} />;
+}
+
+function PathDemo({ hintLevel }: { hintLevel: 0 | 3 }) {
+  const { Component } = getPlugin("safe-path");
+  const payload = { rows: ["....X..", "RRRRRZR", "W...X..", "..W....", "RZRRRRR", ".....W."], start: [0, 6], goal: [5, 0], goalAsset: "book" };
+  const item = { id: `dev.path.${hintLevel}`, skillId: "life.traffic", tier: "tan", difficulty: 4, minigame: "safe-path", prompt: "?", hints: ["", "", ""], payload };
+  return <Component item={item as never} tier="tan" hintLevel={hintLevel} onAnswer={() => undefined} />;
 }
 
 function BalanceCompareDemo() {

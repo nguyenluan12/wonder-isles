@@ -1848,3 +1848,21 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .sheet-build { display: flex; align-items: center; gap: 12px; margin: 6px 0; }
 .sheet-build-art { width: 140px; height: 140px; flex-shrink: 0; }
 
+/* Đường an toàn */
+.safe-path { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.sp-grid { display: grid; gap: 3px; width: min(100%, 420px); padding: 6px; border-radius: 18px; background: #86efac; }
+.sp-cell { position: relative; aspect-ratio: 1; min-width: 40px; border: 0; border-radius: 8px; padding: 0; display: grid; place-items: center; cursor: pointer; }
+.sp-walk { background: #e7e5e4; box-shadow: inset 0 -3px 0 #d6d3d1; }
+/* Vạch kẻ chạy dọc theo chiều xe (đường nằm ngang) — bé đi cắt ngang qua các vạch. */
+.sp-zebra { background: repeating-linear-gradient(180deg, #475569 0 4px, #f8fafc 4px 11px, #475569 11px 14px); }
+.sp-road { background: #475569; }
+.sp-road::after { content: ""; position: absolute; left: 15%; right: 15%; top: 48%; height: 4%; background: #facc15; border-radius: 2px; }
+.sp-water { background: radial-gradient(circle at 30% 40%, #bae6fd 0 12%, transparent 13%), #38bdf8; }
+.sp-works { background: repeating-linear-gradient(45deg, #f97316 0 9px, #1f2937 9px 18px); }
+.sp-cell[data-trail="true"]::before { content: ""; position: absolute; width: 22%; height: 22%; border-radius: 50%; background: #60a5fa; opacity: 0.7; }
+.sp-cell[data-danger="true"] { outline: 3px solid #ef4444; outline-offset: -3px; }
+.sp-cell[data-hint="true"] { outline: 4px solid #f59e0b; outline-offset: -4px; }
+.sp-cell[data-shaking] { animation: shake 0.4s; }
+.sp-cell:focus-visible { outline: 3px solid #2563eb; outline-offset: -3px; }
+.sp-walker { position: absolute; inset: 0; display: grid; place-items: center; filter: drop-shadow(0 2px 2px #0005); }
+.safe-path[data-solved] .sp-walker { animation: sb-pop 0.6s; }
