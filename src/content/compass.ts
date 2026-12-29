@@ -40,3 +40,20 @@ export function walkTo(from: Cell, steps: readonly { dir: Dir; n: number }[], co
 
 /** "2 ô về phía Bắc rồi 1 ô về phía Đông". */
 export const stepsPhrase = (steps: readonly { dir: Dir; n: number }[]) => steps.map((s) => `${s.n} ô về phía ${DIRS[s.dir].vi}`).join(" rồi ");
+
+/** Hình cho một nơi theo tên (câu tự soạn): "nhà em" → nhà, "chợ Bến Thành" → chợ… Không đoán được → cây. */
+const PLACE_WORDS: [RegExp, string][] = [
+  [/^nhà/u, "place-home"],
+  [/trường/u, "school"],
+  [/chợ/u, "place-market"],
+  [/bệnh viện|trạm y tế/u, "hospital"],
+  [/bưu điện/u, "post-office"],
+  [/thư viện/u, "library"],
+  [/cửa hàng|siêu thị|tiệm/u, "store"],
+  [/công viên|sân chơi/u, "place-park"],
+  [/chùa|đền|đình/u, "place-pagoda"],
+  [/hồ|ao/u, "place-pond"],
+];
+export const PLACE_FALLBACK_ASSET = "tree";
+export const placeAsset = (name: string) => PLACE_WORDS.find(([re]) => re.test(name.trim().toLocaleLowerCase("vi")))?.[1] ?? PLACE_FALLBACK_ASSET;
+export const DIR_WORDS: Record<string, "n" | "e" | "s" | "w"> = { bắc: "n", đông: "e", nam: "s", tây: "w" };

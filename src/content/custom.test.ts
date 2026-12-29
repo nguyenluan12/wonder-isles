@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { isRegionUnlocked } from "../core/progression";
-import { areaPrompt, BALANCE_THING, balancePrompt, BODY_PROMPT, buildCustomSubject, buildPrompt, chartPrompt, GRAPH_PROMPT, labPrompt, PATH_PROMPT, PLACE_FALLBACK_ASSET, PLACE_PROMPT, shadowPrompt, TONE_PROMPT, CUSTOM_KINDS, CUSTOM_MIN, KIND_GROUPS, PASSAGE_MAX, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, walletFor, type CustomQuestion } from "./custom";
+import { areaPrompt, BALANCE_THING, balancePrompt, BODY_PROMPT, buildCustomSubject, buildPrompt, chartPrompt, GRAPH_PROMPT, labPrompt, mapPrompt, PATH_PROMPT, PLACE_FALLBACK_ASSET, PLACE_PROMPT, shadowPrompt, TONE_PROMPT, CUSTOM_KINDS, CUSTOM_MIN, KIND_GROUPS, PASSAGE_MAX, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, walletFor, type CustomQuestion } from "./custom";
 import type { MultipleChoicePayload } from "./types";
 import { validateItem } from "./validate";
 
@@ -1244,5 +1244,53 @@ describe("sun-and-shadow questions", () => {
     const file = parseQuestionsFile(exportQuestions([shadowQ({ sun: "noon", ask: "sun" })]));
     expect(file.ok && file.value[0].shadow).toEqual({ sun: "noon", ask: "sun" });
     expect(parseSharedQuestions([shadowQ({ sun: "noon" })])[0].shadow).toEqual({ sun: "noon" });
+  });
+});
+
+describe("map questions", () => {
+  const places = [
+    { name: "nhà em", at: [2, 0] as [number, number] },
+    { name: "chợ", at: [2, 3] as [number, number] },
+    { name: "trường học", at: [0, 0] as [number, number] },
+  ];
+  const mapQ = (map?: CustomQuestion["map"]): CustomQuestion => ({ id: "m1", prompt: map ? mapPrompt(map) : "Bản đồ", answers: [], kind: "map", ...(map ? { map } : {}) });
+
+  it("turns into the compass map, with place pictures guessed from the names", () => {
+    const m = { cols: 4, rows: 3, places, ask: { kind: "dir" as const, from: 0, to: 1 } };
+    expect(mapPrompt(m)).toBe("Nhìn bản đồ: chợ ở phía nào của nhà em?");
+    const item = previewItem(mapQ(m))!;
+    expect(item.minigame).toBe("compass-map");
+    expect(item.payload).toMatchObject({ cols: 4, rows: 3, ask: { kind: "dir", from: 0, to: 1 }, places: [{ asset: "place-home" }, { asset: "place-market" }, { asset: "school" }] });
+    expect(validateItem(item).ok).toBe(true);
+    const walk = { ...m, ask: { kind: "walk" as const, from: 0, steps: [{ dir: "n" as const, n: 2 }, { dir: "e" as const, n: 1 }] } };
+    expect(mapPrompt(walk)).toBe("Từ nhà em, đi 2 ô về phía Bắc rồi 1 ô về phía Đông. Em đến ô nào? Chạm vào ô đó nhé!");
+    expect(validateItem(previewItem(mapQ(walk))!).ok).toBe(true);
+  });
+
+  it("refuses places off the map, not in a line for four directions, or a walk off the map", () => {
+    expect(questionProblem(mapQ({ cols: 4, rows: 3, places, ask: { kind: "dir", from: 1, to: 2 } }))).toBe("map");
+    expect(questionProblem(mapQ({ cols: 4, rows: 3, places, ask: { kind: "dir", from: 1, to: 2, eight: true } }))).toBeNull();
+    expect(questionProblem(mapQ({ cols: 4, rows: 3, places, ask: { kind: "walk", from: 0, steps: [{ dir: "s", n: 1 }] } }))).toBe("map");
+    expect(questionProblem(mapQ({ cols: 3, rows: 3, places, ask: { kind: "dir", from: 0, to: 2 } }))).toBe("map");
+    expect(questionProblem(mapQ())).toBe("map");
+  });
+
+  it("reads `| bản đồ: nhà em 3,1; chợ 3,4; trường học 1,1 / hướng: nhà em > chợ` and `/ đi: nhà em, 2 bắc, 1 đông`", () => {
+    const r = parsePastedQuestions(
+      "| bản đồ: nhà em 3,1; chợ 3,4; trường học 1,1 / hướng: nhà em > chợ\n| bản đồ: nhà em 3,1; chợ 3,4; trường học 1,1 / đi: nhà em, 2 bắc, 1 đông\n| bản đồ: nhà em 3,1; chợ 1,4 / hướng 8: nhà em > chợ\n| bản đồ: nhà em 3,1; chợ 1,4 / hướng: nhà em > chợ",
+    );
+    expect(r.questions.map((q) => q.map)).toEqual([
+      { cols: 4, rows: 3, places, ask: { kind: "dir", from: 0, to: 1 } },
+      { cols: 4, rows: 3, places, ask: { kind: "walk", from: 0, steps: [{ dir: "n", n: 2 }, { dir: "e", n: 1 }] } },
+      { cols: 4, rows: 3, places: [places[0], { name: "chợ", at: [0, 3] }], ask: { kind: "dir", from: 0, to: 1, eight: true } },
+    ]);
+    expect(r.errors.map((e) => e.line)).toEqual([4]);
+  });
+
+  it("travels in question files and class sets", () => {
+    const m = { cols: 4, rows: 3, places, ask: { kind: "dir" as const, from: 0, to: 1 } };
+    const file = parseQuestionsFile(exportQuestions([mapQ(m)]));
+    expect(file.ok && file.value[0].map).toEqual(m);
+    expect(parseSharedQuestions([mapQ(m)])[0].map).toEqual(m);
   });
 });

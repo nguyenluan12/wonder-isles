@@ -1,5 +1,5 @@
 import { SHAPE_PICTURES } from "../../../content/shapes";
-import { areaOk, BODY_MAX, chartDefaultStart, type CustomArea, GRAPH_ROWS_MAX, graphOk, LAB_KINDS, labOk, pathOk, placeOk, toneOk } from "../../../content/custom";
+import { areaOk, type CustomMap, MAP_PLACES_MAX, mapOk, BODY_MAX, chartDefaultStart, type CustomArea, GRAPH_ROWS_MAX, graphOk, LAB_KINDS, labOk, pathOk, placeOk, toneOk } from "../../../content/custom";
 import { GRAPH_MAX } from "../../../content/payloads";
 import { PLACE_IDS, PLACES, SPOTS, type PlaceId, type Spot } from "../../../content/place";
 import { BODY_PARTS } from "../../../content/body";
@@ -211,7 +211,7 @@ export function QuestionForm({
           <input
             value={draft.prompt}
             maxLength={PROMPT_MAX}
-            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" || draft.kind === "clock" || draft.kind === "money" || draft.kind === "count" || draft.kind === "trace" || draft.kind === "line" || draft.kind === "spell" || draft.kind === "fraction" || draft.kind === "pick" || draft.kind === "balance" || draft.kind === "build" || draft.kind === "path" || draft.kind === "chart" || draft.kind === "body" || draft.kind === "lab" || draft.kind === "place" || draft.kind === "tone" || draft.kind === "graph" || draft.kind === "area" || draft.kind === "shadow" ? question.prompt : undefined}
+            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" || draft.kind === "clock" || draft.kind === "money" || draft.kind === "count" || draft.kind === "trace" || draft.kind === "line" || draft.kind === "spell" || draft.kind === "fraction" || draft.kind === "pick" || draft.kind === "balance" || draft.kind === "build" || draft.kind === "path" || draft.kind === "chart" || draft.kind === "body" || draft.kind === "lab" || draft.kind === "place" || draft.kind === "tone" || draft.kind === "graph" || draft.kind === "area" || draft.kind === "shadow" || draft.kind === "map" ? question.prompt : undefined}
             onChange={(e) => setDraft({ ...draft, prompt: e.target.value })}
           />
         </label>
@@ -423,6 +423,7 @@ export function QuestionForm({
         {draft.kind === "count" && <CountFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "trace" && <TraceFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "line" && <LineFields draft={draft} setDraft={setDraft} />}
+        {draft.kind === "map" && <MapFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "shadow" && <ShadowFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "area" && <AreaFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "graph" && <GraphFields draft={draft} setDraft={setDraft} question={question} />}
@@ -699,6 +700,130 @@ function TraceFields({ draft, setDraft }: { draft: Draft; setDraft(d: Draft): vo
 }
 
 /** Ghép hình: chọn bức hình và số mảnh thừa; chơi thử ngay bên dưới. */
+const MAP_DIRS = ["n", "e", "s", "w"] as const;
+/** Bản đồ: cỡ lưới, 2–6 nơi (tên + hàng + cột), rồi hỏi hướng (4 hoặc 8 hướng) hay đi theo 1–3 chặng; chơi thử ngay. */
+function MapFields({ draft, setDraft, question }: { draft: Draft; setDraft(d: Draft): void; question: Omit<CustomQuestion, "id"> }) {
+  const { t } = useTranslation();
+  const m = draft.map;
+  const set = (patch: Partial<CustomMap>) => setDraft({ ...draft, map: { ...m, ...patch } });
+  const setPlace = (i: number, patch: Partial<CustomMap["places"][number]>) => set({ places: m.places.map((p, j) => (j === i ? { ...p, ...patch } : p)) });
+  const range = (n: number, from = 1) => Array.from({ length: n }, (_, k) => k + from);
+  const select = (label: string, value: number, options: { v: number; text: string }[], onChange: (n: number) => void) => (
+    <label>
+      {label}
+      <select value={value} onChange={(e) => onChange(Number(e.target.value))}>
+        {options.map((o) => (
+          <option key={o.v} value={o.v}>
+            {o.text}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+  const nums = (n: number) => range(n).map((k) => ({ v: k, text: String(k) }));
+  const placeOptions = m.places.map((p, i) => ({ v: i, text: p.name.trim() || t("studio.mapPlaceN", { n: i + 1 }) }));
+  const ask = m.ask;
+  const steps = ask.kind === "walk" ? ask.steps : [];
+  const setSteps = (s: typeof steps) => set({ ask: { kind: "walk", from: ask.from, steps: s } });
+  const item = mapOk(question.map) ? previewItem({ id: "map-preview", ...question }) : null;
+  const plugin = item ? getPlugin(item.minigame) : null;
+  return (
+    <>
+      <div className="studio-ruler">
+        {select(t("studio.mapCols"), m.cols, nums(6).slice(2).map((o) => o), (cols) => set({ cols }))}
+        {select(t("studio.mapRows"), m.rows, nums(6).slice(2), (rows) => set({ rows }))}
+      </div>
+      {m.places.map((p, i) => (
+        <div key={i} className="studio-ruler">
+          <label>
+            {t("studio.mapPlaceName", { n: i + 1 })}
+            <input type="text" value={p.name} maxLength={30} onChange={(e) => setPlace(i, { name: e.target.value })} />
+          </label>
+          {select(t("studio.mapPlaceRow", { n: i + 1 }), p.at[0] + 1, nums(m.rows), (r) => setPlace(i, { at: [r - 1, p.at[1]] }))}
+          {select(t("studio.mapPlaceCol", { n: i + 1 }), p.at[1] + 1, nums(m.cols), (c) => setPlace(i, { at: [p.at[0], c - 1] }))}
+        </div>
+      ))}
+      <div className="studio-row-buttons">
+        {m.places.length < MAP_PLACES_MAX && (
+          <button type="button" className="btn btn-ghost" onClick={() => set({ places: [...m.places, { name: "", at: [0, m.cols - 1] }] })}>
+            {t("studio.mapAddPlace")}
+          </button>
+        )}
+        {m.places.length > 2 && (
+          <button
+            type="button"
+            className="btn btn-ghost"
+            onClick={() => {
+              const n = m.places.length - 1;
+              const fix = (i: number) => (i >= n ? 0 : i);
+              set({ places: m.places.slice(0, -1), ask: ask.kind === "dir" ? { ...ask, from: fix(ask.from), to: fix(ask.to) === fix(ask.from) ? (fix(ask.from) + 1) % n : fix(ask.to) } : { ...ask, from: fix(ask.from) } });
+            }}
+          >
+            {t("studio.mapRemovePlace")}
+          </button>
+        )}
+      </div>
+      <div className="studio-radios" role="radiogroup" aria-label={t("studio.mapAsk")}>
+        {(["dir", "walk"] as const).map((k) => (
+          <label key={k} className="studio-check">
+            <input
+              type="radio"
+              name="map-ask"
+              checked={ask.kind === k}
+              onChange={() => set({ ask: k === "dir" ? { kind: "dir", from: ask.from, to: ask.from === 0 ? 1 : 0 } : { kind: "walk", from: ask.from, steps: [{ dir: "n", n: 1 }] } })}
+            />
+            {t(`studio.mapAsk_${k}`)}
+          </label>
+        ))}
+      </div>
+      <div className="studio-ruler">
+        {select(t("studio.mapFrom"), ask.from, placeOptions, (from) => set({ ask: { ...ask, from } }))}
+        {ask.kind === "dir" && select(t("studio.mapTo"), ask.to, placeOptions, (to) => set({ ask: { ...ask, to } }))}
+      </div>
+      {ask.kind === "dir" && (
+        <label className="studio-check">
+          <input type="checkbox" checked={!!ask.eight} onChange={(e) => set({ ask: { kind: "dir", from: ask.from, to: ask.to, ...(e.target.checked ? { eight: true } : {}) } })} />
+          {t("studio.mapEight")}
+        </label>
+      )}
+      {ask.kind === "walk" && (
+        <>
+          {steps.map((s, i) => (
+            <div key={i} className="studio-ruler">
+              {select(t("studio.mapStepN", { n: i + 1 }), s.n, nums(5), (n) => setSteps(steps.map((x, j) => (j === i ? { ...x, n } : x))))}
+              {select(
+                t("studio.mapStepDir", { n: i + 1 }),
+                MAP_DIRS.indexOf(s.dir),
+                MAP_DIRS.map((d, k) => ({ v: k, text: t(`minigame.map${{ n: "North", e: "East", s: "South", w: "West" }[d]}`) })),
+                (k) => setSteps(steps.map((x, j) => (j === i ? { ...x, dir: MAP_DIRS[k]! } : x))),
+              )}
+            </div>
+          ))}
+          <div className="studio-row-buttons">
+            {steps.length < 3 && (
+              <button type="button" className="btn btn-ghost" onClick={() => setSteps([...steps, { dir: "e", n: 1 }])}>
+                {t("studio.mapAddStep")}
+              </button>
+            )}
+            {steps.length > 1 && (
+              <button type="button" className="btn btn-ghost" onClick={() => setSteps(steps.slice(0, -1))}>
+                {t("studio.mapRemoveStep")}
+              </button>
+            )}
+          </div>
+        </>
+      )}
+      {item && plugin ? (
+        <div className="studio-build-preview">
+          <plugin.Component key={JSON.stringify(item.payload)} item={item} tier="tan" hintLevel={0} onAnswer={() => undefined} />
+        </div>
+      ) : (
+        <p className="studio-help">{t("studio.problem_map")}</p>
+      )}
+    </>
+  );
+}
+
 /** Bóng nắng: buổi (sáng/trưa/chiều) và hỏi bóng hay hỏi Mặt Trời; vật là hình đã chọn (mặc định cái cây). Chơi thử ngay. */
 function ShadowFields({ draft, setDraft, question }: { draft: Draft; setDraft(d: Draft): void; question: Omit<CustomQuestion, "id"> }) {
   const { t } = useTranslation();

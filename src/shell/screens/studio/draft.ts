@@ -4,7 +4,7 @@ import { bodyPartName } from "../../../content/body";
 import { shapeList, shapePicture } from "../../../content/shapes";
 import { balanceSet } from "../../../content/balance";
 import { withPictures } from "./pictures";
-import { cleanGroups, FALSE, KIND_HAS_PASSAGE, MAX_GROUPS, PATTERN_PROMPT, TRUE, type CustomKind, type CustomQuestion, type CustomClock, type CustomCount, type CustomMoney, type CustomRuler, walletFor, COUNT_PROMPT, type CustomThermo, tracePrompt, type CustomLine, SPELL_PROMPT, splitSpell, PICK_PROMPT, balancePrompt, buildPrompt, PATH_PROMPT, type CustomPath, chartPrompt, chartDefaultStart, BODY_PROMPT, type CustomLab, labPrompt, type CustomPlace, PLACE_PROMPT, TONE_PROMPT, GRAPH_PROMPT, areaPrompt, type CustomArea, type CustomShadow, shadowPrompt } from "../../../content/custom";
+import { cleanGroups, FALSE, KIND_HAS_PASSAGE, MAX_GROUPS, PATTERN_PROMPT, TRUE, type CustomKind, type CustomQuestion, type CustomClock, type CustomCount, type CustomMoney, type CustomRuler, walletFor, COUNT_PROMPT, type CustomThermo, tracePrompt, type CustomLine, SPELL_PROMPT, splitSpell, PICK_PROMPT, balancePrompt, buildPrompt, PATH_PROMPT, type CustomPath, chartPrompt, chartDefaultStart, BODY_PROMPT, type CustomLab, labPrompt, type CustomPlace, PLACE_PROMPT, TONE_PROMPT, GRAPH_PROMPT, areaPrompt, type CustomArea, type CustomShadow, shadowPrompt, type CustomMap, mapPrompt } from "../../../content/custom";
 import { linePrompt } from "../../../content/numberline";
 import { fractionPrompt, type FractionTask } from "../../../content/fraction";
 import { clockPrompt, clockText } from "../../../content/clock";
@@ -69,6 +69,8 @@ export type Draft = {
   area: CustomArea;
   /** Bóng nắng: buổi, hỏi bóng hay hỏi Mặt Trời. Vật là hình đã chọn (mặc định cái cây). */
   shadow: CustomShadow;
+  /** Bản đồ phương hướng. */
+  map: CustomMap;
   /** Tìm quy luật: các ô gõ liền, ngăn bằng dấu phẩy; `gap` = ô bị ẩn. */
   pattern: { cells: string; gap: number };
   image: string | null;
@@ -115,6 +117,16 @@ export const emptyDraft = (kind: CustomKind = "choice"): Draft => ({
   ],
   area: { cols: 8, rows: 5, area: 6 },
   shadow: { sun: "morning" },
+  map: {
+    cols: 4,
+    rows: 3,
+    places: [
+      { name: "nhà em", at: [2, 0] },
+      { name: "chợ", at: [2, 3] },
+      { name: "trường học", at: [0, 0] },
+    ],
+    ask: { kind: "dir", from: 0, to: 1 },
+  },
   pattern: { cells: "", gap: 5 },
   image: null,
   answerImages: [null, null, null, null],
@@ -132,7 +144,7 @@ export function labAnswerText(l: CustomLab): string {
   return l.yes ? "tan chảy" : "vẫn cứng";
 }
 
-export const KIND_HAS_PICTURE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: true, order: false, pairs: false, groups: false, ruler: false, thermo: false, pattern: false, clock: false, money: true, count: true, trace: false, line: false, spell: true, fraction: false, pick: true, balance: true, build: false, path: false, chart: false, body: false, lab: true, place: true, tone: true, graph: false, area: false, shadow: true };
+export const KIND_HAS_PICTURE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: true, order: false, pairs: false, groups: false, ruler: false, thermo: false, pattern: false, clock: false, money: true, count: true, trace: false, line: false, spell: true, fraction: false, pick: true, balance: true, build: false, path: false, chart: false, body: false, lab: true, place: true, tone: true, graph: false, area: false, shadow: true, map: false };
 
 /** Form → câu hỏi (chưa gắn id/bộ đề). */
 export function draftToQuestion(d: Draft): Omit<CustomQuestion, "id"> {
@@ -191,6 +203,10 @@ function draftToQuestionText(d: Draft): Omit<CustomQuestion, "id"> {
       const name = d.image ? (THEME[d.image]?.label ?? "đồ vật") : "cái cây";
       const shadow: CustomShadow = { sun: d.shadow.sun, ...(d.shadow.ask === "sun" ? { ask: "sun" as const } : {}), ...(d.image ? { name } : {}) };
       return { kind: "shadow", prompt: prompt || shadowPrompt(shadow, name), answers: [], ...image, shadow };
+    }
+    case "map": {
+      const map: CustomMap = { ...d.map, places: d.map.places.map((p) => ({ name: p.name.trim(), at: [p.at[0], p.at[1]] })) };
+      return { kind: "map", prompt: prompt || mapPrompt(map), answers: [], map };
     }
     case "area":
       return { kind: "area", prompt: prompt || areaPrompt(d.area), answers: [], area: { ...d.area } };
@@ -307,6 +323,9 @@ export function questionToDraft(q: CustomQuestion): Draft {
     case "area":
       if (q.area) d.area = { ...q.area };
       break;
+    case "map":
+      if (q.map) d.map = structuredClone(q.map);
+      break;
     case "shadow":
       if (q.shadow) d.shadow = { sun: q.shadow.sun, ...(q.shadow.ask ? { ask: q.shadow.ask } : {}) };
       break;
@@ -377,6 +396,8 @@ export function answerSummary(q: CustomQuestion): string {
       return q.spell ? q.spell.letters.join("") : "";
     case "tone":
       return q.tone?.word ?? "";
+    case "map":
+      return q.map ? `${q.map.places.map((p) => p.name).join(", ")}` : "";
     case "shadow":
       return q.shadow ? `${{ morning: "buổi sáng", noon: "buổi trưa", afternoon: "buổi chiều" }[q.shadow.sun]}${q.shadow.ask === "sun" ? " — tìm Mặt Trời" : " — tìm bóng"}` : "";
     case "area":

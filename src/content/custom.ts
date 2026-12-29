@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { DIR_WORDS, DIRS, directionOf, placeAsset, stepsPhrase, walkTo } from "./compass";
 import { hashString, mulberry32, shuffle } from "../lib/random";
 import { RULER_MAX_CM } from "./payloads";
 import { RULER_THINGS, rulerHints, rulerPrompt, rulerThing, rulerWrongValues } from "./ruler";
@@ -9,7 +10,7 @@ import { fractionHints, fractionOk, fractionPrompt, type FractionTask } from "./
 import { balanceSet } from "./balance";
 import { shapeList, shapePicture, sparesFor } from "./shapes";
 import { nextSafeStep, PATH_CHARS, SAFE_CELLS } from "./safepath";
-import { AreaGridPayloadSchema, BodyMapPayloadSchema, GRAPH_MAX, HundredChartPayloadSchema, ToneMarkPayloadSchema } from "./payloads";
+import { AreaGridPayloadSchema, BodyMapPayloadSchema, CompassMapPayloadSchema, GRAPH_MAX, HundredChartPayloadSchema, ToneMarkPayloadSchema } from "./payloads";
 import { toneOf, type Tone } from "./tones";
 import { findBodyPart } from "./body";
 import { PLACE_IDS, PLACES, SPOTS, type PlaceId, type Spot } from "./place";
@@ -18,13 +19,13 @@ import { onScale, sameScale, scaleFor, THERMO_PROMPT, THERMO_SCALES, thermoConte
 import { TIERS, type Item, type Region, type SpeechLang, type SubjectModule, type Tier } from "./types";
 
 /** Dạng câu tự soạn, mỗi dạng ứng với một mini-game có sẵn. */
-export const CUSTOM_KINDS = ["choice", "truefalse", "number", "order", "pairs", "groups", "ruler", "thermo", "pattern", "clock", "money", "count", "trace", "line", "spell", "fraction", "pick", "balance", "build", "path", "chart", "body", "lab", "place", "tone", "graph", "area", "shadow"] as const;
+export const CUSTOM_KINDS = ["choice", "truefalse", "number", "order", "pairs", "groups", "ruler", "thermo", "pattern", "clock", "money", "count", "trace", "line", "spell", "fraction", "pick", "balance", "build", "path", "chart", "body", "lab", "place", "tone", "graph", "area", "shadow", "map"] as const;
 /** Nhóm dạng câu trong Xưởng (để giáo viên dễ tìm). Mỗi dạng thuộc đúng một nhóm — có test kiểm. */
 export const KIND_GROUPS: readonly { id: "basic" | "math" | "words" | "world"; kinds: readonly CustomKind[] }[] = [
   { id: "basic", kinds: ["choice", "truefalse", "number", "order", "pairs", "groups", "pick"] },
   { id: "math", kinds: ["count", "line", "chart", "pattern", "fraction", "build", "ruler", "thermo", "clock", "money", "balance", "graph", "area"] },
   { id: "words", kinds: ["trace", "spell", "tone"] },
-  { id: "world", kinds: ["path", "body", "lab", "place", "shadow"] },
+  { id: "world", kinds: ["path", "body", "lab", "place", "shadow", "map"] },
 ];
 export type CustomKind = (typeof CUSTOM_KINDS)[number];
 
@@ -40,6 +41,7 @@ export type CustomKind = (typeof CUSTOM_KINDS)[number];
  * - pattern: `answers` là cả dãy 4–10 ô (kể cả ô bị ẩn), `patternGap` là ô ẩn (không phải ô đầu) — bé chọn thứ còn thiếu.
  * - count: `count.counts` là số hình của 1–3 nhóm (tổng ≤ 10); bé chạm từng hình để đếm rồi chọn số. Hình là hình của câu hỏi (mặc định quả táo).
  * - pick: `pick.right` (≥ 2) và `pick.wrong` (≥ 1), tổng 3–8 thẻ chữ không trùng — bé chọn mọi thẻ đúng rồi bấm Xong; `image` là hình cảnh.
+ * - map: `map` {cols, rows, places[{name, at, image?}], ask: dir {from,to,eight?} | walk {from, steps}} — bản đồ phương hướng.
  * - shadow: `shadow` {sun: morning|noon|afternoon, ask?: shadow|sun} + `image` (mặc định cái cây) — bóng nắng.
  * - area: `area` {cols, rows, area, perimeter?} — tô hình chữ nhật có diện tích (và chu vi) cho trước trên lưới ô vuông.
  * - graph: `graph` {rows: 2–4 × {name, count 0–8, image?}} — biểu đồ tranh; hàng chưa có hình dùng một hình khối riêng.
@@ -95,6 +97,7 @@ export type CustomQuestion = {
   graph?: CustomGraph;
   area?: CustomArea;
   shadow?: CustomShadow;
+  map?: CustomMap;
   /** Tìm quy luật: vị trí ô bị ẩn trong `answers`. */
   patternGap?: number;
   /** Tìm quy luật: hình cho từng ô (cùng thứ tự với `answers`; null = chỉ chữ) — tự gắn theo tên. */
@@ -120,6 +123,26 @@ export type CustomMoney = { price: number; notes: number[] };
 export type CustomCount = { counts: number[] };
 export type CustomTrace = { letter: string };
 /** `goalAsset`: hình ở đích khi chép từ ngân hàng (bệnh viện, công viên…); mặc định trường học. */
+export type CustomMap = {
+  cols: number;
+  rows: number;
+  places: { name: string; at: [number, number]; image?: string }[];
+  ask: { kind: "dir"; from: number; to: number; eight?: boolean } | { kind: "walk"; from: number; steps: { dir: "n" | "e" | "s" | "w"; n: number }[] };
+};
+export const MAP_PLACES_MAX = 6;
+const mapPayload = (m: CustomMap) => ({
+  cols: m.cols,
+  rows: m.rows,
+  places: m.places.map((p) => ({ asset: p.image ?? placeAsset(p.name), name: p.name.trim(), at: [p.at[0], p.at[1]] as [number, number] })),
+  ask: m.ask,
+});
+export const mapOk = (m: CustomMap | undefined) => !!m && CompassMapPayloadSchema.safeParse(mapPayload(m)).success;
+export const mapPrompt = (m: CustomMap) => {
+  const name = (i: number) => m.places[i]?.name.trim() ?? "";
+  return m.ask.kind === "dir"
+    ? `Nhìn bản đồ: ${name(m.ask.to)} ở phía nào của ${name(m.ask.from)}?`
+    : `Từ ${name(m.ask.from)}, đi ${stepsPhrase(m.ask.steps)}. Em đến ô nào? Chạm vào ô đó nhé!`;
+};
 export type CustomShadow = { sun: "morning" | "noon" | "afternoon"; ask?: "shadow" | "sun"; name?: string };
 const SUN_WORDS = { morning: ["Buổi sáng", "phía Đông"], noon: ["Buổi trưa", "trên đỉnh đầu"], afternoon: ["Buổi chiều", "phía Tây"] } as const;
 export const shadowPrompt = (s: CustomShadow, name: string) =>
@@ -273,7 +296,7 @@ export const PROMPT_MAX = 160;
 export const ANSWER_MAX = 60;
 export const PASSAGE_MAX = 500;
 /** Dạng câu hiện được đoạn văn đọc hiểu. */
-export const KIND_HAS_PASSAGE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: false, order: true, pairs: true, groups: true, ruler: false, thermo: false, pattern: false, clock: false, money: false, count: false, trace: false, line: false, spell: false, fraction: false, pick: true, balance: false, build: false, path: false, chart: false, body: false, lab: false, place: false, tone: false, graph: false, area: false, shadow: false };
+export const KIND_HAS_PASSAGE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: false, order: true, pairs: true, groups: true, ruler: false, thermo: false, pattern: false, clock: false, money: false, count: false, trace: false, line: false, spell: false, fraction: false, pick: true, balance: false, build: false, path: false, chart: false, body: false, lab: false, place: false, tone: false, graph: false, area: false, shadow: false, map: false };
 export const MAX_GROUPS = 3;
 export const PATTERN_MIN = 4;
 export const PATTERN_MAX = 10;
@@ -418,6 +441,8 @@ export function questionProblem(q: CustomQuestion): CustomKind | "prompt" | null
       return areaOk(q.area) ? null : kind;
     case "shadow":
       return shadowOk(q.shadow) ? null : kind;
+    case "map":
+      return mapOk(q.map) ? null : kind;
     case "pattern":
       return patternOk(q) ? null : kind;
   }
@@ -559,6 +584,25 @@ function toItemCore(q: CustomQuestion, tier: Tier, skillId: string): Item | null
       if (l.lab === "circuit")
         return { ...base, minigame: "circuit-lab", hints: ["Kim loại (sắt, đồng, nhôm) dẫn điện.", "Nhựa, gỗ, cao su, giấy, thủy tinh không dẫn điện.", `${object.name} ${l.yes ? "dẫn điện — đèn sáng" : "không dẫn điện — đèn tắt"}.`], payload: { object, conducts: l.yes } };
       return { ...base, minigame: "melt-lab", hints: ["Nước đá, kem, bơ, sô-cô-la, sáp dễ tan khi gặp nóng.", "Đá, sắt, gỗ, vải không tan vì chút nóng như vậy.", `${object.name} ${l.yes ? "tan chảy" : "vẫn cứng"}.`], payload: { object, melts: l.yes, ...(l.heat === "fire" ? { heat: "fire" as const } : {}) } };
+    }
+    case "map": {
+      const m = q.map!;
+      const payload = mapPayload(m);
+      let last: string;
+      if (m.ask.kind === "dir") {
+        const dir = directionOf(payload.places[m.ask.from]!.at, payload.places[m.ask.to]!.at)!;
+        last = `${payload.places[m.ask.to]!.name} ở phía ${DIRS[dir].vi} của ${payload.places[m.ask.from]!.name}.`;
+      } else {
+        const end = walkTo(payload.places[m.ask.from]!.at, m.ask.steps, m.cols, m.rows)!;
+        last = `Em đến hàng ${end[0] + 1}, cột ${end[1] + 1}.`;
+      }
+      return {
+        ...base,
+        promptLang: "vi-VN",
+        minigame: "compass-map",
+        hints: ["Trên bản đồ: Bắc ở trên, Nam ở dưới, Đông bên phải, Tây bên trái.", m.ask.kind === "dir" ? "Đặt ngón tay lên chỗ bắt đầu rồi nhìn về phía cần tìm." : "Đi từng chặng một: đếm từng ô bằng ngón tay.", last],
+        payload,
+      };
     }
     case "shadow": {
       const s = q.shadow!;
@@ -812,6 +856,32 @@ const LINE_PART = /^tia\s*số\s*:\s*(\d{1,5})$/iu;
 /** "tô phân số: 3/4" (bánh chia 4) hoặc "tô phân số: 1/2 trên 8" (bánh chia 8). */
 /** "thí nghiệm: nổi / khúc gỗ", "không hút / nhẫn vàng", "tan chảy / cây nến / gần lửa". */
 const LAB_PART = /^thí\s*nghiệm\s*:\s*(nổi|chìm|hút|không\s*hút|tan(?:\s*chảy)?|không\s*tan(?:\s*chảy)?|trong\s*suốt|chắn\s*sáng|dẫn\s*điện|không\s*dẫn\s*điện)\s*\/\s*([^/]+?)(?:\s*\/\s*(gần\s*lửa|dưới\s*nắng))?$/iu;
+/** "bản đồ: nhà em 3,1; chợ 3,4 / hướng: nhà em > chợ" (hướng 8: thêm 4 hướng chéo) hoặc "/ đi: nhà em, 2 bắc, 1 đông". Ô đánh số từ 1 (hàng, cột). */
+const MAP_PART = /^bản\s*đồ\s*:\s*(.+?)\s*\/\s*(hướng(?:\s*8)?|đi)\s*:\s*(.+)$/iu;
+function parseMap(m: RegExpExecArray): CustomMap | null {
+  const places: CustomMap["places"] = [];
+  for (const part of m[1]!.split(";")) {
+    const pm = /^(.+?)\s+(\d+)\s*,\s*(\d+)$/u.exec(part.trim());
+    if (!pm || Number(pm[2]) < 1 || Number(pm[3]) < 1) return null;
+    places.push({ name: pm[1]!.trim(), at: [Number(pm[2]) - 1, Number(pm[3]) - 1] });
+  }
+  const index = (name: string) => places.findIndex((p) => p.name.toLocaleLowerCase("vi") === name.trim().toLocaleLowerCase("vi"));
+  const rows = Math.max(3, ...places.map((p) => p.at[0] + 1));
+  const cols = Math.max(3, ...places.map((p) => p.at[1] + 1));
+  if (/^đi$/iu.test(m[2]!)) {
+    const [start, ...legs] = m[3]!.split(",").map((s) => s.trim());
+    const steps: { dir: "n" | "e" | "s" | "w"; n: number }[] = [];
+    for (const leg of legs) {
+      const lm = /^(\d+)\s*(?:ô\s*)?(?:về\s*phía\s*)?(bắc|nam|đông|tây)$/iu.exec(leg);
+      if (!lm) return null;
+      steps.push({ dir: DIR_WORDS[lm[2]!.toLocaleLowerCase("vi")]!, n: Number(lm[1]) });
+    }
+    return { cols, rows, places, ask: { kind: "walk", from: index(start ?? ""), steps } };
+  }
+  const dm = /^(.+?)\s*(?:>|→)\s*(.+)$/u.exec(m[3]!);
+  if (!dm) return null;
+  return { cols, rows, places, ask: { kind: "dir", from: index(dm[1]!), to: index(dm[2]!), ...(/8/.test(m[2]!) ? { eight: true } : {}) } };
+}
 /** "bóng nắng: sáng", "bóng nắng: chiều / tìm Mặt Trời". */
 const SHADOW_PART = /^bóng\s*nắng\s*:\s*(sáng|trưa|chiều)(\s*\/\s*tìm\s*mặt\s*trời)?$/iu;
 const SUN_OF_WORD: Record<string, CustomShadow["sun"]> = { sáng: "morning", trưa: "noon", chiều: "afternoon" };
@@ -913,7 +983,13 @@ export function parsePastedQuestions(text: string, set?: { setId: string; setNam
     const graphM = rest.length === 1 ? GRAPH_PART.exec(rest[0]) : null;
     const areaM = rest.length === 1 ? AREA_PART.exec(rest[0]) : null;
     const shadowM = rest.length === 1 ? SHADOW_PART.exec(rest[0]) : null;
-    if (shadowM) {
+    // Bản đồ dài hơn một đáp án thường: đọc phần chưa bị cắt (tối đa 200 ký tự).
+    const full = parts.slice(1).filter(Boolean);
+    const mapM = full.length === 1 ? MAP_PART.exec(full[0]!.slice(0, 200)) : null;
+    const map = mapM ? parseMap(mapM) : null;
+    if (mapM) {
+      q = map ? { ...base, prompt: prompt || mapPrompt(map), kind: "map", answers: [], map } : { ...base, prompt: prompt || "Bản đồ", kind: "map", answers: [] };
+    } else if (shadowM) {
       const shadow: CustomShadow = { sun: SUN_OF_WORD[shadowM[1]!.toLocaleLowerCase("vi")]!, ...(shadowM[2] ? { ask: "sun" as const } : {}) };
       q = { ...base, prompt: prompt || shadowPrompt(shadow, "cái cây"), kind: "shadow", answers: [], shadow };
     } else if (areaM) {
@@ -1046,6 +1122,7 @@ export const SAMPLE_SETS = [
     { kind: "count", prompt: "Có tất cả bao nhiêu con vịt? Chạm vào từng con để đếm nhé!", answers: [], image: "duck", count: { counts: [3, 2] } },
     { kind: "money", prompt: "Mua ổ bánh mì giá 8.000 đồng. Chạm vào tờ tiền để trả đúng nhé!", answers: [], image: "bread", money: { price: 8000, notes: [1000, 2000, 5000, 10000] } },
     { kind: "line", prompt: "Số 7 nằm ở vạch nào trên tia số? Chạm vào vạch đó nhé!", answers: [], line: { min: 0, max: 10, step: 1, target: 7 } },
+    { kind: "map", prompt: "Nhìn bản đồ: chợ ở phía nào của nhà em?", answers: [], map: { cols: 4, rows: 3, places: [{ name: "nhà em", at: [2, 0] }, { name: "chợ", at: [2, 3] }, { name: "trường học", at: [0, 0] }], ask: { kind: "dir", from: 0, to: 1 } } },
     { kind: "shadow", prompt: shadowPrompt({ sun: "afternoon" }, "cái cây"), answers: [], shadow: { sun: "afternoon" } },
     { kind: "area", prompt: areaPrompt({ cols: 8, rows: 5, area: 6, perimeter: 14 }), answers: [], area: { cols: 8, rows: 5, area: 6, perimeter: 14 } },
     { kind: "graph", prompt: GRAPH_PROMPT, answers: [], graph: { rows: [{ name: "táo", count: 4, image: "apple" }, { name: "chuối", count: 2, image: "banana" }, { name: "nho", count: 5, image: "grapes" }] } },
@@ -1121,6 +1198,17 @@ const SharedQuestionSchema = z.object({
   line: z.object({ min: z.number(), max: z.number(), step: z.number(), target: z.number() }).optional(),
   spell: z.object({ letters: z.array(z.string().max(3)).max(8), distractors: z.array(z.string().max(3)).max(4) }).optional(),
   fraction: z.object({ parts: z.number(), num: z.number(), den: z.number(), shape: z.enum(["circle", "bar"]) }).optional(),
+  map: z
+    .object({
+      cols: z.number().int(),
+      rows: z.number().int(),
+      places: z.array(z.object({ name: z.string().max(30), at: z.tuple([z.number().int(), z.number().int()]), image: z.string().max(60).optional() })).max(MAP_PLACES_MAX),
+      ask: z.union([
+        z.object({ kind: z.literal("dir"), from: z.number().int(), to: z.number().int(), eight: z.boolean().optional() }),
+        z.object({ kind: z.literal("walk"), from: z.number().int(), steps: z.array(z.object({ dir: z.enum(["n", "e", "s", "w"]), n: z.number().int() })).max(3) }),
+      ]),
+    })
+    .optional(),
   shadow: z.object({ sun: z.enum(["morning", "noon", "afternoon"]), ask: z.enum(["shadow", "sun"]).optional(), name: z.string().max(30).optional() }).optional(),
   area: z.object({ cols: z.number().int(), rows: z.number().int(), area: z.number().int(), perimeter: z.number().int().optional() }).optional(),
   graph: z.object({ rows: z.array(z.object({ name: z.string().max(GRAPH_NAME_MAX), count: z.number().int(), image: z.string().max(60).optional() })).max(GRAPH_ROWS_MAX) }).optional(),

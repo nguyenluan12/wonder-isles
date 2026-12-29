@@ -134,6 +134,19 @@ export function SetSheet({ set, onClose }: { set: CustomSet; onClose(): void }) 
                   </span>
                 </div>
               )}
+              {q.kind === "map" && q.map && (
+                <table className="sheet-map" aria-hidden="true">
+                  <tbody>
+                    {Array.from({ length: q.map.rows }, (_, r) => (
+                      <tr key={r}>
+                        {Array.from({ length: q.map!.cols }, (_, c) => (
+                          <td key={c}>{q.map?.places.find((p) => p.at[0] === r && p.at[1] === c)?.name ?? ""}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
               {q.kind === "shadow" && q.shadow && (
                 <p className="sheet-balance">{t(q.shadow.ask === "sun" ? "studio.shadowSheet_sun" : "studio.shadowSheet_shadow")}</p>
               )}
