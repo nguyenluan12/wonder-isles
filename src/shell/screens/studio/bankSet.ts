@@ -1,10 +1,10 @@
 import { assetDef } from "../../../assets/theme";
 import { questionProblem, type CustomQuestion } from "../../../content/custom";
-import type { Card, ClockSetPayload, PickAllPayload, SpellWordPayload, TapCountPayload, DragMatchPayload, Item, MultipleChoicePayload, OrderSequencePayload, Region, SortBinsPayload, SubjectModule, ThermometerReadPayload, Tier } from "../../../content/types";
+import type { Card, ClockSetPayload, PickAllPayload, SafePathPayload, SpellWordPayload, TapCountPayload, DragMatchPayload, Item, MultipleChoicePayload, OrderSequencePayload, Region, SortBinsPayload, SubjectModule, ThermometerReadPayload, Tier } from "../../../content/types";
 import { thermoContext } from "../../../content/thermo";
 import { mulberry32, shuffle } from "../../../lib/random";
 
-const COPYABLE = new Set(["multiple-choice", "thermometer-read", "clock-set", "order-sequence", "drag-match", "memory-flip", "sort-bins", "tap-count", "spell-word", "pick-all"]);
+const COPYABLE = new Set(["multiple-choice", "thermometer-read", "clock-set", "order-sequence", "drag-match", "memory-flip", "sort-bins", "tap-count", "spell-word", "pick-all", "safe-path"]);
 const usable = (s: SubjectModule, region: Region, tier: Tier) => (s.items ?? []).filter((i) => COPYABLE.has(i.minigame) && i.tier === tier && region.skills.includes(i.skillId));
 
 /** Chữ của một thẻ: chữ có sẵn, không thì tên hình. Thẻ lặp hình nhiều lần (3 quả táo) không chép được → null. */
@@ -22,6 +22,10 @@ function structuredQuestion(item: Item): Omit<CustomQuestion, "id"> | null {
   if (item.minigame === "spell-word") {
     const p = item.payload as SpellWordPayload;
     return { kind: "spell", prompt: item.prompt, answers: [], ...(p.asset ? { image: p.asset } : {}), spell: { letters: [...p.letters], distractors: [...(p.distractors ?? [])] }, ...(p.lang === "en-US" ? { lang: "en-US" as const } : {}) };
+  }
+  if (item.minigame === "safe-path") {
+    const p = item.payload as SafePathPayload;
+    return { kind: "path", prompt: item.prompt, answers: [], path: { rows: [...p.rows], start: [p.start[0], p.start[1]], goal: [p.goal[0], p.goal[1]], ...(p.goalAsset ? { goalAsset: p.goalAsset } : {}) } };
   }
   if (item.minigame === "pick-all") {
     const p = item.payload as PickAllPayload;

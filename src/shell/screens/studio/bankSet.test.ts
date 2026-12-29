@@ -72,6 +72,14 @@ describe("bankQuestions", () => {
     expect(qs.find((q) => q.pick!.right.includes("three"))!.lang).toBeUndefined();
   });
 
+  it("copies safe-way maps, keeping where the way leads (school, hospital, park…)", () => {
+    const qs = (["mam", "choi", "tan"] as const).flatMap((tier) => bankQuestions(SUBJECTS, "pho-an-toan", tier, 500, 1)).filter((q) => q.kind === "path");
+    expect(qs.length).toBe(12);
+    for (const q of qs) expect(questionProblem({ id: "x", ...q })).toBeNull();
+    const hospital = qs.find((q) => q.prompt.includes("bệnh viện"))!;
+    expect(previewItem({ id: "x", ...hospital })!.payload).toMatchObject({ goalAsset: "hospital" });
+  });
+
   it("copies thermometer readings too, keeping the scale and a hint picture the studio knows", () => {
     const qs = bankQuestions(SUBJECTS, "vuon-nhiet-do", "tan", 40, 2);
     const thermo = qs.filter((q) => q.kind === "thermo");

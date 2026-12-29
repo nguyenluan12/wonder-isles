@@ -750,7 +750,7 @@ function PathFields({ draft, setDraft }: { draft: Draft; setDraft(d: Draft): voi
                 onClick={() => paint(r, c)}
               >
                 {isStart && <Asset k="house-3" size="sm" decorative />}
-                {isGoal && <Asset k="school" size="sm" decorative />}
+                {isGoal && <Asset k={draft.path.goalAsset ?? "school"} size="sm" decorative />}
               </button>
             );
           }),

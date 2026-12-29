@@ -141,7 +141,7 @@ function draftToQuestionText(d: Draft): Omit<CustomQuestion, "id"> {
     case "thermo":
       return { kind: "thermo", prompt: prompt || THERMO_PROMPT, answers: [], thermo: { ...d.thermo } };
     case "path":
-      return { kind: "path", prompt: prompt || PATH_PROMPT, answers: [], path: { rows: [...d.path.rows], start: [...d.path.start], goal: [...d.path.goal] } };
+      return { kind: "path", prompt: prompt || PATH_PROMPT, answers: [], path: { ...d.path, rows: [...d.path.rows] } };
     case "build":
       return { kind: "build", prompt: prompt || buildPrompt(d.build.picture), answers: [], build: { ...d.build } };
     case "balance": {
@@ -226,7 +226,7 @@ export function questionToDraft(q: CustomQuestion): Draft {
       if (q.build) d.build = { ...q.build };
       break;
     case "path":
-      if (q.path) d.path = { rows: [...q.path.rows], start: [...q.path.start], goal: [...q.path.goal] };
+      if (q.path) d.path = { ...q.path, rows: [...q.path.rows] };
       break;
     case "balance":
       if (q.balance) d.balance = { mass: String(q.balance.mass), unit: q.balance.unit, weights: q.balance.weights.join(", ") };

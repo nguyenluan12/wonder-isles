@@ -92,7 +92,8 @@ export type CustomClock = { hour: number; minute: number; both?: boolean };
 export type CustomMoney = { price: number; notes: number[] };
 export type CustomCount = { counts: number[] };
 export type CustomTrace = { letter: string };
-export type CustomPath = { rows: string[]; start: [number, number]; goal: [number, number] };
+/** `goalAsset`: hình ở đích khi chép từ ngân hàng (bệnh viện, công viên…); mặc định trường học. */
+export type CustomPath = { rows: string[]; start: [number, number]; goal: [number, number]; goalAsset?: string };
 export const PATH_PROMPT = "Đưa bạn nhỏ tới trường: chạm vào ô bên cạnh để đi từng bước, chỉ đi trên vỉa hè và vạch kẻ đường nhé!";
 export const PATH_MAX = 7;
 export function pathOk(p: CustomPath | undefined): boolean {
@@ -417,7 +418,7 @@ function toItem(q: CustomQuestion, tier: Tier, skillId: string): Item | null {
         ...base,
         minigame: "safe-path",
         hints: ["Chỉ đi trên ô xám (vỉa hè) và vạch kẻ trắng đen.", "Qua đường ở chỗ có vạch kẻ đường; tránh nước và công trường.", "Đi theo ô đang sáng nhé."],
-        payload: { rows: [...q.path!.rows], start: [...q.path!.start], goal: [...q.path!.goal] },
+        payload: { rows: [...q.path!.rows], start: [...q.path!.start], goal: [...q.path!.goal], ...(q.path!.goalAsset ? { goalAsset: q.path!.goalAsset } : {}) },
       };
     case "build": {
       const picture = shapePicture(q.build!.picture)!;
@@ -833,7 +834,7 @@ const SharedQuestionSchema = z.object({
   line: z.object({ min: z.number(), max: z.number(), step: z.number(), target: z.number() }).optional(),
   spell: z.object({ letters: z.array(z.string().max(3)).max(8), distractors: z.array(z.string().max(3)).max(4) }).optional(),
   fraction: z.object({ parts: z.number(), num: z.number(), den: z.number(), shape: z.enum(["circle", "bar"]) }).optional(),
-  path: z.object({ rows: z.array(z.string().max(PATH_MAX)).max(PATH_MAX), start: z.tuple([z.number(), z.number()]), goal: z.tuple([z.number(), z.number()]) }).optional(),
+  path: z.object({ rows: z.array(z.string().max(PATH_MAX)).max(PATH_MAX), start: z.tuple([z.number(), z.number()]), goal: z.tuple([z.number(), z.number()]), goalAsset: z.string().max(40).optional() }).optional(),
   build: z.object({ picture: z.string().max(40), spares: z.number() }).optional(),
   balance: z.object({ mass: z.number(), unit: z.enum(["kg", "g"]), weights: z.array(z.number()).max(8) }).optional(),
   pick: z.object({ right: z.array(z.string().max(ANSWER_MAX)).max(PICK_MAX), wrong: z.array(z.string().max(ANSWER_MAX)).max(PICK_MAX) }).optional(),
