@@ -770,7 +770,7 @@
     "kind_code": "Lập trình đường đi",
     "help_code": "Bé xếp mũi tên ↑→↓← rồi bấm Chạy để thỏ tới cà rốt, tránh tảng đá",
     "problem_code": "Thỏ và cà rốt phải ở hai ô khác nhau, và thỏ phải đi tới được cà rốt.",
-    "pasteEx_code": "| lập trình: 4x3; thỏ 3,1; cà rốt 1,4; đá 2,2 3,3 — hàng, cột tính từ 1",
+    "pasteEx_code": "| lập trình: 4x3; thỏ 3,1; cà rốt 1,4; đá 2,2 3,3 — hàng, cột tính từ 1; thêm “; trường” để thành đường tới trường",
     "codeCols": "Số cột:",
     "codeRows": "Số hàng:",
     "codeTool": "Chạm ô để đặt",
@@ -782,7 +782,14 @@
     "codeSteps": "Đường ngắn nhất: {{n}} bước — bé được xếp tới {{max}} mũi tên.",
     "codeBlocked": "Thỏ chưa tới được cà rốt — bỏ bớt đá nhé.",
     "codeSheet": "Em vẽ mũi tên vào các ô để đưa thỏ tới cà rốt (mỗi mũi tên đi 1 ô, không đi qua đá).",
-    "mathCode": "Lập trình đường đi (tư duy lập trình)"
+    "mathCode": "Lập trình đường đi (tư duy lập trình)",
+    "codeScene": "Cảnh",
+    "codeScene_garden": "🐰 Thỏ tìm cà rốt",
+    "codeScene_school": "🏫 Bạn nhỏ tới trường",
+    "codeTool_start_school": "👧 Bạn nhỏ",
+    "codeTool_goal_school": "🏫 Trường",
+    "codeTool_wall_school": "🌳 Cây (chạm lại để bỏ)",
+    "codeSheet_school": "Em vẽ mũi tên vào các ô để đưa bạn nhỏ tới trường (mỗi mũi tên đi 1 ô, không đi qua hàng cây)."
   },
   "guide": {
     "title": "Góc phụ huynh có gì?",

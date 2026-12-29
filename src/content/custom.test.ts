@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { isRegionUnlocked } from "../core/progression";
-import { areaPrompt, BALANCE_THING, balancePrompt, BODY_PROMPT, buildCustomSubject, calendarPrompt, buildPrompt, chartPrompt, GRAPH_PROMPT, labPrompt, mapPrompt, PATH_PROMPT, PLACE_FALLBACK_ASSET, PLACE_PROMPT, shadowPrompt, sharePrompt, SIZE_SHUFFLES, sizePrompt, spotPrompt, CODE_PROMPT, codeSteps, TONE_PROMPT, CUSTOM_KINDS, CUSTOM_MIN, KIND_GROUPS, PASSAGE_MAX, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, walletFor, type CustomQuestion } from "./custom";
+import { areaPrompt, BALANCE_THING, balancePrompt, BODY_PROMPT, buildCustomSubject, calendarPrompt, buildPrompt, chartPrompt, GRAPH_PROMPT, labPrompt, mapPrompt, PATH_PROMPT, PLACE_FALLBACK_ASSET, PLACE_PROMPT, shadowPrompt, sharePrompt, SIZE_SHUFFLES, sizePrompt, spotPrompt, CODE_PROMPT, CODE_SCHOOL_PROMPT, codeSteps, TONE_PROMPT, CUSTOM_KINDS, CUSTOM_MIN, KIND_GROUPS, PASSAGE_MAX, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, walletFor, type CustomQuestion } from "./custom";
 import type { MultipleChoicePayload } from "./types";
 import { validateItem } from "./validate";
 
@@ -1470,6 +1470,12 @@ describe("code-a-path questions", () => {
     expect(codeSteps(code)).toBe(5);
   });
 
+  it("can be the way to school: a child, the school, rows of trees", () => {
+    const item = previewItem({ ...codeQ({ ...code, scene: "school" }), prompt: CODE_SCHOOL_PROMPT })!;
+    expect(item.payload).toMatchObject({ hero: "girl", goalAsset: "school", wallAsset: "tree" });
+    expect(validateItem(item).ok).toBe(true);
+  });
+
   it("needs a carrot the rabbit can reach", () => {
     expect(questionProblem(codeQ({ ...code, walls: [[1, 0], [2, 1]] }))).toBe("code");
     expect(questionProblem(codeQ({ ...code, goal: [2, 0] }))).toBe("code");
@@ -1477,8 +1483,9 @@ describe("code-a-path questions", () => {
   });
 
   it("reads `| lập trình: 4x3; thỏ 3,1; cà rốt 1,4; đá 2,2 3,3` (row, column from 1)", () => {
-    const r = parsePastedQuestions("| lập trình: 4x3; thỏ 3,1; cà rốt 1,4; đá 2,2 3,3\n| lập trình: 3x3; thỏ 1,1; cà rốt 3,3\n| lập trình: 3x3; thỏ 1,1; cà rốt 1,1");
-    expect(r.questions.map((q) => q.code)).toEqual([code, { cols: 3, rows: 3, start: [0, 0], goal: [2, 2], walls: [] }]);
+    const r = parsePastedQuestions("| lập trình: 4x3; thỏ 3,1; cà rốt 1,4; đá 2,2 3,3\n| lập trình: 3x3; thỏ 1,1; cà rốt 3,3\n| lập trình: 3x3; thỏ 1,1; cà rốt 1,1\n| lập trình: 3x3; thỏ 1,1; cà rốt 3,3; trường");
+    expect(r.questions.map((q) => q.code)).toEqual([code, { cols: 3, rows: 3, start: [0, 0], goal: [2, 2], walls: [] }, { cols: 3, rows: 3, start: [0, 0], goal: [2, 2], walls: [], scene: "school" }]);
+    expect(r.questions[2].prompt).toBe(CODE_SCHOOL_PROMPT);
     expect(r.errors.map((e) => e.line)).toEqual([3]);
   });
 

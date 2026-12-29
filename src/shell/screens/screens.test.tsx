@@ -938,6 +938,17 @@ describe("question studio", () => {
     expect(store.getState().customQuestions[0]).toMatchObject({ kind: "code", code: { cols: 4, rows: 3, start: [2, 0], goal: [0, 0], walls: [[1, 1], [2, 2], [2, 3]] } });
   });
 
+  it("writes a code-a-path question on the way to school", async () => {
+    const store = await renderApp("#/parent", withChild());
+    await enterStudio();
+    fireEvent.click(await screen.findByRole("radio", { name: /^Lập trình đường đi/ }));
+    fireEvent.click(screen.getByRole("radio", { name: "🏫 Bạn nhỏ tới trường" }));
+    expect(screen.getByRole("radio", { name: "🏫 Trường" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Thêm câu hỏi" }));
+    await waitFor(() => expect(store.getState().customQuestions).toHaveLength(1));
+    expect(store.getState().customQuestions[0]).toMatchObject({ kind: "code", prompt: expect.stringMatching(/tới trường/), code: { scene: "school" } });
+  });
+
   it("writes a spot-the-difference question: a 4 × 3 picture of fruit with 3 differences, another picture on demand", async () => {
     const store = await renderApp("#/parent", withChild());
     await enterStudio();

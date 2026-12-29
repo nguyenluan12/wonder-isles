@@ -1,7 +1,7 @@
 import { SHAPE_PICTURES } from "../../../content/shapes";
 import { SPOT_THEME_IDS } from "../../../content/spot";
 import { daysInMonth, shiftPhrase, WEEKDAYS } from "../../../content/calendar";
-import { areaOk, calendarOk, shareOk, sizeOk, spotOk, codeOk, codeSteps, CODE_SPARE, type CustomCode, type CustomCalendar, type CustomMap, MAP_PLACES_MAX, mapOk, BODY_MAX, chartDefaultStart, type CustomArea, GRAPH_ROWS_MAX, graphOk, LAB_KINDS, labOk, pathOk, placeOk, toneOk } from "../../../content/custom";
+import { areaOk, calendarOk, shareOk, sizeOk, spotOk, codeArt, codeOk, codeSteps, CODE_SPARE, type CustomCode, type CustomCalendar, type CustomMap, MAP_PLACES_MAX, mapOk, BODY_MAX, chartDefaultStart, type CustomArea, GRAPH_ROWS_MAX, graphOk, LAB_KINDS, labOk, pathOk, placeOk, toneOk } from "../../../content/custom";
 import { GRAPH_MAX } from "../../../content/payloads";
 import { PLACE_IDS, PLACES, SPOTS, type PlaceId, type Spot } from "../../../content/place";
 import { BODY_PARTS } from "../../../content/body";
@@ -745,11 +745,19 @@ function CodeFields({ draft, setDraft, question }: { draft: Draft; setDraft(d: D
         {num(t("studio.codeCols"), c.cols, (cols) => clamp(cols, c.rows))}
         {num(t("studio.codeRows"), c.rows, (rows) => clamp(c.cols, rows))}
       </div>
+      <div className="studio-radios" role="radiogroup" aria-label={t("studio.codeScene")}>
+        {([undefined, "school"] as const).map((scene) => (
+          <label key={scene ?? "garden"} className="studio-check">
+            <input type="radio" name="code-scene" checked={c.scene === scene} onChange={() => set({ ...c, scene })} />
+            {t(`studio.codeScene_${scene ?? "garden"}`)}
+          </label>
+        ))}
+      </div>
       <div className="studio-radios" role="radiogroup" aria-label={t("studio.codeTool")}>
         {(["start", "goal", "wall"] as const).map((k) => (
           <label key={k} className="studio-check">
             <input type="radio" name="code-tool" checked={tool === k} onChange={() => setTool(k)} />
-            {t(`studio.codeTool_${k}`)}
+            {t(`studio.codeTool_${k}${c.scene === "school" ? "_school" : ""}`)}
           </label>
         ))}
       </div>
@@ -757,9 +765,10 @@ function CodeFields({ draft, setDraft, question }: { draft: Draft; setDraft(d: D
         {Array.from({ length: c.rows * c.cols }, (_, i) => {
           const r = Math.floor(i / c.cols);
           const k = i % c.cols;
-          const what = isAt(c.start, r, k) ? "rabbit" : isAt(c.goal, r, k) ? "carrot" : c.walls.some((w) => isAt(w, r, k)) ? "stone" : null;
+          const art = codeArt(c);
+          const what = isAt(c.start, r, k) ? art.hero : isAt(c.goal, r, k) ? art.goalAsset : c.walls.some((w) => isAt(w, r, k)) ? art.wallAsset : null;
           return (
-            <button key={i} type="button" aria-label={t("studio.codeCell", { r: r + 1, c: k + 1 })} data-what={what ?? undefined} onClick={() => tap(r, k)}>
+            <button key={i} type="button" aria-label={t("studio.codeCell", { r: r + 1, c: k + 1 })} data-what={what === art.wallAsset ? "stone" : (what ?? undefined)} onClick={() => tap(r, k)}>
               {what && <Asset k={what} size="sm" decorative />}
             </button>
           );

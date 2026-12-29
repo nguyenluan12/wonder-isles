@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { daysInMonth, firstWeekday, WEEKDAYS_SHORT } from "../../../content/calendar";
 import type { CustomQuestion, CustomSet } from "../../../content/custom";
-import { BALANCE_THING, CODE_SPARE, codeSteps, chartBlanks, graphAssets, LAB_FALLBACK_ASSET, previewItem, questionProblem, type CustomGraph } from "../../../content/custom";
+import { BALANCE_THING, codeArt, CODE_SPARE, codeSteps, chartBlanks, graphAssets, LAB_FALLBACK_ASSET, previewItem, questionProblem, type CustomGraph } from "../../../content/custom";
 import { GRAPH_MAX } from "../../../content/payloads";
 import { hashString, mulberry32, shuffle } from "../../../lib/random";
 import { answerSummary, labAnswerText } from "./draft";
@@ -429,12 +429,13 @@ function CodeSheet({ q }: { q: CustomQuestion }) {
   const at = (p: [number, number], r: number, k: number) => p[0] === r && p[1] === k;
   return (
     <>
-      <p className="sheet-balance">{t("studio.codeSheet")}</p>
+      <p className="sheet-balance">{t(c.scene === "school" ? "studio.codeSheet_school" : "studio.codeSheet")}</p>
       <div className="sheet-spot-pic" style={{ gridTemplateColumns: `repeat(${c.cols}, 1.8rem)` }} aria-hidden="true">
         {Array.from({ length: c.rows * c.cols }, (_, i) => {
           const r = Math.floor(i / c.cols);
           const k = i % c.cols;
-          const what = at(c.start, r, k) ? "rabbit" : at(c.goal, r, k) ? "carrot" : c.walls.some((w) => at(w, r, k)) ? "stone" : null;
+          const art = codeArt(c);
+          const what = at(c.start, r, k) ? art.hero : at(c.goal, r, k) ? art.goalAsset : c.walls.some((w) => at(w, r, k)) ? art.wallAsset : null;
           return <span key={i} className="sheet-code-cell">{what && <Asset k={what} size="sm" decorative />}</span>;
         })}
       </div>

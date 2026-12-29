@@ -136,12 +136,16 @@ export type CustomMoney = { price: number; notes: number[] };
 export type CustomCount = { counts: number[] };
 export type CustomTrace = { letter: string };
 /** `goalAsset`: hình ở đích khi chép từ ngân hàng (bệnh viện, công viên…); mặc định trường học. */
-export type CustomCode = { cols: number; rows: number; start: [number, number]; goal: [number, number]; walls: [number, number][] };
+export type CustomCode = { cols: number; rows: number; start: [number, number]; goal: [number, number]; walls: [number, number][]; scene?: "school" };
+export const CODE_SCHOOL_PROMPT = "Chỉ đường cho bạn nhỏ tới trường: xếp các mũi tên rồi bấm Chạy — đi vòng qua hàng cây nhé!";
+export const CODE_SCHOOL = { hero: "girl", goalAsset: "school", wallAsset: "tree" } as const;
+/** Hình nhân vật / đích / vật cản theo cảnh (form, phiếu in). */
+export const codeArt = (c: CustomCode) => (c.scene === "school" ? CODE_SCHOOL : { hero: "rabbit", goalAsset: "carrot", wallAsset: "stone" });
 export const CODE_PROMPT = "Lập trình cho thỏ: xếp các mũi tên rồi bấm Chạy để thỏ tới củ cà rốt — tránh tảng đá nhé!";
 export const CODE_SPARE = 2;
 /** Số bước của đường ngắn nhất, hoặc null nếu không tới được. */
 export const codeSteps = (c: CustomCode) => shortestPath(c, c.start)?.length ?? null;
-const codePayload = (c: CustomCode) => ({ cols: c.cols, rows: c.rows, start: [...c.start] as [number, number], goal: [...c.goal] as [number, number], walls: c.walls.map((w) => [...w] as [number, number]), maxSteps: Math.min(10, (codeSteps(c) ?? 0) + CODE_SPARE) });
+const codePayload = (c: CustomCode) => ({ cols: c.cols, rows: c.rows, start: [...c.start] as [number, number], goal: [...c.goal] as [number, number], walls: c.walls.map((w) => [...w] as [number, number]), maxSteps: Math.min(10, (codeSteps(c) ?? 0) + CODE_SPARE), ...(c.scene === "school" ? CODE_SCHOOL : {}) });
 export const codeOk = (c: CustomCode | undefined) => !!c && CodePathPayloadSchema.safeParse(codePayload(c)).success;
 export type CustomSpot = { cols: number; rows: number; diffs: number; theme: SpotTheme; seed: number };
 export const spotOk = (s: CustomSpot | undefined) =>
@@ -992,7 +996,7 @@ const LINE_PART = /^tia\s*số\s*:\s*(\d{1,5})$/iu;
 /** "thí nghiệm: nổi / khúc gỗ", "không hút / nhẫn vàng", "tan chảy / cây nến / gần lửa". */
 const LAB_PART = /^thí\s*nghiệm\s*:\s*(nổi|chìm|hút|không\s*hút|tan(?:\s*chảy)?|không\s*tan(?:\s*chảy)?|trong\s*suốt|chắn\s*sáng|dẫn\s*điện|không\s*dẫn\s*điện)\s*\/\s*([^/]+?)(?:\s*\/\s*(gần\s*lửa|dưới\s*nắng))?$/iu;
 /** "lập trình: 4x3; thỏ 3,1; cà rốt 1,4; đá 2,2 3,3" — hàng, cột tính từ 1. */
-const CODE_PART = /^lập\s*trình\s*:\s*(\d)\s*[x×]\s*(\d)\s*;\s*thỏ\s*(\d)\s*,\s*(\d)\s*;\s*cà\s*rốt\s*(\d)\s*,\s*(\d)\s*(?:;\s*đá\s*((?:\d\s*,\s*\d\s*)+))?$/iu;
+const CODE_PART = /^lập\s*trình\s*:\s*(\d)\s*[x×]\s*(\d)\s*;\s*thỏ\s*(\d)\s*,\s*(\d)\s*;\s*cà\s*rốt\s*(\d)\s*,\s*(\d)\s*(?:;\s*đá\s*((?:\d\s*,\s*\d\s*)+))?(;\s*trường)?$/iu;
 /** "điểm khác: 3x3, 2 chỗ, con vật" (chủ đề: hình khối · con vật · hoa quả/trái cây · đồ chơi; bỏ trống = hình khối). */
 const SPOT_PART = /^điểm\s*khác\s*:\s*(\d)\s*[x×]\s*(\d)\s*,\s*(\d)\s*chỗ(?:\s*,\s*(hình khối|hình|con vật|hoa quả|trái cây|đồ chơi))?$/iu;
 const SPOT_THEME_WORDS: Record<string, SpotTheme> = { "hình khối": "shapes", hình: "shapes", "con vật": "animals", "hoa quả": "fruits", "trái cây": "fruits", "đồ chơi": "toys" };
@@ -1158,8 +1162,8 @@ export function parsePastedQuestions(text: string, set?: { setId: string; setNam
     if (codeM) {
       const n = codeM.slice(1, 7).map(Number);
       const walls = [...(codeM[7] ?? "").matchAll(/(\d)\s*,\s*(\d)/g)].map((m) => [Number(m[1]) - 1, Number(m[2]) - 1] as [number, number]);
-      const code: CustomCode = { cols: n[0]!, rows: n[1]!, start: [n[2]! - 1, n[3]! - 1], goal: [n[4]! - 1, n[5]! - 1], walls };
-      q = { ...base, prompt: prompt || CODE_PROMPT, kind: "code", answers: [], code };
+      const code: CustomCode = { cols: n[0]!, rows: n[1]!, start: [n[2]! - 1, n[3]! - 1], goal: [n[4]! - 1, n[5]! - 1], walls, ...(codeM[8] ? { scene: "school" as const } : {}) };
+      q = { ...base, prompt: prompt || (code.scene ? CODE_SCHOOL_PROMPT : CODE_PROMPT), kind: "code", answers: [], code };
     } else if (spotM) {
       const spot: CustomSpot = { cols: Number(spotM[1]), rows: Number(spotM[2]), diffs: Number(spotM[3]), theme: SPOT_THEME_WORDS[(spotM[4] ?? "hình").toLowerCase()] ?? "shapes", seed: hashString(rest[0]!) % 100000 };
       q = { ...base, prompt: prompt || spotPrompt(spot.diffs), kind: "spot", answers: [], spot };
@@ -1388,7 +1392,7 @@ const SharedQuestionSchema = z.object({
   line: z.object({ min: z.number(), max: z.number(), step: z.number(), target: z.number() }).optional(),
   spell: z.object({ letters: z.array(z.string().max(3)).max(8), distractors: z.array(z.string().max(3)).max(4) }).optional(),
   fraction: z.object({ parts: z.number(), num: z.number(), den: z.number(), shape: z.enum(["circle", "bar"]) }).optional(),
-  code: z.object({ cols: z.number().int(), rows: z.number().int(), start: z.tuple([z.number().int(), z.number().int()]), goal: z.tuple([z.number().int(), z.number().int()]), walls: z.array(z.tuple([z.number().int(), z.number().int()])).max(30) }).optional(),
+  code: z.object({ cols: z.number().int(), rows: z.number().int(), start: z.tuple([z.number().int(), z.number().int()]), goal: z.tuple([z.number().int(), z.number().int()]), walls: z.array(z.tuple([z.number().int(), z.number().int()])).max(30), scene: z.literal("school").optional() }).optional(),
   spot: z.object({ cols: z.number().int(), rows: z.number().int(), diffs: z.number().int(), theme: z.enum(["shapes", "animals", "fruits", "toys"]), seed: z.number().int() }).optional(),
   size: z.object({ count: z.number().int(), order: z.enum(["small-first", "big-first"]), tower: z.boolean().optional(), name: z.string().max(30).optional() }).optional(),
   share: z.object({ total: z.number().int(), groups: z.number().int(), name: z.string().max(30).optional() }).optional(),

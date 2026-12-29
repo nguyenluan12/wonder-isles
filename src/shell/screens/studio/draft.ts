@@ -4,7 +4,7 @@ import { bodyPartName } from "../../../content/body";
 import { shapeList, shapePicture } from "../../../content/shapes";
 import { balanceSet } from "../../../content/balance";
 import { withPictures } from "./pictures";
-import { cleanGroups, FALSE, KIND_HAS_PASSAGE, MAX_GROUPS, PATTERN_PROMPT, TRUE, type CustomKind, type CustomQuestion, type CustomClock, type CustomCount, type CustomMoney, type CustomRuler, walletFor, COUNT_PROMPT, type CustomThermo, tracePrompt, type CustomLine, SPELL_PROMPT, splitSpell, PICK_PROMPT, balancePrompt, buildPrompt, PATH_PROMPT, type CustomPath, chartPrompt, chartDefaultStart, BODY_PROMPT, type CustomLab, labPrompt, type CustomPlace, PLACE_PROMPT, TONE_PROMPT, GRAPH_PROMPT, areaPrompt, type CustomArea, type CustomShadow, shadowPrompt, type CustomMap, mapPrompt, type CustomCalendar, calendarPrompt, sharePrompt, type CustomShare, sizePrompt, type CustomSize, spotPrompt, type CustomSpot, CODE_PROMPT, type CustomCode } from "../../../content/custom";
+import { cleanGroups, FALSE, KIND_HAS_PASSAGE, MAX_GROUPS, PATTERN_PROMPT, TRUE, type CustomKind, type CustomQuestion, type CustomClock, type CustomCount, type CustomMoney, type CustomRuler, walletFor, COUNT_PROMPT, type CustomThermo, tracePrompt, type CustomLine, SPELL_PROMPT, splitSpell, PICK_PROMPT, balancePrompt, buildPrompt, PATH_PROMPT, type CustomPath, chartPrompt, chartDefaultStart, BODY_PROMPT, type CustomLab, labPrompt, type CustomPlace, PLACE_PROMPT, TONE_PROMPT, GRAPH_PROMPT, areaPrompt, type CustomArea, type CustomShadow, shadowPrompt, type CustomMap, mapPrompt, type CustomCalendar, calendarPrompt, sharePrompt, type CustomShare, sizePrompt, type CustomSize, spotPrompt, type CustomSpot, CODE_PROMPT, CODE_SCHOOL_PROMPT, type CustomCode } from "../../../content/custom";
 import { linePrompt } from "../../../content/numberline";
 import { fractionPrompt, type FractionTask } from "../../../content/fraction";
 import { clockPrompt, clockText } from "../../../content/clock";
@@ -220,7 +220,7 @@ function draftToQuestionText(d: Draft): Omit<CustomQuestion, "id"> {
       return { kind: "shadow", prompt: prompt || shadowPrompt(shadow, name), answers: [], ...image, shadow };
     }
     case "code":
-      return { kind: "code", prompt: prompt || CODE_PROMPT, answers: [], code: structuredClone(d.code) };
+      return { kind: "code", prompt: prompt || (d.code.scene ? CODE_SCHOOL_PROMPT : CODE_PROMPT), answers: [], code: structuredClone(d.code) };
     case "spot":
       return { kind: "spot", prompt: prompt || spotPrompt(d.spot.diffs), answers: [], spot: { ...d.spot } };
     case "size": {
