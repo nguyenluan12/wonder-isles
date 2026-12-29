@@ -21891,5 +21891,180 @@
         }
       ]
     }
+  },
+  {
+    "id": "life.choi.390",
+    "skillId": "life.weather",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "picture-graph",
+    "prompt": "Lớp em ghi lại thời tiết hai tuần. Đếm từng loại rồi tô biểu đồ tranh nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đếm từng loại thời tiết, chạm để đánh dấu ngày đã đếm.",
+      "Mỗi ngày là một ô trong hàng của loại thời tiết đó.",
+      "nắng: 6 · mưa: 3 · nhiều mây: 5"
+    ],
+    "payload": {
+      "rows": [
+        {
+          "asset": "sun",
+          "name": "nắng",
+          "count": 6
+        },
+        {
+          "asset": "rain",
+          "name": "mưa",
+          "count": 3
+        },
+        {
+          "asset": "ui-cloud",
+          "name": "nhiều mây",
+          "count": 5
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.choi.391",
+    "skillId": "life.weather",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "picture-graph",
+    "prompt": "Đếm số ngày nắng, mưa, có gió rồi tô biểu đồ. Loại nào nhiều nhất?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đếm từng loại một.",
+      "Hàng nào dài nhất là nhiều ngày nhất.",
+      "nắng: 4 · mưa: 7 · gió: 2"
+    ],
+    "payload": {
+      "rows": [
+        {
+          "asset": "sun",
+          "name": "nắng",
+          "count": 4
+        },
+        {
+          "asset": "rain",
+          "name": "mưa",
+          "count": 7
+        },
+        {
+          "asset": "wind",
+          "name": "gió",
+          "count": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.tan.387",
+    "skillId": "life.weather",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "picture-graph",
+    "prompt": "Tháng mưa ở miền Nam: đếm số ngày mỗi loại thời tiết rồi tô biểu đồ tranh.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đếm cẩn thận, đánh dấu ngày đã đếm để khỏi đếm lại.",
+      "Mùa mưa thì ngày mưa nhiều.",
+      "mưa: 8 · nắng: 3 · nhiều mây: 5 · cầu vồng: 1"
+    ],
+    "payload": {
+      "rows": [
+        {
+          "asset": "rain",
+          "name": "mưa",
+          "count": 8
+        },
+        {
+          "asset": "sun",
+          "name": "nắng",
+          "count": 3
+        },
+        {
+          "asset": "ui-cloud",
+          "name": "nhiều mây",
+          "count": 5
+        },
+        {
+          "asset": "rainbow",
+          "name": "cầu vồng",
+          "count": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.choi.392",
+    "skillId": "life.nature",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "picture-graph",
+    "prompt": "Đi dạo trong rừng, em gặp nhiều con vật. Đếm từng loại rồi tô biểu đồ tranh nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chạm vào con vật đã đếm để đánh dấu.",
+      "Mỗi con là một ô trong hàng của nó.",
+      "chim: 5 · bướm: 3 · sóc: 2"
+    ],
+    "payload": {
+      "rows": [
+        {
+          "asset": "bird",
+          "name": "chim",
+          "count": 5
+        },
+        {
+          "asset": "butterfly",
+          "name": "bướm",
+          "count": 3
+        },
+        {
+          "asset": "squirrel",
+          "name": "sóc",
+          "count": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.tan.388",
+    "skillId": "life.nature",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "picture-graph",
+    "prompt": "Kiểm đếm con vật ở bờ ao: đếm từng loại rồi tô biểu đồ tranh.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đếm từng loại một, đánh dấu con đã đếm.",
+      "Có loại không thấy con nào thì để hàng trống.",
+      "ếch: 6 · ốc sên: 4 · ong: 0 · bướm: 3"
+    ],
+    "payload": {
+      "rows": [
+        {
+          "asset": "frog",
+          "name": "ếch",
+          "count": 6
+        },
+        {
+          "asset": "snail",
+          "name": "ốc sên",
+          "count": 4
+        },
+        {
+          "asset": "bee",
+          "name": "ong",
+          "count": 0
+        },
+        {
+          "asset": "butterfly",
+          "name": "bướm",
+          "count": 3
+        }
+      ]
+    }
   }
 ]
