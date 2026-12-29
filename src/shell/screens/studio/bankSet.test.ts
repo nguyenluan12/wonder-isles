@@ -189,6 +189,7 @@ describe("bankQuestions", () => {
     const claps = byKind("clap").map((q) => q.clap!.text);
     expect(claps).toContain("quả bóng bay");
     expect(claps).toContain("el-e-phant");
+    expect(byKind("paint").some((q) => q.paint!.things.some((x) => x.name === "bus" && x.color === "orange"))).toBe(true);
   });
 
   it("gives what there is when asking for more than the bank has", () => {

@@ -1,7 +1,7 @@
 import { SHAPE_PICTURES } from "../../../content/shapes";
 import { SPOT_THEME_IDS } from "../../../content/spot";
 import { daysInMonth, shiftPhrase, WEEKDAYS } from "../../../content/calendar";
-import { areaOk, calendarOk, shareOk, sizeOk, spotOk, codeArt, codeOk, codeSteps, wordsOk, frameOk, copyOk, punctOk, clapOk, CODE_SPARE, type CustomCode, type CustomCalendar, type CustomMap, MAP_PLACES_MAX, mapOk, BODY_MAX, chartDefaultStart, type CustomArea, GRAPH_ROWS_MAX, graphOk, LAB_KINDS, labOk, pathOk, placeOk, toneOk } from "../../../content/custom";
+import { areaOk, calendarOk, shareOk, sizeOk, spotOk, codeArt, codeOk, codeSteps, wordsOk, frameOk, copyOk, punctOk, clapOk, paintOk, PAINT_VI, type PaintColorName, CODE_SPARE, type CustomCode, type CustomCalendar, type CustomMap, MAP_PLACES_MAX, mapOk, BODY_MAX, chartDefaultStart, type CustomArea, GRAPH_ROWS_MAX, graphOk, LAB_KINDS, labOk, pathOk, placeOk, toneOk } from "../../../content/custom";
 import { GRAPH_MAX } from "../../../content/payloads";
 import { PLACE_IDS, PLACES, SPOTS, type PlaceId, type Spot } from "../../../content/place";
 import { BODY_PARTS } from "../../../content/body";
@@ -213,7 +213,7 @@ export function QuestionForm({
           <input
             value={draft.prompt}
             maxLength={PROMPT_MAX}
-            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" || draft.kind === "clock" || draft.kind === "money" || draft.kind === "count" || draft.kind === "trace" || draft.kind === "line" || draft.kind === "spell" || draft.kind === "fraction" || draft.kind === "pick" || draft.kind === "balance" || draft.kind === "build" || draft.kind === "path" || draft.kind === "chart" || draft.kind === "body" || draft.kind === "lab" || draft.kind === "place" || draft.kind === "tone" || draft.kind === "graph" || draft.kind === "area" || draft.kind === "shadow" || draft.kind === "map" || draft.kind === "calendar" || draft.kind === "share" || draft.kind === "size" || draft.kind === "spot" || draft.kind === "code" || draft.kind === "words" || draft.kind === "frame" || draft.kind === "copy" || draft.kind === "punct" || draft.kind === "clap" ? question.prompt : undefined}
+            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" || draft.kind === "clock" || draft.kind === "money" || draft.kind === "count" || draft.kind === "trace" || draft.kind === "line" || draft.kind === "spell" || draft.kind === "fraction" || draft.kind === "pick" || draft.kind === "balance" || draft.kind === "build" || draft.kind === "path" || draft.kind === "chart" || draft.kind === "body" || draft.kind === "lab" || draft.kind === "place" || draft.kind === "tone" || draft.kind === "graph" || draft.kind === "area" || draft.kind === "shadow" || draft.kind === "map" || draft.kind === "calendar" || draft.kind === "share" || draft.kind === "size" || draft.kind === "spot" || draft.kind === "code" || draft.kind === "words" || draft.kind === "frame" || draft.kind === "copy" || draft.kind === "punct" || draft.kind === "clap" || draft.kind === "paint" ? question.prompt : undefined}
             onChange={(e) => setDraft({ ...draft, prompt: e.target.value })}
           />
         </label>
@@ -425,6 +425,7 @@ export function QuestionForm({
         {draft.kind === "count" && <CountFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "trace" && <TraceFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "line" && <LineFields draft={draft} setDraft={setDraft} />}
+        {draft.kind === "paint" && <PaintFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "clap" && <ClapFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "punct" && <PunctFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "copy" && <CopyFields draft={draft} setDraft={setDraft} question={question} />}
@@ -712,6 +713,71 @@ function TraceFields({ draft, setDraft }: { draft: Draft; setDraft(d: Draft): vo
 }
 
 /** Ghép hình: chọn bức hình và số mảnh thừa; chơi thử ngay bên dưới. */
+/** Tô màu theo lời: 2–6 đồ vật, mỗi đồ vật một màu hoặc để trống (hình tự gắn theo tên); chơi thử ngay. */
+function PaintFields({ draft, setDraft, question }: { draft: Draft; setDraft(d: Draft): void; question: Omit<CustomQuestion, "id"> }) {
+  const { t } = useTranslation();
+  const rows = draft.paint;
+  const set = (i: number, patch: Partial<Draft["paint"][number]>) =>
+    setDraft({
+      ...draft,
+      paint: rows.map((r, j) => {
+        if (j !== i) return r;
+        const next = { ...r, ...patch };
+        if (patch.name !== undefined) {
+          const auto = pictureFor(r.name);
+          const image = !r.image || r.image === auto ? pictureFor(patch.name) : r.image;
+          if (image) next.image = image;
+          else delete next.image;
+        }
+        return next;
+      }),
+    });
+  const item = paintOk(question.paint) ? previewItem({ id: "paint-preview", ...question }) : null;
+  const plugin = item ? getPlugin(item.minigame) : null;
+  return (
+    <>
+      {rows.map((r, i) => (
+        <div key={i} className="studio-ruler">
+          <label>
+            {t("studio.paintThing", { n: i + 1 })}
+            <input type="text" value={r.name} maxLength={30} onChange={(e) => set(i, { name: e.target.value })} />
+          </label>
+          <label>
+            {t("studio.paintColor", { n: i + 1 })}
+            <select value={r.color ?? ""} onChange={(e) => set(i, { color: (e.target.value || null) as PaintColorName | null })}>
+              <option value="">{t("studio.paintNone")}</option>
+              {(Object.keys(PAINT_VI) as PaintColorName[]).map((c) => (
+                <option key={c} value={c}>
+                  {PAINT_VI[c]}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+      ))}
+      <div className="studio-ruler">
+        {rows.length < 6 && (
+          <button type="button" className="btn-secondary" onClick={() => setDraft({ ...draft, paint: [...rows, { name: "", color: null }] })}>
+            {t("studio.paintAdd")}
+          </button>
+        )}
+        {rows.length > 2 && (
+          <button type="button" className="btn-secondary" onClick={() => setDraft({ ...draft, paint: rows.slice(0, -1) })}>
+            {t("studio.paintRemove")}
+          </button>
+        )}
+      </div>
+      {item && plugin ? (
+        <div className="studio-build-preview">
+          <plugin.Component key={JSON.stringify(item.payload)} item={item} tier="mam" hintLevel={0} onAnswer={() => undefined} />
+        </div>
+      ) : (
+        <p className="studio-help">{t("studio.problem_paint")}</p>
+      )}
+    </>
+  );
+}
+
 /** Vỗ tay theo tiếng: gõ từ (tiếng Anh tách âm tiết bằng "-"), hình tự gắn theo tên; chơi thử ngay. */
 function ClapFields({ draft, setDraft, question }: { draft: Draft; setDraft(d: Draft): void; question: Omit<CustomQuestion, "id"> }) {
   const { t } = useTranslation();

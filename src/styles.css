@@ -2214,3 +2214,4 @@ button.gc-cell:disabled { cursor: default; }
 .pt-thing[data-hint="true"] { box-shadow: 0 0 0 4px #f59e0b; }
 .pt-color:disabled, .pt-thing:disabled { cursor: default; }
 .pt-badge { position: absolute; top: 6px; right: 6px; width: 18px; height: 18px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 2px #475569; }
+.sheet-paint { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border: 1px dashed #555; border-radius: 8px; filter: grayscale(1); }

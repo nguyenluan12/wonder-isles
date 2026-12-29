@@ -139,6 +139,15 @@ export function SetSheet({ set, onClose }: { set: CustomSet; onClose(): void }) 
               {q.kind === "spot" && q.spot && <SpotSheet q={q} />}
               {q.kind === "code" && q.code && <CodeSheet q={q} />}
               {q.kind === "words" && q.words && <WordsSheet q={q} />}
+              {q.kind === "paint" && q.paint && (
+                <div className="sheet-share" aria-hidden="true">
+                  {q.paint.things.map((x, k) => (
+                    <span key={k} className="sheet-paint">
+                      {x.image && <Asset k={x.image} size="md" decorative />} {x.name}
+                    </span>
+                  ))}
+                </div>
+              )}
               {q.kind === "clap" && q.clap && (
                 <p className="sheet-balance">{t("studio.clapSheet", { word: clapParts(q.clap.text).join(" ") })} ○ ○ ○ ○ ○ ○</p>
               )}

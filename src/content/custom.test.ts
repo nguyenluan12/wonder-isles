@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { isRegionUnlocked } from "../core/progression";
-import { areaPrompt, BALANCE_THING, balancePrompt, BODY_PROMPT, buildCustomSubject, calendarPrompt, buildPrompt, chartPrompt, GRAPH_PROMPT, labPrompt, mapPrompt, PATH_PROMPT, PLACE_FALLBACK_ASSET, PLACE_PROMPT, shadowPrompt, sharePrompt, SIZE_SHUFFLES, sizePrompt, spotPrompt, CODE_PROMPT, CODE_SCHOOL_PROMPT, codeSteps, WORDS_PROMPT, framePrompt, COPY_PROMPT, PUNCT_PROMPT, splitPunct, clapParts, clapPrompt, MIRROR_PROMPT, TONE_PROMPT, CUSTOM_KINDS, CUSTOM_MIN, KIND_GROUPS, PASSAGE_MAX, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, walletFor, type CustomQuestion } from "./custom";
+import { areaPrompt, BALANCE_THING, balancePrompt, BODY_PROMPT, buildCustomSubject, calendarPrompt, buildPrompt, chartPrompt, GRAPH_PROMPT, labPrompt, mapPrompt, PATH_PROMPT, PLACE_FALLBACK_ASSET, PLACE_PROMPT, shadowPrompt, sharePrompt, SIZE_SHUFFLES, sizePrompt, spotPrompt, CODE_PROMPT, CODE_SCHOOL_PROMPT, codeSteps, WORDS_PROMPT, framePrompt, COPY_PROMPT, PUNCT_PROMPT, splitPunct, clapParts, clapPrompt, paintPrompt, MIRROR_PROMPT, TONE_PROMPT, CUSTOM_KINDS, CUSTOM_MIN, KIND_GROUPS, PASSAGE_MAX, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, walletFor, type CustomQuestion } from "./custom";
 import type { MultipleChoicePayload } from "./types";
 import { validateItem } from "./validate";
 
@@ -1661,5 +1661,39 @@ describe("clap questions", () => {
     const r = parsePastedQuestions("| vỗ tay: quả bóng bay");
     expect(r.questions[0]).toMatchObject({ kind: "clap", clap: { text: "quả bóng bay" } });
     expect(r.questions[0]!.prompt).toMatch(/quả bóng bay/);
+  });
+});
+
+describe("paint questions", () => {
+  const pq = (things: NonNullable<CustomQuestion["paint"]>["things"], extra: Partial<CustomQuestion> = {}): CustomQuestion => ({ id: "p1", prompt: "", answers: [], kind: "paint", paint: { things }, ...extra });
+
+  it("turns into paint-it: the palette is the colours used plus one more; the prompt names each colour", () => {
+    const things = [{ name: "quả bóng", color: "red" as const, image: "ball" }, { name: "con mèo", color: "yellow" as const }, { name: "ngôi sao", color: null }];
+    const q = pq(things, { prompt: paintPrompt({ things }) });
+    expect(q.prompt).toBe("Tô quả bóng màu đỏ, con mèo màu vàng nhé!");
+    const item = previewItem(q)!;
+    expect(item.minigame).toBe("paint-it");
+    const p = item.payload as { palette: string[]; targets: (string | null)[]; objects: { asset: string }[] };
+    expect(p.targets).toEqual(["red", "yellow", null]);
+    expect(p.palette).toHaveLength(3);
+    expect(p.palette).toEqual(expect.arrayContaining(["red", "yellow"]));
+    expect(p.objects[0]!.asset).toBe("ball");
+    // Chưa có hình: hình khối thay thế, mỗi đồ vật một hình.
+    expect(new Set(p.objects.map((o) => o.asset)).size).toBe(3);
+    expect(validateItem(item).ok).toBe(true);
+    expect(paintPrompt({ things: [{ name: "ball", color: "red" }, { name: "cat", color: "blue" }] }, "en-US")).toBe("Colour the ball red and the cat blue!");
+  });
+
+  it("needs 2–6 things, at least one to paint", () => {
+    expect(questionProblem(pq([{ name: "quả bóng", color: "red" }], { prompt: "x" }))).toBe("paint");
+    expect(questionProblem(pq([{ name: "quả bóng", color: null }, { name: "con mèo", color: null }], { prompt: "x" }))).toBe("paint");
+    expect(questionProblem(pq([{ name: " ", color: "red" }, { name: "con mèo", color: null }], { prompt: "x" }))).toBe("paint");
+  });
+
+  it("reads `| tô màu: quả bóng = đỏ; con mèo = xanh lá; ngôi sao` (English colour names too)", () => {
+    const r = parsePastedQuestions("| tô màu: quả bóng = đỏ; con mèo = xanh lá; ngôi sao\n| tô màu: ball = red; cat = blue");
+    expect(r.questions[0]!.paint!.things).toEqual([{ name: "quả bóng", color: "red" }, { name: "con mèo", color: "green" }, { name: "ngôi sao", color: null }]);
+    expect(r.questions[0]!.prompt).toMatch(/xanh lá/);
+    expect(r.questions[1]!.paint!.things).toEqual([{ name: "ball", color: "red" }, { name: "cat", color: "blue" }]);
   });
 });

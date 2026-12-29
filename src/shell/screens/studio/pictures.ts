@@ -26,7 +26,14 @@ export function pictureFor(text: string): string | null {
  * Gắn hình theo chữ cho thẻ "Xếp vào nhóm" và "Nối cặp" (câu soạn bằng form hoặc dán từ văn bản).
  * Giữ hình đã có; câu dạng khác trả về nguyên vẹn.
  */
-export function withPictures<Q extends Pick<CustomQuestion, "kind" | "groups" | "pairs"> & Partial<Pick<CustomQuestion, "answers" | "patternImages" | "lab" | "image" | "graph">>>(q: Q): Q {
+export function withPictures<Q extends Pick<CustomQuestion, "kind" | "groups" | "pairs"> & Partial<Pick<CustomQuestion, "answers" | "patternImages" | "lab" | "image" | "graph" | "paint">>>(q: Q): Q {
+  if (q.kind === "paint" && q.paint) {
+    const things = q.paint.things.map((x) => {
+      const image = x.image ?? pictureFor(x.name);
+      return image ? { ...x, image } : x;
+    });
+    return { ...q, paint: { things } };
+  }
   if (q.kind === "graph" && q.graph) {
     const rows = q.graph.rows.map((r) => {
       const image = r.image ?? pictureFor(r.name);
