@@ -2,6 +2,7 @@ import { z } from "zod";
 import { findDay, shiftPhrase, weekdayOf, WEEKDAYS } from "./calendar";
 import { DIR_WORDS, DIRS, directionOf, placeAsset, stepsPhrase, walkTo } from "./compass";
 import { hashString, mulberry32, shuffle } from "../lib/random";
+import { SPOT_THEME_IDS, SPOT_THEMES, spotPictures, type SpotTheme } from "./spot";
 import { RULER_MAX_CM } from "./payloads";
 import { RULER_THINGS, rulerHints, rulerPrompt, rulerThing, rulerWrongValues } from "./ruler";
 import { clockHints, clockOk, clockPrompt } from "./clock";
@@ -20,11 +21,11 @@ import { onScale, sameScale, scaleFor, THERMO_PROMPT, THERMO_SCALES, thermoConte
 import { TIERS, type Item, type Region, type SpeechLang, type SubjectModule, type Tier } from "./types";
 
 /** Dạng câu tự soạn, mỗi dạng ứng với một mini-game có sẵn. */
-export const CUSTOM_KINDS = ["choice", "truefalse", "number", "order", "pairs", "groups", "ruler", "thermo", "pattern", "clock", "money", "count", "trace", "line", "spell", "fraction", "pick", "balance", "build", "path", "chart", "body", "lab", "place", "tone", "graph", "area", "shadow", "map", "calendar", "share", "size"] as const;
+export const CUSTOM_KINDS = ["choice", "truefalse", "number", "order", "pairs", "groups", "ruler", "thermo", "pattern", "clock", "money", "count", "trace", "line", "spell", "fraction", "pick", "balance", "build", "path", "chart", "body", "lab", "place", "tone", "graph", "area", "shadow", "map", "calendar", "share", "size", "spot"] as const;
 /** Nhóm dạng câu trong Xưởng (để giáo viên dễ tìm). Mỗi dạng thuộc đúng một nhóm — có test kiểm. */
 export const KIND_GROUPS: readonly { id: "basic" | "math" | "words" | "world"; kinds: readonly CustomKind[] }[] = [
   { id: "basic", kinds: ["choice", "truefalse", "number", "order", "pairs", "groups", "pick"] },
-  { id: "math", kinds: ["count", "line", "chart", "pattern", "fraction", "build", "ruler", "thermo", "clock", "calendar", "money", "balance", "share", "size", "graph", "area"] },
+  { id: "math", kinds: ["count", "line", "chart", "pattern", "fraction", "build", "ruler", "thermo", "clock", "calendar", "money", "balance", "share", "size", "spot", "graph", "area"] },
   { id: "words", kinds: ["trace", "spell", "tone"] },
   { id: "world", kinds: ["path", "body", "lab", "place", "shadow", "map"] },
 ];
@@ -42,6 +43,7 @@ export type CustomKind = (typeof CUSTOM_KINDS)[number];
  * - pattern: `answers` là cả dãy 4–10 ô (kể cả ô bị ẩn), `patternGap` là ô ẩn (không phải ô đầu) — bé chọn thứ còn thiếu.
  * - count: `count.counts` là số hình của 1–3 nhóm (tổng ≤ 10); bé chạm từng hình để đếm rồi chọn số. Hình là hình của câu hỏi (mặc định quả táo).
  * - pick: `pick.right` (≥ 2) và `pick.wrong` (≥ 1), tổng 3–8 thẻ chữ không trùng — bé chọn mọi thẻ đúng rồi bấm Xong; `image` là hình cảnh.
+ * - spot: `spot` {cols 2–5, rows 2–4, diffs 1–5, theme, seed} — tìm điểm khác nhau; tranh dựng cố định từ `seed` (`content/spot.ts`).
  * - size: `size` {count 3–5, order, tower?, name?} + `image` — xếp theo thứ tự lớn nhỏ (cỡ xáo theo `SIZE_SHUFFLES`).
  * - share: `share` {total, groups, name?} + `image` (mặc định kẹo) — chia đều; không chia hết thì phần dư để lại trong bát.
  * - calendar: `calendar` {year, month, ask: weekday {day} | shift {from, by} | find {weekday, last?}} — xem lịch.
@@ -105,6 +107,7 @@ export type CustomQuestion = {
   calendar?: CustomCalendar;
   share?: CustomShare;
   size?: CustomSize;
+  spot?: CustomSpot;
   /** Tìm quy luật: vị trí ô bị ẩn trong `answers`. */
   patternGap?: number;
   /** Tìm quy luật: hình cho từng ô (cùng thứ tự với `answers`; null = chỉ chữ) — tự gắn theo tên. */
@@ -130,6 +133,10 @@ export type CustomMoney = { price: number; notes: number[] };
 export type CustomCount = { counts: number[] };
 export type CustomTrace = { letter: string };
 /** `goalAsset`: hình ở đích khi chép từ ngân hàng (bệnh viện, công viên…); mặc định trường học. */
+export type CustomSpot = { cols: number; rows: number; diffs: number; theme: SpotTheme; seed: number };
+export const spotOk = (s: CustomSpot | undefined) =>
+  !!s && s.cols >= 2 && s.cols <= 5 && s.rows >= 2 && s.rows <= 4 && s.diffs >= 1 && s.diffs <= Math.min(5, s.cols * s.rows) && SPOT_THEME_IDS.includes(s.theme);
+export const spotPrompt = (diffs: number) => `Hai bức tranh có ${diffs} chỗ khác nhau. Chạm vào chỗ khác ở tranh bên phải nhé!`;
 export type CustomSize = { count: number; order: "small-first" | "big-first"; tower?: boolean; name?: string };
 /** Thứ tự cỡ cố định cho từng số vật — không bao giờ đã xếp sẵn (xuôi hay ngược). */
 export const SIZE_SHUFFLES: Record<number, number[]> = { 3: [2, 3, 1], 4: [3, 1, 4, 2], 5: [2, 5, 3, 1, 4] };
@@ -333,7 +340,7 @@ export const PROMPT_MAX = 160;
 export const ANSWER_MAX = 60;
 export const PASSAGE_MAX = 500;
 /** Dạng câu hiện được đoạn văn đọc hiểu. */
-export const KIND_HAS_PASSAGE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: false, order: true, pairs: true, groups: true, ruler: false, thermo: false, pattern: false, clock: false, money: false, count: false, trace: false, line: false, spell: false, fraction: false, pick: true, balance: false, build: false, path: false, chart: false, body: false, lab: false, place: false, tone: false, graph: false, area: false, shadow: false, map: false, calendar: false, share: false, size: false };
+export const KIND_HAS_PASSAGE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: false, order: true, pairs: true, groups: true, ruler: false, thermo: false, pattern: false, clock: false, money: false, count: false, trace: false, line: false, spell: false, fraction: false, pick: true, balance: false, build: false, path: false, chart: false, body: false, lab: false, place: false, tone: false, graph: false, area: false, shadow: false, map: false, calendar: false, share: false, size: false, spot: false };
 export const MAX_GROUPS = 3;
 export const PATTERN_MIN = 4;
 export const PATTERN_MAX = 10;
@@ -486,6 +493,8 @@ export function questionProblem(q: CustomQuestion): CustomKind | "prompt" | null
       return shareOk(q.share) ? null : kind;
     case "size":
       return sizeOk(q.size) ? null : kind;
+    case "spot":
+      return spotOk(q.spot) ? null : kind;
     case "pattern":
       return patternOk(q) ? null : kind;
   }
@@ -627,6 +636,16 @@ function toItemCore(q: CustomQuestion, tier: Tier, skillId: string): Item | null
       if (l.lab === "circuit")
         return { ...base, minigame: "circuit-lab", hints: ["Kim loại (sắt, đồng, nhôm) dẫn điện.", "Nhựa, gỗ, cao su, giấy, thủy tinh không dẫn điện.", `${object.name} ${l.yes ? "dẫn điện — đèn sáng" : "không dẫn điện — đèn tắt"}.`], payload: { object, conducts: l.yes } };
       return { ...base, minigame: "melt-lab", hints: ["Nước đá, kem, bơ, sô-cô-la, sáp dễ tan khi gặp nóng.", "Đá, sắt, gỗ, vải không tan vì chút nóng như vậy.", `${object.name} ${l.yes ? "tan chảy" : "vẫn cứng"}.`], payload: { object, melts: l.yes, ...(l.heat === "fire" ? { heat: "fire" as const } : {}) } };
+    }
+    case "spot": {
+      const s = q.spot!;
+      return {
+        ...base,
+        promptLang: "vi-VN",
+        minigame: "spot-difference",
+        hints: ["So từng ô của hai tranh, từ trên xuống dưới.", "Có ô đổi hình, có ô mất hình hoặc thêm hình.", "Chạm vào ô đang sáng nhé!"],
+        payload: { cols: s.cols, rows: s.rows, ...spotPictures(mulberry32(s.seed), s.cols, s.rows, s.diffs, SPOT_THEMES[s.theme]) },
+      };
     }
     case "size": {
       const s = q.size!;
@@ -949,6 +968,9 @@ const LINE_PART = /^tia\s*số\s*:\s*(\d{1,5})$/iu;
 /** "tô phân số: 3/4" (bánh chia 4) hoặc "tô phân số: 1/2 trên 8" (bánh chia 8). */
 /** "thí nghiệm: nổi / khúc gỗ", "không hút / nhẫn vàng", "tan chảy / cây nến / gần lửa". */
 const LAB_PART = /^thí\s*nghiệm\s*:\s*(nổi|chìm|hút|không\s*hút|tan(?:\s*chảy)?|không\s*tan(?:\s*chảy)?|trong\s*suốt|chắn\s*sáng|dẫn\s*điện|không\s*dẫn\s*điện)\s*\/\s*([^/]+?)(?:\s*\/\s*(gần\s*lửa|dưới\s*nắng))?$/iu;
+/** "điểm khác: 3x3, 2 chỗ, con vật" (chủ đề: hình khối · con vật · hoa quả/trái cây · đồ chơi; bỏ trống = hình khối). */
+const SPOT_PART = /^điểm\s*khác\s*:\s*(\d)\s*[x×]\s*(\d)\s*,\s*(\d)\s*chỗ(?:\s*,\s*(hình khối|hình|con vật|hoa quả|trái cây|đồ chơi))?$/iu;
+const SPOT_THEME_WORDS: Record<string, SpotTheme> = { "hình khối": "shapes", hình: "shapes", "con vật": "animals", "hoa quả": "fruits", "trái cây": "fruits", "đồ chơi": "toys" };
 /** "xếp cỡ: 4 gấu bông / nhỏ trước", "xếp cỡ: 5 tháp / cao trước" (thấp/nhỏ trước = từ nhỏ đến lớn). */
 const SIZE_PART = /^xếp\s*cỡ\s*:\s*(\d)\s*(.*?)\s*\/\s*(nhỏ|lớn|to|thấp|cao)\s*trước$/iu;
 /** "chia đều: 12 / 3", "chia đều: 14 quả táo / 4 bạn". */
@@ -1106,7 +1128,11 @@ export function parsePastedQuestions(text: string, set?: { setId: string; setNam
     const calendar = calM ? parseCalendar(calM) : null;
     const shareM = rest.length === 1 ? SHARE_PART.exec(rest[0]) : null;
     const sizeM = rest.length === 1 ? SIZE_PART.exec(rest[0]) : null;
-    if (sizeM) {
+    const spotM = rest.length === 1 ? SPOT_PART.exec(rest[0]) : null;
+    if (spotM) {
+      const spot: CustomSpot = { cols: Number(spotM[1]), rows: Number(spotM[2]), diffs: Number(spotM[3]), theme: SPOT_THEME_WORDS[(spotM[4] ?? "hình").toLowerCase()] ?? "shapes", seed: hashString(rest[0]!) % 100000 };
+      q = { ...base, prompt: prompt || spotPrompt(spot.diffs), kind: "spot", answers: [], spot };
+    } else if (sizeM) {
       const tower = /^tháp$/iu.test(sizeM[2]!.trim());
       const size: CustomSize = { count: Number(sizeM[1]), order: /nhỏ|thấp/iu.test(sizeM[3]!) ? "small-first" : "big-first", ...(tower ? { tower: true } : sizeM[2]!.trim() ? { name: sizeM[2]!.trim() } : {}) };
       q = { ...base, prompt: prompt || sizePrompt(size), kind: "size", answers: [], size };
@@ -1250,6 +1276,7 @@ export const SAMPLE_SETS = [
     { kind: "count", prompt: "Có tất cả bao nhiêu con vịt? Chạm vào từng con để đếm nhé!", answers: [], image: "duck", count: { counts: [3, 2] } },
     { kind: "money", prompt: "Mua ổ bánh mì giá 8.000 đồng. Chạm vào tờ tiền để trả đúng nhé!", answers: [], image: "bread", money: { price: 8000, notes: [1000, 2000, 5000, 10000] } },
     { kind: "line", prompt: "Số 7 nằm ở vạch nào trên tia số? Chạm vào vạch đó nhé!", answers: [], line: { min: 0, max: 10, step: 1, target: 7 } },
+    { kind: "spot", prompt: spotPrompt(2), answers: [], spot: { cols: 3, rows: 3, diffs: 2, theme: "animals", seed: 2026 } },
     { kind: "size", prompt: sizePrompt({ count: 4, order: "small-first", tower: true }), answers: [], size: { count: 4, order: "small-first", tower: true } },
     { kind: "share", prompt: sharePrompt({ total: 12, groups: 4 }), answers: [], share: { total: 12, groups: 4 } },
     { kind: "calendar", prompt: "Hôm nay là ngày 12. Một tuần nữa là ngày nào? Chạm vào ngày đó trên lịch.", answers: [], calendar: { year: 2027, month: 1, ask: { kind: "shift", from: 12, by: 7 } } },
@@ -1329,6 +1356,7 @@ const SharedQuestionSchema = z.object({
   line: z.object({ min: z.number(), max: z.number(), step: z.number(), target: z.number() }).optional(),
   spell: z.object({ letters: z.array(z.string().max(3)).max(8), distractors: z.array(z.string().max(3)).max(4) }).optional(),
   fraction: z.object({ parts: z.number(), num: z.number(), den: z.number(), shape: z.enum(["circle", "bar"]) }).optional(),
+  spot: z.object({ cols: z.number().int(), rows: z.number().int(), diffs: z.number().int(), theme: z.enum(["shapes", "animals", "fruits", "toys"]), seed: z.number().int() }).optional(),
   size: z.object({ count: z.number().int(), order: z.enum(["small-first", "big-first"]), tower: z.boolean().optional(), name: z.string().max(30).optional() }).optional(),
   share: z.object({ total: z.number().int(), groups: z.number().int(), name: z.string().max(30).optional() }).optional(),
   calendar: z

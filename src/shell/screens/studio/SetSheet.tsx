@@ -1,11 +1,12 @@
 import { useTranslation } from "react-i18next";
 import { daysInMonth, firstWeekday, WEEKDAYS_SHORT } from "../../../content/calendar";
-import type { CustomSet } from "../../../content/custom";
+import type { CustomQuestion, CustomSet } from "../../../content/custom";
 import { BALANCE_THING, chartBlanks, graphAssets, LAB_FALLBACK_ASSET, previewItem, questionProblem, type CustomGraph } from "../../../content/custom";
 import { GRAPH_MAX } from "../../../content/payloads";
 import { hashString, mulberry32, shuffle } from "../../../lib/random";
 import { answerSummary, labAnswerText } from "./draft";
 import { Asset } from "../../components/Asset";
+import type { SpotDifferencePayload } from "../../../content/types";
 import { rulerThing } from "../../../content/ruler";
 import { RulerSvg } from "../../../minigames/ruler-read";
 import { NumberLineSketch } from "../../../minigames/number-line";
@@ -135,6 +136,7 @@ export function SetSheet({ set, onClose }: { set: CustomSet; onClose(): void }) 
                   </span>
                 </div>
               )}
+              {q.kind === "spot" && q.spot && <SpotSheet q={q} />}
               {q.kind === "size" && q.size && (
                 <p className="sheet-balance">{t("studio.sizeSheet", { n: q.size.count })}</p>
               )}
@@ -392,5 +394,28 @@ export function SetSheet({ set, onClose }: { set: CustomSet; onClose(): void }) 
         </button>
       </div>
     </div>
+  );
+}
+
+/** Hai tranh in cạnh nhau; em khoanh các chỗ khác ở tranh bên phải. */
+function SpotSheet({ q }: { q: CustomQuestion }) {
+  const { t } = useTranslation();
+  const p = previewItem(q)?.payload as SpotDifferencePayload | undefined;
+  if (!p) return null;
+  const grid = (cells: (string | null)[]) => (
+    <div className="sheet-spot-pic" style={{ gridTemplateColumns: `repeat(${p.cols}, 1.8rem)` }}>
+      {cells.map((a, i) => (
+        <span key={i}>{a && <Asset k={a} size="sm" decorative />}</span>
+      ))}
+    </div>
+  );
+  return (
+    <>
+      <p className="sheet-balance">{t("studio.spotSheet", { n: q.spot!.diffs })}</p>
+      <div className="sheet-spot" aria-hidden="true">
+        {grid(p.left)}
+        {grid(p.right)}
+      </div>
+    </>
   );
 }

@@ -1,6 +1,7 @@
 import { SHAPE_PICTURES } from "../../../content/shapes";
+import { SPOT_THEME_IDS } from "../../../content/spot";
 import { daysInMonth, shiftPhrase, WEEKDAYS } from "../../../content/calendar";
-import { areaOk, calendarOk, shareOk, sizeOk, type CustomCalendar, type CustomMap, MAP_PLACES_MAX, mapOk, BODY_MAX, chartDefaultStart, type CustomArea, GRAPH_ROWS_MAX, graphOk, LAB_KINDS, labOk, pathOk, placeOk, toneOk } from "../../../content/custom";
+import { areaOk, calendarOk, shareOk, sizeOk, spotOk, type CustomCalendar, type CustomMap, MAP_PLACES_MAX, mapOk, BODY_MAX, chartDefaultStart, type CustomArea, GRAPH_ROWS_MAX, graphOk, LAB_KINDS, labOk, pathOk, placeOk, toneOk } from "../../../content/custom";
 import { GRAPH_MAX } from "../../../content/payloads";
 import { PLACE_IDS, PLACES, SPOTS, type PlaceId, type Spot } from "../../../content/place";
 import { BODY_PARTS } from "../../../content/body";
@@ -212,7 +213,7 @@ export function QuestionForm({
           <input
             value={draft.prompt}
             maxLength={PROMPT_MAX}
-            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" || draft.kind === "clock" || draft.kind === "money" || draft.kind === "count" || draft.kind === "trace" || draft.kind === "line" || draft.kind === "spell" || draft.kind === "fraction" || draft.kind === "pick" || draft.kind === "balance" || draft.kind === "build" || draft.kind === "path" || draft.kind === "chart" || draft.kind === "body" || draft.kind === "lab" || draft.kind === "place" || draft.kind === "tone" || draft.kind === "graph" || draft.kind === "area" || draft.kind === "shadow" || draft.kind === "map" || draft.kind === "calendar" || draft.kind === "share" || draft.kind === "size" ? question.prompt : undefined}
+            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" || draft.kind === "clock" || draft.kind === "money" || draft.kind === "count" || draft.kind === "trace" || draft.kind === "line" || draft.kind === "spell" || draft.kind === "fraction" || draft.kind === "pick" || draft.kind === "balance" || draft.kind === "build" || draft.kind === "path" || draft.kind === "chart" || draft.kind === "body" || draft.kind === "lab" || draft.kind === "place" || draft.kind === "tone" || draft.kind === "graph" || draft.kind === "area" || draft.kind === "shadow" || draft.kind === "map" || draft.kind === "calendar" || draft.kind === "share" || draft.kind === "size" || draft.kind === "spot" ? question.prompt : undefined}
             onChange={(e) => setDraft({ ...draft, prompt: e.target.value })}
           />
         </label>
@@ -424,6 +425,7 @@ export function QuestionForm({
         {draft.kind === "count" && <CountFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "trace" && <TraceFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "line" && <LineFields draft={draft} setDraft={setDraft} />}
+        {draft.kind === "spot" && <SpotFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "size" && <SizeFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "share" && <ShareFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "calendar" && <CalendarFields draft={draft} setDraft={setDraft} question={question} />}
@@ -704,6 +706,55 @@ function TraceFields({ draft, setDraft }: { draft: Draft; setDraft(d: Draft): vo
 }
 
 /** Ghép hình: chọn bức hình và số mảnh thừa; chơi thử ngay bên dưới. */
+/** Tìm điểm khác: số cột/hàng, số chỗ khác, chủ đề hình; "Đổi tranh khác" đổi `seed`; chơi thử ngay. */
+function SpotFields({ draft, setDraft, question }: { draft: Draft; setDraft(d: Draft): void; question: Omit<CustomQuestion, "id"> }) {
+  const { t } = useTranslation();
+  const s = draft.spot;
+  const set = (patch: Partial<Draft["spot"]>) => {
+    const next = { ...s, ...patch };
+    setDraft({ ...draft, spot: { ...next, diffs: Math.min(next.diffs, 5, next.cols * next.rows) } });
+  };
+  const num = (label: string, value: number, min: number, max: number, onChange: (n: number) => void) => (
+    <label>
+      {label}
+      <select value={value} onChange={(e) => onChange(Number(e.target.value))}>
+        {Array.from({ length: max - min + 1 }, (_, k) => k + min).map((k) => (
+          <option key={k} value={k}>
+            {k}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+  const item = spotOk(question.spot) ? previewItem({ id: "spot-preview", ...question }) : null;
+  const plugin = item ? getPlugin(item.minigame) : null;
+  return (
+    <>
+      <div className="studio-ruler">
+        {num(t("studio.spotCols"), s.cols, 2, 5, (cols) => set({ cols }))}
+        {num(t("studio.spotRows"), s.rows, 2, 4, (rows) => set({ rows }))}
+        {num(t("studio.spotDiffs"), s.diffs, 1, Math.min(5, s.cols * s.rows), (diffs) => set({ diffs }))}
+      </div>
+      <div className="studio-radios" role="radiogroup" aria-label={t("studio.spotTheme")}>
+        {SPOT_THEME_IDS.map((id) => (
+          <label key={id} className="studio-check">
+            <input type="radio" name="spot-theme" checked={s.theme === id} onChange={() => set({ theme: id })} />
+            {t(`studio.spotTheme_${id}`)}
+          </label>
+        ))}
+      </div>
+      <button type="button" className="btn-secondary" onClick={() => set({ seed: (s.seed * 7919 + 104729) % 100000 })}>
+        {t("studio.spotShuffle")}
+      </button>
+      {item && plugin && (
+        <div className="studio-build-preview">
+          <plugin.Component key={JSON.stringify(item.payload)} item={item} tier="choi" hintLevel={0} onAnswer={() => undefined} />
+        </div>
+      )}
+    </>
+  );
+}
+
 /** Xếp lớn nhỏ: số vật (3–5), từ nhỏ hay từ lớn, hình (tên tự gắn hình) hay tháp khối; chơi thử ngay. */
 function SizeFields({ draft, setDraft, question }: { draft: Draft; setDraft(d: Draft): void; question: Omit<CustomQuestion, "id"> }) {
   const { t } = useTranslation();

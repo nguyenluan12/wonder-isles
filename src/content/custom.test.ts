@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { isRegionUnlocked } from "../core/progression";
-import { areaPrompt, BALANCE_THING, balancePrompt, BODY_PROMPT, buildCustomSubject, calendarPrompt, buildPrompt, chartPrompt, GRAPH_PROMPT, labPrompt, mapPrompt, PATH_PROMPT, PLACE_FALLBACK_ASSET, PLACE_PROMPT, shadowPrompt, sharePrompt, SIZE_SHUFFLES, sizePrompt, TONE_PROMPT, CUSTOM_KINDS, CUSTOM_MIN, KIND_GROUPS, PASSAGE_MAX, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, walletFor, type CustomQuestion } from "./custom";
+import { areaPrompt, BALANCE_THING, balancePrompt, BODY_PROMPT, buildCustomSubject, calendarPrompt, buildPrompt, chartPrompt, GRAPH_PROMPT, labPrompt, mapPrompt, PATH_PROMPT, PLACE_FALLBACK_ASSET, PLACE_PROMPT, shadowPrompt, sharePrompt, SIZE_SHUFFLES, sizePrompt, spotPrompt, TONE_PROMPT, CUSTOM_KINDS, CUSTOM_MIN, KIND_GROUPS, PASSAGE_MAX, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, walletFor, type CustomQuestion } from "./custom";
 import type { MultipleChoicePayload } from "./types";
 import { validateItem } from "./validate";
 
@@ -1399,5 +1399,42 @@ describe("size-order questions", () => {
     const file = parseQuestionsFile(exportQuestions([sizeQ({ count: 3, order: "big-first", tower: true })]));
     expect(file.ok && file.value[0].size).toEqual({ count: 3, order: "big-first", tower: true });
     expect(parseSharedQuestions([sizeQ({ count: 4, order: "small-first", name: "cá" })])[0].size).toEqual({ count: 4, order: "small-first", name: "cá" });
+  });
+});
+
+describe("spot-the-difference questions", () => {
+  const spotQ = (spot?: CustomQuestion["spot"]): CustomQuestion => ({ id: "s1", prompt: spot ? spotPrompt(spot.diffs) : "Tìm", answers: [], kind: "spot", ...(spot ? { spot } : {}) });
+
+  it("turns into two pictures from the theme, the same every time for one seed", () => {
+    expect(spotPrompt(2)).toBe("Hai bức tranh có 2 chỗ khác nhau. Chạm vào chỗ khác ở tranh bên phải nhé!");
+    const q = spotQ({ cols: 3, rows: 3, diffs: 2, theme: "fruits", seed: 42 });
+    const item = previewItem(q)!;
+    expect(item.minigame).toBe("spot-difference");
+    expect(validateItem(item).ok).toBe(true);
+    const p = item.payload as { left: (string | null)[]; right: (string | null)[] };
+    expect(p.left.filter((a, k) => a !== p.right[k])).toHaveLength(2);
+    expect(previewItem({ ...q, id: "other" })!.payload).toEqual(item.payload);
+    expect(previewItem(spotQ({ cols: 3, rows: 3, diffs: 2, theme: "fruits", seed: 43 }))!.payload).not.toEqual(item.payload);
+  });
+
+  it("needs a 2–5 × 2–4 grid and 1–5 differences", () => {
+    expect(questionProblem(spotQ({ cols: 6, rows: 3, diffs: 2, theme: "shapes", seed: 1 }))).toBe("spot");
+    expect(questionProblem(spotQ({ cols: 2, rows: 2, diffs: 5, theme: "shapes", seed: 1 }))).toBe("spot");
+    expect(questionProblem(spotQ())).toBe("spot");
+  });
+
+  it("reads `| điểm khác: 3x3, 2 chỗ, con vật`", () => {
+    const r = parsePastedQuestions("| điểm khác: 3x3, 2 chỗ, con vật\n| điểm khác: 4×3, 3 chỗ\n| điểm khác: 2x2, 6 chỗ");
+    expect(r.questions.map((q) => ({ ...q.spot, seed: undefined }))).toEqual([
+      { cols: 3, rows: 3, diffs: 2, theme: "animals", seed: undefined },
+      { cols: 4, rows: 3, diffs: 3, theme: "shapes", seed: undefined },
+    ]);
+    expect(r.questions[0].spot!.seed).not.toBe(r.questions[1].spot!.seed);
+    expect(r.errors.map((e) => e.line)).toEqual([3]);
+  });
+
+  it("travels in question files", () => {
+    const file = parseQuestionsFile(exportQuestions([spotQ({ cols: 3, rows: 2, diffs: 1, theme: "toys", seed: 9 })]));
+    expect(file.ok && file.value[0].spot).toEqual({ cols: 3, rows: 2, diffs: 1, theme: "toys", seed: 9 });
   });
 });
