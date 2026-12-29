@@ -705,7 +705,7 @@ function FractionFields({ draft, setDraft }: { draft: Draft; setDraft(d: Draft):
         {num(t("studio.fractionNum"), f.num, Array.from({ length: f.den - 1 }, (_, k) => k + 1), (n) => set({ num: n }))}
         {num(t("studio.fractionParts"), f.parts, multiples, (parts) => set({ parts }))}
       </div>
-      <div className="studio-ruler" role="radiogroup" aria-label={t("studio.fractionShape")}>
+      <div className="studio-radios" role="radiogroup" aria-label={t("studio.fractionShape")}>
         {(["circle", "bar"] as const).map((shape) => (
           <label key={shape}>
             <input type="radio" name="fraction-shape" checked={f.shape === shape} onChange={() => set({ shape })} /> {t(`studio.fractionShape_${shape}`)}
