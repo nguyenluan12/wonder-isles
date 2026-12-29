@@ -24906,5 +24906,223 @@
         }
       ]
     }
+  },
+  {
+    "id": "life.mam.405",
+    "skillId": "life.nature",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "spot-difference",
+    "prompt": "Trang trại của bác Ba. Hai bức tranh có 1 chỗ khác nhau. Chạm vào chỗ khác ở tranh bên phải nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "So từng ô của hai tranh, từ trên xuống dưới.",
+      "Có ô đổi hình, có ô mất hình hoặc thêm hình.",
+      "Ô thứ hai: con lợn đã thành con ngựa."
+    ],
+    "payload": {
+      "cols": 2,
+      "rows": 2,
+      "left": [
+        "cow",
+        "pig",
+        "chicken",
+        "sheep"
+      ],
+      "right": [
+        "cow",
+        "horse",
+        "chicken",
+        "sheep"
+      ]
+    }
+  },
+  {
+    "id": "life.mam.406",
+    "skillId": "life.nature",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "spot-difference",
+    "prompt": "Bên bờ ao. Hai bức tranh có 2 chỗ khác nhau. Chạm vào chỗ khác ở tranh bên phải nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "So từng ô của hai tranh, từ trên xuống dưới.",
+      "Có ô đổi hình, có ô mất hình hoặc thêm hình.",
+      "Có thêm một con bướm, và một con vịt đã bơi đi mất."
+    ],
+    "payload": {
+      "cols": 3,
+      "rows": 2,
+      "left": [
+        "frog",
+        "duck",
+        null,
+        "fish",
+        "tulip",
+        "duck"
+      ],
+      "right": [
+        "frog",
+        "duck",
+        "butterfly",
+        "fish",
+        "tulip",
+        null
+      ]
+    }
+  },
+  {
+    "id": "life.mam.407",
+    "skillId": "life.family",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "spot-difference",
+    "prompt": "Góc đồ chơi của bé. Hai bức tranh có 2 chỗ khác nhau. Chạm vào chỗ khác ở tranh bên phải nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "So từng ô của hai tranh, từ trên xuống dưới.",
+      "Có ô đổi hình, có ô mất hình hoặc thêm hình.",
+      "Quả bóng thành bóng bay, và có thêm chiếc xe buýt."
+    ],
+    "payload": {
+      "cols": 3,
+      "rows": 2,
+      "left": [
+        "teddy",
+        "ball",
+        "kite",
+        "drum",
+        null,
+        "boat"
+      ],
+      "right": [
+        "teddy",
+        "balloon",
+        "kite",
+        "drum",
+        "bus",
+        "boat"
+      ]
+    }
+  },
+  {
+    "id": "life.mam.408",
+    "skillId": "life.health",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "spot-difference",
+    "prompt": "Giỏ hoa quả của mẹ. Hai bức tranh có 2 chỗ khác nhau. Chạm vào chỗ khác ở tranh bên phải nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "So từng ô của hai tranh, từ trên xuống dưới.",
+      "Có ô đổi hình, có ô mất hình hoặc thêm hình.",
+      "Quả cam thành quả dâu, và một quả táo đã bị ăn mất."
+    ],
+    "payload": {
+      "cols": 3,
+      "rows": 2,
+      "left": [
+        "apple",
+        "banana",
+        "orange",
+        "watermelon",
+        "strawberry",
+        "apple"
+      ],
+      "right": [
+        "apple",
+        "banana",
+        "strawberry",
+        "watermelon",
+        "strawberry",
+        null
+      ]
+    }
+  },
+  {
+    "id": "life.choi.418",
+    "skillId": "life.nature",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "spot-difference",
+    "prompt": "Khu vườn buổi sáng. Hai bức tranh có 3 chỗ khác nhau. Chạm vào chỗ khác ở tranh bên phải nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "So từng ô của hai tranh, từ trên xuống dưới.",
+      "Có ô đổi hình, có ô mất hình hoặc thêm hình.",
+      "Có thêm chim, con bướm thành con ong, và một bông hoa biến mất."
+    ],
+    "payload": {
+      "cols": 3,
+      "rows": 3,
+      "left": [
+        "sun",
+        null,
+        "rainbow",
+        "bee",
+        "tulip",
+        "butterfly",
+        "tree",
+        "tulip",
+        "tree"
+      ],
+      "right": [
+        "sun",
+        "bird",
+        "rainbow",
+        "bee",
+        "tulip",
+        "bee",
+        "tree",
+        null,
+        "tree"
+      ]
+    }
+  },
+  {
+    "id": "life.choi.419",
+    "skillId": "life.nature",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "spot-difference",
+    "prompt": "Sở thú cuối tuần. Hai bức tranh có 3 chỗ khác nhau. Chạm vào chỗ khác ở tranh bên phải nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "So từng ô của hai tranh, từ trên xuống dưới.",
+      "Có ô đổi hình, có ô mất hình hoặc thêm hình.",
+      "Thỏ thành ếch, có thêm con gà, và con ngựa đã đi mất."
+    ],
+    "payload": {
+      "cols": 4,
+      "rows": 3,
+      "left": [
+        "cat",
+        "dog",
+        "rabbit",
+        null,
+        "bird",
+        "fish",
+        "duck",
+        "cow",
+        "pig",
+        null,
+        "sheep",
+        "horse"
+      ],
+      "right": [
+        "cat",
+        "dog",
+        "frog",
+        null,
+        "bird",
+        "fish",
+        "duck",
+        "cow",
+        "pig",
+        "chicken",
+        "sheep",
+        null
+      ]
+    }
   }
 ]
