@@ -1909,6 +1909,7 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .studio-body-parts [aria-pressed="true"] { border-color: #7c3aed; background: #f5f3ff; font-weight: 700; }
 .studio-body-n { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #7c3aed; color: #fff; font-size: 0.75rem; }
 .sheet-body-art { width: 90px; height: 150px; flex-shrink: 0; }
+.sheet-tone-word { font-size: 1.8rem; letter-spacing: 0.08em; padding-top: 0.4em; }
 .sheet-place-art { position: relative; width: 150px; height: 100px; flex-shrink: 0; border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; }
 /* Thí nghiệm tan chảy */
 .melt-where { margin: 0; font-weight: 700; color: #b45309; text-align: center; }

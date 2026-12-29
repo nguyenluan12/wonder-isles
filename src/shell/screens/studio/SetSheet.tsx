@@ -12,6 +12,7 @@ import { ShapeSvg } from "../../../minigames/shape-build";
 import { Kid } from "../../../minigames/body-map";
 import { PlaceArt } from "../../../minigames/place-it";
 import { PLACES, placePhrase } from "../../../content/place";
+import { stripTone } from "../../../content/tones";
 import { bodyPartName } from "../../../content/body";
 import { shapePicture } from "../../../content/shapes";
 import { lineScaleOf } from "../../../content/numberline";
@@ -124,6 +125,14 @@ export function SetSheet({ set, onClose }: { set: CustomSet; onClose(): void }) 
                   <span>
                     ☐ {labAnswerText({ ...q.lab, yes: true })} &nbsp; ☐ {labAnswerText({ ...q.lab, yes: false })}
                   </span>
+                </div>
+              )}
+              {q.kind === "tone" && q.tone && (
+                <div className="sheet-balance">
+                  <span className="sheet-balance-thing">
+                    {q.image && <Asset k={q.image} size="md" />} <strong className="sheet-tone-word">{stripTone(q.tone.word)}</strong>
+                  </span>
+                  <span>{t("studio.toneSheet")}</span>
                 </div>
               )}
               {q.kind === "place" && q.place && (

@@ -1,5 +1,5 @@
 import { SHAPE_PICTURES } from "../../../content/shapes";
-import { BODY_MAX, chartDefaultStart, LAB_KINDS, labOk, pathOk, placeOk } from "../../../content/custom";
+import { BODY_MAX, chartDefaultStart, LAB_KINDS, labOk, pathOk, placeOk, toneOk } from "../../../content/custom";
 import { PLACE_IDS, PLACES, SPOTS, type PlaceId, type Spot } from "../../../content/place";
 import { BODY_PARTS } from "../../../content/body";
 import { useState, type CSSProperties } from "react";
@@ -205,7 +205,7 @@ export function QuestionForm({
           <input
             value={draft.prompt}
             maxLength={PROMPT_MAX}
-            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" || draft.kind === "clock" || draft.kind === "money" || draft.kind === "count" || draft.kind === "trace" || draft.kind === "line" || draft.kind === "spell" || draft.kind === "fraction" || draft.kind === "pick" || draft.kind === "balance" || draft.kind === "build" || draft.kind === "path" || draft.kind === "chart" || draft.kind === "body" || draft.kind === "lab" || draft.kind === "place" ? question.prompt : undefined}
+            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" || draft.kind === "clock" || draft.kind === "money" || draft.kind === "count" || draft.kind === "trace" || draft.kind === "line" || draft.kind === "spell" || draft.kind === "fraction" || draft.kind === "pick" || draft.kind === "balance" || draft.kind === "build" || draft.kind === "path" || draft.kind === "chart" || draft.kind === "body" || draft.kind === "lab" || draft.kind === "place" || draft.kind === "tone" ? question.prompt : undefined}
             onChange={(e) => setDraft({ ...draft, prompt: e.target.value })}
           />
         </label>
@@ -417,6 +417,7 @@ export function QuestionForm({
         {draft.kind === "count" && <CountFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "trace" && <TraceFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "line" && <LineFields draft={draft} setDraft={setDraft} />}
+        {draft.kind === "tone" && <ToneFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "place" && <PlaceFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "lab" && <LabFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "body" && <BodyFields draft={draft} setDraft={setDraft} question={question} />}
@@ -689,6 +690,33 @@ function TraceFields({ draft, setDraft }: { draft: Draft; setDraft(d: Draft): vo
 }
 
 /** Ghép hình: chọn bức hình và số mảnh thừa; chơi thử ngay bên dưới. */
+/** Đặt dấu thanh: gõ một tiếng có dấu (tự gắn hình theo tiếng, vd. "cá" → con cá); chơi thử ngay. */
+function ToneFields({ draft, setDraft, question }: { draft: Draft; setDraft(d: Draft): void; question: Omit<CustomQuestion, "id"> }) {
+  const { t } = useTranslation();
+  const setWord = (tone: string) => {
+    const auto = pictureFor(draft.tone);
+    const image = !draft.image || draft.image === auto ? pictureFor(tone) : draft.image;
+    setDraft({ ...draft, image, tone });
+  };
+  const item = toneOk(question.tone) ? previewItem({ id: "tone-preview", ...question }) : null;
+  const plugin = item ? getPlugin(item.minigame) : null;
+  return (
+    <>
+      <label className="studio-field">
+        {t("studio.toneWord")}
+        <input type="text" value={draft.tone} maxLength={8} placeholder="cá" lang="vi" onChange={(e) => setWord(e.target.value)} />
+      </label>
+      {item && plugin ? (
+        <div className="studio-build-preview">
+          <plugin.Component key={JSON.stringify(item.payload)} item={item} tier="choi" hintLevel={0} onAnswer={() => undefined} />
+        </div>
+      ) : (
+        <p className="studio-help">{t("studio.problem_tone")}</p>
+      )}
+    </>
+  );
+}
+
 /** Đặt đồ vật: tên vật (tự gắn hình), đồ đạc, vị trí (chỉ những chỗ đồ đạc đó có); chơi thử ngay. */
 function PlaceFields({ draft, setDraft, question }: { draft: Draft; setDraft(d: Draft): void; question: Omit<CustomQuestion, "id"> }) {
   const { t } = useTranslation();

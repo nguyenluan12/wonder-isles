@@ -4,7 +4,7 @@ import type { Card, ClockSetPayload, BodyMapPayload, PickAllPayload, SafePathPay
 import { thermoContext } from "../../../content/thermo";
 import { mulberry32, shuffle } from "../../../lib/random";
 
-const COPYABLE = new Set(["multiple-choice", "thermometer-read", "clock-set", "order-sequence", "drag-match", "memory-flip", "sort-bins", "tap-count", "spell-word", "pick-all", "safe-path", "body-map", "float-sink-lab", "magnet-lab", "melt-lab", "light-lab", "circuit-lab", "place-it"]);
+const COPYABLE = new Set(["multiple-choice", "thermometer-read", "clock-set", "order-sequence", "drag-match", "memory-flip", "sort-bins", "tap-count", "spell-word", "pick-all", "safe-path", "body-map", "float-sink-lab", "magnet-lab", "melt-lab", "light-lab", "circuit-lab", "place-it", "tone-mark"]);
 const usable = (s: SubjectModule, region: Region, tier: Tier) => (s.items ?? []).filter((i) => COPYABLE.has(i.minigame) && i.tier === tier && region.skills.includes(i.skillId));
 
 /** Chữ của một thẻ: chữ có sẵn, không thì tên hình. Thẻ lặp hình nhiều lần (3 quả táo) không chép được → null. */
@@ -29,6 +29,10 @@ function structuredQuestion(item: Item): Omit<CustomQuestion, "id"> | null {
     const lab = LABS[item.minigame as keyof typeof LABS];
     const yes = !!(p.floats ?? p.magnetic ?? p.melts ?? p.transparent ?? p.conducts);
     return { kind: "lab", prompt: item.prompt, answers: [], image: p.object.asset, lab: { lab, name: p.object.name, yes, ...(p.heat === "fire" ? { heat: "fire" as const } : {}) } };
+  }
+  if (item.minigame === "tone-mark") {
+    const p = item.payload as { word: string; asset?: string };
+    return { kind: "tone", prompt: item.prompt, answers: [], ...(p.asset ? { image: p.asset } : {}), tone: { word: p.word } };
   }
   if (item.minigame === "place-it") {
     const p = item.payload as { thing: { asset: string; name: string }; place: CustomPlace["place"]; where: CustomPlace["where"]; lang?: "en-US" | "vi-VN" };

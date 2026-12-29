@@ -72,6 +72,12 @@ describe("bankQuestions", () => {
     expect(qs.find((q) => q.pick!.right.includes("three"))!.lang).toBeUndefined();
   });
 
+  it("copies tone-mark questions with their pictures", () => {
+    const qs = (["choi", "tan"] as const).flatMap((tier) => bankRegions(SUBJECTS, tier).flatMap((r) => bankQuestions(SUBJECTS, r.region.id, tier, 500, 1))).filter((q) => q.kind === "tone");
+    expect(qs.length).toBeGreaterThanOrEqual(10);
+    for (const q of qs) expect(questionProblem({ id: "x", ...q })).toBeNull();
+  });
+
   it("copies put-it-in-its-place questions, English ones staying English", () => {
     const qs = (["mam", "choi"] as const).flatMap((tier) => bankRegions(SUBJECTS, tier).flatMap((r) => bankQuestions(SUBJECTS, r.region.id, tier, 500, 1))).filter((q) => q.kind === "place");
     expect(qs.some((q) => q.lang === "en-US")).toBe(true);

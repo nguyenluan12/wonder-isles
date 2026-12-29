@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { isRegionUnlocked } from "../core/progression";
-import { BALANCE_THING, balancePrompt, BODY_PROMPT, buildCustomSubject, buildPrompt, chartPrompt, labPrompt, PATH_PROMPT, PLACE_FALLBACK_ASSET, PLACE_PROMPT, CUSTOM_KINDS, CUSTOM_MIN, PASSAGE_MAX, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, walletFor, type CustomQuestion } from "./custom";
+import { BALANCE_THING, balancePrompt, BODY_PROMPT, buildCustomSubject, buildPrompt, chartPrompt, labPrompt, PATH_PROMPT, PLACE_FALLBACK_ASSET, PLACE_PROMPT, TONE_PROMPT, CUSTOM_KINDS, CUSTOM_MIN, PASSAGE_MAX, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, walletFor, type CustomQuestion } from "./custom";
 import type { MultipleChoicePayload } from "./types";
 import { validateItem } from "./validate";
 
@@ -1099,5 +1099,38 @@ describe("put-it-in-its-place questions", () => {
     const file = parseQuestionsFile(exportQuestions([placeQ(place)]));
     expect(file.ok && file.value[0].place).toEqual(place);
     expect(parseSharedQuestions([placeQ(place)])[0].place).toEqual(place);
+  });
+});
+
+describe("tone-mark questions", () => {
+  const toneQ = (word?: string, extra: Partial<CustomQuestion> = {}): CustomQuestion => ({ id: "t1", prompt: TONE_PROMPT, answers: [], kind: "tone", ...(word !== undefined ? { tone: { word } } : {}), ...extra });
+
+  it("turns into the tone game with the picture", () => {
+    const item = previewItem(toneQ("thỏ", { image: "rabbit" }))!;
+    expect(item).toMatchObject({ minigame: "tone-mark", promptLang: "vi-VN", payload: { word: "thỏ", asset: "rabbit" } });
+    expect(item.hints[2]).toContain("dấu hỏi");
+    expect(validateItem(item).ok).toBe(true);
+    expect(previewItem(toneQ(" cá "))!.payload).toEqual({ word: "cá" });
+  });
+
+  it("needs one syllable with its mark where the rules put it", () => {
+    expect(questionProblem(toneQ("ngựa"))).toBeNull();
+    expect(questionProblem(toneQ("con cá"))).toBe("tone");
+    expect(questionProblem(toneQ("hòa"))).toBe("tone");
+    expect(questionProblem(toneQ(""))).toBe("tone");
+    expect(questionProblem(toneQ())).toBe("tone");
+  });
+
+  it("reads `| dấu thanh: cá`", () => {
+    const r = parsePastedQuestions("| dấu thanh: cá\nCon gì kêu meo meo? | dấu thanh: mèo\n| dấu thanh: con cá");
+    expect(r.questions.map((q) => q.tone)).toEqual([{ word: "cá" }, { word: "mèo" }]);
+    expect(r.questions.map((q) => q.prompt)).toEqual([TONE_PROMPT, "Con gì kêu meo meo?"]);
+    expect(r.errors.map((e) => e.line)).toEqual([3]);
+  });
+
+  it("travels in question files and class sets", () => {
+    const file = parseQuestionsFile(exportQuestions([toneQ("sữa")]));
+    expect(file.ok && file.value[0].tone).toEqual({ word: "sữa" });
+    expect(parseSharedQuestions([toneQ("sữa")])[0].tone).toEqual({ word: "sữa" });
   });
 });
