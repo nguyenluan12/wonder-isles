@@ -32,7 +32,7 @@ export const physicsSubject: SubjectModule = {
     { id: "phys.light", name: "Ánh sáng và bóng", gdptRef: "GDPT 2018 – Khoa học 4: ánh sáng", tiers: ["mam", "choi", "tan"] },
     { id: "phys.sound", name: "Âm thanh quanh em", gdptRef: "GDPT 2018 – Khoa học 4: âm thanh, sự lan truyền âm thanh", tiers: ["mam", "choi", "tan"] },
     { id: "phys.density", name: "Vì sao vật nổi hay chìm", gdptRef: "GDPT 2018 – Khoa học: nước và không khí", tiers: ["tan"] },
-    { id: "phys.electricity", name: "Mạch điện và an toàn điện", gdptRef: "GDPT 2018 – Khoa học 5: mạch điện đơn giản, vật dẫn điện và vật cách điện, sử dụng điện an toàn", tiers: ["tan"] },
+    { id: "phys.electricity", name: "Mạch điện và an toàn điện", gdptRef: "GDPT 2018 – Tự nhiên và Xã hội 1–2: an toàn khi dùng đồ điện; Khoa học 5: mạch điện đơn giản, vật dẫn điện và vật cách điện", tiers: ["choi", "tan"] },
     {
       id: "phys.heat",
       name: "Nóng, lạnh và nhiệt độ",

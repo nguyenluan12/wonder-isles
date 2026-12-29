@@ -20930,5 +20930,311 @@
       ],
       "answerId": "dung"
     }
+  },
+  {
+    "id": "elec.choi.201",
+    "skillId": "phys.electricity",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "circuit-lab",
+    "prompt": "Đặt đồng xu vào chỗ hở. Bóng đèn có sáng không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đèn chỉ sáng khi dòng điện đi được một vòng kín.",
+      "Đồ bằng kim loại cho điện đi qua; nhựa, giấy, gỗ thì không.",
+      "Đồng xu bằng kim loại — đèn sáng."
+    ],
+    "payload": {
+      "object": {
+        "asset": "coin",
+        "name": "đồng xu"
+      },
+      "conducts": true
+    }
+  },
+  {
+    "id": "elec.choi.202",
+    "skillId": "phys.electricity",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "circuit-lab",
+    "prompt": "Đặt chiếc chìa khóa vào chỗ hở. Bóng đèn có sáng không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đèn chỉ sáng khi dòng điện đi được một vòng kín.",
+      "Đồ bằng kim loại cho điện đi qua; nhựa, giấy, gỗ thì không.",
+      "Chiếc chìa khóa bằng kim loại — đèn sáng."
+    ],
+    "payload": {
+      "object": {
+        "asset": "key",
+        "name": "chiếc chìa khóa"
+      },
+      "conducts": true
+    }
+  },
+  {
+    "id": "elec.choi.203",
+    "skillId": "phys.electricity",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "circuit-lab",
+    "prompt": "Đặt thước nhựa vào chỗ hở. Bóng đèn có sáng không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đèn chỉ sáng khi dòng điện đi được một vòng kín.",
+      "Đồ bằng kim loại cho điện đi qua; nhựa, giấy, gỗ thì không.",
+      "Thước nhựa không phải kim loại — đèn không sáng."
+    ],
+    "payload": {
+      "object": {
+        "asset": "ruler",
+        "name": "thước nhựa"
+      },
+      "conducts": false
+    }
+  },
+  {
+    "id": "elec.choi.204",
+    "skillId": "phys.electricity",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "circuit-lab",
+    "prompt": "Đặt tờ giấy vào chỗ hở. Bóng đèn có sáng không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đèn chỉ sáng khi dòng điện đi được một vòng kín.",
+      "Đồ bằng kim loại cho điện đi qua; nhựa, giấy, gỗ thì không.",
+      "Tờ giấy không phải kim loại — đèn không sáng."
+    ],
+    "payload": {
+      "object": {
+        "asset": "paper",
+        "name": "tờ giấy"
+      },
+      "conducts": false
+    }
+  },
+  {
+    "id": "elec.choi.205",
+    "skillId": "phys.electricity",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Ổ cắm điện ở thấp, em bé nên làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Ổ điện rất nguy hiểm, chỉ người lớn mới dùng.",
+      "Đáp án: Không chạm vào, nhờ người lớn đậy nắp ổ cắm."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "plug",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "dung",
+          "text": "Không chạm vào, nhờ người lớn đậy nắp ổ cắm"
+        },
+        {
+          "id": "sai1",
+          "text": "Chọc ngón tay vào thử"
+        },
+        {
+          "id": "sai2",
+          "text": "Lấy chiếc thìa chọc vào"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "elec.choi.206",
+    "skillId": "phys.electricity",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Tay đang ướt, em có nên bật ti vi không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Nước dẫn điện, tay ướt chạm đồ điện dễ bị điện giật.",
+      "Đáp án: Không — lau khô tay trước đã."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "tv",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "dung",
+          "text": "Không — lau khô tay trước đã"
+        },
+        {
+          "id": "sai1",
+          "text": "Có, bật luôn cho nhanh"
+        },
+        {
+          "id": "sai2",
+          "text": "Có, nếu bật thật nhẹ"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "elec.choi.207",
+    "skillId": "phys.electricity",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Ấm siêu tốc đang đun nước, em nên làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Đồ điện đang chạy vừa nóng vừa có điện.",
+      "Đáp án: Đứng xa, không sờ vào dây và ấm."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "kettle",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "dung",
+          "text": "Đứng xa, không sờ vào dây và ấm"
+        },
+        {
+          "id": "sai1",
+          "text": "Kéo dây điện của ấm"
+        },
+        {
+          "id": "sai2",
+          "text": "Mở nắp xem nước sôi chưa"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "elec.choi.208",
+    "skillId": "phys.electricity",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Dây điện của quạt bị hở, lộ cả lõi đồng. Em làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Lõi đồng dẫn điện — chạm vào là bị điện giật.",
+      "Đáp án: Không chạm vào, báo ngay cho bố mẹ."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "plug",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "dung",
+          "text": "Không chạm vào, báo ngay cho bố mẹ"
+        },
+        {
+          "id": "sai1",
+          "text": "Lấy tay quấn lại"
+        },
+        {
+          "id": "sai2",
+          "text": "Cứ bật quạt như thường"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "elec.choi.209",
+    "skillId": "phys.electricity",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Vì sao không thả diều gần đường dây điện?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Dây và cuộn chỉ ướt có thể dẫn điện.",
+      "Đáp án: Diều vướng dây điện rất nguy hiểm."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "kite",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "dung",
+          "text": "Diều vướng dây điện rất nguy hiểm"
+        },
+        {
+          "id": "sai1",
+          "text": "Vì diều sẽ bay chậm"
+        },
+        {
+          "id": "sai2",
+          "text": "Vì dây điện làm rách diều"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "elec.choi.210",
+    "skillId": "phys.electricity",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Vật nào cho điện đi qua?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Kim loại cho điện đi qua.",
+      "Đáp án: Chiếc chìa khóa sắt."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "key",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "dung",
+          "text": "Chiếc chìa khóa sắt"
+        },
+        {
+          "id": "sai1",
+          "text": "Quả bóng bay cao su"
+        },
+        {
+          "id": "sai2",
+          "text": "Tờ giấy"
+        }
+      ],
+      "answerId": "dung"
+    }
   }
 ]

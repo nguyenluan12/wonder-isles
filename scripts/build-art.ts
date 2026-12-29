@@ -36,7 +36,7 @@ for (const [key, def] of Object.entries(THEME)) {
   const svg = name ? svgFor(name) : null;
   if (svg) out[key] = svg;
   else missing.push(`${key} (${def.emoji})`);
-}
+}o
 
 // Nhiều khóa dùng chung một emoji → mỗi SVG chỉ ghi một lần (gzip không nén được bản lặp cách xa nhau quá 32 KB).
 const svgs: string[] = [];
