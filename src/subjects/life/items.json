@@ -24379,5 +24379,160 @@
         ]
       }
     }
+  },
+  {
+    "id": "life.mam.401",
+    "skillId": "life.kindness",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "share-equal",
+    "prompt": "Bé có kẹo và muốn chia cho các bạn cùng chơi. Chia đều 4 cái kẹo cho 2 bạn nhé! Chạm vào đĩa của từng bạn, xong thì bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chia đều là ai cũng được phần bằng nhau.",
+      "Mỗi bạn một cái, rồi lại mỗi bạn một cái…",
+      "Mỗi bạn 2 cái kẹo."
+    ],
+    "payload": {
+      "thing": {
+        "asset": "candy",
+        "name": "cái kẹo"
+      },
+      "total": 4,
+      "groups": 2
+    }
+  },
+  {
+    "id": "life.mam.402",
+    "skillId": "life.kindness",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "share-equal",
+    "prompt": "Mẹ cho bé bánh quy để mời các bạn. Chia đều 6 cái bánh quy cho 3 bạn nhé! Chạm vào đĩa của từng bạn, xong thì bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chia đều là ai cũng được phần bằng nhau.",
+      "Mỗi bạn một cái, rồi lại mỗi bạn một cái…",
+      "Mỗi bạn 2 cái bánh quy."
+    ],
+    "payload": {
+      "thing": {
+        "asset": "cookie",
+        "name": "cái bánh quy"
+      },
+      "total": 6,
+      "groups": 3
+    }
+  },
+  {
+    "id": "life.choi.412",
+    "skillId": "life.kindness",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "share-equal",
+    "prompt": "Cả nhóm hái được dâu trong vườn. Chia đều 8 quả dâu cho 4 bạn nhé! Chạm vào đĩa của từng bạn, xong thì bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chia đều là ai cũng được phần bằng nhau.",
+      "Mỗi bạn một cái, rồi lại mỗi bạn một cái…",
+      "Mỗi bạn 2 quả dâu."
+    ],
+    "payload": {
+      "thing": {
+        "asset": "strawberry",
+        "name": "quả dâu"
+      },
+      "total": 8,
+      "groups": 4
+    }
+  },
+  {
+    "id": "life.choi.413",
+    "skillId": "life.school",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "calendar-read",
+    "prompt": "Ngày 5 tháng 9 là ngày khai giảng năm học mới. Xem lịch: năm 2026, ngày khai giảng là thứ mấy?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Tìm ô ngày có viền xanh.",
+      "Dò thẳng lên hàng trên cùng để đọc thứ.",
+      "Ngày 5 là Thứ Bảy."
+    ],
+    "payload": {
+      "year": 2026,
+      "month": 9,
+      "ask": {
+        "kind": "weekday",
+        "day": 5
+      }
+    }
+  },
+  {
+    "id": "life.choi.414",
+    "skillId": "life.school",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "calendar-read",
+    "prompt": "Ngày 20 tháng 11 là Ngày Nhà giáo Việt Nam. Xem lịch: năm 2026, ngày đó là thứ mấy?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Tìm ô ngày có viền xanh.",
+      "Dò thẳng lên hàng trên cùng để đọc thứ.",
+      "Ngày 20 là Thứ Sáu."
+    ],
+    "payload": {
+      "year": 2026,
+      "month": 11,
+      "ask": {
+        "kind": "weekday",
+        "day": 20
+      }
+    }
+  },
+  {
+    "id": "life.tan.407",
+    "skillId": "life.family",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "calendar-read",
+    "prompt": "Hôm nay là ngày 5. Một tuần nữa là sinh nhật em. Sinh nhật em là ngày nào? Chạm vào ngày đó trên lịch.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Tìm ô ngày có viền xanh.",
+      "Nhảy từng ô một — không đếm ô hôm nay.",
+      "Một tuần là 7 ngày: ô ngay bên dưới — ngày 12."
+    ],
+    "payload": {
+      "year": 2027,
+      "month": 3,
+      "ask": {
+        "kind": "shift",
+        "from": 5,
+        "by": 7
+      }
+    }
+  },
+  {
+    "id": "life.tan.408",
+    "skillId": "life.family",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "calendar-read",
+    "prompt": "Cả nhà hẹn đi thăm ông bà vào Chủ nhật đầu tiên của tháng 6. Đó là ngày nào? Chạm vào ngày đó trên lịch.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Tìm cột của thứ đó ở hàng trên cùng.",
+      "Dò cột đó xuống để tìm ô có số đầu tiên.",
+      "Đó là ngày 6."
+    ],
+    "payload": {
+      "year": 2027,
+      "month": 6,
+      "ask": {
+        "kind": "find",
+        "weekday": 6
+      }
+    }
   }
 ]
