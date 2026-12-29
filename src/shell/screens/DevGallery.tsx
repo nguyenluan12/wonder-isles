@@ -64,6 +64,11 @@ export function DevGallery() {
         <BuildDemo seed={2} hintLevel={0} />
         <BuildDemo seed={7} hintLevel={3} />
       </section>
+      <section className="dev-melt">
+        <h2>Tan chảy</h2>
+        <MeltDemo heat="sun" />
+        <MeltDemo heat="fire" />
+      </section>
       <section className="dev-body">
         <h2>Cơ thể em</h2>
         <BodyDemo lang="vi-VN" hintLevel={0} />
@@ -239,6 +244,13 @@ function BuildDemo({ seed, hintLevel }: { seed: number; hintLevel: 0 | 3 }) {
   const { Component } = getPlugin("shape-build");
   const item = shapeBuildItem("math.shapes", "choi", 5, mulberry32(seed));
   return <Component item={item} tier="choi" hintLevel={hintLevel} onAnswer={() => undefined} />;
+}
+
+function MeltDemo({ heat }: { heat: "sun" | "fire" }) {
+  const { Component } = getPlugin("melt-lab");
+  const payload = heat === "sun" ? { object: { asset: "ice-cream", name: "Que kem" }, melts: true } : { object: { asset: "stone", name: "Hòn đá" }, melts: false, heat };
+  const item = { id: `dev.melt.${heat}`, skillId: "phys.heat", tier: "mam", difficulty: 1, minigame: "melt-lab", prompt: "?", hints: ["", "", ""], payload };
+  return <Component item={item as never} tier="mam" hintLevel={0} onAnswer={() => undefined} />;
 }
 
 function BodyDemo({ lang, hintLevel }: { lang: "vi-VN" | "en-US"; hintLevel: 0 | 3 }) {

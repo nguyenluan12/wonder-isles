@@ -29,6 +29,7 @@ import { shapeBuildPlugin } from "./shape-build";
 import { safePathPlugin } from "./safe-path";
 import { hundredChartPlugin } from "./hundred-chart";
 import { bodyMapPlugin } from "./body-map";
+import { meltLabPlugin } from "./melt-lab";
 import type { MiniGamePlugin } from "./types";
 
 /** Thêm kiểu chơi mới: tạo thư mục plugin và thêm một dòng ở đây. */
@@ -63,6 +64,7 @@ const PLUGINS = {
   "safe-path": safePathPlugin,
   "hundred-chart": hundredChartPlugin,
   "body-map": bodyMapPlugin,
+  "melt-lab": meltLabPlugin,
 } satisfies { [K in MiniGameType]: MiniGamePlugin<never> | MiniGamePlugin<any> };
 
 export function getPlugin(type: MiniGameType): MiniGamePlugin<unknown> {

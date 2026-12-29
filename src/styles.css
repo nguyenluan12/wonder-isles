@@ -1909,4 +1909,16 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .studio-body-parts [aria-pressed="true"] { border-color: #7c3aed; background: #f5f3ff; font-weight: 700; }
 .studio-body-n { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #7c3aed; color: #fff; font-size: 0.75rem; }
 .sheet-body-art { width: 90px; height: 150px; flex-shrink: 0; }
+/* Thí nghiệm tan chảy */
+.melt-where { margin: 0; font-weight: 700; color: #b45309; text-align: center; }
+.melt { position: relative; height: 170px; width: min(100%, 420px); margin: 0 auto; border-radius: 22px; background: linear-gradient(#fff7ed, #fed7aa); overflow: hidden; }
+.melt[data-heat="fire"] { background: linear-gradient(#fef2f2, #fecaca); }
+.melt-source { position: absolute; left: 10%; top: 12px; transition: filter 0.4s, transform 0.4s; }
+.melt-source[data-on="true"] { filter: drop-shadow(0 0 18px #f59e0b); transform: scale(1.12); }
+.melt[data-heat="fire"] .melt-source { top: auto; bottom: 18px; left: 18%; }
+.melt-waves { position: absolute; left: 30%; right: 30%; top: 30px; height: 60px; background: repeating-linear-gradient(100deg, transparent 0 14px, #fb923c55 14px 17px); filter: blur(1px); animation: melt-shimmer 0.8s linear infinite; }
+@keyframes melt-shimmer { to { background-position: 34px 0; } }
+.melt-object { position: absolute; left: 58%; bottom: 26px; display: inline-block; }
+.melt-puddle { position: absolute; left: calc(58% - 18px); bottom: 18px; width: 110px; height: 18px; border-radius: 50%; background: #93c5fdcc; transform-origin: 50% 50%; }
+@media (prefers-reduced-motion: reduce) { .melt-waves { animation: none; } }
 

@@ -1081,6 +1081,34 @@
             ]
           }
         }
+      },
+      {
+        "type": "say",
+        "text": "Nắng hè rất nóng! Có thứ để dưới nắng sẽ tan chảy. Em đoán thử nhé!"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.vuon-nhiet-do.mam.3",
+          "skillId": "phys.heat",
+          "tier": "mam",
+          "difficulty": 1,
+          "minigame": "melt-lab",
+          "prompt": "Để que kem dưới nắng hè thật lâu, nó có tan chảy không? Em đoán rồi chạm nút nhé!",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Kem làm từ sữa đông lạnh.",
+            "Thứ đông lạnh gặp nóng sẽ tan.",
+            "Que kem tan chảy."
+          ],
+          "payload": {
+            "object": {
+              "asset": "ice-cream",
+              "name": "Que kem"
+            },
+            "melts": true
+          }
+        }
       }
     ]
   },

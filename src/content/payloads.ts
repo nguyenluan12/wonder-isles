@@ -94,6 +94,14 @@ export const MagnetLabPayloadSchema = z.object({
   misconceptionTag: z.string().min(1).optional(),
 });
 
+/** Thí nghiệm tan chảy: vật để dưới nắng (`sun`, mặc định) hoặc gần lửa (`fire`) có tan chảy không. */
+export const MeltLabPayloadSchema = z.object({
+  object: z.object({ asset: z.string().min(1), name: z.string().min(1) }),
+  melts: z.boolean(),
+  heat: z.enum(["sun", "fire"]).optional(),
+  misconceptionTag: z.string().min(1).optional(),
+});
+
 /** Cân đĩa: vật nặng `mass` ở đĩa trái; bé đặt quả cân (2–8 quả, mỗi quả dùng một lần) lên đĩa phải rồi thả chốt. Phải cân được. */
 export const BalanceWeighPayloadSchema = z
   .object({
@@ -440,4 +448,5 @@ export const PAYLOAD_SCHEMAS: Record<MiniGameType, z.ZodType> = {
   "safe-path": SafePathPayloadSchema,
   "hundred-chart": HundredChartPayloadSchema,
   "body-map": BodyMapPayloadSchema,
+  "melt-lab": MeltLabPayloadSchema,
 };

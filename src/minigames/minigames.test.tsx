@@ -11,6 +11,7 @@ import { BUILD_FINISH_MS } from "./shape-build";
 import { PATH_FINISH_MS } from "./safe-path";
 import { CHART_FINISH_MS } from "./hundred-chart";
 import { BODY_FINISH_MS } from "./body-map";
+import { MELT_MS } from "./melt-lab";
 import { BODY_PARTS } from "../content/body";
 import { validateItem } from "../content/validate";
 import { getPlugin } from "./registry";
@@ -1421,5 +1422,39 @@ describe("body-map", () => {
     expect(validateItem(makeItem("body-map", { asks: ["nose"] })).ok).toBe(true);
     expect(validateItem(makeItem("body-map", { asks: ["tail"] })).ok).toBe(false);
     expect(validateItem(makeItem("body-map", { asks: ["nose", "nose"] })).ok).toBe(false);
+  });
+});
+
+describe("melt-lab", () => {
+  const ice = { object: { asset: "ice-cream", name: "Que kem" }, melts: true };
+  const spoon = { object: { asset: "spoon", name: "Chiếc thìa sắt" }, melts: false, heat: "sun", misconceptionTag: "heat.state" };
+
+  it("puts the thing in the sun, then reports a right guess and shows it melting", () => {
+    vi.useFakeTimers();
+    const { onAnswer, container } = renderPlugin(makeItem("melt-lab", ice));
+    fireEvent.click(screen.getByRole("button", { name: /^Tan chảy/ }));
+    expect(onAnswer).not.toHaveBeenCalled();
+    expect(container.querySelector(".melt")).toHaveAttribute("data-phase", "heat");
+    act(() => vi.advanceTimersByTime(MELT_MS));
+    expect(onAnswer).toHaveBeenCalledWith({ correct: true });
+    expect(screen.getByRole("status")).toHaveTextContent("Que kem tan chảy rồi!");
+    expect(container.querySelector(".melt")).toHaveAttribute("data-melted", "true");
+  });
+
+  it("reports the misconception when a solid that stays hard is expected to melt, and lets the child try the other button", () => {
+    vi.useFakeTimers();
+    const { onAnswer } = renderPlugin(makeItem("melt-lab", spoon));
+    fireEvent.click(screen.getByRole("button", { name: /^Tan chảy/ }));
+    act(() => vi.advanceTimersByTime(MELT_MS));
+    expect(onAnswer).toHaveBeenCalledWith({ correct: false, errorTag: "heat.state" });
+    expect(screen.getByRole("status")).toHaveTextContent("Chiếc thìa sắt vẫn cứng như cũ.");
+    expect(screen.getByRole("button", { name: /^Tan chảy/ })).toBeDisabled();
+    expect(screen.getByRole("button", { name: /^Vẫn cứng/ })).toBeEnabled();
+  });
+
+  it("heats by the fire when asked, and lights the right button at hint 3", () => {
+    renderPlugin(makeItem("melt-lab", { object: { asset: "candle", name: "Cây nến" }, melts: true, heat: "fire" }), 3);
+    expect(screen.getByText(/Đặt gần lửa/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^Tan chảy/ })).toHaveAttribute("data-hint", "true");
   });
 });

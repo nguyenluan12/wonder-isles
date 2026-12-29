@@ -21975,5 +21975,288 @@
       ],
       "lang": "vi-VN"
     }
+  },
+  {
+    "id": "heat.mam.038",
+    "skillId": "phys.heat",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "melt-lab",
+    "prompt": "Để que kem dưới nắng hè thật lâu, nó có tan chảy không? Em đoán rồi chạm nút nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Thứ làm từ nước đá, kem, bơ, sô-cô-la, sáp dễ tan khi gặp nóng.",
+      "Đá, sắt, gỗ, vải không tan vì chút nóng như vậy.",
+      "Que kem tan chảy."
+    ],
+    "payload": {
+      "object": {
+        "asset": "ice-cream",
+        "name": "Que kem"
+      },
+      "melts": true
+    }
+  },
+  {
+    "id": "heat.mam.039",
+    "skillId": "phys.heat",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "melt-lab",
+    "prompt": "Để viên đá lạnh dưới nắng hè thật lâu, nó có tan chảy không? Em đoán rồi chạm nút nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Thứ làm từ nước đá, kem, bơ, sô-cô-la, sáp dễ tan khi gặp nóng.",
+      "Đá, sắt, gỗ, vải không tan vì chút nóng như vậy.",
+      "Viên đá lạnh tan chảy."
+    ],
+    "payload": {
+      "object": {
+        "asset": "ice",
+        "name": "Viên đá lạnh"
+      },
+      "melts": true
+    }
+  },
+  {
+    "id": "heat.mam.040",
+    "skillId": "phys.heat",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "melt-lab",
+    "prompt": "Để người tuyết dưới nắng hè thật lâu, nó có tan chảy không? Em đoán rồi chạm nút nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Thứ làm từ nước đá, kem, bơ, sô-cô-la, sáp dễ tan khi gặp nóng.",
+      "Đá, sắt, gỗ, vải không tan vì chút nóng như vậy.",
+      "Người tuyết tan chảy."
+    ],
+    "payload": {
+      "object": {
+        "asset": "snowman",
+        "name": "Người tuyết"
+      },
+      "melts": true
+    }
+  },
+  {
+    "id": "heat.mam.041",
+    "skillId": "phys.heat",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "melt-lab",
+    "prompt": "Để hòn đá dưới nắng hè thật lâu, nó có tan chảy không? Em đoán rồi chạm nút nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Thứ làm từ nước đá, kem, bơ, sô-cô-la, sáp dễ tan khi gặp nóng.",
+      "Đá, sắt, gỗ, vải không tan vì chút nóng như vậy.",
+      "Hòn đá vẫn cứng."
+    ],
+    "payload": {
+      "object": {
+        "asset": "stone",
+        "name": "Hòn đá"
+      },
+      "melts": false,
+      "misconceptionTag": "heat.state"
+    }
+  },
+  {
+    "id": "heat.mam.042",
+    "skillId": "phys.heat",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "melt-lab",
+    "prompt": "Để gấu bông dưới nắng hè thật lâu, nó có tan chảy không? Em đoán rồi chạm nút nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Thứ làm từ nước đá, kem, bơ, sô-cô-la, sáp dễ tan khi gặp nóng.",
+      "Đá, sắt, gỗ, vải không tan vì chút nóng như vậy.",
+      "Gấu bông vẫn cứng."
+    ],
+    "payload": {
+      "object": {
+        "asset": "teddy",
+        "name": "Gấu bông"
+      },
+      "melts": false,
+      "misconceptionTag": "heat.state"
+    }
+  },
+  {
+    "id": "heat.mam.043",
+    "skillId": "phys.heat",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "melt-lab",
+    "prompt": "Để thanh sô-cô-la dưới nắng hè thật lâu, nó có tan chảy không? Em đoán rồi chạm nút nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Thứ làm từ nước đá, kem, bơ, sô-cô-la, sáp dễ tan khi gặp nóng.",
+      "Đá, sắt, gỗ, vải không tan vì chút nóng như vậy.",
+      "Thanh sô-cô-la tan chảy."
+    ],
+    "payload": {
+      "object": {
+        "asset": "chocolate",
+        "name": "Thanh sô-cô-la"
+      },
+      "melts": true
+    }
+  },
+  {
+    "id": "heat.mam.044",
+    "skillId": "phys.heat",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "melt-lab",
+    "prompt": "Để quyển sách dưới nắng hè thật lâu, nó có tan chảy không? Em đoán rồi chạm nút nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Thứ làm từ nước đá, kem, bơ, sô-cô-la, sáp dễ tan khi gặp nóng.",
+      "Đá, sắt, gỗ, vải không tan vì chút nóng như vậy.",
+      "Quyển sách vẫn cứng."
+    ],
+    "payload": {
+      "object": {
+        "asset": "book",
+        "name": "Quyển sách"
+      },
+      "melts": false,
+      "misconceptionTag": "heat.state"
+    }
+  },
+  {
+    "id": "heat.mam.045",
+    "skillId": "phys.heat",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "melt-lab",
+    "prompt": "Để cây nến gần lửa, nó có tan chảy không? Em đoán rồi chạm nút nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Thứ làm từ nước đá, kem, bơ, sô-cô-la, sáp dễ tan khi gặp nóng.",
+      "Đá, sắt, gỗ, vải không tan vì chút nóng như vậy.",
+      "Cây nến tan chảy."
+    ],
+    "payload": {
+      "object": {
+        "asset": "candle",
+        "name": "Cây nến"
+      },
+      "melts": true,
+      "heat": "fire"
+    }
+  },
+  {
+    "id": "heat.mam.046",
+    "skillId": "phys.heat",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "melt-lab",
+    "prompt": "Để chiếc thìa sắt dưới nắng hè thật lâu, nó có tan chảy không? Em đoán rồi chạm nút nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Thứ làm từ nước đá, kem, bơ, sô-cô-la, sáp dễ tan khi gặp nóng.",
+      "Đá, sắt, gỗ, vải không tan vì chút nóng như vậy.",
+      "Chiếc thìa sắt vẫn cứng."
+    ],
+    "payload": {
+      "object": {
+        "asset": "spoon",
+        "name": "Chiếc thìa sắt"
+      },
+      "melts": false,
+      "misconceptionTag": "heat.state"
+    }
+  },
+  {
+    "id": "heat.choi.033",
+    "skillId": "phys.heat",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "melt-lab",
+    "prompt": "Để viên đá lạnh gần lửa, nó có tan chảy không? Em đoán rồi chạm nút nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Thứ làm từ nước đá, kem, bơ, sô-cô-la, sáp dễ tan khi gặp nóng.",
+      "Đá, sắt, gỗ, vải không tan vì chút nóng như vậy.",
+      "Viên đá lạnh tan chảy."
+    ],
+    "payload": {
+      "object": {
+        "asset": "ice",
+        "name": "Viên đá lạnh"
+      },
+      "melts": true,
+      "heat": "fire"
+    }
+  },
+  {
+    "id": "heat.choi.034",
+    "skillId": "phys.heat",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "melt-lab",
+    "prompt": "Để miếng bơ gần lửa, nó có tan chảy không? Em đoán rồi chạm nút nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Thứ làm từ nước đá, kem, bơ, sô-cô-la, sáp dễ tan khi gặp nóng.",
+      "Đá, sắt, gỗ, vải không tan vì chút nóng như vậy.",
+      "Miếng bơ tan chảy."
+    ],
+    "payload": {
+      "object": {
+        "asset": "butter",
+        "name": "Miếng bơ"
+      },
+      "melts": true,
+      "heat": "fire"
+    }
+  },
+  {
+    "id": "heat.choi.035",
+    "skillId": "phys.heat",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "melt-lab",
+    "prompt": "Để hòn đá gần lửa, nó có tan chảy không? Em đoán rồi chạm nút nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Thứ làm từ nước đá, kem, bơ, sô-cô-la, sáp dễ tan khi gặp nóng.",
+      "Đá, sắt, gỗ, vải không tan vì chút nóng như vậy.",
+      "Hòn đá vẫn cứng."
+    ],
+    "payload": {
+      "object": {
+        "asset": "stone",
+        "name": "Hòn đá"
+      },
+      "melts": false,
+      "heat": "fire",
+      "misconceptionTag": "heat.state"
+    }
+  },
+  {
+    "id": "heat.choi.036",
+    "skillId": "phys.heat",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "melt-lab",
+    "prompt": "Để đồng xu dưới nắng hè thật lâu, nó có tan chảy không? Em đoán rồi chạm nút nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Thứ làm từ nước đá, kem, bơ, sô-cô-la, sáp dễ tan khi gặp nóng.",
+      "Đá, sắt, gỗ, vải không tan vì chút nóng như vậy.",
+      "Đồng xu vẫn cứng."
+    ],
+    "payload": {
+      "object": {
+        "asset": "coin",
+        "name": "Đồng xu"
+      },
+      "melts": false,
+      "misconceptionTag": "heat.state"
+    }
   }
 ]

@@ -240,7 +240,13 @@
     "bodyTouch": "Chạm vào",
     "bodyCount": "{{n}}/{{total}}",
     "bodyPicture": "Hình bạn nhỏ",
-    "bodyDone": "Giỏi quá! Em tìm đúng hết rồi!"
+    "bodyDone": "Giỏi quá! Em tìm đúng hết rồi!",
+    "meltYes": "Tan chảy",
+    "meltNo": "Vẫn cứng",
+    "meltInSun": "Đặt dưới nắng hè thật lâu…",
+    "meltByFire": "Đặt gần lửa (người lớn làm, em đứng xa xem)…",
+    "meltResultYes": "{{name}} tan chảy rồi!",
+    "meltResultNo": "{{name}} vẫn cứng như cũ."
   },
   "placement": {
     "title": "Kiểm tra hành trang!",

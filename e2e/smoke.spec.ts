@@ -79,6 +79,18 @@ async function answerUntil(page: Page, done: () => Promise<boolean>, maxTaps = 8
       await page.waitForTimeout(1000);
       continue;
     }
+    const sortPool = page.locator(".sort-pool .card").first();
+    if (await sortPool.isVisible().catch(() => false)) {
+      // Xếp nhóm: chọn một món rồi thả vào thùng; sai thì gợi ý tăng dần và chỉ ra thùng đúng (data-hint), không thì thử thùng kế.
+      const lit = page.locator('.sort-pool .card[data-hint="true"]');
+      await ((await lit.count()) ? lit.first() : sortPool).click({ timeout: 2000 }).catch(() => {});
+      const bins = page.locator(".sort-bins .bin");
+      const hinted = page.locator('.sort-bins .bin[data-hint="true"]');
+      const n = await bins.count();
+      await ((await hinted.count()) ? hinted.first() : bins.nth(i % Math.max(n, 1))).click({ timeout: 2000 }).catch(() => {});
+      await page.waitForTimeout(150);
+      continue;
+    }
     const body = page.locator(".body-map:not([data-solved])").first();
     if (await body.isVisible().catch(() => false)) {
       const ask = await body.getAttribute("data-ask").catch(() => null);
@@ -376,6 +388,23 @@ test("a 5-year-old in Bãi Hình Khối finds the missing fruit in a repeating r
   await page.getByRole("button", { name: "Chỗ trống 1" }).click(corner);
   await tray.getByRole("button", { name: "Hình tam giác" }).click();
   await page.getByRole("button", { name: "Chỗ trống 2" }).click();
+  await expect(page.getByRole("heading", { name: "Khám phá xong!" })).toBeVisible();
+});
+
+test("a 5-year-old in Vườn Nhiệt Độ guesses whether an ice cream melts in the sun, and watches it melt", async ({ page }) => {
+  await restoreChild(page, "Mi", 5, ["ho-chim-noi", "thung-lung-nam-cham", "xuong-anh-sang", "doi-am-thanh"]);
+  await page.getByRole("button", { name: /Đảo Năng Lượng/ }).click();
+  await page.getByRole("button", { name: /Vườn Nhiệt Độ/ }).click();
+  await listenToStory(page, "Vườn Nhiệt Độ", /Chim Cánh Cụt Hộ Vệ/);
+  await page.getByRole("button", { name: "Khám phá" }).click();
+  const next = page.getByRole("button", { name: /^Tiếp ▶/ });
+  await expect(next).toBeVisible();
+  while (await next.isVisible()) await next.click();
+  await answerUntil(page, () => page.getByText("Nắng hè rất nóng!", { exact: false }).isVisible());
+  while (await next.isVisible()) await next.click();
+  await page.getByRole("button", { name: /^Vẫn cứng/ }).click();
+  await expect(page.getByRole("status").filter({ hasText: "Que kem tan chảy rồi!" })).toBeVisible();
+  await page.getByRole("button", { name: /^Tan chảy/ }).click();
   await expect(page.getByRole("heading", { name: "Khám phá xong!" })).toBeVisible();
 });
 
