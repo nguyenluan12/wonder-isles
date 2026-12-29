@@ -160,7 +160,9 @@
     "calendar_weekday": "Mỗi sáng cùng con tìm ngày hôm nay trên lịch rồi dò lên hàng trên cùng để đọc thứ.",
     "calendar_direction": "Chơi “tới – lùi” trên lịch: “nữa” thì ngón tay đi sang phải, “trước” thì đi sang trái.",
     "calendar_shift": "Đánh dấu sinh nhật hay ngày đi chơi trên lịch, rồi cùng con đếm “còn mấy ngày nữa”.",
-    "calendar_nth": "Hỏi con: “Chủ nhật đầu tiên của tháng là ngày nào?” — tìm cột CN, rồi ô có số đầu tiên trong cột."
+    "calendar_nth": "Hỏi con: “Chủ nhật đầu tiên của tháng là ngày nào?” — tìm cột CN, rồi ô có số đầu tiên trong cột.",
+    "share_unequal": "Chia kẹo, hạt lạc cho cả nhà: “mỗi người một cái, lượt nữa mỗi người một cái…” rồi đếm xem các phần có bằng nhau không.",
+    "share_leftover": "Khi chia xong, hỏi con: “Trong bát còn đủ để mỗi người thêm một cái nữa không?” — còn đủ thì chia tiếp."
   },
   "errorTags": {
     "add_forgot-carry": "Quên nhớ khi cộng",
@@ -323,7 +325,9 @@
     "calendar_weekday": "Chưa đọc được thứ của một ngày trên lịch",
     "calendar_direction": "Đếm ngược chiều trên lịch (“nữa” là đếm tới, “trước” là đếm lùi)",
     "calendar_shift": "Đếm tới/lùi nhiều ngày trên lịch chưa đúng",
-    "calendar_nth": "Tìm đúng thứ nhưng nhầm tuần (đầu tiên / cuối cùng)"
+    "calendar_nth": "Tìm đúng thứ nhưng nhầm tuần (đầu tiên / cuối cùng)",
+    "share_unequal": "Chia chưa đều — các phần chưa bằng nhau",
+    "share_leftover": "Chia đều nhưng còn thừa đủ để chia tiếp"
   },
   "studio": {
     "tab": "Soạn bài",

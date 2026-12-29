@@ -16,6 +16,7 @@ import { PLACE_MS } from "./place-it";
 import { SHADOW_MS } from "./shadow-lab";
 import { MAP_MS } from "./compass-map";
 import { CAL_MS } from "./calendar-read";
+import { SHARE_MS } from "./share-equal";
 import { BODY_PARTS } from "../content/body";
 import { validateItem } from "../content/validate";
 import { getPlugin } from "./registry";
@@ -1790,5 +1791,54 @@ describe("calendar-read", () => {
     expect(schema.safeParse({ year: 2027, month: 2, ask: { kind: "weekday", day: 29 } }).success).toBe(false);
     expect(schema.safeParse({ year: 2027, month: 1, ask: { kind: "shift", from: 30, by: 3 } }).success).toBe(false);
     expect(schema.safeParse({ year: 2027, month: 1, ask: { kind: "shift", from: 30, by: -7 } }).success).toBe(true);
+  });
+});
+
+describe("share-equal", () => {
+  const payload = { thing: { asset: "candy", name: "cái kẹo" }, total: 6, groups: 3 };
+
+  it("tapping a plate moves one thing from the bowl; Done checks equal shares", () => {
+    vi.useFakeTimers();
+    const { onAnswer } = renderPlugin(makeItem("share-equal", payload));
+    expect(screen.getByTestId("share-bowl")).toHaveAttribute("data-left", "6");
+    const plate = (k: number) => screen.getByRole("button", { name: new RegExp(`^Đĩa của bạn ${k}`) });
+    fireEvent.click(plate(1));
+    fireEvent.click(plate(1));
+    fireEvent.click(plate(2));
+    expect(screen.getByTestId("share-bowl")).toHaveAttribute("data-left", "3");
+    fireEvent.click(screen.getByRole("button", { name: "Xong" }));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "share.unequal" });
+    fireEvent.click(screen.getByRole("button", { name: "Bớt một cái kẹo của bạn 1" }));
+    fireEvent.click(plate(3));
+    fireEvent.click(screen.getByRole("button", { name: "Xong" }));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "share.leftover" });
+    fireEvent.click(plate(1));
+    fireEvent.click(plate(2));
+    fireEvent.click(plate(3));
+    expect(plate(1)).toBeDisabled(); // bát hết kẹo
+    fireEvent.click(screen.getByRole("button", { name: "Xong" }));
+    act(() => vi.advanceTimersByTime(SHARE_MS));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: true });
+  });
+
+  it("with a remainder, what can't be shared stays in the bowl", () => {
+    vi.useFakeTimers();
+    const { onAnswer } = renderPlugin(makeItem("share-equal", { ...payload, total: 7, remainder: true }));
+    for (let k = 0; k < 2; k++) for (const n of [1, 2, 3]) fireEvent.click(screen.getByRole("button", { name: new RegExp(`^Đĩa của bạn ${n}`) }));
+    fireEvent.click(screen.getByRole("button", { name: "Xong" }));
+    act(() => vi.advanceTimersByTime(SHARE_MS));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: true });
+  });
+
+  it("shows how many each plate needs at hint 3", () => {
+    renderPlugin(makeItem("share-equal", payload), 3);
+    expect(screen.getAllByTestId("share-slot")).toHaveLength(6);
+  });
+
+  it("refuses a total that doesn't share equally unless a remainder is allowed", () => {
+    const schema = getPlugin("share-equal").payloadSchema;
+    expect(schema.safeParse({ ...payload, total: 7 }).success).toBe(false);
+    expect(schema.safeParse({ ...payload, total: 7, remainder: true }).success).toBe(true);
+    expect(schema.safeParse({ ...payload, total: 2 }).success).toBe(false);
   });
 });

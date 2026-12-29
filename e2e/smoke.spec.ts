@@ -91,6 +91,20 @@ async function answerUntil(page: Page, done: () => Promise<boolean>, maxTaps = 8
       await page.waitForTimeout(150);
       continue;
     }
+    const share = page.locator(".share-equal:not([data-done])").first();
+    if (await share.isVisible().catch(() => false)) {
+      // Chia lần lượt từng đĩa tới khi bát còn ít hơn số đĩa, rồi bấm Xong.
+      const plates = share.locator(".se-plate");
+      const n = await plates.count();
+      for (let k = 0; ; k = (k + 1) % n) {
+        const left = Number(await share.getByTestId("share-bowl").getAttribute("data-left"));
+        if (left < n && k === 0) break;
+        await plates.nth(k).click();
+      }
+      await share.getByRole("button", { name: "Xong" }).click();
+      await page.waitForTimeout(150);
+      continue;
+    }
     const calendar = page.locator(".calendar-read:not([data-done])").first();
     if (await calendar.isVisible().catch(() => false)) {
       // Thử lần lượt các thứ / ngày chưa bị khóa.
@@ -477,7 +491,7 @@ test("a 5-year-old in Vườn Nhiệt Độ guesses whether an ice cream melts i
   await expect(page.getByRole("heading", { name: "Khám phá xong!" })).toBeVisible();
 });
 
-test("a 7-year-old in Núi Nhân Chia multiplies, divides, then colours counting on by 2 on the number chart", async ({ page }) => {
+test("a 7-year-old in Núi Nhân Chia multiplies, divides, colours counting on by 2 on the number chart, then shares 6 sweets between 3 friends", async ({ page }) => {
   await restoreChild(page, "Ti", 7, ["rung-cong-tru", "bai-hinh-khoi"]);
   await page.getByRole("button", { name: /Đảo Số Học/ }).click();
   await page.getByRole("button", { name: /Núi Nhân Chia/ }).click();
@@ -498,6 +512,20 @@ test("a 7-year-old in Núi Nhân Chia multiplies, divides, then colours counting
   await page.getByRole("button", { name: "Xong" }).click();
   await expect(page.getByText(/mỗi số tô cách số trước/)).toBeVisible();
   await chart.getByRole("button", { name: "20", exact: true }).click();
+  await page.getByRole("button", { name: "Xong" }).click();
+  // Chia đều 6 cái kẹo cho 3 bạn: cho bạn 1 hai cái trước thì chưa đều.
+  await expect(next).toBeVisible();
+  while (await next.isVisible()) await next.click();
+  const plate = (k: number) => page.getByRole("button", { name: new RegExp(`^Đĩa của bạn ${k}`) });
+  await plate(1).click();
+  await plate(1).click();
+  await plate(2).click();
+  await page.getByRole("button", { name: "Xong" }).click();
+  await expect(page.getByTestId("share-bowl")).toHaveAttribute("data-left", "3");
+  await plate(2).click();
+  await plate(3).click();
+  await plate(3).click();
+  await expect(page.getByTestId("share-bowl")).toHaveAttribute("data-left", "0");
   await page.getByRole("button", { name: "Xong" }).click();
   await expect(page.getByRole("heading", { name: "Khám phá xong!" })).toBeVisible();
 });

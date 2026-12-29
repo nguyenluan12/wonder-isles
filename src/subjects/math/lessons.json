@@ -449,6 +449,35 @@
             }
           }
         }
+      },
+      {
+        "type": "say",
+        "text": "Phép chia là chia đều: ai cũng được phần bằng nhau. Mình chia lần lượt — mỗi bạn một cái, rồi lại mỗi bạn một cái — tới khi hết."
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.nui-nhan-chia.choi.4",
+          "skillId": "math.div",
+          "tier": "choi",
+          "difficulty": 1,
+          "minigame": "share-equal",
+          "prompt": "Chia đều 6 cái kẹo cho 3 bạn nhé! Chạm vào đĩa của từng bạn để chia, xong thì bấm Xong.",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Chia lần lượt: mỗi bạn một cái, rồi lại mỗi bạn một cái…",
+            "Chia tới khi bát hết.",
+            "6 : 3 = 2 — mỗi bạn 2 cái kẹo."
+          ],
+          "payload": {
+            "thing": {
+              "asset": "candy",
+              "name": "cái kẹo"
+            },
+            "total": 6,
+            "groups": 3
+          }
+        }
       }
     ]
   },

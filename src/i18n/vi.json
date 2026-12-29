@@ -287,7 +287,10 @@
     "mapStep": "{{n}} ô về phía {{dir}}",
     "mapSide": "Phía {{dir}}",
     "calTitle": "Tháng {{month}} năm {{year}}",
-    "calDay": "Ngày {{day}}"
+    "calDay": "Ngày {{day}}",
+    "shareBowl": "Trong bát còn {{n}} {{name}}",
+    "sharePlate": "Đĩa của bạn {{k}}: {{n}} {{name}}",
+    "shareLess": "Bớt một {{name}} của bạn {{k}}"
   },
   "placement": {
     "title": "Kiểm tra hành trang!",

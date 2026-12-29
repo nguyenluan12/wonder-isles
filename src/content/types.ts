@@ -50,6 +50,7 @@ import type {
   ShadowLabPayloadSchema,
   CompassMapPayloadSchema,
   CalendarReadPayloadSchema,
+  ShareEqualPayloadSchema,
   FloatSinkPayloadSchema,
   ListenChoosePayloadSchema,
   MultipleChoicePayloadSchema,
@@ -110,6 +111,7 @@ export type AreaGridPayload = z.infer<typeof AreaGridPayloadSchema>;
 export type ShadowLabPayload = z.infer<typeof ShadowLabPayloadSchema>;
 export type CompassMapPayload = z.infer<typeof CompassMapPayloadSchema>;
 export type CalendarReadPayload = z.infer<typeof CalendarReadPayloadSchema>;
+export type ShareEqualPayload = z.infer<typeof ShareEqualPayloadSchema>;
 export type OrderSequencePayload = z.infer<typeof OrderSequencePayloadSchema>;
 export type ListenChoosePayload = z.infer<typeof ListenChoosePayloadSchema>;
 export type FloatSinkPayload = z.infer<typeof FloatSinkPayloadSchema>;

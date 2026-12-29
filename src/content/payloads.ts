@@ -185,6 +185,18 @@ export const BodyMapPayloadSchema = z
   .object({ asks: z.array(z.enum(BODY_PART_IDS)).min(1).max(4), lang: z.enum(["vi-VN", "en-US"]).optional() })
   .refine((p) => new Set(p.asks).size === p.asks.length, "each part asked once");
 
+/** Chia đều: `total` đồ vật cho `groups` bạn (mỗi bạn ít nhất 1); không chia hết thì phải bật `remainder`. */
+export const SHARE_FRIENDS = ["bear", "rabbit", "cat", "dog", "pig", "monkey"] as const;
+export const ShareEqualPayloadSchema = z
+  .object({
+    thing: z.object({ asset: z.string().min(1), name: z.string().min(1) }),
+    total: z.number().int().min(2).max(30),
+    groups: z.number().int().min(2).max(SHARE_FRIENDS.length),
+    remainder: z.boolean().optional(),
+  })
+  .refine((p) => p.total >= p.groups, { message: "mỗi bạn phải được ít nhất một" })
+  .refine((p) => p.remainder || p.total % p.groups === 0, { message: "không chia hết thì cần remainder" });
+
 /** Xem lịch tháng: ngày này là thứ mấy, đếm tới/lùi vài ngày, hay tìm thứ … đầu tiên/cuối cùng của tháng. */
 export const CalendarReadPayloadSchema = z
   .object({
@@ -549,4 +561,5 @@ export const PAYLOAD_SCHEMAS: Record<MiniGameType, z.ZodType> = {
   "shadow-lab": ShadowLabPayloadSchema,
   "compass-map": CompassMapPayloadSchema,
   "calendar-read": CalendarReadPayloadSchema,
+  "share-equal": ShareEqualPayloadSchema,
 };

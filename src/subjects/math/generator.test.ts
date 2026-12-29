@@ -520,3 +520,25 @@ describe("read a month calendar (Chồi/Tán, time)", () => {
     }
   });
 });
+
+describe("share things equally (Chồi/Tán, division)", () => {
+  type P = { total: number; groups: number; remainder?: boolean };
+  const items = (tier: "choi" | "tan", difficulty: Difficulty, n = 300) =>
+    Array.from({ length: n }, (_, seed) => generateMath({ skillId: "math.div", tier, difficulty, count: 1, seed })[0]!).filter((i) => i.minigame === "share-equal");
+
+  it("now and then asks to share things between friends — with a remainder only in Tán from level 3", () => {
+    for (const [tier, d] of [["choi", 1], ["choi", 5], ["tan", 2], ["tan", 4]] as const) {
+      const got = items(tier, d);
+      expect(got.length, `${tier} d${d}`).toBeGreaterThan(30);
+      for (const item of got) {
+        const r = validateItem(item);
+        expect(r.ok, r.ok ? "" : r.error).toBe(true);
+        const p = item.payload as P;
+        expect(item.prompt).toContain(`${p.total}`);
+        if (tier === "choi" || d < 3) expect(p.remainder).toBeUndefined();
+        if (tier === "choi") expect(p.groups).toBeLessThanOrEqual(4);
+      }
+      if (tier === "tan" && d === 4) expect(got.some((i) => (i.payload as P).remainder)).toBe(true);
+    }
+  });
+});

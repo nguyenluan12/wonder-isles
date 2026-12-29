@@ -64,6 +64,11 @@ export function DevGallery() {
         <BuildDemo seed={2} hintLevel={0} />
         <BuildDemo seed={7} hintLevel={3} />
       </section>
+      <section className="dev-share">
+        <h2>Chia đều</h2>
+        <ShareDemo total={12} groups={4} />
+        <ShareDemo total={14} groups={6} remainder />
+      </section>
       <section className="dev-calendar">
         <h2>Xem lịch</h2>
         <CalendarDemo ask={{ kind: "weekday", day: 15 }} />
@@ -283,6 +288,12 @@ function BuildDemo({ seed, hintLevel }: { seed: number; hintLevel: 0 | 3 }) {
   const { Component } = getPlugin("shape-build");
   const item = shapeBuildItem("math.shapes", "choi", 5, mulberry32(seed));
   return <Component item={item} tier="choi" hintLevel={hintLevel} onAnswer={() => undefined} />;
+}
+
+function ShareDemo({ total, groups, remainder }: { total: number; groups: number; remainder?: boolean }) {
+  const { Component } = getPlugin("share-equal");
+  const item = { id: `dev.share.${total}.${groups}`, skillId: "math.div", tier: "tan", difficulty: 3, minigame: "share-equal", prompt: "?", hints: ["", "", ""], payload: { thing: { asset: "candy", name: "cái kẹo" }, total, groups, ...(remainder ? { remainder } : {}) } };
+  return <Component item={item as never} tier="tan" hintLevel={0} onAnswer={() => undefined} />;
 }
 
 function CalendarDemo({ ask }: { ask: object }) {

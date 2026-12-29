@@ -2052,4 +2052,17 @@ button.cal-day { cursor: pointer; }
 .cal-head[data-hint="true"], .cal-day[data-hint="true"] { border-color: #f59e0b; background: #fef3c7; animation: pi-glow 1s ease-in-out infinite; }
 .cal-head[data-tried], .cal-day[data-tried] { border-color: #fca5a5; background: #fee2e2; opacity: 0.55; }
 .cal-head[data-right], .cal-day[data-right] { border: 3px solid #16a34a; background: #dcfce7; }
+/* Chia đều */
+.share-equal { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.se-bowl { position: relative; display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: #fef3c7; border: 3px solid #fcd34d; max-width: 100%; box-sizing: border-box; }
+.se-things { display: flex; flex-wrap: wrap; gap: 2px; max-width: 260px; }
+.se-count { font-size: 1.3rem; font-weight: 900; color: #92400e; min-width: 1.5em; text-align: center; }
+.se-plates { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; width: 100%; }
+.se-friend { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 84px; }
+.se-plate { width: 84px; min-height: 76px; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 2px; padding: 6px; border-radius: 50%; border: 3px solid #cbd5e1; background: #fff; cursor: pointer; box-sizing: border-box; }
+.se-plate:disabled { cursor: default; }
+.se-friend[data-equal] .se-plate { border-color: #16a34a; background: #dcfce7; }
+.se-slot { width: 22px; height: 22px; border-radius: 50%; border: 2px dashed #f59e0b; background: #fef3c7; }
+.se-friend-foot { display: flex; align-items: center; gap: 8px; font-weight: 900; }
+.se-less { width: 34px; height: 34px; border-radius: 50%; border: 2px solid #cbd5e1; background: #f8fafc; font: inherit; font-size: 1.2rem; font-weight: 900; cursor: pointer; }
 
