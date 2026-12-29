@@ -316,3 +316,39 @@ describe("shade a fraction (Tán)", () => {
     expect(kinds).not.toContain("fraction-shade");
   });
 });
+
+describe("pick every sum that makes the number (Chồi, Tán)", () => {
+  type Card = { text: string; ok: boolean };
+  const items = (skillId: string, tier: Tier, difficulty: Difficulty, n = 400) =>
+    Array.from({ length: n }, (_, seed) => generateMath({ skillId, tier, difficulty, count: 1, seed })[0]!).filter((i) => i.minigame === "pick-all");
+  const value = (text: string) => {
+    const [a, op, b] = text.split(" ");
+    return op === "+" ? Number(a) + Number(b) : Number(a) * Number(b);
+  };
+
+  it("asks to pick every sum (or product) equal to the target, and the cards are right exactly when they make it", () => {
+    for (const [skillId, tier] of [["math.add", "choi"], ["math.add", "tan"], ["math.mul", "tan"]] as const) {
+      for (const d of [1, 3, 5] as const) {
+        const got = items(skillId, tier, d);
+        expect(got.length, `${skillId} ${tier} d${d}`).toBeGreaterThan(30);
+        for (const item of got) {
+          const r = validateItem(item);
+          expect(r.ok, r.ok ? "" : r.error).toBe(true);
+          const target = Number(/bằng (\d+)/.exec(item.prompt)![1]);
+          const cards = (item.payload as { cards: Card[] }).cards;
+          expect(new Set(cards.map((c) => c.text)).size).toBe(cards.length);
+          for (const c of cards) expect(value(c.text) === target, `${item.prompt} ${c.text}`).toBe(c.ok);
+          if (tier === "choi" && d === 1) expect(target).toBeLessThanOrEqual(10);
+        }
+      }
+    }
+  });
+
+  it("stays out of Mầm, of other skills, and of lists of several questions", () => {
+    expect(items("math.add", "mam", 2)).toHaveLength(0);
+    expect(items("math.sub", "choi", 2)).toHaveLength(0);
+    expect(items("math.mul", "choi", 2)).toHaveLength(0);
+    const kinds = Array.from({ length: 200 }, (_, seed) => generateMath({ skillId: "math.add", tier: "choi", difficulty: 3, count: 2, seed })[0]!.minigame);
+    expect(kinds).not.toContain("pick-all");
+  });
+});
