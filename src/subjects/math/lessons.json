@@ -1626,6 +1626,29 @@
             "answerId": "b"
           }
         }
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.xuong-thuoc-do.tan.2",
+          "skillId": "math.fraction",
+          "tier": "tan",
+          "difficulty": 1,
+          "minigame": "fraction-shade",
+          "prompt": "Giờ em tự tô nhé: tô màu 3/4 cái bánh! Chạm vào từng miếng, rồi bấm Xong.",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Mẫu số 4: cái bánh chia 4 miếng bằng nhau. Tử số 3: lấy 3 miếng.",
+            "Hình có 4 phần bằng nhau — tô 3 phần.",
+            "Tô đúng 3 phần rồi bấm Xong."
+          ],
+          "payload": {
+            "parts": 4,
+            "num": 3,
+            "den": 4,
+            "shape": "circle"
+          }
+        }
       }
     ]
   }

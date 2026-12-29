@@ -355,6 +355,25 @@ test("a 7-year-old reaches Làng Của Em, meets the rooster and learns who “�
   await expect(page.getByRole("heading", { name: "Khám phá xong!" })).toBeVisible();
 });
 
+test("a 9-year-old in Xưởng Thước Đo reads a fraction, then shades 3/4 of a cake — two slices are not enough", async ({ page }) => {
+  await restoreChild(page, "Vy", 9, ["rung-cong-tru", "bai-hinh-khoi", "nui-nhan-chia", "cho-dong-ho"]);
+  await page.getByRole("button", { name: /Đảo Số Học/ }).click();
+  await page.getByRole("button", { name: /Xưởng Thước Đo/ }).click();
+  await listenToStory(page, "Xưởng Thước Đo", /Hải Ly Thợ Mộc Hộ Vệ/);
+  await page.getByRole("button", { name: "Khám phá" }).click();
+  const next = page.getByRole("button", { name: /^Tiếp ▶/ });
+  await expect(next).toBeVisible();
+  while (await next.isVisible()) await next.click();
+  await page.getByRole("button", { name: "1/3" }).click();
+  await page.getByRole("button", { name: "Phần 1", exact: true }).click();
+  await page.getByRole("button", { name: "Phần 2", exact: true }).click();
+  await page.getByRole("button", { name: "Xong" }).click();
+  await expect(page.getByText("Đã tô 2 / 4 phần")).toBeVisible();
+  await page.getByRole("button", { name: "Phần 3", exact: true }).click();
+  await page.getByRole("button", { name: "Xong" }).click();
+  await expect(page.getByRole("heading", { name: "Khám phá xong!" })).toBeVisible();
+});
+
 test("a 7-year-old in Xưởng Thước Đo picks the unit, then reads a pencil off the ruler", async ({ page }) => {
   await restoreChild(page, "Su", 7, ["rung-cong-tru", "bai-hinh-khoi", "nui-nhan-chia", "cho-dong-ho"]);
   await page.getByRole("button", { name: /Đảo Số Học/ }).click();
