@@ -5,6 +5,10 @@ const PORT = 5199;
 export default defineConfig({
   testDir: "e2e",
   timeout: 60_000,
+  // Trên CI: thử lại 1 lần (máy CI chậm hơn, test có hẹn giờ đôi khi chập chờn) và báo lỗi thành annotation của GitHub
+  // (xem được công khai, không cần đăng nhập để tải log).
+  retries: process.env.CI ? 1 : 0,
+  reporter: process.env.CI ? [["github"], ["list"], ["html", { open: "never" }]] : "list",
   use: { baseURL: `http://localhost:${PORT}`, trace: "retain-on-failure" },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },
