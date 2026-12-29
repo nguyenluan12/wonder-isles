@@ -2,7 +2,7 @@ import { z } from "zod";
 import { findDay, shiftPhrase, weekdayOf, WEEKDAYS } from "./calendar";
 import { DIR_WORDS, DIRS, directionOf, placeAsset, stepsPhrase, walkTo } from "./compass";
 import { hashString, mulberry32, shuffle } from "../lib/random";
-import { SPOT_THEME_IDS, SPOT_THEMES, spotPictures, type SpotTheme } from "./spot";
+import { SPOT_GLYPH_THEMES, SPOT_THEME_IDS, SPOT_THEMES, spotPictures, type SpotTheme } from "./spot";
 import { shortestPath } from "./codepath";
 import { RULER_MAX_CM } from "./payloads";
 import { RULER_THINGS, rulerHints, rulerPrompt, rulerThing, rulerWrongValues } from "./ruler";
@@ -671,7 +671,7 @@ function toItemCore(q: CustomQuestion, tier: Tier, skillId: string): Item | null
         promptLang: lang,
         minigame: "spot-difference",
         hints: ["So từng ô của hai tranh, từ trên xuống dưới.", "Có ô đổi hình, có ô mất hình hoặc thêm hình.", "Chạm vào ô đang sáng nhé!"],
-        payload: { cols: s.cols, rows: s.rows, ...spotPictures(mulberry32(s.seed), s.cols, s.rows, s.diffs, SPOT_THEMES[s.theme]), ...en },
+        payload: { cols: s.cols, rows: s.rows, ...spotPictures(mulberry32(s.seed), s.cols, s.rows, s.diffs, SPOT_THEMES[s.theme]), ...(SPOT_GLYPH_THEMES.includes(s.theme) ? { glyphs: true as const } : {}), ...en },
       };
     }
     case "size": {
@@ -998,8 +998,8 @@ const LAB_PART = /^thí\s*nghiệm\s*:\s*(nổi|chìm|hút|không\s*hút|tan(?:\
 /** "lập trình: 4x3; thỏ 3,1; cà rốt 1,4; đá 2,2 3,3" — hàng, cột tính từ 1. */
 const CODE_PART = /^lập\s*trình\s*:\s*(\d)\s*[x×]\s*(\d)\s*;\s*thỏ\s*(\d)\s*,\s*(\d)\s*;\s*cà\s*rốt\s*(\d)\s*,\s*(\d)\s*(?:;\s*đá\s*((?:\d\s*,\s*\d\s*)+))?(;\s*trường)?$/iu;
 /** "điểm khác: 3x3, 2 chỗ, con vật" (chủ đề: hình khối · con vật · hoa quả/trái cây · đồ chơi; bỏ trống = hình khối). */
-const SPOT_PART = /^điểm\s*khác\s*:\s*(\d)\s*[x×]\s*(\d)\s*,\s*(\d)\s*chỗ(?:\s*,\s*(hình khối|hình|con vật|hoa quả|trái cây|đồ chơi))?$/iu;
-const SPOT_THEME_WORDS: Record<string, SpotTheme> = { "hình khối": "shapes", hình: "shapes", "con vật": "animals", "hoa quả": "fruits", "trái cây": "fruits", "đồ chơi": "toys" };
+const SPOT_PART = /^điểm\s*khác\s*:\s*(\d)\s*[x×]\s*(\d)\s*,\s*(\d)\s*chỗ(?:\s*,\s*(hình khối|hình|con vật|hoa quả|trái cây|đồ chơi|chữ cái|chữ))?$/iu;
+const SPOT_THEME_WORDS: Record<string, SpotTheme> = { "hình khối": "shapes", hình: "shapes", "con vật": "animals", "hoa quả": "fruits", "trái cây": "fruits", "đồ chơi": "toys", "chữ cái": "letters", chữ: "letters" };
 /** "xếp cỡ: 4 gấu bông / nhỏ trước", "xếp cỡ: 5 tháp / cao trước" (thấp/nhỏ trước = từ nhỏ đến lớn). */
 const SIZE_PART = /^xếp\s*cỡ\s*:\s*(\d)\s*(.*?)\s*\/\s*(nhỏ|lớn|to|thấp|cao)\s*trước$/iu;
 /** "chia đều: 12 / 3", "chia đều: 14 quả táo / 4 bạn". */
@@ -1393,7 +1393,7 @@ const SharedQuestionSchema = z.object({
   spell: z.object({ letters: z.array(z.string().max(3)).max(8), distractors: z.array(z.string().max(3)).max(4) }).optional(),
   fraction: z.object({ parts: z.number(), num: z.number(), den: z.number(), shape: z.enum(["circle", "bar"]) }).optional(),
   code: z.object({ cols: z.number().int(), rows: z.number().int(), start: z.tuple([z.number().int(), z.number().int()]), goal: z.tuple([z.number().int(), z.number().int()]), walls: z.array(z.tuple([z.number().int(), z.number().int()])).max(30), scene: z.literal("school").optional() }).optional(),
-  spot: z.object({ cols: z.number().int(), rows: z.number().int(), diffs: z.number().int(), theme: z.enum(["shapes", "animals", "fruits", "toys"]), seed: z.number().int() }).optional(),
+  spot: z.object({ cols: z.number().int(), rows: z.number().int(), diffs: z.number().int(), theme: z.enum(["shapes", "animals", "fruits", "toys", "letters"]), seed: z.number().int() }).optional(),
   size: z.object({ count: z.number().int(), order: z.enum(["small-first", "big-first"]), tower: z.boolean().optional(), name: z.string().max(30).optional() }).optional(),
   share: z.object({ total: z.number().int(), groups: z.number().int(), name: z.string().max(30).optional() }).optional(),
   calendar: z

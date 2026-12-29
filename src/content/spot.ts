@@ -6,7 +6,11 @@ export const SPOT_THEMES = {
   animals: ["cat", "dog", "rabbit", "bird", "fish", "duck", "pig", "cow"],
   fruits: ["apple", "banana", "orange", "watermelon", "strawberry"],
   toys: ["teddy", "ball", "kite", "drum", "balloon", "bus", "boat", "crayon"],
+  /** Chữ dễ nhầm — ô là chữ, không phải hình (`glyphs`). */
+  letters: ["b", "d", "p", "q"],
 } as const satisfies Record<string, readonly string[]>;
+/** Chủ đề mà ô là chữ. */
+export const SPOT_GLYPH_THEMES: readonly SpotTheme[] = ["letters"];
 export type SpotTheme = keyof typeof SPOT_THEMES;
 export const SPOT_THEME_IDS = Object.keys(SPOT_THEMES) as SpotTheme[];
 

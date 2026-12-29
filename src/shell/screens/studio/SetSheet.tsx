@@ -406,7 +406,7 @@ function SpotSheet({ q }: { q: CustomQuestion }) {
   const grid = (cells: (string | null)[]) => (
     <div className="sheet-spot-pic" style={{ gridTemplateColumns: `repeat(${p.cols}, 1.8rem)` }}>
       {cells.map((a, i) => (
-        <span key={i}>{a && <Asset k={a} size="sm" decorative />}</span>
+        <span key={i}>{a && (p.glyphs ? <b className="sheet-glyph">{a}</b> : <Asset k={a} size="sm" decorative />)}</span>
       ))}
     </div>
   );

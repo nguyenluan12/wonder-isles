@@ -754,7 +754,7 @@
     "kind_spot": "Tìm điểm khác",
     "help_spot": "Hai bức tranh gần giống nhau; bé chạm những chỗ khác ở tranh bên phải",
     "problem_spot": "Lưới 2–5 cột, 2–4 hàng, 1–5 chỗ khác.",
-    "pasteEx_spot": "| điểm khác: 3x3, 2 chỗ, con vật — chủ đề: hình khối, con vật, hoa quả, đồ chơi",
+    "pasteEx_spot": "| điểm khác: 3x3, 2 chỗ, con vật — chủ đề: hình khối, con vật, hoa quả, đồ chơi, chữ cái",
     "spotCols": "Số cột:",
     "spotRows": "Số hàng:",
     "spotDiffs": "Số chỗ khác:",
@@ -789,7 +789,8 @@
     "codeTool_start_school": "👧 Bạn nhỏ",
     "codeTool_goal_school": "🏫 Trường",
     "codeTool_wall_school": "🌳 Cây (chạm lại để bỏ)",
-    "codeSheet_school": "Em vẽ mũi tên vào các ô để đưa bạn nhỏ tới trường (mỗi mũi tên đi 1 ô, không đi qua hàng cây)."
+    "codeSheet_school": "Em vẽ mũi tên vào các ô để đưa bạn nhỏ tới trường (mỗi mũi tên đi 1 ô, không đi qua hàng cây).",
+    "spotTheme_letters": "Chữ dễ nhầm (b d p q)"
   },
   "guide": {
     "title": "Góc phụ huynh có gì?",

@@ -1417,6 +1417,15 @@ describe("spot-the-difference questions", () => {
     expect(previewItem(spotQ({ cols: 3, rows: 3, diffs: 2, theme: "fruits", seed: 43 }))!.payload).not.toEqual(item.payload);
   });
 
+  it("can compare look-alike letters (b d p q)", () => {
+    const item = previewItem(spotQ({ cols: 3, rows: 3, diffs: 2, theme: "letters", seed: 7 }))!;
+    const p = item.payload as { left: (string | null)[]; glyphs?: boolean };
+    expect(p.glyphs).toBe(true);
+    for (const a of p.left) if (a) expect(["b", "d", "p", "q"]).toContain(a);
+    expect(validateItem(item).ok).toBe(true);
+    expect(parsePastedQuestions("| điểm khác: 3x3, 2 chỗ, chữ cái").questions[0].spot!.theme).toBe("letters");
+  });
+
   it("needs a 2–5 × 2–4 grid and 1–5 differences", () => {
     expect(questionProblem(spotQ({ cols: 6, rows: 3, diffs: 2, theme: "shapes", seed: 1 }))).toBe("spot");
     expect(questionProblem(spotQ({ cols: 2, rows: 2, diffs: 5, theme: "shapes", seed: 1 }))).toBe("spot");

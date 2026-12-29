@@ -2119,4 +2119,4 @@ button.sd-cell { cursor: pointer; }
 .sheet-code-boxes { display: flex; gap: 6px; margin: 6px 0; }
 .sheet-code-boxes span { width: 1.8rem; height: 1.8rem; border: 2px solid #334155; border-radius: 6px; }
 .sd-glyph { font-size: clamp(2rem, 10vw, 3.2rem); font-weight: 800; color: #1e3a8a; line-height: 1; }
-
+.sheet-glyph { font-size: 1.3rem; font-weight: 800; }
