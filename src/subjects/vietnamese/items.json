@@ -23436,5 +23436,425 @@
         }
       ]
     }
+  },
+  {
+    "id": "vi5.mam.046",
+    "skillId": "vi.reading",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "pick-all",
+    "prompt": "Nghe truyện rồi chạm vào TẤT CẢ món bà cho bé, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại truyện thật chậm nhé.",
+      "Bà cho bé ba món.",
+      "Chọn: táo, chuối, bánh."
+    ],
+    "passage": "Bà đi chợ về. Bà cho bé một quả táo, một quả chuối và một cái bánh. Bé cảm ơn bà.",
+    "passageLang": "vi-VN",
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "asset": "apple",
+          "text": "táo",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "asset": "fish",
+          "text": "cá",
+          "ok": false
+        },
+        {
+          "id": "c2",
+          "asset": "banana",
+          "text": "chuối",
+          "ok": true
+        },
+        {
+          "id": "c3",
+          "asset": "cake",
+          "text": "bánh",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "asset": "ball",
+          "text": "quả bóng",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi5.mam.047",
+    "skillId": "vi.reading",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "order-sequence",
+    "prompt": "Nghe truyện rồi xếp lại cho đúng thứ tự nhé — chạm vào chữ để nghe:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại truyện từ đầu, việc nào kể trước?",
+      "Tìm những từ chỉ thời gian: “đầu tiên”, “rồi”, “cuối cùng”…",
+      "Mèo thức dậy → Mèo rửa mặt → Mèo ăn cá"
+    ],
+    "passage": "Mèo con thức dậy. Mèo con rửa mặt thật sạch. Rồi mèo con ăn cá.",
+    "passageLang": "vi-VN",
+    "payload": {
+      "tokens": [
+        "Mèo thức dậy",
+        "Mèo rửa mặt",
+        "Mèo ăn cá"
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "vi5.choi.045",
+    "skillId": "vi.reading",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "order-sequence",
+    "prompt": "Đọc truyện rồi xếp các việc theo đúng thứ tự nhé:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại truyện từ đầu, việc nào kể trước?",
+      "Tìm những từ chỉ thời gian: “đầu tiên”, “rồi”, “cuối cùng”…",
+      "Ra vườn → Đào hố → Đặt cây xuống hố → Lấp đất → Tưới nước"
+    ],
+    "passage": "Sáng chủ nhật, Minh cùng bố ra vườn. Đầu tiên, hai bố con đào một cái hố nhỏ. Minh đặt cây bưởi con xuống hố. Bố lấp đất lại. Cuối cùng, Minh tưới nước cho cây.",
+    "passageLang": "vi-VN",
+    "payload": {
+      "tokens": [
+        "Ra vườn",
+        "Đào hố",
+        "Đặt cây xuống hố",
+        "Lấp đất",
+        "Tưới nước"
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "vi5.choi.046",
+    "skillId": "vi.reading",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "drag-match",
+    "prompt": "Đọc truyện rồi nối mỗi bạn với việc bạn ấy thích làm:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại từng câu: mỗi câu nói về một bạn.",
+      "Thỏ trắng đọc sách.",
+      "Thỏ → đọc sách · Sóc → vẽ tranh · Gấu → hát"
+    ],
+    "passage": "Ở lớp học trong rừng, thỏ trắng rất chăm đọc sách. Sóc nâu thích vẽ tranh, vẽ cả cây và mây. Còn gấu con thì hát suốt ngày. Cuối năm, ba bạn cùng làm một buổi biểu diễn thật vui.",
+    "passageLang": "vi-VN",
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "asset": "rabbit"
+          },
+          "right": {
+            "text": "đọc sách"
+          }
+        },
+        {
+          "left": {
+            "asset": "squirrel"
+          },
+          "right": {
+            "text": "vẽ tranh"
+          }
+        },
+        {
+          "left": {
+            "asset": "bear"
+          },
+          "right": {
+            "text": "hát"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi5.choi.047",
+    "skillId": "vi.reading",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "pick-all",
+    "prompt": "Đọc truyện rồi chọn TẤT CẢ thứ hai mẹ con mua ở chợ, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại truyện thật chậm nhé.",
+      "Tìm câu “Hai mẹ con mua…”.",
+      "Chọn: cà chua, cá, rau muống."
+    ],
+    "passage": "Mẹ đưa Hoa đi chợ. Hoa giúp mẹ xách giỏ. Hai mẹ con mua cà chua, một con cá và một bó rau muống. Về nhà, Hoa nhặt rau giúp mẹ.",
+    "passageLang": "vi-VN",
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "text": "cà chua",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "chuối",
+          "ok": false
+        },
+        {
+          "id": "c2",
+          "text": "cá",
+          "ok": true
+        },
+        {
+          "id": "c3",
+          "text": "trứng",
+          "ok": false
+        },
+        {
+          "id": "c4",
+          "text": "rau muống",
+          "ok": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi5.choi.048",
+    "skillId": "vi.reading",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "order-sequence",
+    "prompt": "Đọc truyện rồi xếp các việc theo đúng thứ tự nhé:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại truyện từ đầu, việc nào kể trước?",
+      "Tìm những từ chỉ thời gian: “đầu tiên”, “rồi”, “cuối cùng”…",
+      "Trời mưa to → Ếch trú trên lá sen → Mưa tạnh → Cầu vồng hiện ra → Ếch xuống ao bơi"
+    ],
+    "passage": "Trời đổ mưa to. Ếch con nhảy lên một chiếc lá sen để trú mưa. Một lúc sau, mưa tạnh. Cầu vồng hiện ra trên mặt ao. Ếch con vui quá, nhảy tùm xuống nước bơi cùng các bạn.",
+    "passageLang": "vi-VN",
+    "payload": {
+      "tokens": [
+        "Trời mưa to",
+        "Ếch trú trên lá sen",
+        "Mưa tạnh",
+        "Cầu vồng hiện ra",
+        "Ếch xuống ao bơi"
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "vi5.choi.049",
+    "skillId": "vi.reading",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "pick-all",
+    "prompt": "Đọc truyện rồi chọn TẤT CẢ điều đúng về chú chó Mực, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại truyện thật chậm nhé.",
+      "Mỗi câu đúng đều có trong truyện; câu sai thì truyện nói khác.",
+      "Chọn: Mực canh nhà giỏi, Ban ngày Mực nằm ở hiên, Mực sủa khi có người lạ."
+    ],
+    "passage": "Nhà bé Tí có chú chó Mực canh nhà rất giỏi. Ban ngày, Mực nằm ngủ ở hiên. Đêm đến, Mực đi quanh sân. Hễ có người lạ, Mực sủa vang. Mực quý bé Tí nhất nhà.",
+    "passageLang": "vi-VN",
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "text": "Mực canh nhà giỏi",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "Ban ngày Mực nằm ở hiên",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "text": "Mực sợ bé Tí",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "text": "Mực sủa khi có người lạ",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "text": "Ban đêm Mực ngủ trong bếp",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi5.tan.055",
+    "skillId": "vi.reading",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Đọc truyện rồi xếp các việc theo đúng thứ tự nhé:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại truyện từ đầu, việc nào kể trước?",
+      "Tìm những từ chỉ thời gian: “đầu tiên”, “rồi”, “cuối cùng”…",
+      "Hạn hán, lúa héo → Cả làng họp bàn → Đào mương dẫn nước → Lúa xanh tốt lại → Làng mở hội mừng được mùa"
+    ],
+    "passage": "Năm ấy trời hạn hán lâu ngày, ruộng nứt nẻ, lúa héo vàng. Ông trưởng làng họp bà con lại bàn cách cứu lúa. Cả làng cùng nhau đào một con mương dẫn nước từ suối về. Có nước, lúa xanh tốt trở lại. Mùa thu năm đó, làng được mùa lớn và mở hội ăn mừng.",
+    "passageLang": "vi-VN",
+    "payload": {
+      "tokens": [
+        "Hạn hán, lúa héo",
+        "Cả làng họp bàn",
+        "Đào mương dẫn nước",
+        "Lúa xanh tốt lại",
+        "Làng mở hội mừng được mùa"
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "vi5.tan.056",
+    "skillId": "vi.reading",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "drag-match",
+    "prompt": "Đọc truyện rồi nối mỗi việc với kết quả của nó:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Tìm các từ nối “nên”, “nhờ”, “có… thì…” trong truyện.",
+      "Hạn hán làm ruộng nứt nẻ; đào mương thì có nước.",
+      "Trời hạn hán → Ruộng nứt nẻ · Đào mương → Nước từ suối về · Lúa xanh tốt → Làng được mùa"
+    ],
+    "passage": "Năm ấy trời hạn hán lâu ngày, ruộng nứt nẻ, lúa héo vàng. Cả làng cùng nhau đào một con mương dẫn nước từ suối về. Có nước, lúa xanh tốt trở lại. Mùa thu năm đó, làng được mùa lớn.",
+    "passageLang": "vi-VN",
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "Trời hạn hán lâu ngày"
+          },
+          "right": {
+            "text": "Ruộng nứt nẻ"
+          }
+        },
+        {
+          "left": {
+            "text": "Cả làng đào mương"
+          },
+          "right": {
+            "text": "Nước từ suối chảy về"
+          }
+        },
+        {
+          "left": {
+            "text": "Lúa xanh tốt trở lại"
+          },
+          "right": {
+            "text": "Làng được mùa lớn"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi5.tan.057",
+    "skillId": "vi.reading",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "pick-all",
+    "prompt": "Đọc đoạn văn rồi chọn TẤT CẢ chi tiết tả cô giáo, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại truyện thật chậm nhé.",
+      "Đoạn văn tả tóc, mắt và giọng của cô.",
+      "Chọn: Mái tóc dài, Đôi mắt hiền, Giọng nói ấm áp."
+    ],
+    "passage": "Cô giáo em có mái tóc dài buộc gọn sau gáy. Đôi mắt cô hiền như mắt mẹ. Giọng cô ấm áp, mỗi khi cô giảng bài cả lớp đều im phăng phắc. Sáng nào cô cũng đến lớp sớm để mở cửa sổ đón nắng.",
+    "passageLang": "vi-VN",
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "text": "Mái tóc dài",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "Đeo kính cận",
+          "ok": false
+        },
+        {
+          "id": "c2",
+          "text": "Đôi mắt hiền",
+          "ok": true
+        },
+        {
+          "id": "c3",
+          "text": "Giọng nói ấm áp",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "text": "Hay đi xe đạp",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi5.tan.058",
+    "skillId": "vi.reading",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "pick-all",
+    "prompt": "Đọc truyện rồi chọn TẤT CẢ điều em có thể suy ra về bạn Khang, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại truyện thật chậm nhé.",
+      "Suy ra từ việc Khang làm: nhặt, lau khô, dắt em đi rửa tay.",
+      "Chọn: Khang tốt bụng, Khang biết giúp em nhỏ, Khang cẩn thận, chu đáo."
+    ],
+    "passage": "Giờ ra chơi, Khang thấy một em lớp Một đứng khóc vì làm rơi hộp bút xuống rãnh nước. Khang xắn tay áo, cúi xuống nhặt hộp bút lên, lau khô rồi đưa cho em. Khang còn dắt em lên phòng cô phụ trách để rửa tay.",
+    "passageLang": "vi-VN",
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "text": "Khang tốt bụng",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "Khang biết giúp em nhỏ",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "text": "Khang làm rơi hộp bút",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "text": "Khang cẩn thận, chu đáo",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "text": "Khang không thích em lớp Một",
+          "ok": false
+        }
+      ]
+    }
   }
 ]
