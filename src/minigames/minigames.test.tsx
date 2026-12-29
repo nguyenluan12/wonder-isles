@@ -1555,3 +1555,44 @@ describe("tone-mark", () => {
     expect(validateItem(makeItem("tone-mark", { word: "hòa" })).ok).toBe(false);
   });
 });
+
+describe("picture-graph", () => {
+  const fruit = { rows: [{ asset: "apple", name: "táo", count: 3 }, { asset: "banana", name: "chuối", count: 2 }] };
+
+  it("scatters the things; tapping a row's cells fills it; Xong checks every row", () => {
+    const { onAnswer } = renderPlugin(makeItem("picture-graph", fruit));
+    expect(document.querySelectorAll(".pg-thing")).toHaveLength(5);
+    const apples = screen.getByRole("group", { name: "Hàng táo" });
+    const bananas = screen.getByRole("group", { name: "Hàng chuối" });
+    fireEvent.click(within(apples).getByRole("button", { name: "Ô 3" }));
+    expect(apples).toHaveAttribute("data-filled", "3");
+    fireEvent.click(within(bananas).getByRole("button", { name: "Ô 3" }));
+    fireEvent.click(screen.getByRole("button", { name: "Xong" }));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "graph.count" });
+    // Chạm lại ô cuối đã tô thì bỏ bớt một ô.
+    fireEvent.click(within(bananas).getByRole("button", { name: "Ô 3" }));
+    expect(bananas).toHaveAttribute("data-filled", "2");
+    fireEvent.click(screen.getByRole("button", { name: "Xong" }));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: true });
+  });
+
+  it("lets the child tick things off while counting", () => {
+    renderPlugin(makeItem("picture-graph", fruit));
+    const first = screen.getAllByRole("button", { name: /^táo/ })[0]!;
+    fireEvent.click(first);
+    expect(first).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("hint 3 shows how many cells each row needs", () => {
+    renderPlugin(makeItem("picture-graph", fruit), 3);
+    const apples = screen.getByRole("group", { name: "Hàng táo" });
+    expect(within(apples).getAllByRole("button").filter((b) => b.getAttribute("data-hint") === "true")).toHaveLength(3);
+  });
+
+  it("takes 2–4 rows of 0–8 things, all different pictures", () => {
+    expect(validateItem(makeItem("picture-graph", fruit)).ok).toBe(true);
+    expect(validateItem(makeItem("picture-graph", { rows: [fruit.rows[0]] })).ok).toBe(false);
+    expect(validateItem(makeItem("picture-graph", { rows: [fruit.rows[0], { ...fruit.rows[0], name: "táo xanh" }] })).ok).toBe(false);
+    expect(validateItem(makeItem("picture-graph", { rows: [fruit.rows[0], { ...fruit.rows[1], count: 9 }] })).ok).toBe(false);
+  });
+});

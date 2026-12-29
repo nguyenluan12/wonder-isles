@@ -182,6 +182,15 @@ export const BodyMapPayloadSchema = z
   .object({ asks: z.array(z.enum(BODY_PART_IDS)).min(1).max(4), lang: z.enum(["vi-VN", "en-US"]).optional() })
   .refine((p) => new Set(p.asks).size === p.asks.length, "each part asked once");
 
+/** Biểu đồ tranh: 2–4 hàng (hình khác nhau), mỗi hàng 0–`GRAPH_MAX` đồ vật; tổng ít nhất 1. */
+export const GRAPH_MAX = 8;
+export const PictureGraphPayloadSchema = z
+  .object({
+    rows: z.array(z.object({ asset: z.string().min(1), name: z.string().min(1), count: z.number().int().min(0).max(GRAPH_MAX) })).min(2).max(4),
+  })
+  .refine((p) => new Set(p.rows.map((r) => r.asset)).size === p.rows.length, "each row a different picture")
+  .refine((p) => p.rows.some((r) => r.count > 0), "something to count");
+
 /** Đặt dấu thanh: một tiếng (có dấu đúng chỗ theo quy tắc mới) và hình tùy chọn. */
 export const ToneMarkPayloadSchema = z
   .object({ word: z.string().min(1).max(8).regex(/^\p{L}+$/u), asset: z.string().min(1).optional() })
@@ -468,4 +477,5 @@ export const PAYLOAD_SCHEMAS: Record<MiniGameType, z.ZodType> = {
   "melt-lab": MeltLabPayloadSchema,
   "place-it": PlaceItPayloadSchema,
   "tone-mark": ToneMarkPayloadSchema,
+  "picture-graph": PictureGraphPayloadSchema,
 };

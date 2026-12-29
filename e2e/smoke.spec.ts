@@ -91,6 +91,19 @@ async function answerUntil(page: Page, done: () => Promise<boolean>, maxTaps = 8
       await page.waitForTimeout(150);
       continue;
     }
+    const graph = page.locator(".picture-graph:not([data-solved])").first();
+    if (await graph.isVisible().catch(() => false)) {
+      // Không biết số đúng: đếm đồ vật theo tên hàng trong cảnh rồi tô.
+      const rows = graph.locator(".pg-row");
+      for (let r = 0; r < (await rows.count()); r++) {
+        const name = ((await rows.nth(r).getAttribute("aria-label")) ?? "").replace(/^Hàng /, "");
+        const n = await graph.locator(".pg-thing").evaluateAll((els, nm) => els.filter((e) => (e.getAttribute("aria-label") ?? "").replace(/ \d+$/, "") === nm).length, name);
+        if (n > 0) await rows.nth(r).locator(".pg-cell").nth(n - 1).click({ timeout: 2000 }).catch(() => {});
+      }
+      await graph.getByRole("button", { name: "Xong" }).click({ timeout: 2000 }).catch(() => {});
+      await page.waitForTimeout(150);
+      continue;
+    }
     const toneMark = page.locator(".tone-mark:not([data-solved])").first();
     if (await toneMark.isVisible().catch(() => false)) {
       await toneMark.locator('.tm-tone[data-right="true"]').click({ timeout: 2000 }).catch(() => {});

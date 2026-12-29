@@ -64,6 +64,10 @@ export function DevGallery() {
         <BuildDemo seed={2} hintLevel={0} />
         <BuildDemo seed={7} hintLevel={3} />
       </section>
+      <section className="dev-graph">
+        <h2>Biểu đồ tranh</h2>
+        <GraphDemo />
+      </section>
       <section className="dev-tone">
         <h2>Đặt dấu thanh</h2>
         <ToneDemo word="cá" asset="fish" hint={0} />
@@ -260,6 +264,18 @@ function BuildDemo({ seed, hintLevel }: { seed: number; hintLevel: 0 | 3 }) {
   const { Component } = getPlugin("shape-build");
   const item = shapeBuildItem("math.shapes", "choi", 5, mulberry32(seed));
   return <Component item={item} tier="choi" hintLevel={hintLevel} onAnswer={() => undefined} />;
+}
+
+function GraphDemo() {
+  const { Component } = getPlugin("picture-graph");
+  const rows = [
+    { asset: "apple", name: "táo", count: 5 },
+    { asset: "banana", name: "chuối", count: 3 },
+    { asset: "grapes", name: "nho", count: 7 },
+    { asset: "mango", name: "xoài", count: 2 },
+  ];
+  const item = { id: "dev.graph", skillId: "math.compare", tier: "choi", difficulty: 5, minigame: "picture-graph", prompt: "?", hints: ["", "", ""], payload: { rows } };
+  return <Component item={item as never} tier="choi" hintLevel={3} onAnswer={() => undefined} />;
 }
 
 function ToneDemo({ word, asset, hint }: { word: string; asset: string; hint: 0 | 3 }) {

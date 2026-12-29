@@ -147,7 +147,8 @@
     "body_part": "Chơi “Simon bảo”: “Simon bảo chạm vào mũi… vào đầu gối…” — đổi vai cho con làm Simon; khi tắm, gọi tên từng bộ phận con đang rửa.",
     "place_wrong": "Chơi “giấu đồ chơi”: bố mẹ giấu gấu bông dưới gối, trên ghế, trong hộp — con tìm rồi nói “gấu ở DƯỚI cái gối”; đổi vai cho con giấu.",
     "tone_mark": "Đọc kéo dài một tiếng rồi đổi dấu: ca – cá – cà – cả – cã – cạ. Cho con đưa tay theo giọng: sắc đi lên, huyền đi xuống, nặng dằn xuống.",
-    "tone_hoi-nga": "Hỏi đọc như hỏi lại (giọng uốn xuống rồi lên nhẹ), ngã đọc như bị vấp (giọng gãy rồi vút lên). Tập vài cặp: cửa – cữa? (chỉ “cửa” đúng), sữa – sửa, nghỉ – nghĩ."
+    "tone_hoi-nga": "Hỏi đọc như hỏi lại (giọng uốn xuống rồi lên nhẹ), ngã đọc như bị vấp (giọng gãy rồi vút lên). Tập vài cặp: cửa – cữa? (chỉ “cửa” đúng), sữa – sửa, nghỉ – nghĩ.",
+    "graph_count": "Đổ một nắm đồ chơi ra bàn, cùng con xếp thành hàng theo loại (ô tô một hàng, gấu một hàng) rồi đếm: hàng nào dài nhất là nhiều nhất. Đếm xong đồ nào thì đẩy sang một bên để khỏi đếm lại."
   },
   "errorTags": {
     "add_forgot-carry": "Quên nhớ khi cộng",
@@ -297,7 +298,8 @@
     "body_part": "Chạm nhầm bộ phận cơ thể",
     "place_wrong": "Nhầm vị trí trên – dưới – trong – bên cạnh",
     "tone_mark": "Chọn nhầm dấu thanh khi đặt dấu",
-    "tone_hoi-nga": "Nhầm dấu hỏi với dấu ngã"
+    "tone_hoi-nga": "Nhầm dấu hỏi với dấu ngã",
+    "graph_count": "Đếm chưa đúng khi tô biểu đồ tranh"
   },
   "studio": {
     "tab": "Soạn bài",

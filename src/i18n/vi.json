@@ -259,7 +259,10 @@
     "toneShort_huyen": "huyền",
     "toneShort_hoi": "hỏi",
     "toneShort_nga": "ngã",
-    "toneShort_nang": "nặng"
+    "toneShort_nang": "nặng",
+    "graphScene": "Các đồ vật cần đếm",
+    "graphRow": "Hàng {{name}}",
+    "graphCell": "Ô {{n}}"
   },
   "placement": {
     "title": "Kiểm tra hành trang!",

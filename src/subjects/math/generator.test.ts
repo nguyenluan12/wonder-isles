@@ -454,3 +454,27 @@ describe("put the thing in its place (Mầm)", () => {
     expect(Array.from({ length: 100 }, (_, seed) => generateMath({ skillId: "math.shapes", tier: "choi", difficulty: 3, count: 1, seed })[0]!).some((i) => i.minigame === "place-it")).toBe(false);
   });
 });
+
+describe("picture graphs (Chồi, comparing numbers)", () => {
+  type P = { rows: { asset: string; name: string; count: number }[] };
+  const items = (difficulty: Difficulty, n = 300) =>
+    Array.from({ length: n }, (_, seed) => generateMath({ skillId: "math.compare", tier: "choi", difficulty, count: 1, seed })[0]!).filter((i) => i.minigame === "picture-graph");
+
+  it("now and then asks to count and fill a picture graph — more rows and bigger counts as levels rise", () => {
+    for (const d of [1, 3, 5] as const) {
+      const got = items(d);
+      expect(got.length, `d${d}`).toBeGreaterThan(20);
+      for (const item of got) {
+        const r = validateItem(item);
+        expect(r.ok, r.ok ? "" : r.error).toBe(true);
+        const p = item.payload as P;
+        if (d === 1) {
+          expect(p.rows).toHaveLength(2);
+          expect(Math.max(...p.rows.map((x) => x.count))).toBeLessThanOrEqual(4);
+        }
+      }
+    }
+    expect(items(5).some((i) => (i.payload as P).rows.length === 4)).toBe(true);
+    expect(Array.from({ length: 100 }, (_, seed) => generateMath({ skillId: "math.compare", tier: "mam", difficulty: 3, count: 1, seed })[0]!).some((i) => i.minigame === "picture-graph")).toBe(false);
+  });
+});

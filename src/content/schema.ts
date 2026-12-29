@@ -43,6 +43,7 @@ export const MiniGameTypeSchema = z.enum([
   "melt-lab",
   "place-it",
   "tone-mark",
+  "picture-graph",
 ]);
 
 /** Một nhóm hình lặp lại, vd. 3 quả táo. */
