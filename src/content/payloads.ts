@@ -303,6 +303,8 @@ export const GRAPH_MAX = 8;
 export const PictureGraphPayloadSchema = z
   .object({
     rows: z.array(z.object({ asset: z.string().min(1), name: z.string().min(1), count: z.number().int().min(0).max(GRAPH_MAX) })).min(2).max(4),
+    /** "en-US": chữ trên màn bằng tiếng Anh (đảo Ngôn Từ). */
+    lang: SpeechLangSchema.optional(),
   })
   .refine((p) => new Set(p.rows.map((r) => r.asset)).size === p.rows.length, "each row a different picture")
   .refine((p) => p.rows.some((r) => r.count > 0), "something to count");
@@ -455,6 +457,8 @@ export const ClockSetPayloadSchema = z.object({
   hour: z.number().int().min(1).max(12),
   minute: z.number().int().min(0).max(55).multipleOf(5),
   move: z.enum(["hour", "both"]),
+  /** "en-US": chữ trên màn bằng tiếng Anh (đảo Ngôn Từ). */
+  lang: SpeechLangSchema.optional(),
 });
 
 /** Chạm để đếm: 1–3 nhóm đồ vật (tổng ≤ 10), bé chạm từng cái để đếm rồi chọn số trong `choices` (có tổng, không trùng). */

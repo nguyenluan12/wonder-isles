@@ -17743,7 +17743,8 @@
     "payload": {
       "hour": 3,
       "minute": 0,
-      "move": "hour"
+      "move": "hour",
+      "lang": "en-US"
     }
   },
   {
@@ -17762,7 +17763,8 @@
     "payload": {
       "hour": 7,
       "minute": 0,
-      "move": "hour"
+      "move": "hour",
+      "lang": "en-US"
     }
   },
   {
@@ -17781,7 +17783,8 @@
     "payload": {
       "hour": 10,
       "minute": 0,
-      "move": "hour"
+      "move": "hour",
+      "lang": "en-US"
     }
   },
   {
@@ -17800,7 +17803,8 @@
     "payload": {
       "hour": 12,
       "minute": 0,
-      "move": "hour"
+      "move": "hour",
+      "lang": "en-US"
     }
   },
   {
@@ -17819,7 +17823,8 @@
     "payload": {
       "hour": 7,
       "minute": 30,
-      "move": "both"
+      "move": "both",
+      "lang": "en-US"
     }
   },
   {
@@ -17838,7 +17843,8 @@
     "payload": {
       "hour": 4,
       "minute": 30,
-      "move": "both"
+      "move": "both",
+      "lang": "en-US"
     }
   },
   {
@@ -17857,7 +17863,8 @@
     "payload": {
       "hour": 10,
       "minute": 15,
-      "move": "both"
+      "move": "both",
+      "lang": "en-US"
     }
   },
   {
@@ -17876,7 +17883,8 @@
     "payload": {
       "hour": 2,
       "minute": 15,
-      "move": "both"
+      "move": "both",
+      "lang": "en-US"
     }
   },
   {
@@ -17895,7 +17903,8 @@
     "payload": {
       "hour": 9,
       "minute": 0,
-      "move": "both"
+      "move": "both",
+      "lang": "en-US"
     }
   },
   {
@@ -22672,7 +22681,8 @@
           "name": "bananas",
           "count": 2
         }
-      ]
+      ],
+      "lang": "en-US"
     }
   },
   {
@@ -22705,7 +22715,8 @@
           "name": "ducks",
           "count": 1
         }
-      ]
+      ],
+      "lang": "en-US"
     }
   },
   {
@@ -22738,7 +22749,8 @@
           "name": "books",
           "count": 4
         }
-      ]
+      ],
+      "lang": "en-US"
     }
   },
   {
@@ -22776,7 +22788,8 @@
           "name": "frogs",
           "count": 2
         }
-      ]
+      ],
+      "lang": "en-US"
     }
   },
   {
@@ -23092,12 +23105,12 @@
     "tier": "mam",
     "difficulty": 1,
     "minigame": "size-order",
-    "prompt": "Tap the apples from small to big!",
-    "promptLang": "en-US",
+    "prompt": "Chạm các quả táo (apple) từ nhỏ đến lớn nhé — small to big!",
+    "promptLang": "vi-VN",
     "hints": [
-      "Small means little. Big means large.",
-      "Find the smallest one first.",
-      "Tap the shining one!"
+      "Small = nhỏ, big = lớn.",
+      "Tìm cái nhỏ nhất trước — the smallest!",
+      "Chạm vào cái đang sáng nhé!"
     ],
     "payload": {
       "asset": "apple",
@@ -23117,12 +23130,12 @@
     "tier": "mam",
     "difficulty": 2,
     "minigame": "size-order",
-    "prompt": "Tap the strawberries from big to small!",
-    "promptLang": "en-US",
+    "prompt": "Chạm các quả dâu (strawberry) từ lớn đến nhỏ nhé — big to small!",
+    "promptLang": "vi-VN",
     "hints": [
-      "Big means large. Small means little.",
-      "Find the biggest one first.",
-      "Tap the shining one!"
+      "Small = nhỏ, big = lớn.",
+      "Tìm cái lớn nhất trước — the biggest!",
+      "Chạm vào cái đang sáng nhé!"
     ],
     "payload": {
       "asset": "strawberry",
@@ -23142,12 +23155,12 @@
     "tier": "mam",
     "difficulty": 1,
     "minigame": "size-order",
-    "prompt": "Tap the fish from small to big!",
-    "promptLang": "en-US",
+    "prompt": "Chạm các con cá (fish) từ nhỏ đến lớn nhé — small to big!",
+    "promptLang": "vi-VN",
     "hints": [
-      "Small means little. Big means large.",
-      "Find the smallest one first.",
-      "Tap the shining one!"
+      "Small = nhỏ, big = lớn.",
+      "Tìm cái nhỏ nhất trước — the smallest!",
+      "Chạm vào cái đang sáng nhé!"
     ],
     "payload": {
       "asset": "fish",
@@ -23167,12 +23180,12 @@
     "tier": "choi",
     "difficulty": 2,
     "minigame": "size-order",
-    "prompt": "Tap the elephants from the biggest to the smallest!",
-    "promptLang": "en-US",
+    "prompt": "Chạm các con voi (elephant) từ lớn đến nhỏ nhé — big to small!",
+    "promptLang": "vi-VN",
     "hints": [
-      "Big means large. Small means little.",
-      "Find the biggest one first.",
-      "Tap the shining one!"
+      "Small = nhỏ, big = lớn.",
+      "Tìm cái lớn nhất trước — the biggest!",
+      "Chạm vào cái đang sáng nhé!"
     ],
     "payload": {
       "asset": "elephant",
@@ -23193,12 +23206,12 @@
     "tier": "choi",
     "difficulty": 2,
     "minigame": "size-order",
-    "prompt": "Tap the cats from the smallest to the biggest!",
-    "promptLang": "en-US",
+    "prompt": "Chạm các con mèo (cat) từ nhỏ đến lớn nhé — small to big!",
+    "promptLang": "vi-VN",
     "hints": [
-      "Small means little. Big means large.",
-      "Find the smallest one first.",
-      "Tap the shining one!"
+      "Small = nhỏ, big = lớn.",
+      "Tìm cái nhỏ nhất trước — the smallest!",
+      "Chạm vào cái đang sáng nhé!"
     ],
     "payload": {
       "asset": "cat",
@@ -23219,12 +23232,12 @@
     "tier": "choi",
     "difficulty": 2,
     "minigame": "size-order",
-    "prompt": "Tap the oranges from the biggest to the smallest!",
-    "promptLang": "en-US",
+    "prompt": "Chạm các quả cam (orange) từ lớn đến nhỏ nhé — big to small!",
+    "promptLang": "vi-VN",
     "hints": [
-      "Big means large. Small means little.",
-      "Find the biggest one first.",
-      "Tap the shining one!"
+      "Small = nhỏ, big = lớn.",
+      "Tìm cái lớn nhất trước — the biggest!",
+      "Chạm vào cái đang sáng nhé!"
     ],
     "payload": {
       "asset": "orange",
@@ -23245,12 +23258,12 @@
     "tier": "choi",
     "difficulty": 3,
     "minigame": "size-order",
-    "prompt": "Tap the towers from the shortest to the tallest!",
-    "promptLang": "en-US",
+    "prompt": "Chạm các tháp từ thấp đến cao nhé — from the shortest to the tallest!",
+    "promptLang": "vi-VN",
     "hints": [
-      "Short means not tall.",
-      "Find the shortest tower first.",
-      "Tap the shining one!"
+      "Short = thấp, tall = cao.",
+      "Tìm tháp thấp nhất trước — the shortest!",
+      "Chạm vào tháp đang sáng nhé!"
     ],
     "payload": {
       "asset": "brick",
@@ -23273,12 +23286,12 @@
     "tier": "mam",
     "difficulty": 1,
     "minigame": "spot-difference",
-    "prompt": "Look at the animals. Find 1 difference in the right picture!",
-    "promptLang": "en-US",
+    "prompt": "Find 1 difference! Tìm 1 chỗ khác nhau ở tranh bên phải nhé.",
+    "promptLang": "vi-VN",
     "hints": [
-      "Look at each box, one by one.",
-      "Something is new, gone, or changed.",
-      "Tap the shining box!"
+      "So từng ô của hai tranh nhé — look at each box.",
+      "Có ô đổi hình, mất hình hoặc thêm hình.",
+      "Chạm vào ô đang sáng nhé!"
     ],
     "payload": {
       "cols": 2,
@@ -23304,12 +23317,12 @@
     "tier": "choi",
     "difficulty": 2,
     "minigame": "spot-difference",
-    "prompt": "Look at the farm. Find 2 differences in the right picture!",
-    "promptLang": "en-US",
+    "prompt": "Find 2 differences! Tìm 2 chỗ khác nhau ở tranh bên phải nhé.",
+    "promptLang": "vi-VN",
     "hints": [
-      "Look at each box, one by one.",
-      "Something is new, gone, or changed.",
-      "Tap the shining box!"
+      "So từng ô của hai tranh nhé — look at each box.",
+      "Có ô đổi hình, mất hình hoặc thêm hình.",
+      "Chạm vào ô đang sáng nhé!"
     ],
     "payload": {
       "cols": 3,
@@ -23339,12 +23352,12 @@
     "tier": "mam",
     "difficulty": 2,
     "minigame": "spot-difference",
-    "prompt": "Look at the fruit. Find 2 differences in the right picture!",
-    "promptLang": "en-US",
+    "prompt": "Find 2 differences! Tìm 2 chỗ khác nhau ở tranh bên phải nhé.",
+    "promptLang": "vi-VN",
     "hints": [
-      "Look at each box, one by one.",
-      "Something is new, gone, or changed.",
-      "Tap the shining box!"
+      "So từng ô của hai tranh nhé — look at each box.",
+      "Có ô đổi hình, mất hình hoặc thêm hình.",
+      "Chạm vào ô đang sáng nhé!"
     ],
     "payload": {
       "cols": 3,
@@ -23374,12 +23387,12 @@
     "tier": "choi",
     "difficulty": 3,
     "minigame": "spot-difference",
-    "prompt": "Look at the fruit bowl. Find 3 differences in the right picture!",
-    "promptLang": "en-US",
+    "prompt": "Find 3 differences! Tìm 3 chỗ khác nhau ở tranh bên phải nhé.",
+    "promptLang": "vi-VN",
     "hints": [
-      "Look at each box, one by one.",
-      "Something is new, gone, or changed.",
-      "Tap the shining box!"
+      "So từng ô của hai tranh nhé — look at each box.",
+      "Có ô đổi hình, mất hình hoặc thêm hình.",
+      "Chạm vào ô đang sáng nhé!"
     ],
     "payload": {
       "cols": 3,
@@ -23415,12 +23428,12 @@
     "tier": "choi",
     "difficulty": 2,
     "minigame": "calendar-read",
-    "prompt": "Look at the calendar. What day is March 10? Tap the day!",
-    "promptLang": "en-US",
+    "prompt": "What day is March 10? Ngày 10 là thứ mấy — chạm vào tên thứ (tiếng Anh) nhé!",
+    "promptLang": "vi-VN",
     "hints": [
-      "Find the number on the calendar.",
-      "Go up to the top row to read the day.",
-      "March 10 is a Wednesday."
+      "Tìm số 10 trên lịch.",
+      "Đi lên hàng trên cùng để đọc tên thứ.",
+      "March 10 is a Wednesday — thứ Tư."
     ],
     "payload": {
       "year": 2027,
@@ -23438,12 +23451,12 @@
     "tier": "choi",
     "difficulty": 2,
     "minigame": "calendar-read",
-    "prompt": "Look at the calendar. What day is May 1? Tap the day!",
-    "promptLang": "en-US",
+    "prompt": "What day is May 1? Ngày 1 là thứ mấy — chạm vào tên thứ (tiếng Anh) nhé!",
+    "promptLang": "vi-VN",
     "hints": [
-      "Find the number on the calendar.",
-      "Go up to the top row to read the day.",
-      "May 1 is a Saturday."
+      "Tìm số 1 trên lịch.",
+      "Đi lên hàng trên cùng để đọc tên thứ.",
+      "May 1 is a Saturday — thứ Bảy."
     ],
     "payload": {
       "year": 2027,
@@ -23461,12 +23474,12 @@
     "tier": "choi",
     "difficulty": 3,
     "minigame": "calendar-read",
-    "prompt": "Look at the calendar. What day is September 24? Tap the day!",
-    "promptLang": "en-US",
+    "prompt": "What day is September 24? Ngày 24 là thứ mấy — chạm vào tên thứ (tiếng Anh) nhé!",
+    "promptLang": "vi-VN",
     "hints": [
-      "Find the number on the calendar.",
-      "Go up to the top row to read the day.",
-      "September 24 is a Friday."
+      "Tìm số 24 trên lịch.",
+      "Đi lên hàng trên cùng để đọc tên thứ.",
+      "September 24 is a Friday — thứ Sáu."
     ],
     "payload": {
       "year": 2027,
@@ -23579,12 +23592,12 @@
     "tier": "mam",
     "difficulty": 1,
     "minigame": "share-equal",
-    "prompt": "Share four cookies with two friends. Everyone gets the same!",
-    "promptLang": "en-US",
+    "prompt": "Share! Chia đều 4 bánh quy (cookies) cho 2 bạn nhé — everyone gets the same!",
+    "promptLang": "vi-VN",
     "hints": [
-      "Give one to each friend, then go around again.",
-      "Keep going until the bowl is empty.",
-      "Each friend gets two."
+      "Mỗi bạn một cái, rồi lại vòng tiếp — one for you, one for you!",
+      "Chia tới khi bát hết nhé.",
+      "Mỗi bạn được 2 — each friend gets two."
     ],
     "payload": {
       "thing": {
@@ -23602,12 +23615,12 @@
     "tier": "mam",
     "difficulty": 2,
     "minigame": "share-equal",
-    "prompt": "Share six apples with three friends. Everyone gets the same!",
-    "promptLang": "en-US",
+    "prompt": "Share! Chia đều 6 quả táo (apples) cho 3 bạn nhé — everyone gets the same!",
+    "promptLang": "vi-VN",
     "hints": [
-      "Give one to each friend, then go around again.",
-      "Keep going until the bowl is empty.",
-      "Each friend gets two."
+      "Mỗi bạn một cái, rồi lại vòng tiếp — one for you, one for you!",
+      "Chia tới khi bát hết nhé.",
+      "Mỗi bạn được 2 — each friend gets two."
     ],
     "payload": {
       "thing": {
@@ -23625,12 +23638,12 @@
     "tier": "choi",
     "difficulty": 2,
     "minigame": "share-equal",
-    "prompt": "Share eight strawberries with four friends. Everyone gets the same!",
-    "promptLang": "en-US",
+    "prompt": "Share! Chia đều 8 quả dâu (strawberries) cho 4 bạn nhé — everyone gets the same!",
+    "promptLang": "vi-VN",
     "hints": [
-      "Give one to each friend, then go around again.",
-      "Keep going until the bowl is empty.",
-      "Each friend gets two."
+      "Mỗi bạn một cái, rồi lại vòng tiếp — one for you, one for you!",
+      "Chia tới khi bát hết nhé.",
+      "Mỗi bạn được 2 — each friend gets two."
     ],
     "payload": {
       "thing": {
@@ -23648,12 +23661,12 @@
     "tier": "choi",
     "difficulty": 3,
     "minigame": "share-equal",
-    "prompt": "Share nine candies with three friends. Everyone gets the same!",
-    "promptLang": "en-US",
+    "prompt": "Share! Chia đều 9 cái kẹo (candies) cho 3 bạn nhé — everyone gets the same!",
+    "promptLang": "vi-VN",
     "hints": [
-      "Give one to each friend, then go around again.",
-      "Keep going until the bowl is empty.",
-      "Each friend gets three."
+      "Mỗi bạn một cái, rồi lại vòng tiếp — one for you, one for you!",
+      "Chia tới khi bát hết nhé.",
+      "Mỗi bạn được 3 — each friend gets three."
     ],
     "payload": {
       "thing": {
@@ -23671,12 +23684,12 @@
     "tier": "choi",
     "difficulty": 3,
     "minigame": "share-equal",
-    "prompt": "Share twelve bananas with four friends. Everyone gets the same!",
-    "promptLang": "en-US",
+    "prompt": "Share! Chia đều 12 quả chuối (bananas) cho 4 bạn nhé — everyone gets the same!",
+    "promptLang": "vi-VN",
     "hints": [
-      "Give one to each friend, then go around again.",
-      "Keep going until the bowl is empty.",
-      "Each friend gets three."
+      "Mỗi bạn một cái, rồi lại vòng tiếp — one for you, one for you!",
+      "Chia tới khi bát hết nhé.",
+      "Mỗi bạn được 3 — each friend gets three."
     ],
     "payload": {
       "thing": {

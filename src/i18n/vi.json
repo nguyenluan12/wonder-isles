@@ -312,7 +312,14 @@
     "shareBowlEn": "{{n}} {{name}} left in the bowl",
     "sharePlateEn": "Friend {{k}}'s plate: {{n}} {{name}}",
     "shareLessEn": "Take one back from friend {{k}}",
-    "doneEn": "Done"
+    "doneEn": "Done",
+    "clockFaceEn": "Clock face",
+    "clockNumberEn": "Number {{n}}",
+    "clockHourEn": "Short hand (hours)",
+    "clockMinuteEn": "Long hand (minutes)",
+    "graphSceneEn": "Things to count",
+    "graphRowEn": "Row: {{name}}",
+    "graphCellEn": "Box {{n}}"
   },
   "placement": {
     "title": "Kiểm tra hành trang!",

@@ -89,7 +89,8 @@ export function ClockFace({ hour, minute, hands = true, label }: { hour: number;
  */
 function ClockSet({ item, hintLevel, onAnswer }: MiniGameProps<ClockSetPayload>) {
   const { t } = useTranslation();
-  const { hour: targetHour, minute: targetMinute, move } = item.payload;
+  const { hour: targetHour, minute: targetMinute, move, lang } = item.payload;
+  const en = lang === "en-US" ? "En" : "";
   // Kim ngắn bắt đầu ở phía đối diện giờ cần chỉnh — bấm "Xong" ngay không bao giờ đúng.
   const [hour, setHour] = useState(() => ((targetHour + 5) % 12) + 1);
   const [minute, setMinute] = useState(move === "hour" ? targetMinute : 0);
@@ -107,14 +108,14 @@ function ClockSet({ item, hintLevel, onAnswer }: MiniGameProps<ClockSetPayload>)
       {move === "both" && (
         <div className="clock-pick">
           <button type="button" className="btn clock-pick-hour" aria-pressed={active === "hour"} onClick={() => setActive("hour")}>
-            {t("minigame.clockHour")}
+            {t(`minigame.clockHour${en}`)}
           </button>
           <button type="button" className="btn clock-pick-minute" aria-pressed={active === "minute"} onClick={() => setActive("minute")}>
-            {t("minigame.clockMinute")}
+            {t(`minigame.clockMinute${en}`)}
           </button>
         </div>
       )}
-      <div className="clock-dial" role="group" aria-label={t("minigame.clockFace")} data-active={active}>
+      <div className="clock-dial" role="group" aria-label={t(`minigame.clockFace${en}`)} data-active={active}>
         <svg viewBox="0 0 200 200" aria-hidden="true">
           <ClockBase />
           <Hands hour={hour} minute={minute} />
@@ -127,7 +128,7 @@ function ClockSet({ item, hintLevel, onAnswer }: MiniGameProps<ClockSetPayload>)
               key={n}
               type="button"
               className="clock-num"
-              aria-label={t("minigame.clockNumber", { n })}
+              aria-label={t(`minigame.clockNumber${en}`, { n })}
               data-hint={hinted(n) || undefined}
               style={{ left: `${50 + 36 * Math.sin(a)}%`, top: `${50 - 36 * Math.cos(a)}%` } as CSSProperties}
               onClick={() => tap(n)}
@@ -138,7 +139,7 @@ function ClockSet({ item, hintLevel, onAnswer }: MiniGameProps<ClockSetPayload>)
         })}
       </div>
       <button type="button" className="btn btn-primary clock-done" onClick={() => onAnswer(gradeClock({ hour: targetHour, minute: targetMinute }, hour, minute))}>
-        {t("minigame.clockDone")}
+        {t(en ? "minigame.doneEn" : "minigame.clockDone")}
       </button>
     </div>
   );

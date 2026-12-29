@@ -17,7 +17,8 @@ const ROWS = 4;
  */
 function PictureGraph({ item, hintLevel, onAnswer }: MiniGameProps<PictureGraphPayload>) {
   const { t } = useTranslation();
-  const { rows } = item.payload;
+  const { rows, lang } = item.payload;
+  const en = lang === "en-US" ? "En" : "";
   const [filled, setFilled] = useState<number[]>(() => rows.map(() => 0));
   const [ticked, setTicked] = useState<Set<number>>(() => new Set());
   const [solved, setSolved] = useState(false);
@@ -54,7 +55,7 @@ function PictureGraph({ item, hintLevel, onAnswer }: MiniGameProps<PictureGraphP
 
   return (
     <div className="minigame picture-graph" data-solved={solved ? "true" : undefined}>
-      <div className="pg-scene" role="group" aria-label={t("minigame.graphScene")}>
+      <div className="pg-scene" role="group" aria-label={t(`minigame.graphScene${en}`)}>
         {things.map((th, i) => (
           <button
             key={i}
@@ -82,7 +83,7 @@ function PictureGraph({ item, hintLevel, onAnswer }: MiniGameProps<PictureGraphP
             key={r.asset}
             className="pg-row"
             role="group"
-            aria-label={t("minigame.graphRow", { name: r.name })}
+            aria-label={t(`minigame.graphRow${en}`, { name: r.name })}
             data-filled={filled[ri]}
             data-ok={hintLevel >= 2 && filled[ri] === r.count ? "true" : undefined}
           >
@@ -95,7 +96,7 @@ function PictureGraph({ item, hintLevel, onAnswer }: MiniGameProps<PictureGraphP
                 key={k}
                 type="button"
                 className="pg-cell"
-                aria-label={t("minigame.graphCell", { n: k + 1 })}
+                aria-label={t(`minigame.graphCell${en}`, { n: k + 1 })}
                 data-on={k < filled[ri]! ? "true" : undefined}
                 data-hint={hintLevel >= 3 && k < r.count ? "true" : undefined}
                 disabled={solved}
@@ -108,7 +109,7 @@ function PictureGraph({ item, hintLevel, onAnswer }: MiniGameProps<PictureGraphP
         ))}
       </div>
       <button type="button" className="btn btn-primary" disabled={solved} onClick={done}>
-        {t("minigame.clockDone")}
+        {t(en ? "minigame.doneEn" : "minigame.clockDone")}
       </button>
     </div>
   );

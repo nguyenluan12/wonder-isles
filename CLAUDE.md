@@ -63,5 +63,6 @@ Mastery `round(0.8m + 0.2·(đúng?100:0))` chỉ lần thử đầu · độ kh
 ## Quy ước
 - TDD: viết test trước. Test UI dùng Testing Library + `MemoryRepo`; `src/test/setup.ts` có cleanup + fake-indexeddb + i18n.
 - Commit nhỏ theo task, message tiếng Anh dạng `feat(scope): ...`, kết thúc bằng dòng `Co-Authored-By` theo hướng dẫn hệ thống.
+- Đảo Ngôn Từ: câu cho Mầm/Chồi ra lệnh bằng tiếng Việt kèm từ khóa tiếng Anh (`promptLang: "vi-VN"`, gợi ý song ngữ); Tán có thể toàn tiếng Anh. Kiểu chơi có chữ trên màn thì đặt `lang: "en-US"` trong payload để chữ đó thành tiếng Anh (size-order, spot-difference, share-equal, calendar-read, clock-set, picture-graph, place-it, body-map…; khóa i18n đuôi `En`).
 - Không màn hình lỗi cho trẻ: plugin lỗi → `skip`. Không cơ chế gây nghiện (hộp quà ngẫu nhiên, chuỗi ngày).
 - Thư viện là bản rất mới (React 19, react-router 8, motion 15, i18next 27, zod 4, fast-check 5 — `import * as fc`, Vite 8, TS 7). Kiểm tra API thật trong `node_modules` khi nghi ngờ.

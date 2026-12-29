@@ -726,6 +726,14 @@ describe("money-pay", () => {
 });
 
 describe("clock-set", () => {
+  it("speaks English on the English island", () => {
+    renderPlugin(makeItem("clock-set", { hour: 7, minute: 30, move: "both", lang: "en-US" }));
+    expect(screen.getByRole("button", { name: "Short hand (hours)" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Long hand (minutes)" })).toBeInTheDocument();
+    expect(within(screen.getByRole("group", { name: "Clock face" })).getByRole("button", { name: "Number 6" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Done" })).toBeInTheDocument();
+  });
+
   const dial = () => screen.getByRole("group", { name: "Mặt đồng hồ" });
   const num = (n: number) => within(dial()).getByRole("button", { name: `Số ${n}` });
 
@@ -1563,6 +1571,13 @@ describe("tone-mark", () => {
 });
 
 describe("picture-graph", () => {
+  it("speaks English on the English island", () => {
+    renderPlugin(makeItem("picture-graph", { rows: [{ asset: "cat", name: "cats", count: 2 }, { asset: "dog", name: "dogs", count: 1 }], lang: "en-US" }));
+    expect(screen.getByRole("group", { name: "Things to count" })).toBeInTheDocument();
+    expect(within(screen.getByRole("group", { name: "Row: cats" })).getByRole("button", { name: "Box 1" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Done" })).toBeInTheDocument();
+  });
+
   const fruit = { rows: [{ asset: "apple", name: "táo", count: 3 }, { asset: "banana", name: "chuối", count: 2 }] };
 
   it("scatters the things; tapping a row's cells fills it; Xong checks every row", () => {
