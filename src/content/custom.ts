@@ -9,7 +9,7 @@ import { fractionHints, fractionOk, fractionPrompt, type FractionTask } from "./
 import { balanceSet } from "./balance";
 import { shapeList, shapePicture, sparesFor } from "./shapes";
 import { nextSafeStep, PATH_CHARS, SAFE_CELLS } from "./safepath";
-import { BodyMapPayloadSchema, HundredChartPayloadSchema, ToneMarkPayloadSchema } from "./payloads";
+import { BodyMapPayloadSchema, GRAPH_MAX, HundredChartPayloadSchema, ToneMarkPayloadSchema } from "./payloads";
 import { toneOf, type Tone } from "./tones";
 import { findBodyPart } from "./body";
 import { PLACE_IDS, PLACES, SPOTS, type PlaceId, type Spot } from "./place";
@@ -18,7 +18,7 @@ import { onScale, sameScale, scaleFor, THERMO_PROMPT, THERMO_SCALES, thermoConte
 import { TIERS, type Item, type Region, type SpeechLang, type SubjectModule, type Tier } from "./types";
 
 /** Dạng câu tự soạn, mỗi dạng ứng với một mini-game có sẵn. */
-export const CUSTOM_KINDS = ["choice", "truefalse", "number", "order", "pairs", "groups", "ruler", "thermo", "pattern", "clock", "money", "count", "trace", "line", "spell", "fraction", "pick", "balance", "build", "path", "chart", "body", "lab", "place", "tone"] as const;
+export const CUSTOM_KINDS = ["choice", "truefalse", "number", "order", "pairs", "groups", "ruler", "thermo", "pattern", "clock", "money", "count", "trace", "line", "spell", "fraction", "pick", "balance", "build", "path", "chart", "body", "lab", "place", "tone", "graph"] as const;
 export type CustomKind = (typeof CUSTOM_KINDS)[number];
 
 /**
@@ -33,6 +33,7 @@ export type CustomKind = (typeof CUSTOM_KINDS)[number];
  * - pattern: `answers` là cả dãy 4–10 ô (kể cả ô bị ẩn), `patternGap` là ô ẩn (không phải ô đầu) — bé chọn thứ còn thiếu.
  * - count: `count.counts` là số hình của 1–3 nhóm (tổng ≤ 10); bé chạm từng hình để đếm rồi chọn số. Hình là hình của câu hỏi (mặc định quả táo).
  * - pick: `pick.right` (≥ 2) và `pick.wrong` (≥ 1), tổng 3–8 thẻ chữ không trùng — bé chọn mọi thẻ đúng rồi bấm Xong; `image` là hình cảnh.
+ * - graph: `graph` {rows: 2–4 × {name, count 0–8, image?}} — biểu đồ tranh; hàng chưa có hình dùng một hình khối riêng.
  * - tone: `tone` {word: một tiếng có dấu} + `image` — đặt dấu thanh cho tiếng.
  * - place: `place` {name, place: table|chair|bed|box, where: on|under|beside|in} + `image` — đặt đồ vật đúng chỗ; câu tiếng Anh nói "Put the … under the table."
  * - lab: `lab` {lab: float|magnet|melt, name, yes, heat?} + `image` — thí nghiệm "đoán rồi xem": nổi/chìm, nam châm hút, tan chảy.
@@ -82,6 +83,7 @@ export type CustomQuestion = {
   lab?: CustomLab;
   place?: CustomPlace;
   tone?: CustomTone;
+  graph?: CustomGraph;
   /** Tìm quy luật: vị trí ô bị ẩn trong `answers`. */
   patternGap?: number;
   /** Tìm quy luật: hình cho từng ô (cùng thứ tự với `answers`; null = chỉ chữ) — tự gắn theo tên. */
@@ -107,6 +109,32 @@ export type CustomMoney = { price: number; notes: number[] };
 export type CustomCount = { counts: number[] };
 export type CustomTrace = { letter: string };
 /** `goalAsset`: hình ở đích khi chép từ ngân hàng (bệnh viện, công viên…); mặc định trường học. */
+export type CustomGraph = { rows: { name: string; count: number; image?: string }[] };
+export const GRAPH_PROMPT = "Đếm từng loại rồi tô biểu đồ tranh nhé! Chạm vào ô để tô, xong thì bấm Xong.";
+export const GRAPH_ROWS_MAX = 4;
+/** Hình cho hàng chưa có hình (mỗi hàng một hình khác nhau). */
+const GRAPH_FALLBACK = ["shape-circle", "shape-square", "shape-triangle", "shape-star"];
+const GRAPH_NAME_MAX = 20;
+export const graphOk = (g: CustomGraph | undefined) => {
+  if (!g || g.rows.length < 2 || g.rows.length > GRAPH_ROWS_MAX) return false;
+  const names = g.rows.map((r) => r.name.trim().toLocaleLowerCase("vi"));
+  return (
+    names.every((n) => n.length > 0 && n.length <= GRAPH_NAME_MAX) &&
+    new Set(names).size === names.length &&
+    g.rows.every((r) => Number.isInteger(r.count) && r.count >= 0 && r.count <= GRAPH_MAX) &&
+    g.rows.some((r) => r.count > 0)
+  );
+};
+/** Hình của từng hàng: hình đã chọn, hoặc hình khối chưa dùng (hai hàng trùng hình thì hàng sau đổi sang hình khối). */
+export function graphAssets(g: CustomGraph): string[] {
+  const used = new Set<string>();
+  const spare = GRAPH_FALLBACK.filter((k) => !g.rows.some((r) => r.image === k));
+  return g.rows.map((r) => {
+    const asset = r.image && !used.has(r.image) ? r.image : spare.shift()!;
+    used.add(asset);
+    return asset;
+  });
+}
 export type CustomTone = { word: string };
 export const TONE_PROMPT = "Chọn dấu thanh cho đúng rồi bấm Xong nhé!";
 export const toneOk = (t: CustomTone | undefined) => !!t && ToneMarkPayloadSchema.safeParse({ word: t.word.trim() }).success;
@@ -222,7 +250,7 @@ export const PROMPT_MAX = 160;
 export const ANSWER_MAX = 60;
 export const PASSAGE_MAX = 500;
 /** Dạng câu hiện được đoạn văn đọc hiểu. */
-export const KIND_HAS_PASSAGE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: false, order: true, pairs: true, groups: true, ruler: false, thermo: false, pattern: false, clock: false, money: false, count: false, trace: false, line: false, spell: false, fraction: false, pick: true, balance: false, build: false, path: false, chart: false, body: false, lab: false, place: false, tone: false };
+export const KIND_HAS_PASSAGE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: false, order: true, pairs: true, groups: true, ruler: false, thermo: false, pattern: false, clock: false, money: false, count: false, trace: false, line: false, spell: false, fraction: false, pick: true, balance: false, build: false, path: false, chart: false, body: false, lab: false, place: false, tone: false, graph: false };
 export const MAX_GROUPS = 3;
 export const PATTERN_MIN = 4;
 export const PATTERN_MAX = 10;
@@ -361,6 +389,8 @@ export function questionProblem(q: CustomQuestion): CustomKind | "prompt" | null
       return placeOk(q.place) ? null : kind;
     case "tone":
       return toneOk(q.tone) ? null : kind;
+    case "graph":
+      return graphOk(q.graph) ? null : kind;
     case "pattern":
       return patternOk(q) ? null : kind;
   }
@@ -502,6 +532,17 @@ function toItemCore(q: CustomQuestion, tier: Tier, skillId: string): Item | null
       if (l.lab === "circuit")
         return { ...base, minigame: "circuit-lab", hints: ["Kim loại (sắt, đồng, nhôm) dẫn điện.", "Nhựa, gỗ, cao su, giấy, thủy tinh không dẫn điện.", `${object.name} ${l.yes ? "dẫn điện — đèn sáng" : "không dẫn điện — đèn tắt"}.`], payload: { object, conducts: l.yes } };
       return { ...base, minigame: "melt-lab", hints: ["Nước đá, kem, bơ, sô-cô-la, sáp dễ tan khi gặp nóng.", "Đá, sắt, gỗ, vải không tan vì chút nóng như vậy.", `${object.name} ${l.yes ? "tan chảy" : "vẫn cứng"}.`], payload: { object, melts: l.yes, ...(l.heat === "fire" ? { heat: "fire" as const } : {}) } };
+    }
+    case "graph": {
+      const g = q.graph!;
+      const assets = graphAssets(g);
+      const rows = g.rows.map((r, i) => ({ asset: assets[i]!, name: r.name.trim(), count: r.count }));
+      return {
+        ...base,
+        minigame: "picture-graph",
+        hints: ["Đếm từng loại một. Chạm vào đồ vật đã đếm để đánh dấu.", "Mỗi đồ vật là một ô trong hàng của nó.", rows.map((r) => `${r.name}: ${r.count}`).join(" · ")],
+        payload: { rows },
+      };
     }
     case "tone": {
       const word = q.tone!.word.trim();
@@ -721,6 +762,9 @@ const LINE_PART = /^tia\s*số\s*:\s*(\d{1,5})$/iu;
 /** "tô phân số: 3/4" (bánh chia 4) hoặc "tô phân số: 1/2 trên 8" (bánh chia 8). */
 /** "thí nghiệm: nổi / khúc gỗ", "không hút / nhẫn vàng", "tan chảy / cây nến / gần lửa". */
 const LAB_PART = /^thí\s*nghiệm\s*:\s*(nổi|chìm|hút|không\s*hút|tan(?:\s*chảy)?|không\s*tan(?:\s*chảy)?|trong\s*suốt|chắn\s*sáng|dẫn\s*điện|không\s*dẫn\s*điện)\s*\/\s*([^/]+?)(?:\s*\/\s*(gần\s*lửa|dưới\s*nắng))?$/iu;
+/** "biểu đồ: táo 3, chuối 2, nho 5". */
+const GRAPH_PART = /^biểu\s*đồ\s*:\s*(.+)$/iu;
+const GRAPH_ROW = /^(.+?)\s+(\d+)$/u;
 /** "dấu thanh: cá". */
 const TONE_PART = /^dấu\s*thanh\s*:\s*(.+)$/iu;
 /** "đặt: con mèo / dưới / cái bàn". */
@@ -811,7 +855,12 @@ export function parsePastedQuestions(text: string, set?: { setId: string; setNam
     const labM = rest.length === 1 ? LAB_PART.exec(rest[0]) : null;
     const placeM = rest.length === 1 ? PLACE_PART.exec(rest[0]) : null;
     const toneM = rest.length === 1 ? TONE_PART.exec(rest[0]) : null;
-    if (toneM) {
+    const graphM = rest.length === 1 ? GRAPH_PART.exec(rest[0]) : null;
+    if (graphM) {
+      const parts = graphM[1]!.split(",").map((x) => GRAPH_ROW.exec(x.trim()));
+      const rows = parts.every(Boolean) ? parts.map((m) => ({ name: m![1]!.trim(), count: Number(m![2]) })) : [];
+      q = { ...base, prompt: prompt || GRAPH_PROMPT, kind: "graph", answers: [], graph: { rows } };
+    } else if (toneM) {
       q = { ...base, prompt: prompt || TONE_PROMPT, kind: "tone", answers: [], tone: { word: toneM[1]!.trim() } };
     } else if (placeM) {
       const place: CustomPlace = { name: placeM[1]!.trim(), place: PLACE_WORDS[placeM[3]!.toLocaleLowerCase("vi")]!, where: SPOT_WORDS[placeM[2]!.toLocaleLowerCase("vi").replace(/\s+/g, " ")]! };
@@ -932,6 +981,7 @@ export const SAMPLE_SETS = [
     { kind: "count", prompt: "Có tất cả bao nhiêu con vịt? Chạm vào từng con để đếm nhé!", answers: [], image: "duck", count: { counts: [3, 2] } },
     { kind: "money", prompt: "Mua ổ bánh mì giá 8.000 đồng. Chạm vào tờ tiền để trả đúng nhé!", answers: [], image: "bread", money: { price: 8000, notes: [1000, 2000, 5000, 10000] } },
     { kind: "line", prompt: "Số 7 nằm ở vạch nào trên tia số? Chạm vào vạch đó nhé!", answers: [], line: { min: 0, max: 10, step: 1, target: 7 } },
+    { kind: "graph", prompt: GRAPH_PROMPT, answers: [], graph: { rows: [{ name: "táo", count: 4, image: "apple" }, { name: "chuối", count: 2, image: "banana" }, { name: "nho", count: 5, image: "grapes" }] } },
     { kind: "tone", prompt: "Con gì kêu “meo meo”? Chọn dấu thanh cho tên nó nhé!", answers: [], image: "cat", tone: { word: "mèo" } },
     { kind: "place", prompt: PLACE_PROMPT, answers: [], image: "cat", place: { name: "con mèo", place: "table", where: "under" } },
     { kind: "lab", prompt: "Đưa nam châm lại gần con ốc sắt: có bị hút không? Em đoán rồi chạm nút nhé!", answers: [], image: "nail", lab: { lab: "magnet", name: "con ốc sắt", yes: true } },
@@ -1004,6 +1054,7 @@ const SharedQuestionSchema = z.object({
   line: z.object({ min: z.number(), max: z.number(), step: z.number(), target: z.number() }).optional(),
   spell: z.object({ letters: z.array(z.string().max(3)).max(8), distractors: z.array(z.string().max(3)).max(4) }).optional(),
   fraction: z.object({ parts: z.number(), num: z.number(), den: z.number(), shape: z.enum(["circle", "bar"]) }).optional(),
+  graph: z.object({ rows: z.array(z.object({ name: z.string().max(GRAPH_NAME_MAX), count: z.number().int(), image: z.string().max(60).optional() })).max(GRAPH_ROWS_MAX) }).optional(),
   tone: z.object({ word: z.string().max(8) }).optional(),
   place: z.object({ name: z.string().max(PLACE_NAME_MAX), place: z.enum(PLACE_IDS), where: z.enum(SPOTS) }).optional(),
   lab: z.object({ lab: z.enum(LAB_KINDS), name: z.string().max(LAB_NAME_MAX), yes: z.boolean(), heat: z.enum(["sun", "fire"]).optional() }).optional(),

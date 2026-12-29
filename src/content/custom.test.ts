@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { isRegionUnlocked } from "../core/progression";
-import { BALANCE_THING, balancePrompt, BODY_PROMPT, buildCustomSubject, buildPrompt, chartPrompt, labPrompt, PATH_PROMPT, PLACE_FALLBACK_ASSET, PLACE_PROMPT, TONE_PROMPT, CUSTOM_KINDS, CUSTOM_MIN, PASSAGE_MAX, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, walletFor, type CustomQuestion } from "./custom";
+import { BALANCE_THING, balancePrompt, BODY_PROMPT, buildCustomSubject, buildPrompt, chartPrompt, GRAPH_PROMPT, labPrompt, PATH_PROMPT, PLACE_FALLBACK_ASSET, PLACE_PROMPT, TONE_PROMPT, CUSTOM_KINDS, CUSTOM_MIN, PASSAGE_MAX, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, walletFor, type CustomQuestion } from "./custom";
 import type { MultipleChoicePayload } from "./types";
 import { validateItem } from "./validate";
 
@@ -1132,5 +1132,41 @@ describe("tone-mark questions", () => {
     const file = parseQuestionsFile(exportQuestions([toneQ("sữa")]));
     expect(file.ok && file.value[0].tone).toEqual({ word: "sữa" });
     expect(parseSharedQuestions([toneQ("sữa")])[0].tone).toEqual({ word: "sữa" });
+  });
+});
+
+describe("picture-graph questions", () => {
+  const rows = [
+    { name: "táo", count: 3, image: "apple" },
+    { name: "chuối", count: 2 },
+  ];
+  const graphQ = (graph?: CustomQuestion["graph"]): CustomQuestion => ({ id: "g1", prompt: GRAPH_PROMPT, answers: [], kind: "graph", ...(graph ? { graph } : {}) });
+
+  it("turns into the picture graph; rows without a picture get a shape of their own", () => {
+    const item = previewItem(graphQ({ rows }))!;
+    expect(item.minigame).toBe("picture-graph");
+    expect(item.payload).toEqual({ rows: [{ asset: "apple", name: "táo", count: 3 }, { asset: "shape-circle", name: "chuối", count: 2 }] });
+    expect(validateItem(item).ok).toBe(true);
+  });
+
+  it("needs 2–4 rows with different names, 0–8 each, something to count", () => {
+    expect(questionProblem(graphQ({ rows }))).toBeNull();
+    expect(questionProblem(graphQ({ rows: [rows[0]!] }))).toBe("graph");
+    expect(questionProblem(graphQ({ rows: [rows[0]!, { name: "táo", count: 1 }] }))).toBe("graph");
+    expect(questionProblem(graphQ({ rows: [rows[0]!, { name: "chuối", count: 9 }] }))).toBe("graph");
+    expect(questionProblem(graphQ({ rows: [{ name: "táo", count: 0 }, { name: "chuối", count: 0 }] }))).toBe("graph");
+    expect(questionProblem(graphQ())).toBe("graph");
+  });
+
+  it("reads `| biểu đồ: táo 3, chuối 2, nho 5`", () => {
+    const r = parsePastedQuestions("| biểu đồ: táo 3, chuối 2, nho 5\n| biểu đồ: táo 3\n| biểu đồ: táo 3, chuối mười");
+    expect(r.questions.map((q) => q.graph)).toEqual([{ rows: [{ name: "táo", count: 3 }, { name: "chuối", count: 2 }, { name: "nho", count: 5 }] }]);
+    expect(r.errors.map((e) => e.line)).toEqual([2, 3]);
+  });
+
+  it("travels in question files and class sets", () => {
+    const file = parseQuestionsFile(exportQuestions([graphQ({ rows })]));
+    expect(file.ok && file.value[0].graph).toEqual({ rows });
+    expect(parseSharedQuestions([graphQ({ rows })])[0].graph).toEqual({ rows });
   });
 });

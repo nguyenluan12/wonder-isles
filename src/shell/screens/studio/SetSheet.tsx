@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import type { CustomSet } from "../../../content/custom";
-import { BALANCE_THING, chartBlanks, LAB_FALLBACK_ASSET, previewItem, questionProblem } from "../../../content/custom";
+import { BALANCE_THING, chartBlanks, graphAssets, LAB_FALLBACK_ASSET, previewItem, questionProblem, type CustomGraph } from "../../../content/custom";
+import { GRAPH_MAX } from "../../../content/payloads";
 import { hashString, mulberry32, shuffle } from "../../../lib/random";
 import { answerSummary, labAnswerText } from "./draft";
 import { Asset } from "../../components/Asset";
@@ -23,6 +24,12 @@ import { ClockFace } from "../../../minigames/clock-set";
 import { Note } from "../../../minigames/money-pay";
 import { moneyText, sheetNotes } from "../../../content/money";
 import { clockText } from "../../../content/clock";
+
+/** Đồ vật của biểu đồ tranh xáo lẫn (cố định theo câu) để in thành dãy cho bé đếm. */
+function graphThings(g: CustomGraph, id: string): string[] {
+  const assets = graphAssets(g);
+  return shuffle(mulberry32(hashString(id)), g.rows.flatMap((r, i) => Array.from({ length: r.count }, () => assets[i]!)));
+}
 
 const LETTERS = "ABCDEF";
 
@@ -125,6 +132,25 @@ export function SetSheet({ set, onClose }: { set: CustomSet; onClose(): void }) 
                   <span>
                     ☐ {labAnswerText({ ...q.lab, yes: true })} &nbsp; ☐ {labAnswerText({ ...q.lab, yes: false })}
                   </span>
+                </div>
+              )}
+              {q.kind === "graph" && q.graph && (
+                <div className="sheet-graph">
+                  <div className="sheet-graph-things">
+                    {graphThings(q.graph, q.id).map((asset, i) => (
+                      <Asset key={i} k={asset} size="sm" />
+                    ))}
+                  </div>
+                  {q.graph.rows.map((r, i) => (
+                    <div key={i} className="sheet-graph-row">
+                      <span>
+                        <Asset k={graphAssets(q.graph!)[i]!} size="sm" /> {r.name}
+                      </span>
+                      {Array.from({ length: GRAPH_MAX }, (_, k) => (
+                        <span key={k} className="sheet-graph-cell" />
+                      ))}
+                    </div>
+                  ))}
                 </div>
               )}
               {q.kind === "tone" && q.tone && (

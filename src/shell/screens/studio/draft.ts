@@ -3,7 +3,7 @@ import { bodyPartName } from "../../../content/body";
 import { shapeList, shapePicture } from "../../../content/shapes";
 import { balanceSet } from "../../../content/balance";
 import { withPictures } from "./pictures";
-import { cleanGroups, FALSE, KIND_HAS_PASSAGE, MAX_GROUPS, PATTERN_PROMPT, TRUE, type CustomKind, type CustomQuestion, type CustomClock, type CustomCount, type CustomMoney, type CustomRuler, walletFor, COUNT_PROMPT, type CustomThermo, tracePrompt, type CustomLine, SPELL_PROMPT, splitSpell, PICK_PROMPT, balancePrompt, buildPrompt, PATH_PROMPT, type CustomPath, chartPrompt, chartDefaultStart, BODY_PROMPT, type CustomLab, labPrompt, type CustomPlace, PLACE_PROMPT, TONE_PROMPT } from "../../../content/custom";
+import { cleanGroups, FALSE, KIND_HAS_PASSAGE, MAX_GROUPS, PATTERN_PROMPT, TRUE, type CustomKind, type CustomQuestion, type CustomClock, type CustomCount, type CustomMoney, type CustomRuler, walletFor, COUNT_PROMPT, type CustomThermo, tracePrompt, type CustomLine, SPELL_PROMPT, splitSpell, PICK_PROMPT, balancePrompt, buildPrompt, PATH_PROMPT, type CustomPath, chartPrompt, chartDefaultStart, BODY_PROMPT, type CustomLab, labPrompt, type CustomPlace, PLACE_PROMPT, TONE_PROMPT, GRAPH_PROMPT } from "../../../content/custom";
 import { linePrompt } from "../../../content/numberline";
 import { fractionPrompt, type FractionTask } from "../../../content/fraction";
 import { clockPrompt, clockText } from "../../../content/clock";
@@ -62,6 +62,8 @@ export type Draft = {
   place: CustomPlace;
   /** Đặt dấu thanh: một tiếng có dấu. */
   tone: string;
+  /** Biểu đồ tranh: 2–4 hàng (tên, số đồ vật). Hình gắn theo tên. */
+  graph: { name: string; count: number }[];
   /** Tìm quy luật: các ô gõ liền, ngăn bằng dấu phẩy; `gap` = ô bị ẩn. */
   pattern: { cells: string; gap: number };
   image: string | null;
@@ -102,6 +104,10 @@ export const emptyDraft = (kind: CustomKind = "choice"): Draft => ({
   lab: { lab: "float", name: "", yes: true },
   place: { name: "", place: "table", where: "on" },
   tone: "",
+  graph: [
+    { name: "", count: 3 },
+    { name: "", count: 2 },
+  ],
   pattern: { cells: "", gap: 5 },
   image: null,
   answerImages: [null, null, null, null],
@@ -119,7 +125,7 @@ export function labAnswerText(l: CustomLab): string {
   return l.yes ? "tan chảy" : "vẫn cứng";
 }
 
-export const KIND_HAS_PICTURE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: true, order: false, pairs: false, groups: false, ruler: false, thermo: false, pattern: false, clock: false, money: true, count: true, trace: false, line: false, spell: true, fraction: false, pick: true, balance: true, build: false, path: false, chart: false, body: false, lab: true, place: true, tone: true };
+export const KIND_HAS_PICTURE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: true, order: false, pairs: false, groups: false, ruler: false, thermo: false, pattern: false, clock: false, money: true, count: true, trace: false, line: false, spell: true, fraction: false, pick: true, balance: true, build: false, path: false, chart: false, body: false, lab: true, place: true, tone: true, graph: false };
 
 /** Form → câu hỏi (chưa gắn id/bộ đề). */
 export function draftToQuestion(d: Draft): Omit<CustomQuestion, "id"> {
@@ -173,6 +179,8 @@ function draftToQuestionText(d: Draft): Omit<CustomQuestion, "id"> {
       const lab: CustomLab = { lab: d.lab.lab, name: d.lab.name.trim(), yes: d.lab.yes, ...(d.lab.lab === "melt" && d.lab.heat === "fire" ? { heat: "fire" as const } : {}) };
       return { kind: "lab", prompt: prompt || (lab.name ? labPrompt(lab) : ""), answers: [], ...image, lab };
     }
+    case "graph":
+      return { kind: "graph", prompt: prompt || GRAPH_PROMPT, answers: [], graph: { rows: d.graph.map((r) => ({ name: r.name.trim(), count: r.count })) } };
     case "tone":
       return { kind: "tone", prompt: prompt || TONE_PROMPT, answers: [], ...image, tone: { word: d.tone.trim() } };
     case "place":
@@ -281,6 +289,9 @@ export function questionToDraft(q: CustomQuestion): Draft {
     case "tone":
       if (q.tone) d.tone = q.tone.word;
       break;
+    case "graph":
+      if (q.graph) d.graph = q.graph.rows.map((r) => ({ name: r.name, count: r.count }));
+      break;
     case "chart":
       if (q.chart)
         d.chart = {
@@ -345,6 +356,8 @@ export function answerSummary(q: CustomQuestion): string {
       return q.spell ? q.spell.letters.join("") : "";
     case "tone":
       return q.tone?.word ?? "";
+    case "graph":
+      return q.graph ? q.graph.rows.map((r) => `${r.name} ${r.count}`).join(", ") : "";
     case "place":
       return q.place ? spotLabel(q.place.place, q.place.where, q.lang) : "";
     case "lab":

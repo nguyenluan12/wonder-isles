@@ -1,5 +1,6 @@
 import { SHAPE_PICTURES } from "../../../content/shapes";
-import { BODY_MAX, chartDefaultStart, LAB_KINDS, labOk, pathOk, placeOk, toneOk } from "../../../content/custom";
+import { BODY_MAX, chartDefaultStart, GRAPH_ROWS_MAX, graphOk, LAB_KINDS, labOk, pathOk, placeOk, toneOk } from "../../../content/custom";
+import { GRAPH_MAX } from "../../../content/payloads";
 import { PLACE_IDS, PLACES, SPOTS, type PlaceId, type Spot } from "../../../content/place";
 import { BODY_PARTS } from "../../../content/body";
 import { useState, type CSSProperties } from "react";
@@ -205,7 +206,7 @@ export function QuestionForm({
           <input
             value={draft.prompt}
             maxLength={PROMPT_MAX}
-            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" || draft.kind === "clock" || draft.kind === "money" || draft.kind === "count" || draft.kind === "trace" || draft.kind === "line" || draft.kind === "spell" || draft.kind === "fraction" || draft.kind === "pick" || draft.kind === "balance" || draft.kind === "build" || draft.kind === "path" || draft.kind === "chart" || draft.kind === "body" || draft.kind === "lab" || draft.kind === "place" || draft.kind === "tone" ? question.prompt : undefined}
+            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" || draft.kind === "clock" || draft.kind === "money" || draft.kind === "count" || draft.kind === "trace" || draft.kind === "line" || draft.kind === "spell" || draft.kind === "fraction" || draft.kind === "pick" || draft.kind === "balance" || draft.kind === "build" || draft.kind === "path" || draft.kind === "chart" || draft.kind === "body" || draft.kind === "lab" || draft.kind === "place" || draft.kind === "tone" || draft.kind === "graph" ? question.prompt : undefined}
             onChange={(e) => setDraft({ ...draft, prompt: e.target.value })}
           />
         </label>
@@ -417,6 +418,7 @@ export function QuestionForm({
         {draft.kind === "count" && <CountFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "trace" && <TraceFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "line" && <LineFields draft={draft} setDraft={setDraft} />}
+        {draft.kind === "graph" && <GraphFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "tone" && <ToneFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "place" && <PlaceFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "lab" && <LabFields draft={draft} setDraft={setDraft} question={question} />}
@@ -690,6 +692,56 @@ function TraceFields({ draft, setDraft }: { draft: Draft; setDraft(d: Draft): vo
 }
 
 /** Ghép hình: chọn bức hình và số mảnh thừa; chơi thử ngay bên dưới. */
+/** Biểu đồ tranh: 2–4 hàng, mỗi hàng tên đồ vật (tự gắn hình) và số lượng 0–8; chơi thử ngay. */
+function GraphFields({ draft, setDraft, question }: { draft: Draft; setDraft(d: Draft): void; question: Omit<CustomQuestion, "id"> }) {
+  const { t } = useTranslation();
+  const rows = draft.graph;
+  const set = (i: number, patch: Partial<Draft["graph"][number]>) => setDraft({ ...draft, graph: rows.map((r, j) => (j === i ? { ...r, ...patch } : r)) });
+  const item = graphOk(question.graph) ? previewItem({ id: "graph-preview", ...question }) : null;
+  const plugin = item ? getPlugin(item.minigame) : null;
+  return (
+    <>
+      {rows.map((r, i) => (
+        <div key={i} className="studio-ruler">
+          <label>
+            {t("studio.graphRowName", { n: i + 1 })}
+            <input type="text" value={r.name} maxLength={20} placeholder={["táo", "chuối", "nho", "xoài"][i]} onChange={(e) => set(i, { name: e.target.value })} />
+          </label>
+          <label>
+            {t("studio.graphRowCount", { n: i + 1 })}
+            <select value={r.count} onChange={(e) => set(i, { count: Number(e.target.value) })}>
+              {Array.from({ length: GRAPH_MAX + 1 }, (_, k) => (
+                <option key={k} value={k}>
+                  {k}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+      ))}
+      <div className="studio-row-buttons">
+        {rows.length < GRAPH_ROWS_MAX && (
+          <button type="button" className="btn btn-ghost" onClick={() => setDraft({ ...draft, graph: [...rows, { name: "", count: 1 }] })}>
+            {t("studio.graphAdd")}
+          </button>
+        )}
+        {rows.length > 2 && (
+          <button type="button" className="btn btn-ghost" onClick={() => setDraft({ ...draft, graph: rows.slice(0, -1) })}>
+            {t("studio.graphRemove")}
+          </button>
+        )}
+      </div>
+      {item && plugin ? (
+        <div className="studio-build-preview">
+          <plugin.Component key={JSON.stringify(item.payload)} item={item} tier="choi" hintLevel={0} onAnswer={() => undefined} />
+        </div>
+      ) : (
+        <p className="studio-help">{t("studio.problem_graph")}</p>
+      )}
+    </>
+  );
+}
+
 /** Đặt dấu thanh: gõ một tiếng có dấu (tự gắn hình theo tiếng, vd. "cá" → con cá); chơi thử ngay. */
 function ToneFields({ draft, setDraft, question }: { draft: Draft; setDraft(d: Draft): void; question: Omit<CustomQuestion, "id"> }) {
   const { t } = useTranslation();
