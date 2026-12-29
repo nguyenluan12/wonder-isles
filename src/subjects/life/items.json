@@ -25760,5 +25760,260 @@
         }
       ]
     }
+  },
+  {
+    "id": "life.mam.409",
+    "skillId": "life.nature",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "paint-it",
+    "prompt": "Tô quả chuối màu vàng, chiếc lá màu xanh lá nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chọn màu trước rồi chạm vào đồ vật. Chạm lại cùng màu thì xóa màu.",
+      "Nhìn kỹ màu thật của mỗi thứ ngoài đời.",
+      "quả chuối: màu vàng; chiếc lá: màu xanh lá."
+    ],
+    "payload": {
+      "objects": [
+        {
+          "asset": "banana",
+          "name": "quả chuối"
+        },
+        {
+          "asset": "leaf",
+          "name": "chiếc lá"
+        }
+      ],
+      "palette": [
+        "yellow",
+        "green",
+        "red"
+      ],
+      "targets": [
+        "yellow",
+        "green"
+      ]
+    }
+  },
+  {
+    "id": "life.mam.410",
+    "skillId": "life.nature",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "paint-it",
+    "prompt": "Tô quả dâu tây màu đỏ, củ cà rốt màu cam nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chọn màu trước rồi chạm vào đồ vật. Chạm lại cùng màu thì xóa màu.",
+      "Nhìn kỹ màu thật của mỗi thứ ngoài đời.",
+      "quả dâu tây: màu đỏ; củ cà rốt: màu cam."
+    ],
+    "payload": {
+      "objects": [
+        {
+          "asset": "strawberry",
+          "name": "quả dâu tây"
+        },
+        {
+          "asset": "carrot",
+          "name": "củ cà rốt"
+        },
+        {
+          "asset": "frog",
+          "name": "con ếch"
+        }
+      ],
+      "palette": [
+        "red",
+        "orange",
+        "blue"
+      ],
+      "targets": [
+        "red",
+        "orange",
+        null
+      ]
+    }
+  },
+  {
+    "id": "life.mam.411",
+    "skillId": "life.nature",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "paint-it",
+    "prompt": "Tô gà con màu vàng, con lợn màu hồng, cốc sữa màu trắng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chọn màu trước rồi chạm vào đồ vật. Chạm lại cùng màu thì xóa màu.",
+      "Nhìn kỹ màu thật của mỗi thứ ngoài đời.",
+      "gà con: màu vàng; con lợn: màu hồng; cốc sữa: màu trắng."
+    ],
+    "payload": {
+      "objects": [
+        {
+          "asset": "chick",
+          "name": "gà con"
+        },
+        {
+          "asset": "pig",
+          "name": "con lợn"
+        },
+        {
+          "asset": "milk",
+          "name": "cốc sữa"
+        }
+      ],
+      "palette": [
+        "yellow",
+        "pink",
+        "white",
+        "black"
+      ],
+      "targets": [
+        "yellow",
+        "pink",
+        "white"
+      ]
+    }
+  },
+  {
+    "id": "life.choi.423",
+    "skillId": "life.nature",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "paint-it",
+    "prompt": "Tô quả chuối, quả dâu tây và chùm nho đúng màu khi chín nhé! Quả chanh để trống.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chọn màu trước rồi chạm vào đồ vật. Chạm lại cùng màu thì xóa màu.",
+      "Chuối chín màu vàng; dâu tây chín đỏ mọng; nho chín màu tím.",
+      "quả chuối: màu vàng; quả dâu tây: màu đỏ; chùm nho: màu tím."
+    ],
+    "payload": {
+      "objects": [
+        {
+          "asset": "banana",
+          "name": "quả chuối"
+        },
+        {
+          "asset": "strawberry",
+          "name": "quả dâu tây"
+        },
+        {
+          "asset": "grapes",
+          "name": "chùm nho"
+        },
+        {
+          "asset": "lemon",
+          "name": "quả chanh"
+        }
+      ],
+      "palette": [
+        "yellow",
+        "red",
+        "purple",
+        "blue"
+      ],
+      "targets": [
+        "yellow",
+        "red",
+        "purple",
+        null
+      ]
+    }
+  },
+  {
+    "id": "life.choi.424",
+    "skillId": "life.nature",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "paint-it",
+    "prompt": "Tô mỗi thứ đúng màu thật của nó: bông cải xanh, củ cà rốt, quả táo đỏ và quả cam nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chọn màu trước rồi chạm vào đồ vật. Chạm lại cùng màu thì xóa màu.",
+      "Bông cải xanh màu xanh lá; cà rốt và quả cam cùng màu cam.",
+      "bông cải xanh: màu xanh lá; củ cà rốt: màu cam; quả táo: màu đỏ; quả cam: màu cam."
+    ],
+    "payload": {
+      "objects": [
+        {
+          "asset": "broccoli",
+          "name": "bông cải xanh"
+        },
+        {
+          "asset": "carrot",
+          "name": "củ cà rốt"
+        },
+        {
+          "asset": "apple",
+          "name": "quả táo"
+        },
+        {
+          "asset": "orange",
+          "name": "quả cam"
+        }
+      ],
+      "palette": [
+        "green",
+        "orange",
+        "red",
+        "purple"
+      ],
+      "targets": [
+        "green",
+        "orange",
+        "red",
+        "orange"
+      ]
+    }
+  },
+  {
+    "id": "life.choi.425",
+    "skillId": "life.nature",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "paint-it",
+    "prompt": "Tô mỗi con vật, đồ vật đúng màu: con ếch xanh, gà con, con lợn và người tuyết nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chọn màu trước rồi chạm vào đồ vật. Chạm lại cùng màu thì xóa màu.",
+      "Gà con lông vàng; lợn màu hồng; người tuyết làm bằng tuyết trắng.",
+      "con ếch: màu xanh lá; gà con: màu vàng; con lợn: màu hồng; người tuyết: màu trắng."
+    ],
+    "payload": {
+      "objects": [
+        {
+          "asset": "frog",
+          "name": "con ếch"
+        },
+        {
+          "asset": "chick",
+          "name": "gà con"
+        },
+        {
+          "asset": "pig",
+          "name": "con lợn"
+        },
+        {
+          "asset": "snowman",
+          "name": "người tuyết"
+        }
+      ],
+      "palette": [
+        "green",
+        "yellow",
+        "pink",
+        "white",
+        "brown"
+      ],
+      "targets": [
+        "green",
+        "yellow",
+        "pink",
+        "white"
+      ]
+    }
   }
 ]
