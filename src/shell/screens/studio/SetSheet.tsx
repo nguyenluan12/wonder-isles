@@ -139,6 +139,18 @@ export function SetSheet({ set, onClose }: { set: CustomSet; onClose(): void }) 
               {q.kind === "spot" && q.spot && <SpotSheet q={q} />}
               {q.kind === "code" && q.code && <CodeSheet q={q} />}
               {q.kind === "words" && q.words && <WordsSheet q={q} />}
+              {q.kind === "copy" && q.copy && (
+                <div className="sheet-frames" aria-hidden="true">
+                  {(q.copy.mirror ? [true] : [true, false]).map((withModel, g) => (
+                    <div key={g} className="sheet-spot-pic" style={{ gridTemplateColumns: `repeat(${q.copy!.cols}, 1.6rem)` }}>
+                      {Array.from({ length: q.copy!.rows * q.copy!.cols }, (_, i) => {
+                        const on = withModel && q.copy!.cells.some(([r, c]) => r === Math.floor(i / q.copy!.cols) && c === i % q.copy!.cols);
+                        return <span key={i} className="sheet-code-cell" style={on ? { background: "#555" } : undefined} />;
+                      })}
+                    </div>
+                  ))}
+                </div>
+              )}
               {q.kind === "frame" && q.frame && (
                 <div className="sheet-frames" aria-hidden="true">
                   {Array.from({ length: Math.max(q.frame.target, q.frame.given) > 10 ? 2 : 1 }, (_, f) => (

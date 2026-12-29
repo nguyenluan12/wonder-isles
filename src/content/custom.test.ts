@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { isRegionUnlocked } from "../core/progression";
-import { areaPrompt, BALANCE_THING, balancePrompt, BODY_PROMPT, buildCustomSubject, calendarPrompt, buildPrompt, chartPrompt, GRAPH_PROMPT, labPrompt, mapPrompt, PATH_PROMPT, PLACE_FALLBACK_ASSET, PLACE_PROMPT, shadowPrompt, sharePrompt, SIZE_SHUFFLES, sizePrompt, spotPrompt, CODE_PROMPT, CODE_SCHOOL_PROMPT, codeSteps, WORDS_PROMPT, framePrompt, TONE_PROMPT, CUSTOM_KINDS, CUSTOM_MIN, KIND_GROUPS, PASSAGE_MAX, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, walletFor, type CustomQuestion } from "./custom";
+import { areaPrompt, BALANCE_THING, balancePrompt, BODY_PROMPT, buildCustomSubject, calendarPrompt, buildPrompt, chartPrompt, GRAPH_PROMPT, labPrompt, mapPrompt, PATH_PROMPT, PLACE_FALLBACK_ASSET, PLACE_PROMPT, shadowPrompt, sharePrompt, SIZE_SHUFFLES, sizePrompt, spotPrompt, CODE_PROMPT, CODE_SCHOOL_PROMPT, codeSteps, WORDS_PROMPT, framePrompt, COPY_PROMPT, MIRROR_PROMPT, TONE_PROMPT, CUSTOM_KINDS, CUSTOM_MIN, KIND_GROUPS, PASSAGE_MAX, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, walletFor, type CustomQuestion } from "./custom";
 import type { MultipleChoicePayload } from "./types";
 import { validateItem } from "./validate";
 
@@ -1574,5 +1574,31 @@ describe("ten-frame questions", () => {
     const r = parsePastedQuestions("| khung mười: 8 + 5\n| khung mười: 7\n| khung mười: 6 → 10");
     expect(r.questions.map((q) => q.frame)).toEqual([{ given: 8, target: 13 }, { given: 0, target: 7 }, { given: 6, target: 10 }]);
     expect(r.questions[2]!.prompt).toMatch(/cho đủ 10/);
+  });
+});
+
+describe("copy-a-picture questions", () => {
+  const cq = (copy: CustomQuestion["copy"]): CustomQuestion => ({ id: "c1", prompt: "x", answers: [], kind: "copy", ...(copy ? { copy } : {}) });
+
+  it("plays the model as a grid-copy item; mirror keeps the model on the left half", () => {
+    const item = previewItem(cq({ cols: 3, rows: 3, cells: [[0, 1], [1, 1]] }))!;
+    expect(item.minigame).toBe("grid-copy");
+    expect(validateItem(item).ok).toBe(true);
+    const m = previewItem(cq({ cols: 4, rows: 3, cells: [[0, 0], [2, 1]], mirror: true }))!;
+    expect(m.payload).toMatchObject({ mirror: true, cols: 4 });
+    expect(validateItem(m).ok).toBe(true);
+  });
+
+  it("needs at least one model cell, inside the grid (left half when mirrored, with an even number of columns)", () => {
+    expect(questionProblem(cq({ cols: 3, rows: 3, cells: [] }))).toBe("copy");
+    expect(questionProblem(cq({ cols: 4, rows: 3, cells: [[0, 3]], mirror: true }))).toBe("copy");
+    expect(questionProblem(cq({ cols: 5, rows: 3, cells: [[0, 0]], mirror: true }))).toBe("copy");
+  });
+
+  it("reads `| vẽ theo mẫu: 3x3; 1,2 2,2` (rows and columns from 1) and `; đối xứng`", () => {
+    const r = parsePastedQuestions("| vẽ theo mẫu: 3x3; 1,2 2,1 2,2\n| vẽ theo mẫu: 4x3; 1,1 3,2; đối xứng");
+    expect(r.questions[0]!.copy).toEqual({ cols: 3, rows: 3, cells: [[0, 1], [1, 0], [1, 1]] });
+    expect(r.questions[1]!.copy).toEqual({ cols: 4, rows: 3, cells: [[0, 0], [2, 1]], mirror: true });
+    expect(r.questions[1]!.prompt).toMatch(/đối xứng/);
   });
 });

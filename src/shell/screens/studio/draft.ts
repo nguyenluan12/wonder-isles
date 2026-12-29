@@ -4,7 +4,7 @@ import { bodyPartName } from "../../../content/body";
 import { shapeList, shapePicture } from "../../../content/shapes";
 import { balanceSet } from "../../../content/balance";
 import { withPictures } from "./pictures";
-import { cleanGroups, FALSE, KIND_HAS_PASSAGE, MAX_GROUPS, PATTERN_PROMPT, TRUE, type CustomKind, type CustomQuestion, type CustomClock, type CustomCount, type CustomMoney, type CustomRuler, walletFor, COUNT_PROMPT, type CustomThermo, tracePrompt, type CustomLine, SPELL_PROMPT, splitSpell, PICK_PROMPT, balancePrompt, buildPrompt, PATH_PROMPT, type CustomPath, chartPrompt, chartDefaultStart, BODY_PROMPT, type CustomLab, labPrompt, type CustomPlace, PLACE_PROMPT, TONE_PROMPT, GRAPH_PROMPT, areaPrompt, type CustomArea, type CustomShadow, shadowPrompt, type CustomMap, mapPrompt, type CustomCalendar, calendarPrompt, sharePrompt, type CustomShare, sizePrompt, type CustomSize, spotPrompt, type CustomSpot, CODE_PROMPT, CODE_SCHOOL_PROMPT, type CustomCode, WORDS_PROMPT, wordsSize, framePrompt } from "../../../content/custom";
+import { cleanGroups, FALSE, KIND_HAS_PASSAGE, MAX_GROUPS, PATTERN_PROMPT, TRUE, type CustomKind, type CustomQuestion, type CustomClock, type CustomCount, type CustomMoney, type CustomRuler, walletFor, COUNT_PROMPT, type CustomThermo, tracePrompt, type CustomLine, SPELL_PROMPT, splitSpell, PICK_PROMPT, balancePrompt, buildPrompt, PATH_PROMPT, type CustomPath, chartPrompt, chartDefaultStart, BODY_PROMPT, type CustomLab, labPrompt, type CustomPlace, PLACE_PROMPT, TONE_PROMPT, GRAPH_PROMPT, areaPrompt, type CustomArea, type CustomShadow, shadowPrompt, type CustomMap, mapPrompt, type CustomCalendar, calendarPrompt, sharePrompt, type CustomShare, sizePrompt, type CustomSize, spotPrompt, type CustomSpot, CODE_PROMPT, CODE_SCHOOL_PROMPT, type CustomCode, WORDS_PROMPT, wordsSize, framePrompt, COPY_PROMPT, MIRROR_PROMPT } from "../../../content/custom";
 import { linePrompt } from "../../../content/numberline";
 import { fractionPrompt, type FractionTask } from "../../../content/fraction";
 import { clockPrompt, clockText } from "../../../content/clock";
@@ -85,6 +85,8 @@ export type Draft = {
   words: { text: string; seed: number };
   /** Khung mười: số chấm có sẵn và tổng cần đạt. */
   frame: { given: number; target: number; take: boolean };
+  /** Vẽ theo mẫu: cỡ lưới, ô mẫu (hàng, cột từ 0), đối xứng. */
+  copy: { cols: number; rows: number; cells: [number, number][]; mirror: boolean };
   /** Tìm quy luật: các ô gõ liền, ngăn bằng dấu phẩy; `gap` = ô bị ẩn. */
   pattern: { cells: string; gap: number };
   image: string | null;
@@ -145,6 +147,7 @@ export const emptyDraft = (kind: CustomKind = "choice"): Draft => ({
   share: { total: 12, groups: 3, name: "" },
   size: { count: 3, order: "small-first", tower: false, name: "" },
   frame: { given: 6, target: 10, take: false },
+  copy: { cols: 3, rows: 3, cells: [[0, 1], [1, 0], [1, 1], [1, 2], [2, 1]], mirror: false },
   words: { text: "", seed: Math.floor(Math.random() * 100000) },
   code: { cols: 4, rows: 3, start: [2, 0], goal: [0, 3], walls: [[1, 1], [2, 2]] },
   spot: { cols: 3, rows: 3, diffs: 2, theme: "animals", seed: Math.floor(Math.random() * 100000) },
@@ -165,7 +168,7 @@ export function labAnswerText(l: CustomLab): string {
   return l.yes ? "tan chảy" : "vẫn cứng";
 }
 
-export const KIND_HAS_PICTURE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: true, order: false, pairs: false, groups: false, ruler: false, thermo: false, pattern: false, clock: false, money: true, count: true, trace: false, line: false, spell: true, fraction: false, pick: true, balance: true, build: false, path: false, chart: false, body: false, lab: true, place: true, tone: true, graph: false, area: false, shadow: true, map: false, calendar: false, share: true, size: true, spot: false, code: false, words: false, frame: true };
+export const KIND_HAS_PICTURE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: true, order: false, pairs: false, groups: false, ruler: false, thermo: false, pattern: false, clock: false, money: true, count: true, trace: false, line: false, spell: true, fraction: false, pick: true, balance: true, build: false, path: false, chart: false, body: false, lab: true, place: true, tone: true, graph: false, area: false, shadow: true, map: false, calendar: false, share: true, size: true, spot: false, code: false, words: false, frame: true, copy: false };
 
 /** Form → câu hỏi (chưa gắn id/bộ đề). */
 export function draftToQuestion(d: Draft): Omit<CustomQuestion, "id"> {
@@ -224,6 +227,10 @@ function draftToQuestionText(d: Draft): Omit<CustomQuestion, "id"> {
       const name = d.image ? (THEME[d.image]?.label ?? "đồ vật") : "cái cây";
       const shadow: CustomShadow = { sun: d.shadow.sun, ...(d.shadow.ask === "sun" ? { ask: "sun" as const } : {}), ...(d.image ? { name } : {}) };
       return { kind: "shadow", prompt: prompt || shadowPrompt(shadow, name), answers: [], ...image, shadow };
+    }
+    case "copy": {
+      const copy = { cols: d.copy.cols, rows: d.copy.rows, cells: d.copy.cells.map(([r, c]) => [r, c] as [number, number]), ...(d.copy.mirror ? { mirror: true as const } : {}) };
+      return { kind: "copy", prompt: prompt || (copy.mirror ? MIRROR_PROMPT : COPY_PROMPT), answers: [], ...image, copy };
     }
     case "frame": {
       const frame = { given: d.frame.given, target: d.frame.target, ...(d.frame.take ? { take: true as const } : {}) };
@@ -372,6 +379,9 @@ export function questionToDraft(q: CustomQuestion): Draft {
     case "calendar":
       if (q.calendar) d.calendar = structuredClone(q.calendar);
       break;
+    case "copy":
+      if (q.copy) d.copy = { cols: q.copy.cols, rows: q.copy.rows, cells: q.copy.cells.map(([r, c]) => [r, c] as [number, number]), mirror: !!q.copy.mirror };
+      break;
     case "frame":
       if (q.frame) d.frame = { given: q.frame.given, target: q.frame.target, take: !!q.frame.take };
       break;
@@ -460,6 +470,8 @@ export function answerSummary(q: CustomQuestion): string {
       return q.spell ? q.spell.letters.join("") : "";
     case "tone":
       return q.tone?.word ?? "";
+    case "copy":
+      return q.copy ? `${q.copy.cols}×${q.copy.rows}${q.copy.mirror ? " ↔" : ""}` : "";
     case "frame":
       return q.frame ? (q.frame.take ? `${q.frame.given} − ${q.frame.given - q.frame.target}` : q.frame.given ? `${q.frame.given} → ${q.frame.target}` : String(q.frame.target)) : "";
     case "words":

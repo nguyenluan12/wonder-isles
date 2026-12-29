@@ -1,7 +1,7 @@
 import { SHAPE_PICTURES } from "../../../content/shapes";
 import { SPOT_THEME_IDS } from "../../../content/spot";
 import { daysInMonth, shiftPhrase, WEEKDAYS } from "../../../content/calendar";
-import { areaOk, calendarOk, shareOk, sizeOk, spotOk, codeArt, codeOk, codeSteps, wordsOk, frameOk, CODE_SPARE, type CustomCode, type CustomCalendar, type CustomMap, MAP_PLACES_MAX, mapOk, BODY_MAX, chartDefaultStart, type CustomArea, GRAPH_ROWS_MAX, graphOk, LAB_KINDS, labOk, pathOk, placeOk, toneOk } from "../../../content/custom";
+import { areaOk, calendarOk, shareOk, sizeOk, spotOk, codeArt, codeOk, codeSteps, wordsOk, frameOk, copyOk, CODE_SPARE, type CustomCode, type CustomCalendar, type CustomMap, MAP_PLACES_MAX, mapOk, BODY_MAX, chartDefaultStart, type CustomArea, GRAPH_ROWS_MAX, graphOk, LAB_KINDS, labOk, pathOk, placeOk, toneOk } from "../../../content/custom";
 import { GRAPH_MAX } from "../../../content/payloads";
 import { PLACE_IDS, PLACES, SPOTS, type PlaceId, type Spot } from "../../../content/place";
 import { BODY_PARTS } from "../../../content/body";
@@ -213,7 +213,7 @@ export function QuestionForm({
           <input
             value={draft.prompt}
             maxLength={PROMPT_MAX}
-            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" || draft.kind === "clock" || draft.kind === "money" || draft.kind === "count" || draft.kind === "trace" || draft.kind === "line" || draft.kind === "spell" || draft.kind === "fraction" || draft.kind === "pick" || draft.kind === "balance" || draft.kind === "build" || draft.kind === "path" || draft.kind === "chart" || draft.kind === "body" || draft.kind === "lab" || draft.kind === "place" || draft.kind === "tone" || draft.kind === "graph" || draft.kind === "area" || draft.kind === "shadow" || draft.kind === "map" || draft.kind === "calendar" || draft.kind === "share" || draft.kind === "size" || draft.kind === "spot" || draft.kind === "code" || draft.kind === "words" || draft.kind === "frame" ? question.prompt : undefined}
+            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" || draft.kind === "clock" || draft.kind === "money" || draft.kind === "count" || draft.kind === "trace" || draft.kind === "line" || draft.kind === "spell" || draft.kind === "fraction" || draft.kind === "pick" || draft.kind === "balance" || draft.kind === "build" || draft.kind === "path" || draft.kind === "chart" || draft.kind === "body" || draft.kind === "lab" || draft.kind === "place" || draft.kind === "tone" || draft.kind === "graph" || draft.kind === "area" || draft.kind === "shadow" || draft.kind === "map" || draft.kind === "calendar" || draft.kind === "share" || draft.kind === "size" || draft.kind === "spot" || draft.kind === "code" || draft.kind === "words" || draft.kind === "frame" || draft.kind === "copy" ? question.prompt : undefined}
             onChange={(e) => setDraft({ ...draft, prompt: e.target.value })}
           />
         </label>
@@ -425,6 +425,7 @@ export function QuestionForm({
         {draft.kind === "count" && <CountFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "trace" && <TraceFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "line" && <LineFields draft={draft} setDraft={setDraft} />}
+        {draft.kind === "copy" && <CopyFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "frame" && <FrameFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "words" && <WordsFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "code" && <CodeFields draft={draft} setDraft={setDraft} question={question} />}
@@ -709,6 +710,69 @@ function TraceFields({ draft, setDraft }: { draft: Draft; setDraft(d: Draft): vo
 }
 
 /** Ghép hình: chọn bức hình và số mảnh thừa; chơi thử ngay bên dưới. */
+/** Vẽ theo mẫu: cỡ lưới, đối xứng hay không, rồi chạm ô để tô hình mẫu (khi đối xứng chỉ nửa trái); chơi thử ngay. */
+function CopyFields({ draft, setDraft, question }: { draft: Draft; setDraft(d: Draft): void; question: Omit<CustomQuestion, "id"> }) {
+  const { t } = useTranslation();
+  const c = draft.copy;
+  const fit = (next: Draft["copy"]): Draft["copy"] => ({ ...next, cells: next.cells.filter(([r, k]) => r < next.rows && k < (next.mirror ? next.cols / 2 : next.cols)) });
+  const set = (next: Draft["copy"]) => setDraft({ ...draft, copy: fit(next) });
+  const num = (label: string, value: number, options: number[], onChange: (n: number) => void) => (
+    <label>
+      {label}
+      <select value={value} onChange={(e) => onChange(Number(e.target.value))}>
+        {options.map((k) => (
+          <option key={k} value={k}>
+            {k}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+  const has = (r: number, k: number) => c.cells.some(([a, b]) => a === r && b === k);
+  const toggle = (r: number, k: number) => set({ ...c, cells: has(r, k) ? c.cells.filter(([a, b]) => a !== r || b !== k) : [...c.cells, [r, k]] });
+  const item = copyOk(question.copy) ? previewItem({ id: "copy-preview", ...question }) : null;
+  const plugin = item ? getPlugin(item.minigame) : null;
+  return (
+    <>
+      <div className="studio-ruler">
+        {num(t("studio.copyCols"), c.cols, c.mirror ? [2, 4, 6] : [2, 3, 4, 5, 6], (cols) => set({ ...c, cols }))}
+        {num(t("studio.copyRows"), c.rows, [2, 3, 4, 5, 6], (rows) => set({ ...c, rows }))}
+      </div>
+      <label className="studio-check">
+        <input type="checkbox" checked={c.mirror} onChange={(e) => set({ ...c, mirror: e.target.checked, cols: e.target.checked && c.cols % 2 ? Math.min(6, c.cols + 1) : c.cols })} />
+        {t("studio.copyMirror")}
+      </label>
+      <p className="studio-help">{t(c.mirror ? "studio.copyDrawMirror" : "studio.copyDraw")}</p>
+      <div className="gc-grid studio-copy-map" data-mirror={c.mirror ? "true" : undefined} role="group" aria-label={t("studio.copyModel")} style={{ gridTemplateColumns: `repeat(${c.cols}, minmax(0, 1fr))` }}>
+        {Array.from({ length: c.rows * c.cols }, (_, i) => {
+          const r = Math.floor(i / c.cols);
+          const k = i % c.cols;
+          const off = c.mirror && k >= c.cols / 2;
+          return (
+            <button
+              key={i}
+              type="button"
+              className="gc-cell"
+              aria-label={t("studio.copyCell", { r: r + 1, c: k + 1 })}
+              aria-pressed={off ? undefined : has(r, k)}
+              data-model={has(r, k) ? "true" : undefined}
+              disabled={off}
+              onClick={() => toggle(r, k)}
+            />
+          );
+        })}
+      </div>
+      {item && plugin ? (
+        <div className="studio-build-preview">
+          <plugin.Component key={JSON.stringify(item.payload)} item={item} tier="choi" hintLevel={0} onAnswer={() => undefined} />
+        </div>
+      ) : (
+        <p className="studio-help">{t("studio.problem_copy")}</p>
+      )}
+    </>
+  );
+}
+
 /** Khung mười: số chấm có sẵn (0–19) và tổng cần đạt (tới 20 — quá 10 thì hai khung); hình thay chấm lấy từ ô Hình; chơi thử ngay. */
 function FrameFields({ draft, setDraft, question }: { draft: Draft; setDraft(d: Draft): void; question: Omit<CustomQuestion, "id"> }) {
   const { t } = useTranslation();
