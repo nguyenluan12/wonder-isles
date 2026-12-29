@@ -23085,5 +23085,186 @@
       ],
       "lang": "en-US"
     }
+  },
+  {
+    "id": "en.mam.248",
+    "skillId": "en.vocab",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "size-order",
+    "prompt": "Tap the apples from small to big!",
+    "promptLang": "en-US",
+    "hints": [
+      "Small means little. Big means large.",
+      "Find the smallest one first.",
+      "Tap the shining one!"
+    ],
+    "payload": {
+      "asset": "apple",
+      "name": "apple",
+      "sizes": [
+        2,
+        3,
+        1
+      ],
+      "order": "small-first",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.mam.249",
+    "skillId": "en.vocab",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "size-order",
+    "prompt": "Tap the strawberries from big to small!",
+    "promptLang": "en-US",
+    "hints": [
+      "Big means large. Small means little.",
+      "Find the biggest one first.",
+      "Tap the shining one!"
+    ],
+    "payload": {
+      "asset": "strawberry",
+      "name": "strawberry",
+      "sizes": [
+        3,
+        1,
+        2
+      ],
+      "order": "big-first",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.mam.250",
+    "skillId": "en.animals",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "size-order",
+    "prompt": "Tap the fish from small to big!",
+    "promptLang": "en-US",
+    "hints": [
+      "Small means little. Big means large.",
+      "Find the smallest one first.",
+      "Tap the shining one!"
+    ],
+    "payload": {
+      "asset": "fish",
+      "name": "fish",
+      "sizes": [
+        1,
+        3,
+        2
+      ],
+      "order": "small-first",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.choi.177",
+    "skillId": "en.animals",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "size-order",
+    "prompt": "Tap the elephants from the biggest to the smallest!",
+    "promptLang": "en-US",
+    "hints": [
+      "Big means large. Small means little.",
+      "Find the biggest one first.",
+      "Tap the shining one!"
+    ],
+    "payload": {
+      "asset": "elephant",
+      "name": "elephant",
+      "sizes": [
+        3,
+        1,
+        4,
+        2
+      ],
+      "order": "big-first",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.choi.178",
+    "skillId": "en.animals",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "size-order",
+    "prompt": "Tap the cats from the smallest to the biggest!",
+    "promptLang": "en-US",
+    "hints": [
+      "Small means little. Big means large.",
+      "Find the smallest one first.",
+      "Tap the shining one!"
+    ],
+    "payload": {
+      "asset": "cat",
+      "name": "cat",
+      "sizes": [
+        2,
+        4,
+        1,
+        3
+      ],
+      "order": "small-first",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.choi.179",
+    "skillId": "en.vocab",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "size-order",
+    "prompt": "Tap the oranges from the biggest to the smallest!",
+    "promptLang": "en-US",
+    "hints": [
+      "Big means large. Small means little.",
+      "Find the biggest one first.",
+      "Tap the shining one!"
+    ],
+    "payload": {
+      "asset": "orange",
+      "name": "orange",
+      "sizes": [
+        4,
+        2,
+        3,
+        1
+      ],
+      "order": "big-first",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.choi.180",
+    "skillId": "en.vocab",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "size-order",
+    "prompt": "Tap the towers from the shortest to the tallest!",
+    "promptLang": "en-US",
+    "hints": [
+      "Short means not tall.",
+      "Find the shortest tower first.",
+      "Tap the shining one!"
+    ],
+    "payload": {
+      "asset": "brick",
+      "name": "tower",
+      "sizes": [
+        2,
+        5,
+        3,
+        1,
+        4
+      ],
+      "order": "small-first",
+      "lang": "en-US",
+      "style": "tower"
+    }
   }
 ]

@@ -16,7 +16,8 @@ export const SIZE_MS = 800;
  */
 function SizeOrder({ item, hintLevel, onAnswer }: MiniGameProps<SizeOrderPayload>) {
   const { t } = useTranslation();
-  const { asset, name, sizes, order, style = "scale" } = item.payload;
+  const { asset, name, sizes, order, style = "scale", lang } = item.payload;
+  const en = lang === "en-US" ? "En" : "";
   const want = [...sizes].sort((a, b) => (order === "small-first" ? a - b : b - a));
   const [done, setDone] = useState<number[]>([]);
   const finished = done.length === sizes.length;
@@ -42,7 +43,7 @@ function SizeOrder({ item, hintLevel, onAnswer }: MiniGameProps<SizeOrderPayload
 
   return (
     <div className="minigame size-order" data-done={finished ? "true" : undefined} data-style={style}>
-      <p className="so-direction">{t(order === "small-first" ? "minigame.sizeSmallFirst" : "minigame.sizeBigFirst")}</p>
+      <p className="so-direction">{t(order === "small-first" ? `minigame.sizeSmallFirst${en}` : `minigame.sizeBigFirst${en}`)}</p>
       <div className="so-row">
         {sizes.map((size) => {
           const rank = done.indexOf(size) + 1;
@@ -51,7 +52,7 @@ function SizeOrder({ item, hintLevel, onAnswer }: MiniGameProps<SizeOrderPayload
               key={size}
               type="button"
               className="so-thing"
-              aria-label={t("minigame.sizeThing", { name, size })}
+              aria-label={t(`minigame.sizeThing${en}`, { name, size })}
               data-rank={rank || undefined}
               data-hint={hintLevel >= 3 && size === want[done.length] ? "true" : undefined}
               disabled={finished || rank > 0}

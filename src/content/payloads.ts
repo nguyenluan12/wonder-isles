@@ -211,6 +211,8 @@ export const SizeOrderPayloadSchema = z
     sizes: z.array(z.number().int().min(1).max(8)).min(3).max(5),
     order: z.enum(["small-first", "big-first"]),
     style: z.enum(["scale", "tower"]).optional(),
+    /** "en-US": chữ chỉ chiều và tên nút bằng tiếng Anh (đảo Ngôn Từ). */
+    lang: SpeechLangSchema.optional(),
   })
   .refine((p) => new Set(p.sizes).size === p.sizes.length, { message: "các cỡ phải khác nhau" });
 

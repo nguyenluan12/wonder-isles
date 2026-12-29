@@ -299,7 +299,10 @@
     "spotRight": "Tranh bên phải",
     "spotCell": "Ô {{n}}",
     "spotLeftCount": "Còn {{n}} chỗ khác",
-    "spotAll": "Tìm đủ rồi!"
+    "spotAll": "Tìm đủ rồi!",
+    "sizeSmallFirstEn": "Smallest → biggest",
+    "sizeBigFirstEn": "Biggest → smallest",
+    "sizeThingEn": "{{name}}, size {{size}}"
   },
   "placement": {
     "title": "Kiểm tra hành trang!",

@@ -1854,6 +1854,12 @@ describe("share-equal", () => {
 describe("size-order", () => {
   const thing = (n: string) => screen.getByRole("button", { name: n });
 
+  it("speaks English on the English island", () => {
+    renderPlugin(makeItem("size-order", { asset: "elephant", name: "elephant", sizes: [2, 3, 1], order: "big-first", lang: "en-US" }));
+    expect(screen.getByText("Biggest → smallest")).toBeInTheDocument();
+    expect(thing("elephant, size 3")).toBeInTheDocument();
+  });
+
   it("taps from the smallest to the biggest; a wrong tap is named and progress stays", () => {
     vi.useFakeTimers();
     const { onAnswer } = renderPlugin(makeItem("size-order", { asset: "teddy", name: "gấu bông", sizes: [3, 1, 2], order: "small-first" }));
