@@ -807,7 +807,8 @@
     "problem_frame": "Số chấm có sẵn phải nhỏ hơn tổng cần đạt (tối đa 20).",
     "pasteEx_frame": "| khung mười: 8 + 5 — hoặc “khung mười: 7” (đặt 7 chấm), “khung mười: 6 → 10” (thêm cho đủ 10)",
     "frameGiven": "Có sẵn",
-    "frameTarget": "Tổng cần đạt"
+    "frameTarget": "Tổng cần đạt",
+    "mathFrame": "Khung mười (đặt chấm, cho đủ 10, cộng qua 10)"
   },
   "guide": {
     "title": "Góc phụ huynh có gì?",

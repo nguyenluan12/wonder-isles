@@ -17,9 +17,10 @@ import { calendarItem } from "../../../subjects/math/calendar";
 import { shareItem } from "../../../subjects/math/share";
 import { sizeOrderItem } from "../../../subjects/math/sizeorder";
 import { codePathItem } from "../../../subjects/math/codepath";
+import { tenFrameItem } from "../../../subjects/math/tenframe";
 import { SPOT_THEME_IDS } from "../../../content/spot";
-import type { AreaGridPayload, BalanceWeighPayload, CalendarReadPayload, CodePathPayload, ShareEqualPayload, SizeOrderPayload, FractionShadePayload, HundredChartPayload, PictureGraphPayload, ShapeBuildPayload } from "../../../content/types";
-import { areaOk, areaPrompt, buildOk, calendarOk, calendarPrompt, shareOk, sharePrompt, sizeOk, sizePrompt, spotOk, spotPrompt, codeOk, CODE_PROMPT, type CustomCode, type CustomSize, type CustomSpot, buildPrompt, GRAPH_PROMPT, graphOk } from "../../../content/custom";
+import type { AreaGridPayload, BalanceWeighPayload, CalendarReadPayload, CodePathPayload, TenFramePayload, ShareEqualPayload, SizeOrderPayload, FractionShadePayload, HundredChartPayload, PictureGraphPayload, ShapeBuildPayload } from "../../../content/types";
+import { areaOk, areaPrompt, buildOk, calendarOk, calendarPrompt, shareOk, sharePrompt, sizeOk, sizePrompt, spotOk, spotPrompt, codeOk, CODE_PROMPT, frameOk, type CustomFrame, type CustomCode, type CustomSize, type CustomSpot, buildPrompt, GRAPH_PROMPT, graphOk } from "../../../content/custom";
 import { fractionOk, fractionPrompt } from "../../../content/fraction";
 
 /** Các mức đề Toán tự động, từ dễ tới khó (dải tuổi + độ khó của bộ sinh). */
@@ -256,6 +257,27 @@ function codeQuestions(level: number, count: number, seed: number): Omit<CustomQ
   return out;
 }
 
+/** Lựa chọn "Khung mười": mức 1 đặt n hình, mức 2 có a thêm b, mức 3 thêm cho đủ 10, mức 4–5 cộng qua 10 trên hai khung. Không trùng câu. */
+export const FRAME_SKILL = "frame";
+const FRAME_LEVELS: [Tier, Difficulty[]][] = [["mam", [1, 2]], ["mam", [3, 4, 5]], ["choi", [1, 2]], ["choi", [3]], ["choi", [4, 5]]];
+
+function frameQuestions(level: number, count: number, seed: number): Omit<CustomQuestion, "id">[] {
+  const [tier, levels] = FRAME_LEVELS[Math.min(Math.max(level, 0), 4)]!;
+  const rng = mulberry32(seed ^ 0x6672616d);
+  const out: Omit<CustomQuestion, "id">[] = [];
+  const seen = new Set<string>();
+  for (let tries = 0; out.length < count && tries < count * 60; tries++) {
+    const item = tenFrameItem("math.add", tier, levels[tries % levels.length]!, rng);
+    const p = item.payload as TenFramePayload;
+    const frame: CustomFrame = { given: p.given, target: p.target };
+    const key = `${frame.given}/${frame.target}`;
+    if (seen.has(key) || !frameOk(frame)) continue;
+    seen.add(key);
+    out.push({ kind: "frame", prompt: item.prompt, answers: [], ...(p.asset ? { image: p.asset } : {}), frame });
+  }
+  return out;
+}
+
 /** Lựa chọn "Xếp lớn nhỏ": từ bộ sinh của Toán Mầm (mức 1: ba vật từ nhỏ đến lớn; sau đó thêm chiều ngược, tháp khối, tới 5 vật). Không trùng câu. */
 export const SIZE_SKILL = "size";
 
@@ -351,6 +373,7 @@ export function mathQuestions({ skillId, level, count, kind, seed }: MathRequest
   if (skillId === SHARE_SKILL) return shareQuestions(level, count, seed);
   if (skillId === SPOT_SKILL) return spotQuestions(level, count, seed);
   if (skillId === CODE_SKILL) return codeQuestions(level, count, seed);
+  if (skillId === FRAME_SKILL) return frameQuestions(level, count, seed);
   if (skillId === SIZE_SKILL) return sizeQuestions(level, count, seed);
   const { tier, difficulty } = MATH_LEVELS[level] ?? MATH_LEVELS[0]!;
   const rng = mulberry32(seed ^ 0x6d61);
