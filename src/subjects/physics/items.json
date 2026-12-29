@@ -21236,5 +21236,572 @@
       ],
       "answerId": "dung"
     }
+  },
+  {
+    "id": "ph3.mam.122",
+    "skillId": "phys.light",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "pick-all",
+    "prompt": "Chạm vào TẤT CẢ vật tự phát ra ánh sáng, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật tự phát sáng thì sáng cả trong phòng tối.",
+      "Gấu bông, quả táo không tự sáng.",
+      "Chọn: Mặt Trời, cây nến, đèn pin."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "asset": "sun",
+          "text": "Mặt Trời",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "asset": "candle",
+          "text": "Cây nến đang cháy",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "asset": "teddy",
+          "text": "Gấu bông",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "asset": "flashlight",
+          "text": "Đèn pin đang bật",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "asset": "apple",
+          "text": "Quả táo",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph3.choi.138",
+    "skillId": "phys.light",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "pick-all",
+    "prompt": "Chọn TẤT CẢ vật trong suốt (nhìn xuyên qua được), rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Ánh sáng đi xuyên qua vật trong suốt.",
+      "Gỗ, bìa các-tông chắn sáng nên tạo bóng.",
+      "Chọn: kính cửa sổ, nước trong cốc, túi ni lông trong."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "text": "Kính cửa sổ",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "Nước trong cốc",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "text": "Tấm gỗ",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "text": "Túi ni lông trong",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "text": "Bìa các-tông",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph3.tan.164",
+    "skillId": "phys.light",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "pick-all",
+    "prompt": "Chọn TẤT CẢ nguồn sáng (vật tự phát ra ánh sáng), rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Có vật chỉ hắt lại ánh sáng chiếu vào nó.",
+      "Mặt Trăng và gương không tự sáng — chúng hắt lại ánh sáng.",
+      "Chọn: Mặt Trời, ngọn lửa, bóng đèn đang sáng."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "asset": "sun",
+          "text": "Mặt Trời",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "asset": "fire",
+          "text": "Ngọn lửa",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "asset": "moon",
+          "text": "Mặt Trăng",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "asset": "bulb",
+          "text": "Bóng đèn đang sáng",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "text": "Chiếc gương",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "snd.mam.035",
+    "skillId": "phys.sound",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "pick-all",
+    "prompt": "Chạm vào TẤT CẢ đồ vật tạo ra âm thanh khi em gõ, lắc hoặc thổi, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Gõ trống, lắc chuông, thổi kèn…",
+      "Lông vũ và gấu bông mềm, gần như không kêu.",
+      "Chọn: cái trống, cái chuông, cái kèn."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "asset": "drum",
+          "text": "Cái trống",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "asset": "bell",
+          "text": "Cái chuông",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "asset": "feather",
+          "text": "Lông vũ",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "asset": "trumpet",
+          "text": "Cái kèn",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "asset": "teddy",
+          "text": "Gấu bông",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "snd.choi.035",
+    "skillId": "phys.sound",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "pick-all",
+    "prompt": "Muốn tiếng trống to hơn, em làm gì? Chọn TẤT CẢ cách đúng, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Mặt trống rung mạnh thì tiếng to.",
+      "Gõ mạnh hơn, và đứng gần hơn thì nghe to hơn.",
+      "Chọn: gõ trống mạnh hơn, đứng gần trống hơn."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "asset": "drum",
+          "text": "Gõ trống mạnh hơn",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "Đứng gần trống hơn",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "text": "Bịt tai lại",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "text": "Gõ thật nhẹ",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "snd.tan.035",
+    "skillId": "phys.sound",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "pick-all",
+    "prompt": "Âm thanh truyền được qua những gì? Chọn TẤT CẢ, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Âm thanh cần một thứ gì đó để truyền đi.",
+      "Áp tai xuống bàn vẫn nghe tiếng gõ; ngoài vũ trụ không có không khí.",
+      "Chọn: không khí, nước, tường và mặt bàn."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "text": "Không khí",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "Nước",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "text": "Chân không (ngoài vũ trụ)",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "text": "Tường, mặt bàn (chất rắn)",
+          "ok": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph2.mam.122",
+    "skillId": "phys.magnets",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "pick-all",
+    "prompt": "Chạm vào TẤT CẢ vật nam châm hút được, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nam châm hút đồ làm bằng sắt.",
+      "Ốc sắt và kẹp giấy làm bằng sắt.",
+      "Chọn: con ốc sắt, kẹp giấy."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "asset": "nail",
+          "text": "Con ốc sắt",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "asset": "paperclip",
+          "text": "Kẹp giấy bằng sắt",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "asset": "teddy",
+          "text": "Gấu bông",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "asset": "leaf",
+          "text": "Chiếc lá",
+          "ok": false
+        },
+        {
+          "id": "c4",
+          "asset": "feather",
+          "text": "Lông vũ",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph2.tan.164",
+    "skillId": "phys.magnets",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "pick-all",
+    "prompt": "Chọn TẤT CẢ điều ĐÚNG về nam châm, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nam châm có cực Bắc (N) và cực Nam (S).",
+      "Nam châm không hút nhựa, gỗ.",
+      "Chọn: hai cực khác tên hút nhau, hai cực cùng tên đẩy nhau."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "text": "Hai cực khác tên thì hút nhau",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "Hai cực cùng tên thì đẩy nhau",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "text": "Nam châm hút được đồ nhựa",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "text": "Nam châm hút được gỗ",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "heat.mam.037",
+    "skillId": "phys.heat",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "pick-all",
+    "prompt": "Chạm vào TẤT CẢ thứ nóng, rồi bấm Xong. Nhớ: đồ nóng thì không chạm vào thật!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đồ nóng làm ta thấy ấm, có khi bỏng.",
+      "Đá lạnh và người tuyết thì lạnh.",
+      "Chọn: ngọn lửa, ấm nước đang sôi, Mặt Trời."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "asset": "fire",
+          "text": "Ngọn lửa",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "asset": "kettle",
+          "text": "Ấm nước đang sôi",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "asset": "ice",
+          "text": "Viên đá lạnh",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "asset": "sun",
+          "text": "Mặt Trời",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "asset": "snowman",
+          "text": "Người tuyết",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "heat.choi.032",
+    "skillId": "phys.heat",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "pick-all",
+    "prompt": "Chọn TẤT CẢ thứ sẽ tan chảy khi để ngoài nắng, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nắng làm nóng lên, thứ lạnh đông lại sẽ chảy ra.",
+      "Hòn đá cuội, thìa không chảy dưới nắng.",
+      "Chọn: viên đá lạnh, cây kem, người tuyết."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "asset": "ice",
+          "text": "Viên đá lạnh",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "asset": "ice-cream",
+          "text": "Cây kem",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "text": "Hòn đá cuội",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "asset": "snowman",
+          "text": "Người tuyết",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "asset": "spoon",
+          "text": "Chiếc thìa",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "heat.tan.032",
+    "skillId": "phys.heat",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "pick-all",
+    "prompt": "Nhúng vào cốc nước nóng, vật nào sẽ nhanh nóng tay (dẫn nhiệt tốt)? Chọn TẤT CẢ, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Kim loại dẫn nhiệt tốt; gỗ, nhựa dẫn nhiệt kém.",
+      "Vì vậy quai nồi hay làm bằng nhựa hoặc gỗ.",
+      "Chọn: thìa kim loại, nồi nhôm."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "asset": "spoon",
+          "text": "Thìa kim loại",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "Nồi nhôm",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "text": "Đũa gỗ",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "text": "Quai nồi bằng nhựa",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "elec.choi.211",
+    "skillId": "phys.electricity",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "pick-all",
+    "prompt": "Chọn TẤT CẢ việc làm AN TOÀN với điện, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Điện rất nguy hiểm: tránh nước và chỗ có điện.",
+      "Tay ướt dễ bị điện giật; diều vướng dây điện rất nguy hiểm.",
+      "Chọn: nhờ người lớn cắm phích điện, lau khô tay."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "text": "Nhờ người lớn cắm phích điện",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "Lau khô tay trước khi bật công tắc",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "text": "Chọc que vào ổ điện",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "text": "Thả diều gần đường dây điện",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "elec.tan.219",
+    "skillId": "phys.electricity",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "pick-all",
+    "prompt": "Chọn TẤT CẢ vật dẫn điện, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Kim loại dẫn điện; cao su, nhựa thì không.",
+      "Đồng xu, thìa, chìa khóa làm bằng kim loại.",
+      "Chọn: đồng xu, thìa kim loại, chìa khóa."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "asset": "coin",
+          "text": "Đồng xu",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "asset": "spoon",
+          "text": "Thìa kim loại",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "text": "Cục tẩy",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "asset": "key",
+          "text": "Chìa khóa",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "text": "Thước nhựa",
+          "ok": false
+        }
+      ]
+    }
   }
 ]

@@ -438,6 +438,8 @@ Payload `{letter, say?}`; nét của 29 chữ thường ở `content/letters.ts`
 
 **Chọn hết ở Chữ Việt và Ngôn Từ:** 13 câu Tiếng Việt (`vi.mam.153–155`, `vi.choi.180–184`, `vi.tan.168–172`: âm đầu b, từ chỉ con vật/hoạt động/đặc điểm, vần a/an, c/k, g/gh, ng/ngh, dấu sắc, dấu ngã–hỏi, câu hỏi, tục ngữ kiên trì) và 15 câu Tiếng Anh (`en.mam.246–247`, `en.choi.161–166`, `en.tan.213–219`: fruit/animal bằng hình cho Mầm; nhóm từ, số "three/tree", câu đúng ngữ pháp, verbs/adjectives, môn học, phòng trong nhà).
 
+**Chọn hết ở Đảo Năng Lượng:** 13 câu (ánh sáng: vật tự phát sáng, vật trong suốt, nguồn sáng vs Mặt Trăng/gương; âm thanh: đồ tạo tiếng, làm tiếng to hơn, môi trường truyền âm; nam châm; nhiệt: thứ nóng, thứ tan chảy, dẫn nhiệt; điện: việc an toàn, vật dẫn điện).
+
 **Toán — Chọn hết phép tính** (`subjects/math/pickall.ts`, `PICK_SHARE` 0.2, rng `seed ^ 0x6c078965`, chỉ khi xin 1 câu): Cộng Chồi/Tán và Nhân Tán — "Chọn TẤT CẢ phép cộng có kết quả bằng N": 2–3 thẻ đúng, 3 thẻ sai sát nút (lệch 1–3; Cộng mức 4–5 lệch 10 mang nhãn `add.forgot-carry`).
 
 **Xưởng dạng 17 — Chọn hết** (`kind: "pick"`, `pick: {right ≥2, wrong ≥1}`, tổng ≤ `PICK_MAX` 8 thẻ chữ, không trùng — so không phân biệt hoa thường): thẻ trộn cố định theo id câu; `image` thành hình cảnh. Dán `Câu hỏi | chọn hết: đúng, đúng / sai` (bỏ trống câu hỏi → `PICK_PROMPT`). Form có 2 ô thẻ đúng/sai và chơi thử ngay; phiếu in là danh sách ô vuông để bé đánh dấu. Câu mẫu trong bộ "Tiếng Việt lớp 1".
