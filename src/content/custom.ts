@@ -8,12 +8,13 @@ import { moneyText, payWith, VN_NOTES } from "./money";
 import { fractionHints, fractionOk, fractionPrompt, type FractionTask } from "./fraction";
 import { balanceSet } from "./balance";
 import { shapeList, shapePicture, sparesFor } from "./shapes";
+import { nextSafeStep, PATH_CHARS, SAFE_CELLS } from "./safepath";
 import { lineHints, linePrompt, lineScaleFor, lineScaleOf, lineTargets } from "./numberline";
 import { onScale, sameScale, scaleFor, THERMO_PROMPT, THERMO_SCALES, thermoContext, thermoHints, thermoWrongValues } from "./thermo";
 import { TIERS, type Item, type Region, type SpeechLang, type SubjectModule, type Tier } from "./types";
 
 /** Dạng câu tự soạn, mỗi dạng ứng với một mini-game có sẵn. */
-export const CUSTOM_KINDS = ["choice", "truefalse", "number", "order", "pairs", "groups", "ruler", "thermo", "pattern", "clock", "money", "count", "trace", "line", "spell", "fraction", "pick", "balance", "build"] as const;
+export const CUSTOM_KINDS = ["choice", "truefalse", "number", "order", "pairs", "groups", "ruler", "thermo", "pattern", "clock", "money", "count", "trace", "line", "spell", "fraction", "pick", "balance", "build", "path"] as const;
 export type CustomKind = (typeof CUSTOM_KINDS)[number];
 
 /**
@@ -28,6 +29,7 @@ export type CustomKind = (typeof CUSTOM_KINDS)[number];
  * - pattern: `answers` là cả dãy 4–10 ô (kể cả ô bị ẩn), `patternGap` là ô ẩn (không phải ô đầu) — bé chọn thứ còn thiếu.
  * - count: `count.counts` là số hình của 1–3 nhóm (tổng ≤ 10); bé chạm từng hình để đếm rồi chọn số. Hình là hình của câu hỏi (mặc định quả táo).
  * - pick: `pick.right` (≥ 2) và `pick.wrong` (≥ 1), tổng 3–8 thẻ chữ không trùng — bé chọn mọi thẻ đúng rồi bấm Xong; `image` là hình cảnh.
+ * - path: `path` {rows, start, goal} như payload safe-path — bé đi từ nhà tới trường chỉ trên vỉa hè và vạch kẻ đường.
  * - build: `build` {picture: tên một bức trong `SHAPE_PICTURES`, spares 0–3 mảnh thừa} — bé ghép hình thành bức tranh.
  * - balance: `balance` {mass 1–5000, unit kg|g, weights 2–8 quả 1–2000, cân được đúng mass} — bé đặt quả cân cho cân thăng bằng; `image` là vật được cân (mặc định `BALANCE_THING`).
  * - fraction: `fraction` {parts ≤ 12, num/den phân số thực sự, parts là bội của den, shape circle|bar} — bé tô num/den của hình.
@@ -65,6 +67,7 @@ export type CustomQuestion = {
   pick?: CustomPick;
   balance?: CustomBalance;
   build?: CustomBuild;
+  path?: CustomPath;
   /** Tìm quy luật: vị trí ô bị ẩn trong `answers`. */
   patternGap?: number;
   /** Tìm quy luật: hình cho từng ô (cùng thứ tự với `answers`; null = chỉ chữ) — tự gắn theo tên. */
@@ -89,6 +92,16 @@ export type CustomClock = { hour: number; minute: number; both?: boolean };
 export type CustomMoney = { price: number; notes: number[] };
 export type CustomCount = { counts: number[] };
 export type CustomTrace = { letter: string };
+export type CustomPath = { rows: string[]; start: [number, number]; goal: [number, number] };
+export const PATH_PROMPT = "Đưa bạn nhỏ tới trường: chạm vào ô bên cạnh để đi từng bước, chỉ đi trên vỉa hè và vạch kẻ đường nhé!";
+export const PATH_MAX = 7;
+export function pathOk(p: CustomPath | undefined): boolean {
+  if (!p || p.rows.length < 2 || p.rows.length > PATH_MAX) return false;
+  const w = p.rows[0]!.length;
+  if (w < 2 || w > PATH_MAX || !p.rows.every((r) => r.length === w && PATH_CHARS.test(r))) return false;
+  if (![p.start, p.goal].every(([r, c]) => SAFE_CELLS.has(p.rows[r]?.[c] ?? ""))) return false;
+  return p.start.join() !== p.goal.join() && nextSafeStep(p.rows, p.start, p.goal) !== null;
+}
 export type CustomBuild = { picture: string; spares: number };
 export const buildPrompt = (picture: string) => `Ghép các hình thành ${picture} nhé! Chạm một hình, rồi chạm vào chỗ của nó.`;
 export const buildOk = (b: CustomBuild | undefined) => !!b && !!shapePicture(b.picture) && Number.isInteger(b.spares) && b.spares >= 0 && b.spares <= 3;
@@ -150,7 +163,7 @@ export const PROMPT_MAX = 160;
 export const ANSWER_MAX = 60;
 export const PASSAGE_MAX = 500;
 /** Dạng câu hiện được đoạn văn đọc hiểu. */
-export const KIND_HAS_PASSAGE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: false, order: false, pairs: false, groups: false, ruler: false, thermo: false, pattern: false, clock: false, money: false, count: false, trace: false, line: false, spell: false, fraction: false, pick: false, balance: false, build: false };
+export const KIND_HAS_PASSAGE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: false, order: false, pairs: false, groups: false, ruler: false, thermo: false, pattern: false, clock: false, money: false, count: false, trace: false, line: false, spell: false, fraction: false, pick: false, balance: false, build: false, path: false };
 export const MAX_GROUPS = 3;
 export const PATTERN_MIN = 4;
 export const PATTERN_MAX = 10;
@@ -277,6 +290,8 @@ export function questionProblem(q: CustomQuestion): CustomKind | "prompt" | null
       return balanceOk(q.balance) ? null : kind;
     case "build":
       return buildOk(q.build) ? null : kind;
+    case "path":
+      return pathOk(q.path) ? null : kind;
     case "pattern":
       return patternOk(q) ? null : kind;
   }
@@ -397,6 +412,13 @@ function toItem(q: CustomQuestion, tier: Tier, skillId: string): Item | null {
       const both = clockBoth(q.clock!);
       return { ...base, minigame: "clock-set", hints: clockHints({ hour, minute }, both), payload: { hour, minute, move: both ? "both" : "hour" } };
     }
+    case "path":
+      return {
+        ...base,
+        minigame: "safe-path",
+        hints: ["Chỉ đi trên ô xám (vỉa hè) và vạch kẻ trắng đen.", "Qua đường ở chỗ có vạch kẻ đường; tránh nước và công trường.", "Đi theo ô đang sáng nhé."],
+        payload: { rows: [...q.path!.rows], start: [...q.path!.start], goal: [...q.path!.goal] },
+      };
     case "build": {
       const picture = shapePicture(q.build!.picture)!;
       const extras = sparesFor(picture.slots).slice(0, q.build!.spares);
@@ -568,6 +590,8 @@ const TRACE_PART = /^tô\s*:\s*(\S)$/iu;
 const LINE_PART = /^tia\s*số\s*:\s*(\d{1,5})$/iu;
 /** "ghép: m-è-o / é, e" — thẻ theo thứ tự, sau dấu / là thẻ nhiễu. */
 /** "tô phân số: 3/4" (bánh chia 4) hoặc "tô phân số: 1/2 trên 8" (bánh chia 8). */
+/** "đường: ...., RZRR, .... / 1-1 / 3-4" (hàng-cột của nhà và trường, đếm từ 1). */
+const PATH_PART = /^đường\s*:\s*([.ZRWXzrwx,\s]+?)(?:\s*\/\s*(\d)\s*-\s*(\d)\s*\/\s*(\d)\s*-\s*(\d))?$/iu;
 /** "ghép hình: ngôi nhà / 1". */
 const BUILD_PART = /^ghép\s*hình\s*:\s*([^/]+?)(?:\s*\/\s*(\d))?$/iu;
 /** "cân: 7 kg / 1, 2, 2, 5". */
@@ -640,7 +664,13 @@ export function parsePastedQuestions(text: string, set?: { setId: string; setNam
     const listOf = (text: string) => text.split(",").map((x) => x.trim()).filter(Boolean);
     const balM = rest.length === 1 ? BALANCE_PART.exec(rest[0]) : null;
     const buildM = rest.length === 1 ? BUILD_PART.exec(rest[0]) : null;
-    if (buildM) {
+    const pathM = rest.length === 1 ? PATH_PART.exec(rest[0]) : null;
+    if (pathM) {
+      const rows = listOf(pathM[1]!).map((r) => r.toUpperCase().replace(/\s/g, ""));
+      const at = (i: number): [number, number] | undefined => (pathM[i] ? [Number(pathM[i]) - 1, Number(pathM[i + 1]) - 1] : undefined);
+      const path: CustomPath = { rows, start: at(2) ?? [0, 0], goal: at(4) ?? [rows.length - 1, (rows[0]?.length ?? 1) - 1] };
+      q = { ...base, prompt: prompt || PATH_PROMPT, kind: "path", answers: [], path };
+    } else if (buildM) {
       const picture = buildM[1]!.trim().toLocaleLowerCase("vi");
       q = { ...base, prompt: prompt || buildPrompt(picture), kind: "build", answers: [], build: { picture, spares: buildM[2] ? Number(buildM[2]) : 0 } };
     } else if (balM) {
@@ -736,6 +766,7 @@ export const SAMPLE_SETS = [
     { kind: "count", prompt: "Có tất cả bao nhiêu con vịt? Chạm vào từng con để đếm nhé!", answers: [], image: "duck", count: { counts: [3, 2] } },
     { kind: "money", prompt: "Mua ổ bánh mì giá 8.000 đồng. Chạm vào tờ tiền để trả đúng nhé!", answers: [], image: "bread", money: { price: 8000, notes: [1000, 2000, 5000, 10000] } },
     { kind: "line", prompt: "Số 7 nằm ở vạch nào trên tia số? Chạm vào vạch đó nhé!", answers: [], line: { min: 0, max: 10, step: 1, target: 7 } },
+    { kind: "path", prompt: PATH_PROMPT, answers: [], path: { rows: [".....", "RRZRR", "W...X", "....."], start: [0, 0], goal: [3, 4] } },
     { kind: "build", prompt: "Ghép các hình thành chiếc ô tô nhé! Chạm một hình, rồi chạm vào chỗ của nó.", answers: [], build: { picture: "chiếc ô tô", spares: 1 } },
     { kind: "balance", prompt: "Con mèo nặng 4 kg. Đặt quả cân cho cân thăng bằng nhé!", answers: [], image: "cat", balance: { mass: 4, unit: "kg", weights: [1, 2, 2, 5] } },
     { kind: "fraction", prompt: "Mẹ cắt cái bánh thành 4 miếng bằng nhau, em ăn 1 miếng. Tô màu phần em đã ăn nhé!", answers: [], fraction: { parts: 4, num: 1, den: 4, shape: "circle" } },
@@ -802,6 +833,7 @@ const SharedQuestionSchema = z.object({
   line: z.object({ min: z.number(), max: z.number(), step: z.number(), target: z.number() }).optional(),
   spell: z.object({ letters: z.array(z.string().max(3)).max(8), distractors: z.array(z.string().max(3)).max(4) }).optional(),
   fraction: z.object({ parts: z.number(), num: z.number(), den: z.number(), shape: z.enum(["circle", "bar"]) }).optional(),
+  path: z.object({ rows: z.array(z.string().max(PATH_MAX)).max(PATH_MAX), start: z.tuple([z.number(), z.number()]), goal: z.tuple([z.number(), z.number()]) }).optional(),
   build: z.object({ picture: z.string().max(40), spares: z.number() }).optional(),
   balance: z.object({ mass: z.number(), unit: z.enum(["kg", "g"]), weights: z.array(z.number()).max(8) }).optional(),
   pick: z.object({ right: z.array(z.string().max(ANSWER_MAX)).max(PICK_MAX), wrong: z.array(z.string().max(ANSWER_MAX)).max(PICK_MAX) }).optional(),

@@ -1,4 +1,5 @@
 import { SHAPE_PICTURES } from "../../../content/shapes";
+import { pathOk } from "../../../content/custom";
 import { useState, type CSSProperties } from "react";
 import { TRACE_DIGITS, TRACE_ENGLISH_EXTRA, TRACE_ENGLISH_UPPER, TRACE_LETTERS, TRACE_UPPER } from "../../../content/letters";
 import { LetterGlyph } from "../TracingSheet";
@@ -201,7 +202,7 @@ export function QuestionForm({
           <input
             value={draft.prompt}
             maxLength={PROMPT_MAX}
-            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" || draft.kind === "clock" || draft.kind === "money" || draft.kind === "count" || draft.kind === "trace" || draft.kind === "line" || draft.kind === "spell" || draft.kind === "fraction" || draft.kind === "pick" || draft.kind === "balance" || draft.kind === "build" ? question.prompt : undefined}
+            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" || draft.kind === "clock" || draft.kind === "money" || draft.kind === "count" || draft.kind === "trace" || draft.kind === "line" || draft.kind === "spell" || draft.kind === "fraction" || draft.kind === "pick" || draft.kind === "balance" || draft.kind === "build" || draft.kind === "path" ? question.prompt : undefined}
             onChange={(e) => setDraft({ ...draft, prompt: e.target.value })}
           />
         </label>
@@ -413,6 +414,7 @@ export function QuestionForm({
         {draft.kind === "count" && <CountFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "trace" && <TraceFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "line" && <LineFields draft={draft} setDraft={setDraft} />}
+        {draft.kind === "path" && <PathFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "build" && <BuildFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "balance" && <BalanceFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "pick" && <PickFields draft={draft} setDraft={setDraft} question={question} />}
@@ -680,6 +682,85 @@ function TraceFields({ draft, setDraft }: { draft: Draft; setDraft(d: Draft): vo
 }
 
 /** Ghép hình: chọn bức hình và số mảnh thừa; chơi thử ngay bên dưới. */
+const PATH_TOOLS = [".", "R", "Z", "W", "X", "start", "goal"] as const;
+const PATH_TOOL_CLASS: Record<string, string> = { ".": "walk", R: "road", Z: "zebra", W: "water", X: "works" };
+
+/** Đường an toàn: chọn số hàng/cột, chọn "bút" rồi chạm ô để vẽ bản đồ; bút Nhà / Trường đặt điểm đi và đích (ô đó thành vỉa hè). */
+function PathFields({ draft, setDraft }: { draft: Draft; setDraft(d: Draft): void }) {
+  const { t } = useTranslation();
+  const [tool, setTool] = useState<(typeof PATH_TOOLS)[number]>("R");
+  const { rows, start, goal } = draft.path;
+  const set = (path: Draft["path"]) => setDraft({ ...draft, path });
+  const resize = (h: number, w: number) => {
+    // Cột mới của một hàng lòng đường thì kéo dài lòng đường (khỏi mở ra lối vòng ngoài ý muốn).
+    const grid = Array.from({ length: h }, (_, r) => Array.from({ length: w }, (_, c) => rows[r]?.[c] ?? (rows[r]?.endsWith("R") ? "R" : ".")).join(""));
+    const clamp = ([r, c]: [number, number]): [number, number] => [Math.min(r, h - 1), Math.min(c, w - 1)];
+    set({ rows: grid, start: clamp(start), goal: clamp(goal) });
+  };
+  const paint = (r: number, c: number) => {
+    const put = (ch: string) => rows.map((row, i) => (i === r ? row.slice(0, c) + ch + row.slice(c + 1) : row));
+    const at: [number, number] = [r, c];
+    if (tool === "start" || tool === "goal") {
+      const other = tool === "start" ? goal : start;
+      if (other[0] === r && other[1] === c) return;
+      const safe = rows[r]![c] === "Z" ? rows : put(".");
+      set({ rows: safe, start: tool === "start" ? at : start, goal: tool === "goal" ? at : goal });
+      return;
+    }
+    const isEnd = (p: [number, number]) => p[0] === r && p[1] === c;
+    if ((isEnd(start) || isEnd(goal)) && tool !== "." && tool !== "Z") return;
+    set({ ...draft.path, rows: put(tool) });
+  };
+  const sizes = [2, 3, 4, 5, 6, 7];
+  return (
+    <>
+      <div className="studio-ruler">
+        <label className="studio-field">
+          {t("studio.pathRows")}
+          <select value={rows.length} onChange={(e) => resize(Number(e.target.value), rows[0]!.length)}>
+            {sizes.map((n) => <option key={n} value={n}>{n}</option>)}
+          </select>
+        </label>
+        <label className="studio-field">
+          {t("studio.pathCols")}
+          <select value={rows[0]!.length} onChange={(e) => resize(rows.length, Number(e.target.value))}>
+            {sizes.map((n) => <option key={n} value={n}>{n}</option>)}
+          </select>
+        </label>
+      </div>
+      <div className="studio-path-tools" role="radiogroup" aria-label={t("studio.pathTools")}>
+        {PATH_TOOLS.map((k) => (
+          <button key={k} type="button" role="radio" aria-checked={tool === k} className="studio-path-tool" onClick={() => setTool(k)}>
+            {k === "start" ? <Asset k="house-3" size="sm" decorative /> : k === "goal" ? <Asset k="school" size="sm" decorative /> : <span className={`studio-path-swatch sp-${PATH_TOOL_CLASS[k]}`} aria-hidden="true" />}
+            {t(`studio.pathTool_${k === "." ? "walk" : k}`)}
+          </button>
+        ))}
+      </div>
+      <div className="studio-path-grid" style={{ gridTemplateColumns: `repeat(${rows[0]!.length}, 1fr)` }}>
+        {rows.flatMap((row, r) =>
+          [...row].map((ch, c) => {
+            const isStart = start[0] === r && start[1] === c;
+            const isGoal = goal[0] === r && goal[1] === c;
+            return (
+              <button
+                key={`${r}-${c}`}
+                type="button"
+                className={`sp-cell sp-${PATH_TOOL_CLASS[ch]}`}
+                aria-label={`${t("minigame.pathCell", { r: r + 1, c: c + 1, kind: t(`minigame.pathCell_${ch}`) })}${isStart ? ` — ${t("studio.pathTool_start")}` : ""}${isGoal ? ` — ${t("studio.pathTool_goal")}` : ""}`}
+                onClick={() => paint(r, c)}
+              >
+                {isStart && <Asset k="house-3" size="sm" decorative />}
+                {isGoal && <Asset k="school" size="sm" decorative />}
+              </button>
+            );
+          }),
+        )}
+      </div>
+      {!pathOk(draft.path) && <p className="studio-help">{t("studio.problem_path")}</p>}
+    </>
+  );
+}
+
 function BuildFields({ draft, setDraft, question }: { draft: Draft; setDraft(d: Draft): void; question: Omit<CustomQuestion, "id"> }) {
   const { t } = useTranslation();
   const set = (patch: Partial<Draft["build"]>) => setDraft({ ...draft, build: { ...draft.build, ...patch } });

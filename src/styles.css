@@ -1866,3 +1866,15 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .sp-cell:focus-visible { outline: 3px solid #2563eb; outline-offset: -3px; }
 .sp-walker { position: absolute; inset: 0; display: grid; place-items: center; filter: drop-shadow(0 2px 2px #0005); }
 .safe-path[data-solved] .sp-walker { animation: sb-pop 0.6s; }
+.studio-path-tools { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.studio-path-tool { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 12px; border: 2px solid #cbd5e1; background: #fff; font: inherit; cursor: pointer; }
+.studio-path-tool[aria-checked="true"] { border-color: #2563eb; background: #eff6ff; font-weight: 700; }
+.studio-path-swatch { position: relative; width: 22px; height: 22px; border-radius: 6px; overflow: hidden; }
+.studio-path-grid { display: grid; gap: 3px; width: min(100%, 360px); padding: 6px; border-radius: 14px; background: #86efac; }
+.sheet-path { display: flex; align-items: center; gap: 12px; margin: 6px 0; }
+.sheet-path-grid { display: grid; gap: 0; width: 160px; flex-shrink: 0; border: 1.5px solid #334155; }
+.sheet-path-cell { aspect-ratio: 1; display: grid; place-items: center; border: 0.5px solid #94a3b8; background: #fff; }
+.sheet-path-R { background: #94a3b8; }
+.sheet-path-Z { background: repeating-linear-gradient(180deg, #94a3b8 0 3px, #fff 3px 7px); }
+.sheet-path-W { background: radial-gradient(circle, #64748b 0 2px, transparent 2.5px) 0 0 / 8px 8px; }
+.sheet-path-X { background: repeating-linear-gradient(45deg, #334155 0 3px, #fff 3px 7px); }

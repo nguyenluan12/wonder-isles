@@ -904,6 +904,32 @@ describe("question studio", () => {
     expect(store.getState().customQuestions[0]).toMatchObject({ kind: "fraction", fraction: { parts: 6, num: 2, den: 3, shape: "bar" } });
   });
 
+  it("draws a safe-way map: pick a pen, tap squares, move home and school", async () => {
+    const store = await renderApp("#/parent", withChild());
+    await enterStudio();
+    fireEvent.click(await screen.findByRole("radio", { name: /Đường an toàn/ }));
+    // Bản đồ mặc định: vỉa hè / lòng đường có vạch kẻ ở cột 2 / vỉa hè. Lấp vạch kẻ thì không còn lối an toàn.
+    fireEvent.click(screen.getByRole("radio", { name: /Lòng đường/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Hàng 2, cột 2: vạch kẻ đường" }));
+    expect(screen.getByText(/một lối an toàn/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("radio", { name: /Vạch kẻ đường/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Hàng 2, cột 4: lòng đường" }));
+    fireEvent.click(screen.getByRole("radio", { name: /Trường/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Hàng 3, cột 1: vỉa hè" }));
+    fireEvent.click(screen.getByRole("button", { name: "Thêm câu hỏi" }));
+    await waitFor(() => expect(store.getState().customQuestions).toHaveLength(1));
+    expect(store.getState().customQuestions[0]).toMatchObject({ kind: "path", path: { rows: ["....", "RRRZ", "...."], start: [0, 0], goal: [2, 0] } });
+  });
+
+  it("stretches a road when the map gets wider", async () => {
+    await renderApp("#/parent", withChild());
+    await enterStudio();
+    fireEvent.click(await screen.findByRole("radio", { name: /Đường an toàn/ }));
+    fireEvent.change(screen.getByLabelText("Số cột:"), { target: { value: "5" } });
+    expect(screen.getByRole("button", { name: "Hàng 2, cột 5: lòng đường" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Hàng 1, cột 5: vỉa hè" })).toBeInTheDocument();
+  });
+
   it("writes a shape-building question: pick the picture and the spare pieces, and try it", async () => {
     const store = await renderApp("#/parent", withChild());
     await enterStudio();
@@ -1042,14 +1068,14 @@ describe("question studio", () => {
     const store = await renderApp("#/parent", withChild());
     await enterStudio();
     fireEvent.click(await screen.findByRole("button", { name: /Dùng bộ mẫu “Thế giới quanh em”/ }));
-    expect(await screen.findByText(/đang mở trên Đảo Của Em với 19 câu/)).toBeInTheDocument();
+    expect(await screen.findByText(/đang mở trên Đảo Của Em với 20 câu/)).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Sửa câu: Một tuần có mấy ngày?" }));
     expect(screen.getByLabelText("Đáp số")).toHaveValue("7");
     fireEvent.change(screen.getByLabelText("Câu hỏi"), { target: { value: "Một tuần có bao nhiêu ngày?" } });
     fireEvent.click(screen.getByRole("button", { name: "Lưu thay đổi" }));
     expect(await screen.findByText("Một tuần có bao nhiêu ngày?")).toBeInTheDocument();
-    expect(store.getState().customQuestions).toHaveLength(19);
+    expect(store.getState().customQuestions).toHaveLength(20);
 
     fireEvent.click(screen.getByRole("button", { name: "Chơi thử: Con vật nào biết bay?" }));
     const preview = await screen.findByRole("dialog", { name: "Chơi thử" });
@@ -1077,7 +1103,7 @@ describe("question studio", () => {
     fireEvent.click(within(sheet).getByRole("button", { name: "Quay lại" }));
 
     fireEvent.click(screen.getByRole("button", { name: "Xóa câu: Con mèo có mấy chân?" }));
-    expect(await screen.findByText(/với 18 câu/)).toBeInTheDocument();
+    expect(await screen.findByText(/với 19 câu/)).toBeInTheDocument();
 
     const file = new File([exportQuestions([{ id: "new", prompt: "Câu nhập?", answers: ["A", "B"] }])], "bo.json", { type: "application/json" });
     fireEvent.change(screen.getByLabelText(/Nhập file/), { target: { files: [file] } });

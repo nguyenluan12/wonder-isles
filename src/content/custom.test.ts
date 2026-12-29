@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { isRegionUnlocked } from "../core/progression";
-import { BALANCE_THING, balancePrompt, buildCustomSubject, buildPrompt, CUSTOM_KINDS, CUSTOM_MIN, PASSAGE_MAX, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, walletFor, type CustomQuestion } from "./custom";
+import { BALANCE_THING, balancePrompt, buildCustomSubject, buildPrompt, PATH_PROMPT, CUSTOM_KINDS, CUSTOM_MIN, PASSAGE_MAX, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, walletFor, type CustomQuestion } from "./custom";
 import type { MultipleChoicePayload } from "./types";
 import { validateItem } from "./validate";
 
@@ -884,5 +884,38 @@ describe("grown-ups' guide", () => {
   it("says how many question kinds the studio has", async () => {
     const adult = (await import("../i18n/vi.adult.json")).default as { guide: Record<string, string> };
     for (const k of ["studio", "teacher_studio"]) expect(adult.guide[k], k).toContain(`${CUSTOM_KINDS.length} dạng câu`);
+  });
+});
+
+describe("safe way to school", () => {
+  const map = { rows: ["....", "RZRR", "...."], start: [0, 0] as [number, number], goal: [2, 3] as [number, number] };
+  const pathQ = (path?: CustomQuestion["path"]): CustomQuestion => ({ id: "p1", prompt: "Đi tới trường", answers: [], kind: "path", ...(path ? { path } : {}) });
+
+  it("turns into a safe-path item", () => {
+    const item = previewItem(pathQ(map))!;
+    expect(item.minigame).toBe("safe-path");
+    expect(item.payload).toEqual(map);
+    expect(validateItem(item).ok).toBe(true);
+  });
+
+  it("needs a map with a safe way from home to school", () => {
+    expect(questionProblem(pathQ(map))).toBeNull();
+    expect(questionProblem(pathQ({ ...map, rows: ["....", "RRRR", "...."] }))).toBe("path");
+    expect(questionProblem(pathQ({ ...map, goal: [1, 0] }))).toBe("path");
+    expect(questionProblem(pathQ())).toBe("path");
+  });
+
+  it("reads `Câu hỏi | đường: ...., RZRR, .... / 1-1 / 3-4` (rows, then home and school counted from 1)", () => {
+    const r = parsePastedQuestions("Tới trường | đường: ...., RZRR, .... / 1-1 / 3-4\n| đường: ..., RZR, ...\nSai | đường: ..., RRR, ...");
+    expect(r.questions[0]).toMatchObject({ kind: "path", prompt: "Tới trường", path: map });
+    // Không ghi nhà, trường: nhà ở góc trên bên trái, trường ở góc dưới bên phải.
+    expect(r.questions[1]).toMatchObject({ prompt: PATH_PROMPT, path: { rows: ["...", "RZR", "..."], start: [0, 0], goal: [2, 2] } });
+    expect(r.errors.map((e) => e.line)).toEqual([3]);
+  });
+
+  it("travels in question files and class sets", () => {
+    const file = parseQuestionsFile(exportQuestions([pathQ(map)]));
+    expect(file.ok && file.value[0].path).toEqual(map);
+    expect(parseSharedQuestions([pathQ(map)])[0].path).toEqual(map);
   });
 });

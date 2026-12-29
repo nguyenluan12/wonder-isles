@@ -1,7 +1,7 @@
 import { shapeList, shapePicture } from "../../../content/shapes";
 import { balanceSet } from "../../../content/balance";
 import { withPictures } from "./pictures";
-import { cleanGroups, FALSE, KIND_HAS_PASSAGE, MAX_GROUPS, PATTERN_PROMPT, TRUE, type CustomKind, type CustomQuestion, type CustomClock, type CustomCount, type CustomMoney, type CustomRuler, walletFor, COUNT_PROMPT, type CustomThermo, tracePrompt, type CustomLine, SPELL_PROMPT, splitSpell, PICK_PROMPT, balancePrompt, buildPrompt } from "../../../content/custom";
+import { cleanGroups, FALSE, KIND_HAS_PASSAGE, MAX_GROUPS, PATTERN_PROMPT, TRUE, type CustomKind, type CustomQuestion, type CustomClock, type CustomCount, type CustomMoney, type CustomRuler, walletFor, COUNT_PROMPT, type CustomThermo, tracePrompt, type CustomLine, SPELL_PROMPT, splitSpell, PICK_PROMPT, balancePrompt, buildPrompt, PATH_PROMPT, type CustomPath } from "../../../content/custom";
 import { linePrompt } from "../../../content/numberline";
 import { fractionPrompt, type FractionTask } from "../../../content/fraction";
 import { clockPrompt, clockText } from "../../../content/clock";
@@ -48,6 +48,8 @@ export type Draft = {
   balance: { mass: string; unit: "kg" | "g"; weights: string };
   /** Ghép hình: bức hình và số mảnh thừa. */
   build: { picture: string; spares: number };
+  /** Đường an toàn: bản đồ kí tự `.ZRWX`, nhà và trường. */
+  path: CustomPath;
   /** Tìm quy luật: các ô gõ liền, ngăn bằng dấu phẩy; `gap` = ô bị ẩn. */
   pattern: { cells: string; gap: number };
   image: string | null;
@@ -82,6 +84,7 @@ export const emptyDraft = (kind: CustomKind = "choice"): Draft => ({
   pick: { right: "", wrong: "" },
   balance: { mass: "7", unit: "kg", weights: "1, 2, 2, 5" },
   build: { picture: "ngôi nhà", spares: 0 },
+  path: { rows: ["....", "RZRR", "...."], start: [0, 0], goal: [2, 3] },
   pattern: { cells: "", gap: 5 },
   image: null,
   answerImages: [null, null, null, null],
@@ -90,7 +93,7 @@ export const emptyDraft = (kind: CustomKind = "choice"): Draft => ({
   english: false,
 });
 
-export const KIND_HAS_PICTURE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: true, order: false, pairs: false, groups: false, ruler: false, thermo: false, pattern: false, clock: false, money: true, count: true, trace: false, line: false, spell: true, fraction: false, pick: true, balance: true, build: false };
+export const KIND_HAS_PICTURE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: true, order: false, pairs: false, groups: false, ruler: false, thermo: false, pattern: false, clock: false, money: true, count: true, trace: false, line: false, spell: true, fraction: false, pick: true, balance: true, build: false, path: false };
 
 /** Form → câu hỏi (chưa gắn id/bộ đề). */
 export function draftToQuestion(d: Draft): Omit<CustomQuestion, "id"> {
@@ -137,6 +140,8 @@ function draftToQuestionText(d: Draft): Omit<CustomQuestion, "id"> {
     }
     case "thermo":
       return { kind: "thermo", prompt: prompt || THERMO_PROMPT, answers: [], thermo: { ...d.thermo } };
+    case "path":
+      return { kind: "path", prompt: prompt || PATH_PROMPT, answers: [], path: { rows: [...d.path.rows], start: [...d.path.start], goal: [...d.path.goal] } };
     case "build":
       return { kind: "build", prompt: prompt || buildPrompt(d.build.picture), answers: [], build: { ...d.build } };
     case "balance": {
@@ -220,6 +225,9 @@ export function questionToDraft(q: CustomQuestion): Draft {
     case "build":
       if (q.build) d.build = { ...q.build };
       break;
+    case "path":
+      if (q.path) d.path = { rows: [...q.path.rows], start: [...q.path.start], goal: [...q.path.goal] };
+      break;
     case "balance":
       if (q.balance) d.balance = { mass: String(q.balance.mass), unit: q.balance.unit, weights: q.balance.weights.join(", ") };
       break;
@@ -268,6 +276,8 @@ export function answerSummary(q: CustomQuestion): string {
       return q.line ? String(q.line.target) : "";
     case "spell":
       return q.spell ? q.spell.letters.join("") : "";
+    case "path":
+      return q.path ? `${q.path.rows.length} × ${q.path.rows[0]?.length ?? 0}` : "";
     case "build": {
       const picture = q.build && shapePicture(q.build.picture);
       return picture ? shapeList(picture.slots) : "";

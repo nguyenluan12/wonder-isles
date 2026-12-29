@@ -112,6 +112,21 @@ export function SetSheet({ set, onClose }: { set: CustomSet; onClose(): void }) 
                   ))}
                 </ol>
               )}
+              {q.kind === "path" && q.path && (
+                <div className="sheet-path">
+                  <div className="sheet-path-grid" style={{ gridTemplateColumns: `repeat(${q.path.rows[0]?.length ?? 1}, 1fr)` }}>
+                    {q.path.rows.flatMap((row, r) =>
+                      [...row].map((ch, c) => (
+                        <span key={`${r}-${c}`} className={`sheet-path-cell sheet-path-${ch === "." ? "walk" : ch}`}>
+                          {q.path!.start[0] === r && q.path!.start[1] === c && <Asset k="house-3" size="sm" decorative />}
+                          {q.path!.goal[0] === r && q.path!.goal[1] === c && <Asset k="school" size="sm" decorative />}
+                        </span>
+                      )),
+                    )}
+                  </div>
+                  <span>{t("studio.pathSheet")}</span>
+                </div>
+              )}
               {q.kind === "build" && q.build && shapePicture(q.build.picture) && (
                 <div className="sheet-build">
                   <svg viewBox="0 0 200 200" className="sheet-build-art" role="img" aria-label={q.build.picture}>
