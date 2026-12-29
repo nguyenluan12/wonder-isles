@@ -467,7 +467,7 @@ test("a 7-year-old in Núi Nhân Chia multiplies, divides, then colours counting
   await expect(page.getByRole("heading", { name: "Khám phá xong!" })).toBeVisible();
 });
 
-test("a 7-year-old in Chợ Đồng Hồ sets the short hand to 4 o'clock, reads a clock, pays for sweets and finds 7 on the number line", async ({ page }) => {
+test("a 7-year-old in Chợ Đồng Hồ sets the short hand to 4 o'clock, reads a clock, pays for sweets, finds 7 on the number line and fills a picture graph", async ({ page }) => {
   await restoreChild(page, "Ti", 7, ["rung-cong-tru", "bai-hinh-khoi", "nui-nhan-chia"]);
   await page.getByRole("button", { name: /Đảo Số Học/ }).click();
   await page.getByRole("button", { name: /Chợ Đồng Hồ/ }).click();
@@ -498,6 +498,17 @@ test("a 7-year-old in Chợ Đồng Hồ sets the short hand to 4 o'clock, reads
   await line.getByRole("button", { name: "Vạch thứ 9" }).click();
   await expect(line.getByText("8", { exact: true })).toBeVisible();
   await line.getByRole("button", { name: "Vạch thứ 8" }).click();
+  // Biểu đồ tranh: 3 táo, 2 chuối — tô thiếu một ô táo thì chưa đúng.
+  await expect(next).toBeVisible();
+  while (await next.isVisible()) await next.click();
+  const apples = page.getByRole("group", { name: "Hàng táo" });
+  await page.getByRole("button", { name: "táo 1" }).click();
+  await apples.getByRole("button", { name: "Ô 2" }).click();
+  await page.getByRole("group", { name: "Hàng chuối" }).getByRole("button", { name: "Ô 2" }).click();
+  await page.getByRole("button", { name: "Xong" }).click();
+  await expect(page.locator(".picture-graph")).not.toHaveAttribute("data-solved", "true");
+  await apples.getByRole("button", { name: "Ô 3" }).click();
+  await page.getByRole("button", { name: "Xong" }).click();
   await expect(page.getByRole("heading", { name: "Khám phá xong!" })).toBeVisible();
 });
 

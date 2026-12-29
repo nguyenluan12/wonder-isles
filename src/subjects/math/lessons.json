@@ -1292,6 +1292,41 @@
             "target": 7
           }
         }
+      },
+      {
+        "type": "say",
+        "text": "Cuối buổi chợ, mình đếm xem còn bao nhiêu quả mỗi loại, rồi tô biểu đồ tranh nhé!"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.cho-dong-ho.choi.4",
+          "skillId": "math.compare",
+          "tier": "choi",
+          "difficulty": 1,
+          "minigame": "picture-graph",
+          "prompt": "Đếm táo và chuối trên sạp, rồi tô mỗi hàng của biểu đồ cho đủ số ô. Xong thì bấm Xong nhé!",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Đếm từng loại một. Chạm vào quả đã đếm để đánh dấu.",
+            "Mỗi quả là một ô trong hàng của nó.",
+            "táo: 3 · chuối: 2"
+          ],
+          "payload": {
+            "rows": [
+              {
+                "asset": "apple",
+                "name": "táo",
+                "count": 3
+              },
+              {
+                "asset": "banana",
+                "name": "chuối",
+                "count": 2
+              }
+            ]
+          }
+        }
       }
     ]
   },
