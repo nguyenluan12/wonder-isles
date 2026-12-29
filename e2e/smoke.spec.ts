@@ -91,6 +91,20 @@ async function answerUntil(page: Page, done: () => Promise<boolean>, maxTaps = 8
       await page.waitForTimeout(150);
       continue;
     }
+    const paint = page.locator(".paint-it:not([data-done])").first();
+    if (await paint.isVisible().catch(() => false)) {
+      // data-next="i:màu": đồ vật (đếm từ 0) cần sửa và màu đúng (rỗng = bỏ màu); trống thì bấm Xong.
+      const want = await paint.getAttribute("data-next");
+      if (want) {
+        const [i, color] = want.split(":");
+        const thing = paint.locator(".pt-thing").nth(Number(i));
+        const current = await thing.getAttribute("data-painted");
+        await paint.locator(`.pt-color[data-color="${color || current}"]`).click({ timeout: 2000 }).catch(() => {});
+        await thing.click({ timeout: 2000 }).catch(() => {});
+      } else await paint.locator(".btn-primary").click({ timeout: 2000 }).catch(() => {});
+      await page.waitForTimeout(100);
+      continue;
+    }
     const claps = page.locator(".clap-syllables:not([data-done])").first();
     if (await claps.isVisible().catch(() => false)) {
       // data-need: số tiếng còn thiếu (âm là vỗ thừa).
@@ -594,6 +608,32 @@ test("a 5-year-old in Phố Từ Ngữ hears a word, then claps once for each ti
   await clap.click();
   await expect(page.getByRole("status").filter({ hasText: "Đã vỗ 3 lần" })).toBeVisible();
   await page.getByRole("button", { name: "Xong" }).click();
+  await expect(page.getByRole("heading", { name: "Khám phá xong!" })).toBeVisible();
+});
+
+test("a 4-year-old in Chợ Cảng paints the ball red and the cat blue — English colour words", async ({ page }) => {
+  await restoreChild(page, "Su", 4, []);
+  await page.getByRole("button", { name: /Đảo Ngôn Từ/ }).click();
+  await page.getByRole("button", { name: /Chợ Cảng/ }).click();
+  await listenToStory(page, "Chợ Cảng");
+  await page.getByRole("button", { name: "Khám phá" }).click();
+  const next = page.getByRole("button", { name: /^Tiếp ▶/ });
+  await expect(next).toBeVisible();
+  const red = page.getByRole("button", { name: "Red", exact: true });
+  for (let i = 0; i < 10 && !(await red.isVisible()); i++) {
+    await answerUntil(page, async () => (await red.isVisible()) || (await next.isVisible()));
+    while (await next.isVisible()) await next.click();
+  }
+  await red.click();
+  await page.getByRole("button", { name: /^ball/ }).click();
+  await page.getByRole("button", { name: /^cat/ }).click();
+  // Con mèo phải màu xanh: còn sai.
+  await page.getByRole("button", { name: "Done" }).click();
+  await expect(page.getByRole("button", { name: "Blue", exact: true })).toBeEnabled();
+  await page.getByRole("button", { name: "Blue", exact: true }).click();
+  await page.getByRole("button", { name: /^cat/ }).click();
+  await expect(page.getByRole("button", { name: "cat: blue" })).toBeVisible();
+  await page.getByRole("button", { name: "Done" }).click();
   await expect(page.getByRole("heading", { name: "Khám phá xong!" })).toBeVisible();
 });
 

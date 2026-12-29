@@ -24715,5 +24715,307 @@
       "asset": "butterfly",
       "lang": "en-US"
     }
+  },
+  {
+    "id": "en.mam.260",
+    "skillId": "en.vocab",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "paint-it",
+    "prompt": "Tô quả bóng màu “red” (đỏ) nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chọn màu trước rồi chạm vào đồ vật.",
+      "“red” là màu đỏ.",
+      "quả bóng (ball): red — đỏ."
+    ],
+    "payload": {
+      "objects": [
+        {
+          "asset": "ball",
+          "name": "ball"
+        },
+        {
+          "asset": "cat",
+          "name": "cat"
+        }
+      ],
+      "palette": [
+        "red",
+        "blue"
+      ],
+      "targets": [
+        "red",
+        null
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.mam.261",
+    "skillId": "en.vocab",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "paint-it",
+    "prompt": "Tô ngôi sao màu “yellow” (vàng) nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chọn màu trước rồi chạm vào đồ vật.",
+      "“yellow” là màu vàng.",
+      "ngôi sao (star): yellow — vàng."
+    ],
+    "payload": {
+      "objects": [
+        {
+          "asset": "apple",
+          "name": "apple"
+        },
+        {
+          "asset": "star",
+          "name": "star"
+        }
+      ],
+      "palette": [
+        "red",
+        "yellow"
+      ],
+      "targets": [
+        null,
+        "yellow"
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.mam.262",
+    "skillId": "en.vocab",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "paint-it",
+    "prompt": "Tô con cá màu “blue” (xanh dương), con mèo màu “yellow” (vàng) nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chọn màu trước rồi chạm vào đồ vật.",
+      "“blue” là màu xanh dương, “yellow” là màu vàng.",
+      "con cá (fish): blue — xanh dương; con mèo (cat): yellow — vàng."
+    ],
+    "payload": {
+      "objects": [
+        {
+          "asset": "fish",
+          "name": "fish"
+        },
+        {
+          "asset": "ball",
+          "name": "ball"
+        },
+        {
+          "asset": "cat",
+          "name": "cat"
+        }
+      ],
+      "palette": [
+        "blue",
+        "red",
+        "yellow"
+      ],
+      "targets": [
+        "blue",
+        null,
+        "yellow"
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.choi.197",
+    "skillId": "en.vocab",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "paint-it",
+    "prompt": "Tô cái diều màu “red” (đỏ), cái cây màu “green” (xanh lá), xe buýt màu “yellow” (vàng) nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chọn màu trước rồi chạm vào đồ vật.",
+      "“red” là màu đỏ, “green” là màu xanh lá, “yellow” là màu vàng.",
+      "cái diều (kite): red — đỏ; cái cây (tree): green — xanh lá; xe buýt (bus): yellow — vàng."
+    ],
+    "payload": {
+      "objects": [
+        {
+          "asset": "kite",
+          "name": "kite"
+        },
+        {
+          "asset": "tree",
+          "name": "tree"
+        },
+        {
+          "asset": "bus",
+          "name": "bus"
+        }
+      ],
+      "palette": [
+        "green",
+        "yellow",
+        "red",
+        "blue"
+      ],
+      "targets": [
+        "red",
+        "green",
+        "yellow"
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.choi.198",
+    "skillId": "en.vocab",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "paint-it",
+    "prompt": "Tô con vịt màu “yellow” (vàng), quả táo màu “green” (xanh lá), con cá màu “orange” (cam) nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chọn màu trước rồi chạm vào đồ vật.",
+      "“yellow” là màu vàng, “green” là màu xanh lá, “orange” là màu cam.",
+      "con vịt (duck): yellow — vàng; quả táo (apple): green — xanh lá; con cá (fish): orange — cam."
+    ],
+    "payload": {
+      "objects": [
+        {
+          "asset": "duck",
+          "name": "duck"
+        },
+        {
+          "asset": "apple",
+          "name": "apple"
+        },
+        {
+          "asset": "star",
+          "name": "star"
+        },
+        {
+          "asset": "fish",
+          "name": "fish"
+        }
+      ],
+      "palette": [
+        "yellow",
+        "green",
+        "orange",
+        "purple"
+      ],
+      "targets": [
+        "yellow",
+        "green",
+        null,
+        "orange"
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.tan.238",
+    "skillId": "en.vocab",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "paint-it",
+    "prompt": "Colour the bus orange, the kite pink, the tree green and the cat brown!",
+    "promptLang": "en-US",
+    "hints": [
+      "Choose a colour first, then tap the thing.",
+      "Tap a thing again with the same colour to wash it off.",
+      "bus: orange; kite: pink; tree: green; cat: brown."
+    ],
+    "payload": {
+      "objects": [
+        {
+          "asset": "bus",
+          "name": "bus"
+        },
+        {
+          "asset": "kite",
+          "name": "kite"
+        },
+        {
+          "asset": "tree",
+          "name": "tree"
+        },
+        {
+          "asset": "cat",
+          "name": "cat"
+        }
+      ],
+      "palette": [
+        "blue",
+        "pink",
+        "green",
+        "brown",
+        "orange"
+      ],
+      "targets": [
+        "orange",
+        "pink",
+        "green",
+        "brown"
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.tan.239",
+    "skillId": "en.vocab",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "paint-it",
+    "prompt": "Colour the ball purple, the fish blue, the star yellow and the duck white!",
+    "promptLang": "en-US",
+    "hints": [
+      "Choose a colour first, then tap the thing.",
+      "Tap a thing again with the same colour to wash it off.",
+      "ball: purple; fish: blue; star: yellow; duck: white."
+    ],
+    "payload": {
+      "objects": [
+        {
+          "asset": "ball",
+          "name": "ball"
+        },
+        {
+          "asset": "fish",
+          "name": "fish"
+        },
+        {
+          "asset": "apple",
+          "name": "apple"
+        },
+        {
+          "asset": "star",
+          "name": "star"
+        },
+        {
+          "asset": "duck",
+          "name": "duck"
+        }
+      ],
+      "palette": [
+        "purple",
+        "blue",
+        "red",
+        "yellow",
+        "white",
+        "black"
+      ],
+      "targets": [
+        "purple",
+        "blue",
+        null,
+        "yellow",
+        "white"
+      ],
+      "lang": "en-US"
+    }
   }
 ]

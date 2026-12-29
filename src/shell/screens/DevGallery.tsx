@@ -64,6 +64,10 @@ export function DevGallery() {
         <BuildDemo seed={2} hintLevel={0} />
         <BuildDemo seed={7} hintLevel={3} />
       </section>
+      <section className="dev-pt">
+        <h2>Tô màu theo lời</h2>
+        <PaintDemo />
+      </section>
       <section className="dev-cs">
         <h2>Vỗ tay theo tiếng</h2>
         <ClapDemo />
@@ -330,6 +334,13 @@ function BuildDemo({ seed, hintLevel }: { seed: number; hintLevel: 0 | 3 }) {
   const { Component } = getPlugin("shape-build");
   const item = shapeBuildItem("math.shapes", "choi", 5, mulberry32(seed));
   return <Component item={item} tier="choi" hintLevel={hintLevel} onAnswer={() => undefined} />;
+}
+
+function PaintDemo() {
+  const { Component } = getPlugin("paint-it");
+  const payload = { objects: [{ asset: "kite", name: "kite" }, { asset: "tree", name: "tree" }, { asset: "bus", name: "bus" }, { asset: "cat", name: "cat" }], palette: ["red", "yellow", "green", "blue", "white"], targets: ["red", "green", "yellow", null], lang: "en-US" };
+  const item = { id: "dev.pt", skillId: "en.vocab", tier: "choi", difficulty: 2, minigame: "paint-it", prompt: "?", hints: ["", "", ""], payload };
+  return <Component item={item as never} tier="choi" hintLevel={0} onAnswer={() => undefined} />;
 }
 
 function ClapDemo() {

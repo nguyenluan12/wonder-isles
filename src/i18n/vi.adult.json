@@ -173,7 +173,8 @@
     "grid_mirror": "Gấp đôi tờ giấy, chấm vài giọt màu nước ở một nửa rồi gấp lại: mở ra là thấy hình đối xứng. Sau đó thử với giấy kẻ ô: ô cách trục 1 bước bên trái thì bên phải cũng cách trục 1 bước.",
     "punct_miss": "Đọc to câu cùng con và dừng ở chỗ ngắt hơi: ngắt ngắn là dấu phẩy, hết ý là dấu chấm, câu hỏi thì lên giọng — dấu chấm hỏi, câu reo lên thì dấu chấm than. Con nghe giọng mình sẽ đoán ra dấu.",
     "absorb_guess": "Làm thí nghiệm ở bồn rửa: nhỏ nước lên khăn, giấy, túi ni-lông, thìa, lá cây. Con đoán trước, rồi xem nước ngấm vào hay đọng thành giọt. Hỏi thêm: áo mưa, ô nên làm bằng vật nào?",
-    "clap_count": "Chơi “vỗ tay theo tên”: bố mẹ nói chậm từng tiếng và vỗ một cái mỗi tiếng — “Bảo — An”, “cái — bàn”, “quả — bóng — bay”. Mỗi tiếng là một lần mở miệng, con đặt tay dưới cằm sẽ cảm thấy."
+    "clap_count": "Chơi “vỗ tay theo tên”: bố mẹ nói chậm từng tiếng và vỗ một cái mỗi tiếng — “Bảo — An”, “cái — bàn”, “quả — bóng — bay”. Mỗi tiếng là một lần mở miệng, con đặt tay dưới cằm sẽ cảm thấy.",
+    "paint_color": "Chơi “ai tìm nhanh”: bố mẹ nói “tìm một thứ màu đỏ trong phòng!” — con chạy đi chạm vào. Đổi vai cho con ra lệnh. Với tiếng Anh, nói tên màu bằng tiếng Anh: “Find something blue!”"
   },
   "errorTags": {
     "add_forgot-carry": "Quên nhớ khi cộng",
@@ -349,7 +350,8 @@
     "grid_mirror": "Hình đối xứng: tô nửa còn lại chưa đối xứng qua trục",
     "punct_miss": "Đặt dấu câu: đặt sai, thiếu hoặc thừa dấu",
     "absorb_guess": "Thấm nước: đoán sai vật thấm hay không thấm nước",
-    "clap_count": "Vỗ tay theo tiếng: đếm sai số tiếng trong từ"
+    "clap_count": "Vỗ tay theo tiếng: đếm sai số tiếng trong từ",
+    "paint_color": "Tô màu theo lời: tô sai màu hoặc tô nhầm đồ vật"
   },
   "studio": {
     "tab": "Soạn bài",

@@ -26,6 +26,7 @@ import { GC_MS } from "./grid-copy";
 import { PUNCT_MS } from "./punctuate";
 import { ABSORB_MS } from "./absorb-lab";
 import { CLAP_MS } from "./clap-syllables";
+import { PAINT_MS } from "./paint-it";
 import { BODY_PARTS } from "../content/body";
 import { validateItem } from "../content/validate";
 import { getPlugin } from "./registry";
@@ -2315,5 +2316,39 @@ describe("clap-syllables", () => {
     expect(screen.getByText("elephant")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Clap" })).toBeInTheDocument();
     expect(getPlugin("clap-syllables").payloadSchema.safeParse({ parts: [] }).success).toBe(false);
+  });
+});
+
+describe("paint-it", () => {
+  const payload = { objects: [{ asset: "ball", name: "quả bóng" }, { asset: "cat", name: "con mèo" }, { asset: "star", name: "ngôi sao" }], palette: ["red", "yellow", "blue"], targets: ["red", "yellow", null] };
+  const obj = (name: string) => screen.getByRole("button", { name: new RegExp(`^${name}`) });
+
+  it("pick a colour, tap a thing to paint it; Xong checks every thing — unpainted ones stay unpainted", () => {
+    vi.useFakeTimers();
+    const { onAnswer } = renderPlugin(makeItem("paint-it", payload));
+    fireEvent.click(screen.getByRole("button", { name: "Màu đỏ" }));
+    fireEvent.click(obj("quả bóng"));
+    expect(obj("quả bóng")).toHaveAccessibleName("quả bóng: màu đỏ");
+    fireEvent.click(obj("ngôi sao"));
+    fireEvent.click(screen.getByRole("button", { name: "Màu vàng" }));
+    fireEvent.click(obj("con mèo"));
+    fireEvent.click(screen.getByRole("button", { name: "Xong" }));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "paint.color" });
+    // Chạm lại bằng đúng màu đó thì bỏ màu.
+    fireEvent.click(screen.getByRole("button", { name: "Màu đỏ" }));
+    fireEvent.click(obj("ngôi sao"));
+    expect(obj("ngôi sao")).toHaveAccessibleName("ngôi sao");
+    fireEvent.click(screen.getByRole("button", { name: "Xong" }));
+    act(() => vi.advanceTimersByTime(PAINT_MS));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: true });
+  });
+
+  it("speaks English colours, lights a thing to fix at hint 3, and refuses a target colour missing from the palette", () => {
+    renderPlugin(makeItem("paint-it", { ...payload, objects: [{ asset: "ball", name: "ball" }, { asset: "cat", name: "cat" }, { asset: "star", name: "star" }], lang: "en-US" }), 3);
+    expect(screen.getByRole("button", { name: "Red" })).toBeInTheDocument();
+    expect(obj("ball")).toHaveAttribute("data-hint", "true");
+    const schema = getPlugin("paint-it").payloadSchema;
+    expect(schema.safeParse({ ...payload, targets: ["green", null, null] }).success).toBe(false);
+    expect(schema.safeParse({ ...payload, targets: [null, null, null] }).success).toBe(false);
   });
 });

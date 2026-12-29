@@ -72,6 +72,48 @@
             "answerId": "apple"
           }
         }
+      },
+      {
+        "type": "say",
+        "text": "Màu sắc bằng tiếng Anh: red là màu đỏ, blue là màu xanh dương. Mình cùng tô màu nhé!"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.cho-cang.mam.paint",
+          "skillId": "en.vocab",
+          "tier": "mam",
+          "difficulty": 1,
+          "minigame": "paint-it",
+          "prompt": "Tô quả bóng màu “red” (đỏ), con mèo màu “blue” (xanh dương) nhé!",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Chọn màu trước rồi chạm vào đồ vật.",
+            "“red” là màu đỏ, “blue” là màu xanh dương.",
+            "quả bóng (ball): red — đỏ; con mèo (cat): blue — xanh dương."
+          ],
+          "payload": {
+            "objects": [
+              {
+                "asset": "ball",
+                "name": "ball"
+              },
+              {
+                "asset": "cat",
+                "name": "cat"
+              }
+            ],
+            "palette": [
+              "red",
+              "blue"
+            ],
+            "targets": [
+              "red",
+              "blue"
+            ],
+            "lang": "en-US"
+          }
+        }
       }
     ]
   },

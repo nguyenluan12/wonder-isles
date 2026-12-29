@@ -109,6 +109,25 @@ export const MeltLabPayloadSchema = z.object({
   misconceptionTag: z.string().min(1).optional(),
 });
 
+/** Màu bé tô được trong "Tô màu theo lời". */
+export const PAINT_COLORS = ["red", "yellow", "blue", "green", "orange", "purple", "pink", "brown", "black", "white"] as const;
+const PaintColor = z.enum(PAINT_COLORS);
+/**
+ * Tô màu theo lời: `objects` (2–6 đồ vật), `palette` (2–6 màu), `targets[i]` là màu đồ vật i phải được tô (null = để trống).
+ * Lời dặn nằm trong `prompt` ("Tô quả bóng màu đỏ, con mèo màu vàng").
+ */
+export const PaintItPayloadSchema = z
+  .object({
+    objects: z.array(z.object({ asset: z.string().min(1), name: z.string().min(1) })).min(2).max(6),
+    palette: z.array(PaintColor).min(2).max(6),
+    targets: z.array(PaintColor.nullable()),
+    /** "en-US": tên màu bằng tiếng Anh (đảo Ngôn Từ). */
+    lang: SpeechLangSchema.optional(),
+  })
+  .refine((p) => p.targets.length === p.objects.length, { message: "mỗi đồ vật một màu đích (hoặc null)" })
+  .refine((p) => p.targets.some((c) => c !== null), { message: "cần tô ít nhất một đồ vật" })
+  .refine((p) => new Set(p.palette).size === p.palette.length && p.targets.every((c) => c === null || p.palette.includes(c)), { message: "bảng màu gồm mọi màu cần tô, không trùng" });
+
 /**
  * Vỗ tay theo tiếng: từ/cụm từ tách sẵn thành tiếng (`parts`, 1–6); bé nghe rồi vỗ mỗi tiếng một lần.
  * Tiếng Việt viết cách nhau ("quả bóng bay"); tiếng Anh viết liền ("elephant") — `parts` là âm tiết ("el", "e", "phant").
@@ -738,4 +757,5 @@ export const PAYLOAD_SCHEMAS: Record<MiniGameType, z.ZodType> = {
   punctuate: PunctuatePayloadSchema,
   "absorb-lab": AbsorbLabPayloadSchema,
   "clap-syllables": ClapSyllablesPayloadSchema,
+  "paint-it": PaintItPayloadSchema,
 };
