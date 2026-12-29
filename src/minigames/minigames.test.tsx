@@ -1010,3 +1010,33 @@ describe("spell-word", () => {
     expect(slots()).toEqual(["b", "ố", "b"]);
   });
 });
+
+describe("circuit-lab", () => {
+  it("slides the thing into the gap: a coin lights the bulb, so guessing “lights up” is right", async () => {
+    vi.useFakeTimers();
+    const { CONNECT_MS } = await import("./circuit-lab");
+    const { onAnswer } = renderPlugin(makeItem("circuit-lab", { object: { asset: "coin", name: "đồng xu" }, conducts: true }));
+    fireEvent.click(screen.getByRole("button", { name: /Đèn sáng/ }));
+    expect(onAnswer).not.toHaveBeenCalled();
+    act(() => vi.advanceTimersByTime(CONNECT_MS));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: true });
+    expect(document.querySelector(".clab")).toHaveAttribute("data-lit", "true");
+    expect(screen.getByRole("status")).toHaveTextContent("Đèn sáng! Đồng xu cho dòng điện đi qua — là vật dẫn điện.");
+  });
+
+  it("a plastic ruler leaves the bulb dark; guessing it lights up is the insulator mix-up", async () => {
+    vi.useFakeTimers();
+    const { CONNECT_MS } = await import("./circuit-lab");
+    const { onAnswer } = renderPlugin(makeItem("circuit-lab", { object: { asset: "ruler", name: "thước nhựa" }, conducts: false }));
+    fireEvent.click(screen.getByRole("button", { name: /Đèn sáng/ }));
+    act(() => vi.advanceTimersByTime(CONNECT_MS));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "electric.insulator" });
+    expect(document.querySelector(".clab")).not.toHaveAttribute("data-lit");
+    expect(screen.getByRole("button", { name: /Đèn sáng/ })).toBeDisabled();
+  });
+
+  it("points at the right answer at hint 3", () => {
+    renderPlugin(makeItem("circuit-lab", { object: { asset: "key", name: "chìa khóa" }, conducts: true }), 3);
+    expect(document.querySelector('[data-hint="true"]')).toHaveTextContent(/Đèn sáng/);
+  });
+});

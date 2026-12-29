@@ -33,6 +33,7 @@ import type {
   TraceLetterPayloadSchema,
   NumberLinePayloadSchema,
   SpellWordPayloadSchema,
+  CircuitLabPayloadSchema,
   FloatSinkPayloadSchema,
   ListenChoosePayloadSchema,
   MultipleChoicePayloadSchema,
@@ -76,6 +77,7 @@ export type TapCountPayload = z.infer<typeof TapCountPayloadSchema>;
 export type TraceLetterPayload = z.infer<typeof TraceLetterPayloadSchema>;
 export type NumberLinePayload = z.infer<typeof NumberLinePayloadSchema>;
 export type SpellWordPayload = z.infer<typeof SpellWordPayloadSchema>;
+export type CircuitLabPayload = z.infer<typeof CircuitLabPayloadSchema>;
 export type OrderSequencePayload = z.infer<typeof OrderSequencePayloadSchema>;
 export type ListenChoosePayload = z.infer<typeof ListenChoosePayloadSchema>;
 export type FloatSinkPayload = z.infer<typeof FloatSinkPayloadSchema>;

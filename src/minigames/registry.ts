@@ -21,6 +21,7 @@ import { tapCountPlugin } from "./tap-count";
 import { traceLetterPlugin } from "./trace-letter";
 import { numberLinePlugin } from "./number-line";
 import { spellWordPlugin } from "./spell-word";
+import { circuitLabPlugin } from "./circuit-lab";
 import type { MiniGamePlugin } from "./types";
 
 /** Thêm kiểu chơi mới: tạo thư mục plugin và thêm một dòng ở đây. */
@@ -47,6 +48,7 @@ const PLUGINS = {
   "trace-letter": traceLetterPlugin,
   "number-line": numberLinePlugin,
   "spell-word": spellWordPlugin,
+  "circuit-lab": circuitLabPlugin,
 } satisfies { [K in MiniGameType]: MiniGamePlugin<never> | MiniGamePlugin<any> };
 
 export function getPlugin(type: MiniGameType): MiniGamePlugin<unknown> {

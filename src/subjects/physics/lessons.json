@@ -669,6 +669,48 @@
             "answerId": "thang"
           }
         }
+      },
+      {
+        "type": "say",
+        "text": "Bóng đèn điện sáng nhờ dòng điện. Dòng điện chạy từ pin, qua dây, qua bóng đèn rồi về pin — mạch phải kín, không được hở."
+      },
+      {
+        "type": "show",
+        "visuals": [
+          {
+            "asset": "battery",
+            "count": 1
+          },
+          {
+            "asset": "bulb",
+            "count": 1
+          }
+        ],
+        "caption": "Kim loại dẫn điện; nhựa, gỗ, cao su thì cách điện"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.xuong-anh-sang.tan.2",
+          "skillId": "phys.electricity",
+          "tier": "tan",
+          "difficulty": 1,
+          "minigame": "circuit-lab",
+          "prompt": "Đặt đồng xu vào chỗ hở của mạch điện. Bóng đèn có sáng không?",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Dòng điện chỉ chạy được khi mạch kín.",
+            "Đồng xu làm bằng kim loại.",
+            "Kim loại dẫn điện — đèn sáng."
+          ],
+          "payload": {
+            "object": {
+              "asset": "coin",
+              "name": "đồng xu"
+            },
+            "conducts": true
+          }
+        }
       }
     ]
   },

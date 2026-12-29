@@ -91,6 +91,12 @@ export const MagnetLabPayloadSchema = z.object({
   misconceptionTag: z.string().min(1).optional(),
 });
 
+/** Thí nghiệm mạch điện: đặt vật vào chỗ hở của mạch — vật dẫn điện thì đèn sáng. */
+export const CircuitLabPayloadSchema = z.object({
+  object: z.object({ asset: z.string().min(1), name: z.string().min(1) }),
+  conducts: z.boolean(),
+});
+
 /** Thí nghiệm đèn pin: vật cho ánh sáng đi qua (trong suốt) hay chắn lại (tạo bóng). */
 export const LightLabPayloadSchema = z.object({
   object: z.object({ asset: z.string().min(1), name: z.string().min(1) }),
@@ -316,4 +322,5 @@ export const PAYLOAD_SCHEMAS: Record<MiniGameType, z.ZodType> = {
   "trace-letter": TraceLetterPayloadSchema,
   "number-line": NumberLinePayloadSchema,
   "spell-word": SpellWordPayloadSchema,
+  "circuit-lab": CircuitLabPayloadSchema,
 };

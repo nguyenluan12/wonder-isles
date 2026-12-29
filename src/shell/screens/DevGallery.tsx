@@ -57,6 +57,11 @@ export function DevGallery() {
         <TraceDemo letter="đ" hintLevel={2} />
         <TraceDemo letter="m" hintLevel={3} />
       </section>
+      <section className="dev-circuit">
+        <h2>Mạch điện</h2>
+        <CircuitDemo asset="coin" name="đồng xu" conducts />
+        <CircuitDemo asset="ruler" name="thước nhựa" conducts={false} />
+      </section>
       <section className="dev-spell">
         <h2>Ghép chữ</h2>
         <SpellDemo hintLevel={0} />
@@ -190,6 +195,12 @@ function TraceDemo({ letter, hintLevel }: { letter: string; hintLevel: 2 | 3 }) 
   const { Component } = getPlugin("trace-letter");
   const item = { id: `dev.trace.${letter}`, skillId: "vi.letters", tier: "mam", difficulty: 1, minigame: "trace-letter", prompt: "?", hints: ["", "", ""], payload: { letter } };
   return <Component item={item as never} tier="mam" hintLevel={hintLevel} onAnswer={() => undefined} />;
+}
+
+function CircuitDemo({ asset, name, conducts }: { asset: string; name: string; conducts: boolean }) {
+  const { Component } = getPlugin("circuit-lab");
+  const item = { id: `dev.circuit.${asset}`, skillId: "phys.electricity", tier: "tan", difficulty: 1, minigame: "circuit-lab", prompt: "?", hints: ["", "", ""], payload: { object: { asset, name }, conducts } };
+  return <Component item={item as never} tier="tan" hintLevel={0} onAnswer={() => undefined} />;
 }
 
 function SpellDemo({ hintLevel }: { hintLevel: 0 | 3 }) {

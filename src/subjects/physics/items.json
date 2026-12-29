@@ -20456,5 +20456,479 @@
         }
       ]
     }
+  },
+  {
+    "id": "elec.tan.201",
+    "skillId": "phys.electricity",
+    "tier": "tan",
+    "difficulty": 1,
+    "minigame": "circuit-lab",
+    "prompt": "Đặt đồng xu vào chỗ hở của mạch điện. Bóng đèn có sáng không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Dòng điện chỉ chạy được khi mạch kín, không bị hở.",
+      "Kim loại (sắt, đồng, nhôm) dẫn điện; nhựa, gỗ, giấy, vải, cao su thì cách điện.",
+      "Đồng xu làm bằng kim loại — dẫn điện, đèn sáng."
+    ],
+    "payload": {
+      "object": {
+        "asset": "coin",
+        "name": "đồng xu"
+      },
+      "conducts": true
+    }
+  },
+  {
+    "id": "elec.tan.202",
+    "skillId": "phys.electricity",
+    "tier": "tan",
+    "difficulty": 1,
+    "minigame": "circuit-lab",
+    "prompt": "Đặt chiếc chìa khóa vào chỗ hở của mạch điện. Bóng đèn có sáng không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Dòng điện chỉ chạy được khi mạch kín, không bị hở.",
+      "Kim loại (sắt, đồng, nhôm) dẫn điện; nhựa, gỗ, giấy, vải, cao su thì cách điện.",
+      "Chiếc chìa khóa làm bằng kim loại — dẫn điện, đèn sáng."
+    ],
+    "payload": {
+      "object": {
+        "asset": "key",
+        "name": "chiếc chìa khóa"
+      },
+      "conducts": true
+    }
+  },
+  {
+    "id": "elec.tan.203",
+    "skillId": "phys.electricity",
+    "tier": "tan",
+    "difficulty": 1,
+    "minigame": "circuit-lab",
+    "prompt": "Đặt chiếc thìa kim loại vào chỗ hở của mạch điện. Bóng đèn có sáng không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Dòng điện chỉ chạy được khi mạch kín, không bị hở.",
+      "Kim loại (sắt, đồng, nhôm) dẫn điện; nhựa, gỗ, giấy, vải, cao su thì cách điện.",
+      "Chiếc thìa kim loại làm bằng kim loại — dẫn điện, đèn sáng."
+    ],
+    "payload": {
+      "object": {
+        "asset": "spoon",
+        "name": "chiếc thìa kim loại"
+      },
+      "conducts": true
+    }
+  },
+  {
+    "id": "elec.tan.204",
+    "skillId": "phys.electricity",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "circuit-lab",
+    "prompt": "Đặt cái kẹp giấy vào chỗ hở của mạch điện. Bóng đèn có sáng không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Dòng điện chỉ chạy được khi mạch kín, không bị hở.",
+      "Kim loại (sắt, đồng, nhôm) dẫn điện; nhựa, gỗ, giấy, vải, cao su thì cách điện.",
+      "Cái kẹp giấy làm bằng kim loại — dẫn điện, đèn sáng."
+    ],
+    "payload": {
+      "object": {
+        "asset": "paperclip",
+        "name": "cái kẹp giấy"
+      },
+      "conducts": true
+    }
+  },
+  {
+    "id": "elec.tan.205",
+    "skillId": "phys.electricity",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "circuit-lab",
+    "prompt": "Đặt con ốc sắt vào chỗ hở của mạch điện. Bóng đèn có sáng không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Dòng điện chỉ chạy được khi mạch kín, không bị hở.",
+      "Kim loại (sắt, đồng, nhôm) dẫn điện; nhựa, gỗ, giấy, vải, cao su thì cách điện.",
+      "Con ốc sắt làm bằng kim loại — dẫn điện, đèn sáng."
+    ],
+    "payload": {
+      "object": {
+        "asset": "nail",
+        "name": "con ốc sắt"
+      },
+      "conducts": true
+    }
+  },
+  {
+    "id": "elec.tan.206",
+    "skillId": "phys.electricity",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "circuit-lab",
+    "prompt": "Đặt hộp sắt vào chỗ hở của mạch điện. Bóng đèn có sáng không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Dòng điện chỉ chạy được khi mạch kín, không bị hở.",
+      "Kim loại (sắt, đồng, nhôm) dẫn điện; nhựa, gỗ, giấy, vải, cao su thì cách điện.",
+      "Hộp sắt làm bằng kim loại — dẫn điện, đèn sáng."
+    ],
+    "payload": {
+      "object": {
+        "asset": "can",
+        "name": "hộp sắt"
+      },
+      "conducts": true
+    }
+  },
+  {
+    "id": "elec.tan.207",
+    "skillId": "phys.electricity",
+    "tier": "tan",
+    "difficulty": 1,
+    "minigame": "circuit-lab",
+    "prompt": "Đặt thước nhựa vào chỗ hở của mạch điện. Bóng đèn có sáng không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Dòng điện chỉ chạy được khi mạch kín, không bị hở.",
+      "Kim loại (sắt, đồng, nhôm) dẫn điện; nhựa, gỗ, giấy, vải, cao su thì cách điện.",
+      "Thước nhựa làm bằng vật liệu cách điện — đèn không sáng."
+    ],
+    "payload": {
+      "object": {
+        "asset": "ruler",
+        "name": "thước nhựa"
+      },
+      "conducts": false
+    }
+  },
+  {
+    "id": "elec.tan.208",
+    "skillId": "phys.electricity",
+    "tier": "tan",
+    "difficulty": 1,
+    "minigame": "circuit-lab",
+    "prompt": "Đặt tờ giấy vào chỗ hở của mạch điện. Bóng đèn có sáng không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Dòng điện chỉ chạy được khi mạch kín, không bị hở.",
+      "Kim loại (sắt, đồng, nhôm) dẫn điện; nhựa, gỗ, giấy, vải, cao su thì cách điện.",
+      "Tờ giấy làm bằng vật liệu cách điện — đèn không sáng."
+    ],
+    "payload": {
+      "object": {
+        "asset": "paper",
+        "name": "tờ giấy"
+      },
+      "conducts": false
+    }
+  },
+  {
+    "id": "elec.tan.209",
+    "skillId": "phys.electricity",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "circuit-lab",
+    "prompt": "Đặt khúc gỗ vào chỗ hở của mạch điện. Bóng đèn có sáng không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Dòng điện chỉ chạy được khi mạch kín, không bị hở.",
+      "Kim loại (sắt, đồng, nhôm) dẫn điện; nhựa, gỗ, giấy, vải, cao su thì cách điện.",
+      "Khúc gỗ làm bằng vật liệu cách điện — đèn không sáng."
+    ],
+    "payload": {
+      "object": {
+        "asset": "log",
+        "name": "khúc gỗ"
+      },
+      "conducts": false
+    }
+  },
+  {
+    "id": "elec.tan.210",
+    "skillId": "phys.electricity",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "circuit-lab",
+    "prompt": "Đặt quả bóng bay cao su vào chỗ hở của mạch điện. Bóng đèn có sáng không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Dòng điện chỉ chạy được khi mạch kín, không bị hở.",
+      "Kim loại (sắt, đồng, nhôm) dẫn điện; nhựa, gỗ, giấy, vải, cao su thì cách điện.",
+      "Quả bóng bay cao su làm bằng vật liệu cách điện — đèn không sáng."
+    ],
+    "payload": {
+      "object": {
+        "asset": "balloon",
+        "name": "quả bóng bay cao su"
+      },
+      "conducts": false
+    }
+  },
+  {
+    "id": "elec.tan.211",
+    "skillId": "phys.electricity",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "circuit-lab",
+    "prompt": "Đặt chiếc tất vải vào chỗ hở của mạch điện. Bóng đèn có sáng không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Dòng điện chỉ chạy được khi mạch kín, không bị hở.",
+      "Kim loại (sắt, đồng, nhôm) dẫn điện; nhựa, gỗ, giấy, vải, cao su thì cách điện.",
+      "Chiếc tất vải làm bằng vật liệu cách điện — đèn không sáng."
+    ],
+    "payload": {
+      "object": {
+        "asset": "sock",
+        "name": "chiếc tất vải"
+      },
+      "conducts": false
+    }
+  },
+  {
+    "id": "elec.tan.212",
+    "skillId": "phys.electricity",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "circuit-lab",
+    "prompt": "Đặt chai nhựa vào chỗ hở của mạch điện. Bóng đèn có sáng không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Dòng điện chỉ chạy được khi mạch kín, không bị hở.",
+      "Kim loại (sắt, đồng, nhôm) dẫn điện; nhựa, gỗ, giấy, vải, cao su thì cách điện.",
+      "Chai nhựa làm bằng vật liệu cách điện — đèn không sáng."
+    ],
+    "payload": {
+      "object": {
+        "asset": "bottle",
+        "name": "chai nhựa"
+      },
+      "conducts": false
+    }
+  },
+  {
+    "id": "elec.tan.213",
+    "skillId": "phys.electricity",
+    "tier": "tan",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Vì sao dây điện trong nhà được bọc một lớp nhựa?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Nhựa là vật cách điện.",
+      "Đáp án: Nhựa cách điện, giữ an toàn khi ta chạm vào dây."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "bulb",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "dung",
+          "text": "Nhựa cách điện, giữ an toàn khi ta chạm vào dây"
+        },
+        {
+          "id": "sai1",
+          "text": "Để dây điện sáng hơn"
+        },
+        {
+          "id": "sai2",
+          "text": "Để dòng điện chạy nhanh hơn"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "elec.tan.214",
+    "skillId": "phys.electricity",
+    "tier": "tan",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Muốn bóng đèn sáng, mạch điện phải như thế nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Dòng điện cần một vòng khép kín.",
+      "Đáp án: Kín — pin, dây và bóng đèn nối liền với nhau."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "battery",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "dung",
+          "text": "Kín — pin, dây và bóng đèn nối liền với nhau"
+        },
+        {
+          "id": "sai1",
+          "text": "Hở một chỗ ở giữa"
+        },
+        {
+          "id": "sai2",
+          "text": "Chỉ cần có bóng đèn"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "elec.tan.215",
+    "skillId": "phys.electricity",
+    "tier": "tan",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Việc nào AN TOÀN khi dùng điện?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Nước dẫn điện, kim loại dẫn điện — tránh xa ổ điện.",
+      "Đáp án: Rút phích cắm bằng cách cầm vào phích, tay khô."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "bulb",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "dung",
+          "text": "Rút phích cắm bằng cách cầm vào phích, tay khô"
+        },
+        {
+          "id": "sai1",
+          "text": "Chọc chiếc kéo vào ổ điện"
+        },
+        {
+          "id": "sai2",
+          "text": "Sờ công tắc khi tay đang ướt"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "elec.tan.216",
+    "skillId": "phys.electricity",
+    "tier": "tan",
+    "difficulty": 1,
+    "minigame": "multiple-choice",
+    "prompt": "Vật nào sau đây là vật dẫn điện?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Kim loại dẫn điện.",
+      "Đáp án: Đồng xu."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "coin",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "dung",
+          "text": "Đồng xu"
+        },
+        {
+          "id": "sai1",
+          "text": "Cục tẩy cao su"
+        },
+        {
+          "id": "sai2",
+          "text": "Thước nhựa"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "elec.tan.217",
+    "skillId": "phys.electricity",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Thấy dây điện bị đứt rơi xuống đường sau cơn mưa, em nên làm gì?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Dây điện đứt rất nguy hiểm, nhất là khi ướt.",
+      "Đáp án: Tránh thật xa và báo ngay cho người lớn."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "rain",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "dung",
+          "text": "Tránh thật xa và báo ngay cho người lớn"
+        },
+        {
+          "id": "sai1",
+          "text": "Lại gần nhặt lên cất đi"
+        },
+        {
+          "id": "sai2",
+          "text": "Lấy que sắt khều ra chỗ khác"
+        }
+      ],
+      "answerId": "dung"
+    }
+  },
+  {
+    "id": "elec.tan.218",
+    "skillId": "phys.electricity",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "multiple-choice",
+    "prompt": "Công tắc đèn làm gì trong mạch điện?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng lựa chọn nhé.",
+      "Công tắc mở hoặc đóng chỗ hở của mạch.",
+      "Đáp án: Đóng mạch để đèn sáng, ngắt mạch để đèn tắt."
+    ],
+    "payload": {
+      "visuals": [
+        {
+          "asset": "bulb",
+          "count": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "dung",
+          "text": "Đóng mạch để đèn sáng, ngắt mạch để đèn tắt"
+        },
+        {
+          "id": "sai1",
+          "text": "Làm cho pin đầy lại"
+        },
+        {
+          "id": "sai2",
+          "text": "Biến dây điện thành nhựa"
+        }
+      ],
+      "answerId": "dung"
+    }
   }
 ]

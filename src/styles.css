@@ -1743,4 +1743,23 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .sheet-spell .sheet-line-ask { flex-basis: 100%; }
 .spelling-rows { display: grid; gap: 14px; padding-left: 1.4em; }
 .spelling-tiles { font-size: 1.2rem; font-weight: 700; letter-spacing: .04em; color: #475569; }
+/* Mạch điện */
+.clab { position: relative; width: min(100%, 420px); margin: 0 auto; }
+.clab-svg { width: 100%; height: auto; display: block; }
+.clab-wire { fill: none; stroke: #b45309; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.clab-flow { fill: none; stroke: #fde047; stroke-width: 3; stroke-dasharray: 6 12; animation: clab-flow .6s linear infinite; }
+@keyframes clab-flow { to { stroke-dashoffset: -18; } }
+.clab-end { fill: #78350f; }
+.clab-battery { fill: #22c55e; stroke: #166534; stroke-width: 2; }
+.clab-battery-cap { fill: #94a3b8; }
+.clab-plus { font-size: 16px; font-weight: 800; fill: #fff; }
+.clab-bulb { fill: #f1f5f9; stroke: #64748b; stroke-width: 2.5; transition: fill .2s; }
+.clab[data-lit] .clab-bulb { fill: #fde047; stroke: #ca8a04; }
+.clab-glow { fill: #fde04766; animation: clab-glow 1.2s ease-in-out infinite alternate; }
+@keyframes clab-glow { from { opacity: .55; } to { opacity: 1; } }
+.clab-filament { fill: none; stroke: #64748b; stroke-width: 2; }
+.clab[data-lit] .clab-filament { stroke: #ea580c; }
+.clab-socket { fill: #64748b; }
+.clab-object { position: absolute; transform: translate(-50%, -50%); }
+@media (prefers-reduced-motion: reduce) { .clab-flow, .clab-glow { animation: none; } }
 

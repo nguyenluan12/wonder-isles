@@ -160,6 +160,24 @@ test("a 5-year-old explores Làng Chữ Cái on Đảo Chữ Việt and meets th
   await answerUntil(page, () => lessonDone.isVisible());
 });
 
+test("a 9-year-old in Xưởng Ánh Sáng guesses a coin leaves the bulb dark, then sees it light up", async ({ page }) => {
+  await restoreChild(page, "Khoa", 9, ["ho-chim-noi", "thung-lung-nam-cham"]);
+  await page.getByRole("button", { name: /Đảo Năng Lượng/ }).click();
+  await page.getByRole("button", { name: /Xưởng Ánh Sáng/ }).click();
+  await listenToStory(page, "Xưởng Ánh Sáng");
+  await page.getByRole("button", { name: "Khám phá" }).click();
+  const next = page.getByRole("button", { name: /^Tiếp ▶/ });
+  await expect(next).toBeVisible();
+  while (await next.isVisible()) await next.click();
+  await page.getByRole("button", { name: "Đường thẳng" }).click();
+  await expect(next).toBeVisible();
+  while (await next.isVisible()) await next.click();
+  await page.getByRole("button", { name: /Đèn không sáng/ }).click();
+  await expect(page.locator(".lab-result")).toContainText("Đèn sáng! Đồng xu cho dòng điện đi qua");
+  await page.getByRole("button", { name: /^Đèn sáng/ }).click();
+  await expect(page.getByRole("heading", { name: "Khám phá xong!" })).toBeVisible();
+});
+
 test("a 7-year-old learns the tones in Làng Chữ Cái, then spells “gà” with the right tile", async ({ page }) => {
   await restoreChild(page, "Ly", 7, []);
   await page.getByRole("button", { name: /Đảo Chữ Việt/ }).click();
