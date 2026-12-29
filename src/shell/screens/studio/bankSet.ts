@@ -1,10 +1,10 @@
 import { assetDef } from "../../../assets/theme";
 import { questionProblem, type CustomPlace, type CustomQuestion } from "../../../content/custom";
-import type { Card, ClockSetPayload, BodyMapPayload, PickAllPayload, SafePathPayload, SpellWordPayload, TapCountPayload, DragMatchPayload, Item, MultipleChoicePayload, OrderSequencePayload, Region, SortBinsPayload, SubjectModule, ThermometerReadPayload, Tier } from "../../../content/types";
+import type { Card, ClockSetPayload, PictureGraphPayload, ShadowLabPayload, BodyMapPayload, PickAllPayload, SafePathPayload, SpellWordPayload, TapCountPayload, DragMatchPayload, Item, MultipleChoicePayload, OrderSequencePayload, Region, SortBinsPayload, SubjectModule, ThermometerReadPayload, Tier } from "../../../content/types";
 import { thermoContext } from "../../../content/thermo";
 import { mulberry32, shuffle } from "../../../lib/random";
 
-const COPYABLE = new Set(["multiple-choice", "thermometer-read", "clock-set", "order-sequence", "drag-match", "memory-flip", "sort-bins", "tap-count", "spell-word", "pick-all", "safe-path", "body-map", "float-sink-lab", "magnet-lab", "melt-lab", "light-lab", "circuit-lab", "place-it", "tone-mark"]);
+const COPYABLE = new Set(["multiple-choice", "thermometer-read", "clock-set", "order-sequence", "drag-match", "memory-flip", "sort-bins", "tap-count", "spell-word", "pick-all", "safe-path", "body-map", "float-sink-lab", "magnet-lab", "melt-lab", "light-lab", "circuit-lab", "place-it", "tone-mark", "shadow-lab", "picture-graph"]);
 const usable = (s: SubjectModule, region: Region, tier: Tier) => (s.items ?? []).filter((i) => COPYABLE.has(i.minigame) && i.tier === tier && region.skills.includes(i.skillId));
 
 /** Chữ của một thẻ: chữ có sẵn, không thì tên hình. Thẻ lặp hình nhiều lần (3 quả táo) không chép được → null. */
@@ -29,6 +29,14 @@ function structuredQuestion(item: Item): Omit<CustomQuestion, "id"> | null {
     const lab = LABS[item.minigame as keyof typeof LABS];
     const yes = !!(p.floats ?? p.magnetic ?? p.melts ?? p.transparent ?? p.conducts);
     return { kind: "lab", prompt: item.prompt, answers: [], image: p.object.asset, lab: { lab, name: p.object.name, yes, ...(p.heat === "fire" ? { heat: "fire" as const } : {}) } };
+  }
+  if (item.minigame === "shadow-lab") {
+    const p = item.payload as ShadowLabPayload;
+    return { kind: "shadow", prompt: item.prompt, answers: [], image: p.object.asset, shadow: { sun: p.sun, name: p.object.name, ...(p.ask === "sun" ? { ask: "sun" as const } : {}) } };
+  }
+  if (item.minigame === "picture-graph") {
+    const p = item.payload as PictureGraphPayload;
+    return { kind: "graph", prompt: item.prompt, answers: [], graph: { rows: p.rows.map((r) => ({ name: r.name, count: r.count, image: r.asset })) }, ...english(item) };
   }
   if (item.minigame === "tone-mark") {
     const p = item.payload as { word: string; asset?: string };

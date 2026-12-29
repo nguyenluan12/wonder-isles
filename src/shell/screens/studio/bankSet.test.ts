@@ -72,6 +72,20 @@ describe("bankQuestions", () => {
     expect(qs.find((q) => q.pick!.right.includes("three"))!.lang).toBeUndefined();
   });
 
+  it("copies sun-and-shadow and picture-graph questions", () => {
+    const all = (["mam", "choi", "tan"] as const).flatMap((tier) => bankRegions(SUBJECTS, tier).flatMap((r) => bankQuestions(SUBJECTS, r.region.id, tier, 500, 1)));
+    const shadows = all.filter((q) => q.kind === "shadow");
+    const graphs = all.filter((q) => q.kind === "graph");
+    expect(shadows.length).toBeGreaterThanOrEqual(8);
+    expect(shadows.some((q) => q.shadow!.ask === "sun")).toBe(true);
+    expect(graphs.length).toBeGreaterThanOrEqual(5);
+    expect(graphs.every((q) => q.graph!.rows.every((r) => r.image))).toBe(true);
+    for (const q of [...shadows, ...graphs]) {
+      expect(questionProblem({ id: "x", ...q })).toBeNull();
+      expect(previewItem({ id: "x", ...q })!.prompt).toBe(q.prompt);
+    }
+  });
+
   it("copies tone-mark questions with their pictures", () => {
     const qs = (["choi", "tan"] as const).flatMap((tier) => bankRegions(SUBJECTS, tier).flatMap((r) => bankQuestions(SUBJECTS, r.region.id, tier, 500, 1))).filter((q) => q.kind === "tone");
     expect(qs.length).toBeGreaterThanOrEqual(10);
