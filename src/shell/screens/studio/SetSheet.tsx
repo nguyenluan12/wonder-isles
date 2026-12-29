@@ -134,6 +134,13 @@ export function SetSheet({ set, onClose }: { set: CustomSet; onClose(): void }) 
                   </span>
                 </div>
               )}
+              {q.kind === "area" && q.area && (
+                <div className="sheet-area" style={{ gridTemplateColumns: `repeat(${q.area.cols}, 1.3rem)` }} aria-hidden="true">
+                  {Array.from({ length: q.area.cols * q.area.rows }, (_, k) => (
+                    <span key={k} />
+                  ))}
+                </div>
+              )}
               {q.kind === "graph" && q.graph && (
                 <div className="sheet-graph">
                   <div className="sheet-graph-things">

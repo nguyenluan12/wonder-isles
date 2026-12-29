@@ -1909,6 +1909,8 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .studio-body-parts [aria-pressed="true"] { border-color: #7c3aed; background: #f5f3ff; font-weight: 700; }
 .studio-body-n { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #7c3aed; color: #fff; font-size: 0.75rem; }
 .sheet-body-art { width: 90px; height: 150px; flex-shrink: 0; }
+.sheet-area { display: grid; width: max-content; margin: 6px 0; border: 1px solid #334155; }
+.sheet-area span { width: 1.3rem; height: 1.3rem; border: 1px solid #94a3b8; }
 .sheet-graph { display: flex; flex-direction: column; gap: 4px; margin: 6px 0; }
 .sheet-graph-things { display: flex; flex-wrap: wrap; gap: 4px; padding: 6px; border: 1px dashed #94a3b8; border-radius: 8px; }
 .sheet-graph-row { display: grid; grid-template-columns: 7rem repeat(8, 1.6rem); gap: 3px; align-items: center; }

@@ -1,5 +1,5 @@
 import { SHAPE_PICTURES } from "../../../content/shapes";
-import { BODY_MAX, chartDefaultStart, GRAPH_ROWS_MAX, graphOk, LAB_KINDS, labOk, pathOk, placeOk, toneOk } from "../../../content/custom";
+import { areaOk, BODY_MAX, chartDefaultStart, type CustomArea, GRAPH_ROWS_MAX, graphOk, LAB_KINDS, labOk, pathOk, placeOk, toneOk } from "../../../content/custom";
 import { GRAPH_MAX } from "../../../content/payloads";
 import { PLACE_IDS, PLACES, SPOTS, type PlaceId, type Spot } from "../../../content/place";
 import { BODY_PARTS } from "../../../content/body";
@@ -206,7 +206,7 @@ export function QuestionForm({
           <input
             value={draft.prompt}
             maxLength={PROMPT_MAX}
-            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" || draft.kind === "clock" || draft.kind === "money" || draft.kind === "count" || draft.kind === "trace" || draft.kind === "line" || draft.kind === "spell" || draft.kind === "fraction" || draft.kind === "pick" || draft.kind === "balance" || draft.kind === "build" || draft.kind === "path" || draft.kind === "chart" || draft.kind === "body" || draft.kind === "lab" || draft.kind === "place" || draft.kind === "tone" || draft.kind === "graph" ? question.prompt : undefined}
+            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" || draft.kind === "clock" || draft.kind === "money" || draft.kind === "count" || draft.kind === "trace" || draft.kind === "line" || draft.kind === "spell" || draft.kind === "fraction" || draft.kind === "pick" || draft.kind === "balance" || draft.kind === "build" || draft.kind === "path" || draft.kind === "chart" || draft.kind === "body" || draft.kind === "lab" || draft.kind === "place" || draft.kind === "tone" || draft.kind === "graph" || draft.kind === "area" ? question.prompt : undefined}
             onChange={(e) => setDraft({ ...draft, prompt: e.target.value })}
           />
         </label>
@@ -418,6 +418,7 @@ export function QuestionForm({
         {draft.kind === "count" && <CountFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "trace" && <TraceFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "line" && <LineFields draft={draft} setDraft={setDraft} />}
+        {draft.kind === "area" && <AreaFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "graph" && <GraphFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "tone" && <ToneFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "place" && <PlaceFields draft={draft} setDraft={setDraft} question={question} />}
@@ -692,6 +693,52 @@ function TraceFields({ draft, setDraft }: { draft: Draft; setDraft(d: Draft): vo
 }
 
 /** Ghép hình: chọn bức hình và số mảnh thừa; chơi thử ngay bên dưới. */
+/** Lưới diện tích: diện tích, chu vi (tùy chọn), cỡ lưới; báo ngay khi không có hình chữ nhật nào vừa; chơi thử ngay. */
+function AreaFields({ draft, setDraft, question }: { draft: Draft; setDraft(d: Draft): void; question: Omit<CustomQuestion, "id"> }) {
+  const { t } = useTranslation();
+  const a = draft.area;
+  const set = (patch: Partial<CustomArea>) => {
+    const next = { ...a, ...patch };
+    if (next.perimeter === undefined) delete next.perimeter;
+    setDraft({ ...draft, area: next });
+  };
+  const num = (label: string, value: number, min: number, max: number, onChange: (n: number) => void) => (
+    <label>
+      {label}
+      <select value={value} onChange={(e) => onChange(Number(e.target.value))}>
+        {Array.from({ length: max - min + 1 }, (_, k) => k + min).map((k) => (
+          <option key={k} value={k}>
+            {k}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+  const item = areaOk(question.area) ? previewItem({ id: "area-preview", ...question }) : null;
+  const plugin = item ? getPlugin(item.minigame) : null;
+  return (
+    <>
+      <div className="studio-ruler">
+        {num(t("studio.areaArea"), a.area, 1, 40, (area) => set({ area }))}
+        {num(t("studio.areaCols"), a.cols, 3, 10, (cols) => set({ cols }))}
+        {num(t("studio.areaRows"), a.rows, 3, 8, (rows) => set({ rows }))}
+      </div>
+      <label className="studio-check">
+        <input type="checkbox" checked={a.perimeter !== undefined} onChange={(e) => set({ perimeter: e.target.checked ? 2 * (a.area + 1) : undefined })} />
+        {t("studio.areaWithPerimeter")}
+      </label>
+      {a.perimeter !== undefined && <div className="studio-ruler">{num(t("studio.areaPerimeter"), a.perimeter, 4, 40, (perimeter) => set({ perimeter }))}</div>}
+      {item && plugin ? (
+        <div className="studio-build-preview">
+          <plugin.Component key={JSON.stringify(item.payload)} item={item} tier="tan" hintLevel={0} onAnswer={() => undefined} />
+        </div>
+      ) : (
+        <p className="studio-help">{t("studio.problem_area")}</p>
+      )}
+    </>
+  );
+}
+
 /** Biểu đồ tranh: 2–4 hàng, mỗi hàng tên đồ vật (tự gắn hình) và số lượng 0–8; chơi thử ngay. */
 function GraphFields({ draft, setDraft, question }: { draft: Draft; setDraft(d: Draft): void; question: Omit<CustomQuestion, "id"> }) {
   const { t } = useTranslation();

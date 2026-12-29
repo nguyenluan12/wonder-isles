@@ -12,8 +12,9 @@ import { chartFindItem, chartSkipItem } from "../../../subjects/math/chart";
 import { shapeBuildItem } from "../../../subjects/math/shapebuild";
 import { fractionShadeItem } from "../../../subjects/math/fractionshade";
 import { pictureGraphItem } from "../../../subjects/math/graph";
-import type { BalanceWeighPayload, FractionShadePayload, HundredChartPayload, PictureGraphPayload, ShapeBuildPayload } from "../../../content/types";
-import { buildOk, buildPrompt, GRAPH_PROMPT, graphOk } from "../../../content/custom";
+import { areaGridItem } from "../../../subjects/math/areagrid";
+import type { AreaGridPayload, BalanceWeighPayload, FractionShadePayload, HundredChartPayload, PictureGraphPayload, ShapeBuildPayload } from "../../../content/types";
+import { areaOk, areaPrompt, buildOk, buildPrompt, GRAPH_PROMPT, graphOk } from "../../../content/custom";
 import { fractionOk, fractionPrompt } from "../../../content/fraction";
 
 /** Các mức đề Toán tự động, từ dễ tới khó (dải tuổi + độ khó của bộ sinh). */
@@ -150,6 +151,24 @@ function graphQuestions(level: number, count: number, seed: number): Omit<Custom
   return out;
 }
 
+/** Lựa chọn "Lưới diện tích": từ bộ sinh của Toán Tán (mức 1–2 chỉ diện tích, từ mức 3 kèm chu vi). Không trùng câu. */
+export const AREA_SKILL = "area";
+
+function areaQuestions(level: number, count: number, seed: number): Omit<CustomQuestion, "id">[] {
+  const difficulty = (Math.min(Math.max(level, 0), 4) + 1) as Difficulty;
+  const rng = mulberry32(seed ^ 0x6172);
+  const out: Omit<CustomQuestion, "id">[] = [];
+  const seen = new Set<string>();
+  for (let tries = 0; out.length < count && tries < count * 60; tries++) {
+    const area = { ...(areaGridItem("math.area", difficulty, rng).payload as AreaGridPayload) };
+    const key = JSON.stringify(area);
+    if (seen.has(key) || !areaOk(area)) continue;
+    seen.add(key);
+    out.push({ kind: "area", prompt: areaPrompt(area), answers: [], area });
+  }
+  return out;
+}
+
 const GOODS = [
   { asset: "candy", name: "gói kẹo" },
   { asset: "bread", name: "ổ bánh mì" },
@@ -216,6 +235,7 @@ export function mathQuestions({ skillId, level, count, kind, seed }: MathRequest
   if (skillId === BUILD_SKILL) return buildQuestions(level, count, seed);
   if (skillId === FRACTION_SKILL) return fractionQuestions(level, count, seed);
   if (skillId === GRAPH_SKILL) return graphQuestions(level, count, seed);
+  if (skillId === AREA_SKILL) return areaQuestions(level, count, seed);
   const { tier, difficulty } = MATH_LEVELS[level] ?? MATH_LEVELS[0]!;
   const rng = mulberry32(seed ^ 0x6d61);
   // Phiếu in dồn câu thước xuống cuối — đề trên máy thì trộn lại để câu thước nằm xen giữa.

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { isRegionUnlocked } from "../core/progression";
-import { BALANCE_THING, balancePrompt, BODY_PROMPT, buildCustomSubject, buildPrompt, chartPrompt, GRAPH_PROMPT, labPrompt, PATH_PROMPT, PLACE_FALLBACK_ASSET, PLACE_PROMPT, TONE_PROMPT, CUSTOM_KINDS, CUSTOM_MIN, PASSAGE_MAX, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, walletFor, type CustomQuestion } from "./custom";
+import { areaPrompt, BALANCE_THING, balancePrompt, BODY_PROMPT, buildCustomSubject, buildPrompt, chartPrompt, GRAPH_PROMPT, labPrompt, PATH_PROMPT, PLACE_FALLBACK_ASSET, PLACE_PROMPT, TONE_PROMPT, CUSTOM_KINDS, CUSTOM_MIN, PASSAGE_MAX, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, walletFor, type CustomQuestion } from "./custom";
 import type { MultipleChoicePayload } from "./types";
 import { validateItem } from "./validate";
 
@@ -1168,5 +1168,42 @@ describe("picture-graph questions", () => {
     const file = parseQuestionsFile(exportQuestions([graphQ({ rows })]));
     expect(file.ok && file.value[0].graph).toEqual({ rows });
     expect(parseSharedQuestions([graphQ({ rows })])[0].graph).toEqual({ rows });
+  });
+});
+
+describe("area-grid questions", () => {
+  const areaQ = (area?: CustomQuestion["area"]): CustomQuestion => ({ id: "a1", prompt: area ? areaPrompt(area) : "Tô", answers: [], kind: "area", ...(area ? { area } : {}) });
+
+  it("turns into the square grid; the prompt says the area and the perimeter", () => {
+    const a = { cols: 8, rows: 5, area: 6, perimeter: 14 };
+    expect(areaPrompt(a)).toContain("diện tích 6 ô vuông và chu vi 14 cạnh ô");
+    const item = previewItem(areaQ(a))!;
+    expect(item).toMatchObject({ minigame: "area-grid", payload: a });
+    expect(validateItem(item).ok).toBe(true);
+  });
+
+  it("needs a rectangle on the grid with that area (and perimeter)", () => {
+    expect(questionProblem(areaQ({ cols: 8, rows: 5, area: 12 }))).toBeNull();
+    expect(questionProblem(areaQ({ cols: 4, rows: 3, area: 7 }))).toBe("area");
+    expect(questionProblem(areaQ({ cols: 8, rows: 5, area: 6, perimeter: 11 }))).toBe("area");
+    expect(questionProblem(areaQ())).toBe("area");
+  });
+
+  it("reads `| diện tích: 6`, `| diện tích: 6 / chu vi 14`, `| diện tích: 12 / lưới 6x4`", () => {
+    const r = parsePastedQuestions("| diện tích: 6\n| diện tích: 6 / chu vi 14\n| diện tích: 12 / lưới 6x4\n| diện tích: 7 / lưới 4x3");
+    expect(r.questions.map((q) => q.area)).toEqual([
+      { cols: 8, rows: 5, area: 6 },
+      { cols: 8, rows: 5, area: 6, perimeter: 14 },
+      { cols: 6, rows: 4, area: 12 },
+    ]);
+    expect(r.questions[1]!.prompt).toBe(areaPrompt({ cols: 8, rows: 5, area: 6, perimeter: 14 }));
+    expect(r.errors.map((e) => e.line)).toEqual([4]);
+  });
+
+  it("travels in question files and class sets", () => {
+    const a = { cols: 8, rows: 5, area: 6, perimeter: 14 };
+    const file = parseQuestionsFile(exportQuestions([areaQ(a)]));
+    expect(file.ok && file.value[0].area).toEqual(a);
+    expect(parseSharedQuestions([areaQ(a)])[0].area).toEqual(a);
   });
 });
