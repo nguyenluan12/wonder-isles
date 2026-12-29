@@ -71,6 +71,7 @@ export function DevGallery() {
       <section className="dev-spot">
         <h2>Tìm điểm khác nhau</h2>
         <SpotDemo />
+        <SpotDemo letters />
       </section>
       <section className="dev-size">
         <h2>Xếp theo thứ tự lớn nhỏ</h2>
@@ -310,8 +311,12 @@ function CodeDemo() {
   return <Component item={item as never} tier="choi" hintLevel={0} onAnswer={() => undefined} />;
 }
 
-function SpotDemo() {
+function SpotDemo({ letters }: { letters?: boolean }) {
   const { Component } = getPlugin("spot-difference");
+  if (letters) {
+    const item = { id: "dev.spot.letters", skillId: "vi.letters", tier: "choi", difficulty: 2, minigame: "spot-difference", prompt: "?", hints: ["", "", ""], payload: { cols: 3, rows: 3, left: ["b", "d", "p", "q", "b", "d", "p", "q", "b"], right: ["b", "d", "q", "q", "b", "b", "p", "q", "b"], glyphs: true } };
+    return <Component item={item as never} tier="choi" hintLevel={0} onAnswer={() => undefined} />;
+  }
   const item = { id: "dev.spot", skillId: "life.nature", tier: "mam", difficulty: 2, minigame: "spot-difference", prompt: "?", hints: ["", "", ""], payload: { cols: 3, rows: 3, left: ["sun", null, "rainbow", "tree", "cat", null, "tulip", "dog", "tulip"], right: ["sun", "bird", "rainbow", "tree", "rabbit", null, "tulip", "dog", null] } };
   return <Component item={item as never} tier="mam" hintLevel={0} onAnswer={() => undefined} />;
 }

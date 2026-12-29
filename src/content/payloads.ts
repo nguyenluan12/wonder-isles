@@ -222,10 +222,13 @@ export const SpotDifferencePayloadSchema = z
     rows: z.number().int().min(2).max(4),
     left: z.array(SpotCell),
     right: z.array(SpotCell),
+    /** Ô là chữ (tối đa 3 kí tự, vd. "b", "d", "ư") thay vì khóa hình — luyện phân biệt chữ. */
+    glyphs: z.literal(true).optional(),
     /** "en-US": chữ trên màn bằng tiếng Anh (đảo Ngôn Từ). */
     lang: SpeechLangSchema.optional(),
   })
   .refine((p) => p.left.length === p.cols * p.rows && p.right.length === p.cols * p.rows, { message: "mỗi tranh phải đủ cols × rows ô" })
+  .refine((p) => !p.glyphs || [...p.left, ...p.right].every((a) => a === null || [...a].length <= 3), { message: "ô chữ tối đa 3 kí tự" })
   .refine(
     (p) => {
       const n = p.left.filter((a, k) => a !== p.right[k]).length;

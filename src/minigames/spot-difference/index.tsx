@@ -16,7 +16,7 @@ export const SPOT_MS = 900;
  */
 function SpotDifference({ item, hintLevel, onAnswer }: MiniGameProps<SpotDifferencePayload>) {
   const { t } = useTranslation();
-  const { cols, left, right, lang } = item.payload;
+  const { cols, left, right, lang, glyphs } = item.payload;
   const en = lang === "en-US" ? "En" : "";
   const diffs = left.flatMap((a, k) => (a !== right[k] ? [k] : []));
   const [found, setFound] = useState<number[]>([]);
@@ -45,7 +45,15 @@ function SpotDifference({ item, hintLevel, onAnswer }: MiniGameProps<SpotDiffere
   const panel = (cells: (string | null)[], side: "left" | "right") => (
     <div className="sd-panel" role="group" aria-label={t(side === "left" ? `minigame.spotLeft${en}` : `minigame.spotRight${en}`)} style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>
       {cells.map((a, k) => {
-        const pic = a ? <Asset k={a} size="md" decorative /> : null;
+        const pic = a ? (
+          glyphs ? (
+            <span className="sd-glyph" lang="vi">
+              {a}
+            </span>
+          ) : (
+            <Asset k={a} size="md" decorative />
+          )
+        ) : null;
         const mark = found.includes(k) ? "true" : undefined;
         return side === "right" ? (
           <button

@@ -1953,6 +1953,14 @@ describe("spot-difference", () => {
     expect(screen.getByText("1 difference to find")).toBeInTheDocument();
   });
 
+  it("can compare letters instead of pictures", () => {
+    renderPlugin(makeItem("spot-difference", { cols: 3, rows: 2, left: ["b", "d", "b", "p", null, "q"], right: ["b", "b", "b", "p", null, "q"], glyphs: true }));
+    const pic = screen.getByRole("group", { name: "Tranh bên phải" });
+    expect(within(pic).getByRole("button", { name: "Ô 2" })).toHaveTextContent("b");
+    expect(document.querySelectorAll(".sd-glyph")).toHaveLength(10);
+    expect(getPlugin("spot-difference").payloadSchema.safeParse({ cols: 2, rows: 2, left: ["con mèo", "b", "b", "b"], right: ["b", "b", "b", "b"], glyphs: true }).success).toBe(false);
+  });
+
   it("lights one difference left at hint 3", () => {
     renderPlugin(makeItem("spot-difference", { cols: 3, rows: 2, left, right }), 3);
     expect(document.querySelectorAll('[data-hint="true"]')).toHaveLength(1);

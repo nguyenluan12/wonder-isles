@@ -24433,5 +24433,200 @@
       "asset": "duck",
       "say": "vịt"
     }
+  },
+  {
+    "id": "vi.mam.170",
+    "skillId": "vi.letters",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "spot-difference",
+    "prompt": "Hai bảng chữ có 1 chỗ khác nhau. Nhìn thật kỹ chữ b và d rồi chạm vào chỗ khác ở bảng bên phải nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "So từng ô của hai bảng, từ trái sang phải.",
+      "Chữ b và d trông gần giống nhau — để ý cái bụng và cái lưng của chữ.",
+      "Ô thứ hai: chữ d đã thành chữ b."
+    ],
+    "payload": {
+      "cols": 2,
+      "rows": 2,
+      "left": [
+        "b",
+        "d",
+        "b",
+        "d"
+      ],
+      "right": [
+        "b",
+        "b",
+        "b",
+        "d"
+      ],
+      "glyphs": true
+    }
+  },
+  {
+    "id": "vi.mam.171",
+    "skillId": "vi.letters",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "spot-difference",
+    "prompt": "Hai bảng chữ có 2 chỗ khác nhau. Nhìn thật kỹ chữ o, ô và ơ rồi chạm vào chỗ khác ở bảng bên phải nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "So từng ô của hai bảng, từ trái sang phải.",
+      "Chữ o, ô và ơ trông gần giống nhau — để ý cái bụng và cái lưng của chữ.",
+      "Ô thứ ba thành ơ, ô cuối cùng mất cái mũ."
+    ],
+    "payload": {
+      "cols": 3,
+      "rows": 2,
+      "left": [
+        "o",
+        "ô",
+        "o",
+        "ơ",
+        "o",
+        "ô"
+      ],
+      "right": [
+        "o",
+        "ô",
+        "ơ",
+        "ơ",
+        "o",
+        "o"
+      ],
+      "glyphs": true
+    }
+  },
+  {
+    "id": "vi.choi.199",
+    "skillId": "vi.letters",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "spot-difference",
+    "prompt": "Hai bảng chữ có 2 chỗ khác nhau. Nhìn thật kỹ chữ b, d, p, q rồi chạm vào chỗ khác ở bảng bên phải nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "So từng ô của hai bảng, từ trái sang phải.",
+      "Chữ b, d, p, q trông gần giống nhau — để ý cái bụng và cái lưng của chữ.",
+      "Ô thứ ba (p → q) và ô thứ sáu (d → b)."
+    ],
+    "payload": {
+      "cols": 3,
+      "rows": 3,
+      "left": [
+        "b",
+        "d",
+        "p",
+        "q",
+        "b",
+        "d",
+        "p",
+        "q",
+        "b"
+      ],
+      "right": [
+        "b",
+        "d",
+        "q",
+        "q",
+        "b",
+        "b",
+        "p",
+        "q",
+        "b"
+      ],
+      "glyphs": true
+    }
+  },
+  {
+    "id": "vi.choi.200",
+    "skillId": "vi.letters",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "spot-difference",
+    "prompt": "Hai bảng chữ có 2 chỗ khác nhau. Nhìn thật kỹ chữ m, n, u, ư rồi chạm vào chỗ khác ở bảng bên phải nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "So từng ô của hai bảng, từ trái sang phải.",
+      "Chữ m, n, u, ư trông gần giống nhau — để ý cái bụng và cái lưng của chữ.",
+      "Ô thứ hai (n → m) và ô thứ năm (ư → u)."
+    ],
+    "payload": {
+      "cols": 3,
+      "rows": 3,
+      "left": [
+        "m",
+        "n",
+        "m",
+        "u",
+        "ư",
+        "u",
+        "n",
+        "m",
+        "n"
+      ],
+      "right": [
+        "m",
+        "m",
+        "m",
+        "u",
+        "u",
+        "u",
+        "n",
+        "m",
+        "n"
+      ],
+      "glyphs": true
+    }
+  },
+  {
+    "id": "vi.choi.201",
+    "skillId": "vi.letters",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "spot-difference",
+    "prompt": "Hai bảng chữ có 3 chỗ khác nhau. Nhìn thật kỹ chữ a, ă, â, e, ê, i, l rồi chạm vào chỗ khác ở bảng bên phải nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "So từng ô của hai bảng, từ trái sang phải.",
+      "Chữ a, ă, â, e, ê, i, l trông gần giống nhau — để ý cái bụng và cái lưng của chữ.",
+      "Ô thứ ba (â → a), ô thứ sáu (ê → e), ô thứ mười một (i → l)."
+    ],
+    "payload": {
+      "cols": 4,
+      "rows": 3,
+      "left": [
+        "a",
+        "ă",
+        "â",
+        "a",
+        "e",
+        "ê",
+        "e",
+        "ê",
+        "i",
+        "l",
+        "i",
+        "l"
+      ],
+      "right": [
+        "a",
+        "ă",
+        "a",
+        "a",
+        "e",
+        "e",
+        "e",
+        "ê",
+        "i",
+        "l",
+        "l",
+        "l"
+      ],
+      "glyphs": true
+    }
   }
 ]
