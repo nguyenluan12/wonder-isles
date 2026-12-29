@@ -22341,5 +22341,107 @@
       "word": "lá",
       "asset": "leaf"
     }
+  },
+  {
+    "id": "vi5.tan.044",
+    "skillId": "vi.tones",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "tone-mark",
+    "prompt": "Sau giờ học, em được “nghi” ngơi. Chọn dấu thanh đúng cho tiếng này nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc cả câu để hiểu nghĩa, rồi chạm từng dấu để nghe.",
+      "Nghỉ ngơi — nghỉ có dấu hỏi.",
+      "“nghỉ” có dấu hỏi."
+    ],
+    "payload": {
+      "word": "nghỉ"
+    }
+  },
+  {
+    "id": "vi5.tan.045",
+    "skillId": "vi.tones",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "tone-mark",
+    "prompt": "Em suy “nghi” thật kỹ rồi mới trả lời. Chọn dấu thanh đúng cho tiếng này nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc cả câu để hiểu nghĩa, rồi chạm từng dấu để nghe.",
+      "Suy nghĩ — nghĩ có dấu ngã.",
+      "“nghĩ” có dấu ngã."
+    ],
+    "payload": {
+      "word": "nghĩ"
+    }
+  },
+  {
+    "id": "vi5.tan.046",
+    "skillId": "vi.tones",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "tone-mark",
+    "prompt": "Bố đang “sưa” chiếc xe đạp bị hỏng. Chọn dấu thanh đúng cho tiếng này nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc cả câu để hiểu nghĩa, rồi chạm từng dấu để nghe.",
+      "Sửa chữa — sửa có dấu hỏi.",
+      "“sửa” có dấu hỏi."
+    ],
+    "payload": {
+      "word": "sửa"
+    }
+  },
+  {
+    "id": "vi5.tan.047",
+    "skillId": "vi.tones",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "tone-mark",
+    "prompt": "Em thích “ve” tranh con mèo. Chọn dấu thanh đúng cho tiếng này nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc cả câu để hiểu nghĩa, rồi chạm từng dấu để nghe.",
+      "Vẽ tranh — vẽ có dấu ngã.",
+      "“vẽ” có dấu ngã."
+    ],
+    "payload": {
+      "word": "vẽ"
+    }
+  },
+  {
+    "id": "vi5.tan.048",
+    "skillId": "vi.tones",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "tone-mark",
+    "prompt": "Trời nắng, em nhớ đội “mu” nhé. Chọn dấu thanh đúng cho tiếng này nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc cả câu để hiểu nghĩa, rồi chạm từng dấu để nghe.",
+      "Đội mũ — mũ có dấu ngã.",
+      "“mũ” có dấu ngã."
+    ],
+    "payload": {
+      "word": "mũ"
+    }
+  },
+  {
+    "id": "vi5.tan.049",
+    "skillId": "vi.tones",
+    "tier": "tan",
+    "difficulty": 5,
+    "minigame": "tone-mark",
+    "prompt": "Chú mèo con còn rất “nho” bé. Chọn dấu thanh đúng cho tiếng này nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc cả câu để hiểu nghĩa, rồi chạm từng dấu để nghe.",
+      "Nhỏ bé — nhỏ có dấu hỏi.",
+      "“nhỏ” có dấu hỏi."
+    ],
+    "payload": {
+      "word": "nhỏ"
+    }
   }
 ]
