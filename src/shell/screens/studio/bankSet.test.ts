@@ -124,7 +124,7 @@ describe("bankQuestions", () => {
 
   it("copies the guess-then-watch labs (float or sink, magnet, melt) with their picture", () => {
     const qs = (["mam", "choi", "tan"] as const).flatMap((tier) => bankRegions(SUBJECTS, tier).flatMap((r) => bankQuestions(SUBJECTS, r.region.id, tier, 500, 1))).filter((q) => q.kind === "lab");
-    expect(new Set(qs.map((q) => q.lab!.lab))).toEqual(new Set(["float", "magnet", "melt", "light", "circuit"]));
+    expect(new Set(qs.map((q) => q.lab!.lab))).toEqual(new Set(["float", "magnet", "melt", "light", "circuit", "absorb"]));
     for (const q of qs) {
       expect(questionProblem({ id: "x", ...q })).toBeNull();
       expect(q.image).toBeTruthy();
@@ -166,6 +166,23 @@ describe("bankQuestions", () => {
       expect(previewItem({ id: "x", ...q })!.payload).toMatchObject({ move: "both" });
     }
     expect(qs.some((q) => q.prompt.startsWith("Set the clock"))).toBe(true);
+  });
+
+  it("copies the newer games too: word searches, punctuation, water lab, ten frames and code-a-path maps", () => {
+    const all = (["mam", "choi", "tan"] as const).flatMap((tier) => bankRegions(SUBJECTS, tier).flatMap((r) => bankQuestions(SUBJECTS, r.region.id, tier, 1000, 1)));
+    const byKind = (k: string) => all.filter((q) => q.kind === k);
+    for (const q of all) expect(questionProblem({ id: "x", ...q }), q.prompt).toBeNull();
+    const words = byKind("words");
+    expect(words.length).toBeGreaterThan(5);
+    expect(words.some((q) => q.words!.list.includes("mèo"))).toBe(true);
+    expect(words.some((q) => q.lang === "en-US" && q.words!.list.includes("cat"))).toBe(true);
+    const punct = byKind("punct").map((q) => q.punct!.text);
+    expect(punct).toContain("Em thích ăn cam, xoài và chuối.");
+    expect(byKind("lab").some((q) => q.lab!.lab === "absorb" && q.lab!.name === "Miếng bọt biển" && q.lab!.yes)).toBe(true);
+    expect(byKind("frame").some((q) => q.frame!.given === 9 && q.frame!.target === 12)).toBe(true);
+    const code = byKind("code");
+    expect(code.length).toBeGreaterThan(0);
+    expect(previewItem({ id: "x", ...code[0]! })!.minigame).toBe("code-path");
   });
 
   it("gives what there is when asking for more than the bank has", () => {

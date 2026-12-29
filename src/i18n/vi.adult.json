@@ -471,7 +471,7 @@
     "answerPicture": "Hình cho {{answer}}",
     "pictureOnly": "Chỉ hiện hình, ẩn chữ (cho bé chưa biết đọc, hoặc học từ tiếng Anh)",
     "bank": "Lấy câu từ ngân hàng của đảo",
-    "bankHelp": "Chép câu soạn sẵn (trắc nghiệm, sắp xếp, nối cặp, xếp nhóm, đồng hồ, nhiệt kế — Tiếng Anh, Khoa học, Cuộc Sống…) vào bộ đề đang mở, giữ nguyên hình. Sau đó có thể sửa, trộn với câu của mình, in phiếu.",
+    "bankHelp": "Chép câu soạn sẵn (trắc nghiệm, sắp xếp, nối cặp, xếp nhóm, đồng hồ, nhiệt kế, thí nghiệm, tìm chữ, đặt dấu câu, khung mười, lập trình đường đi… — Tiếng Việt, Tiếng Anh, Khoa học, Cuộc Sống) vào bộ đề đang mở, giữ nguyên hình. Sau đó có thể sửa, trộn với câu của mình, in phiếu.",
     "bankTier": "Dành cho",
     "bankRegion": "Vùng",
     "bankCount": "Số câu lấy",

@@ -1,10 +1,11 @@
 import { assetDef } from "../../../assets/theme";
-import { questionProblem, type CustomPlace, type CustomQuestion } from "../../../content/custom";
-import type { CalendarReadPayload, Card, ClockSetPayload, CompassMapPayload, ShareEqualPayload, PictureGraphPayload, ShadowLabPayload, BodyMapPayload, PickAllPayload, SafePathPayload, SpellWordPayload, TapCountPayload, DragMatchPayload, Item, MultipleChoicePayload, OrderSequencePayload, Region, SortBinsPayload, SubjectModule, ThermometerReadPayload, Tier } from "../../../content/types";
+import { questionProblem, wordsSize, type CustomPlace, type CustomQuestion } from "../../../content/custom";
+import { hashString } from "../../../lib/random";
+import type { CodePathPayload, GridCopyPayload, PunctuatePayload, TenFramePayload, WordSearchPayload, CalendarReadPayload, Card, ClockSetPayload, CompassMapPayload, ShareEqualPayload, PictureGraphPayload, ShadowLabPayload, BodyMapPayload, PickAllPayload, SafePathPayload, SpellWordPayload, TapCountPayload, DragMatchPayload, Item, MultipleChoicePayload, OrderSequencePayload, Region, SortBinsPayload, SubjectModule, ThermometerReadPayload, Tier } from "../../../content/types";
 import { thermoContext } from "../../../content/thermo";
 import { mulberry32, shuffle } from "../../../lib/random";
 
-const COPYABLE = new Set(["multiple-choice", "thermometer-read", "clock-set", "order-sequence", "drag-match", "memory-flip", "sort-bins", "tap-count", "spell-word", "pick-all", "safe-path", "body-map", "float-sink-lab", "magnet-lab", "melt-lab", "light-lab", "circuit-lab", "place-it", "tone-mark", "shadow-lab", "picture-graph", "compass-map", "calendar-read", "share-equal"]);
+const COPYABLE = new Set(["multiple-choice", "thermometer-read", "clock-set", "order-sequence", "drag-match", "memory-flip", "sort-bins", "tap-count", "spell-word", "pick-all", "safe-path", "body-map", "float-sink-lab", "magnet-lab", "melt-lab", "light-lab", "circuit-lab", "place-it", "tone-mark", "shadow-lab", "picture-graph", "compass-map", "calendar-read", "share-equal", "word-search", "punctuate", "absorb-lab", "ten-frame", "grid-copy", "code-path"]);
 const usable = (s: SubjectModule, region: Region, tier: Tier) => (s.items ?? []).filter((i) => COPYABLE.has(i.minigame) && i.tier === tier && region.skills.includes(i.skillId));
 
 /** Chữ của một thẻ: chữ có sẵn, không thì tên hình. Thẻ lặp hình nhiều lần (3 quả táo) không chép được → null. */
@@ -23,11 +24,39 @@ function structuredQuestion(item: Item): Omit<CustomQuestion, "id"> | null {
     const p = item.payload as SpellWordPayload;
     return { kind: "spell", prompt: item.prompt, answers: [], ...(p.asset ? { image: p.asset } : {}), spell: { letters: [...p.letters], distractors: [...(p.distractors ?? [])] }, ...(p.lang === "en-US" ? { lang: "en-US" as const } : {}) };
   }
-  const LABS = { "float-sink-lab": "float", "magnet-lab": "magnet", "melt-lab": "melt", "light-lab": "light", "circuit-lab": "circuit" } as const;
+  if (item.minigame === "word-search") {
+    // Bảng chữ dựng lại từ danh sách từ (cố định theo id câu gốc).
+    const p = item.payload as WordSearchPayload;
+    const list = p.words.map((w) => w.text);
+    return { kind: "words", prompt: item.prompt, answers: [], words: { list, size: Math.max(wordsSize(list), p.grid.length), seed: hashString(item.id) % 100000 }, ...(p.lang === "en-US" ? { lang: "en-US" as const } : {}) };
+  }
+  if (item.minigame === "punctuate") {
+    const p = item.payload as PunctuatePayload;
+    return { kind: "punct", prompt: item.prompt, answers: [], punct: { text: p.words.map((w, i) => w + (p.marks[i] ?? "")).join(" ") }, ...(p.lang === "en-US" ? { lang: "en-US" as const } : {}) };
+  }
+  if (item.minigame === "ten-frame") {
+    const p = item.payload as TenFramePayload;
+    return { kind: "frame", prompt: item.prompt, answers: [], ...(p.asset ? { image: p.asset } : {}), frame: { given: p.given, target: p.target, ...(p.take ? { take: true as const } : {}) }, ...(p.lang === "en-US" ? { lang: "en-US" as const } : {}) };
+  }
+  if (item.minigame === "grid-copy") {
+    const p = item.payload as GridCopyPayload;
+    return { kind: "copy", prompt: item.prompt, answers: [], copy: { cols: p.cols, rows: p.rows, cells: p.cells.map(([r, c]) => [r, c] as [number, number]), ...(p.mirror ? { mirror: true as const } : {}) } };
+  }
+  if (item.minigame === "code-path") {
+    const p = item.payload as CodePathPayload;
+    const school = p.goalAsset === "school" && (p.hero === "girl" || p.hero === "boy");
+    return {
+      kind: "code",
+      prompt: item.prompt,
+      answers: [],
+      code: { cols: p.cols, rows: p.rows, start: [p.start[0], p.start[1]], goal: [p.goal[0], p.goal[1]], walls: p.walls.map(([r, c]) => [r, c] as [number, number]), ...(school ? { scene: "school" as const } : {}) },
+    };
+  }
+  const LABS = { "float-sink-lab": "float", "magnet-lab": "magnet", "melt-lab": "melt", "light-lab": "light", "circuit-lab": "circuit", "absorb-lab": "absorb" } as const;
   if (item.minigame in LABS) {
-    const p = item.payload as { object: { asset: string; name: string }; floats?: boolean; magnetic?: boolean; melts?: boolean; transparent?: boolean; conducts?: boolean; heat?: "sun" | "fire" };
+    const p = item.payload as { object: { asset: string; name: string }; floats?: boolean; magnetic?: boolean; melts?: boolean; transparent?: boolean; conducts?: boolean; absorbs?: boolean; heat?: "sun" | "fire" };
     const lab = LABS[item.minigame as keyof typeof LABS];
-    const yes = !!(p.floats ?? p.magnetic ?? p.melts ?? p.transparent ?? p.conducts);
+    const yes = !!(p.floats ?? p.magnetic ?? p.melts ?? p.transparent ?? p.conducts ?? p.absorbs);
     return { kind: "lab", prompt: item.prompt, answers: [], image: p.object.asset, lab: { lab, name: p.object.name, yes, ...(p.heat === "fire" ? { heat: "fire" as const } : {}) } };
   }
   if (item.minigame === "calendar-read") {
