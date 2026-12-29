@@ -514,6 +514,8 @@ function toItemCore(q: CustomQuestion, tier: Tier, skillId: string): Item | null
   const prompt = q.prompt.trim();
   const lang: SpeechLang = q.lang ?? "vi-VN";
   const base = { id: `custom:${tier}:${q.id}`, skillId, tier, difficulty: 1 as const, prompt, promptLang: lang };
+  /** Câu tiếng Anh: kiểu chơi hiện chữ trên màn bằng tiếng Anh. */
+  const en = q.lang === "en-US" ? { lang: "en-US" as const } : {};
   const passageText = q.passage?.trim().slice(0, PASSAGE_MAX);
   const visuals = { ...(q.image ? { visuals: [{ asset: q.image, count: 1 }] } : {}), ...(passageText ? { passage: passageText, passageLang: lang } : {}) };
   switch (q.kind ?? "choice") {
@@ -621,7 +623,7 @@ function toItemCore(q: CustomQuestion, tier: Tier, skillId: string): Item | null
     case "clock": {
       const { hour, minute } = q.clock!;
       const both = clockBoth(q.clock!);
-      return { ...base, minigame: "clock-set", hints: clockHints({ hour, minute }, both), payload: { hour, minute, move: both ? "both" : "hour" } };
+      return { ...base, minigame: "clock-set", hints: clockHints({ hour, minute }, both), payload: { hour, minute, move: both ? "both" : "hour", ...en } };
     }
     case "lab": {
       const l = q.lab!;
@@ -641,24 +643,24 @@ function toItemCore(q: CustomQuestion, tier: Tier, skillId: string): Item | null
       const s = q.spot!;
       return {
         ...base,
-        promptLang: "vi-VN",
+        promptLang: lang,
         minigame: "spot-difference",
         hints: ["So từng ô của hai tranh, từ trên xuống dưới.", "Có ô đổi hình, có ô mất hình hoặc thêm hình.", "Chạm vào ô đang sáng nhé!"],
-        payload: { cols: s.cols, rows: s.rows, ...spotPictures(mulberry32(s.seed), s.cols, s.rows, s.diffs, SPOT_THEMES[s.theme]) },
+        payload: { cols: s.cols, rows: s.rows, ...spotPictures(mulberry32(s.seed), s.cols, s.rows, s.diffs, SPOT_THEMES[s.theme]), ...en },
       };
     }
     case "size": {
       const s = q.size!;
       return {
         ...base,
-        promptLang: "vi-VN",
+        promptLang: lang,
         minigame: "size-order",
         hints: [
           s.tower ? "Tháp nào ít khối nhất thì thấp nhất." : "Nhìn kỹ: cái nào bé xíu, cái nào to nhất?",
           s.order === "small-first" ? (s.tower ? "Tìm tháp thấp nhất trước." : "Tìm cái nhỏ nhất trước.") : s.tower ? "Tìm tháp cao nhất trước." : "Tìm cái to nhất trước.",
           "Chạm vào cái đang sáng nhé!",
         ],
-        payload: { asset: s.tower ? "brick" : (q.image ?? SIZE_FALLBACK.asset), name: sizeName(s), sizes: [...SIZE_SHUFFLES[s.count]!], order: s.order, ...(s.tower ? { style: "tower" as const } : {}) },
+        payload: { asset: s.tower ? "brick" : (q.image ?? SIZE_FALLBACK.asset), name: sizeName(s), sizes: [...SIZE_SHUFFLES[s.count]!], order: s.order, ...(s.tower ? { style: "tower" as const } : {}), ...en },
       };
     }
     case "share": {
@@ -667,14 +669,14 @@ function toItemCore(q: CustomQuestion, tier: Tier, skillId: string): Item | null
       const rest = s.total % s.groups;
       return {
         ...base,
-        promptLang: "vi-VN",
+        promptLang: lang,
         minigame: "share-equal",
         hints: [
           "Chia lần lượt: mỗi bạn một cái, rồi lại mỗi bạn một cái…",
           rest ? "Khi trong bát còn ít hơn số bạn thì dừng lại." : "Chia tới khi bát hết.",
           `${s.total} : ${s.groups} = ${each}${rest ? ` (dư ${rest})` : ""} — mỗi bạn ${each} ${shareName(s)}.`,
         ],
-        payload: { thing: { asset: q.image ?? SHARE_FALLBACK.asset, name: shareName(s) }, total: s.total, groups: s.groups, ...(rest ? { remainder: true } : {}) },
+        payload: { thing: { asset: q.image ?? SHARE_FALLBACK.asset, name: shareName(s) }, total: s.total, groups: s.groups, ...(rest ? { remainder: true } : {}), ...en },
       };
     }
     case "calendar": {
@@ -687,14 +689,14 @@ function toItemCore(q: CustomQuestion, tier: Tier, skillId: string): Item | null
             : `Đó là ngày ${findDay(c.year, c.month, c.ask.weekday, c.ask.last)}.`;
       return {
         ...base,
-        promptLang: "vi-VN",
+        promptLang: lang,
         minigame: "calendar-read",
         hints: [
           c.ask.kind === "find" ? `Tìm cột ${WEEKDAYS[c.ask.weekday]} ở hàng trên cùng.` : "Tìm ô ngày có viền xanh.",
           c.ask.kind === "weekday" ? "Dò thẳng lên hàng trên cùng để đọc thứ." : c.ask.kind === "shift" ? "Nhảy từng ô một — không đếm ô hôm nay." : "Dò cột đó xuống để tìm ô có số.",
           last,
         ],
-        payload: { year: c.year, month: c.month, ask: structuredClone(c.ask) },
+        payload: { year: c.year, month: c.month, ask: structuredClone(c.ask), ...en },
       };
     }
     case "map": {
@@ -747,7 +749,7 @@ function toItemCore(q: CustomQuestion, tier: Tier, skillId: string): Item | null
         ...base,
         minigame: "picture-graph",
         hints: ["Đếm từng loại một. Chạm vào đồ vật đã đếm để đánh dấu.", "Mỗi đồ vật là một ô trong hàng của nó.", rows.map((r) => `${r.name}: ${r.count}`).join(" · ")],
-        payload: { rows },
+        payload: { rows, ...en },
       };
     }
     case "tone": {

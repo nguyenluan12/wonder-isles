@@ -1438,3 +1438,23 @@ describe("spot-the-difference questions", () => {
     expect(file.ok && file.value[0].spot).toEqual({ cols: 3, rows: 2, diffs: 1, theme: "toys", seed: 9 });
   });
 });
+
+describe("English questions in the newer kinds", () => {
+  it("pass English to the game, so its buttons and labels are in English", () => {
+    const qs: CustomQuestion[] = [
+      { id: "e1", prompt: "Set the clock", answers: [], kind: "clock", clock: { hour: 3, minute: 0 }, lang: "en-US" },
+      { id: "e2", prompt: "Find them", answers: [], kind: "spot", spot: { cols: 2, rows: 2, diffs: 1, theme: "animals", seed: 1 }, lang: "en-US" },
+      { id: "e3", prompt: "Small to big", answers: [], kind: "size", size: { count: 3, order: "small-first", name: "cats" }, lang: "en-US" },
+      { id: "e4", prompt: "Share", answers: [], kind: "share", share: { total: 6, groups: 3, name: "apples" }, lang: "en-US" },
+      { id: "e5", prompt: "What day?", answers: [], kind: "calendar", calendar: { year: 2027, month: 1, ask: { kind: "weekday", day: 15 } }, lang: "en-US" },
+      { id: "e6", prompt: "Count", answers: [], kind: "graph", graph: { rows: [{ name: "cats", count: 2 }, { name: "dogs", count: 1 }] }, lang: "en-US" },
+    ];
+    for (const q of qs) {
+      const item = previewItem(q)!;
+      expect(item, q.kind).toBeTruthy();
+      expect(item.promptLang, q.kind).toBe("en-US");
+      expect((item.payload as { lang?: string }).lang, q.kind).toBe("en-US");
+      expect(validateItem(item).ok, q.kind).toBe(true);
+    }
+  });
+});
