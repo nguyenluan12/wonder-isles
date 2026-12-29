@@ -109,6 +109,13 @@ export const MeltLabPayloadSchema = z.object({
   misconceptionTag: z.string().min(1).optional(),
 });
 
+/** Thí nghiệm thấm nước: nhỏ nước lên vật — vật thấm (`absorbs`) hay nước đọng thành giọt. Đoán sai → `misconceptionTag` hoặc `absorb.guess`. */
+export const AbsorbLabPayloadSchema = z.object({
+  object: z.object({ asset: z.string().min(1), name: z.string().min(1) }),
+  absorbs: z.boolean(),
+  misconceptionTag: z.string().min(1).optional(),
+});
+
 /** Cân đĩa: vật nặng `mass` ở đĩa trái; bé đặt quả cân (2–8 quả, mỗi quả dùng một lần) lên đĩa phải rồi thả chốt. Phải cân được. */
 export const BalanceWeighPayloadSchema = z
   .object({
@@ -719,4 +726,5 @@ export const PAYLOAD_SCHEMAS: Record<MiniGameType, z.ZodType> = {
   "ten-frame": TenFramePayloadSchema,
   "grid-copy": GridCopyPayloadSchema,
   punctuate: PunctuatePayloadSchema,
+  "absorb-lab": AbsorbLabPayloadSchema,
 };

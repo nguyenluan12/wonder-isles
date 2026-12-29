@@ -546,6 +546,24 @@ test("an 8-year-old in Phố Từ Ngữ orders a sentence, then puts a comma and
   await expect(page.getByRole("heading", { name: "Khám phá xong!" })).toBeVisible();
 });
 
+test("a 6-year-old in Hồ Chìm Nổi guesses whether a sponge soaks up water, and watches it soak in", async ({ page }) => {
+  await restoreChild(page, "Tú", 6, []);
+  await page.getByRole("button", { name: /Đảo Năng Lượng/ }).click();
+  await page.getByRole("button", { name: /Hồ Chìm Nổi/ }).click();
+  await listenToStory(page, "Hồ Chìm Nổi");
+  await page.getByRole("button", { name: "Khám phá" }).click();
+  const next = page.getByRole("button", { name: /^Tiếp ▶/ });
+  await expect(next).toBeVisible();
+  const soak = page.getByRole("button", { name: /^Thấm nước/ });
+  for (let i = 0; i < 10 && !(await soak.isVisible()); i++) {
+    await answerUntil(page, async () => (await soak.isVisible()) || (await next.isVisible()));
+    while (await next.isVisible()) await next.click();
+  }
+  await soak.click();
+  await expect(page.getByRole("status").filter({ hasText: "Miếng bọt biển thấm nước" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Khám phá xong!" })).toBeVisible();
+});
+
 test("a 9-year-old in Vườn Thú hunts for animal words in a letter grid", async ({ page }) => {
   await restoreChild(page, "Lan", 9, ["cho-cang"]);
   await page.getByRole("button", { name: /Đảo Ngôn Từ/ }).click();

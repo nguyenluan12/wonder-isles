@@ -171,7 +171,8 @@
     "frame_count": "Vẽ một khung 2 hàng × 5 ô lên giấy và dùng hạt đậu: “Có 7 hạt rồi, thiếu mấy ô nữa thì đầy?” Khung đầy là 10, một hàng đầy là 5 — con sẽ nhìn ra số mà không phải đếm từng hạt.",
     "grid_copy": "Chơi “xếp theo mẫu” với khối gỗ hay hạt đậu trên giấy kẻ ô: bố mẹ xếp một hình nhỏ, con xếp lại bên cạnh. Gợi ý con đếm “hàng thứ mấy, ô thứ mấy” trước khi đặt.",
     "grid_mirror": "Gấp đôi tờ giấy, chấm vài giọt màu nước ở một nửa rồi gấp lại: mở ra là thấy hình đối xứng. Sau đó thử với giấy kẻ ô: ô cách trục 1 bước bên trái thì bên phải cũng cách trục 1 bước.",
-    "punct_miss": "Đọc to câu cùng con và dừng ở chỗ ngắt hơi: ngắt ngắn là dấu phẩy, hết ý là dấu chấm, câu hỏi thì lên giọng — dấu chấm hỏi, câu reo lên thì dấu chấm than. Con nghe giọng mình sẽ đoán ra dấu."
+    "punct_miss": "Đọc to câu cùng con và dừng ở chỗ ngắt hơi: ngắt ngắn là dấu phẩy, hết ý là dấu chấm, câu hỏi thì lên giọng — dấu chấm hỏi, câu reo lên thì dấu chấm than. Con nghe giọng mình sẽ đoán ra dấu.",
+    "absorb_guess": "Làm thí nghiệm ở bồn rửa: nhỏ nước lên khăn, giấy, túi ni-lông, thìa, lá cây. Con đoán trước, rồi xem nước ngấm vào hay đọng thành giọt. Hỏi thêm: áo mưa, ô nên làm bằng vật nào?"
   },
   "errorTags": {
     "add_forgot-carry": "Quên nhớ khi cộng",
@@ -345,7 +346,8 @@
     "frame_count": "Khung mười: thêm thừa hoặc thiếu chấm",
     "grid_copy": "Vẽ theo mẫu: tô lệch ô so với mẫu",
     "grid_mirror": "Hình đối xứng: tô nửa còn lại chưa đối xứng qua trục",
-    "punct_miss": "Đặt dấu câu: đặt sai, thiếu hoặc thừa dấu"
+    "punct_miss": "Đặt dấu câu: đặt sai, thiếu hoặc thừa dấu",
+    "absorb_guess": "Thấm nước: đoán sai vật thấm hay không thấm nước"
   },
   "studio": {
     "tab": "Soạn bài",

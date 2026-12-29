@@ -24,6 +24,7 @@ import { WS_MS } from "./word-search";
 import { FRAME_MS } from "./ten-frame";
 import { GC_MS } from "./grid-copy";
 import { PUNCT_MS } from "./punctuate";
+import { ABSORB_MS } from "./absorb-lab";
 import { BODY_PARTS } from "../content/body";
 import { validateItem } from "../content/validate";
 import { getPlugin } from "./registry";
@@ -2248,5 +2249,38 @@ describe("punctuate", () => {
     const schema = getPlugin("punctuate").payloadSchema;
     expect(schema.safeParse({ ...payload, palette: [".", ","] }).success).toBe(false);
     expect(schema.safeParse({ ...payload, marks: payload.marks.slice(1) }).success).toBe(false);
+  });
+});
+
+describe("absorb-lab", () => {
+  const sponge = { object: { asset: "sponge", name: "Miếng bọt biển" }, absorbs: true };
+  const spoon = { object: { asset: "spoon", name: "Chiếc thìa sắt" }, absorbs: false };
+
+  it("drips water on the thing, then reports a right guess and shows the water soaking in", () => {
+    vi.useFakeTimers();
+    const { onAnswer, container } = renderPlugin(makeItem("absorb-lab", sponge));
+    fireEvent.click(screen.getByRole("button", { name: /^Thấm nước/ }));
+    expect(onAnswer).not.toHaveBeenCalled();
+    expect(container.querySelector(".absorb")).toHaveAttribute("data-phase", "drip");
+    act(() => vi.advanceTimersByTime(ABSORB_MS));
+    expect(onAnswer).toHaveBeenCalledWith({ correct: true });
+    expect(screen.getByRole("status")).toHaveTextContent("Miếng bọt biển thấm nước");
+    expect(container.querySelector(".absorb")).toHaveAttribute("data-soaked", "true");
+  });
+
+  it("names the mistake when a thing that keeps water off is expected to soak it up, and lets the child try the other button", () => {
+    vi.useFakeTimers();
+    const { onAnswer } = renderPlugin(makeItem("absorb-lab", spoon));
+    fireEvent.click(screen.getByRole("button", { name: /^Thấm nước/ }));
+    act(() => vi.advanceTimersByTime(ABSORB_MS));
+    expect(onAnswer).toHaveBeenCalledWith({ correct: false, errorTag: "absorb.guess" });
+    expect(screen.getByRole("status")).toHaveTextContent("Chiếc thìa sắt không thấm nước");
+    expect(screen.getByRole("button", { name: /^Thấm nước/ })).toBeDisabled();
+    expect(screen.getByRole("button", { name: /^Không thấm/ })).toBeEnabled();
+  });
+
+  it("lights the right button at hint 3", () => {
+    renderPlugin(makeItem("absorb-lab", spoon), 3);
+    expect(screen.getByRole("button", { name: /^Không thấm/ })).toHaveAttribute("data-hint", "true");
   });
 });

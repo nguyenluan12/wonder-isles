@@ -46,6 +46,7 @@ import { wordSearchPlugin } from "./word-search";
 import { tenFramePlugin } from "./ten-frame";
 import { gridCopyPlugin } from "./grid-copy";
 import { punctuatePlugin } from "./punctuate";
+import { absorbLabPlugin } from "./absorb-lab";
 import type { MiniGamePlugin } from "./types";
 
 /** Thêm kiểu chơi mới: tạo thư mục plugin và thêm một dòng ở đây. */
@@ -96,6 +97,7 @@ const PLUGINS = {
   "ten-frame": tenFramePlugin,
   "grid-copy": gridCopyPlugin,
   punctuate: punctuatePlugin,
+  "absorb-lab": absorbLabPlugin,
 } satisfies { [K in MiniGameType]: MiniGamePlugin<never> | MiniGamePlugin<any> };
 
 const WRAPPED = Object.fromEntries(Object.entries(PLUGINS).map(([type, plugin]) => [type, withPassage(plugin as unknown as MiniGamePlugin<unknown>)])) as Record<MiniGameType, MiniGamePlugin<unknown>>;

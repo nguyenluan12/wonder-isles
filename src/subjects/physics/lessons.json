@@ -147,6 +147,34 @@
             "answerId": "mat-wood"
           }
         }
+      },
+      {
+        "type": "say",
+        "text": "Có vật hút nước vào trong như khăn, giấy — ta nói vật đó thấm nước. Có vật để nước đọng thành giọt như ô, túi ni-lông — vật đó không thấm nước."
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.ho-chim-noi.choi.absorb",
+          "skillId": "phys.materials",
+          "tier": "choi",
+          "difficulty": 1,
+          "minigame": "absorb-lab",
+          "prompt": "Miếng bọt biển: nhỏ nước lên thì có thấm nước không? Em đoán trước rồi xem nhé!",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Bọt biển có rất nhiều lỗ nhỏ để chứa nước.",
+            "Người ta dùng bọt biển để rửa bát vì nó hút được nước.",
+            "Miếng bọt biển thấm nước. Chạm nút “Thấm nước”."
+          ],
+          "payload": {
+            "object": {
+              "asset": "sponge",
+              "name": "Miếng bọt biển"
+            },
+            "absorbs": true
+          }
+        }
       }
     ]
   },

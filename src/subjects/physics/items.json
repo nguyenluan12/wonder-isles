@@ -23209,5 +23209,257 @@
       ],
       "lang": "vi-VN"
     }
+  },
+  {
+    "id": "ph4.choi.030",
+    "skillId": "phys.materials",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "absorb-lab",
+    "prompt": "Miếng bọt biển: nhỏ nước lên thì có thấm nước không? Em đoán trước rồi xem nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bọt biển có rất nhiều lỗ nhỏ để chứa nước.",
+      "Người ta dùng bọt biển để rửa bát vì nó hút được nước.",
+      "Miếng bọt biển thấm nước. Chạm nút “Thấm nước”."
+    ],
+    "payload": {
+      "object": {
+        "asset": "sponge",
+        "name": "Miếng bọt biển"
+      },
+      "absorbs": true
+    }
+  },
+  {
+    "id": "ph4.choi.031",
+    "skillId": "phys.materials",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "absorb-lab",
+    "prompt": "Chiếc thìa sắt: nhỏ nước lên thì có thấm nước không? Em đoán trước rồi xem nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Kim loại cứng và nhẵn, nước không chui vào được.",
+      "Nước chỉ đọng thành giọt trên thìa rồi chảy đi.",
+      "Chiếc thìa sắt không thấm nước. Chạm nút “Không thấm”."
+    ],
+    "payload": {
+      "object": {
+        "asset": "spoon",
+        "name": "Chiếc thìa sắt"
+      },
+      "absorbs": false
+    }
+  },
+  {
+    "id": "ph4.choi.032",
+    "skillId": "phys.materials",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "absorb-lab",
+    "prompt": "Tờ giấy: nhỏ nước lên thì có thấm nước không? Em đoán trước rồi xem nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Giấy làm từ những sợi nhỏ đan vào nhau.",
+      "Nhỏ nước lên giấy, giấy ướt và nhũn ra — giấy thấm nước.",
+      "Tờ giấy thấm nước. Chạm nút “Thấm nước”."
+    ],
+    "payload": {
+      "object": {
+        "asset": "paper",
+        "name": "Tờ giấy"
+      },
+      "absorbs": true
+    }
+  },
+  {
+    "id": "ph4.choi.033",
+    "skillId": "phys.materials",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "absorb-lab",
+    "prompt": "Chiếc ô: nhỏ nước lên thì có thấm nước không? Em đoán trước rồi xem nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Ô che mưa cho em — nếu ô thấm nước thì em sẽ bị ướt.",
+      "Vải ô không thấm nước nên nước mưa trôi đi.",
+      "Chiếc ô không thấm nước. Chạm nút “Không thấm”."
+    ],
+    "payload": {
+      "object": {
+        "asset": "umbrella",
+        "name": "Chiếc ô"
+      },
+      "absorbs": false
+    }
+  },
+  {
+    "id": "ph4.choi.034",
+    "skillId": "phys.materials",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "absorb-lab",
+    "prompt": "Chiếc tất: nhỏ nước lên thì có thấm nước không? Em đoán trước rồi xem nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Tất làm bằng vải bông.",
+      "Vải bông thấm nước — tất bị ướt khi em lội nước.",
+      "Chiếc tất thấm nước. Chạm nút “Thấm nước”."
+    ],
+    "payload": {
+      "object": {
+        "asset": "sock",
+        "name": "Chiếc tất"
+      },
+      "absorbs": true
+    }
+  },
+  {
+    "id": "ph4.choi.035",
+    "skillId": "phys.materials",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "absorb-lab",
+    "prompt": "Chai nhựa: nhỏ nước lên thì có thấm nước không? Em đoán trước rồi xem nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhựa nhẵn, nước không ngấm vào được.",
+      "Chai nhựa đựng được nước vì nhựa không thấm nước.",
+      "Chai nhựa không thấm nước. Chạm nút “Không thấm”."
+    ],
+    "payload": {
+      "object": {
+        "asset": "bottle",
+        "name": "Chai nhựa"
+      },
+      "absorbs": false
+    }
+  },
+  {
+    "id": "ph4.choi.036",
+    "skillId": "phys.materials",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "absorb-lab",
+    "prompt": "Chiếc lá sen: nhỏ nước lên thì có thấm nước không? Em đoán trước rồi xem nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Sau cơn mưa, nước đọng thành giọt tròn trên lá sen.",
+      "Mặt lá sen có lớp sáp nên không thấm nước.",
+      "Chiếc lá sen không thấm nước. Chạm nút “Không thấm”."
+    ],
+    "payload": {
+      "object": {
+        "asset": "leaf",
+        "name": "Chiếc lá sen"
+      },
+      "absorbs": false
+    }
+  },
+  {
+    "id": "ph4.tan.056",
+    "skillId": "phys.materials",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "absorb-lab",
+    "prompt": "Lát bánh mì: nhỏ nước lên thì có thấm nước không? Em đoán trước rồi xem nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bánh mì xốp, có nhiều lỗ nhỏ.",
+      "Chấm bánh mì vào sữa thì bánh mì ngấm sữa — bánh mì thấm nước.",
+      "Lát bánh mì thấm nước. Chạm nút “Thấm nước”."
+    ],
+    "payload": {
+      "object": {
+        "asset": "bread",
+        "name": "Lát bánh mì"
+      },
+      "absorbs": true
+    }
+  },
+  {
+    "id": "ph4.tan.057",
+    "skillId": "phys.materials",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "absorb-lab",
+    "prompt": "Quả bóng bay: nhỏ nước lên thì có thấm nước không? Em đoán trước rồi xem nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bóng bay làm bằng cao su.",
+      "Cao su không thấm nước — người ta làm ủng, áo mưa bằng cao su.",
+      "Quả bóng bay không thấm nước. Chạm nút “Không thấm”."
+    ],
+    "payload": {
+      "object": {
+        "asset": "balloon",
+        "name": "Quả bóng bay"
+      },
+      "absorbs": false
+    }
+  },
+  {
+    "id": "ph4.tan.058",
+    "skillId": "phys.materials",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "absorb-lab",
+    "prompt": "Chiếc áo phông: nhỏ nước lên thì có thấm nước không? Em đoán trước rồi xem nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Áo phông làm bằng vải bông, mặc thấm mồ hôi.",
+      "Vải bông thấm nước nên áo phông mặc mát và hút mồ hôi.",
+      "Chiếc áo phông thấm nước. Chạm nút “Thấm nước”."
+    ],
+    "payload": {
+      "object": {
+        "asset": "shirt",
+        "name": "Chiếc áo phông"
+      },
+      "absorbs": true
+    }
+  },
+  {
+    "id": "ph4.tan.059",
+    "skillId": "phys.materials",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "absorb-lab",
+    "prompt": "Đồng xu: nhỏ nước lên thì có thấm nước không? Em đoán trước rồi xem nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đồng xu làm bằng kim loại.",
+      "Kim loại không thấm nước: nước chỉ đọng trên mặt đồng xu.",
+      "Đồng xu không thấm nước. Chạm nút “Không thấm”."
+    ],
+    "payload": {
+      "object": {
+        "asset": "coin",
+        "name": "Đồng xu"
+      },
+      "absorbs": false
+    }
+  },
+  {
+    "id": "ph4.tan.060",
+    "skillId": "phys.materials",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "absorb-lab",
+    "prompt": "Viên gạch: nhỏ nước lên thì có thấm nước không? Em đoán trước rồi xem nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhìn kỹ viên gạch: có rất nhiều lỗ li ti.",
+      "Gạch nung có nhiều lỗ nhỏ nên hút nước — người thợ nhúng gạch vào nước trước khi xây.",
+      "Viên gạch thấm nước. Chạm nút “Thấm nước”."
+    ],
+    "payload": {
+      "object": {
+        "asset": "brick",
+        "name": "Viên gạch"
+      },
+      "absorbs": true
+    }
   }
 ]

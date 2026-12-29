@@ -64,6 +64,11 @@ export function DevGallery() {
         <BuildDemo seed={2} hintLevel={0} />
         <BuildDemo seed={7} hintLevel={3} />
       </section>
+      <section className="dev-ab">
+        <h2>Thí nghiệm thấm nước</h2>
+        <AbsorbDemo absorbs />
+        <AbsorbDemo />
+      </section>
       <section className="dev-pu">
         <h2>Đặt dấu câu</h2>
         <PunctDemo />
@@ -321,6 +326,13 @@ function BuildDemo({ seed, hintLevel }: { seed: number; hintLevel: 0 | 3 }) {
   const { Component } = getPlugin("shape-build");
   const item = shapeBuildItem("math.shapes", "choi", 5, mulberry32(seed));
   return <Component item={item} tier="choi" hintLevel={hintLevel} onAnswer={() => undefined} />;
+}
+
+function AbsorbDemo({ absorbs }: { absorbs?: boolean }) {
+  const { Component } = getPlugin("absorb-lab");
+  const payload = absorbs ? { object: { asset: "sponge", name: "Miếng bọt biển" }, absorbs: true } : { object: { asset: "spoon", name: "Chiếc thìa sắt" }, absorbs: false };
+  const item = { id: absorbs ? "dev.ab.y" : "dev.ab.n", skillId: "phys.materials", tier: "choi", difficulty: 1, minigame: "absorb-lab", prompt: "?", hints: ["", "", ""], payload };
+  return <Component item={item as never} tier="choi" hintLevel={0} onAnswer={() => undefined} />;
 }
 
 function PunctDemo() {

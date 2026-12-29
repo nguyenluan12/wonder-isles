@@ -310,6 +310,7 @@ export const THEME: Record<string, AssetDef> = {
   "mat-glass": { emoji: "🪟", label: "thủy tinh" },
   "mat-stone": { emoji: "🪨", label: "đá" },
   water: { emoji: "🌊", label: "nước" },
+  droplet: { emoji: "💧", label: "giọt nước" },
   float: { emoji: "🛟", label: "nổi" },
   sink: { emoji: "⚓", label: "chìm" },
   // Huy hiệu
