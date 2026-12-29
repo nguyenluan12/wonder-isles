@@ -623,7 +623,8 @@
     "graphRowName": "Hàng {{n}} — đồ vật:",
     "graphRowCount": "Hàng {{n}} — số lượng:",
     "graphAdd": "+ Thêm hàng",
-    "graphRemove": "− Bớt hàng"
+    "graphRemove": "− Bớt hàng",
+    "mathGraph": "Biểu đồ tranh (đếm rồi tô)"
   },
   "guide": {
     "title": "Góc phụ huynh có gì?",
