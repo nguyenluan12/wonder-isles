@@ -10,6 +10,7 @@ import { z } from "zod";
 import { LETTER_STROKES } from "./letters";
 import { MONEY_MAX, payWith, VN_NOTES } from "./money";
 import { SpeechLangSchema, VisualSchema } from "./schema";
+import { shortestPath } from "./codepath";
 import type { MiniGameType } from "./types";
 
 const hasTextOrAsset = (c: { text?: string; asset?: string }) =>
@@ -184,6 +185,30 @@ export const HundredChartPayloadSchema = z
 export const BodyMapPayloadSchema = z
   .object({ asks: z.array(z.enum(BODY_PART_IDS)).min(1).max(4), lang: z.enum(["vi-VN", "en-US"]).optional() })
   .refine((p) => new Set(p.asks).size === p.asks.length, "each part asked once");
+
+/** Lập trình đường đi: lưới `cols × rows`, thỏ ở `start`, cà rốt ở `goal`, đá ở `walls`; đi tới được trong `maxSteps` bước. */
+const CodeCell = z.tuple([z.number().int().min(0).max(5), z.number().int().min(0).max(5)]);
+export const CodePathPayloadSchema = z
+  .object({
+    cols: z.number().int().min(3).max(6),
+    rows: z.number().int().min(3).max(6),
+    start: CodeCell,
+    goal: CodeCell,
+    walls: z.array(CodeCell).max(14),
+    maxSteps: z.number().int().min(2).max(10),
+    /** Hình nhân vật và đích (mặc định thỏ và cà rốt). */
+    hero: z.string().min(1).optional(),
+    goalAsset: z.string().min(1).optional(),
+  })
+  .refine((p) => [p.start, p.goal, ...p.walls].every(([r, c]) => r < p.rows && c < p.cols), { message: "ô nằm ngoài bản đồ" })
+  .refine((p) => !p.walls.some((w) => (w[0] === p.start[0] && w[1] === p.start[1]) || (w[0] === p.goal[0] && w[1] === p.goal[1])), { message: "đá không đè lên thỏ hay cà rốt" })
+  .refine(
+    (p) => {
+      const route = shortestPath(p, p.start);
+      return !!route && route.length >= 1 && route.length <= p.maxSteps;
+    },
+    { message: "phải tới được cà rốt trong maxSteps bước" },
+  );
 
 /** Tìm điểm khác nhau: hai tranh lưới cùng cỡ (mỗi ô một hình hoặc trống), khác nhau ở 1–5 ô. */
 const SpotCell = z.string().min(1).nullable();
@@ -605,4 +630,5 @@ export const PAYLOAD_SCHEMAS: Record<MiniGameType, z.ZodType> = {
   "share-equal": ShareEqualPayloadSchema,
   "size-order": SizeOrderPayloadSchema,
   "spot-difference": SpotDifferencePayloadSchema,
+  "code-path": CodePathPayloadSchema,
 };

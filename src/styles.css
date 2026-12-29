@@ -2092,3 +2092,23 @@ button.sd-cell { cursor: pointer; }
 .sheet-spot-pic { display: grid; gap: 2px; padding: 4px; border: 2px solid #334155; border-radius: 8px; }
 .sheet-spot-pic span { display: flex; align-items: center; justify-content: center; width: 1.8rem; height: 1.8rem; }
 
+/* Lập trình đường đi */
+.code-path { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.cp-map { display: grid; gap: 4px; width: min(100%, 340px, 46dvh); padding: 8px; border-radius: 18px; background: #bbf7d0; border: 3px solid #4ade80; box-sizing: border-box; }
+.cp-cell { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 1; border-radius: 10px; background: #f0fdf4; }
+.cp-cell[data-stone] { background: #d6d3d1; }
+.cp-cell[data-bump] { animation: cp-bump 0.4s ease-in-out 2; }
+.cp-hero { display: flex; animation: cp-hop 0.3s ease-out; }
+@keyframes cp-hop { from { transform: translateY(-6px) scale(1.08); } to { transform: none; } }
+@keyframes cp-bump { 0%, 100% { box-shadow: none; } 50% { box-shadow: 0 0 0 4px #ef4444; } }
+.cp-program { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin: 0; padding: 0; list-style: none; min-height: 40px; }
+.cp-step, .cp-slot { display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 10px; font-size: 1.3rem; font-weight: 900; }
+.cp-step { background: #4f46e5; color: #fff; }
+.cp-slot { border: 2px dashed #a5b4fc; box-sizing: border-box; }
+.cp-count { margin: 0; font-weight: 800; color: #475569; font-size: 0.9rem; }
+.cp-pad { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.cp-arrow, .cp-back { min-width: 52px; min-height: 52px; border-radius: 14px; border: 3px solid #6366f1; background: #eef2ff; color: #3730a3; font-size: 1.5rem; font-weight: 900; cursor: pointer; }
+.cp-back { border-color: #f97316; background: #fff7ed; color: #c2410c; }
+.cp-run { min-height: 52px; background: #16a34a; color: #fff; font-weight: 900; }
+.cp-arrow:disabled, .cp-back:disabled, .cp-run:disabled { opacity: 0.45; cursor: default; }
+.cp-arrow[data-hint="true"], .cp-back[data-hint="true"], .cp-run[data-hint="true"] { animation: pi-glow 1s ease-in-out infinite; }

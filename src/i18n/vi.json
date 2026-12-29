@@ -319,7 +319,20 @@
     "clockMinuteEn": "Long hand (minutes)",
     "graphSceneEn": "Things to count",
     "graphRowEn": "Row: {{name}}",
-    "graphCellEn": "Box {{n}}"
+    "graphCellEn": "Box {{n}}",
+    "codeMap": "Bản đồ",
+    "codeProgram": "Chương trình",
+    "codeAdd": "Thêm bước: {{dir}}",
+    "codeDir_u": "lên",
+    "codeDir_r": "sang phải",
+    "codeDir_d": "xuống",
+    "codeDir_l": "sang trái",
+    "codeBack": "Xóa bước cuối",
+    "codeRun": "Chạy",
+    "codeSteps": "{{n}}/{{max}} bước",
+    "codeHero": "Thỏ",
+    "codeGoal": "Cà rốt",
+    "codeStone": "Tảng đá"
   },
   "placement": {
     "title": "Kiểm tra hành trang!",

@@ -51,6 +51,7 @@ export const MiniGameTypeSchema = z.enum([
   "share-equal",
   "size-order",
   "spot-difference",
+  "code-path",
 ]);
 
 /** Một nhóm hình lặp lại, vd. 3 quả táo. */

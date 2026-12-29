@@ -1105,6 +1105,50 @@
             "answerId": "a"
           }
         }
+      },
+      {
+        "type": "say",
+        "text": "Lập trình là ra lệnh từng bước thật rõ. Mỗi mũi tên đưa thỏ đi một ô — xếp đủ các bước rồi mới bấm Chạy nhé."
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.bai-hinh-khoi.tan.c1",
+          "skillId": "math.patterns",
+          "tier": "tan",
+          "difficulty": 1,
+          "minigame": "code-path",
+          "prompt": "Lập trình cho thỏ: xếp các mũi tên rồi bấm Chạy để thỏ tới củ cà rốt — tránh tảng đá nhé!",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Đặt ngón tay lên thỏ, đi thử từng ô tới cà rốt rồi mới xếp mũi tên.",
+            "Đường ngắn nhất cần 5 bước: lên hai lần rồi sang phải.",
+            "Chạm vào nút đang sáng nhé!"
+          ],
+          "payload": {
+            "cols": 4,
+            "rows": 3,
+            "start": [
+              2,
+              0
+            ],
+            "goal": [
+              0,
+              3
+            ],
+            "walls": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                2
+              ]
+            ],
+            "maxSteps": 6
+          }
+        }
       }
     ]
   },

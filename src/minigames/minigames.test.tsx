@@ -19,6 +19,7 @@ import { CAL_MS } from "./calendar-read";
 import { SHARE_MS } from "./share-equal";
 import { SIZE_MS } from "./size-order";
 import { SPOT_MS } from "./spot-difference";
+import { CODE_MS, CODE_STEP_MS } from "./code-path";
 import { BODY_PARTS } from "../content/body";
 import { validateItem } from "../content/validate";
 import { getPlugin } from "./registry";
@@ -1961,5 +1962,57 @@ describe("spot-difference", () => {
     const schema = getPlugin("spot-difference").payloadSchema;
     expect(schema.safeParse({ cols: 3, rows: 2, left, right: left }).success).toBe(false);
     expect(schema.safeParse({ cols: 3, rows: 2, left, right: right.slice(1) }).success).toBe(false);
+  });
+});
+
+describe("code-path", () => {
+  const map = { cols: 4, rows: 3, start: [2, 0], goal: [0, 3], walls: [[1, 1], [2, 2]], maxSteps: 6 };
+  const add = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
+  const program = () => within(screen.getByRole("list", { name: "Chương trình" })).queryAllByRole("listitem").map((li) => li.textContent);
+
+  it("builds a program of arrows, runs it; bumping a stone is named and the program stays to fix", () => {
+    vi.useFakeTimers();
+    const { onAnswer } = renderPlugin(makeItem("code-path", map));
+    add("Thêm bước: sang phải");
+    add("Thêm bước: sang phải");
+    expect(program()).toEqual(["→", "→"]);
+    add("Chạy");
+    act(() => vi.advanceTimersByTime(CODE_STEP_MS * 2));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "code.wall" });
+    expect(screen.getByRole("button", { name: "Xóa bước cuối" })).toBeDisabled();
+    // Thỏ quay về chỗ cũ rồi mới sửa được; chương trình giữ nguyên.
+    act(() => vi.advanceTimersByTime(CODE_STEP_MS * 2));
+    expect(program()).toEqual(["→", "→"]);
+    add("Xóa bước cuối");
+    add("Xóa bước cuối");
+    for (const d of ["lên", "lên", "sang phải", "sang phải", "sang phải"]) add(`Thêm bước: ${d}`);
+    add("Chạy");
+    act(() => vi.advanceTimersByTime(CODE_STEP_MS * 6 + CODE_MS));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: true });
+  });
+
+  it("names a program that stops short of the carrot", () => {
+    vi.useFakeTimers();
+    const { onAnswer } = renderPlugin(makeItem("code-path", map));
+    add("Thêm bước: lên");
+    add("Chạy");
+    act(() => vi.advanceTimersByTime(CODE_STEP_MS * 3));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "code.miss" });
+  });
+
+  it("allows only maxSteps arrows and lights the next one at hint 3", () => {
+    renderPlugin(makeItem("code-path", { ...map, maxSteps: 5 }), 3);
+    expect(screen.getByRole("button", { name: "Thêm bước: lên" })).toHaveAttribute("data-hint", "true");
+    for (let i = 0; i < 5; i++) add("Thêm bước: sang trái");
+    expect(screen.getByRole("button", { name: "Thêm bước: lên" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Xóa bước cuối" })).toHaveAttribute("data-hint", "true");
+  });
+
+  it("refuses a map whose carrot can't be reached in maxSteps", () => {
+    const schema = getPlugin("code-path").payloadSchema;
+    expect(schema.safeParse(map).success).toBe(true);
+    expect(schema.safeParse({ ...map, maxSteps: 4 }).success).toBe(false);
+    expect(schema.safeParse({ ...map, walls: [[1, 0], [2, 1]] }).success).toBe(false);
+    expect(schema.safeParse({ ...map, walls: [[2, 0]] }).success).toBe(false);
   });
 });

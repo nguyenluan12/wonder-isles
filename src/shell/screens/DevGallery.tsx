@@ -64,6 +64,10 @@ export function DevGallery() {
         <BuildDemo seed={2} hintLevel={0} />
         <BuildDemo seed={7} hintLevel={3} />
       </section>
+      <section className="dev-code">
+        <h2>Lập trình đường đi</h2>
+        <CodeDemo />
+      </section>
       <section className="dev-spot">
         <h2>Tìm điểm khác nhau</h2>
         <SpotDemo />
@@ -298,6 +302,12 @@ function BuildDemo({ seed, hintLevel }: { seed: number; hintLevel: 0 | 3 }) {
   const { Component } = getPlugin("shape-build");
   const item = shapeBuildItem("math.shapes", "choi", 5, mulberry32(seed));
   return <Component item={item} tier="choi" hintLevel={hintLevel} onAnswer={() => undefined} />;
+}
+
+function CodeDemo() {
+  const { Component } = getPlugin("code-path");
+  const item = { id: "dev.code", skillId: "math.patterns", tier: "choi", difficulty: 3, minigame: "code-path", prompt: "?", hints: ["", "", ""], payload: { cols: 5, rows: 4, start: [3, 0], goal: [0, 4], walls: [[2, 1], [1, 3], [3, 3], [0, 1]], maxSteps: 9 } };
+  return <Component item={item as never} tier="choi" hintLevel={0} onAnswer={() => undefined} />;
 }
 
 function SpotDemo() {

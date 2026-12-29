@@ -592,3 +592,22 @@ describe("spot the difference (Mầm/Chồi, shapes)", () => {
     expect(items("mam", 5).every((i) => diffs(i.payload as P) >= 3)).toBe(true);
   });
 });
+
+describe("code a path (Chồi/Tán, patterns)", () => {
+  type P = { cols: number; rows: number; walls: unknown[]; maxSteps: number; start: [number, number]; goal: [number, number] };
+  const items = (tier: "choi" | "tan", difficulty: Difficulty, n = 300) =>
+    Array.from({ length: n }, (_, seed) => generateMath({ skillId: "math.patterns", tier, difficulty, count: 1, seed })[0]!).filter((i) => i.minigame === "code-path");
+
+  it("now and then asks to program the rabbit to the carrot — small open maps first, bigger maps with stones later", () => {
+    for (const [tier, d] of [["choi", 1], ["choi", 4], ["tan", 5]] as const) {
+      const got = items(tier, d);
+      expect(got.length, `${tier} d${d}`).toBeGreaterThan(20);
+      for (const item of got) {
+        const r = validateItem(item);
+        expect(r.ok, r.ok ? "" : r.error).toBe(true);
+      }
+    }
+    for (const item of items("choi", 1)) expect((item.payload as P).walls).toHaveLength(0);
+    expect(items("tan", 5).every((i) => (i.payload as P).walls.length >= 3 && (i.payload as P).cols >= 5)).toBe(true);
+  });
+});

@@ -91,6 +91,15 @@ async function answerUntil(page: Page, done: () => Promise<boolean>, maxTaps = 8
       await page.waitForTimeout(150);
       continue;
     }
+    const code = page.locator(".code-path:not([data-done])").first();
+    if (await code.isVisible().catch(() => false)) {
+      // data-next: mũi tên nên thêm, "back" (xóa bước cuối) hay "run" (bấm Chạy); trống khi đang chạy.
+      const want = await code.getAttribute("data-next");
+      const target = want === "run" ? code.locator(".cp-run") : want === "back" ? code.locator(".cp-back") : want ? code.locator(`.cp-arrow[data-dir="${want}"]`) : null;
+      if (target) await target.click({ timeout: 2000 }).catch(() => {});
+      await page.waitForTimeout(want === "run" ? 600 : 100);
+      continue;
+    }
     const spot = page.locator(".spot-difference:not([data-done])").first();
     if (await spot.isVisible().catch(() => false)) {
       // So hai tranh từng ô; chạm ô đầu tiên của tranh phải khác tranh trái mà chưa tìm.
@@ -460,6 +469,33 @@ test("an 8-year-old in Vườn Nhiệt Độ meets the penguin and reads a therm
   await page.getByRole("button", { name: "23", exact: true }).click();
   await page.getByRole("button", { name: "26", exact: true }).click();
   await expect(next).toBeVisible();
+});
+
+test("a 9-year-old in Bãi Hình Khối programs the rabbit to the carrot — the first try bumps a stone", async ({ page }) => {
+  await restoreChild(page, "Ki", 9, ["rung-cong-tru"]);
+  await page.getByRole("button", { name: /Đảo Số Học/ }).click();
+  await page.getByRole("button", { name: /Bãi Hình Khối/ }).click();
+  await listenToStory(page, "Bãi Hình Khối", /Bạch Tuộc Hộ Vệ/);
+  await page.getByRole("button", { name: "Khám phá" }).click();
+  const next = page.getByRole("button", { name: /^Tiếp ▶/ });
+  await expect(next).toBeVisible();
+  const map = page.getByRole("group", { name: "Bản đồ" });
+  for (let i = 0; i < 10 && !(await map.isVisible()); i++) {
+    await answerUntil(page, async () => (await map.isVisible()) || (await next.isVisible()), 40);
+    while (await next.isVisible()) await next.click();
+  }
+  const add = (dir: string) => page.getByRole("button", { name: `Thêm bước: ${dir}` }).click();
+  // Sang phải hai lần: lần thứ hai đâm vào tảng đá.
+  await add("sang phải");
+  await add("sang phải");
+  await page.getByRole("button", { name: "Chạy" }).click();
+  const back = page.getByRole("button", { name: "Xóa bước cuối" });
+  await expect(back).toBeEnabled();
+  await back.click();
+  await back.click();
+  for (const d of ["lên", "lên", "sang phải", "sang phải", "sang phải"]) await add(d);
+  await page.getByRole("button", { name: "Chạy" }).click();
+  await expect(page.getByRole("heading", { name: "Khám phá xong!" })).toBeVisible();
 });
 
 test("a 6-year-old in Bãi Hình Khối sorts shapes, continues a pattern, then spots the two differences between pictures", async ({ page }) => {
