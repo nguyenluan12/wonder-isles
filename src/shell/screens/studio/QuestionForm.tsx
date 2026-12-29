@@ -1,5 +1,5 @@
 import { SHAPE_PICTURES } from "../../../content/shapes";
-import { pathOk } from "../../../content/custom";
+import { chartDefaultStart, pathOk } from "../../../content/custom";
 import { useState, type CSSProperties } from "react";
 import { TRACE_DIGITS, TRACE_ENGLISH_EXTRA, TRACE_ENGLISH_UPPER, TRACE_LETTERS, TRACE_UPPER } from "../../../content/letters";
 import { LetterGlyph } from "../TracingSheet";
@@ -202,7 +202,7 @@ export function QuestionForm({
           <input
             value={draft.prompt}
             maxLength={PROMPT_MAX}
-            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" || draft.kind === "clock" || draft.kind === "money" || draft.kind === "count" || draft.kind === "trace" || draft.kind === "line" || draft.kind === "spell" || draft.kind === "fraction" || draft.kind === "pick" || draft.kind === "balance" || draft.kind === "build" || draft.kind === "path" ? question.prompt : undefined}
+            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" || draft.kind === "clock" || draft.kind === "money" || draft.kind === "count" || draft.kind === "trace" || draft.kind === "line" || draft.kind === "spell" || draft.kind === "fraction" || draft.kind === "pick" || draft.kind === "balance" || draft.kind === "build" || draft.kind === "path" || draft.kind === "chart" ? question.prompt : undefined}
             onChange={(e) => setDraft({ ...draft, prompt: e.target.value })}
           />
         </label>
@@ -414,6 +414,7 @@ export function QuestionForm({
         {draft.kind === "count" && <CountFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "trace" && <TraceFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "line" && <LineFields draft={draft} setDraft={setDraft} />}
+        {draft.kind === "chart" && <ChartFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "path" && <PathFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "build" && <BuildFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "balance" && <BalanceFields draft={draft} setDraft={setDraft} question={question} />}
@@ -682,6 +683,68 @@ function TraceFields({ draft, setDraft }: { draft: Draft; setDraft(d: Draft): vo
 }
 
 /** Ghép hình: chọn bức hình và số mảnh thừa; chơi thử ngay bên dưới. */
+/** Bảng số: phạm vi (hàng đầu, số hàng), "Tìm số" hoặc "Đếm thêm"; chơi thử ngay bên dưới. */
+function ChartFields({ draft, setDraft, question }: { draft: Draft; setDraft(d: Draft): void; question: Omit<CustomQuestion, "id"> }) {
+  const { t } = useTranslation();
+  const c = draft.chart;
+  const set = (patch: Partial<Draft["chart"]>) => setDraft({ ...draft, chart: { ...c, ...patch } });
+  const item = previewItem({ id: "chart-preview", ...question });
+  const { Component } = getPlugin("hundred-chart");
+  const froms = Array.from({ length: 10 }, (_, i) => i * 10 + 1);
+  return (
+    <>
+      <div className="studio-ruler">
+        <label className="studio-field">
+          {t("studio.chartFrom")}
+          <select value={c.from} onChange={(e) => { const from = Number(e.target.value); set({ from, rows: Math.min(c.rows, (101 - from) / 10) }); }}>
+            {froms.slice(0, 9).map((n) => <option key={n} value={n}>{n}</option>)}
+          </select>
+        </label>
+        <label className="studio-field">
+          {t("studio.chartRows")}
+          <select value={c.rows} onChange={(e) => set({ rows: Number(e.target.value) })}>
+            {[2, 3, 4, 5, 6, 7, 8, 9, 10].filter((r) => c.from + r * 10 - 1 <= 100).map((r) => <option key={r} value={r}>{t("studio.chartRowsOption", { rows: r, to: c.from + r * 10 - 1 })}</option>)}
+          </select>
+        </label>
+      </div>
+      <div className="studio-radios" role="radiogroup" aria-label={t("studio.chartMode")}>
+        {(["find", "skip"] as const).map((m) => (
+          <label key={m} className="studio-check">
+            <input type="radio" name="chart-mode" checked={c.mode === m} onChange={() => set({ mode: m })} />
+            {t(`studio.chartMode_${m}`)}
+          </label>
+        ))}
+      </div>
+      {c.mode === "find" ? (
+        <label className="studio-field">
+          {t("studio.chartFind")}
+          <input type="number" inputMode="numeric" value={c.find} onChange={(e) => set({ find: e.target.value })} />
+        </label>
+      ) : (
+        <div className="studio-ruler">
+          <label className="studio-field">
+            {t("studio.chartStep")}
+            <select value={c.step} onChange={(e) => set({ step: Number(e.target.value) })}>
+              {[2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => <option key={n} value={n}>{n}</option>)}
+            </select>
+          </label>
+          <label className="studio-field">
+            {t("studio.chartStart")}
+            <input type="number" inputMode="numeric" value={c.start} placeholder={String(chartDefaultStart(c.from, c.step))} onChange={(e) => set({ start: e.target.value })} />
+          </label>
+        </div>
+      )}
+      {item ? (
+        <div className="studio-build-preview">
+          <Component key={JSON.stringify(item.payload)} item={item} tier="choi" hintLevel={0} onAnswer={() => undefined} />
+        </div>
+      ) : (
+        <p className="studio-help">{t("studio.problem_chart")}</p>
+      )}
+    </>
+  );
+}
+
 const PATH_TOOLS = [".", "R", "Z", "W", "X", "start", "goal"] as const;
 const PATH_TOOL_CLASS: Record<string, string> = { ".": "walk", R: "road", Z: "zebra", W: "water", X: "works" };
 

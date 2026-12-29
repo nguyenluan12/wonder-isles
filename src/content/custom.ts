@@ -9,12 +9,13 @@ import { fractionHints, fractionOk, fractionPrompt, type FractionTask } from "./
 import { balanceSet } from "./balance";
 import { shapeList, shapePicture, sparesFor } from "./shapes";
 import { nextSafeStep, PATH_CHARS, SAFE_CELLS } from "./safepath";
+import { HundredChartPayloadSchema } from "./payloads";
 import { lineHints, linePrompt, lineScaleFor, lineScaleOf, lineTargets } from "./numberline";
 import { onScale, sameScale, scaleFor, THERMO_PROMPT, THERMO_SCALES, thermoContext, thermoHints, thermoWrongValues } from "./thermo";
 import { TIERS, type Item, type Region, type SpeechLang, type SubjectModule, type Tier } from "./types";
 
 /** Dạng câu tự soạn, mỗi dạng ứng với một mini-game có sẵn. */
-export const CUSTOM_KINDS = ["choice", "truefalse", "number", "order", "pairs", "groups", "ruler", "thermo", "pattern", "clock", "money", "count", "trace", "line", "spell", "fraction", "pick", "balance", "build", "path"] as const;
+export const CUSTOM_KINDS = ["choice", "truefalse", "number", "order", "pairs", "groups", "ruler", "thermo", "pattern", "clock", "money", "count", "trace", "line", "spell", "fraction", "pick", "balance", "build", "path", "chart"] as const;
 export type CustomKind = (typeof CUSTOM_KINDS)[number];
 
 /**
@@ -29,6 +30,7 @@ export type CustomKind = (typeof CUSTOM_KINDS)[number];
  * - pattern: `answers` là cả dãy 4–10 ô (kể cả ô bị ẩn), `patternGap` là ô ẩn (không phải ô đầu) — bé chọn thứ còn thiếu.
  * - count: `count.counts` là số hình của 1–3 nhóm (tổng ≤ 10); bé chạm từng hình để đếm rồi chọn số. Hình là hình của câu hỏi (mặc định quả táo).
  * - pick: `pick.right` (≥ 2) và `pick.wrong` (≥ 1), tổng 3–8 thẻ chữ không trùng — bé chọn mọi thẻ đúng rồi bấm Xong; `image` là hình cảnh.
+ * - chart: `chart` {from, rows, find?: số cần tìm | skip?: {start, step}} — bảng số: tìm ô của số (ô trống gồm số đó và các ô quanh nó) hoặc tô số đếm thêm.
  * - path: `path` {rows, start, goal} như payload safe-path — bé đi từ nhà tới trường chỉ trên vỉa hè và vạch kẻ đường.
  * - build: `build` {picture: tên một bức trong `SHAPE_PICTURES`, spares 0–3 mảnh thừa} — bé ghép hình thành bức tranh.
  * - balance: `balance` {mass 1–5000, unit kg|g, weights 2–8 quả 1–2000, cân được đúng mass} — bé đặt quả cân cho cân thăng bằng; `image` là vật được cân (mặc định `BALANCE_THING`).
@@ -68,6 +70,7 @@ export type CustomQuestion = {
   balance?: CustomBalance;
   build?: CustomBuild;
   path?: CustomPath;
+  chart?: CustomChart;
   /** Tìm quy luật: vị trí ô bị ẩn trong `answers`. */
   patternGap?: number;
   /** Tìm quy luật: hình cho từng ô (cùng thứ tự với `answers`; null = chỉ chữ) — tự gắn theo tên. */
@@ -93,6 +96,21 @@ export type CustomMoney = { price: number; notes: number[] };
 export type CustomCount = { counts: number[] };
 export type CustomTrace = { letter: string };
 /** `goalAsset`: hình ở đích khi chép từ ngân hàng (bệnh viện, công viên…); mặc định trường học. */
+export type CustomChart = { from: number; rows: number; find?: number; skip?: { start: number; step: number } };
+/** Ô trống của câu "tìm số": chính số đó và các ô ngay trên, dưới, bên cạnh (cùng hàng) có trong bảng. */
+export function chartBlanks(c: { from: number; rows: number }, target: number): number[] {
+  const end = c.from + c.rows * 10 - 1;
+  const row = (n: number) => Math.floor((n - 1) / 10);
+  return [target, target - 10, target + 10, target - 1, target + 1].filter((n) => n >= c.from && n <= end && (Math.abs(n - target) !== 1 || row(n) === row(target)));
+}
+function chartPayload(c: CustomChart) {
+  return c.find !== undefined ? { from: c.from, rows: c.rows, find: { target: c.find, blanks: chartBlanks(c, c.find) } } : { from: c.from, rows: c.rows, skip: c.skip ? { ...c.skip } : undefined };
+}
+/** Bắt đầu đếm thêm khi không ghi: bội đầu tiên của bước đếm có trong bảng (bảng 41–70, đếm thêm 5 → 45). */
+export const chartDefaultStart = (from: number, step: number) => Math.ceil(from / step) * step;
+export const chartOk = (c: CustomChart | undefined) => !!c && HundredChartPayloadSchema.safeParse(chartPayload(c)).success;
+export const chartPrompt = (c: CustomChart) =>
+  c.find !== undefined ? `Số ${c.find} nằm ở ô trống nào? Chạm vào ô đó nhé!` : c.skip ? `Đếm thêm ${c.skip.step}: tô các số ${[0, 1, 2].map((k) => c.skip!.start + k * c.skip!.step).join(", ")}… trên bảng, rồi bấm Xong.` : "";
 export type CustomPath = { rows: string[]; start: [number, number]; goal: [number, number]; goalAsset?: string };
 export const PATH_PROMPT = "Đưa bạn nhỏ tới trường: chạm vào ô bên cạnh để đi từng bước, chỉ đi trên vỉa hè và vạch kẻ đường nhé!";
 export const PATH_MAX = 7;
@@ -164,7 +182,7 @@ export const PROMPT_MAX = 160;
 export const ANSWER_MAX = 60;
 export const PASSAGE_MAX = 500;
 /** Dạng câu hiện được đoạn văn đọc hiểu. */
-export const KIND_HAS_PASSAGE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: false, order: false, pairs: false, groups: false, ruler: false, thermo: false, pattern: false, clock: false, money: false, count: false, trace: false, line: false, spell: false, fraction: false, pick: false, balance: false, build: false, path: false };
+export const KIND_HAS_PASSAGE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: false, order: false, pairs: false, groups: false, ruler: false, thermo: false, pattern: false, clock: false, money: false, count: false, trace: false, line: false, spell: false, fraction: false, pick: false, balance: false, build: false, path: false, chart: false };
 export const MAX_GROUPS = 3;
 export const PATTERN_MIN = 4;
 export const PATTERN_MAX = 10;
@@ -293,6 +311,8 @@ export function questionProblem(q: CustomQuestion): CustomKind | "prompt" | null
       return buildOk(q.build) ? null : kind;
     case "path":
       return pathOk(q.path) ? null : kind;
+    case "chart":
+      return chartOk(q.chart) ? null : kind;
     case "pattern":
       return patternOk(q) ? null : kind;
   }
@@ -412,6 +432,14 @@ function toItem(q: CustomQuestion, tier: Tier, skillId: string): Item | null {
       const { hour, minute } = q.clock!;
       const both = clockBoth(q.clock!);
       return { ...base, minigame: "clock-set", hints: clockHints({ hour, minute }, both), payload: { hour, minute, move: both ? "both" : "hour" } };
+    }
+    case "chart": {
+      const c = q.chart!;
+      const hints: [string, string, string] =
+        c.find !== undefined
+          ? ["Mỗi hàng có 10 số: sang phải một ô là thêm 1, xuống một hàng là thêm 10.", `Số ${c.find} ở hàng có các số từ ${Math.floor((c.find - 1) / 10) * 10 + 1} đến ${Math.floor((c.find - 1) / 10) * 10 + 10}.`, `Tìm số ${c.find - 1} rồi nhìn ô ngay sau nó.`]
+          : [`Bắt đầu từ ${c.skip!.start}, mỗi lần đếm thêm ${c.skip!.step}.`, `Các số đầu tiên: ${[0, 1, 2].map((k) => c.skip!.start + k * c.skip!.step).join(", ")}.`, `Nhìn số vừa tô, đếm thêm ${c.skip!.step} ô nữa là tới số tiếp theo.`];
+      return { ...base, minigame: "hundred-chart", hints, payload: chartPayload(c) };
     }
     case "path":
       return {
@@ -591,6 +619,8 @@ const TRACE_PART = /^tô\s*:\s*(\S)$/iu;
 const LINE_PART = /^tia\s*số\s*:\s*(\d{1,5})$/iu;
 /** "ghép: m-è-o / é, e" — thẻ theo thứ tự, sau dấu / là thẻ nhiễu. */
 /** "tô phân số: 3/4" (bánh chia 4) hoặc "tô phân số: 1/2 trên 8" (bánh chia 8). */
+/** "bảng số: 41-70 / tìm 57" hoặc "bảng số: 1-30 / đếm thêm 5 (từ 3)". */
+const CHART_PART = /^bảng\s*số\s*:\s*(\d+)\s*-\s*(\d+)\s*\/\s*(?:tìm\s*(\d+)|đếm\s*thêm\s*(\d+)(?:\s*từ\s*(\d+))?)$/iu;
 /** "đường: ...., RZRR, .... / 1-1 / 3-4" (hàng-cột của nhà và trường, đếm từ 1). */
 const PATH_PART = /^đường\s*:\s*([.ZRWXzrwx,\s]+?)(?:\s*\/\s*(\d)\s*-\s*(\d)\s*\/\s*(\d)\s*-\s*(\d))?$/iu;
 /** "ghép hình: ngôi nhà / 1". */
@@ -666,7 +696,14 @@ export function parsePastedQuestions(text: string, set?: { setId: string; setNam
     const balM = rest.length === 1 ? BALANCE_PART.exec(rest[0]) : null;
     const buildM = rest.length === 1 ? BUILD_PART.exec(rest[0]) : null;
     const pathM = rest.length === 1 ? PATH_PART.exec(rest[0]) : null;
-    if (pathM) {
+    const chartM = rest.length === 1 ? CHART_PART.exec(rest[0]) : null;
+    if (chartM) {
+      const from = Number(chartM[1]);
+      const rows = (Number(chartM[2]) - from + 1) / 10;
+      const step = Number(chartM[4]);
+      const chart: CustomChart = chartM[3] ? { from, rows, find: Number(chartM[3]) } : { from, rows, skip: { start: chartM[5] ? Number(chartM[5]) : chartDefaultStart(from, step), step } };
+      q = { ...base, prompt: prompt || chartPrompt(chart), kind: "chart", answers: [], chart };
+    } else if (pathM) {
       const rows = listOf(pathM[1]!).map((r) => r.toUpperCase().replace(/\s/g, ""));
       const at = (i: number): [number, number] | undefined => (pathM[i] ? [Number(pathM[i]) - 1, Number(pathM[i + 1]) - 1] : undefined);
       const path: CustomPath = { rows, start: at(2) ?? [0, 0], goal: at(4) ?? [rows.length - 1, (rows[0]?.length ?? 1) - 1] };
@@ -767,6 +804,7 @@ export const SAMPLE_SETS = [
     { kind: "count", prompt: "Có tất cả bao nhiêu con vịt? Chạm vào từng con để đếm nhé!", answers: [], image: "duck", count: { counts: [3, 2] } },
     { kind: "money", prompt: "Mua ổ bánh mì giá 8.000 đồng. Chạm vào tờ tiền để trả đúng nhé!", answers: [], image: "bread", money: { price: 8000, notes: [1000, 2000, 5000, 10000] } },
     { kind: "line", prompt: "Số 7 nằm ở vạch nào trên tia số? Chạm vào vạch đó nhé!", answers: [], line: { min: 0, max: 10, step: 1, target: 7 } },
+    { kind: "chart", prompt: "Đếm thêm 5: tô các số 5, 10, 15… trên bảng, rồi bấm Xong.", answers: [], chart: { from: 1, rows: 3, skip: { start: 5, step: 5 } } },
     { kind: "path", prompt: PATH_PROMPT, answers: [], path: { rows: [".....", "RRZRR", "W...X", "....."], start: [0, 0], goal: [3, 4] } },
     { kind: "build", prompt: "Ghép các hình thành chiếc ô tô nhé! Chạm một hình, rồi chạm vào chỗ của nó.", answers: [], build: { picture: "chiếc ô tô", spares: 1 } },
     { kind: "balance", prompt: "Con mèo nặng 4 kg. Đặt quả cân cho cân thăng bằng nhé!", answers: [], image: "cat", balance: { mass: 4, unit: "kg", weights: [1, 2, 2, 5] } },
@@ -834,6 +872,7 @@ const SharedQuestionSchema = z.object({
   line: z.object({ min: z.number(), max: z.number(), step: z.number(), target: z.number() }).optional(),
   spell: z.object({ letters: z.array(z.string().max(3)).max(8), distractors: z.array(z.string().max(3)).max(4) }).optional(),
   fraction: z.object({ parts: z.number(), num: z.number(), den: z.number(), shape: z.enum(["circle", "bar"]) }).optional(),
+  chart: z.object({ from: z.number(), rows: z.number(), find: z.number().optional(), skip: z.object({ start: z.number(), step: z.number() }).optional() }).optional(),
   path: z.object({ rows: z.array(z.string().max(PATH_MAX)).max(PATH_MAX), start: z.tuple([z.number(), z.number()]), goal: z.tuple([z.number(), z.number()]), goalAsset: z.string().max(40).optional() }).optional(),
   build: z.object({ picture: z.string().max(40), spares: z.number() }).optional(),
   balance: z.object({ mass: z.number(), unit: z.enum(["kg", "g"]), weights: z.array(z.number()).max(8) }).optional(),

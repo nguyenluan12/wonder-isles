@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import type { CustomSet } from "../../../content/custom";
-import { BALANCE_THING, previewItem, questionProblem } from "../../../content/custom";
+import { BALANCE_THING, chartBlanks, previewItem, questionProblem } from "../../../content/custom";
 import { hashString, mulberry32, shuffle } from "../../../lib/random";
 import { answerSummary } from "./draft";
 import { Asset } from "../../components/Asset";
@@ -111,6 +111,18 @@ export function SetSheet({ set, onClose }: { set: CustomSet; onClose(): void }) 
                     </li>
                   ))}
                 </ol>
+              )}
+              {q.kind === "chart" && q.chart && (
+                <div className="sheet-chart">
+                  <div className="sheet-chart-grid">
+                    {Array.from({ length: q.chart.rows * 10 }, (_, i) => q.chart!.from + i).map((n) => (
+                      <span key={n} className="sheet-chart-cell">
+                        {q.chart!.find !== undefined && chartBlanks(q.chart!, q.chart!.find).includes(n) ? "" : n}
+                      </span>
+                    ))}
+                  </div>
+                  <span>{q.chart.find !== undefined ? t("studio.chartSheetFind") : t("studio.chartSheetSkip", { step: q.chart.skip?.step, start: q.chart.skip?.start })}</span>
+                </div>
               )}
               {q.kind === "path" && q.path && (
                 <div className="sheet-path">

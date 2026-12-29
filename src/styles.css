@@ -1889,3 +1889,7 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .hc-toggle { cursor: pointer; }
 .hc-toggle[aria-pressed="true"] { background: #fb923c; color: #fff; }
 .hc-cell[data-hint="true"] { outline: 3px solid #f59e0b; outline-offset: -2px; }
+.sheet-chart { display: flex; align-items: center; gap: 12px; margin: 6px 0; }
+.sheet-chart-grid { display: grid; grid-template-columns: repeat(10, 1fr); width: 260px; flex-shrink: 0; border: 1.5px solid #334155; }
+.sheet-chart-cell { aspect-ratio: 1; display: grid; place-items: center; border: 0.5px solid #94a3b8; font-size: 0.7rem; }
+

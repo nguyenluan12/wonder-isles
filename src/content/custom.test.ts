@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { isRegionUnlocked } from "../core/progression";
-import { BALANCE_THING, balancePrompt, buildCustomSubject, buildPrompt, PATH_PROMPT, CUSTOM_KINDS, CUSTOM_MIN, PASSAGE_MAX, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, walletFor, type CustomQuestion } from "./custom";
+import { BALANCE_THING, balancePrompt, buildCustomSubject, buildPrompt, chartPrompt, PATH_PROMPT, CUSTOM_KINDS, CUSTOM_MIN, PASSAGE_MAX, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, walletFor, type CustomQuestion } from "./custom";
 import type { MultipleChoicePayload } from "./types";
 import { validateItem } from "./validate";
 
@@ -917,5 +917,52 @@ describe("safe way to school", () => {
     const file = parseQuestionsFile(exportQuestions([pathQ(map)]));
     expect(file.ok && file.value[0].path).toEqual(map);
     expect(parseSharedQuestions([pathQ(map)])[0].path).toEqual(map);
+  });
+});
+
+describe("hundred chart questions", () => {
+  const chartQ = (chart?: CustomQuestion["chart"]): CustomQuestion => ({ id: "h1", prompt: "Bảng số", answers: [], kind: "chart", ...(chart ? { chart } : {}) });
+
+  it("find: the number's gap plus the gaps above, below and beside it", () => {
+    const item = previewItem(chartQ({ from: 41, rows: 3, find: 57 }))!;
+    expect(item.minigame).toBe("hundred-chart");
+    const p = item.payload as { from: number; rows: number; find: { target: number; blanks: number[] } };
+    expect(p.find.target).toBe(57);
+    expect([...p.find.blanks].sort()).toEqual([47, 56, 57, 58, 67]);
+    expect(validateItem(item).ok).toBe(true);
+    // Số ở đầu hàng: không có ô "bên trái" cùng hàng.
+    const edge = previewItem(chartQ({ from: 1, rows: 3, find: 11 }))!.payload as { find: { blanks: number[] } };
+    expect([...edge.find.blanks].sort((a, b) => a - b)).toEqual([1, 11, 12, 21]);
+  });
+
+  it("skip: colour the numbers counting on", () => {
+    const item = previewItem(chartQ({ from: 1, rows: 3, skip: { start: 5, step: 5 } }))!;
+    expect(item.payload).toEqual({ from: 1, rows: 3, skip: { start: 5, step: 5 } });
+    expect(validateItem(item).ok).toBe(true);
+  });
+
+  it("needs the number inside the chart, or at least four numbers to colour", () => {
+    expect(questionProblem(chartQ({ from: 41, rows: 3, find: 57 }))).toBeNull();
+    expect(questionProblem(chartQ({ from: 41, rows: 3, find: 75 }))).toBe("chart");
+    expect(questionProblem(chartQ({ from: 1, rows: 2, skip: { start: 9, step: 9 } }))).toBe("chart");
+    expect(questionProblem(chartQ({ from: 95, rows: 2, find: 96 }))).toBe("chart");
+    expect(questionProblem(chartQ())).toBe("chart");
+  });
+
+  it("reads `| bảng số: 41-70 / tìm 57` and `| bảng số: 1-30 / đếm thêm 5 (từ 3)`", () => {
+    const r = parsePastedQuestions("| bảng số: 41-70 / tìm 57\nĐếm nào | bảng số: 1-30 / đếm thêm 5\n| bảng số: 1-50 / đếm thêm 4 từ 3\n| bảng số: 41-70 / tìm 99");
+    expect(r.questions[0]).toMatchObject({ kind: "chart", prompt: chartPrompt({ from: 41, rows: 3, find: 57 }), chart: { from: 41, rows: 3, find: 57 } });
+    expect(r.questions[1]).toMatchObject({ prompt: "Đếm nào", chart: { from: 1, rows: 3, skip: { start: 5, step: 5 } } });
+    expect(r.questions[2]).toMatchObject({ chart: { from: 1, rows: 5, skip: { start: 3, step: 4 } } });
+    expect(r.errors.map((e) => e.line)).toEqual([4]);
+    // Bảng không bắt đầu từ 1: đếm từ bội đầu tiên có trong bảng.
+    expect(parsePastedQuestions("| bảng số: 41-70 / đếm thêm 5").questions[0]!.chart).toEqual({ from: 41, rows: 3, skip: { start: 45, step: 5 } });
+  });
+
+  it("travels in question files and class sets", () => {
+    const chart = { from: 1, rows: 3, skip: { start: 5, step: 5 } };
+    const file = parseQuestionsFile(exportQuestions([chartQ(chart)]));
+    expect(file.ok && file.value[0].chart).toEqual(chart);
+    expect(parseSharedQuestions([chartQ(chart)])[0].chart).toEqual(chart);
   });
 });

@@ -1,7 +1,7 @@
 import { shapeList, shapePicture } from "../../../content/shapes";
 import { balanceSet } from "../../../content/balance";
 import { withPictures } from "./pictures";
-import { cleanGroups, FALSE, KIND_HAS_PASSAGE, MAX_GROUPS, PATTERN_PROMPT, TRUE, type CustomKind, type CustomQuestion, type CustomClock, type CustomCount, type CustomMoney, type CustomRuler, walletFor, COUNT_PROMPT, type CustomThermo, tracePrompt, type CustomLine, SPELL_PROMPT, splitSpell, PICK_PROMPT, balancePrompt, buildPrompt, PATH_PROMPT, type CustomPath } from "../../../content/custom";
+import { cleanGroups, FALSE, KIND_HAS_PASSAGE, MAX_GROUPS, PATTERN_PROMPT, TRUE, type CustomKind, type CustomQuestion, type CustomClock, type CustomCount, type CustomMoney, type CustomRuler, walletFor, COUNT_PROMPT, type CustomThermo, tracePrompt, type CustomLine, SPELL_PROMPT, splitSpell, PICK_PROMPT, balancePrompt, buildPrompt, PATH_PROMPT, type CustomPath, chartPrompt, chartDefaultStart } from "../../../content/custom";
 import { linePrompt } from "../../../content/numberline";
 import { fractionPrompt, type FractionTask } from "../../../content/fraction";
 import { clockPrompt, clockText } from "../../../content/clock";
@@ -50,6 +50,8 @@ export type Draft = {
   build: { picture: string; spares: number };
   /** Đường an toàn: bản đồ kí tự `.ZRWX`, nhà và trường. */
   path: CustomPath;
+  /** Bảng số: phạm vi, chế độ và số / bước đếm (giữ dạng chữ khi đang gõ). */
+  chart: { from: number; rows: number; mode: "find" | "skip"; find: string; step: number; start: string };
   /** Tìm quy luật: các ô gõ liền, ngăn bằng dấu phẩy; `gap` = ô bị ẩn. */
   pattern: { cells: string; gap: number };
   image: string | null;
@@ -85,6 +87,7 @@ export const emptyDraft = (kind: CustomKind = "choice"): Draft => ({
   balance: { mass: "7", unit: "kg", weights: "1, 2, 2, 5" },
   build: { picture: "ngôi nhà", spares: 0 },
   path: { rows: ["....", "RZRR", "...."], start: [0, 0], goal: [2, 3] },
+  chart: { from: 1, rows: 3, mode: "find", find: "17", step: 2, start: "" },
   pattern: { cells: "", gap: 5 },
   image: null,
   answerImages: [null, null, null, null],
@@ -93,7 +96,7 @@ export const emptyDraft = (kind: CustomKind = "choice"): Draft => ({
   english: false,
 });
 
-export const KIND_HAS_PICTURE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: true, order: false, pairs: false, groups: false, ruler: false, thermo: false, pattern: false, clock: false, money: true, count: true, trace: false, line: false, spell: true, fraction: false, pick: true, balance: true, build: false, path: false };
+export const KIND_HAS_PICTURE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: true, order: false, pairs: false, groups: false, ruler: false, thermo: false, pattern: false, clock: false, money: true, count: true, trace: false, line: false, spell: true, fraction: false, pick: true, balance: true, build: false, path: false, chart: false };
 
 /** Form → câu hỏi (chưa gắn id/bộ đề). */
 export function draftToQuestion(d: Draft): Omit<CustomQuestion, "id"> {
@@ -140,6 +143,11 @@ function draftToQuestionText(d: Draft): Omit<CustomQuestion, "id"> {
     }
     case "thermo":
       return { kind: "thermo", prompt: prompt || THERMO_PROMPT, answers: [], thermo: { ...d.thermo } };
+    case "chart": {
+      const c = d.chart;
+      const chart = c.mode === "find" ? { from: c.from, rows: c.rows, find: Number(c.find) } : { from: c.from, rows: c.rows, skip: { start: c.start.trim() ? Number(c.start) : chartDefaultStart(c.from, c.step), step: c.step } };
+      return { kind: "chart", prompt: prompt || chartPrompt(chart), answers: [], chart };
+    }
     case "path":
       return { kind: "path", prompt: prompt || PATH_PROMPT, answers: [], path: { ...d.path, rows: [...d.path.rows] } };
     case "build":
@@ -225,6 +233,17 @@ export function questionToDraft(q: CustomQuestion): Draft {
     case "build":
       if (q.build) d.build = { ...q.build };
       break;
+    case "chart":
+      if (q.chart)
+        d.chart = {
+          from: q.chart.from,
+          rows: q.chart.rows,
+          mode: q.chart.find !== undefined ? "find" : "skip",
+          find: q.chart.find !== undefined ? String(q.chart.find) : d.chart.find,
+          step: q.chart.skip?.step ?? d.chart.step,
+          start: q.chart.skip && q.chart.skip.start !== chartDefaultStart(q.chart.from, q.chart.skip.step) ? String(q.chart.skip.start) : "",
+        };
+      break;
     case "path":
       if (q.path) d.path = { ...q.path, rows: [...q.path.rows] };
       break;
@@ -276,6 +295,8 @@ export function answerSummary(q: CustomQuestion): string {
       return q.line ? String(q.line.target) : "";
     case "spell":
       return q.spell ? q.spell.letters.join("") : "";
+    case "chart":
+      return q.chart ? (q.chart.find !== undefined ? String(q.chart.find) : `+${q.chart.skip?.step ?? ""}`) : "";
     case "path":
       return q.path ? `${q.path.rows.length} × ${q.path.rows[0]?.length ?? 0}` : "";
     case "build": {
