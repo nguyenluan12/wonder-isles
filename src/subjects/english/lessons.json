@@ -452,6 +452,101 @@
             "lang": "en-US"
           }
         }
+      },
+      {
+        "type": "say",
+        "text": "Word hunt! Các tên con vật đang trốn trong bảng chữ — nằm ngang hoặc dọc. Chạm chữ đầu rồi chữ cuối của mỗi từ nhé."
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.vuon-thu.tan.ws",
+          "skillId": "en.animals",
+          "tier": "tan",
+          "difficulty": 2,
+          "minigame": "word-search",
+          "prompt": "Find the animal words: cat, cow, dog, duck. Tap the first letter, then the last letter!",
+          "promptLang": "en-US",
+          "hints": [
+            "Look along each row, then down each column.",
+            "CAT and DUCK go across; COW and DOG go down.",
+            "Tap the shining letter, then the last letter of that word!"
+          ],
+          "payload": {
+            "grid": [
+              [
+                "C",
+                "A",
+                "T",
+                "Q",
+                "Z"
+              ],
+              [
+                "O",
+                "W",
+                "L",
+                "D",
+                "Y"
+              ],
+              [
+                "W",
+                "E",
+                "F",
+                "O",
+                "X"
+              ],
+              [
+                "B",
+                "H",
+                "E",
+                "G",
+                "N"
+              ],
+              [
+                "D",
+                "U",
+                "C",
+                "K",
+                "M"
+              ]
+            ],
+            "words": [
+              {
+                "text": "cat",
+                "at": [
+                  0,
+                  0
+                ],
+                "dir": "r"
+              },
+              {
+                "text": "cow",
+                "at": [
+                  0,
+                  0
+                ],
+                "dir": "d"
+              },
+              {
+                "text": "dog",
+                "at": [
+                  1,
+                  3
+                ],
+                "dir": "d"
+              },
+              {
+                "text": "duck",
+                "at": [
+                  4,
+                  0
+                ],
+                "dir": "r"
+              }
+            ],
+            "lang": "en-US"
+          }
+        }
       }
     ]
   },

@@ -2120,3 +2120,14 @@ button.sd-cell { cursor: pointer; }
 .sheet-code-boxes span { width: 1.8rem; height: 1.8rem; border: 2px solid #334155; border-radius: 6px; }
 .sd-glyph { font-size: clamp(2rem, 10vw, 3.2rem); font-weight: 800; color: #1e3a8a; line-height: 1; }
 .sheet-glyph { font-size: 1.3rem; font-weight: 800; }
+/* Tìm chữ */
+.word-search { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.ws-words { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.ws-words li { padding: 4px 12px; border-radius: 999px; background: #f1f5f9; border: 2px solid #cbd5e1; font-weight: 900; letter-spacing: 0.06em; color: #334155; }
+.ws-words li[data-found] { text-decoration: line-through; border-color: transparent; color: #64748b; }
+.ws-left { margin: 0; font-weight: 800; color: #0c4a6e; }
+.ws-grid { display: grid; gap: 4px; width: min(100%, 380px, 52dvh); padding: 8px; border-radius: 16px; background: #e0e7ff; border: 3px solid #a5b4fc; box-sizing: border-box; }
+.ws-cell { aspect-ratio: 1; min-width: 0; padding: 0; border-radius: 10px; border: 2px solid #c7d2fe; background: #fff; font: inherit; font-size: clamp(1.1rem, 5.5vw, 1.7rem); font-weight: 900; color: #1e1b4b; cursor: pointer; }
+.ws-cell[aria-pressed="true"] { border-color: #f97316; box-shadow: 0 0 0 3px #fdba74; }
+.ws-cell[data-hint="true"] { border-color: #f59e0b; animation: pi-glow 1s ease-in-out infinite; }
+.ws-cell:disabled { cursor: default; }

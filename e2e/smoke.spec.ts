@@ -91,6 +91,21 @@ async function answerUntil(page: Page, done: () => Promise<boolean>, maxTaps = 8
       await page.waitForTimeout(150);
       continue;
     }
+    const words = page.locator(".word-search:not([data-done])").first();
+    if (await words.isVisible().catch(() => false)) {
+      // data-next="r,c;r,c": chữ đầu và chữ cuối của một từ còn giấu (đếm từ 0).
+      const want = await words.getAttribute("data-next");
+      if (want) {
+        const cells = words.locator(".ws-cell");
+        const cols = await words.locator(".ws-grid").evaluate((g) => getComputedStyle(g).gridTemplateColumns.split(" ").length);
+        for (const part of want.split(";")) {
+          const [r, c] = part.split(",").map(Number);
+          await cells.nth(r! * cols + c!).click({ timeout: 2000 }).catch(() => {});
+        }
+      }
+      await page.waitForTimeout(150);
+      continue;
+    }
     const code = page.locator(".code-path:not([data-done])").first();
     if (await code.isVisible().catch(() => false)) {
       // data-next: mũi tên nên thêm, "back" (xóa bước cuối) hay "run" (bấm Chạy); trống khi đang chạy.
@@ -469,6 +484,36 @@ test("an 8-year-old in Vườn Nhiệt Độ meets the penguin and reads a therm
   await page.getByRole("button", { name: "23", exact: true }).click();
   await page.getByRole("button", { name: "26", exact: true }).click();
   await expect(next).toBeVisible();
+});
+
+test("a 9-year-old in Vườn Thú hunts for animal words in a letter grid", async ({ page }) => {
+  await restoreChild(page, "Lan", 9, ["cho-cang"]);
+  await page.getByRole("button", { name: /Đảo Ngôn Từ/ }).click();
+  await page.getByRole("button", { name: /Vườn Thú/ }).click();
+  await listenToStory(page, "Vườn Thú");
+  await page.getByRole("button", { name: "Khám phá" }).click();
+  const next = page.getByRole("button", { name: /^Tiếp ▶/ });
+  await expect(next).toBeVisible();
+  while (await next.isVisible()) await next.click();
+  // Sắp xếp câu "Rabbits can hop", rồi tới bảng chữ.
+  for (const w of ["Rabbits", "can", "hop"]) await page.getByRole("button", { name: w, exact: true }).click();
+  await expect(next).toBeVisible();
+  while (await next.isVisible()) await next.click();
+  const grid = page.getByRole("group", { name: "Letter grid" });
+  const cell = (r: number, c: number) => grid.getByRole("button", { name: new RegExp(`row ${r}, column ${c}$`) });
+  const pick = async (a: [number, number], b: [number, number]) => {
+    await cell(...a).click();
+    await cell(...b).click();
+  };
+  // L D Y không phải từ nào.
+  await pick([2, 3], [2, 5]);
+  await expect(page.getByText("4 words to find")).toBeVisible();
+  await pick([1, 1], [1, 3]);
+  await pick([3, 1], [1, 1]);
+  await pick([2, 4], [4, 4]);
+  await expect(page.getByText("1 word to find")).toBeVisible();
+  await pick([5, 1], [5, 4]);
+  await expect(page.getByRole("heading", { name: "Khám phá xong!" })).toBeVisible();
 });
 
 test("a 9-year-old in Bãi Hình Khối programs the rabbit to the carrot — the first try bumps a stone", async ({ page }) => {

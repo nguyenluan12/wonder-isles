@@ -42,6 +42,7 @@ import { shareEqualPlugin } from "./share-equal";
 import { sizeOrderPlugin } from "./size-order";
 import { spotDifferencePlugin } from "./spot-difference";
 import { codePathPlugin } from "./code-path";
+import { wordSearchPlugin } from "./word-search";
 import type { MiniGamePlugin } from "./types";
 
 /** Thêm kiểu chơi mới: tạo thư mục plugin và thêm một dòng ở đây. */
@@ -88,6 +89,7 @@ const PLUGINS = {
   "size-order": sizeOrderPlugin,
   "spot-difference": spotDifferencePlugin,
   "code-path": codePathPlugin,
+  "word-search": wordSearchPlugin,
 } satisfies { [K in MiniGameType]: MiniGamePlugin<never> | MiniGamePlugin<any> };
 
 const WRAPPED = Object.fromEntries(Object.entries(PLUGINS).map(([type, plugin]) => [type, withPassage(plugin as unknown as MiniGamePlugin<unknown>)])) as Record<MiniGameType, MiniGamePlugin<unknown>>;

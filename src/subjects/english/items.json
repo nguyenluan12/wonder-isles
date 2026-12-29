@@ -23876,5 +23876,468 @@
       "maxSteps": 9,
       "lang": "en-US"
     }
+  },
+  {
+    "id": "en.tan.229",
+    "skillId": "en.animals",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "word-search",
+    "prompt": "Find the animal words! Tap the first letter, then the last letter of each word.",
+    "promptLang": "en-US",
+    "hints": [
+      "Look along each row, then down each column.",
+      "Find the first letter of a word, then check the letters after it.",
+      "Tap the shining letter, then the last letter of that word!"
+    ],
+    "payload": {
+      "grid": [
+        [
+          "R",
+          "P",
+          "D",
+          "O",
+          "G"
+        ],
+        [
+          "V",
+          "U",
+          "F",
+          "F",
+          "D"
+        ],
+        [
+          "O",
+          "J",
+          "E",
+          "I",
+          "C"
+        ],
+        [
+          "S",
+          "Y",
+          "V",
+          "S",
+          "B"
+        ],
+        [
+          "C",
+          "A",
+          "T",
+          "H",
+          "U"
+        ]
+      ],
+      "words": [
+        {
+          "text": "cat",
+          "at": [
+            4,
+            0
+          ],
+          "dir": "r"
+        },
+        {
+          "text": "dog",
+          "at": [
+            0,
+            2
+          ],
+          "dir": "r"
+        },
+        {
+          "text": "fish",
+          "at": [
+            1,
+            3
+          ],
+          "dir": "d"
+        }
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.tan.230",
+    "skillId": "en.animals",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "word-search",
+    "prompt": "Find four animal words: bird, duck, frog, pig. Tap the first and the last letter!",
+    "promptLang": "en-US",
+    "hints": [
+      "Look along each row, then down each column.",
+      "Find the first letter of a word, then check the letters after it.",
+      "Tap the shining letter, then the last letter of that word!"
+    ],
+    "payload": {
+      "grid": [
+        [
+          "W",
+          "L",
+          "E",
+          "P",
+          "M",
+          "A"
+        ],
+        [
+          "L",
+          "P",
+          "I",
+          "I",
+          "V",
+          "O"
+        ],
+        [
+          "B",
+          "Y",
+          "U",
+          "G",
+          "H",
+          "S"
+        ],
+        [
+          "I",
+          "D",
+          "U",
+          "C",
+          "K",
+          "A"
+        ],
+        [
+          "R",
+          "W",
+          "U",
+          "E",
+          "O",
+          "L"
+        ],
+        [
+          "D",
+          "F",
+          "R",
+          "O",
+          "G",
+          "F"
+        ]
+      ],
+      "words": [
+        {
+          "text": "bird",
+          "at": [
+            2,
+            0
+          ],
+          "dir": "d"
+        },
+        {
+          "text": "duck",
+          "at": [
+            3,
+            1
+          ],
+          "dir": "r"
+        },
+        {
+          "text": "frog",
+          "at": [
+            5,
+            1
+          ],
+          "dir": "r"
+        },
+        {
+          "text": "pig",
+          "at": [
+            0,
+            3
+          ],
+          "dir": "d"
+        }
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.tan.231",
+    "skillId": "en.vocab",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "word-search",
+    "prompt": "Find the colour words! Tap the first letter, then the last letter.",
+    "promptLang": "en-US",
+    "hints": [
+      "Look along each row, then down each column.",
+      "Find the first letter of a word, then check the letters after it.",
+      "Tap the shining letter, then the last letter of that word!"
+    ],
+    "payload": {
+      "grid": [
+        [
+          "W",
+          "F",
+          "V",
+          "H",
+          "W"
+        ],
+        [
+          "E",
+          "H",
+          "V",
+          "F",
+          "R"
+        ],
+        [
+          "P",
+          "I",
+          "N",
+          "K",
+          "E"
+        ],
+        [
+          "E",
+          "C",
+          "S",
+          "G",
+          "D"
+        ],
+        [
+          "B",
+          "L",
+          "U",
+          "E",
+          "J"
+        ]
+      ],
+      "words": [
+        {
+          "text": "red",
+          "at": [
+            1,
+            4
+          ],
+          "dir": "d"
+        },
+        {
+          "text": "blue",
+          "at": [
+            4,
+            0
+          ],
+          "dir": "r"
+        },
+        {
+          "text": "pink",
+          "at": [
+            2,
+            0
+          ],
+          "dir": "r"
+        }
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.tan.232",
+    "skillId": "en.vocab",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "word-search",
+    "prompt": "Find the fruit words: apple, lemon, grape, pear.",
+    "promptLang": "en-US",
+    "hints": [
+      "Look along each row, then down each column.",
+      "Find the first letter of a word, then check the letters after it.",
+      "Tap the shining letter, then the last letter of that word!"
+    ],
+    "payload": {
+      "grid": [
+        [
+          "G",
+          "I",
+          "I",
+          "J",
+          "C",
+          "W"
+        ],
+        [
+          "R",
+          "A",
+          "P",
+          "P",
+          "L",
+          "E"
+        ],
+        [
+          "A",
+          "O",
+          "P",
+          "E",
+          "A",
+          "R"
+        ],
+        [
+          "P",
+          "J",
+          "O",
+          "W",
+          "M",
+          "M"
+        ],
+        [
+          "E",
+          "D",
+          "I",
+          "H",
+          "K",
+          "L"
+        ],
+        [
+          "I",
+          "L",
+          "E",
+          "M",
+          "O",
+          "N"
+        ]
+      ],
+      "words": [
+        {
+          "text": "apple",
+          "at": [
+            1,
+            1
+          ],
+          "dir": "r"
+        },
+        {
+          "text": "lemon",
+          "at": [
+            5,
+            1
+          ],
+          "dir": "r"
+        },
+        {
+          "text": "grape",
+          "at": [
+            0,
+            0
+          ],
+          "dir": "d"
+        },
+        {
+          "text": "pear",
+          "at": [
+            2,
+            2
+          ],
+          "dir": "r"
+        }
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.tan.233",
+    "skillId": "en.school",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "word-search",
+    "prompt": "Find the school things: pen, book, bag, ruler.",
+    "promptLang": "en-US",
+    "hints": [
+      "Look along each row, then down each column.",
+      "Find the first letter of a word, then check the letters after it.",
+      "Tap the shining letter, then the last letter of that word!"
+    ],
+    "payload": {
+      "grid": [
+        [
+          "B",
+          "O",
+          "O",
+          "K",
+          "P",
+          "F"
+        ],
+        [
+          "H",
+          "B",
+          "A",
+          "G",
+          "E",
+          "A"
+        ],
+        [
+          "B",
+          "W",
+          "E",
+          "Y",
+          "N",
+          "L"
+        ],
+        [
+          "R",
+          "U",
+          "L",
+          "E",
+          "R",
+          "H"
+        ],
+        [
+          "D",
+          "K",
+          "O",
+          "Y",
+          "L",
+          "I"
+        ],
+        [
+          "M",
+          "I",
+          "L",
+          "H",
+          "G",
+          "L"
+        ]
+      ],
+      "words": [
+        {
+          "text": "pen",
+          "at": [
+            0,
+            4
+          ],
+          "dir": "d"
+        },
+        {
+          "text": "book",
+          "at": [
+            0,
+            0
+          ],
+          "dir": "r"
+        },
+        {
+          "text": "bag",
+          "at": [
+            1,
+            1
+          ],
+          "dir": "r"
+        },
+        {
+          "text": "ruler",
+          "at": [
+            3,
+            0
+          ],
+          "dir": "r"
+        }
+      ],
+      "lang": "en-US"
+    }
   }
 ]

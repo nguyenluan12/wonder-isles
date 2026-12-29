@@ -345,7 +345,18 @@
     "codeStepsEn": "{{n}}/{{max}} steps",
     "codeHeroEn": "Rabbit",
     "codeGoalEn": "Carrot",
-    "codeStoneEn": "Stone"
+    "codeStoneEn": "Stone",
+    "wsGrid": "Bảng chữ",
+    "wsCell": "{{letter}}, hàng {{r}}, cột {{c}}",
+    "wsWords": "Các từ cần tìm",
+    "wsLeft": "Còn {{n}} từ",
+    "wsAll": "Tìm đủ rồi!",
+    "wsGridEn": "Letter grid",
+    "wsCellEn": "{{letter}}, row {{r}}, column {{c}}",
+    "wsWordsEn": "Words to find",
+    "wsLeftEn": "{{n}} words to find",
+    "wsLeftEnOne": "1 word to find",
+    "wsAllEn": "You found them all!"
   },
   "placement": {
     "title": "Kiểm tra hành trang!",

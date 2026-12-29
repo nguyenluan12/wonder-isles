@@ -20,6 +20,7 @@ import { SHARE_MS } from "./share-equal";
 import { SIZE_MS } from "./size-order";
 import { SPOT_MS } from "./spot-difference";
 import { CODE_MS, CODE_STEP_MS } from "./code-path";
+import { WS_MS } from "./word-search";
 import { BODY_PARTS } from "../content/body";
 import { validateItem } from "../content/validate";
 import { getPlugin } from "./registry";
@@ -2050,5 +2051,52 @@ describe("code-path", () => {
     expect(schema.safeParse({ ...map, maxSteps: 4 }).success).toBe(false);
     expect(schema.safeParse({ ...map, walls: [[1, 0], [2, 1]] }).success).toBe(false);
     expect(schema.safeParse({ ...map, walls: [[2, 0]] }).success).toBe(false);
+  });
+});
+
+describe("word-search", () => {
+  // C A T X / O B D Y / W Z O Q / P K G L — cat ngang ở hàng 1; cow, dog dọc.
+  const payload = {
+    grid: [["C", "A", "T", "X"], ["O", "B", "D", "Y"], ["W", "Z", "O", "Q"], ["P", "K", "G", "L"]],
+    words: [
+      { text: "cat", at: [0, 0], dir: "r" },
+      { text: "cow", at: [0, 0], dir: "d" },
+      { text: "dog", at: [1, 2], dir: "d" },
+    ],
+    lang: "en-US",
+  };
+  const cell = (r: number, c: number) => within(screen.getByRole("group", { name: "Letter grid" })).getByRole("button", { name: new RegExp(`row ${r}, column ${c}$`) });
+
+  it("tap the first and last letter of a word; a wrong line is named; all found → correct", () => {
+    vi.useFakeTimers();
+    const { onAnswer } = renderPlugin(makeItem("word-search", payload));
+    fireEvent.click(cell(1, 1));
+    fireEvent.click(cell(1, 3));
+    expect(screen.getByText("CAT")).toHaveAttribute("data-found", "true");
+    // Chạm từ cuối lên đầu cũng được.
+    fireEvent.click(cell(3, 1));
+    fireEvent.click(cell(1, 1));
+    expect(screen.getByText("COW")).toHaveAttribute("data-found", "true");
+    fireEvent.click(cell(2, 2));
+    fireEvent.click(cell(2, 4));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "search.miss" });
+    // Hai ô không thẳng hàng: chỉ đổi ô bắt đầu, không tính sai.
+    fireEvent.click(cell(4, 1));
+    fireEvent.click(cell(2, 3));
+    fireEvent.click(cell(4, 3));
+    act(() => vi.advanceTimersByTime(WS_MS));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: true });
+    expect(onAnswer).toHaveBeenCalledTimes(2);
+  });
+
+  it("lights the first letter of a word still hidden at hint 3", () => {
+    renderPlugin(makeItem("word-search", payload), 3);
+    expect(cell(1, 1)).toHaveAttribute("data-hint", "true");
+  });
+
+  it("refuses a word that is not where it says", () => {
+    const schema = getPlugin("word-search").payloadSchema;
+    expect(schema.safeParse(payload).success).toBe(true);
+    expect(schema.safeParse({ ...payload, words: [...payload.words.slice(0, 2), { text: "dog", at: [0, 2], dir: "d" }] }).success).toBe(false);
   });
 });

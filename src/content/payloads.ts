@@ -11,6 +11,7 @@ import { LETTER_STROKES } from "./letters";
 import { MONEY_MAX, payWith, VN_NOTES } from "./money";
 import { SpeechLangSchema, VisualSchema } from "./schema";
 import { shortestPath } from "./codepath";
+import { letters, wordAt } from "./wordsearch";
 import type { MiniGameType } from "./types";
 
 const hasTextOrAsset = (c: { text?: string; asset?: string }) =>
@@ -185,6 +186,27 @@ export const HundredChartPayloadSchema = z
 export const BodyMapPayloadSchema = z
   .object({ asks: z.array(z.enum(BODY_PART_IDS)).min(1).max(4), lang: z.enum(["vi-VN", "en-US"]).optional() })
   .refine((p) => new Set(p.asks).size === p.asks.length, "each part asked once");
+
+/** Tìm chữ: bảng chữ 4–7 × 4–7, 2–5 từ nằm ngang (`r`) hoặc dọc (`d`) đúng chỗ ghi trong `words`. */
+const WsCell = z.tuple([z.number().int().min(0).max(6), z.number().int().min(0).max(6)]);
+export const WordSearchPayloadSchema = z
+  .object({
+    grid: z.array(z.array(z.string().min(1).max(2)).min(4).max(7)).min(4).max(7),
+    words: z.array(z.object({ text: z.string().min(2).max(7), at: WsCell, dir: z.enum(["r", "d"]) })).min(2).max(5),
+    /** "en-US": chữ trên màn bằng tiếng Anh (đảo Ngôn Từ). */
+    lang: SpeechLangSchema.optional(),
+  })
+  .refine((p) => p.grid.every((row) => row.length === p.grid[0]!.length), { message: "các hàng phải dài bằng nhau" })
+  .refine(
+    (p) =>
+      p.words.every((w) => {
+        const ls = letters(w.text);
+        const end: [number, number] = w.dir === "r" ? [w.at[0], w.at[1] + ls.length - 1] : [w.at[0] + ls.length - 1, w.at[1]];
+        return wordAt(p.grid, w.at, end) === ls.join("");
+      }),
+    { message: "mỗi từ phải nằm đúng chỗ trong bảng" },
+  )
+  .refine((p) => new Set(p.words.map((w) => letters(w.text).join(""))).size === p.words.length, { message: "các từ khác nhau" });
 
 /** Lập trình đường đi: lưới `cols × rows`, thỏ ở `start`, cà rốt ở `goal`, đá ở `walls`; đi tới được trong `maxSteps` bước. */
 const CodeCell = z.tuple([z.number().int().min(0).max(5), z.number().int().min(0).max(5)]);
@@ -638,4 +660,5 @@ export const PAYLOAD_SCHEMAS: Record<MiniGameType, z.ZodType> = {
   "size-order": SizeOrderPayloadSchema,
   "spot-difference": SpotDifferencePayloadSchema,
   "code-path": CodePathPayloadSchema,
+  "word-search": WordSearchPayloadSchema,
 };

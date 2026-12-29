@@ -64,6 +64,10 @@ export function DevGallery() {
         <BuildDemo seed={2} hintLevel={0} />
         <BuildDemo seed={7} hintLevel={3} />
       </section>
+      <section className="dev-ws">
+        <h2>Tìm chữ</h2>
+        <WordSearchDemo />
+      </section>
       <section className="dev-code">
         <h2>Lập trình đường đi</h2>
         <CodeDemo />
@@ -303,6 +307,12 @@ function BuildDemo({ seed, hintLevel }: { seed: number; hintLevel: 0 | 3 }) {
   const { Component } = getPlugin("shape-build");
   const item = shapeBuildItem("math.shapes", "choi", 5, mulberry32(seed));
   return <Component item={item} tier="choi" hintLevel={hintLevel} onAnswer={() => undefined} />;
+}
+
+function WordSearchDemo() {
+  const { Component } = getPlugin("word-search");
+  const item = { id: "dev.ws", skillId: "vi.spelling", tier: "tan", difficulty: 3, minigame: "word-search", prompt: "?", hints: ["", "", ""], payload: { grid: [["L", "P", "S", "Á", "C", "H"], ["B", "Ú", "T", "V", "O", "S"], ["N", "E", "Â", "Ở", "H", "K"], ["Q", "A", "I", "V", "Q", "Ư"], ["A", "T", "H", "Ư", "Ớ", "C"], ["D", "C", "Ă", "R", "P", "A"]], words: [{ text: "sách", at: [0, 2], dir: "r" }, { text: "bút", at: [1, 0], dir: "r" }, { text: "vở", at: [1, 3], dir: "d" }, { text: "thước", at: [4, 1], dir: "r" }] } };
+  return <Component item={item as never} tier="tan" hintLevel={0} onAnswer={() => undefined} />;
 }
 
 function CodeDemo() {

@@ -24628,5 +24628,284 @@
       ],
       "glyphs": true
     }
+  },
+  {
+    "id": "vi.tan.197",
+    "skillId": "vi.spelling",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "word-search",
+    "prompt": "Tìm tên ba con vật trong bảng chữ: mèo, vịt, thỏ. Chạm chữ đầu rồi chữ cuối của mỗi từ nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Dò từng hàng ngang, rồi từng cột dọc.",
+      "Tìm chữ cái đầu của từ, rồi xem các chữ tiếp theo có đúng không — để ý dấu thanh!",
+      "Chạm chữ đang sáng, rồi chạm chữ cuối của từ đó nhé!"
+    ],
+    "payload": {
+      "grid": [
+        [
+          "À",
+          "Ộ",
+          "V",
+          "Ị",
+          "T"
+        ],
+        [
+          "M",
+          "È",
+          "O",
+          "Ể",
+          "A"
+        ],
+        [
+          "T",
+          "Ờ",
+          "T",
+          "Ò",
+          "Ứ"
+        ],
+        [
+          "H",
+          "L",
+          "R",
+          "Ở",
+          "Ê"
+        ],
+        [
+          "Ỏ",
+          "Ê",
+          "I",
+          "Â",
+          "X"
+        ]
+      ],
+      "words": [
+        {
+          "text": "mèo",
+          "at": [
+            1,
+            0
+          ],
+          "dir": "r"
+        },
+        {
+          "text": "vịt",
+          "at": [
+            0,
+            2
+          ],
+          "dir": "r"
+        },
+        {
+          "text": "thỏ",
+          "at": [
+            2,
+            0
+          ],
+          "dir": "d"
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.tan.198",
+    "skillId": "vi.spelling",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "word-search",
+    "prompt": "Tìm bốn từ về thiên nhiên: trăng, sông, núi, biển. Nhớ đúng dấu thanh nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Dò từng hàng ngang, rồi từng cột dọc.",
+      "Tìm chữ cái đầu của từ, rồi xem các chữ tiếp theo có đúng không — để ý dấu thanh!",
+      "Chạm chữ đang sáng, rồi chạm chữ cuối của từ đó nhé!"
+    ],
+    "payload": {
+      "grid": [
+        [
+          "Ư",
+          "A",
+          "Í",
+          "Ú",
+          "È",
+          "Ế"
+        ],
+        [
+          "S",
+          "D",
+          "Ể",
+          "E",
+          "À",
+          "D"
+        ],
+        [
+          "Ô",
+          "T",
+          "R",
+          "Ă",
+          "N",
+          "G"
+        ],
+        [
+          "N",
+          "È",
+          "Ụ",
+          "N",
+          "Ú",
+          "I"
+        ],
+        [
+          "G",
+          "Ọ",
+          "À",
+          "Ú",
+          "Đ",
+          "K"
+        ],
+        [
+          "B",
+          "I",
+          "Ể",
+          "N",
+          "Ô",
+          "N"
+        ]
+      ],
+      "words": [
+        {
+          "text": "trăng",
+          "at": [
+            2,
+            1
+          ],
+          "dir": "r"
+        },
+        {
+          "text": "sông",
+          "at": [
+            1,
+            0
+          ],
+          "dir": "d"
+        },
+        {
+          "text": "núi",
+          "at": [
+            3,
+            3
+          ],
+          "dir": "r"
+        },
+        {
+          "text": "biển",
+          "at": [
+            5,
+            0
+          ],
+          "dir": "r"
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.tan.199",
+    "skillId": "vi.spelling",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "word-search",
+    "prompt": "Tìm tên bốn đồ dùng học tập: bút, thước, sách, vở.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Dò từng hàng ngang, rồi từng cột dọc.",
+      "Tìm chữ cái đầu của từ, rồi xem các chữ tiếp theo có đúng không — để ý dấu thanh!",
+      "Chạm chữ đang sáng, rồi chạm chữ cuối của từ đó nhé!"
+    ],
+    "payload": {
+      "grid": [
+        [
+          "Ạ",
+          "Ớ",
+          "Â",
+          "Ô",
+          "Ư",
+          "R"
+        ],
+        [
+          "T",
+          "À",
+          "S",
+          "Á",
+          "C",
+          "H"
+        ],
+        [
+          "H",
+          "C",
+          "I",
+          "X",
+          "V",
+          "B"
+        ],
+        [
+          "Ư",
+          "M",
+          "I",
+          "É",
+          "Ở",
+          "Ú"
+        ],
+        [
+          "Ớ",
+          "Ạ",
+          "E",
+          "Ọ",
+          "Ớ",
+          "T"
+        ],
+        [
+          "C",
+          "R",
+          "Ờ",
+          "Đ",
+          "Đ",
+          "E"
+        ]
+      ],
+      "words": [
+        {
+          "text": "bút",
+          "at": [
+            2,
+            5
+          ],
+          "dir": "d"
+        },
+        {
+          "text": "thước",
+          "at": [
+            1,
+            0
+          ],
+          "dir": "d"
+        },
+        {
+          "text": "sách",
+          "at": [
+            1,
+            2
+          ],
+          "dir": "r"
+        },
+        {
+          "text": "vở",
+          "at": [
+            2,
+            4
+          ],
+          "dir": "d"
+        }
+      ]
+    }
   }
 ]
