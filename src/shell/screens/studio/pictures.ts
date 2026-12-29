@@ -4,7 +4,7 @@ import type { CustomQuestion } from "../../../content/custom";
 /** Khóa không phải hình minh họa (giao diện, đồ trong nhà, Hộ Vệ, đảo…) — không gắn vào thẻ câu hỏi. */
 const NOT_A_PICTURE = /^(ui-|hi-|guardian-|island-|badge-|acc-|room-|house-|kt-|deco-|clock-|mat-|shape-)/;
 /** Từ chỉ loại đứng trước danh từ: "con cá", "quả chuối", "cái ô"… */
-const CLASSIFIER = /^(con|quả|trái|cái|chiếc|cây|bông|chùm|củ|hạt|tờ|quyển|cuốn|đôi|bộ|ngôi|tấm|viên|chú|cô|bác|bạn|em|người)\s+/;
+const CLASSIFIER = /^(con|quả|trái|cái|chiếc|cây|bông|chùm|củ|hạt|tờ|quyển|cuốn|đôi|bộ|ngôi|tấm|viên|chú|cô|bác|bạn|em|người|que|thanh|miếng|hòn|khúc|cục|lon|hộp|chai|gói|ổ|lá)\s+/;
 
 const norm = (s: string) => s.trim().toLocaleLowerCase("vi").replace(/\s+/g, " ");
 const bare = (s: string) => norm(s).replace(CLASSIFIER, "");

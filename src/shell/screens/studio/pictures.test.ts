@@ -44,3 +44,12 @@ describe("withPictures", () => {
     expect(plain).toEqual(questions[2]);
   });
 });
+
+describe("pictures for lab things", () => {
+  it("drops more classifier words: que kem, thanh sô-cô-la, miếng bơ, hòn đá", () => {
+    expect(pictureFor("que kem")).toBe("ice-cream");
+    expect(pictureFor("thanh sô-cô-la")).toBe("chocolate");
+    expect(pictureFor("miếng bơ")).toBe("butter");
+    expect(pictureFor("hòn đá")).toBe("stone");
+  });
+});
