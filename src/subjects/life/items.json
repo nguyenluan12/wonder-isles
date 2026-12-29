@@ -22697,5 +22697,362 @@
       ],
       "lang": "vi-VN"
     }
+  },
+  {
+    "id": "life.mam.399",
+    "skillId": "life.health",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "drag-match",
+    "prompt": "Nối mỗi bộ phận với đồ dùng giữ nó sạch sẽ nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem mỗi sáng em dùng gì cho răng, cho tóc, cho tay.",
+      "Bàn chải để đánh răng, lược để chải tóc.",
+      "Răng → bàn chải · Tóc → cái lược · Tay → xà phòng"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "asset": "tooth",
+            "text": "răng"
+          },
+          "right": {
+            "asset": "toothbrush"
+          }
+        },
+        {
+          "left": {
+            "text": "tóc"
+          },
+          "right": {
+            "asset": "comb"
+          }
+        },
+        {
+          "left": {
+            "asset": "hand",
+            "text": "tay"
+          },
+          "right": {
+            "asset": "soap"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.mam.400",
+    "skillId": "life.health",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "order-sequence",
+    "prompt": "Buổi sáng của bé: xếp lại cho đúng thứ tự nhé (chạm để nghe):",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Việc đầu tiên là thức dậy.",
+      "Đánh răng rửa mặt xong rồi mới ăn sáng.",
+      "Thức dậy → Đánh răng, rửa mặt → Ăn sáng → Đi học"
+    ],
+    "payload": {
+      "tokens": [
+        "Thức dậy",
+        "Đánh răng, rửa mặt",
+        "Ăn sáng",
+        "Đi học"
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "life.choi.399",
+    "skillId": "life.health",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "order-sequence",
+    "prompt": "Em sắp hắt hơi! Xếp các việc cho đúng để không lây bệnh cho bạn:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Che mũi miệng trước khi hắt hơi.",
+      "Hắt hơi xong thì bỏ khăn giấy vào thùng rác, rồi rửa tay.",
+      "Lấy khăn giấy → Che mũi miệng → Hắt hơi → Bỏ khăn vào thùng rác → Rửa tay"
+    ],
+    "payload": {
+      "tokens": [
+        "Lấy khăn giấy",
+        "Che mũi miệng",
+        "Hắt hơi",
+        "Bỏ khăn vào thùng rác",
+        "Rửa tay"
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "life.choi.400",
+    "skillId": "life.health",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "drag-match",
+    "prompt": "Nối mỗi lúc không khỏe với việc em nên làm:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Lúc nào cũng nên báo người lớn khi em thấy mệt.",
+      "Ho thì che miệng; đứt tay nhẹ thì rửa sạch rồi dán băng.",
+      "Thấy nóng sốt → Báo bố mẹ, nằm nghỉ · Bị ho → Che miệng khi ho · Đứt tay nhẹ → Rửa sạch, dán băng"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "Thấy người nóng sốt"
+          },
+          "right": {
+            "text": "Báo bố mẹ, nằm nghỉ"
+          }
+        },
+        {
+          "left": {
+            "text": "Bị ho"
+          },
+          "right": {
+            "text": "Che miệng khi ho"
+          }
+        },
+        {
+          "left": {
+            "text": "Đứt tay nhẹ"
+          },
+          "right": {
+            "asset": "bandage",
+            "text": "Rửa sạch, dán băng"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.choi.401",
+    "skillId": "life.health",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "sort-bins",
+    "prompt": "Việc nào giúp em ngủ ngon, việc nào làm em khó ngủ?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Trước khi ngủ, cơ thể cần yên tĩnh và thư giãn.",
+      "Đọc truyện, tắt đèn là tốt; xem điện thoại, ăn no căng là khó ngủ.",
+      "Ngủ ngon: đọc truyện, tắt đèn, đi ngủ đúng giờ · Khó ngủ: xem điện thoại trên giường, chạy nhảy ầm ĩ"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "nen",
+          "label": "Ngủ ngon",
+          "asset": "bed"
+        },
+        {
+          "id": "khong",
+          "label": "Khó ngủ",
+          "asset": "ui-cross"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "book",
+            "text": "Nghe đọc truyện"
+          },
+          "bin": "nen",
+          "errorTag": "life.hygiene"
+        },
+        {
+          "card": {
+            "text": "Tắt đèn"
+          },
+          "bin": "nen",
+          "errorTag": "life.hygiene"
+        },
+        {
+          "card": {
+            "text": "Đi ngủ đúng giờ"
+          },
+          "bin": "nen",
+          "errorTag": "life.hygiene"
+        },
+        {
+          "card": {
+            "text": "Xem điện thoại trên giường"
+          },
+          "bin": "khong",
+          "errorTag": "life.hygiene"
+        },
+        {
+          "card": {
+            "text": "Chạy nhảy ầm ĩ"
+          },
+          "bin": "khong",
+          "errorTag": "life.hygiene"
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.tan.394",
+    "skillId": "life.health",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Việc nào giúp mắt khỏe, việc nào có hại cho mắt?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Mắt cần đủ ánh sáng và được nghỉ ngơi.",
+      "Nằm đọc sách, xem màn hình trong bóng tối là hại mắt.",
+      "Tốt: ngồi đọc sách đủ sáng, cứ 20 phút nhìn ra xa, ăn rau quả màu cam · Hại: nằm đọc sách, xem điện thoại trong bóng tối, dụi mắt bằng tay bẩn"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "nen",
+          "label": "Tốt cho mắt",
+          "asset": "ui-check"
+        },
+        {
+          "id": "khong",
+          "label": "Hại cho mắt",
+          "asset": "ui-cross"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "text": "Ngồi đọc sách nơi đủ sáng"
+          },
+          "bin": "nen",
+          "errorTag": "life.hygiene"
+        },
+        {
+          "card": {
+            "text": "Cứ 20 phút nhìn ra xa"
+          },
+          "bin": "nen",
+          "errorTag": "life.hygiene"
+        },
+        {
+          "card": {
+            "text": "Ăn cà rốt, rau quả màu cam"
+          },
+          "bin": "nen",
+          "errorTag": "life.nutrition"
+        },
+        {
+          "card": {
+            "text": "Nằm đọc sách"
+          },
+          "bin": "khong",
+          "errorTag": "life.hygiene"
+        },
+        {
+          "card": {
+            "text": "Xem điện thoại trong bóng tối"
+          },
+          "bin": "khong",
+          "errorTag": "life.hygiene"
+        },
+        {
+          "card": {
+            "text": "Dụi mắt bằng tay bẩn"
+          },
+          "bin": "khong",
+          "errorTag": "life.hygiene"
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.tan.395",
+    "skillId": "life.health",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "drag-match",
+    "prompt": "Nối mỗi nhóm chất với việc nó giúp cơ thể:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem nhóm chất ấy có nhiều trong món gì, món đó giúp em ra sao.",
+      "Cơm, bánh mì (bột đường) cho em sức để chạy nhảy; thịt, cá, trứng (đạm) giúp em lớn lên.",
+      "Chất bột đường → cho năng lượng · Chất đạm → giúp cơ thể lớn lên · Vitamin và chất khoáng → giúp chống bệnh"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "Chất bột đường"
+          },
+          "right": {
+            "text": "Cho năng lượng để hoạt động"
+          }
+        },
+        {
+          "left": {
+            "text": "Chất đạm"
+          },
+          "right": {
+            "text": "Giúp cơ thể lớn lên"
+          }
+        },
+        {
+          "left": {
+            "text": "Vitamin và chất khoáng"
+          },
+          "right": {
+            "text": "Giúp cơ thể chống bệnh"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.tan.396",
+    "skillId": "life.health",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "pick-all",
+    "prompt": "Khi bị ốm, em nên làm gì? Chọn TẤT CẢ việc đúng, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bị ốm cần nghỉ ngơi và làm theo lời bác sĩ.",
+      "Không tự lấy thuốc; uống nhiều nước, ngủ đủ.",
+      "Chọn: Uống đủ nước, Nghỉ ngơi, Uống thuốc theo hướng dẫn của bác sĩ."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "text": "Uống đủ nước",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "Tự lấy thuốc của người lớn",
+          "ok": false
+        },
+        {
+          "id": "c2",
+          "text": "Nghỉ ngơi",
+          "ok": true
+        },
+        {
+          "id": "c3",
+          "text": "Ăn kem cho mát",
+          "ok": false
+        },
+        {
+          "id": "c4",
+          "text": "Uống thuốc theo hướng dẫn của bác sĩ",
+          "ok": true
+        }
+      ]
+    }
   }
 ]
