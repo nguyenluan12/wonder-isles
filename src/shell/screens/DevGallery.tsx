@@ -64,6 +64,11 @@ export function DevGallery() {
         <BuildDemo seed={2} hintLevel={0} />
         <BuildDemo seed={7} hintLevel={3} />
       </section>
+      <section className="dev-shadow">
+        <h2>Bóng nắng</h2>
+        <ShadowDemo sun="morning" ask="shadow" />
+        <ShadowDemo sun="afternoon" ask="sun" />
+      </section>
       <section className="dev-area">
         <h2>Lưới diện tích</h2>
         <AreaDemo />
@@ -268,6 +273,12 @@ function BuildDemo({ seed, hintLevel }: { seed: number; hintLevel: 0 | 3 }) {
   const { Component } = getPlugin("shape-build");
   const item = shapeBuildItem("math.shapes", "choi", 5, mulberry32(seed));
   return <Component item={item} tier="choi" hintLevel={hintLevel} onAnswer={() => undefined} />;
+}
+
+function ShadowDemo({ sun, ask }: { sun: string; ask: string }) {
+  const { Component } = getPlugin("shadow-lab");
+  const item = { id: `dev.shadow.${sun}`, skillId: "phys.light", tier: "choi", difficulty: 2, minigame: "shadow-lab", prompt: "?", hints: ["", "", ""], payload: { sun, ask, object: { asset: "tree", name: "cái cây" } } };
+  return <Component item={item as never} tier="choi" hintLevel={0} onAnswer={() => undefined} />;
 }
 
 function AreaDemo() {

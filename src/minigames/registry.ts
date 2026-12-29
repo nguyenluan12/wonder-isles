@@ -35,6 +35,7 @@ import { placeItPlugin } from "./place-it";
 import { toneMarkPlugin } from "./tone-mark";
 import { pictureGraphPlugin } from "./picture-graph";
 import { areaGridPlugin } from "./area-grid";
+import { shadowLabPlugin } from "./shadow-lab";
 import type { MiniGamePlugin } from "./types";
 
 /** Thêm kiểu chơi mới: tạo thư mục plugin và thêm một dòng ở đây. */
@@ -74,6 +75,7 @@ const PLUGINS = {
   "tone-mark": toneMarkPlugin,
   "picture-graph": pictureGraphPlugin,
   "area-grid": areaGridPlugin,
+  "shadow-lab": shadowLabPlugin,
 } satisfies { [K in MiniGameType]: MiniGamePlugin<never> | MiniGamePlugin<any> };
 
 const WRAPPED = Object.fromEntries(Object.entries(PLUGINS).map(([type, plugin]) => [type, withPassage(plugin as unknown as MiniGamePlugin<unknown>)])) as Record<MiniGameType, MiniGamePlugin<unknown>>;

@@ -150,7 +150,9 @@
     "tone_hoi-nga": "Hỏi đọc như hỏi lại (giọng uốn xuống rồi lên nhẹ), ngã đọc như bị vấp (giọng gãy rồi vút lên). Tập vài cặp: cửa – cữa? (chỉ “cửa” đúng), sữa – sửa, nghỉ – nghĩ.",
     "graph_count": "Đổ một nắm đồ chơi ra bàn, cùng con xếp thành hàng theo loại (ô tô một hàng, gấu một hàng) rồi đếm: hàng nào dài nhất là nhiều nhất. Đếm xong đồ nào thì đẩy sang một bên để khỏi đếm lại.",
     "area_shape": "Xếp các viên gạch lego hoặc ô giấy thành hình chữ nhật: hàng nào cũng dài bằng nhau, không thụt ra thụt vào.",
-    "area_count": "Đếm ô theo từng hàng: 3 ô một hàng, 2 hàng là 3 + 3 = 6 — dẫn tới phép nhân 3 × 2."
+    "area_count": "Đếm ô theo từng hàng: 3 ô một hàng, 2 hàng là 3 + 3 = 6 — dẫn tới phép nhân 3 × 2.",
+    "shadow_side": "Ra sân lúc sáng sớm: con đứng quay lưng về phía Mặt Trời rồi nhìn bóng mình trước mặt. Bóng luôn ở phía bên kia Mặt Trời.",
+    "shadow_length": "Cắm một chiếc đũa xuống đất (hoặc dựng bút trên bàn cạnh đèn): đèn thấp thì bóng dài, đèn cao ngay trên đầu thì bóng ngắn — giống Mặt Trời sáng/chiều và buổi trưa."
   },
   "errorTags": {
     "add_forgot-carry": "Quên nhớ khi cộng",
@@ -303,7 +305,9 @@
     "tone_hoi-nga": "Nhầm dấu hỏi với dấu ngã",
     "graph_count": "Đếm chưa đúng khi tô biểu đồ tranh",
     "area_shape": "Tô chưa thành một hình chữ nhật",
-    "area_count": "Đếm sai số ô vuông (diện tích)"
+    "area_count": "Đếm sai số ô vuông (diện tích)",
+    "shadow_side": "Nghĩ bóng đổ cùng phía với Mặt Trời",
+    "shadow_length": "Nhầm bóng dài (sáng, chiều) với bóng ngắn (trưa)"
   },
   "studio": {
     "tab": "Soạn bài",

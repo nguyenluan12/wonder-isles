@@ -183,6 +183,13 @@ export const BodyMapPayloadSchema = z
   .object({ asks: z.array(z.enum(BODY_PART_IDS)).min(1).max(4), lang: z.enum(["vi-VN", "en-US"]).optional() })
   .refine((p) => new Set(p.asks).size === p.asks.length, "each part asked once");
 
+/** Bóng nắng: Mặt Trời buổi sáng (phía Đông), trưa (trên đỉnh đầu), chiều (phía Tây); hỏi chỗ bóng (mặc định) hay chỗ Mặt Trời. */
+export const ShadowLabPayloadSchema = z.object({
+  sun: z.enum(["morning", "noon", "afternoon"]),
+  object: z.object({ asset: z.string().min(1), name: z.string().min(1) }),
+  ask: z.enum(["shadow", "sun"]).optional(),
+});
+
 /** Lưới diện tích: lưới cols × rows; tô một hình chữ nhật có diện tích `area` (và chu vi `perimeter` nếu có) — phải vừa lưới. */
 export const AreaGridPayloadSchema = z
   .object({
@@ -490,4 +497,5 @@ export const PAYLOAD_SCHEMAS: Record<MiniGameType, z.ZodType> = {
   "tone-mark": ToneMarkPayloadSchema,
   "picture-graph": PictureGraphPayloadSchema,
   "area-grid": AreaGridPayloadSchema,
+  "shadow-lab": ShadowLabPayloadSchema,
 };

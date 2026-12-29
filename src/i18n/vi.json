@@ -266,7 +266,18 @@
     "areaGrid": "Lưới ô vuông",
     "areaCell": "Hàng {{r}}, cột {{c}}",
     "areaNow": "Diện tích: {{n}} ô vuông",
-    "perimeterNow": "Chu vi: {{n}} cạnh ô"
+    "perimeterNow": "Chu vi: {{n}} cạnh ô",
+    "shadowEast": "Đông",
+    "shadowWest": "Tây",
+    "shadowCast_east": "Bóng dài phía Đông",
+    "shadowCast_under": "Bóng ngắn ngay dưới gốc",
+    "shadowCast_west": "Bóng dài phía Tây",
+    "shadowSun_morning": "Mặt Trời phía Đông",
+    "shadowSun_noon": "Mặt Trời trên đỉnh đầu",
+    "shadowSun_afternoon": "Mặt Trời phía Tây",
+    "shadowTime_morning": "Buổi sáng — bóng của {{name}}",
+    "shadowTime_noon": "Buổi trưa — bóng của {{name}}",
+    "shadowTime_afternoon": "Buổi chiều — bóng của {{name}}"
   },
   "placement": {
     "title": "Kiểm tra hành trang!",

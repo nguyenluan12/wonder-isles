@@ -711,6 +711,34 @@
             "conducts": true
           }
         }
+      },
+      {
+        "type": "say",
+        "text": "Ánh sáng Mặt Trời cũng tạo ra bóng. Bóng luôn nằm ở phía bên kia Mặt Trời: buổi chiều Mặt Trời ở phía Tây thì bóng đổ về phía nào nhỉ?"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.xuong-anh-sang.tan.3",
+          "skillId": "phys.light",
+          "tier": "tan",
+          "difficulty": 3,
+          "minigame": "shadow-lab",
+          "prompt": "Buổi chiều, Mặt Trời ở phía Tây. Bóng của cái cây nằm ở đâu? Chạm vào chỗ đó nhé!",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Bóng luôn nằm ở phía bên kia Mặt Trời.",
+            "Mặt Trời thấp thì bóng dài.",
+            "Bóng dài phía Đông."
+          ],
+          "payload": {
+            "sun": "afternoon",
+            "object": {
+              "asset": "tree",
+              "name": "cái cây"
+            }
+          }
+        }
       }
     ]
   },

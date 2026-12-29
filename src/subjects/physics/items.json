@@ -22607,5 +22607,219 @@
         }
       ]
     }
+  },
+  {
+    "id": "ph3.mam.123",
+    "skillId": "phys.light",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "shadow-lab",
+    "prompt": "Buổi trưa, Mặt Trời ở trên đỉnh đầu. Bóng của cái cây nằm ở đâu? Chạm vào chỗ đó nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bóng luôn nằm ở phía bên kia Mặt Trời.",
+      "Mặt Trời thấp (sáng, chiều) thì bóng dài; Mặt Trời trên đỉnh đầu (trưa) thì bóng ngắn.",
+      "Bóng nằm ngay dưới gốc, bóng ngắn."
+    ],
+    "payload": {
+      "sun": "noon",
+      "object": {
+        "asset": "tree",
+        "name": "cái cây"
+      }
+    }
+  },
+  {
+    "id": "ph3.mam.124",
+    "skillId": "phys.light",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "shadow-lab",
+    "prompt": "Buổi sáng, Mặt Trời ở phía Đông. Bóng của cái cây nằm ở đâu? Chạm vào chỗ đó nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bóng luôn nằm ở phía bên kia Mặt Trời.",
+      "Mặt Trời thấp (sáng, chiều) thì bóng dài; Mặt Trời trên đỉnh đầu (trưa) thì bóng ngắn.",
+      "Bóng nằm phía Tây, bóng dài."
+    ],
+    "payload": {
+      "sun": "morning",
+      "object": {
+        "asset": "tree",
+        "name": "cái cây"
+      }
+    }
+  },
+  {
+    "id": "ph3.choi.139",
+    "skillId": "phys.light",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "shadow-lab",
+    "prompt": "Buổi sáng, Mặt Trời ở phía Đông. Bóng của cái cây nằm ở đâu? Chạm vào chỗ đó nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bóng luôn nằm ở phía bên kia Mặt Trời.",
+      "Mặt Trời thấp (sáng, chiều) thì bóng dài; Mặt Trời trên đỉnh đầu (trưa) thì bóng ngắn.",
+      "Bóng nằm phía Tây, bóng dài."
+    ],
+    "payload": {
+      "sun": "morning",
+      "object": {
+        "asset": "tree",
+        "name": "cái cây"
+      }
+    }
+  },
+  {
+    "id": "ph3.choi.140",
+    "skillId": "phys.light",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "shadow-lab",
+    "prompt": "Buổi chiều, Mặt Trời ở phía Tây. Bóng của cái cây nằm ở đâu? Chạm vào chỗ đó nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bóng luôn nằm ở phía bên kia Mặt Trời.",
+      "Mặt Trời thấp (sáng, chiều) thì bóng dài; Mặt Trời trên đỉnh đầu (trưa) thì bóng ngắn.",
+      "Bóng nằm phía Đông, bóng dài."
+    ],
+    "payload": {
+      "sun": "afternoon",
+      "object": {
+        "asset": "tree",
+        "name": "cái cây"
+      }
+    }
+  },
+  {
+    "id": "ph3.choi.141",
+    "skillId": "phys.light",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "shadow-lab",
+    "prompt": "Buổi trưa, Mặt Trời ở trên đỉnh đầu. Bóng của cái cây nằm ở đâu? Chạm vào chỗ đó nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bóng luôn nằm ở phía bên kia Mặt Trời.",
+      "Mặt Trời thấp (sáng, chiều) thì bóng dài; Mặt Trời trên đỉnh đầu (trưa) thì bóng ngắn.",
+      "Bóng nằm ngay dưới gốc, bóng ngắn."
+    ],
+    "payload": {
+      "sun": "noon",
+      "object": {
+        "asset": "tree",
+        "name": "cái cây"
+      }
+    }
+  },
+  {
+    "id": "ph3.choi.142",
+    "skillId": "phys.light",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "shadow-lab",
+    "prompt": "Nhìn bóng của cái cây: Mặt Trời đang ở đâu? Chạm vào chỗ đó nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bóng luôn nằm ở phía bên kia Mặt Trời.",
+      "Mặt Trời thấp (sáng, chiều) thì bóng dài; Mặt Trời trên đỉnh đầu (trưa) thì bóng ngắn.",
+      "Mặt Trời ở phía Tây — buổi chiều."
+    ],
+    "payload": {
+      "sun": "afternoon",
+      "object": {
+        "asset": "tree",
+        "name": "cái cây"
+      },
+      "ask": "sun"
+    }
+  },
+  {
+    "id": "ph3.tan.165",
+    "skillId": "phys.light",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "shadow-lab",
+    "prompt": "Nhìn bóng của cái cây: Mặt Trời đang ở đâu? Chạm vào chỗ đó nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bóng luôn nằm ở phía bên kia Mặt Trời.",
+      "Mặt Trời thấp (sáng, chiều) thì bóng dài; Mặt Trời trên đỉnh đầu (trưa) thì bóng ngắn.",
+      "Mặt Trời ở phía Đông — buổi sáng."
+    ],
+    "payload": {
+      "sun": "morning",
+      "object": {
+        "asset": "tree",
+        "name": "cái cây"
+      },
+      "ask": "sun"
+    }
+  },
+  {
+    "id": "ph3.tan.166",
+    "skillId": "phys.light",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "shadow-lab",
+    "prompt": "Nhìn bóng của cái cây: Mặt Trời đang ở đâu? Chạm vào chỗ đó nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bóng luôn nằm ở phía bên kia Mặt Trời.",
+      "Mặt Trời thấp (sáng, chiều) thì bóng dài; Mặt Trời trên đỉnh đầu (trưa) thì bóng ngắn.",
+      "Mặt Trời ở trên đỉnh đầu — buổi trưa."
+    ],
+    "payload": {
+      "sun": "noon",
+      "object": {
+        "asset": "tree",
+        "name": "cái cây"
+      },
+      "ask": "sun"
+    }
+  },
+  {
+    "id": "ph3.tan.167",
+    "skillId": "phys.light",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "shadow-lab",
+    "prompt": "Buổi chiều, Mặt Trời ở phía Tây. Bóng của cái cây nằm ở đâu? Chạm vào chỗ đó nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bóng luôn nằm ở phía bên kia Mặt Trời.",
+      "Mặt Trời thấp (sáng, chiều) thì bóng dài; Mặt Trời trên đỉnh đầu (trưa) thì bóng ngắn.",
+      "Bóng nằm phía Đông, bóng dài."
+    ],
+    "payload": {
+      "sun": "afternoon",
+      "object": {
+        "asset": "tree",
+        "name": "cái cây"
+      }
+    }
+  },
+  {
+    "id": "ph3.tan.168",
+    "skillId": "phys.light",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "shadow-lab",
+    "prompt": "Nhìn bóng của cái cây: Mặt Trời đang ở đâu? Chạm vào chỗ đó nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bóng luôn nằm ở phía bên kia Mặt Trời.",
+      "Mặt Trời thấp (sáng, chiều) thì bóng dài; Mặt Trời trên đỉnh đầu (trưa) thì bóng ngắn.",
+      "Mặt Trời ở phía Tây — buổi chiều."
+    ],
+    "payload": {
+      "sun": "afternoon",
+      "object": {
+        "asset": "tree",
+        "name": "cái cây"
+      },
+      "ask": "sun"
+    }
   }
 ]

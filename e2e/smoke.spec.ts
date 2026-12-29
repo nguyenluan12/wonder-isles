@@ -91,6 +91,13 @@ async function answerUntil(page: Page, done: () => Promise<boolean>, maxTaps = 8
       await page.waitForTimeout(150);
       continue;
     }
+    const shadow = page.locator(".shadow-lab:not([data-done])").first();
+    if (await shadow.isVisible().catch(() => false)) {
+      // Thử lần lượt các chỗ chưa bị khóa.
+      await shadow.locator(".sl-pick:not([disabled])").first().click({ timeout: 2000 }).catch(() => {});
+      await page.waitForTimeout(150);
+      continue;
+    }
     const areaGrid = page.locator(".area-grid:not([data-solved])").first();
     if (await areaGrid.isVisible().catch(() => false)) {
       const [w, h] = ((await areaGrid.getAttribute("data-answer")) ?? "1x1").split("x").map(Number);
@@ -272,7 +279,7 @@ test("a 5-year-old explores Làng Chữ Cái on Đảo Chữ Việt and meets th
   await answerUntil(page, () => lessonDone.isVisible());
 });
 
-test("a 9-year-old in Xưởng Ánh Sáng guesses a coin leaves the bulb dark, then sees it light up", async ({ page }) => {
+test("a 9-year-old in Xưởng Ánh Sáng guesses a coin leaves the bulb dark, sees it light up, then finds the afternoon shadow", async ({ page }) => {
   await restoreChild(page, "Khoa", 9, ["ho-chim-noi", "thung-lung-nam-cham"]);
   await page.getByRole("button", { name: /Đảo Năng Lượng/ }).click();
   await page.getByRole("button", { name: /Xưởng Ánh Sáng/ }).click();
@@ -287,6 +294,12 @@ test("a 9-year-old in Xưởng Ánh Sáng guesses a coin leaves the bulb dark, t
   await page.getByRole("button", { name: /Đèn không sáng/ }).click();
   await expect(page.locator(".lab-result")).toContainText("Đèn sáng! Đồng xu cho dòng điện đi qua");
   await page.getByRole("button", { name: /^Đèn sáng/ }).click();
+  // Bóng nắng buổi chiều: phía Tây là phía Mặt Trời (sai), bóng dài phía Đông (đúng).
+  await expect(next).toBeVisible();
+  while (await next.isVisible()) await next.click();
+  await page.getByRole("button", { name: "Bóng dài phía Tây" }).click();
+  await expect(page.getByRole("button", { name: "Bóng dài phía Tây" })).toBeDisabled();
+  await page.getByRole("button", { name: "Bóng dài phía Đông" }).click();
   await expect(page.getByRole("heading", { name: "Khám phá xong!" })).toBeVisible();
 });
 

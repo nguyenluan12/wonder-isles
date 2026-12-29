@@ -13,6 +13,7 @@ import { CHART_FINISH_MS } from "./hundred-chart";
 import { BODY_FINISH_MS } from "./body-map";
 import { MELT_MS } from "./melt-lab";
 import { PLACE_MS } from "./place-it";
+import { SHADOW_MS } from "./shadow-lab";
 import { BODY_PARTS } from "../content/body";
 import { validateItem } from "../content/validate";
 import { getPlugin } from "./registry";
@@ -1643,5 +1644,45 @@ describe("area-grid", () => {
     expect(validateItem(makeItem("area-grid", six)).ok).toBe(true);
     expect(validateItem(makeItem("area-grid", { cols: 4, rows: 3, area: 7 })).ok).toBe(false);
     expect(validateItem(makeItem("area-grid", { cols: 6, rows: 4, area: 6, perimeter: 11 })).ok).toBe(false);
+  });
+});
+
+describe("shadow-lab", () => {
+  it("morning sun in the east: the long shadow falls to the west", () => {
+    vi.useFakeTimers();
+    const { onAnswer } = renderPlugin(makeItem("shadow-lab", { sun: "morning", object: { asset: "tree", name: "cái cây" } }));
+    expect(document.querySelector(".shadow-lab")).toHaveAttribute("data-sun", "morning");
+    fireEvent.click(screen.getByRole("button", { name: "Bóng dài phía Đông" }));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "shadow.side" });
+    fireEvent.click(screen.getByRole("button", { name: "Bóng ngắn ngay dưới gốc" }));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "shadow.length" });
+    fireEvent.click(screen.getByRole("button", { name: "Bóng dài phía Tây" }));
+    expect(document.querySelector(".shadow-lab")).toHaveAttribute("data-cast", "west");
+    act(() => vi.advanceTimersByTime(SHADOW_MS));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: true });
+  });
+
+  it("asks for the sun when it shows the shadow", () => {
+    vi.useFakeTimers();
+    const { onAnswer } = renderPlugin(makeItem("shadow-lab", { sun: "noon", object: { asset: "tree", name: "cái cây" }, ask: "sun" }));
+    expect(document.querySelector(".shadow-lab")).toHaveAttribute("data-cast", "under");
+    fireEvent.click(screen.getByRole("button", { name: "Mặt Trời trên đỉnh đầu" }));
+    act(() => vi.advanceTimersByTime(SHADOW_MS));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: true });
+  });
+
+  it("lights the right spot at hint 3", () => {
+    renderPlugin(makeItem("shadow-lab", { sun: "afternoon", object: { asset: "tree", name: "cái cây" } }), 3);
+    expect(screen.getByRole("button", { name: "Bóng dài phía Đông" })).toHaveAttribute("data-hint", "true");
+  });
+});
+
+describe("shadow-lab: the sun on the shadow's side", () => {
+  it("names putting the sun on the same side as the shadow", () => {
+    const { onAnswer } = renderPlugin(makeItem("shadow-lab", { sun: "morning", object: { asset: "tree", name: "cái cây" }, ask: "sun" }));
+    fireEvent.click(screen.getByRole("button", { name: "Mặt Trời phía Tây" }));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "shadow.side" });
+    fireEvent.click(screen.getByRole("button", { name: "Mặt Trời trên đỉnh đầu" }));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "shadow.length" });
   });
 });
