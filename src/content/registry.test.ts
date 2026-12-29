@@ -53,6 +53,11 @@ describe.each(SUBJECTS.map((s) => [s.id, s] as [string, SubjectModule]))("subjec
   const regionTiers = (region: Region) =>
     TIERS.filter((tier) => subject.skills.some((s) => region.skills.includes(s.id) && s.tiers.includes(tier)));
 
+  it("gives every try step in its lessons its own id", () => {
+    const ids = subject.lessons.flatMap((l) => l.steps.flatMap((s) => (s.type === "try" ? [s.item.id] : [])));
+    expect(ids.filter((id, i) => ids.indexOf(id) !== i)).toEqual([]);
+  });
+
   it("offers every region to at least one tier", () => {
     for (const region of subject.regions) expect(regionTiers(region).length, region.id).toBeGreaterThan(0);
   });

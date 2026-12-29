@@ -91,6 +91,13 @@ async function answerUntil(page: Page, done: () => Promise<boolean>, maxTaps = 8
       await page.waitForTimeout(150);
       continue;
     }
+    const calendar = page.locator(".calendar-read:not([data-done])").first();
+    if (await calendar.isVisible().catch(() => false)) {
+      // Thử lần lượt các thứ / ngày chưa bị khóa.
+      await calendar.locator("button:not([disabled])").first().click({ timeout: 2000 }).catch(() => {});
+      await page.waitForTimeout(150);
+      continue;
+    }
     const compass = page.locator(".compass-map:not([data-done])").first();
     if (await compass.isVisible().catch(() => false)) {
       // Thử lần lượt các hướng / ô chưa bị khóa.
@@ -495,7 +502,7 @@ test("a 7-year-old in Núi Nhân Chia multiplies, divides, then colours counting
   await expect(page.getByRole("heading", { name: "Khám phá xong!" })).toBeVisible();
 });
 
-test("a 7-year-old in Chợ Đồng Hồ sets the short hand to 4 o'clock, reads a clock, pays for sweets, finds 7 on the number line and fills a picture graph", async ({ page }) => {
+test("a 7-year-old in Chợ Đồng Hồ sets the short hand to 4 o'clock, reads a clock, pays for sweets, finds 7 on the number line, fills a picture graph and reads the weekday of the 15th", async ({ page }) => {
   await restoreChild(page, "Ti", 7, ["rung-cong-tru", "bai-hinh-khoi", "nui-nhan-chia"]);
   await page.getByRole("button", { name: /Đảo Số Học/ }).click();
   await page.getByRole("button", { name: /Chợ Đồng Hồ/ }).click();
@@ -537,6 +544,12 @@ test("a 7-year-old in Chợ Đồng Hồ sets the short hand to 4 o'clock, reads
   await expect(page.locator(".picture-graph")).not.toHaveAttribute("data-solved", "true");
   await apples.getByRole("button", { name: "Ô 3" }).click();
   await page.getByRole("button", { name: "Xong" }).click();
+  // Lịch tháng 1/2027: ngày 15 là thứ Sáu — chạm nhầm thứ Năm (lệch một ngày) trước.
+  await expect(next).toBeVisible();
+  while (await next.isVisible()) await next.click();
+  await page.getByRole("button", { name: "Thứ Năm" }).click();
+  await expect(page.getByRole("button", { name: "Thứ Năm" })).toBeDisabled();
+  await page.getByRole("button", { name: "Thứ Sáu" }).click();
   await expect(page.getByRole("heading", { name: "Khám phá xong!" })).toBeVisible();
 });
 

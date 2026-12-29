@@ -15,6 +15,7 @@ import { MELT_MS } from "./melt-lab";
 import { PLACE_MS } from "./place-it";
 import { SHADOW_MS } from "./shadow-lab";
 import { MAP_MS } from "./compass-map";
+import { CAL_MS } from "./calendar-read";
 import { BODY_PARTS } from "../content/body";
 import { validateItem } from "../content/validate";
 import { getPlugin } from "./registry";
@@ -1739,5 +1740,55 @@ describe("compass-map", () => {
     expect(schema.safeParse({ cols: 4, rows: 3, places, ask: { kind: "dir", from: 2, to: 1 } }).success).toBe(false);
     expect(schema.safeParse({ cols: 4, rows: 3, places, ask: { kind: "dir", from: 2, to: 1, eight: true } }).success).toBe(true);
     expect(schema.safeParse({ cols: 4, rows: 3, places, ask: { kind: "walk", from: 1, steps: [{ dir: "n", n: 1 }] } }).success).toBe(false);
+  });
+});
+
+describe("calendar-read", () => {
+  // Tháng 1/2027: ngày 1 là thứ Sáu.
+  it("asks the weekday of a date; a neighbouring day is named", () => {
+    vi.useFakeTimers();
+    const { onAnswer } = renderPlugin(makeItem("calendar-read", { year: 2027, month: 1, ask: { kind: "weekday", day: 15 } }));
+    expect(screen.getByText("Tháng 1 năm 2027")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Thứ Năm" }));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "calendar.off-by-one" });
+    fireEvent.click(screen.getByRole("button", { name: "Thứ Hai" }));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "calendar.weekday" });
+    fireEvent.click(screen.getByRole("button", { name: "Thứ Sáu" }));
+    act(() => vi.advanceTimersByTime(CAL_MS));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: true });
+  });
+
+  it("counts days on: the wrong way and one off are named", () => {
+    vi.useFakeTimers();
+    const { onAnswer } = renderPlugin(makeItem("calendar-read", { year: 2027, month: 1, ask: { kind: "shift", from: 12, by: 3 } }));
+    fireEvent.click(screen.getByRole("button", { name: "Ngày 9" }));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "calendar.direction" });
+    fireEvent.click(screen.getByRole("button", { name: "Ngày 16" }));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "calendar.off-by-one" });
+    fireEvent.click(screen.getByRole("button", { name: "Ngày 20" }));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "calendar.shift" });
+    fireEvent.click(screen.getByRole("button", { name: "Ngày 15" }));
+    act(() => vi.advanceTimersByTime(CAL_MS));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: true });
+  });
+
+  it("finds the first Monday; another Monday is named", () => {
+    const { onAnswer } = renderPlugin(makeItem("calendar-read", { year: 2027, month: 1, ask: { kind: "find", weekday: 0 } }));
+    fireEvent.click(screen.getByRole("button", { name: "Ngày 11" }));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "calendar.nth" });
+    fireEvent.click(screen.getByRole("button", { name: "Ngày 5" }));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "calendar.weekday" });
+  });
+
+  it("lights the answer at hint 3", () => {
+    renderPlugin(makeItem("calendar-read", { year: 2027, month: 1, ask: { kind: "find", weekday: 6, last: true } }), 3);
+    expect(screen.getByRole("button", { name: "Ngày 31" })).toHaveAttribute("data-hint", "true");
+  });
+
+  it("refuses days outside the month and steps that leave it", () => {
+    const schema = getPlugin("calendar-read").payloadSchema;
+    expect(schema.safeParse({ year: 2027, month: 2, ask: { kind: "weekday", day: 29 } }).success).toBe(false);
+    expect(schema.safeParse({ year: 2027, month: 1, ask: { kind: "shift", from: 30, by: 3 } }).success).toBe(false);
+    expect(schema.safeParse({ year: 2027, month: 1, ask: { kind: "shift", from: 30, by: -7 } }).success).toBe(true);
   });
 });

@@ -37,6 +37,7 @@ import { pictureGraphPlugin } from "./picture-graph";
 import { areaGridPlugin } from "./area-grid";
 import { shadowLabPlugin } from "./shadow-lab";
 import { compassMapPlugin } from "./compass-map";
+import { calendarReadPlugin } from "./calendar-read";
 import type { MiniGamePlugin } from "./types";
 
 /** Thêm kiểu chơi mới: tạo thư mục plugin và thêm một dòng ở đây. */
@@ -78,6 +79,7 @@ const PLUGINS = {
   "area-grid": areaGridPlugin,
   "shadow-lab": shadowLabPlugin,
   "compass-map": compassMapPlugin,
+  "calendar-read": calendarReadPlugin,
 } satisfies { [K in MiniGameType]: MiniGamePlugin<never> | MiniGamePlugin<any> };
 
 const WRAPPED = Object.fromEntries(Object.entries(PLUGINS).map(([type, plugin]) => [type, withPassage(plugin as unknown as MiniGamePlugin<unknown>)])) as Record<MiniGameType, MiniGamePlugin<unknown>>;

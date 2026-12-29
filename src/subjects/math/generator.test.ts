@@ -499,3 +499,24 @@ describe("draw a rectangle on the square grid (Tán, area and perimeter)", () =>
     }
   });
 });
+
+describe("read a month calendar (Chồi/Tán, time)", () => {
+  type P = { year: number; month: number; ask: { kind: string; by?: number } };
+  const items = (tier: "choi" | "tan", difficulty: Difficulty, n = 300) =>
+    Array.from({ length: n }, (_, seed) => generateMath({ skillId: "math.time", tier, difficulty, count: 1, seed })[0]!).filter((i) => i.minigame === "calendar-read");
+
+  it("now and then asks a weekday, counts days on or back, or (Tán) finds the first or last weekday", () => {
+    for (const [tier, d] of [["choi", 1], ["choi", 4], ["tan", 2], ["tan", 5]] as const) {
+      const got = items(tier, d);
+      expect(got.length, `${tier} d${d}`).toBeGreaterThan(30);
+      for (const item of got) {
+        const r = validateItem(item);
+        expect(r.ok, r.ok ? "" : r.error).toBe(true);
+        const p = item.payload as P;
+        if (tier === "choi") expect(p.ask.kind).not.toBe("find");
+        if (tier === "choi" && d === 1 && p.ask.kind === "shift") expect(Math.abs(p.ask.by!)).toBe(1);
+      }
+      if (tier === "tan" && d === 5) expect(got.some((i) => (i.payload as P).ask.kind === "find")).toBe(true);
+    }
+  });
+});

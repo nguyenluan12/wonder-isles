@@ -285,7 +285,9 @@
     "mapLabel": "Bản đồ",
     "mapCell": "Hàng {{r}}, cột {{c}}",
     "mapStep": "{{n}} ô về phía {{dir}}",
-    "mapSide": "Phía {{dir}}"
+    "mapSide": "Phía {{dir}}",
+    "calTitle": "Tháng {{month}} năm {{year}}",
+    "calDay": "Ngày {{day}}"
   },
   "placement": {
     "title": "Kiểm tra hành trang!",

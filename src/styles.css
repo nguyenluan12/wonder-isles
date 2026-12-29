@@ -2034,4 +2034,18 @@ button.cm-cell { cursor: pointer; }
 .cm-dir[data-hint="true"] { border-color: #f59e0b; background: #fef3c7; animation: pi-glow 1s ease-in-out infinite; }
 .cm-dir[data-tried] { border-color: #fca5a5; opacity: 0.45; }
 .cm-dir[data-right] { border-color: #16a34a; background: #dcfce7; }
+/* Xem lịch */
+.calendar-read { display: flex; justify-content: center; }
+.cal-sheet { width: min(100%, 400px); background: #fff; border-radius: 18px; border: 3px solid #fecaca; box-shadow: 0 4px 0 #fca5a5; padding: 0 10px 12px; box-sizing: border-box; overflow: hidden; }
+.cal-title { margin: 0 -10px 8px; padding: 8px; background: #ef4444; color: #fff; font-weight: 900; text-align: center; font-size: 1.1rem; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.cal-head { display: flex; align-items: center; justify-content: center; min-height: 34px; border-radius: 10px; font: inherit; font-weight: 900; font-size: 0.85rem; color: #334155; background: #f1f5f9; border: 2px solid transparent; padding: 0; }
+button.cal-head { cursor: pointer; border-color: #cbd5e1; background: #fff; min-height: 42px; }
+.cal-head[data-sunday], .cal-day[data-sunday] { color: #dc2626; }
+.cal-day { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; min-height: 34px; border-radius: 10px; font: inherit; font-weight: 800; font-size: 1rem; color: #1e293b; background: #f8fafc; border: 2px solid #e2e8f0; padding: 0; }
+button.cal-day { cursor: pointer; }
+.cal-day[data-marked] { border: 3px solid #2563eb; background: #dbeafe; }
+.cal-head[data-hint="true"], .cal-day[data-hint="true"] { border-color: #f59e0b; background: #fef3c7; animation: pi-glow 1s ease-in-out infinite; }
+.cal-head[data-tried], .cal-day[data-tried] { border-color: #fca5a5; background: #fee2e2; opacity: 0.55; }
+.cal-head[data-right], .cal-day[data-right] { border: 3px solid #16a34a; background: #dcfce7; }
 

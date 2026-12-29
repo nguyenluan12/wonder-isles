@@ -1300,7 +1300,7 @@
       {
         "type": "try",
         "item": {
-          "id": "lesson.cho-dong-ho.choi.4",
+          "id": "lesson.cho-dong-ho.choi.5",
           "skillId": "math.compare",
           "tier": "choi",
           "difficulty": 1,
@@ -1325,6 +1325,35 @@
                 "count": 2
               }
             ]
+          }
+        }
+      },
+      {
+        "type": "say",
+        "text": "Ở chợ còn treo một tờ lịch! Hàng trên cùng là các thứ trong tuần: T2 là thứ Hai, … CN là Chủ nhật. Muốn biết một ngày là thứ mấy, em dò thẳng lên hàng trên cùng."
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.cho-dong-ho.choi.6",
+          "skillId": "math.time",
+          "tier": "choi",
+          "difficulty": 2,
+          "minigame": "calendar-read",
+          "prompt": "Xem lịch tháng 1: ngày 15 là thứ mấy? Chạm vào tên thứ ở hàng trên cùng.",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Tìm ô ngày có viền xanh.",
+            "Dò thẳng lên hàng trên cùng để đọc thứ.",
+            "Ngày 15 là Thứ Sáu."
+          ],
+          "payload": {
+            "year": 2027,
+            "month": 1,
+            "ask": {
+              "kind": "weekday",
+              "day": 15
+            }
           }
         }
       }

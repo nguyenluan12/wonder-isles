@@ -155,7 +155,12 @@
     "shadow_length": "Cắm một chiếc đũa xuống đất (hoặc dựng bút trên bàn cạnh đèn): đèn thấp thì bóng dài, đèn cao ngay trên đầu thì bóng ngắn — giống Mặt Trời sáng/chiều và buổi trưa.",
     "map_opposite": "Dán bốn mảnh giấy Bắc – Nam – Đông – Tây lên bốn bức tường trong phòng. Chơi \"Thuyền trưởng ra lệnh\": “Đi 2 bước về phía Đông!” — con đi, rồi đổi vai.",
     "map_direction": "Vẽ cùng con bản đồ khu nhà mình (Bắc ở trên): nhà, trường, chợ. Hỏi: “Chợ ở phía nào của nhà mình?”",
-    "map_walk": "Giấu một món đồ, rồi cho con tờ chỉ dẫn “3 bước về phía Bắc, 2 bước về phía Đông” để tìm kho báu."
+    "map_walk": "Giấu một món đồ, rồi cho con tờ chỉ dẫn “3 bước về phía Bắc, 2 bước về phía Đông” để tìm kho báu.",
+    "calendar_off-by-one": "Treo một tờ lịch: “Hôm nay ngày 12, 3 ngày nữa là ngày nào?” — đặt ngón tay lên ngày 12, nhảy 1, 2, 3 bước (không đếm ngày 12).",
+    "calendar_weekday": "Mỗi sáng cùng con tìm ngày hôm nay trên lịch rồi dò lên hàng trên cùng để đọc thứ.",
+    "calendar_direction": "Chơi “tới – lùi” trên lịch: “nữa” thì ngón tay đi sang phải, “trước” thì đi sang trái.",
+    "calendar_shift": "Đánh dấu sinh nhật hay ngày đi chơi trên lịch, rồi cùng con đếm “còn mấy ngày nữa”.",
+    "calendar_nth": "Hỏi con: “Chủ nhật đầu tiên của tháng là ngày nào?” — tìm cột CN, rồi ô có số đầu tiên trong cột."
   },
   "errorTags": {
     "add_forgot-carry": "Quên nhớ khi cộng",
@@ -313,7 +318,12 @@
     "shadow_length": "Nhầm bóng dài (sáng, chiều) với bóng ngắn (trưa)",
     "map_opposite": "Nhầm hướng ngược lại (Đông với Tây, Bắc với Nam)",
     "map_direction": "Chưa xác định đúng phương hướng trên bản đồ",
-    "map_walk": "Đi theo chỉ dẫn trên bản đồ chưa đúng"
+    "map_walk": "Đi theo chỉ dẫn trên bản đồ chưa đúng",
+    "calendar_off-by-one": "Đếm ngày trên lịch lệch một ngày (thường do đếm cả ngày hôm nay)",
+    "calendar_weekday": "Chưa đọc được thứ của một ngày trên lịch",
+    "calendar_direction": "Đếm ngược chiều trên lịch (“nữa” là đếm tới, “trước” là đếm lùi)",
+    "calendar_shift": "Đếm tới/lùi nhiều ngày trên lịch chưa đúng",
+    "calendar_nth": "Tìm đúng thứ nhưng nhầm tuần (đầu tiên / cuối cùng)"
   },
   "studio": {
     "tab": "Soạn bài",

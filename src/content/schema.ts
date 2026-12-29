@@ -47,6 +47,7 @@ export const MiniGameTypeSchema = z.enum([
   "area-grid",
   "shadow-lab",
   "compass-map",
+  "calendar-read",
 ]);
 
 /** Một nhóm hình lặp lại, vd. 3 quả táo. */

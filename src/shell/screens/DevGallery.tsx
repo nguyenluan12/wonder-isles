@@ -64,6 +64,11 @@ export function DevGallery() {
         <BuildDemo seed={2} hintLevel={0} />
         <BuildDemo seed={7} hintLevel={3} />
       </section>
+      <section className="dev-calendar">
+        <h2>Xem lịch</h2>
+        <CalendarDemo ask={{ kind: "weekday", day: 15 }} />
+        <CalendarDemo ask={{ kind: "shift", from: 12, by: 7 }} />
+      </section>
       <section className="dev-compass">
         <h2>Bản đồ phương hướng</h2>
         <CompassDemo ask={{ kind: "dir", from: 0, to: 3, eight: true }} />
@@ -278,6 +283,12 @@ function BuildDemo({ seed, hintLevel }: { seed: number; hintLevel: 0 | 3 }) {
   const { Component } = getPlugin("shape-build");
   const item = shapeBuildItem("math.shapes", "choi", 5, mulberry32(seed));
   return <Component item={item} tier="choi" hintLevel={hintLevel} onAnswer={() => undefined} />;
+}
+
+function CalendarDemo({ ask }: { ask: object }) {
+  const { Component } = getPlugin("calendar-read");
+  const item = { id: `dev.cal.${JSON.stringify(ask)}`, skillId: "math.time", tier: "choi", difficulty: 2, minigame: "calendar-read", prompt: "?", hints: ["", "", ""], payload: { year: 2027, month: 1, ask } };
+  return <Component item={item as never} tier="choi" hintLevel={0} onAnswer={() => undefined} />;
 }
 
 const DEMO_PLACES = [

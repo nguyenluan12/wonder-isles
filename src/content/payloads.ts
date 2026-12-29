@@ -1,5 +1,6 @@
 import { nextSafeStep, PATH_CHARS, SAFE_CELLS } from "./safepath";
 import { walkTo } from "./compass";
+import { daysInMonth } from "./calendar";
 import { BODY_PART_IDS } from "./body";
 import { PLACE_IDS, PLACES, SPOTS } from "./place";
 import { placeTone, stripTone, toneOf } from "./tones";
@@ -183,6 +184,27 @@ export const HundredChartPayloadSchema = z
 export const BodyMapPayloadSchema = z
   .object({ asks: z.array(z.enum(BODY_PART_IDS)).min(1).max(4), lang: z.enum(["vi-VN", "en-US"]).optional() })
   .refine((p) => new Set(p.asks).size === p.asks.length, "each part asked once");
+
+/** Xem lịch tháng: ngày này là thứ mấy, đếm tới/lùi vài ngày, hay tìm thứ … đầu tiên/cuối cùng của tháng. */
+export const CalendarReadPayloadSchema = z
+  .object({
+    year: z.number().int().min(2000).max(2100),
+    month: z.number().int().min(1).max(12),
+    ask: z.discriminatedUnion("kind", [
+      z.object({ kind: z.literal("weekday"), day: z.number().int().min(1) }),
+      z.object({ kind: z.literal("shift"), from: z.number().int().min(1), by: z.number().int().min(-28).max(28).refine((n) => n !== 0) }),
+      z.object({ kind: z.literal("find"), weekday: z.number().int().min(0).max(6), last: z.boolean().optional() }),
+    ]),
+  })
+  .refine(
+    (p) => {
+      const end = daysInMonth(p.year, p.month);
+      if (p.ask.kind === "weekday") return p.ask.day <= end;
+      if (p.ask.kind === "shift") return p.ask.from <= end && p.ask.from + p.ask.by >= 1 && p.ask.from + p.ask.by <= end;
+      return true;
+    },
+    { message: "ngày nằm ngoài tháng" },
+  );
 
 /** Bản đồ phương hướng (Bắc trên, Đông phải): hỏi một nơi ở phía nào của nơi khác, hoặc đi theo chỉ dẫn rồi chạm ô đến. */
 export const CompassMapPayloadSchema = z
@@ -526,4 +548,5 @@ export const PAYLOAD_SCHEMAS: Record<MiniGameType, z.ZodType> = {
   "area-grid": AreaGridPayloadSchema,
   "shadow-lab": ShadowLabPayloadSchema,
   "compass-map": CompassMapPayloadSchema,
+  "calendar-read": CalendarReadPayloadSchema,
 };
