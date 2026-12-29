@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { isRegionUnlocked } from "../core/progression";
-import { areaPrompt, BALANCE_THING, balancePrompt, BODY_PROMPT, buildCustomSubject, calendarPrompt, buildPrompt, chartPrompt, GRAPH_PROMPT, labPrompt, mapPrompt, PATH_PROMPT, PLACE_FALLBACK_ASSET, PLACE_PROMPT, shadowPrompt, sharePrompt, SIZE_SHUFFLES, sizePrompt, spotPrompt, CODE_PROMPT, CODE_SCHOOL_PROMPT, codeSteps, WORDS_PROMPT, TONE_PROMPT, CUSTOM_KINDS, CUSTOM_MIN, KIND_GROUPS, PASSAGE_MAX, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, walletFor, type CustomQuestion } from "./custom";
+import { areaPrompt, BALANCE_THING, balancePrompt, BODY_PROMPT, buildCustomSubject, calendarPrompt, buildPrompt, chartPrompt, GRAPH_PROMPT, labPrompt, mapPrompt, PATH_PROMPT, PLACE_FALLBACK_ASSET, PLACE_PROMPT, shadowPrompt, sharePrompt, SIZE_SHUFFLES, sizePrompt, spotPrompt, CODE_PROMPT, CODE_SCHOOL_PROMPT, codeSteps, WORDS_PROMPT, framePrompt, TONE_PROMPT, CUSTOM_KINDS, CUSTOM_MIN, KIND_GROUPS, PASSAGE_MAX, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, walletFor, type CustomQuestion } from "./custom";
 import type { MultipleChoicePayload } from "./types";
 import { validateItem } from "./validate";
 
@@ -1535,5 +1535,34 @@ describe("word-search questions", () => {
   it("travels in question files", () => {
     const file = parseQuestionsFile(exportQuestions([wsQ({ list: ["cat", "dog"], size: 5, seed: 9 })]));
     expect(file.ok && file.value[0].words).toEqual({ list: ["cat", "dog"], size: 5, seed: 9 });
+  });
+});
+
+describe("ten-frame questions", () => {
+  const fq = (frame: CustomQuestion["frame"], extra: Partial<CustomQuestion> = {}): CustomQuestion => ({ id: "f1", prompt: "", answers: [], kind: "frame", ...(frame ? { frame } : {}), ...extra });
+
+  it("plays on one frame up to ten and on two frames past ten; the prompt follows the numbers", () => {
+    const one = previewItem(fq({ given: 6, target: 10 }, { prompt: framePrompt({ given: 6, target: 10 }) }))!;
+    expect(one.minigame).toBe("ten-frame");
+    expect(one.payload).toMatchObject({ frames: 1, given: 6, target: 10 });
+    expect(validateItem(one).ok).toBe(true);
+    expect(previewItem(fq({ given: 8, target: 13 }, { prompt: "x" }))!.payload).toMatchObject({ frames: 2 });
+    expect(framePrompt({ given: 0, target: 7 })).toMatch(/Đặt 7 chấm/);
+    expect(framePrompt({ given: 6, target: 10 })).toMatch(/cho đủ 10/);
+    expect(framePrompt({ given: 8, target: 13 })).toMatch(/8 \+ 5/);
+    const apples = previewItem(fq({ given: 0, target: 4 }, { prompt: "x", image: "apple" }))!;
+    expect(apples.payload).toMatchObject({ asset: "apple" });
+  });
+
+  it("needs given < target ≤ 20", () => {
+    expect(questionProblem(fq({ given: 5, target: 5 }, { prompt: "x" }))).toBe("frame");
+    expect(questionProblem(fq({ given: 3, target: 21 }, { prompt: "x" }))).toBe("frame");
+    expect(questionProblem(fq({ given: 3, target: 9 }, { prompt: "x" }))).toBeNull();
+  });
+
+  it("reads `| khung mười: 8 + 5`, `| khung mười: 7` and `| khung mười: 6 → 10`", () => {
+    const r = parsePastedQuestions("| khung mười: 8 + 5\n| khung mười: 7\n| khung mười: 6 → 10");
+    expect(r.questions.map((q) => q.frame)).toEqual([{ given: 8, target: 13 }, { given: 0, target: 7 }, { given: 6, target: 10 }]);
+    expect(r.questions[2]!.prompt).toMatch(/cho đủ 10/);
   });
 });

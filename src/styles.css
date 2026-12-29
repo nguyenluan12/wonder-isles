@@ -2142,3 +2142,9 @@ button.sd-cell { cursor: pointer; }
 .tf-cell[data-hint="true"] { background: #fef3c7; animation: pi-glow 1s ease-in-out infinite; }
 .tf-dot { width: 62%; aspect-ratio: 1; border-radius: 50%; background: #ef4444; box-shadow: inset -3px -4px 0 rgba(0, 0, 0, 0.18); }
 .ten-frame[data-done] .tf-frame { border-color: #16a34a; }
+.sheet-frames { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0; }
+.sheet-frame { display: grid; grid-template-columns: repeat(5, 1.7rem); border: 2px solid #000; }
+.sheet-frame span { height: 1.7rem; display: grid; place-items: center; border-right: 1px solid #000; border-bottom: 1px solid #000; font-size: 1.1rem; }
+.sheet-frame span:nth-child(5n) { border-right: 0; }
+.sheet-frame span:nth-child(n + 6) { border-bottom: 0; }
+

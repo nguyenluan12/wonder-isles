@@ -139,6 +139,17 @@ export function SetSheet({ set, onClose }: { set: CustomSet; onClose(): void }) 
               {q.kind === "spot" && q.spot && <SpotSheet q={q} />}
               {q.kind === "code" && q.code && <CodeSheet q={q} />}
               {q.kind === "words" && q.words && <WordsSheet q={q} />}
+              {q.kind === "frame" && q.frame && (
+                <div className="sheet-frames" aria-hidden="true">
+                  {Array.from({ length: q.frame.target > 10 ? 2 : 1 }, (_, f) => (
+                    <div key={f} className="sheet-frame">
+                      {Array.from({ length: 10 }, (_, k) => (
+                        <span key={k}>{f * 10 + k < q.frame!.given ? "●" : ""}</span>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              )}
               {q.kind === "size" && q.size && (
                 <p className="sheet-balance">{t("studio.sizeSheet", { n: q.size.count })}</p>
               )}

@@ -4,7 +4,7 @@ import { bodyPartName } from "../../../content/body";
 import { shapeList, shapePicture } from "../../../content/shapes";
 import { balanceSet } from "../../../content/balance";
 import { withPictures } from "./pictures";
-import { cleanGroups, FALSE, KIND_HAS_PASSAGE, MAX_GROUPS, PATTERN_PROMPT, TRUE, type CustomKind, type CustomQuestion, type CustomClock, type CustomCount, type CustomMoney, type CustomRuler, walletFor, COUNT_PROMPT, type CustomThermo, tracePrompt, type CustomLine, SPELL_PROMPT, splitSpell, PICK_PROMPT, balancePrompt, buildPrompt, PATH_PROMPT, type CustomPath, chartPrompt, chartDefaultStart, BODY_PROMPT, type CustomLab, labPrompt, type CustomPlace, PLACE_PROMPT, TONE_PROMPT, GRAPH_PROMPT, areaPrompt, type CustomArea, type CustomShadow, shadowPrompt, type CustomMap, mapPrompt, type CustomCalendar, calendarPrompt, sharePrompt, type CustomShare, sizePrompt, type CustomSize, spotPrompt, type CustomSpot, CODE_PROMPT, CODE_SCHOOL_PROMPT, type CustomCode, WORDS_PROMPT, wordsSize } from "../../../content/custom";
+import { cleanGroups, FALSE, KIND_HAS_PASSAGE, MAX_GROUPS, PATTERN_PROMPT, TRUE, type CustomKind, type CustomQuestion, type CustomClock, type CustomCount, type CustomMoney, type CustomRuler, walletFor, COUNT_PROMPT, type CustomThermo, tracePrompt, type CustomLine, SPELL_PROMPT, splitSpell, PICK_PROMPT, balancePrompt, buildPrompt, PATH_PROMPT, type CustomPath, chartPrompt, chartDefaultStart, BODY_PROMPT, type CustomLab, labPrompt, type CustomPlace, PLACE_PROMPT, TONE_PROMPT, GRAPH_PROMPT, areaPrompt, type CustomArea, type CustomShadow, shadowPrompt, type CustomMap, mapPrompt, type CustomCalendar, calendarPrompt, sharePrompt, type CustomShare, sizePrompt, type CustomSize, spotPrompt, type CustomSpot, CODE_PROMPT, CODE_SCHOOL_PROMPT, type CustomCode, WORDS_PROMPT, wordsSize, framePrompt } from "../../../content/custom";
 import { linePrompt } from "../../../content/numberline";
 import { fractionPrompt, type FractionTask } from "../../../content/fraction";
 import { clockPrompt, clockText } from "../../../content/clock";
@@ -83,6 +83,8 @@ export type Draft = {
   code: CustomCode;
   /** Tìm chữ: các từ gõ cách nhau bằng dấu phẩy; `seed` cố định bảng. */
   words: { text: string; seed: number };
+  /** Khung mười: số chấm có sẵn và tổng cần đạt. */
+  frame: { given: number; target: number };
   /** Tìm quy luật: các ô gõ liền, ngăn bằng dấu phẩy; `gap` = ô bị ẩn. */
   pattern: { cells: string; gap: number };
   image: string | null;
@@ -142,6 +144,7 @@ export const emptyDraft = (kind: CustomKind = "choice"): Draft => ({
   calendar: { year: 2027, month: 1, ask: { kind: "weekday", day: 15 } },
   share: { total: 12, groups: 3, name: "" },
   size: { count: 3, order: "small-first", tower: false, name: "" },
+  frame: { given: 6, target: 10 },
   words: { text: "", seed: Math.floor(Math.random() * 100000) },
   code: { cols: 4, rows: 3, start: [2, 0], goal: [0, 3], walls: [[1, 1], [2, 2]] },
   spot: { cols: 3, rows: 3, diffs: 2, theme: "animals", seed: Math.floor(Math.random() * 100000) },
@@ -162,7 +165,7 @@ export function labAnswerText(l: CustomLab): string {
   return l.yes ? "tan chảy" : "vẫn cứng";
 }
 
-export const KIND_HAS_PICTURE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: true, order: false, pairs: false, groups: false, ruler: false, thermo: false, pattern: false, clock: false, money: true, count: true, trace: false, line: false, spell: true, fraction: false, pick: true, balance: true, build: false, path: false, chart: false, body: false, lab: true, place: true, tone: true, graph: false, area: false, shadow: true, map: false, calendar: false, share: true, size: true, spot: false, code: false, words: false };
+export const KIND_HAS_PICTURE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: true, order: false, pairs: false, groups: false, ruler: false, thermo: false, pattern: false, clock: false, money: true, count: true, trace: false, line: false, spell: true, fraction: false, pick: true, balance: true, build: false, path: false, chart: false, body: false, lab: true, place: true, tone: true, graph: false, area: false, shadow: true, map: false, calendar: false, share: true, size: true, spot: false, code: false, words: false, frame: true };
 
 /** Form → câu hỏi (chưa gắn id/bộ đề). */
 export function draftToQuestion(d: Draft): Omit<CustomQuestion, "id"> {
@@ -222,6 +225,8 @@ function draftToQuestionText(d: Draft): Omit<CustomQuestion, "id"> {
       const shadow: CustomShadow = { sun: d.shadow.sun, ...(d.shadow.ask === "sun" ? { ask: "sun" as const } : {}), ...(d.image ? { name } : {}) };
       return { kind: "shadow", prompt: prompt || shadowPrompt(shadow, name), answers: [], ...image, shadow };
     }
+    case "frame":
+      return { kind: "frame", prompt: prompt || framePrompt(d.frame), answers: [], ...image, frame: { ...d.frame } };
     case "words": {
       const list = d.words.text.split(/[,;]/).map((x) => x.trim()).filter(Boolean);
       return { kind: "words", prompt: prompt || WORDS_PROMPT, answers: [], words: { list, size: wordsSize(list), seed: d.words.seed } };
@@ -365,6 +370,9 @@ export function questionToDraft(q: CustomQuestion): Draft {
     case "calendar":
       if (q.calendar) d.calendar = structuredClone(q.calendar);
       break;
+    case "frame":
+      if (q.frame) d.frame = { ...q.frame };
+      break;
     case "words":
       if (q.words) d.words = { text: q.words.list.join(", "), seed: q.words.seed };
       break;
@@ -450,6 +458,8 @@ export function answerSummary(q: CustomQuestion): string {
       return q.spell ? q.spell.letters.join("") : "";
     case "tone":
       return q.tone?.word ?? "";
+    case "frame":
+      return q.frame ? (q.frame.given ? `${q.frame.given} → ${q.frame.target}` : String(q.frame.target)) : "";
     case "words":
       return q.words ? q.words.list.join(", ") : "";
     case "code":
