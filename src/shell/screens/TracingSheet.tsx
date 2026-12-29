@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { LETTER_BOX, LETTER_STROKES, TRACE_DIGITS, TRACE_LETTERS, TRACE_UPPER, samplePath } from "../../content/letters";
+import { LETTER_BOX, LETTER_STROKES, TRACE_DIGITS, TRACE_ENGLISH_EXTRA, TRACE_ENGLISH_UPPER, TRACE_LETTERS, TRACE_UPPER, samplePath } from "../../content/letters";
 import type { Tier } from "../../content/types";
 import type { Profile } from "../../platform/storage/model";
 
@@ -65,7 +65,7 @@ export function TracingSheetPanel({ profile }: { profile: Profile }) {
           <div className="ws-controls tracing-controls">
             <span>{t("tracing.pick", { max: MAX_ROWS })}</span>
             <div className="tracing-chips">
-              {[...TRACE_LETTERS, ...TRACE_UPPER, ...TRACE_DIGITS].map((l) => (
+              {[...TRACE_LETTERS, ...TRACE_ENGLISH_EXTRA, ...TRACE_UPPER, ...TRACE_ENGLISH_UPPER, ...TRACE_DIGITS].map((l) => (
                 <button key={l} type="button" className="tracing-chip" aria-pressed={letters.includes(l)} onClick={() => toggle(l)}>
                   {l}
                 </button>

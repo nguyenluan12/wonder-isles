@@ -243,6 +243,7 @@ export const THEME: Record<string, AssetDef> = {
   frog: { emoji: "🐸", label: "con ếch" },
   horse: { emoji: "🐴", label: "con ngựa" },
   whale: { emoji: "🐳", label: "cá voi" },
+  jellyfish: { emoji: "🪼", label: "con sứa" },
   crab: { emoji: "🦀", label: "con cua" },
   octopus: { emoji: "🐙", label: "bạch tuộc" },
   "animal-duck": { emoji: "🦆", label: "con vịt" },

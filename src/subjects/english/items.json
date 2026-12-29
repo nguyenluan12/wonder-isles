@@ -21683,5 +21683,155 @@
         }
       ]
     }
+  },
+  {
+    "id": "en.choi.167",
+    "skillId": "en.vocab",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "trace-letter",
+    "prompt": "Trace the capital letter A — A is for Apple!",
+    "promptLang": "en-US",
+    "hints": [
+      "Chữ hoa bắt đầu ở dòng trên cùng — tô từ chấm xanh số 1 nhé.",
+      "Tô theo nét mờ. “Apple” (quả táo) bắt đầu bằng chữ A.",
+      "Nhìn chấm tím chạy, rồi tô theo nhé!"
+    ],
+    "payload": {
+      "letter": "A",
+      "say": "capital A, Apple",
+      "lang": "en-US",
+      "visuals": [
+        {
+          "asset": "apple",
+          "count": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "en.choi.168",
+    "skillId": "en.vocab",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "trace-letter",
+    "prompt": "Trace the capital letter B — B is for Ball!",
+    "promptLang": "en-US",
+    "hints": [
+      "Chữ hoa bắt đầu ở dòng trên cùng — tô từ chấm xanh số 1 nhé.",
+      "Tô theo nét mờ. “Ball” (quả bóng) bắt đầu bằng chữ B.",
+      "Nhìn chấm tím chạy, rồi tô theo nhé!"
+    ],
+    "payload": {
+      "letter": "B",
+      "say": "capital B, Ball",
+      "lang": "en-US",
+      "visuals": [
+        {
+          "asset": "ball",
+          "count": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "en.choi.169",
+    "skillId": "en.vocab",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "trace-letter",
+    "prompt": "Trace the capital letter F — F is for Fish!",
+    "promptLang": "en-US",
+    "hints": [
+      "Chữ hoa bắt đầu ở dòng trên cùng — tô từ chấm xanh số 1 nhé.",
+      "Tô theo nét mờ. “Fish” (con cá) bắt đầu bằng chữ F.",
+      "Nhìn chấm tím chạy, rồi tô theo nhé!"
+    ],
+    "payload": {
+      "letter": "F",
+      "say": "capital F, Fish",
+      "lang": "en-US",
+      "visuals": [
+        {
+          "asset": "fish",
+          "count": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "en.choi.170",
+    "skillId": "en.vocab",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "trace-letter",
+    "prompt": "Trace the capital letter J — J is for Jellyfish!",
+    "promptLang": "en-US",
+    "hints": [
+      "Chữ hoa bắt đầu ở dòng trên cùng — tô từ chấm xanh số 1 nhé.",
+      "Tô theo nét mờ. “Jellyfish” (con sứa) bắt đầu bằng chữ J.",
+      "Nhìn chấm tím chạy, rồi tô theo nhé!"
+    ],
+    "payload": {
+      "letter": "J",
+      "say": "capital J, Jellyfish",
+      "lang": "en-US",
+      "visuals": [
+        {
+          "asset": "jellyfish",
+          "count": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "en.choi.171",
+    "skillId": "en.vocab",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "trace-letter",
+    "prompt": "Trace the capital letter W — W is for Whale!",
+    "promptLang": "en-US",
+    "hints": [
+      "Chữ hoa bắt đầu ở dòng trên cùng — tô từ chấm xanh số 1 nhé.",
+      "Tô theo nét mờ. “Whale” (cá voi) bắt đầu bằng chữ W.",
+      "Nhìn chấm tím chạy, rồi tô theo nhé!"
+    ],
+    "payload": {
+      "letter": "W",
+      "say": "capital W, Whale",
+      "lang": "en-US",
+      "visuals": [
+        {
+          "asset": "whale",
+          "count": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "en.choi.172",
+    "skillId": "en.vocab",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "trace-letter",
+    "prompt": "Trace the capital letter Z — Z is for Zebra!",
+    "promptLang": "en-US",
+    "hints": [
+      "Chữ hoa bắt đầu ở dòng trên cùng — tô từ chấm xanh số 1 nhé.",
+      "Tô theo nét mờ. “Zebra” (con ngựa vằn) bắt đầu bằng chữ Z.",
+      "Nhìn chấm tím chạy, rồi tô theo nhé!"
+    ],
+    "payload": {
+      "letter": "Z",
+      "say": "capital Z, Zebra",
+      "lang": "en-US",
+      "visuals": [
+        {
+          "asset": "zebra",
+          "count": 1
+        }
+      ]
+    }
   }
 ]

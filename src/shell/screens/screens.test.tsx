@@ -1247,6 +1247,9 @@ describe("printable tracing sheet", () => {
     expect(within(rows()[6]!).getByRole("img", { name: "Chữ đ" })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "o" }));
     expect(rows()).toHaveLength(6);
+    // Chữ tiếng Anh không có trong tiếng Việt cũng in được.
+    fireEvent.click(screen.getByRole("button", { name: "W" }));
+    expect(within(rows()[6]!).getByRole("img", { name: "Chữ W" })).toBeInTheDocument();
   });
 
   it("is offered only to children still learning their letters", async () => {

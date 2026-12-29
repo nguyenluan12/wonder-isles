@@ -93,6 +93,11 @@ export const LETTER_STROKES: Record<string, string[]> = {
   V: ["M24 20 L50 110 L76 20"],
   X: ["M26 20 L74 110", "M74 20 L26 110"],
   Y: ["M26 20 L50 64 L74 20", "M50 64 L50 110"],
+  // Bốn chữ hoa tiếng Anh.
+  F: ["M32 20 L32 110", "M32 20 L70 20", "M32 62 L62 62"],
+  J: ["M64 20 L64 86 C 64 104, 54 110, 44 110 C 34 110, 28 102, 27 92"],
+  W: ["M18 20 L32 110 L50 46 L68 110 L82 20"],
+  Z: ["M28 20 L72 20 L28 110 L74 110"],
   // Chữ số cao từ dòng 20 tới dòng 110.
   "0": ["M50 20 C 32 20, 28 44, 28 65 C 28 86, 32 110, 50 110 C 68 110, 72 86, 72 65 C 72 44, 68 20, 50 20"],
   "1": ["M34 38 L54 20 L54 110"],
@@ -108,6 +113,8 @@ export const LETTER_STROKES: Record<string, string[]> = {
 
 /** Bảng chữ cái tiếng Việt (29 chữ) theo thứ tự bé học. */
 export const TRACE_ENGLISH_EXTRA = ["f", "j", "w", "z"];
+/** Bốn chữ hoa tiếng Anh tương ứng. */
+export const TRACE_ENGLISH_UPPER = ["F", "J", "W", "Z"];
 export const TRACE_LETTERS = Object.keys(LETTER_STROKES).filter((k) => !/\d/.test(k) && k === k.toLowerCase() && !TRACE_ENGLISH_EXTRA.includes(k));
 /** 29 chữ hoa tiếng Việt, cùng thứ tự với `TRACE_LETTERS`. */
 export const TRACE_UPPER = TRACE_LETTERS.map((l) => l.toLocaleUpperCase("vi"));
