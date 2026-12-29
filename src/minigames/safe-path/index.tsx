@@ -60,7 +60,7 @@ function SafePath({ item, hintLevel, onAnswer }: MiniGameProps<SafePathPayload>)
         className="sp-grid"
         role="group"
         aria-label={t("minigame.pathMap")}
-        style={{ gridTemplateColumns: `repeat(${rows[0]!.length}, 1fr)` }}
+        style={{ gridTemplateColumns: `repeat(${rows[0]!.length}, minmax(0, 1fr))` }}
         onKeyDown={(e) => {
           const d = ARROWS[e.key];
           if (!d) return;
