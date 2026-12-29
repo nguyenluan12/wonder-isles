@@ -19,6 +19,13 @@ import { TIERS, type Item, type Region, type SpeechLang, type SubjectModule, typ
 
 /** Dạng câu tự soạn, mỗi dạng ứng với một mini-game có sẵn. */
 export const CUSTOM_KINDS = ["choice", "truefalse", "number", "order", "pairs", "groups", "ruler", "thermo", "pattern", "clock", "money", "count", "trace", "line", "spell", "fraction", "pick", "balance", "build", "path", "chart", "body", "lab", "place", "tone", "graph", "area"] as const;
+/** Nhóm dạng câu trong Xưởng (để giáo viên dễ tìm). Mỗi dạng thuộc đúng một nhóm — có test kiểm. */
+export const KIND_GROUPS: readonly { id: "basic" | "math" | "words" | "world"; kinds: readonly CustomKind[] }[] = [
+  { id: "basic", kinds: ["choice", "truefalse", "number", "order", "pairs", "groups", "pick"] },
+  { id: "math", kinds: ["count", "line", "chart", "pattern", "fraction", "build", "ruler", "thermo", "clock", "money", "balance", "graph", "area"] },
+  { id: "words", kinds: ["trace", "spell", "tone"] },
+  { id: "world", kinds: ["path", "body", "lab", "place"] },
+];
 export type CustomKind = (typeof CUSTOM_KINDS)[number];
 
 /**

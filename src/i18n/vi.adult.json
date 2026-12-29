@@ -638,7 +638,11 @@
     "areaRows": "Lưới — số hàng:",
     "areaWithPerimeter": "Hỏi cả chu vi",
     "areaPerimeter": "Chu vi (cạnh ô):",
-    "mathArea": "Lưới diện tích (chu vi, diện tích)"
+    "mathArea": "Lưới diện tích (chu vi, diện tích)",
+    "kindGroup_basic": "Cơ bản",
+    "kindGroup_math": "Toán",
+    "kindGroup_words": "Chữ và tiếng",
+    "kindGroup_world": "Khoa học và cuộc sống"
   },
   "guide": {
     "title": "Góc phụ huynh có gì?",

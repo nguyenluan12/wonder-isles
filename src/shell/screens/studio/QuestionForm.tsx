@@ -14,7 +14,7 @@ import {
   walletFor,
   countOk,
   COUNT_MAX,
-  CUSTOM_KINDS,
+  KIND_GROUPS,
   FALSE,
   KIND_HAS_PASSAGE,
   MAX_GROUPS,
@@ -165,7 +165,11 @@ export function QuestionForm({
         <h2>{title}</h2>
         <fieldset className="kind-picker">
           <legend>{t("studio.kind")}</legend>
-          {CUSTOM_KINDS.map((k) => (
+          {KIND_GROUPS.flatMap((g) => [
+            <p key={`group-${g.id}`} className="kind-group-title">
+              {t(`studio.kindGroup_${g.id}`)}
+            </p>,
+            ...g.kinds.map((k) => (
             <label
               key={k}
               className="kind-option"
@@ -180,7 +184,8 @@ export function QuestionForm({
               <strong>{t(`studio.kind_${k}`)}</strong>
               <small>{t(`studio.help_${k}`)}</small>
             </label>
-          ))}
+            )),
+          ])}
         </fieldset>
 
         {KIND_HAS_PASSAGE[draft.kind] && !showPassage && (

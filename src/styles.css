@@ -1263,6 +1263,7 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .studio-form .kind-picker { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 480px) { .studio-form .kind-picker { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .studio-form .kind-option { display: grid; gap: 0; grid-template-columns: auto; flex: 1 1 120px; padding: 8px 12px; border-radius: 12px; border: 2px solid #e2e8f0; background: #f8fafc; cursor: pointer; font-weight: 700; }
+.kind-group-title { grid-column: 1 / -1; margin: 8px 0 0; font-weight: 800; font-size: 0.9rem; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.04em; }
 .kind-option input { position: absolute; opacity: 0; pointer-events: none; }
 .kind-option small { font-weight: 600; color: #64748b; font-size: 0.8rem; }
 .kind-option[data-on] { border-color: var(--sea-deep); background: #e0f2fe; }

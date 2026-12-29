@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { isRegionUnlocked } from "../core/progression";
-import { areaPrompt, BALANCE_THING, balancePrompt, BODY_PROMPT, buildCustomSubject, buildPrompt, chartPrompt, GRAPH_PROMPT, labPrompt, PATH_PROMPT, PLACE_FALLBACK_ASSET, PLACE_PROMPT, TONE_PROMPT, CUSTOM_KINDS, CUSTOM_MIN, PASSAGE_MAX, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, walletFor, type CustomQuestion } from "./custom";
+import { areaPrompt, BALANCE_THING, balancePrompt, BODY_PROMPT, buildCustomSubject, buildPrompt, chartPrompt, GRAPH_PROMPT, labPrompt, PATH_PROMPT, PLACE_FALLBACK_ASSET, PLACE_PROMPT, TONE_PROMPT, CUSTOM_KINDS, CUSTOM_MIN, KIND_GROUPS, PASSAGE_MAX, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, walletFor, type CustomQuestion } from "./custom";
 import type { MultipleChoicePayload } from "./types";
 import { validateItem } from "./validate";
 
@@ -1205,5 +1205,14 @@ describe("area-grid questions", () => {
     const file = parseQuestionsFile(exportQuestions([areaQ(a)]));
     expect(file.ok && file.value[0].area).toEqual(a);
     expect(parseSharedQuestions([areaQ(a)])[0].area).toEqual(a);
+  });
+});
+
+describe("question kinds in groups", () => {
+  it("puts every kind in exactly one group", () => {
+    const all = KIND_GROUPS.flatMap((g) => g.kinds);
+    expect([...all].sort()).toEqual([...CUSTOM_KINDS].sort());
+    expect(new Set(all).size).toBe(all.length);
+    expect(KIND_GROUPS.map((g) => g.id)).toEqual(["basic", "math", "words", "world"]);
   });
 });
