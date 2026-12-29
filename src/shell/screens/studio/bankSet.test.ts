@@ -186,6 +186,9 @@ describe("bankQuestions", () => {
     const size = byKind("size");
     expect(size.length).toBeGreaterThan(0);
     expect(size.some((q) => q.lang === "en-US")).toBe(true);
+    const claps = byKind("clap").map((q) => q.clap!.text);
+    expect(claps).toContain("quả bóng bay");
+    expect(claps).toContain("el-e-phant");
   });
 
   it("gives what there is when asking for more than the bank has", () => {

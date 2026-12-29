@@ -14,7 +14,7 @@ import { fractionHints, fractionOk, fractionPrompt, type FractionTask } from "./
 import { balanceSet } from "./balance";
 import { shapeList, shapePicture, sparesFor } from "./shapes";
 import { nextSafeStep, PATH_CHARS, SAFE_CELLS } from "./safepath";
-import { AreaGridPayloadSchema, BodyMapPayloadSchema, CalendarReadPayloadSchema, CodePathPayloadSchema, CompassMapPayloadSchema, GridCopyPayloadSchema, PUNCT_MARKS, PunctuatePayloadSchema, ShareEqualPayloadSchema, GRAPH_MAX, HundredChartPayloadSchema, ToneMarkPayloadSchema } from "./payloads";
+import { AreaGridPayloadSchema, BodyMapPayloadSchema, CalendarReadPayloadSchema, CodePathPayloadSchema, CompassMapPayloadSchema, GridCopyPayloadSchema, PUNCT_MARKS, PunctuatePayloadSchema, ClapSyllablesPayloadSchema, ShareEqualPayloadSchema, GRAPH_MAX, HundredChartPayloadSchema, ToneMarkPayloadSchema } from "./payloads";
 import { toneOf, type Tone } from "./tones";
 import { findBodyPart } from "./body";
 import { PLACE_IDS, PLACES, SPOTS, type PlaceId, type Spot } from "./place";
@@ -23,12 +23,12 @@ import { onScale, sameScale, scaleFor, THERMO_PROMPT, THERMO_SCALES, thermoConte
 import { TIERS, type Item, type Region, type SpeechLang, type SubjectModule, type Tier } from "./types";
 
 /** Dạng câu tự soạn, mỗi dạng ứng với một mini-game có sẵn. */
-export const CUSTOM_KINDS = ["choice", "truefalse", "number", "order", "pairs", "groups", "ruler", "thermo", "pattern", "clock", "money", "count", "trace", "line", "spell", "fraction", "pick", "balance", "build", "path", "chart", "body", "lab", "place", "tone", "graph", "area", "shadow", "map", "calendar", "share", "size", "spot", "code", "words", "frame", "copy", "punct"] as const;
+export const CUSTOM_KINDS = ["choice", "truefalse", "number", "order", "pairs", "groups", "ruler", "thermo", "pattern", "clock", "money", "count", "trace", "line", "spell", "fraction", "pick", "balance", "build", "path", "chart", "body", "lab", "place", "tone", "graph", "area", "shadow", "map", "calendar", "share", "size", "spot", "code", "words", "frame", "copy", "punct", "clap"] as const;
 /** Nhóm dạng câu trong Xưởng (để giáo viên dễ tìm). Mỗi dạng thuộc đúng một nhóm — có test kiểm. */
 export const KIND_GROUPS: readonly { id: "basic" | "math" | "words" | "world"; kinds: readonly CustomKind[] }[] = [
   { id: "basic", kinds: ["choice", "truefalse", "number", "order", "pairs", "groups", "pick"] },
   { id: "math", kinds: ["count", "frame", "line", "chart", "pattern", "fraction", "build", "ruler", "thermo", "clock", "calendar", "money", "balance", "share", "size", "spot", "code", "copy", "graph", "area"] },
-  { id: "words", kinds: ["trace", "spell", "tone", "words", "punct"] },
+  { id: "words", kinds: ["trace", "spell", "tone", "clap", "words", "punct"] },
   { id: "world", kinds: ["path", "body", "lab", "place", "shadow", "map"] },
 ];
 export type CustomKind = (typeof CUSTOM_KINDS)[number];
@@ -45,6 +45,7 @@ export type CustomKind = (typeof CUSTOM_KINDS)[number];
  * - pattern: `answers` là cả dãy 4–10 ô (kể cả ô bị ẩn), `patternGap` là ô ẩn (không phải ô đầu) — bé chọn thứ còn thiếu.
  * - count: `count.counts` là số hình của 1–3 nhóm (tổng ≤ 10); bé chạm từng hình để đếm rồi chọn số. Hình là hình của câu hỏi (mặc định quả táo).
  * - pick: `pick.right` (≥ 2) và `pick.wrong` (≥ 1), tổng 3–8 thẻ chữ không trùng — bé chọn mọi thẻ đúng rồi bấm Xong; `image` là hình cảnh.
+ * - clap: `clap` {text} + `image` tùy chọn — vỗ tay theo tiếng; tiếng Việt tách theo dấu cách, tiếng Anh theo "-" hoặc "·".
  * - punct: `punct` {text} — câu gõ đủ dấu; `splitPunct` tách chữ và dấu sau mỗi chữ, bảng dấu thêm một dấu dễ nhầm.
  * - copy: `copy` {cols, rows, cells [r,c] từ 0, mirror?} — vẽ theo mẫu; `mirror`: mẫu ở nửa trái, bé tô nửa phải đối xứng.
  * - frame: `frame` {given, target} + `image` tùy chọn (thay chấm bằng hình) — khung mười; target > 10 thì hai khung.
@@ -120,6 +121,7 @@ export type CustomQuestion = {
   frame?: CustomFrame;
   copy?: CustomCopy;
   punct?: CustomPunct;
+  clap?: CustomClap;
   /** Tìm quy luật: vị trí ô bị ẩn trong `answers`. */
   patternGap?: number;
   /** Tìm quy luật: hình cho từng ô (cùng thứ tự với `answers`; null = chỉ chữ) — tự gắn theo tên. */
@@ -145,6 +147,11 @@ export type CustomMoney = { price: number; notes: number[] };
 export type CustomCount = { counts: number[] };
 export type CustomTrace = { letter: string };
 /** `goalAsset`: hình ở đích khi chép từ ngân hàng (bệnh viện, công viên…); mặc định trường học. */
+export type CustomClap = { text: string };
+/** Các tiếng để vỗ: tách theo dấu cách, "-" hoặc "·". */
+export const clapParts = (text: string) => text.split(/[\s\-·]+/u).filter(Boolean);
+export const clapOk = (c: CustomClap | undefined) => !!c && ClapSyllablesPayloadSchema.safeParse({ parts: clapParts(c.text) }).success;
+export const clapPrompt = (c: CustomClap) => `Nghe từ “${clapParts(c.text).join(" ")}” rồi vỗ tay mỗi tiếng một cái nhé!`;
 export type CustomPunct = { text: string };
 export const PUNCT_PROMPT = "Chọn dấu câu rồi chạm vào chỗ trống sau chữ để đặt dấu cho đúng nhé!";
 type PunctMark = (typeof PUNCT_MARKS)[number];
@@ -428,7 +435,7 @@ export const PROMPT_MAX = 160;
 export const ANSWER_MAX = 60;
 export const PASSAGE_MAX = 500;
 /** Dạng câu hiện được đoạn văn đọc hiểu. */
-export const KIND_HAS_PASSAGE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: false, order: true, pairs: true, groups: true, ruler: false, thermo: false, pattern: false, clock: false, money: false, count: false, trace: false, line: false, spell: false, fraction: false, pick: true, balance: false, build: false, path: false, chart: false, body: false, lab: false, place: false, tone: false, graph: false, area: false, shadow: false, map: false, calendar: false, share: false, size: false, spot: false, code: false, words: false, frame: false, copy: false, punct: false };
+export const KIND_HAS_PASSAGE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: false, order: true, pairs: true, groups: true, ruler: false, thermo: false, pattern: false, clock: false, money: false, count: false, trace: false, line: false, spell: false, fraction: false, pick: true, balance: false, build: false, path: false, chart: false, body: false, lab: false, place: false, tone: false, graph: false, area: false, shadow: false, map: false, calendar: false, share: false, size: false, spot: false, code: false, words: false, frame: false, copy: false, punct: false, clap: false };
 export const MAX_GROUPS = 3;
 export const PATTERN_MIN = 4;
 export const PATTERN_MAX = 10;
@@ -593,6 +600,8 @@ export function questionProblem(q: CustomQuestion): CustomKind | "prompt" | null
       return copyOk(q.copy) ? null : kind;
     case "punct":
       return punctOk(q.punct) ? null : kind;
+    case "clap":
+      return clapOk(q.clap) ? null : kind;
     case "pattern":
       return patternOk(q) ? null : kind;
   }
@@ -738,6 +747,18 @@ function toItemCore(q: CustomQuestion, tier: Tier, skillId: string): Item | null
       if (l.lab === "absorb")
         return { ...base, minigame: "absorb-lab", hints: ["Vải bông, giấy, bọt biển, bánh mì có nhiều lỗ nhỏ nên hút nước.", "Nhựa, kim loại, cao su, thủy tinh không thấm nước: nước đọng thành giọt.", `${object.name} ${l.yes ? "thấm nước" : "không thấm nước"}.`], payload: { object, absorbs: l.yes } };
       return { ...base, minigame: "melt-lab", hints: ["Nước đá, kem, bơ, sô-cô-la, sáp dễ tan khi gặp nóng.", "Đá, sắt, gỗ, vải không tan vì chút nóng như vậy.", `${object.name} ${l.yes ? "tan chảy" : "vẫn cứng"}.`], payload: { object, melts: l.yes, ...(l.heat === "fire" ? { heat: "fire" as const } : {}) } };
+    }
+    case "clap": {
+      const parts = clapParts(q.clap!.text);
+      const en = q.lang === "en-US";
+      const word = parts.join(en ? "" : " ");
+      return {
+        ...base,
+        promptLang: lang,
+        minigame: "clap-syllables",
+        hints: ["Nói thật chậm, mỗi lần mở miệng là một tiếng.", `Đặt tay dưới cằm, nói “${word}”: cằm hạ xuống mấy lần?`, `“${word}” có ${parts.length} tiếng: ${parts.join(" — ")}. Vỗ ${parts.length} cái rồi bấm Xong.`],
+        payload: { parts, ...(q.image ? { asset: q.image } : {}), ...(en ? { lang: "en-US" as const } : {}) },
+      };
     }
     case "punct": {
       const en = q.lang === "en-US";
@@ -1132,6 +1153,8 @@ const LINE_PART = /^tia\s*số\s*:\s*(\d{1,5})$/iu;
 /** "tô phân số: 3/4" (bánh chia 4) hoặc "tô phân số: 1/2 trên 8" (bánh chia 8). */
 /** "thí nghiệm: nổi / khúc gỗ", "không hút / nhẫn vàng", "tan chảy / cây nến / gần lửa". */
 const LAB_PART = /^thí\s*nghiệm\s*:\s*(nổi|chìm|hút|không\s*hút|tan(?:\s*chảy)?|không\s*tan(?:\s*chảy)?|trong\s*suốt|chắn\s*sáng|dẫn\s*điện|không\s*dẫn\s*điện|thấm(?:\s*nước)?|không\s*thấm(?:\s*nước)?)\s*\/\s*([^/]+?)(?:\s*\/\s*(gần\s*lửa|dưới\s*nắng))?$/iu;
+/** "vỗ tay: quả bóng bay" */
+const CLAP_PART = /^vỗ\s*tay\s*:\s*(.+)$/iu;
 /** "dấu câu: Mẹ ơi, con đi học nhé." */
 const PUNCT_PART = /^dấu\s*câu\s*:\s*(.+)$/iu;
 /** "vẽ theo mẫu: 3x3; 1,2 2,1 2,2[; đối xứng]" — hàng, cột đếm từ 1. */
@@ -1308,7 +1331,11 @@ export function parsePastedQuestions(text: string, set?: { setId: string; setNam
     const frameM = rest.length === 1 && !codeM && !wordsM ? FRAME_PART.exec(rest[0]!) : null;
     const copyM = rest.length === 1 && !codeM && !wordsM && !frameM ? COPY_PART.exec(rest[0]!) : null;
     const punctM = rest.length === 1 && !codeM && !wordsM && !frameM && !copyM ? PUNCT_PART.exec(rest[0]!) : null;
-    if (punctM) {
+    const clapM = rest.length === 1 && !codeM && !wordsM && !frameM && !copyM && !punctM ? CLAP_PART.exec(rest[0]!) : null;
+    if (clapM) {
+      const clap: CustomClap = { text: clapM[1]!.trim() };
+      q = { ...base, prompt: prompt || clapPrompt(clap), kind: "clap", answers: [], clap };
+    } else if (punctM) {
       q = { ...base, prompt: prompt || PUNCT_PROMPT, kind: "punct", answers: [], punct: { text: punctM[1]!.trim() } };
     } else if (copyM) {
       const cells = [...copyM[3]!.matchAll(/(\d)\s*,\s*(\d)/g)].map((m) => [Number(m[1]) - 1, Number(m[2]) - 1] as [number, number]);
@@ -1476,6 +1503,7 @@ export const SAMPLE_SETS = [
     { kind: "count", prompt: "Có tất cả bao nhiêu con vịt? Chạm vào từng con để đếm nhé!", answers: [], image: "duck", count: { counts: [3, 2] } },
     { kind: "money", prompt: "Mua ổ bánh mì giá 8.000 đồng. Chạm vào tờ tiền để trả đúng nhé!", answers: [], image: "bread", money: { price: 8000, notes: [1000, 2000, 5000, 10000] } },
     { kind: "line", prompt: "Số 7 nằm ở vạch nào trên tia số? Chạm vào vạch đó nhé!", answers: [], line: { min: 0, max: 10, step: 1, target: 7 } },
+    { kind: "clap", prompt: clapPrompt({ text: "quả bóng bay" }), answers: [], image: "balloon", clap: { text: "quả bóng bay" } },
     { kind: "punct", prompt: PUNCT_PROMPT, answers: [], punct: { text: "Mẹ ơi, con đi học nhé." } },
     { kind: "copy", prompt: MIRROR_PROMPT, answers: [], copy: { cols: 4, rows: 3, cells: [[0, 1], [1, 0], [1, 1], [2, 1]], mirror: true } },
     { kind: "frame", prompt: framePrompt({ given: 7, target: 10 }), answers: [], frame: { given: 7, target: 10 } },
@@ -1562,6 +1590,7 @@ const SharedQuestionSchema = z.object({
   spell: z.object({ letters: z.array(z.string().max(3)).max(8), distractors: z.array(z.string().max(3)).max(4) }).optional(),
   fraction: z.object({ parts: z.number(), num: z.number(), den: z.number(), shape: z.enum(["circle", "bar"]) }).optional(),
   punct: z.object({ text: z.string().max(200) }).optional(),
+  clap: z.object({ text: z.string().max(80) }).optional(),
   copy: z.object({ cols: z.number().int(), rows: z.number().int(), cells: z.array(z.tuple([z.number().int(), z.number().int()])).max(36), mirror: z.literal(true).optional() }).optional(),
   frame: z.object({ given: z.number().int(), target: z.number().int(), take: z.literal(true).optional() }).optional(),
   words: z.object({ list: z.array(z.string().max(20)).max(5), size: z.number().int(), seed: z.number().int() }).optional(),

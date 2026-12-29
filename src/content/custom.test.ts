@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { isRegionUnlocked } from "../core/progression";
-import { areaPrompt, BALANCE_THING, balancePrompt, BODY_PROMPT, buildCustomSubject, calendarPrompt, buildPrompt, chartPrompt, GRAPH_PROMPT, labPrompt, mapPrompt, PATH_PROMPT, PLACE_FALLBACK_ASSET, PLACE_PROMPT, shadowPrompt, sharePrompt, SIZE_SHUFFLES, sizePrompt, spotPrompt, CODE_PROMPT, CODE_SCHOOL_PROMPT, codeSteps, WORDS_PROMPT, framePrompt, COPY_PROMPT, PUNCT_PROMPT, splitPunct, MIRROR_PROMPT, TONE_PROMPT, CUSTOM_KINDS, CUSTOM_MIN, KIND_GROUPS, PASSAGE_MAX, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, walletFor, type CustomQuestion } from "./custom";
+import { areaPrompt, BALANCE_THING, balancePrompt, BODY_PROMPT, buildCustomSubject, calendarPrompt, buildPrompt, chartPrompt, GRAPH_PROMPT, labPrompt, mapPrompt, PATH_PROMPT, PLACE_FALLBACK_ASSET, PLACE_PROMPT, shadowPrompt, sharePrompt, SIZE_SHUFFLES, sizePrompt, spotPrompt, CODE_PROMPT, CODE_SCHOOL_PROMPT, codeSteps, WORDS_PROMPT, framePrompt, COPY_PROMPT, PUNCT_PROMPT, splitPunct, clapParts, clapPrompt, MIRROR_PROMPT, TONE_PROMPT, CUSTOM_KINDS, CUSTOM_MIN, KIND_GROUPS, PASSAGE_MAX, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, walletFor, type CustomQuestion } from "./custom";
 import type { MultipleChoicePayload } from "./types";
 import { validateItem } from "./validate";
 
@@ -1635,5 +1635,31 @@ describe("punctuation questions", () => {
   it("reads `| dấu câu: …`", () => {
     const r = parsePastedQuestions("| dấu câu: Mẹ ơi, con đi học nhé.");
     expect(r.questions[0]).toMatchObject({ kind: "punct", punct: { text: "Mẹ ơi, con đi học nhé." } });
+  });
+});
+
+describe("clap questions", () => {
+  const cq = (text: string, extra: Partial<CustomQuestion> = {}): CustomQuestion => ({ id: "c1", prompt: "x", answers: [], kind: "clap", clap: { text }, ...extra });
+
+  it("splits Vietnamese at spaces and English at hyphens or dots into the parts to clap", () => {
+    expect(clapParts("quả bóng  bay")).toEqual(["quả", "bóng", "bay"]);
+    expect(clapParts("el-e-phant")).toEqual(["el", "e", "phant"]);
+    expect(clapParts("but·ter·fly")).toEqual(["but", "ter", "fly"]);
+    const item = previewItem(cq("con mèo", { image: "cat" }))!;
+    expect(item).toMatchObject({ minigame: "clap-syllables", payload: { parts: ["con", "mèo"], asset: "cat" } });
+    expect(validateItem(item).ok).toBe(true);
+    expect(previewItem(cq("ti-ger", { lang: "en-US" }))!.payload).toMatchObject({ parts: ["ti", "ger"], lang: "en-US" });
+    expect(clapPrompt({ text: "con mèo" })).toMatch(/con mèo/);
+  });
+
+  it("needs 1–6 parts", () => {
+    expect(questionProblem(cq(" "))).toBe("clap");
+    expect(questionProblem(cq("một hai ba bốn năm sáu bảy"))).toBe("clap");
+  });
+
+  it("reads `| vỗ tay: quả bóng bay`", () => {
+    const r = parsePastedQuestions("| vỗ tay: quả bóng bay");
+    expect(r.questions[0]).toMatchObject({ kind: "clap", clap: { text: "quả bóng bay" } });
+    expect(r.questions[0]!.prompt).toMatch(/quả bóng bay/);
   });
 });

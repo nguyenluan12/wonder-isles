@@ -1,11 +1,11 @@
 import { assetDef } from "../../../assets/theme";
 import { questionProblem, wordsSize, type CustomPlace, type CustomQuestion } from "../../../content/custom";
 import { hashString } from "../../../lib/random";
-import type { SizeOrderPayload, CodePathPayload, GridCopyPayload, PunctuatePayload, TenFramePayload, WordSearchPayload, CalendarReadPayload, Card, ClockSetPayload, CompassMapPayload, ShareEqualPayload, PictureGraphPayload, ShadowLabPayload, BodyMapPayload, PickAllPayload, SafePathPayload, SpellWordPayload, TapCountPayload, DragMatchPayload, Item, MultipleChoicePayload, OrderSequencePayload, Region, SortBinsPayload, SubjectModule, ThermometerReadPayload, Tier } from "../../../content/types";
+import type { ClapSyllablesPayload, SizeOrderPayload, CodePathPayload, GridCopyPayload, PunctuatePayload, TenFramePayload, WordSearchPayload, CalendarReadPayload, Card, ClockSetPayload, CompassMapPayload, ShareEqualPayload, PictureGraphPayload, ShadowLabPayload, BodyMapPayload, PickAllPayload, SafePathPayload, SpellWordPayload, TapCountPayload, DragMatchPayload, Item, MultipleChoicePayload, OrderSequencePayload, Region, SortBinsPayload, SubjectModule, ThermometerReadPayload, Tier } from "../../../content/types";
 import { thermoContext } from "../../../content/thermo";
 import { mulberry32, shuffle } from "../../../lib/random";
 
-const COPYABLE = new Set(["multiple-choice", "thermometer-read", "clock-set", "order-sequence", "drag-match", "memory-flip", "sort-bins", "tap-count", "spell-word", "pick-all", "safe-path", "body-map", "float-sink-lab", "magnet-lab", "melt-lab", "light-lab", "circuit-lab", "place-it", "tone-mark", "shadow-lab", "picture-graph", "compass-map", "calendar-read", "share-equal", "word-search", "punctuate", "absorb-lab", "ten-frame", "grid-copy", "code-path", "size-order"]);
+const COPYABLE = new Set(["multiple-choice", "thermometer-read", "clock-set", "order-sequence", "drag-match", "memory-flip", "sort-bins", "tap-count", "spell-word", "pick-all", "safe-path", "body-map", "float-sink-lab", "magnet-lab", "melt-lab", "light-lab", "circuit-lab", "place-it", "tone-mark", "shadow-lab", "picture-graph", "compass-map", "calendar-read", "share-equal", "word-search", "punctuate", "absorb-lab", "ten-frame", "grid-copy", "code-path", "size-order", "clap-syllables"]);
 const usable = (s: SubjectModule, region: Region, tier: Tier) => (s.items ?? []).filter((i) => COPYABLE.has(i.minigame) && i.tier === tier && region.skills.includes(i.skillId));
 
 /** Chữ của một thẻ: chữ có sẵn, không thì tên hình. Thẻ lặp hình nhiều lần (3 quả táo) không chép được → null. */
@@ -41,6 +41,11 @@ function structuredQuestion(item: Item): Omit<CustomQuestion, "id"> | null {
   if (item.minigame === "grid-copy") {
     const p = item.payload as GridCopyPayload;
     return { kind: "copy", prompt: item.prompt, answers: [], copy: { cols: p.cols, rows: p.rows, cells: p.cells.map(([r, c]) => [r, c] as [number, number]), ...(p.mirror ? { mirror: true as const } : {}) } };
+  }
+  if (item.minigame === "clap-syllables") {
+    const p = item.payload as ClapSyllablesPayload;
+    const en = p.lang === "en-US";
+    return { kind: "clap", prompt: item.prompt, answers: [], ...(p.asset ? { image: p.asset } : {}), clap: { text: p.parts.join(en ? "-" : " ") }, ...(en ? { lang: "en-US" as const } : {}) };
   }
   if (item.minigame === "size-order") {
     const p = item.payload as SizeOrderPayload;
