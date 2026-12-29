@@ -2112,3 +2112,10 @@ button.sd-cell { cursor: pointer; }
 .cp-run { min-height: 52px; background: #16a34a; color: #fff; font-weight: 900; }
 .cp-arrow:disabled, .cp-back:disabled, .cp-run:disabled { opacity: 0.45; cursor: default; }
 .cp-arrow[data-hint="true"], .cp-back[data-hint="true"], .cp-run[data-hint="true"] { animation: pi-glow 1s ease-in-out infinite; }
+.studio-code-map { display: grid; gap: 4px; width: max-content; max-width: 100%; padding: 6px; border-radius: 12px; background: #bbf7d0; }
+.studio-code-map button { width: 2.4rem; height: 2.4rem; display: flex; align-items: center; justify-content: center; padding: 0; border-radius: 8px; border: 2px solid #86efac; background: #f0fdf4; cursor: pointer; }
+.studio-code-map button[data-what="stone"] { background: #d6d3d1; }
+.sheet-code-cell { outline: 1px solid #94a3b8; }
+.sheet-code-boxes { display: flex; gap: 6px; margin: 6px 0; }
+.sheet-code-boxes span { width: 1.8rem; height: 1.8rem; border: 2px solid #334155; border-radius: 6px; }
+

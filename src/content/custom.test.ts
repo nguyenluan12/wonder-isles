@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { isRegionUnlocked } from "../core/progression";
-import { areaPrompt, BALANCE_THING, balancePrompt, BODY_PROMPT, buildCustomSubject, calendarPrompt, buildPrompt, chartPrompt, GRAPH_PROMPT, labPrompt, mapPrompt, PATH_PROMPT, PLACE_FALLBACK_ASSET, PLACE_PROMPT, shadowPrompt, sharePrompt, SIZE_SHUFFLES, sizePrompt, spotPrompt, TONE_PROMPT, CUSTOM_KINDS, CUSTOM_MIN, KIND_GROUPS, PASSAGE_MAX, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, walletFor, type CustomQuestion } from "./custom";
+import { areaPrompt, BALANCE_THING, balancePrompt, BODY_PROMPT, buildCustomSubject, calendarPrompt, buildPrompt, chartPrompt, GRAPH_PROMPT, labPrompt, mapPrompt, PATH_PROMPT, PLACE_FALLBACK_ASSET, PLACE_PROMPT, shadowPrompt, sharePrompt, SIZE_SHUFFLES, sizePrompt, spotPrompt, CODE_PROMPT, codeSteps, TONE_PROMPT, CUSTOM_KINDS, CUSTOM_MIN, KIND_GROUPS, PASSAGE_MAX, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, walletFor, type CustomQuestion } from "./custom";
 import type { MultipleChoicePayload } from "./types";
 import { validateItem } from "./validate";
 
@@ -1456,5 +1456,34 @@ describe("English questions in the newer kinds", () => {
       expect((item.payload as { lang?: string }).lang, q.kind).toBe("en-US");
       expect(validateItem(item).ok, q.kind).toBe(true);
     }
+  });
+});
+
+describe("code-a-path questions", () => {
+  const code = { cols: 4, rows: 3, start: [2, 0] as [number, number], goal: [0, 3] as [number, number], walls: [[1, 1], [2, 2]] as [number, number][] };
+  const codeQ = (c?: CustomQuestion["code"]): CustomQuestion => ({ id: "c1", prompt: CODE_PROMPT, answers: [], kind: "code", ...(c ? { code: c } : {}) });
+
+  it("turns into the coding game with two spare steps", () => {
+    const item = previewItem(codeQ(code))!;
+    expect(item).toMatchObject({ minigame: "code-path", payload: { ...code, maxSteps: 7 } });
+    expect(validateItem(item).ok).toBe(true);
+    expect(codeSteps(code)).toBe(5);
+  });
+
+  it("needs a carrot the rabbit can reach", () => {
+    expect(questionProblem(codeQ({ ...code, walls: [[1, 0], [2, 1]] }))).toBe("code");
+    expect(questionProblem(codeQ({ ...code, goal: [2, 0] }))).toBe("code");
+    expect(questionProblem(codeQ())).toBe("code");
+  });
+
+  it("reads `| lập trình: 4x3; thỏ 3,1; cà rốt 1,4; đá 2,2 3,3` (row, column from 1)", () => {
+    const r = parsePastedQuestions("| lập trình: 4x3; thỏ 3,1; cà rốt 1,4; đá 2,2 3,3\n| lập trình: 3x3; thỏ 1,1; cà rốt 3,3\n| lập trình: 3x3; thỏ 1,1; cà rốt 1,1");
+    expect(r.questions.map((q) => q.code)).toEqual([code, { cols: 3, rows: 3, start: [0, 0], goal: [2, 2], walls: [] }]);
+    expect(r.errors.map((e) => e.line)).toEqual([3]);
+  });
+
+  it("travels in question files", () => {
+    const file = parseQuestionsFile(exportQuestions([codeQ(code)]));
+    expect(file.ok && file.value[0].code).toEqual(code);
   });
 });

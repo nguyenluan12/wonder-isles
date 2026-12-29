@@ -1,7 +1,7 @@
 import { SHAPE_PICTURES } from "../../../content/shapes";
 import { SPOT_THEME_IDS } from "../../../content/spot";
 import { daysInMonth, shiftPhrase, WEEKDAYS } from "../../../content/calendar";
-import { areaOk, calendarOk, shareOk, sizeOk, spotOk, type CustomCalendar, type CustomMap, MAP_PLACES_MAX, mapOk, BODY_MAX, chartDefaultStart, type CustomArea, GRAPH_ROWS_MAX, graphOk, LAB_KINDS, labOk, pathOk, placeOk, toneOk } from "../../../content/custom";
+import { areaOk, calendarOk, shareOk, sizeOk, spotOk, codeOk, codeSteps, CODE_SPARE, type CustomCode, type CustomCalendar, type CustomMap, MAP_PLACES_MAX, mapOk, BODY_MAX, chartDefaultStart, type CustomArea, GRAPH_ROWS_MAX, graphOk, LAB_KINDS, labOk, pathOk, placeOk, toneOk } from "../../../content/custom";
 import { GRAPH_MAX } from "../../../content/payloads";
 import { PLACE_IDS, PLACES, SPOTS, type PlaceId, type Spot } from "../../../content/place";
 import { BODY_PARTS } from "../../../content/body";
@@ -213,7 +213,7 @@ export function QuestionForm({
           <input
             value={draft.prompt}
             maxLength={PROMPT_MAX}
-            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" || draft.kind === "clock" || draft.kind === "money" || draft.kind === "count" || draft.kind === "trace" || draft.kind === "line" || draft.kind === "spell" || draft.kind === "fraction" || draft.kind === "pick" || draft.kind === "balance" || draft.kind === "build" || draft.kind === "path" || draft.kind === "chart" || draft.kind === "body" || draft.kind === "lab" || draft.kind === "place" || draft.kind === "tone" || draft.kind === "graph" || draft.kind === "area" || draft.kind === "shadow" || draft.kind === "map" || draft.kind === "calendar" || draft.kind === "share" || draft.kind === "size" || draft.kind === "spot" ? question.prompt : undefined}
+            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" || draft.kind === "clock" || draft.kind === "money" || draft.kind === "count" || draft.kind === "trace" || draft.kind === "line" || draft.kind === "spell" || draft.kind === "fraction" || draft.kind === "pick" || draft.kind === "balance" || draft.kind === "build" || draft.kind === "path" || draft.kind === "chart" || draft.kind === "body" || draft.kind === "lab" || draft.kind === "place" || draft.kind === "tone" || draft.kind === "graph" || draft.kind === "area" || draft.kind === "shadow" || draft.kind === "map" || draft.kind === "calendar" || draft.kind === "share" || draft.kind === "size" || draft.kind === "spot" || draft.kind === "code" ? question.prompt : undefined}
             onChange={(e) => setDraft({ ...draft, prompt: e.target.value })}
           />
         </label>
@@ -425,6 +425,7 @@ export function QuestionForm({
         {draft.kind === "count" && <CountFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "trace" && <TraceFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "line" && <LineFields draft={draft} setDraft={setDraft} />}
+        {draft.kind === "code" && <CodeFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "spot" && <SpotFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "size" && <SizeFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "share" && <ShareFields draft={draft} setDraft={setDraft} question={question} />}
@@ -706,6 +707,74 @@ function TraceFields({ draft, setDraft }: { draft: Draft; setDraft(d: Draft): vo
 }
 
 /** Ghép hình: chọn bức hình và số mảnh thừa; chơi thử ngay bên dưới. */
+/** Lập trình đường đi: cỡ bản đồ, rồi chọn công cụ (thỏ / cà rốt / đá) và chạm ô để đặt; báo số bước ngắn nhất; chơi thử ngay. */
+function CodeFields({ draft, setDraft, question }: { draft: Draft; setDraft(d: Draft): void; question: Omit<CustomQuestion, "id"> }) {
+  const { t } = useTranslation();
+  const c = draft.code;
+  const [tool, setTool] = useState<"start" | "goal" | "wall">("wall");
+  const set = (code: CustomCode) => setDraft({ ...draft, code });
+  const clamp = (cols: number, rows: number) => {
+    const fit = ([r, k]: [number, number]): [number, number] => [Math.min(r, rows - 1), Math.min(k, cols - 1)];
+    set({ cols, rows, start: fit(c.start), goal: fit(c.goal), walls: c.walls.filter(([r, k]) => r < rows && k < cols) });
+  };
+  const isAt = (p: [number, number], r: number, k: number) => p[0] === r && p[1] === k;
+  const tap = (r: number, k: number) => {
+    const walls = c.walls.filter((w) => !isAt(w, r, k));
+    if (tool === "start") set({ ...c, start: [r, k], walls });
+    else if (tool === "goal") set({ ...c, goal: [r, k], walls });
+    else if (!isAt(c.start, r, k) && !isAt(c.goal, r, k)) set({ ...c, walls: walls.length < c.walls.length ? walls : [...c.walls, [r, k]] });
+  };
+  const num = (label: string, value: number, onChange: (n: number) => void) => (
+    <label>
+      {label}
+      <select value={value} onChange={(e) => onChange(Number(e.target.value))}>
+        {[3, 4, 5, 6].map((k) => (
+          <option key={k} value={k}>
+            {k}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+  const steps = codeSteps(c);
+  const item = codeOk(question.code) ? previewItem({ id: "code-preview", ...question }) : null;
+  const plugin = item ? getPlugin(item.minigame) : null;
+  return (
+    <>
+      <div className="studio-ruler">
+        {num(t("studio.codeCols"), c.cols, (cols) => clamp(cols, c.rows))}
+        {num(t("studio.codeRows"), c.rows, (rows) => clamp(c.cols, rows))}
+      </div>
+      <div className="studio-radios" role="radiogroup" aria-label={t("studio.codeTool")}>
+        {(["start", "goal", "wall"] as const).map((k) => (
+          <label key={k} className="studio-check">
+            <input type="radio" name="code-tool" checked={tool === k} onChange={() => setTool(k)} />
+            {t(`studio.codeTool_${k}`)}
+          </label>
+        ))}
+      </div>
+      <div className="studio-code-map" role="group" aria-label={t("studio.codeMap")} style={{ gridTemplateColumns: `repeat(${c.cols}, 2.4rem)` }}>
+        {Array.from({ length: c.rows * c.cols }, (_, i) => {
+          const r = Math.floor(i / c.cols);
+          const k = i % c.cols;
+          const what = isAt(c.start, r, k) ? "rabbit" : isAt(c.goal, r, k) ? "carrot" : c.walls.some((w) => isAt(w, r, k)) ? "stone" : null;
+          return (
+            <button key={i} type="button" aria-label={t("studio.codeCell", { r: r + 1, c: k + 1 })} data-what={what ?? undefined} onClick={() => tap(r, k)}>
+              {what && <Asset k={what} size="sm" decorative />}
+            </button>
+          );
+        })}
+      </div>
+      <p className="studio-note">{steps !== null && !isAt(c.start, ...c.goal) ? t("studio.codeSteps", { n: steps, max: Math.min(10, steps + CODE_SPARE) }) : t("studio.codeBlocked")}</p>
+      {item && plugin && (
+        <div className="studio-build-preview">
+          <plugin.Component key={JSON.stringify(item.payload)} item={item} tier="tan" hintLevel={0} onAnswer={() => undefined} />
+        </div>
+      )}
+    </>
+  );
+}
+
 /** Tìm điểm khác: số cột/hàng, số chỗ khác, chủ đề hình; "Đổi tranh khác" đổi `seed`; chơi thử ngay. */
 function SpotFields({ draft, setDraft, question }: { draft: Draft; setDraft(d: Draft): void; question: Omit<CustomQuestion, "id"> }) {
   const { t } = useTranslation();

@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { daysInMonth, firstWeekday, WEEKDAYS_SHORT } from "../../../content/calendar";
 import type { CustomQuestion, CustomSet } from "../../../content/custom";
-import { BALANCE_THING, chartBlanks, graphAssets, LAB_FALLBACK_ASSET, previewItem, questionProblem, type CustomGraph } from "../../../content/custom";
+import { BALANCE_THING, CODE_SPARE, codeSteps, chartBlanks, graphAssets, LAB_FALLBACK_ASSET, previewItem, questionProblem, type CustomGraph } from "../../../content/custom";
 import { GRAPH_MAX } from "../../../content/payloads";
 import { hashString, mulberry32, shuffle } from "../../../lib/random";
 import { answerSummary, labAnswerText } from "./draft";
@@ -137,6 +137,7 @@ export function SetSheet({ set, onClose }: { set: CustomSet; onClose(): void }) 
                 </div>
               )}
               {q.kind === "spot" && q.spot && <SpotSheet q={q} />}
+              {q.kind === "code" && q.code && <CodeSheet q={q} />}
               {q.kind === "size" && q.size && (
                 <p className="sheet-balance">{t("studio.sizeSheet", { n: q.size.count })}</p>
               )}
@@ -419,3 +420,30 @@ function SpotSheet({ q }: { q: CustomQuestion }) {
     </>
   );
 }
+
+/** Bản đồ in (thỏ, cà rốt, đá) và một hàng ô trống để em vẽ mũi tên. */
+function CodeSheet({ q }: { q: CustomQuestion }) {
+  const { t } = useTranslation();
+  const c = q.code!;
+  const steps = codeSteps(c) ?? 0;
+  const at = (p: [number, number], r: number, k: number) => p[0] === r && p[1] === k;
+  return (
+    <>
+      <p className="sheet-balance">{t("studio.codeSheet")}</p>
+      <div className="sheet-spot-pic" style={{ gridTemplateColumns: `repeat(${c.cols}, 1.8rem)` }} aria-hidden="true">
+        {Array.from({ length: c.rows * c.cols }, (_, i) => {
+          const r = Math.floor(i / c.cols);
+          const k = i % c.cols;
+          const what = at(c.start, r, k) ? "rabbit" : at(c.goal, r, k) ? "carrot" : c.walls.some((w) => at(w, r, k)) ? "stone" : null;
+          return <span key={i} className="sheet-code-cell">{what && <Asset k={what} size="sm" decorative />}</span>;
+        })}
+      </div>
+      <div className="sheet-code-boxes" aria-hidden="true">
+        {Array.from({ length: steps + CODE_SPARE }, (_, i) => (
+          <span key={i} />
+        ))}
+      </div>
+    </>
+  );
+}
+
