@@ -1014,7 +1014,11 @@ describe("science lab questions (float or sink, magnet, melt)", () => {
     const melt = previewItem(labQ({ lab: "melt", name: "cây nến", yes: true, heat: "fire" }))!;
     // Không có hình: dùng kính lúp.
     expect(melt).toMatchObject({ minigame: "melt-lab", payload: { object: { asset: "magnifier", name: "Cây nến" }, melts: true, heat: "fire" } });
-    for (const item of [float, magnet, melt]) expect(validateItem(item).ok).toBe(true);
+    const light = previewItem(labQ({ lab: "light", name: "tấm kính", yes: true }))!;
+    expect(light).toMatchObject({ minigame: "light-lab", payload: { object: { name: "Tấm kính" }, transparent: true } });
+    const circuit = previewItem(labQ({ lab: "circuit", name: "chiếc thìa nhựa", yes: false }))!;
+    expect(circuit).toMatchObject({ minigame: "circuit-lab", payload: { object: { name: "Chiếc thìa nhựa" }, conducts: false } });
+    for (const item of [float, magnet, melt, light, circuit]) expect(validateItem(item).ok).toBe(true);
   });
 
   it("needs a lab and the thing's name", () => {
@@ -1025,7 +1029,7 @@ describe("science lab questions (float or sink, magnet, melt)", () => {
 
   it("reads `| thí nghiệm: nổi / khúc gỗ`, `chìm`, `hút`, `không hút`, `tan`, `không tan … / gần lửa`", () => {
     const r = parsePastedQuestions(
-      "| thí nghiệm: nổi / khúc gỗ\n| thí nghiệm: chìm / hòn đá\n| thí nghiệm: không hút / chiếc nhẫn vàng\n| thí nghiệm: tan chảy / cây nến / gần lửa\n| thí nghiệm: không tan / hòn đá\n| thí nghiệm: bay / con chim",
+      "| thí nghiệm: nổi / khúc gỗ\n| thí nghiệm: chìm / hòn đá\n| thí nghiệm: không hút / chiếc nhẫn vàng\n| thí nghiệm: tan chảy / cây nến / gần lửa\n| thí nghiệm: không tan / hòn đá\n| thí nghiệm: bay / con chim\n| thí nghiệm: trong suốt / tấm kính\n| thí nghiệm: chắn sáng / quyển sách\n| thí nghiệm: dẫn điện / chiếc đinh\n| thí nghiệm: không dẫn điện / cục tẩy",
     );
     expect(r.questions.map((q) => q.lab)).toEqual([
       { lab: "float", name: "khúc gỗ", yes: true },
@@ -1033,6 +1037,10 @@ describe("science lab questions (float or sink, magnet, melt)", () => {
       { lab: "magnet", name: "chiếc nhẫn vàng", yes: false },
       { lab: "melt", name: "cây nến", yes: true, heat: "fire" },
       { lab: "melt", name: "hòn đá", yes: false },
+      { lab: "light", name: "tấm kính", yes: true },
+      { lab: "light", name: "quyển sách", yes: false },
+      { lab: "circuit", name: "chiếc đinh", yes: true },
+      { lab: "circuit", name: "cục tẩy", yes: false },
     ]);
     expect(r.errors.map((e) => e.line)).toEqual([6]);
   });

@@ -74,7 +74,7 @@ describe("bankQuestions", () => {
 
   it("copies the guess-then-watch labs (float or sink, magnet, melt) with their picture", () => {
     const qs = (["mam", "choi", "tan"] as const).flatMap((tier) => bankRegions(SUBJECTS, tier).flatMap((r) => bankQuestions(SUBJECTS, r.region.id, tier, 500, 1))).filter((q) => q.kind === "lab");
-    expect(new Set(qs.map((q) => q.lab!.lab))).toEqual(new Set(["float", "magnet", "melt"]));
+    expect(new Set(qs.map((q) => q.lab!.lab))).toEqual(new Set(["float", "magnet", "melt", "light", "circuit"]));
     for (const q of qs) {
       expect(questionProblem({ id: "x", ...q })).toBeNull();
       expect(q.image).toBeTruthy();

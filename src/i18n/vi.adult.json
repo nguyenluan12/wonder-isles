@@ -568,9 +568,9 @@
     "bodyParts": "Các bộ phận cơ thể",
     "bodySheet": "Khoanh tròn trên hình: {{parts}}.",
     "kind_lab": "Thí nghiệm",
-    "help_lab": "Bé đoán vật nổi hay chìm, có bị nam châm hút, có tan chảy không — rồi xem thí nghiệm",
+    "help_lab": "Bé đoán vật nổi hay chìm, bị nam châm hút, tan chảy, cho ánh sáng đi qua, dẫn điện — rồi xem thí nghiệm",
     "problem_lab": "Chọn loại thí nghiệm và gõ tên vật.",
-    "pasteEx_lab": "| thí nghiệm: nổi / khúc gỗ — hoặc chìm, hút, không hút, tan chảy, không tan (thêm “/ gần lửa” để hơ gần lửa)",
+    "pasteEx_lab": "| thí nghiệm: nổi / khúc gỗ — hoặc chìm, hút, không hút, tan chảy, không tan (thêm “/ gần lửa”), trong suốt, chắn sáng, dẫn điện, không dẫn điện",
     "labKind": "Loại thí nghiệm",
     "lab_float": "Nổi hay chìm",
     "lab_magnet": "Nam châm hút",
@@ -582,7 +582,11 @@
     "labAnswer": "Đáp án",
     "labHeat": "Hơ nóng bằng:",
     "labHeat_sun": "Nắng hè",
-    "labHeat_fire": "Lửa (gần lửa)"
+    "labHeat_fire": "Lửa (gần lửa)",
+    "lab_light": "Đèn pin (ánh sáng)",
+    "lab_circuit": "Mạch điện",
+    "labNameEx_light": "tấm kính",
+    "labNameEx_circuit": "chiếc đinh"
   },
   "guide": {
     "title": "Góc phụ huynh có gì?",

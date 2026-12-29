@@ -107,6 +107,8 @@ export const emptyDraft = (kind: CustomKind = "choice"): Draft => ({
 export function labAnswerText(l: CustomLab): string {
   if (l.lab === "float") return l.yes ? "nổi" : "chìm";
   if (l.lab === "magnet") return l.yes ? "bị hút" : "không bị hút";
+  if (l.lab === "light") return l.yes ? "trong suốt" : "chắn sáng";
+  if (l.lab === "circuit") return l.yes ? "dẫn điện" : "không dẫn điện";
   return l.yes ? "tan chảy" : "vẫn cứng";
 }
 

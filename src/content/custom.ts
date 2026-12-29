@@ -101,7 +101,7 @@ export type CustomMoney = { price: number; notes: number[] };
 export type CustomCount = { counts: number[] };
 export type CustomTrace = { letter: string };
 /** `goalAsset`: hình ở đích khi chép từ ngân hàng (bệnh viện, công viên…); mặc định trường học. */
-export const LAB_KINDS = ["float", "magnet", "melt"] as const;
+export const LAB_KINDS = ["float", "magnet", "melt", "light", "circuit"] as const;
 export type CustomLab = { lab: (typeof LAB_KINDS)[number]; name: string; yes: boolean; heat?: "sun" | "fire" };
 const LAB_NAME_MAX = 40;
 export const labOk = (l: CustomLab | undefined) => !!l && (LAB_KINDS as readonly string[]).includes(l.lab) && l.name.trim().length > 0 && l.name.trim().length <= LAB_NAME_MAX;
@@ -109,6 +109,8 @@ export function labPrompt(l: CustomLab): string {
   const name = l.name.trim();
   if (l.lab === "float") return `Thả ${name} vào chậu nước: nổi hay chìm? Em đoán rồi chạm nút nhé!`;
   if (l.lab === "magnet") return `Đưa nam châm lại gần ${name}: có bị hút không? Em đoán rồi chạm nút nhé!`;
+  if (l.lab === "light") return `Chiếu đèn pin vào ${name}: ánh sáng có đi qua không? Em đoán rồi chạm nút nhé!`;
+  if (l.lab === "circuit") return `Đặt ${name} vào chỗ hở của mạch điện: đèn có sáng không? Em đoán rồi chạm nút nhé!`;
   return `Để ${name} ${l.heat === "fire" ? "gần lửa" : "dưới nắng hè thật lâu"}, nó có tan chảy không? Em đoán rồi chạm nút nhé!`;
 }
 /** Hình khi câu thí nghiệm chưa có hình. */
@@ -466,6 +468,10 @@ function toItem(q: CustomQuestion, tier: Tier, skillId: string): Item | null {
         return { ...base, minigame: "float-sink-lab", hints: ["Vật nhẹ, rỗng, làm bằng gỗ hay nhựa thường nổi.", "Vật đặc, làm bằng sắt hay đá thường chìm.", `${object.name} ${l.yes ? "nổi" : "chìm"}.`], payload: { object, floats: l.yes } };
       if (l.lab === "magnet")
         return { ...base, minigame: "magnet-lab", hints: ["Nam châm chỉ hút đồ làm bằng sắt.", "Gỗ, nhựa, giấy, vàng, nhôm không bị hút.", `${object.name} ${l.yes ? "bị hút" : "không bị hút"}.`], payload: { object, magnetic: l.yes } };
+      if (l.lab === "light")
+        return { ...base, minigame: "light-lab", hints: ["Kính, nước trong, ni lông trong cho ánh sáng đi qua.", "Gỗ, giấy dày, sắt, đá chắn ánh sáng và tạo bóng.", `${object.name} ${l.yes ? "cho ánh sáng đi qua" : "chắn ánh sáng"}.`], payload: { object, transparent: l.yes } };
+      if (l.lab === "circuit")
+        return { ...base, minigame: "circuit-lab", hints: ["Kim loại (sắt, đồng, nhôm) dẫn điện.", "Nhựa, gỗ, cao su, giấy, thủy tinh không dẫn điện.", `${object.name} ${l.yes ? "dẫn điện — đèn sáng" : "không dẫn điện — đèn tắt"}.`], payload: { object, conducts: l.yes } };
       return { ...base, minigame: "melt-lab", hints: ["Nước đá, kem, bơ, sô-cô-la, sáp dễ tan khi gặp nóng.", "Đá, sắt, gỗ, vải không tan vì chút nóng như vậy.", `${object.name} ${l.yes ? "tan chảy" : "vẫn cứng"}.`], payload: { object, melts: l.yes, ...(l.heat === "fire" ? { heat: "fire" as const } : {}) } };
     }
     case "body":
@@ -664,7 +670,7 @@ const LINE_PART = /^tia\s*số\s*:\s*(\d{1,5})$/iu;
 /** "ghép: m-è-o / é, e" — thẻ theo thứ tự, sau dấu / là thẻ nhiễu. */
 /** "tô phân số: 3/4" (bánh chia 4) hoặc "tô phân số: 1/2 trên 8" (bánh chia 8). */
 /** "thí nghiệm: nổi / khúc gỗ", "không hút / nhẫn vàng", "tan chảy / cây nến / gần lửa". */
-const LAB_PART = /^thí\s*nghiệm\s*:\s*(nổi|chìm|hút|không\s*hút|tan(?:\s*chảy)?|không\s*tan(?:\s*chảy)?)\s*\/\s*([^/]+?)(?:\s*\/\s*(gần\s*lửa|dưới\s*nắng))?$/iu;
+const LAB_PART = /^thí\s*nghiệm\s*:\s*(nổi|chìm|hút|không\s*hút|tan(?:\s*chảy)?|không\s*tan(?:\s*chảy)?|trong\s*suốt|chắn\s*sáng|dẫn\s*điện|không\s*dẫn\s*điện)\s*\/\s*([^/]+?)(?:\s*\/\s*(gần\s*lửa|dưới\s*nắng))?$/iu;
 /** "cơ thể: mũi, tai, đầu gối". */
 const BODY_PART_RE = /^cơ\s*thể\s*:\s*(.+)$/iu;
 /** "bảng số: 41-70 / tìm 57" hoặc "bảng số: 1-30 / đếm thêm 5 (từ 3)". */
@@ -749,8 +755,8 @@ export function parsePastedQuestions(text: string, set?: { setId: string; setNam
     const labM = rest.length === 1 ? LAB_PART.exec(rest[0]) : null;
     if (labM) {
       const word = labM[1]!.toLocaleLowerCase("vi").replace(/\s+/g, " ");
-      const kind = word === "nổi" || word === "chìm" ? "float" : word.includes("hút") ? "magnet" : "melt";
-      const yes = !word.startsWith("không") && word !== "chìm";
+      const kind = word === "nổi" || word === "chìm" ? "float" : word.includes("hút") ? "magnet" : word.includes("sáng") || word.includes("suốt") ? "light" : word.includes("điện") ? "circuit" : "melt";
+      const yes = !word.startsWith("không") && word !== "chìm" && word !== "chắn sáng";
       const lab: CustomLab = { lab: kind, name: labM[2]!.trim(), yes, ...(kind === "melt" && labM[3]?.toLocaleLowerCase("vi").startsWith("gần") ? { heat: "fire" as const } : {}) };
       q = { ...base, prompt: prompt || labPrompt(lab), kind: "lab", answers: [], lab };
     } else if (bodyM) {
