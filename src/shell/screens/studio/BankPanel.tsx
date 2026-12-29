@@ -4,6 +4,7 @@ import type { CustomQuestion } from "../../../content/custom";
 import { getSubjects } from "../../../content/registry";
 import type { Tier } from "../../../content/types";
 import { bankQuestions, bankRegions } from "./bankSet";
+import { answerSummary } from "./draft";
 
 const TIERS: Tier[] = ["mam", "choi", "tan"];
 const COUNTS = [6, 10, 15];
@@ -59,9 +60,9 @@ export function BankPanel({ onAdd }: { onAdd(qs: Omit<CustomQuestion, "id">[]): 
           </label>
         </div>
         <ol className="studio-math-preview studio-bank-preview" aria-label={t("studio.bankPreview")}>
-          {questions.map((q) => (
-            <li key={q.prompt}>
-              {q.prompt} <strong>{q.answers[0]}</strong>
+          {questions.map((q, i) => (
+            <li key={`${i}:${q.prompt}`}>
+              {q.prompt} <strong>{answerSummary({ id: "preview", ...q })}</strong>
             </li>
           ))}
         </ol>

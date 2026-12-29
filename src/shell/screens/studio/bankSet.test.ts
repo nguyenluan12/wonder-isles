@@ -61,6 +61,15 @@ describe("bankQuestions", () => {
     expect(previewItem({ id: "x", ...en })!.payload).toMatchObject({ lang: "en-US", say: en.spell!.letters.join("") });
   });
 
+  it("copies pick-them-all questions as card words, keeping which are right and the scene picture", () => {
+    const qs = (["mam", "choi", "tan"] as const).flatMap((tier) => bankRegions(SUBJECTS, tier).flatMap((r) => bankQuestions(SUBJECTS, r.region.id, tier, 500, 1))).filter((q) => q.kind === "pick");
+    expect(qs.length).toBeGreaterThanOrEqual(30);
+    for (const q of qs) expect(questionProblem({ id: "x", ...q })).toBeNull();
+    const rain = qs.find((q) => q.pick!.right.includes("Cái ô"))!;
+    expect(rain).toMatchObject({ image: "rain", pick: { right: expect.arrayContaining(["Cái ô", "Đôi ủng"]), wrong: expect.arrayContaining(["Kính râm"]) } });
+    expect(previewItem({ id: "x", ...rain })!.minigame).toBe("pick-all");
+  });
+
   it("copies thermometer readings too, keeping the scale and a hint picture the studio knows", () => {
     const qs = bankQuestions(SUBJECTS, "vuon-nhiet-do", "tan", 40, 2);
     const thermo = qs.filter((q) => q.kind === "thermo");

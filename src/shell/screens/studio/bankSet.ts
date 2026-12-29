@@ -1,10 +1,10 @@
 import { assetDef } from "../../../assets/theme";
 import { questionProblem, type CustomQuestion } from "../../../content/custom";
-import type { Card, ClockSetPayload, SpellWordPayload, TapCountPayload, DragMatchPayload, Item, MultipleChoicePayload, OrderSequencePayload, Region, SortBinsPayload, SubjectModule, ThermometerReadPayload, Tier } from "../../../content/types";
+import type { Card, ClockSetPayload, PickAllPayload, SpellWordPayload, TapCountPayload, DragMatchPayload, Item, MultipleChoicePayload, OrderSequencePayload, Region, SortBinsPayload, SubjectModule, ThermometerReadPayload, Tier } from "../../../content/types";
 import { thermoContext } from "../../../content/thermo";
 import { mulberry32, shuffle } from "../../../lib/random";
 
-const COPYABLE = new Set(["multiple-choice", "thermometer-read", "clock-set", "order-sequence", "drag-match", "memory-flip", "sort-bins", "tap-count", "spell-word"]);
+const COPYABLE = new Set(["multiple-choice", "thermometer-read", "clock-set", "order-sequence", "drag-match", "memory-flip", "sort-bins", "tap-count", "spell-word", "pick-all"]);
 const usable = (s: SubjectModule, region: Region, tier: Tier) => (s.items ?? []).filter((i) => COPYABLE.has(i.minigame) && i.tier === tier && region.skills.includes(i.skillId));
 
 /** Chữ của một thẻ: chữ có sẵn, không thì tên hình. Thẻ lặp hình nhiều lần (3 quả táo) không chép được → null. */
@@ -22,6 +22,13 @@ function structuredQuestion(item: Item): Omit<CustomQuestion, "id"> | null {
   if (item.minigame === "spell-word") {
     const p = item.payload as SpellWordPayload;
     return { kind: "spell", prompt: item.prompt, answers: [], ...(p.asset ? { image: p.asset } : {}), spell: { letters: [...p.letters], distractors: [...(p.distractors ?? [])] }, ...(p.lang === "en-US" ? { lang: "en-US" as const } : {}) };
+  }
+  if (item.minigame === "pick-all") {
+    const p = item.payload as PickAllPayload;
+    const words = p.cards.map((c) => ({ ok: c.ok, text: c.text ?? (c.asset ? assetDef(c.asset).label : null) }));
+    if (words.some((w) => !w.text)) return null;
+    const list = (ok: boolean) => words.filter((w) => w.ok === ok).map((w) => w.text!);
+    return { kind: "pick", prompt: item.prompt, answers: [], ...(p.scene ? { image: p.scene } : {}), pick: { right: list(true), wrong: list(false) }, ...english(item) };
   }
   if (item.minigame === "order-sequence") {
     const p = item.payload as OrderSequencePayload;
