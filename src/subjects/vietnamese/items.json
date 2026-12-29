@@ -21583,5 +21583,178 @@
         }
       ]
     }
+  },
+  {
+    "id": "vi.tan.176",
+    "skillId": "vi.tones",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Xếp các từ theo dấu thanh của tiếng thứ nhất: dấu hỏi hay dấu ngã?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc to tiếng đầu tiên, nghe giọng đi lên rồi gãy (ngã) hay đi xuống rồi lên (hỏi).",
+      "“Củ”, “chuyển” mang dấu hỏi; “sữa”, “mũ” mang dấu ngã.",
+      "Hỏi: củ khoai, chuyển động · Ngã: sữa tươi, mũ len"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "hoi",
+          "label": "Dấu hỏi"
+        },
+        {
+          "id": "nga",
+          "label": "Dấu ngã"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "text": "củ khoai"
+          },
+          "bin": "hoi"
+        },
+        {
+          "card": {
+            "text": "sữa tươi"
+          },
+          "bin": "nga"
+        },
+        {
+          "card": {
+            "text": "chuyển động"
+          },
+          "bin": "hoi"
+        },
+        {
+          "card": {
+            "text": "mũ len"
+          },
+          "bin": "nga"
+        },
+        {
+          "card": {
+            "text": "nghỉ ngơi"
+          },
+          "bin": "hoi"
+        },
+        {
+          "card": {
+            "text": "đã xong"
+          },
+          "bin": "nga"
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.tan.177",
+    "skillId": "vi.tones",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "pick-all",
+    "prompt": "Chọn TẤT CẢ từ viết đúng dấu thanh, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc to từng từ, nghe kỹ dấu thanh.",
+      "“Sửa chữa” (sửa xe) khác “sữa” (uống).",
+      "Đúng: sửa chữa, nghĩ ngợi, ngẫm nghĩ."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "text": "sửa chữa",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "nghĩ ngợi",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "text": "ngẩm nghĩ",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "text": "ngẫm nghĩ",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "text": "sữa chữa",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.tan.178",
+    "skillId": "vi.rhymes",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "pick-all",
+    "prompt": "Chọn TẤT CẢ tiếng có vần “ương”, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vần “ương” có trong “trường”, “đường”.",
+      "“Trăng” có vần “ăng”, không phải “ương”.",
+      "Chọn: trường, gương, phượng."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "text": "trường",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "gương",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "text": "trăng",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "text": "phượng",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "text": "vòng",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.tan.179",
+    "skillId": "vi.reading",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Đọc truyện rồi sắp xếp diễn biến: Cáo khen Quạ hát hay. Quạ mở miệng kêu “quạ quạ”. Miếng thịt rơi xuống. Cáo đớp lấy rồi chạy mất.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Truyện bắt đầu từ lời khen của Cáo.",
+      "Quạ mở miệng thì miếng thịt mới rơi.",
+      "Cáo khen → Quạ kêu → thịt rơi → Cáo đớp lấy"
+    ],
+    "payload": {
+      "tokens": [
+        "Cáo khen Quạ hát hay",
+        "Quạ mở miệng kêu “quạ quạ”",
+        "Miếng thịt rơi xuống",
+        "Cáo đớp lấy rồi chạy mất"
+      ],
+      "lang": "vi-VN"
+    }
   }
 ]

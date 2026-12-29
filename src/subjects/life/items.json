@@ -20938,5 +20938,295 @@
         "shoulder"
       ]
     }
+  },
+  {
+    "id": "life.mam.386",
+    "skillId": "life.community",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "drag-match",
+    "prompt": "Mỗi người làm việc ở đâu? Ghép cho đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem mỗi người hay ở đâu khi làm việc.",
+      "Bác sĩ chữa bệnh ở bệnh viện.",
+      "Bác sĩ – bệnh viện · Cô giáo – trường học · Lính cứu hỏa – xe cứu hỏa"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "asset": "doctor"
+          },
+          "right": {
+            "asset": "hospital"
+          }
+        },
+        {
+          "left": {
+            "asset": "teacher"
+          },
+          "right": {
+            "asset": "school"
+          }
+        },
+        {
+          "left": {
+            "asset": "firefighter"
+          },
+          "right": {
+            "asset": "fire-engine"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.mam.387",
+    "skillId": "life.community",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "drag-match",
+    "prompt": "Mỗi người làm ra thứ gì? Ghép cho đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem mỗi người làm công việc gì.",
+      "Bác nông dân trồng lúa.",
+      "Nông dân – hạt gạo · Đầu bếp – cái chảo · Chú công an – xe công an"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "asset": "farmer"
+          },
+          "right": {
+            "asset": "rice"
+          }
+        },
+        {
+          "left": {
+            "asset": "cook"
+          },
+          "right": {
+            "asset": "pan"
+          }
+        },
+        {
+          "left": {
+            "asset": "police"
+          },
+          "right": {
+            "asset": "police-car"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.mam.388",
+    "skillId": "life.family",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "order-sequence",
+    "prompt": "Xếp các người trong nhà từ nhỏ tuổi nhất tới lớn tuổi nhất nhé (chạm để nghe):",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Em bé còn bé xíu.",
+      "Ông bà lớn tuổi hơn bố mẹ.",
+      "Em bé → bạn nhỏ → mẹ → bà"
+    ],
+    "payload": {
+      "tokens": [
+        "Em bé",
+        "Bạn nhỏ",
+        "Mẹ",
+        "Bà"
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "life.mam.389",
+    "skillId": "life.family",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "pick-all",
+    "prompt": "Chạm vào TẤT CẢ việc em có thể giúp bố mẹ ở nhà, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Việc vừa sức em, không nguy hiểm.",
+      "Bật bếp, cầm dao là việc của người lớn.",
+      "Chọn: cất đồ chơi, tưới cây, xếp dép."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "text": "Cất đồ chơi gọn gàng",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "Tưới cây",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "text": "Bật bếp ga",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "text": "Xếp dép ngay ngắn",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "text": "Cầm dao thái rau",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.mam.390",
+    "skillId": "life.health",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "order-sequence",
+    "prompt": "Xếp các bước đánh răng cho đúng nhé (chạm để nghe):",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Trước khi chải phải có kem đánh răng.",
+      "Chải xong mới súc miệng.",
+      "Lấy kem → chải răng → súc miệng → rửa bàn chải"
+    ],
+    "payload": {
+      "tokens": [
+        "Lấy kem lên bàn chải",
+        "Chải răng thật kỹ",
+        "Súc miệng bằng nước sạch",
+        "Rửa sạch bàn chải"
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "life.mam.391",
+    "skillId": "life.health",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "pick-all",
+    "prompt": "Chạm vào TẤT CẢ thứ giúp em sạch sẽ, khỏe mạnh, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Thứ giúp giữ vệ sinh cơ thể.",
+      "Kẹo và nước ngọt làm sâu răng.",
+      "Chọn: bàn chải, xà phòng, giường ngủ đủ giấc."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "asset": "toothbrush",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "asset": "soap",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "asset": "candy",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "asset": "bed",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "asset": "soda",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.tan.378",
+    "skillId": "life.body",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp đường đi của thức ăn trong cơ thể:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Thức ăn vào miệng trước tiên.",
+      "Từ dạ dày, thức ăn xuống ruột.",
+      "Miệng → thực quản → dạ dày → ruột non → ruột già"
+    ],
+    "payload": {
+      "tokens": [
+        "Miệng",
+        "Thực quản",
+        "Dạ dày",
+        "Ruột non",
+        "Ruột già"
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "life.tan.379",
+    "skillId": "life.body",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "drag-match",
+    "prompt": "Ghép mỗi cơ quan với việc nó làm:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Mỗi cơ quan có một nhiệm vụ riêng.",
+      "Tim bơm máu; phổi giúp thở.",
+      "Tim – bơm máu · Phổi – hít thở · Dạ dày – nghiền thức ăn · Não – suy nghĩ"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "Tim"
+          },
+          "right": {
+            "text": "Bơm máu đi khắp cơ thể"
+          }
+        },
+        {
+          "left": {
+            "text": "Phổi"
+          },
+          "right": {
+            "text": "Hít khí vào, thở khí ra"
+          }
+        },
+        {
+          "left": {
+            "text": "Dạ dày"
+          },
+          "right": {
+            "text": "Nghiền nhỏ thức ăn"
+          }
+        },
+        {
+          "left": {
+            "text": "Não"
+          },
+          "right": {
+            "text": "Suy nghĩ, điều khiển cơ thể"
+          }
+        }
+      ]
+    }
   }
 ]

@@ -22258,5 +22258,69 @@
       "melts": false,
       "misconceptionTag": "heat.state"
     }
+  },
+  {
+    "id": "ph.tan.131",
+    "skillId": "phys.density",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Thả vào chậu nước: vật nào nổi, vật nào chìm?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật nhẹ hơn nước cùng thể tích thì nổi.",
+      "Gỗ, nhựa rỗng, xốp nổi; sắt, đá, thủy tinh đặc chìm.",
+      "Nổi: khúc gỗ, miếng xốp, chai nhựa rỗng · Chìm: đinh sắt, hòn sỏi, viên bi thủy tinh"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "noi",
+          "label": "Nổi"
+        },
+        {
+          "id": "chim",
+          "label": "Chìm"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "text": "Khúc gỗ"
+          },
+          "bin": "noi"
+        },
+        {
+          "card": {
+            "text": "Đinh sắt"
+          },
+          "bin": "chim"
+        },
+        {
+          "card": {
+            "text": "Miếng xốp"
+          },
+          "bin": "noi"
+        },
+        {
+          "card": {
+            "text": "Hòn sỏi"
+          },
+          "bin": "chim"
+        },
+        {
+          "card": {
+            "text": "Chai nhựa rỗng có nắp"
+          },
+          "bin": "noi"
+        },
+        {
+          "card": {
+            "text": "Viên bi thủy tinh"
+          },
+          "bin": "chim"
+        }
+      ]
+    }
   }
 ]
