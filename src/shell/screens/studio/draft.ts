@@ -168,6 +168,7 @@ export function labAnswerText(l: CustomLab): string {
   if (l.lab === "magnet") return l.yes ? "bị hút" : "không bị hút";
   if (l.lab === "light") return l.yes ? "trong suốt" : "chắn sáng";
   if (l.lab === "circuit") return l.yes ? "dẫn điện" : "không dẫn điện";
+  if (l.lab === "absorb") return l.yes ? "thấm nước" : "không thấm nước";
   return l.yes ? "tan chảy" : "vẫn cứng";
 }
 

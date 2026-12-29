@@ -624,9 +624,9 @@
     "bodyParts": "Các bộ phận cơ thể",
     "bodySheet": "Khoanh tròn trên hình: {{parts}}.",
     "kind_lab": "Thí nghiệm",
-    "help_lab": "Bé đoán vật nổi hay chìm, bị nam châm hút, tan chảy, cho ánh sáng đi qua, dẫn điện — rồi xem thí nghiệm",
+    "help_lab": "Bé đoán vật nổi hay chìm, bị nam châm hút, tan chảy, cho ánh sáng đi qua, dẫn điện, thấm nước — rồi xem thí nghiệm",
     "problem_lab": "Chọn loại thí nghiệm và gõ tên vật.",
-    "pasteEx_lab": "| thí nghiệm: nổi / khúc gỗ — hoặc chìm, hút, không hút, tan chảy, không tan (thêm “/ gần lửa”), trong suốt, chắn sáng, dẫn điện, không dẫn điện",
+    "pasteEx_lab": "| thí nghiệm: nổi / khúc gỗ — hoặc chìm, hút, không hút, tan chảy, không tan (thêm “/ gần lửa”), trong suốt, chắn sáng, dẫn điện, không dẫn điện, thấm nước, không thấm",
     "labKind": "Loại thí nghiệm",
     "lab_float": "Nổi hay chìm",
     "lab_magnet": "Nam châm hút",
@@ -835,7 +835,9 @@
     "help_punct": "Gõ câu có đủ dấu; bé thấy câu không dấu và chọn dấu đặt vào chỗ trống sau chữ",
     "problem_punct": "Gõ một câu 2–14 chữ có ít nhất một dấu (. , ? ! :), không để hai dấu liền nhau hay dấu ở đầu câu.",
     "pasteEx_punct": "| dấu câu: Mẹ ơi, con đi học nhé.",
-    "punctText": "Câu có đủ dấu câu:"
+    "punctText": "Câu có đủ dấu câu:",
+    "lab_absorb": "Thấm nước",
+    "labNameEx_absorb": "tờ giấy"
   },
   "guide": {
     "title": "Góc phụ huynh có gì?",

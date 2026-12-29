@@ -1031,6 +1031,15 @@ describe("science lab questions (float or sink, magnet, melt)", () => {
     for (const item of [float, magnet, melt, light, circuit]) expect(validateItem(item).ok).toBe(true);
   });
 
+  it("has a water lab: soaks up water or not; pasted as `thấm nước` / `không thấm`", () => {
+    const sock = previewItem(labQ({ lab: "absorb", name: "chiếc tất", yes: true }, "sock"))!;
+    expect(sock).toMatchObject({ minigame: "absorb-lab", payload: { object: { asset: "sock", name: "Chiếc tất" }, absorbs: true } });
+    expect(validateItem(sock).ok).toBe(true);
+    expect(labPrompt({ lab: "absorb", name: "chiếc tất", yes: true })).toMatch(/Nhỏ nước lên chiếc tất/);
+    const r = parsePastedQuestions("| thí nghiệm: thấm nước / tờ giấy\n| thí nghiệm: không thấm / chiếc ô");
+    expect(r.questions.map((q) => q.lab)).toEqual([{ lab: "absorb", name: "tờ giấy", yes: true }, { lab: "absorb", name: "chiếc ô", yes: false }]);
+  });
+
   it("needs a lab and the thing's name", () => {
     expect(questionProblem(labQ({ lab: "float", name: "khúc gỗ", yes: true }))).toBeNull();
     expect(questionProblem(labQ({ lab: "float", name: " ", yes: true }))).toBe("lab");
