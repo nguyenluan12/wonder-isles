@@ -23016,5 +23016,425 @@
         }
       ]
     }
+  },
+  {
+    "id": "vi.mam.167",
+    "skillId": "vi.folk",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "drag-match",
+    "prompt": "Nối mỗi câu đố với quả đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe kỹ màu áo và hình dáng của quả.",
+      "Ruột đỏ hạt đen là dưa hấu; cong cong như trăng là chuối.",
+      "Ruột đỏ, hạt đen → dưa hấu · Nhiều mắt, đầu đội vương miện → dứa · Cong cong, chín vàng → chuối"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "Da xanh, ruột đỏ, hạt đen"
+          },
+          "right": {
+            "asset": "watermelon"
+          }
+        },
+        {
+          "left": {
+            "text": "Áo vàng, nhiều mắt, đầu đội vương miện"
+          },
+          "right": {
+            "asset": "pineapple"
+          }
+        },
+        {
+          "left": {
+            "text": "Cong cong như trăng, chín vàng"
+          },
+          "right": {
+            "asset": "banana"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.mam.168",
+    "skillId": "vi.folk",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "order-sequence",
+    "prompt": "Xếp lại bài đồng dao “Con mèo mà trèo cây cau” cho đúng nhé — chạm vào câu để nghe:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bài bắt đầu bằng “Con mèo mà trèo cây cau”.",
+      "Đọc to từng câu, câu nào nghe tiếp nối được câu trước?",
+      "Con mèo mà trèo cây cau → Hỏi thăm chú chuột đi đâu vắng nhà → Chú chuột đi chợ đường xa → Mua mắm mua muối giỗ cha chú mèo"
+    ],
+    "payload": {
+      "tokens": [
+        "Con mèo mà trèo cây cau",
+        "Hỏi thăm chú chuột đi đâu vắng nhà",
+        "Chú chuột đi chợ đường xa",
+        "Mua mắm mua muối giỗ cha chú mèo"
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "vi.mam.169",
+    "skillId": "vi.folk",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "order-sequence",
+    "prompt": "Xếp lại bài đồng dao “Bắc kim thang” cho đúng nhé — chạm vào câu để nghe:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bài bắt đầu bằng tên bài: “Bắc kim thang…”.",
+      "Đọc to từng câu, câu nào nghe tiếp nối được câu trước?",
+      "Bắc kim thang cà lang bí rợ → Cột qua kèo là kèo qua cột → Chú bán dầu qua cầu mà té → Chú bán ếch ở lại làm chi"
+    ],
+    "payload": {
+      "tokens": [
+        "Bắc kim thang cà lang bí rợ",
+        "Cột qua kèo là kèo qua cột",
+        "Chú bán dầu qua cầu mà té",
+        "Chú bán ếch ở lại làm chi"
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "vi.choi.191",
+    "skillId": "vi.folk",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "drag-match",
+    "prompt": "Ghép hai vế cho thành câu tục ngữ đúng!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc vế đầu, nghĩ xem câu quen thuộc nói tiếp thế nào.",
+      "“Lá lành” đi với “đùm lá rách”.",
+      "Lá lành → đùm lá rách · Gần mực thì đen → gần đèn thì sáng · Một cây làm chẳng nên non → ba cây chụm lại nên hòn núi cao"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "Lá lành"
+          },
+          "right": {
+            "text": "đùm lá rách"
+          }
+        },
+        {
+          "left": {
+            "text": "Gần mực thì đen"
+          },
+          "right": {
+            "text": "gần đèn thì sáng"
+          }
+        },
+        {
+          "left": {
+            "text": "Một cây làm chẳng nên non"
+          },
+          "right": {
+            "text": "ba cây chụm lại nên hòn núi cao"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.choi.192",
+    "skillId": "vi.folk",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "sort-bins",
+    "prompt": "Câu nào là lời khen, câu nào là lời chê?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem nếu ai nói câu đó về em, em thấy vui hay buồn.",
+      "Chăm như ong, khỏe như voi là khen; chậm như rùa là chê.",
+      "Khen: Chăm như ong, Khỏe như voi, Hiền như bụt · Chê: Chậm như rùa, Nhát như cáy"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "khen",
+          "label": "Lời khen",
+          "asset": "ui-check"
+        },
+        {
+          "id": "che",
+          "label": "Lời chê",
+          "asset": "ui-cross"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "text": "Chăm như ong"
+          },
+          "bin": "khen",
+          "errorTag": "vi.idiom"
+        },
+        {
+          "card": {
+            "text": "Khỏe như voi"
+          },
+          "bin": "khen",
+          "errorTag": "vi.idiom"
+        },
+        {
+          "card": {
+            "text": "Hiền như bụt"
+          },
+          "bin": "khen",
+          "errorTag": "vi.idiom"
+        },
+        {
+          "card": {
+            "text": "Chậm như rùa"
+          },
+          "bin": "che",
+          "errorTag": "vi.idiom"
+        },
+        {
+          "card": {
+            "text": "Nhát như cáy"
+          },
+          "bin": "che",
+          "errorTag": "vi.idiom"
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.choi.193",
+    "skillId": "vi.folk",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "pick-all",
+    "prompt": "Chọn TẤT CẢ câu khuyên ta biết ơn, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Biết ơn là nhớ đến người đã giúp mình, làm ra thứ mình đang có.",
+      "Nhớ nguồn, nhớ kẻ trồng cây, nhớ công cha nghĩa mẹ.",
+      "Chọn: Uống nước nhớ nguồn, Ăn quả nhớ kẻ trồng cây, Công cha như núi Thái Sơn."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "text": "Uống nước nhớ nguồn",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "Chuồn chuồn bay thấp thì mưa",
+          "ok": false
+        },
+        {
+          "id": "c2",
+          "text": "Ăn quả nhớ kẻ trồng cây",
+          "ok": true
+        },
+        {
+          "id": "c3",
+          "text": "Công cha như núi Thái Sơn",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "text": "Có công mài sắt, có ngày nên kim",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.tan.180",
+    "skillId": "vi.folk",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Xếp mỗi câu tục ngữ vào đúng chủ đề:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu về thời tiết nói chuyện mưa nắng; câu về lao động nói chuyện làm ruộng; câu về đạo lí dạy cách đối xử.",
+      "Chuồn chuồn bay thấp là thời tiết; tấc đất tấc vàng là lao động; lá lành đùm lá rách là đạo lí.",
+      "Thời tiết: Chuồn chuồn bay thấp thì mưa, Ráng mỡ gà có nhà thì giữ · Lao động: Tấc đất tấc vàng, Nhất nước nhì phân tam cần tứ giống · Đạo lí: Uống nước nhớ nguồn, Lá lành đùm lá rách"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "tt",
+          "label": "Thời tiết"
+        },
+        {
+          "id": "ld",
+          "label": "Lao động"
+        },
+        {
+          "id": "dl",
+          "label": "Đạo lí"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "text": "Chuồn chuồn bay thấp thì mưa"
+          },
+          "bin": "tt",
+          "errorTag": "vi.proverb"
+        },
+        {
+          "card": {
+            "text": "Ráng mỡ gà, có nhà thì giữ"
+          },
+          "bin": "tt",
+          "errorTag": "vi.proverb"
+        },
+        {
+          "card": {
+            "text": "Tấc đất tấc vàng"
+          },
+          "bin": "ld",
+          "errorTag": "vi.proverb"
+        },
+        {
+          "card": {
+            "text": "Nhất nước, nhì phân, tam cần, tứ giống"
+          },
+          "bin": "ld",
+          "errorTag": "vi.proverb"
+        },
+        {
+          "card": {
+            "text": "Uống nước nhớ nguồn"
+          },
+          "bin": "dl",
+          "errorTag": "vi.proverb"
+        },
+        {
+          "card": {
+            "text": "Lá lành đùm lá rách"
+          },
+          "bin": "dl",
+          "errorTag": "vi.proverb"
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.tan.181",
+    "skillId": "vi.folk",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Xếp lại bài ca dao về công cha nghĩa mẹ cho đúng:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Ca dao lục bát: câu 6 tiếng rồi câu 8 tiếng, nói về cha trước rồi đến mẹ.",
+      "Đọc to từng câu, câu nào nghe tiếp nối được câu trước?",
+      "Công cha như núi Thái Sơn → Nghĩa mẹ như nước trong nguồn chảy ra → Một lòng thờ mẹ kính cha → Cho tròn chữ hiếu mới là đạo con"
+    ],
+    "payload": {
+      "tokens": [
+        "Công cha như núi Thái Sơn",
+        "Nghĩa mẹ như nước trong nguồn chảy ra",
+        "Một lòng thờ mẹ kính cha",
+        "Cho tròn chữ hiếu mới là đạo con"
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "vi.tan.182",
+    "skillId": "vi.folk",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "drag-match",
+    "prompt": "Nối mỗi thành ngữ với nghĩa của nó:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Hình dung cảnh trong thành ngữ rồi nghĩ xem nó giống chuyện gì của con người.",
+      "Ếch ngồi đáy giếng chỉ thấy bầu trời bằng miệng giếng.",
+      "Ếch ngồi đáy giếng → biết ít mà tưởng mình giỏi · Đàn gảy tai trâu → nói điều hay với người không hiểu · Nước đổ đầu vịt → nhắc mãi mà không nghe"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "Ếch ngồi đáy giếng"
+          },
+          "right": {
+            "text": "Biết ít mà tưởng mình giỏi"
+          }
+        },
+        {
+          "left": {
+            "text": "Đàn gảy tai trâu"
+          },
+          "right": {
+            "text": "Nói điều hay với người không hiểu"
+          }
+        },
+        {
+          "left": {
+            "text": "Nước đổ đầu vịt"
+          },
+          "right": {
+            "text": "Nhắc mãi mà không nghe"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.tan.183",
+    "skillId": "vi.folk",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "pick-all",
+    "prompt": "Chọn TẤT CẢ thành ngữ so sánh (có từ “như”), rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Thành ngữ so sánh so một người, một vật với một thứ khác.",
+      "Tìm câu có từ “như”.",
+      "Chọn: Đẹp như tiên, Trắng như tuyết, Nhanh như cắt."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "text": "Đẹp như tiên",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "Ăn quả nhớ kẻ trồng cây",
+          "ok": false
+        },
+        {
+          "id": "c2",
+          "text": "Trắng như tuyết",
+          "ok": true
+        },
+        {
+          "id": "c3",
+          "text": "Lá lành đùm lá rách",
+          "ok": false
+        },
+        {
+          "id": "c4",
+          "text": "Nhanh như cắt",
+          "ok": true
+        }
+      ]
+    }
   }
 ]
