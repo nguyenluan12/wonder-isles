@@ -24339,5 +24339,108 @@
       ],
       "lang": "en-US"
     }
+  },
+  {
+    "id": "en.mam.255",
+    "skillId": "en.numbers",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "ten-frame",
+    "prompt": "Đặt three apples — 3 quả táo — vào khung nhé! Chạm vào ô trống.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "'three' là số 3.",
+      "Vừa chạm vừa đếm: one, two, three!",
+      "Đặt 3 quả táo rồi bấm Done."
+    ],
+    "payload": {
+      "frames": 1,
+      "given": 0,
+      "target": 3,
+      "lang": "en-US",
+      "asset": "apple"
+    }
+  },
+  {
+    "id": "en.mam.256",
+    "skillId": "en.numbers",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "ten-frame",
+    "prompt": "Đặt five stars — 5 ngôi sao — vào khung nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "'five' là số 5.",
+      "Đếm: one, two, three, four, five!",
+      "Đầy hàng trên là 5. Đặt xong thì bấm Done."
+    ],
+    "payload": {
+      "frames": 1,
+      "given": 0,
+      "target": 5,
+      "lang": "en-US",
+      "asset": "star"
+    }
+  },
+  {
+    "id": "en.mam.257",
+    "skillId": "en.numbers",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "ten-frame",
+    "prompt": "Đặt seven fish — 7 con cá — vào khung nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "'seven' là số 7.",
+      "Đầy hàng trên là five, rồi six, seven ở hàng dưới.",
+      "Đặt 7 con cá rồi bấm Done."
+    ],
+    "payload": {
+      "frames": 1,
+      "given": 0,
+      "target": 7,
+      "lang": "en-US",
+      "asset": "fish"
+    }
+  },
+  {
+    "id": "en.choi.192",
+    "skillId": "en.numbers",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "ten-frame",
+    "prompt": "Khung có four dots — 4 chấm. Thêm chấm cho đủ ten — 10 nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "'ten' là số 10: khung đầy.",
+      "Đếm tiếp: five, six, seven…",
+      "4 + 6 = 10. Thêm 6 chấm rồi bấm Done."
+    ],
+    "payload": {
+      "frames": 1,
+      "given": 4,
+      "target": 10,
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.choi.193",
+    "skillId": "en.numbers",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "ten-frame",
+    "prompt": "Nine plus three — 9 + 3 = ? Khung đầu có 9 chấm, thêm 3 chấm nữa nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Lấp đầy khung đầu trước: ten!",
+      "9 thêm 1 là ten, còn 2 chấm sang khung sau.",
+      "9 + 3 = twelve (12). Thêm 3 chấm rồi bấm Done."
+    ],
+    "payload": {
+      "frames": 2,
+      "given": 9,
+      "target": 12,
+      "lang": "en-US"
+    }
   }
 ]
