@@ -57,6 +57,11 @@ export function DevGallery() {
         <TraceDemo letter="đ" hintLevel={2} />
         <TraceDemo letter="m" hintLevel={3} />
       </section>
+      <section className="dev-pick">
+        <h2>Chọn hết</h2>
+        <PickDemo hintLevel={0} />
+        <PickDemo hintLevel={3} />
+      </section>
       <section className="dev-fraction">
         <h2>Tô phân số</h2>
         <FractionDemo parts={8} num={3} den={4} shape="circle" />
@@ -199,6 +204,18 @@ function TapCountDemo() {
 function TraceDemo({ letter, hintLevel }: { letter: string; hintLevel: 2 | 3 }) {
   const { Component } = getPlugin("trace-letter");
   const item = { id: `dev.trace.${letter}`, skillId: "vi.letters", tier: "mam", difficulty: 1, minigame: "trace-letter", prompt: "?", hints: ["", "", ""], payload: { letter } };
+  return <Component item={item as never} tier="mam" hintLevel={hintLevel} onAnswer={() => undefined} />;
+}
+
+function PickDemo({ hintLevel }: { hintLevel: 0 | 3 }) {
+  const { Component } = getPlugin("pick-all");
+  const cards = [
+    { id: "a", asset: "umbrella", text: "Cái ô", ok: true },
+    { id: "b", asset: "boots", text: "Đôi ủng", ok: true },
+    { id: "c", asset: "sunglasses", text: "Kính râm", ok: false },
+    { id: "d", asset: "swimsuit", text: "Đồ bơi", ok: false },
+  ];
+  const item = { id: `dev.pick.${hintLevel}`, skillId: "life.weather", tier: "mam", difficulty: 1, minigame: "pick-all", prompt: "?", hints: ["", "", ""], payload: { scene: "rain", cards } };
   return <Component item={item as never} tier="mam" hintLevel={hintLevel} onAnswer={() => undefined} />;
 }
 

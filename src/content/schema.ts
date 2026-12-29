@@ -34,6 +34,7 @@ export const MiniGameTypeSchema = z.enum([
   "spell-word",
   "circuit-lab",
   "fraction-shade",
+  "pick-all",
 ]);
 
 /** Một nhóm hình lặp lại, vd. 3 quả táo. */

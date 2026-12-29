@@ -315,7 +315,9 @@
     "electric_insulator": "Nghĩ vật cách điện (nhựa, gỗ, cao su…) cũng dẫn điện",
     "electric_conductor": "Chưa nhận ra kim loại dẫn điện",
     "fraction_shade": "Tô chưa đúng số phần của phân số",
-    "fraction_equivalent": "Chưa hiểu phân số bằng nhau (1/2 của 8 phần là 4 phần)"
+    "fraction_equivalent": "Chưa hiểu phân số bằng nhau (1/2 của 8 phần là 4 phần)",
+    "pick_missed": "Chọn chưa đủ (còn sót thứ đúng)",
+    "weather_dress": "Chọn đồ chưa hợp thời tiết"
   },
   "minigame": {
     "listenAgain": "Nghe lại",
@@ -972,7 +974,9 @@
     "electric_insulator": "Nhìn dây điện trong nhà cùng con: lõi đồng bên trong dẫn điện, lớp nhựa bên ngoài để chặn điện, giữ tay mình an toàn.",
     "electric_conductor": "Cùng con phân loại đồ trong bếp: thìa, nồi, chìa khóa bằng kim loại (dẫn điện) và bát nhựa, đũa gỗ (cách điện). Nhắc con không bao giờ chọc đồ kim loại vào ổ điện.",
     "fraction_shade": "Cắt bánh mì hoặc gấp tờ giấy thành các phần bằng nhau. Hỏi con: muốn lấy 3/4 thì chia mấy phần, lấy mấy phần?",
-    "fraction_equivalent": "Chia một cái bánh làm 8 miếng. Một nửa cái bánh là mấy miếng? Cùng con đếm: 1/2 = 4/8."
+    "fraction_equivalent": "Chia một cái bánh làm 8 miếng. Một nửa cái bánh là mấy miếng? Cùng con đếm: 1/2 = 4/8.",
+    "pick_missed": "Chơi “tìm hết”: bày 6–8 món đồ, nhờ con nhặt TẤT CẢ món dùng khi trời mưa (hoặc món ăn tốt cho răng). Xong hỏi lại: còn sót món nào không?",
+    "weather_dress": "Mỗi sáng nhìn trời cùng con rồi để con tự chọn đồ: nắng thì mũ, kính râm; mưa thì ô, ủng; lạnh thì áo ấm, khăn."
   },
   "assign": {
     "title": "Giao bài",

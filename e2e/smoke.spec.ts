@@ -79,6 +79,14 @@ async function answerUntil(page: Page, done: () => Promise<boolean>, maxTaps = 8
       await page.waitForTimeout(1000);
       continue;
     }
+    const pick = page.locator(".pick-all:not([data-solved])").first();
+    if (await pick.isVisible().catch(() => false)) {
+      for (const c of await pick.locator('.pick-card[data-right][aria-pressed="false"]').all()) await c.click();
+      for (const c of await pick.locator('.pick-card:not([data-right])[aria-pressed="true"]').all()) await c.click();
+      await pick.getByRole("button", { name: "Xong" }).click({ timeout: 2000 }).catch(() => {});
+      await page.waitForTimeout(150);
+      continue;
+    }
     const shade = page.locator(".fraction-shade:not([data-solved])").first();
     if (await shade.isVisible().catch(() => false)) {
       const need = Number(await shade.getAttribute("data-need"));

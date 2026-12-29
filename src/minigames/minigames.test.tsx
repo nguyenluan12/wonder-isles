@@ -1078,3 +1078,44 @@ describe("fraction-shade", () => {
     expect(document.querySelectorAll('[data-hint="true"]')).toHaveLength(1);
   });
 });
+
+describe("pick-all", () => {
+  const payload = {
+    scene: "rain",
+    cards: [
+      { id: "a", asset: "umbrella", text: "Ô", ok: true },
+      { id: "b", asset: "coat", text: "Áo mưa", ok: true },
+      { id: "c", asset: "sunglasses", text: "Kính râm", ok: false, errorTag: "weather.dress" },
+      { id: "d", asset: "boots", text: "Ủng", ok: true },
+    ],
+  };
+  const card = (name: string) => screen.getByRole("button", { name: new RegExp(name) });
+
+  it("toggles cards; Xong is right only with every right card and no wrong one", () => {
+    const { onAnswer } = renderPlugin(makeItem("pick-all", payload));
+    const done = screen.getByRole("button", { name: "Xong" });
+    expect(done).toBeDisabled();
+    fireEvent.click(card("Ô"));
+    fireEvent.click(card("Kính râm"));
+    expect(card("Kính râm")).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(done);
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "weather.dress" });
+    fireEvent.click(card("Kính râm"));
+    fireEvent.click(done);
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "pick.missed" });
+    fireEvent.click(card("Áo mưa"));
+    fireEvent.click(card("Ủng"));
+    fireEvent.click(done);
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: true });
+  });
+
+  it("drops a wrong card at hint 2 and lights the right ones still to pick at hint 3", () => {
+    const item = makeItem("pick-all", payload);
+    const { rerender, onAnswer } = renderPlugin(item, 2);
+    expect(screen.queryByRole("button", { name: /Kính râm/ })).toBeNull();
+    const { Component } = getPlugin("pick-all");
+    fireEvent.click(card("Ô"));
+    rerender(<Component item={item} tier="choi" hintLevel={3} onAnswer={onAnswer} />);
+    expect(document.querySelectorAll('[data-hint="true"]')).toHaveLength(2);
+  });
+});

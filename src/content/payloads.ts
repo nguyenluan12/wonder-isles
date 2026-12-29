@@ -91,6 +91,22 @@ export const MagnetLabPayloadSchema = z.object({
   misconceptionTag: z.string().min(1).optional(),
 });
 
+/** Chọn hết: 3–8 thẻ (hình và/hoặc chữ), ít nhất 2 thẻ đúng và 1 thẻ sai; bé chọn mọi thẻ đúng rồi bấm Xong. */
+export const PickAllPayloadSchema = z
+  .object({
+    scene: z.string().min(1).optional(),
+    cards: z
+      .array(
+        z
+          .object({ id: z.string().min(1), asset: z.string().min(1).optional(), text: z.string().min(1).optional(), ok: z.boolean(), errorTag: z.string().min(1).optional() })
+          .refine((c) => c.asset || c.text, "a card shows a picture or words"),
+      )
+      .min(3)
+      .max(8),
+  })
+  .refine((p) => p.cards.filter((c) => c.ok).length >= 2 && p.cards.some((c) => !c.ok), "at least two right cards and one wrong card")
+  .refine((p) => new Set(p.cards.map((c) => c.id)).size === p.cards.length, "card ids differ");
+
 /** Tô phân số: hình (bánh tròn / băng giấy) chia `parts` phần bằng nhau, bé tô num/den của hình; `parts` là bội của `den`. */
 export const FractionShadePayloadSchema = z
   .object({
@@ -335,4 +351,5 @@ export const PAYLOAD_SCHEMAS: Record<MiniGameType, z.ZodType> = {
   "spell-word": SpellWordPayloadSchema,
   "circuit-lab": CircuitLabPayloadSchema,
   "fraction-shade": FractionShadePayloadSchema,
+  "pick-all": PickAllPayloadSchema,
 };

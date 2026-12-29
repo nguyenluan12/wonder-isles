@@ -19401,5 +19401,728 @@
       ],
       "answerId": "a"
     }
+  },
+  {
+    "id": "life.mam.368",
+    "skillId": "life.weather",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "pick-all",
+    "prompt": "Trời mưa rồi! Chạm vào TẤT CẢ đồ em mang khi đi mưa, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Trời mưa thì cần thứ che mưa và giữ chân khô.",
+      "Ô che đầu, ủng giữ chân khô.",
+      "Chọn: Cái ô, Đôi ủng."
+    ],
+    "payload": {
+      "scene": "rain",
+      "cards": [
+        {
+          "id": "c0",
+          "asset": "umbrella",
+          "text": "Cái ô",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "asset": "boots",
+          "text": "Đôi ủng",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "asset": "sunglasses",
+          "text": "Kính râm",
+          "ok": false,
+          "errorTag": "weather.dress"
+        },
+        {
+          "id": "c3",
+          "asset": "swimsuit",
+          "text": "Đồ bơi",
+          "ok": false,
+          "errorTag": "weather.dress"
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.mam.369",
+    "skillId": "life.weather",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "pick-all",
+    "prompt": "Trời nắng to! Chạm vào TẤT CẢ đồ giúp em đỡ nắng, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nắng to thì che đầu và che mắt.",
+      "Mũ và kính râm giúp đỡ nắng.",
+      "Chọn: Mũ rộng vành, Kính râm."
+    ],
+    "payload": {
+      "scene": "sun",
+      "cards": [
+        {
+          "id": "c0",
+          "asset": "hat",
+          "text": "Mũ rộng vành",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "asset": "sunglasses",
+          "text": "Kính râm",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "asset": "gloves",
+          "text": "Găng tay len",
+          "ok": false,
+          "errorTag": "weather.dress"
+        },
+        {
+          "id": "c3",
+          "asset": "scarf",
+          "text": "Khăn quàng",
+          "ok": false,
+          "errorTag": "weather.dress"
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.choi.370",
+    "skillId": "life.weather",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "pick-all",
+    "prompt": "Trời rét đậm. Chọn TẤT CẢ đồ giúp em ấm, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Trời lạnh cần giữ ấm cổ, tay và người.",
+      "Áo ấm, khăn quàng, găng tay.",
+      "Chọn: Áo ấm, Khăn quàng, Găng tay."
+    ],
+    "payload": {
+      "scene": "snowflake",
+      "cards": [
+        {
+          "id": "c0",
+          "asset": "coat",
+          "text": "Áo ấm",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "asset": "scarf",
+          "text": "Khăn quàng",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "asset": "gloves",
+          "text": "Găng tay",
+          "ok": true
+        },
+        {
+          "id": "c3",
+          "asset": "shorts",
+          "text": "Quần đùi",
+          "ok": false,
+          "errorTag": "weather.dress"
+        },
+        {
+          "id": "c4",
+          "asset": "swimsuit",
+          "text": "Đồ bơi",
+          "ok": false,
+          "errorTag": "weather.dress"
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.choi.371",
+    "skillId": "life.weather",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "pick-all",
+    "prompt": "Đi tắm biển ngày nắng. Chọn TẤT CẢ đồ nên mang, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đi biển ngày nắng: đồ để bơi và đồ đỡ nắng.",
+      "Đồ bơi, mũ, kính râm.",
+      "Chọn: Đồ bơi, Mũ rộng vành, Kính râm."
+    ],
+    "payload": {
+      "scene": "water",
+      "cards": [
+        {
+          "id": "c0",
+          "asset": "swimsuit",
+          "text": "Đồ bơi",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "asset": "hat",
+          "text": "Mũ rộng vành",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "asset": "sunglasses",
+          "text": "Kính râm",
+          "ok": true
+        },
+        {
+          "id": "c3",
+          "asset": "coat",
+          "text": "Áo ấm",
+          "ok": false,
+          "errorTag": "weather.dress"
+        },
+        {
+          "id": "c4",
+          "asset": "boots",
+          "text": "Đôi ủng",
+          "ok": false,
+          "errorTag": "weather.dress"
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.mam.370",
+    "skillId": "life.health",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "pick-all",
+    "prompt": "Chạm vào TẤT CẢ món ăn tốt cho cơ thể, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Rau và quả giúp em khỏe.",
+      "Cà rốt, bông cải, quả táo.",
+      "Chọn: Cà rốt, Bông cải xanh, Quả táo."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "asset": "carrot",
+          "text": "Cà rốt",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "asset": "broccoli",
+          "text": "Bông cải xanh",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "asset": "candy",
+          "text": "Kẹo",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "asset": "apple",
+          "text": "Quả táo",
+          "ok": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.choi.372",
+    "skillId": "life.health",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "pick-all",
+    "prompt": "Chọn TẤT CẢ đồ dùng để giữ người sạch sẽ, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đồ dùng vệ sinh giúp em sạch sẽ.",
+      "Bàn chải đánh răng, xà phòng.",
+      "Chọn: Bàn chải đánh răng, Xà phòng."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "asset": "toothbrush",
+          "text": "Bàn chải đánh răng",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "asset": "soap",
+          "text": "Xà phòng",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "asset": "candy",
+          "text": "Kẹo",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "asset": "ball",
+          "text": "Quả bóng",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.choi.373",
+    "skillId": "life.health",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "pick-all",
+    "prompt": "Bữa sáng đủ chất cần có gì? Chọn TẤT CẢ món nên ăn, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bữa sáng nên có tinh bột, đạm, sữa.",
+      "Sữa, trứng, cơm.",
+      "Chọn: Sữa, Trứng, Cơm."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "asset": "milk",
+          "text": "Sữa",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "asset": "egg",
+          "text": "Trứng",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "asset": "rice",
+          "text": "Cơm",
+          "ok": true
+        },
+        {
+          "id": "c3",
+          "asset": "soda",
+          "text": "Nước ngọt có ga",
+          "ok": false
+        },
+        {
+          "id": "c4",
+          "asset": "fries",
+          "text": "Khoai tây chiên",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.tan.368",
+    "skillId": "life.health",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "pick-all",
+    "prompt": "Muốn răng chắc khỏe, em nên làm gì? Chọn TẤT CẢ việc tốt, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Răng cần được làm sạch và cần canxi.",
+      "Đánh răng, uống sữa, ăn rau quả.",
+      "Chọn: Đánh răng sau khi ăn và trước khi ngủ, Uống sữa, Ăn rau, quả."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "asset": "toothbrush",
+          "text": "Đánh răng sau khi ăn và trước khi ngủ",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "asset": "milk",
+          "text": "Uống sữa",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "asset": "candy",
+          "text": "Ăn kẹo trước khi đi ngủ",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "asset": "soda",
+          "text": "Uống nhiều nước ngọt",
+          "ok": false
+        },
+        {
+          "id": "c4",
+          "asset": "apple",
+          "text": "Ăn rau, quả",
+          "ok": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.mam.371",
+    "skillId": "life.nature",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "pick-all",
+    "prompt": "Con nào sống dưới nước? Chạm vào TẤT CẢ, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Con sống dưới nước biết bơi, có vây hoặc xúc tu.",
+      "Cá, cá heo, bạch tuộc.",
+      "Chọn: Con cá, Cá heo, Bạch tuộc."
+    ],
+    "payload": {
+      "scene": "water",
+      "cards": [
+        {
+          "id": "c0",
+          "asset": "fish",
+          "text": "Con cá",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "asset": "dolphin",
+          "text": "Cá heo",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "asset": "cat",
+          "text": "Con mèo",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "asset": "octopus",
+          "text": "Bạch tuộc",
+          "ok": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.choi.374",
+    "skillId": "life.nature",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "pick-all",
+    "prompt": "Con nào đẻ trứng? Chọn TẤT CẢ, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Gà, vịt, rùa đẻ trứng; chó, bò đẻ con.",
+      "Gà, rùa, vịt.",
+      "Chọn: Con gà, Con rùa, Con vịt."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "asset": "chicken",
+          "text": "Con gà",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "asset": "turtle",
+          "text": "Con rùa",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "asset": "dog",
+          "text": "Con chó",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "asset": "cow",
+          "text": "Con bò",
+          "ok": false
+        },
+        {
+          "id": "c4",
+          "asset": "duckling",
+          "text": "Con vịt",
+          "ok": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.choi.375",
+    "skillId": "life.nature",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "pick-all",
+    "prompt": "Con nào biết bay? Chọn TẤT CẢ, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Con biết bay có cánh và bay được — chim cánh cụt có cánh nhưng không bay.",
+      "Chim, ong, bướm.",
+      "Chọn: Con chim, Con ong, Con bướm."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "asset": "bird",
+          "text": "Con chim",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "asset": "bee",
+          "text": "Con ong",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "asset": "butterfly",
+          "text": "Con bướm",
+          "ok": true
+        },
+        {
+          "id": "c3",
+          "asset": "penguin",
+          "text": "Chim cánh cụt",
+          "ok": false
+        },
+        {
+          "id": "c4",
+          "asset": "turtle",
+          "text": "Con rùa",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.tan.369",
+    "skillId": "life.nature",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "pick-all",
+    "prompt": "Con nào là động vật có vú (đẻ con, nuôi con bằng sữa)? Chọn TẤT CẢ, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Cá voi, cá heo sống dưới nước nhưng vẫn là động vật có vú.",
+      "Cá voi, cá heo, con bò.",
+      "Chọn: Cá voi, Cá heo, Con bò."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "asset": "whale",
+          "text": "Cá voi",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "asset": "dolphin",
+          "text": "Cá heo",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "asset": "shark",
+          "text": "Cá mập",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "asset": "cow",
+          "text": "Con bò",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "asset": "chicken",
+          "text": "Con gà",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.choi.376",
+    "skillId": "life.traffic",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "pick-all",
+    "prompt": "Đi xe máy cùng bố mẹ, em cần làm gì? Chọn TẤT CẢ việc đúng, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Ngồi xe máy phải giữ an toàn cho đầu và ngồi yên.",
+      "Đội mũ bảo hiểm, ngồi yên bám chắc.",
+      "Chọn: Đội mũ bảo hiểm, cài quai, Ngồi yên, bám chắc người lái."
+    ],
+    "payload": {
+      "scene": "helmet",
+      "cards": [
+        {
+          "id": "c0",
+          "asset": "helmet",
+          "text": "Đội mũ bảo hiểm, cài quai",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "Ngồi yên, bám chắc người lái",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "text": "Đứng lên yên xe",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "text": "Thò tay ra ngoài vẫy bạn",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.tan.370",
+    "skillId": "life.traffic",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "pick-all",
+    "prompt": "Muốn sang đường an toàn, em làm những việc nào? Chọn TẤT CẢ, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Sang đường: đúng chỗ, đúng lúc, quan sát kỹ.",
+      "Vạch kẻ, đèn xanh, nhìn hai bên.",
+      "Chọn: Đi trên vạch kẻ cho người đi bộ, Chờ đèn xanh dành cho người đi bộ, Nhìn trái, nhìn phải trước khi đi."
+    ],
+    "payload": {
+      "scene": "traffic-light",
+      "cards": [
+        {
+          "id": "c0",
+          "text": "Đi trên vạch kẻ cho người đi bộ",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "Chờ đèn xanh dành cho người đi bộ",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "text": "Nhìn trái, nhìn phải trước khi đi",
+          "ok": true
+        },
+        {
+          "id": "c3",
+          "text": "Vừa đi vừa xem điện thoại",
+          "ok": false
+        },
+        {
+          "id": "c4",
+          "text": "Chạy vụt qua giữa các xe",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.mam.372",
+    "skillId": "life.kindness",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "pick-all",
+    "prompt": "Bạn nào đang làm việc tốt? Chạm vào TẤT CẢ, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Việc tốt làm bạn vui.",
+      "Bắt tay làm quen, ôm an ủi bạn.",
+      "Chọn: Bắt tay làm quen, Ôm an ủi bạn."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "asset": "handshake",
+          "text": "Bắt tay làm quen",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "asset": "hug",
+          "text": "Ôm an ủi bạn",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "asset": "feel-angry",
+          "text": "Giật đồ chơi của bạn",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.tan.371",
+    "skillId": "life.safety",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "pick-all",
+    "prompt": "Ở nhà một mình, việc nào em KHÔNG được làm? Chọn TẤT CẢ, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Tránh những việc có thể gây nguy hiểm: người lạ, lửa, điện.",
+      "Mở cửa cho người lạ, bật bếp ga, chọc vào ổ điện.",
+      "Chọn: Mở cửa cho người lạ, Tự bật bếp ga nấu ăn, Chọc đồ vật vào ổ điện."
+    ],
+    "payload": {
+      "scene": "plug",
+      "cards": [
+        {
+          "id": "c0",
+          "text": "Mở cửa cho người lạ",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "Tự bật bếp ga nấu ăn",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "text": "Chọc đồ vật vào ổ điện",
+          "ok": true
+        },
+        {
+          "id": "c3",
+          "text": "Gọi điện cho bố mẹ khi cần",
+          "ok": false
+        },
+        {
+          "id": "c4",
+          "text": "Đọc sách, vẽ tranh",
+          "ok": false
+        }
+      ]
+    }
   }
 ]
