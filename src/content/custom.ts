@@ -11,7 +11,7 @@ import { fractionHints, fractionOk, fractionPrompt, type FractionTask } from "./
 import { balanceSet } from "./balance";
 import { shapeList, shapePicture, sparesFor } from "./shapes";
 import { nextSafeStep, PATH_CHARS, SAFE_CELLS } from "./safepath";
-import { AreaGridPayloadSchema, BodyMapPayloadSchema, CalendarReadPayloadSchema, CompassMapPayloadSchema, GRAPH_MAX, HundredChartPayloadSchema, ToneMarkPayloadSchema } from "./payloads";
+import { AreaGridPayloadSchema, BodyMapPayloadSchema, CalendarReadPayloadSchema, CompassMapPayloadSchema, ShareEqualPayloadSchema, GRAPH_MAX, HundredChartPayloadSchema, ToneMarkPayloadSchema } from "./payloads";
 import { toneOf, type Tone } from "./tones";
 import { findBodyPart } from "./body";
 import { PLACE_IDS, PLACES, SPOTS, type PlaceId, type Spot } from "./place";
@@ -20,11 +20,11 @@ import { onScale, sameScale, scaleFor, THERMO_PROMPT, THERMO_SCALES, thermoConte
 import { TIERS, type Item, type Region, type SpeechLang, type SubjectModule, type Tier } from "./types";
 
 /** Dạng câu tự soạn, mỗi dạng ứng với một mini-game có sẵn. */
-export const CUSTOM_KINDS = ["choice", "truefalse", "number", "order", "pairs", "groups", "ruler", "thermo", "pattern", "clock", "money", "count", "trace", "line", "spell", "fraction", "pick", "balance", "build", "path", "chart", "body", "lab", "place", "tone", "graph", "area", "shadow", "map", "calendar"] as const;
+export const CUSTOM_KINDS = ["choice", "truefalse", "number", "order", "pairs", "groups", "ruler", "thermo", "pattern", "clock", "money", "count", "trace", "line", "spell", "fraction", "pick", "balance", "build", "path", "chart", "body", "lab", "place", "tone", "graph", "area", "shadow", "map", "calendar", "share"] as const;
 /** Nhóm dạng câu trong Xưởng (để giáo viên dễ tìm). Mỗi dạng thuộc đúng một nhóm — có test kiểm. */
 export const KIND_GROUPS: readonly { id: "basic" | "math" | "words" | "world"; kinds: readonly CustomKind[] }[] = [
   { id: "basic", kinds: ["choice", "truefalse", "number", "order", "pairs", "groups", "pick"] },
-  { id: "math", kinds: ["count", "line", "chart", "pattern", "fraction", "build", "ruler", "thermo", "clock", "calendar", "money", "balance", "graph", "area"] },
+  { id: "math", kinds: ["count", "line", "chart", "pattern", "fraction", "build", "ruler", "thermo", "clock", "calendar", "money", "balance", "share", "graph", "area"] },
   { id: "words", kinds: ["trace", "spell", "tone"] },
   { id: "world", kinds: ["path", "body", "lab", "place", "shadow", "map"] },
 ];
@@ -42,6 +42,7 @@ export type CustomKind = (typeof CUSTOM_KINDS)[number];
  * - pattern: `answers` là cả dãy 4–10 ô (kể cả ô bị ẩn), `patternGap` là ô ẩn (không phải ô đầu) — bé chọn thứ còn thiếu.
  * - count: `count.counts` là số hình của 1–3 nhóm (tổng ≤ 10); bé chạm từng hình để đếm rồi chọn số. Hình là hình của câu hỏi (mặc định quả táo).
  * - pick: `pick.right` (≥ 2) và `pick.wrong` (≥ 1), tổng 3–8 thẻ chữ không trùng — bé chọn mọi thẻ đúng rồi bấm Xong; `image` là hình cảnh.
+ * - share: `share` {total, groups, name?} + `image` (mặc định kẹo) — chia đều; không chia hết thì phần dư để lại trong bát.
  * - calendar: `calendar` {year, month, ask: weekday {day} | shift {from, by} | find {weekday, last?}} — xem lịch.
  * - map: `map` {cols, rows, places[{name, at, image?}], ask: dir {from,to,eight?} | walk {from, steps}} — bản đồ phương hướng.
  * - shadow: `shadow` {sun: morning|noon|afternoon, ask?: shadow|sun} + `image` (mặc định cái cây) — bóng nắng.
@@ -101,6 +102,7 @@ export type CustomQuestion = {
   shadow?: CustomShadow;
   map?: CustomMap;
   calendar?: CustomCalendar;
+  share?: CustomShare;
   /** Tìm quy luật: vị trí ô bị ẩn trong `answers`. */
   patternGap?: number;
   /** Tìm quy luật: hình cho từng ô (cùng thứ tự với `answers`; null = chỉ chữ) — tự gắn theo tên. */
@@ -126,6 +128,12 @@ export type CustomMoney = { price: number; notes: number[] };
 export type CustomCount = { counts: number[] };
 export type CustomTrace = { letter: string };
 /** `goalAsset`: hình ở đích khi chép từ ngân hàng (bệnh viện, công viên…); mặc định trường học. */
+export type CustomShare = { total: number; groups: number; name?: string };
+export const SHARE_FALLBACK = { asset: "candy", name: "cái kẹo" } as const;
+const shareName = (s: CustomShare) => s.name?.trim() || SHARE_FALLBACK.name;
+export const shareOk = (s: CustomShare | undefined) => !!s && ShareEqualPayloadSchema.safeParse({ thing: SHARE_FALLBACK, total: s.total, groups: s.groups, remainder: true }).success;
+export const sharePrompt = (s: CustomShare) =>
+  `Chia đều ${s.total} ${shareName(s)} cho ${s.groups} bạn nhé! Chạm vào đĩa của từng bạn để chia${s.total % s.groups ? ", phần không chia đều được thì để lại trong bát" : ""}, xong thì bấm Xong.`;
 export type CustomCalendar = {
   year: number;
   month: number;
@@ -311,7 +319,7 @@ export const PROMPT_MAX = 160;
 export const ANSWER_MAX = 60;
 export const PASSAGE_MAX = 500;
 /** Dạng câu hiện được đoạn văn đọc hiểu. */
-export const KIND_HAS_PASSAGE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: false, order: true, pairs: true, groups: true, ruler: false, thermo: false, pattern: false, clock: false, money: false, count: false, trace: false, line: false, spell: false, fraction: false, pick: true, balance: false, build: false, path: false, chart: false, body: false, lab: false, place: false, tone: false, graph: false, area: false, shadow: false, map: false, calendar: false };
+export const KIND_HAS_PASSAGE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: false, order: true, pairs: true, groups: true, ruler: false, thermo: false, pattern: false, clock: false, money: false, count: false, trace: false, line: false, spell: false, fraction: false, pick: true, balance: false, build: false, path: false, chart: false, body: false, lab: false, place: false, tone: false, graph: false, area: false, shadow: false, map: false, calendar: false, share: false };
 export const MAX_GROUPS = 3;
 export const PATTERN_MIN = 4;
 export const PATTERN_MAX = 10;
@@ -460,6 +468,8 @@ export function questionProblem(q: CustomQuestion): CustomKind | "prompt" | null
       return mapOk(q.map) ? null : kind;
     case "calendar":
       return calendarOk(q.calendar) ? null : kind;
+    case "share":
+      return shareOk(q.share) ? null : kind;
     case "pattern":
       return patternOk(q) ? null : kind;
   }
@@ -601,6 +611,22 @@ function toItemCore(q: CustomQuestion, tier: Tier, skillId: string): Item | null
       if (l.lab === "circuit")
         return { ...base, minigame: "circuit-lab", hints: ["Kim loại (sắt, đồng, nhôm) dẫn điện.", "Nhựa, gỗ, cao su, giấy, thủy tinh không dẫn điện.", `${object.name} ${l.yes ? "dẫn điện — đèn sáng" : "không dẫn điện — đèn tắt"}.`], payload: { object, conducts: l.yes } };
       return { ...base, minigame: "melt-lab", hints: ["Nước đá, kem, bơ, sô-cô-la, sáp dễ tan khi gặp nóng.", "Đá, sắt, gỗ, vải không tan vì chút nóng như vậy.", `${object.name} ${l.yes ? "tan chảy" : "vẫn cứng"}.`], payload: { object, melts: l.yes, ...(l.heat === "fire" ? { heat: "fire" as const } : {}) } };
+    }
+    case "share": {
+      const s = q.share!;
+      const each = Math.floor(s.total / s.groups);
+      const rest = s.total % s.groups;
+      return {
+        ...base,
+        promptLang: "vi-VN",
+        minigame: "share-equal",
+        hints: [
+          "Chia lần lượt: mỗi bạn một cái, rồi lại mỗi bạn một cái…",
+          rest ? "Khi trong bát còn ít hơn số bạn thì dừng lại." : "Chia tới khi bát hết.",
+          `${s.total} : ${s.groups} = ${each}${rest ? ` (dư ${rest})` : ""} — mỗi bạn ${each} ${shareName(s)}.`,
+        ],
+        payload: { thing: { asset: q.image ?? SHARE_FALLBACK.asset, name: shareName(s) }, total: s.total, groups: s.groups, ...(rest ? { remainder: true } : {}) },
+      };
     }
     case "calendar": {
       const c = q.calendar!;
@@ -893,6 +919,8 @@ const LINE_PART = /^tia\s*số\s*:\s*(\d{1,5})$/iu;
 /** "tô phân số: 3/4" (bánh chia 4) hoặc "tô phân số: 1/2 trên 8" (bánh chia 8). */
 /** "thí nghiệm: nổi / khúc gỗ", "không hút / nhẫn vàng", "tan chảy / cây nến / gần lửa". */
 const LAB_PART = /^thí\s*nghiệm\s*:\s*(nổi|chìm|hút|không\s*hút|tan(?:\s*chảy)?|không\s*tan(?:\s*chảy)?|trong\s*suốt|chắn\s*sáng|dẫn\s*điện|không\s*dẫn\s*điện)\s*\/\s*([^/]+?)(?:\s*\/\s*(gần\s*lửa|dưới\s*nắng))?$/iu;
+/** "chia đều: 12 / 3", "chia đều: 14 quả táo / 4 bạn". */
+const SHARE_PART = /^chia\s*đều\s*:\s*(\d+)\s*([^/\d][^/]*?)?\s*\/\s*(\d+)(?:\s*bạn)?$/iu;
 /** "lịch: 1/2027, ngày 15" · "lịch: 1/2027, từ 12, 3 ngày nữa" (hoặc "2 tuần trước") · "lịch: 1/2027, chủ nhật cuối cùng". */
 const CAL_PART = /^lịch\s*:\s*(\d{1,2})\s*\/\s*(\d{4})\s*,\s*(.+)$/iu;
 function parseCalendar(m: RegExpExecArray): CustomCalendar | null {
@@ -1044,7 +1072,11 @@ export function parsePastedQuestions(text: string, set?: { setId: string; setNam
     const map = mapM ? parseMap(mapM) : null;
     const calM = rest.length === 1 ? CAL_PART.exec(rest[0]) : null;
     const calendar = calM ? parseCalendar(calM) : null;
-    if (calM) {
+    const shareM = rest.length === 1 ? SHARE_PART.exec(rest[0]) : null;
+    if (shareM) {
+      const share: CustomShare = { total: Number(shareM[1]), groups: Number(shareM[3]), ...(shareM[2]?.trim() ? { name: shareM[2].trim() } : {}) };
+      q = { ...base, prompt: prompt || sharePrompt(share), kind: "share", answers: [], share };
+    } else if (calM) {
       q = calendar ? { ...base, prompt: prompt || calendarPrompt(calendar), kind: "calendar", answers: [], calendar } : { ...base, prompt: prompt || "Lịch", kind: "calendar", answers: [] };
     } else if (mapM) {
       q = map ? { ...base, prompt: prompt || mapPrompt(map), kind: "map", answers: [], map } : { ...base, prompt: prompt || "Bản đồ", kind: "map", answers: [] };
@@ -1181,6 +1213,7 @@ export const SAMPLE_SETS = [
     { kind: "count", prompt: "Có tất cả bao nhiêu con vịt? Chạm vào từng con để đếm nhé!", answers: [], image: "duck", count: { counts: [3, 2] } },
     { kind: "money", prompt: "Mua ổ bánh mì giá 8.000 đồng. Chạm vào tờ tiền để trả đúng nhé!", answers: [], image: "bread", money: { price: 8000, notes: [1000, 2000, 5000, 10000] } },
     { kind: "line", prompt: "Số 7 nằm ở vạch nào trên tia số? Chạm vào vạch đó nhé!", answers: [], line: { min: 0, max: 10, step: 1, target: 7 } },
+    { kind: "share", prompt: sharePrompt({ total: 12, groups: 4 }), answers: [], share: { total: 12, groups: 4 } },
     { kind: "calendar", prompt: "Hôm nay là ngày 12. Một tuần nữa là ngày nào? Chạm vào ngày đó trên lịch.", answers: [], calendar: { year: 2027, month: 1, ask: { kind: "shift", from: 12, by: 7 } } },
     { kind: "map", prompt: "Nhìn bản đồ: chợ ở phía nào của nhà em?", answers: [], map: { cols: 4, rows: 3, places: [{ name: "nhà em", at: [2, 0] }, { name: "chợ", at: [2, 3] }, { name: "trường học", at: [0, 0] }], ask: { kind: "dir", from: 0, to: 1 } } },
     { kind: "shadow", prompt: shadowPrompt({ sun: "afternoon" }, "cái cây"), answers: [], shadow: { sun: "afternoon" } },
@@ -1258,6 +1291,7 @@ const SharedQuestionSchema = z.object({
   line: z.object({ min: z.number(), max: z.number(), step: z.number(), target: z.number() }).optional(),
   spell: z.object({ letters: z.array(z.string().max(3)).max(8), distractors: z.array(z.string().max(3)).max(4) }).optional(),
   fraction: z.object({ parts: z.number(), num: z.number(), den: z.number(), shape: z.enum(["circle", "bar"]) }).optional(),
+  share: z.object({ total: z.number().int(), groups: z.number().int(), name: z.string().max(30).optional() }).optional(),
   calendar: z
     .object({
       year: z.number().int(),

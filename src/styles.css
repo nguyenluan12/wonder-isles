@@ -1914,6 +1914,8 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .studio-map-places > span { font-weight: 800; font-size: 0.85rem; }
 .studio-map-places input, .studio-map-places select { min-width: 0; width: 100%; box-sizing: border-box; }
 .studio-map-places select { min-height: 40px; font: inherit; border-radius: 10px; }
+.sheet-share { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0; }
+.sheet-share span { width: 3.4rem; height: 3.4rem; border-radius: 50%; border: 1.5px solid #64748b; }
 .sheet-cal { margin: 6px 0; width: max-content; }
 .sheet-cal p { margin: 0 0 2px; font-weight: 800; }
 .sheet-cal div { display: grid; grid-template-columns: repeat(7, 2rem); border-top: 1px solid #64748b; border-left: 1px solid #64748b; }

@@ -135,6 +135,13 @@ export function SetSheet({ set, onClose }: { set: CustomSet; onClose(): void }) 
                   </span>
                 </div>
               )}
+              {q.kind === "share" && q.share && (
+                <div className="sheet-share" aria-hidden="true">
+                  {Array.from({ length: q.share.groups }, (_, k) => (
+                    <span key={k} />
+                  ))}
+                </div>
+              )}
               {q.kind === "calendar" && q.calendar && (
                 <div className="sheet-cal" aria-hidden="true">
                   <p>{t("minigame.calTitle", { month: q.calendar.month, year: q.calendar.year })}</p>

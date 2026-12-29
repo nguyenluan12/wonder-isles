@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { isRegionUnlocked } from "../core/progression";
-import { areaPrompt, BALANCE_THING, balancePrompt, BODY_PROMPT, buildCustomSubject, calendarPrompt, buildPrompt, chartPrompt, GRAPH_PROMPT, labPrompt, mapPrompt, PATH_PROMPT, PLACE_FALLBACK_ASSET, PLACE_PROMPT, shadowPrompt, TONE_PROMPT, CUSTOM_KINDS, CUSTOM_MIN, KIND_GROUPS, PASSAGE_MAX, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, walletFor, type CustomQuestion } from "./custom";
+import { areaPrompt, BALANCE_THING, balancePrompt, BODY_PROMPT, buildCustomSubject, calendarPrompt, buildPrompt, chartPrompt, GRAPH_PROMPT, labPrompt, mapPrompt, PATH_PROMPT, PLACE_FALLBACK_ASSET, PLACE_PROMPT, shadowPrompt, sharePrompt, TONE_PROMPT, CUSTOM_KINDS, CUSTOM_MIN, KIND_GROUPS, PASSAGE_MAX, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, walletFor, type CustomQuestion } from "./custom";
 import type { MultipleChoicePayload } from "./types";
 import { validateItem } from "./validate";
 
@@ -1332,5 +1332,37 @@ describe("calendar questions", () => {
     const file = parseQuestionsFile(exportQuestions([calQ(c)]));
     expect(file.ok && file.value[0].calendar).toEqual(c);
     expect(parseSharedQuestions([calQ(c)])[0].calendar).toEqual(c);
+  });
+});
+
+describe("share-equally questions", () => {
+  const shareQ = (share?: CustomQuestion["share"], extra: Partial<CustomQuestion> = {}): CustomQuestion => ({ id: "s1", prompt: share ? sharePrompt(share) : "Chia", answers: [], kind: "share", ...(share ? { share } : {}), ...extra });
+
+  it("turns into the share game — sweets unless a thing is named; a remainder is allowed when it doesn't divide", () => {
+    expect(sharePrompt({ total: 12, groups: 3 })).toBe("Chia đều 12 cái kẹo cho 3 bạn nhé! Chạm vào đĩa của từng bạn để chia, xong thì bấm Xong.");
+    const item = previewItem(shareQ({ total: 12, groups: 3 }))!;
+    expect(item).toMatchObject({ minigame: "share-equal", payload: { total: 12, groups: 3, thing: { asset: "candy", name: "cái kẹo" } } });
+    const odd = previewItem(shareQ({ total: 7, groups: 3, name: "quả táo" }, { image: "apple" }))!;
+    expect(odd.payload).toMatchObject({ total: 7, groups: 3, remainder: true, thing: { asset: "apple", name: "quả táo" } });
+    expect(odd.prompt).toContain("để lại trong bát");
+    for (const i of [item, odd]) expect(validateItem(i).ok).toBe(true);
+  });
+
+  it("needs at least one each", () => {
+    expect(questionProblem(shareQ({ total: 2, groups: 3 }))).toBe("share");
+    expect(questionProblem(shareQ())).toBe("share");
+  });
+
+  it("reads `| chia đều: 12 / 3` and `| chia đều: 14 quả táo / 4 bạn`", () => {
+    const r = parsePastedQuestions("| chia đều: 12 / 3\n| chia đều: 14 quả táo / 4 bạn\n| chia đều: 2 / 5");
+    expect(r.questions.map((q) => q.share)).toEqual([{ total: 12, groups: 3 }, { total: 14, groups: 4, name: "quả táo" }]);
+    expect(r.questions[1]!.prompt).toBe(sharePrompt({ total: 14, groups: 4, name: "quả táo" }));
+    expect(r.errors.map((e) => e.line)).toEqual([3]);
+  });
+
+  it("travels in question files and class sets", () => {
+    const file = parseQuestionsFile(exportQuestions([shareQ({ total: 9, groups: 3, name: "quả dâu" })]));
+    expect(file.ok && file.value[0].share).toEqual({ total: 9, groups: 3, name: "quả dâu" });
+    expect(parseSharedQuestions([shareQ({ total: 9, groups: 3 })])[0].share).toEqual({ total: 9, groups: 3 });
   });
 });

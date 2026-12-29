@@ -1,6 +1,6 @@
 import { SHAPE_PICTURES } from "../../../content/shapes";
 import { daysInMonth, shiftPhrase, WEEKDAYS } from "../../../content/calendar";
-import { areaOk, calendarOk, type CustomCalendar, type CustomMap, MAP_PLACES_MAX, mapOk, BODY_MAX, chartDefaultStart, type CustomArea, GRAPH_ROWS_MAX, graphOk, LAB_KINDS, labOk, pathOk, placeOk, toneOk } from "../../../content/custom";
+import { areaOk, calendarOk, shareOk, type CustomCalendar, type CustomMap, MAP_PLACES_MAX, mapOk, BODY_MAX, chartDefaultStart, type CustomArea, GRAPH_ROWS_MAX, graphOk, LAB_KINDS, labOk, pathOk, placeOk, toneOk } from "../../../content/custom";
 import { GRAPH_MAX } from "../../../content/payloads";
 import { PLACE_IDS, PLACES, SPOTS, type PlaceId, type Spot } from "../../../content/place";
 import { BODY_PARTS } from "../../../content/body";
@@ -212,7 +212,7 @@ export function QuestionForm({
           <input
             value={draft.prompt}
             maxLength={PROMPT_MAX}
-            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" || draft.kind === "clock" || draft.kind === "money" || draft.kind === "count" || draft.kind === "trace" || draft.kind === "line" || draft.kind === "spell" || draft.kind === "fraction" || draft.kind === "pick" || draft.kind === "balance" || draft.kind === "build" || draft.kind === "path" || draft.kind === "chart" || draft.kind === "body" || draft.kind === "lab" || draft.kind === "place" || draft.kind === "tone" || draft.kind === "graph" || draft.kind === "area" || draft.kind === "shadow" || draft.kind === "map" || draft.kind === "calendar" ? question.prompt : undefined}
+            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" || draft.kind === "clock" || draft.kind === "money" || draft.kind === "count" || draft.kind === "trace" || draft.kind === "line" || draft.kind === "spell" || draft.kind === "fraction" || draft.kind === "pick" || draft.kind === "balance" || draft.kind === "build" || draft.kind === "path" || draft.kind === "chart" || draft.kind === "body" || draft.kind === "lab" || draft.kind === "place" || draft.kind === "tone" || draft.kind === "graph" || draft.kind === "area" || draft.kind === "shadow" || draft.kind === "map" || draft.kind === "calendar" || draft.kind === "share" ? question.prompt : undefined}
             onChange={(e) => setDraft({ ...draft, prompt: e.target.value })}
           />
         </label>
@@ -424,6 +424,7 @@ export function QuestionForm({
         {draft.kind === "count" && <CountFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "trace" && <TraceFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "line" && <LineFields draft={draft} setDraft={setDraft} />}
+        {draft.kind === "share" && <ShareFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "calendar" && <CalendarFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "map" && <MapFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "shadow" && <ShadowFields draft={draft} setDraft={setDraft} question={question} />}
@@ -702,6 +703,50 @@ function TraceFields({ draft, setDraft }: { draft: Draft; setDraft(d: Draft): vo
 }
 
 /** Ghép hình: chọn bức hình và số mảnh thừa; chơi thử ngay bên dưới. */
+/** Chia đều: số đồ vật, số bạn, tên đồ vật (tự gắn hình; trống = cái kẹo); không chia hết thì phần dư để lại trong bát. */
+function ShareFields({ draft, setDraft, question }: { draft: Draft; setDraft(d: Draft): void; question: Omit<CustomQuestion, "id"> }) {
+  const { t } = useTranslation();
+  const s = draft.share;
+  const setName = (name: string) => {
+    const auto = pictureFor(s.name);
+    const image = !draft.image || draft.image === auto ? pictureFor(name) : draft.image;
+    setDraft({ ...draft, image, share: { ...s, name } });
+  };
+  const num = (label: string, value: number, min: number, max: number, onChange: (n: number) => void) => (
+    <label>
+      {label}
+      <select value={value} onChange={(e) => onChange(Number(e.target.value))}>
+        {Array.from({ length: max - min + 1 }, (_, k) => k + min).map((k) => (
+          <option key={k} value={k}>
+            {k}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+  const item = shareOk(question.share) ? previewItem({ id: "share-preview", ...question }) : null;
+  const plugin = item ? getPlugin(item.minigame) : null;
+  return (
+    <>
+      <div className="studio-ruler">
+        {num(t("studio.shareTotal"), s.total, 2, 30, (total) => setDraft({ ...draft, share: { ...s, total } }))}
+        {num(t("studio.shareGroups"), s.groups, 2, 6, (groups) => setDraft({ ...draft, share: { ...s, groups } }))}
+      </div>
+      <label className="studio-field">
+        {t("studio.shareName")}
+        <input type="text" value={s.name} maxLength={30} placeholder="cái kẹo" onChange={(e) => setName(e.target.value)} />
+      </label>
+      {item && plugin ? (
+        <div className="studio-build-preview">
+          <plugin.Component key={JSON.stringify(item.payload)} item={item} tier="tan" hintLevel={0} onAnswer={() => undefined} />
+        </div>
+      ) : (
+        <p className="studio-help">{t("studio.problem_share")}</p>
+      )}
+    </>
+  );
+}
+
 const SHIFTS = [-14, -7, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 7, 14];
 /** Xem lịch: tháng, năm, rồi một trong ba câu hỏi — ngày này thứ mấy, đếm tới/lùi, thứ … đầu tiên/cuối cùng; chơi thử ngay. */
 function CalendarFields({ draft, setDraft, question }: { draft: Draft; setDraft(d: Draft): void; question: Omit<CustomQuestion, "id"> }) {

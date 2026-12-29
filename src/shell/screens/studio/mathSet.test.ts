@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { questionProblem } from "../../../content/custom";
-import { AREA_SKILL, BALANCE_SKILL, CALENDAR_SKILL, BUILD_SKILL, CHART_SKILL, CLOCK_SKILL, FRACTION_SKILL, GRAPH_SKILL, MATH_LEVELS, mathQuestions, MONEY_SKILL, RULER_SKILL } from "./mathSet";
+import { AREA_SKILL, BALANCE_SKILL, CALENDAR_SKILL, SHARE_SKILL, BUILD_SKILL, CHART_SKILL, CLOCK_SKILL, FRACTION_SKILL, GRAPH_SKILL, MATH_LEVELS, mathQuestions, MONEY_SKILL, RULER_SKILL } from "./mathSet";
 
 describe("mathQuestions", () => {
   it("makes ready-to-play number questions at the chosen level, all different", () => {
@@ -127,6 +127,18 @@ describe("mathQuestions", () => {
     expect(new Set(easy.map((q) => JSON.stringify(q.graph))).size).toBe(6);
     expect(Math.max(...easy.flatMap((q) => q.graph!.rows.map((r) => r.count)))).toBeLessThanOrEqual(4);
     expect(Math.max(...hard.flatMap((q) => q.graph!.rows.map((r) => r.count)))).toBeGreaterThan(6);
+  });
+
+  it("makes share-equally questions with their pictures, remainders only from level 3", () => {
+    const easy = mathQuestions({ skillId: SHARE_SKILL, level: 0, count: 6, kind: "number", seed: 4 });
+    const hard = mathQuestions({ skillId: SHARE_SKILL, level: 4, count: 6, kind: "number", seed: 4 });
+    expect(easy).toHaveLength(6);
+    expect(hard).toHaveLength(6);
+    for (const q of [...easy, ...hard]) {
+      expect(questionProblem({ id: "x", ...q })).toBeNull();
+      expect(q.image).toBeTruthy();
+    }
+    expect(easy.every((q) => q.share!.total % q.share!.groups === 0)).toBe(true);
   });
 
   it("makes calendar questions, all different and valid, finding a first or last weekday only from level 3", () => {

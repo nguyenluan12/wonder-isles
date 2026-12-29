@@ -4,7 +4,7 @@ import { bodyPartName } from "../../../content/body";
 import { shapeList, shapePicture } from "../../../content/shapes";
 import { balanceSet } from "../../../content/balance";
 import { withPictures } from "./pictures";
-import { cleanGroups, FALSE, KIND_HAS_PASSAGE, MAX_GROUPS, PATTERN_PROMPT, TRUE, type CustomKind, type CustomQuestion, type CustomClock, type CustomCount, type CustomMoney, type CustomRuler, walletFor, COUNT_PROMPT, type CustomThermo, tracePrompt, type CustomLine, SPELL_PROMPT, splitSpell, PICK_PROMPT, balancePrompt, buildPrompt, PATH_PROMPT, type CustomPath, chartPrompt, chartDefaultStart, BODY_PROMPT, type CustomLab, labPrompt, type CustomPlace, PLACE_PROMPT, TONE_PROMPT, GRAPH_PROMPT, areaPrompt, type CustomArea, type CustomShadow, shadowPrompt, type CustomMap, mapPrompt, type CustomCalendar, calendarPrompt } from "../../../content/custom";
+import { cleanGroups, FALSE, KIND_HAS_PASSAGE, MAX_GROUPS, PATTERN_PROMPT, TRUE, type CustomKind, type CustomQuestion, type CustomClock, type CustomCount, type CustomMoney, type CustomRuler, walletFor, COUNT_PROMPT, type CustomThermo, tracePrompt, type CustomLine, SPELL_PROMPT, splitSpell, PICK_PROMPT, balancePrompt, buildPrompt, PATH_PROMPT, type CustomPath, chartPrompt, chartDefaultStart, BODY_PROMPT, type CustomLab, labPrompt, type CustomPlace, PLACE_PROMPT, TONE_PROMPT, GRAPH_PROMPT, areaPrompt, type CustomArea, type CustomShadow, shadowPrompt, type CustomMap, mapPrompt, type CustomCalendar, calendarPrompt, sharePrompt, type CustomShare } from "../../../content/custom";
 import { linePrompt } from "../../../content/numberline";
 import { fractionPrompt, type FractionTask } from "../../../content/fraction";
 import { clockPrompt, clockText } from "../../../content/clock";
@@ -73,6 +73,8 @@ export type Draft = {
   map: CustomMap;
   /** Xem lịch. */
   calendar: CustomCalendar;
+  /** Chia đều: tổng, số bạn, tên đồ vật (trống = cái kẹo). */
+  share: { total: number; groups: number; name: string };
   /** Tìm quy luật: các ô gõ liền, ngăn bằng dấu phẩy; `gap` = ô bị ẩn. */
   pattern: { cells: string; gap: number };
   image: string | null;
@@ -130,6 +132,7 @@ export const emptyDraft = (kind: CustomKind = "choice"): Draft => ({
     ask: { kind: "dir", from: 0, to: 1 },
   },
   calendar: { year: 2027, month: 1, ask: { kind: "weekday", day: 15 } },
+  share: { total: 12, groups: 3, name: "" },
   pattern: { cells: "", gap: 5 },
   image: null,
   answerImages: [null, null, null, null],
@@ -147,7 +150,7 @@ export function labAnswerText(l: CustomLab): string {
   return l.yes ? "tan chảy" : "vẫn cứng";
 }
 
-export const KIND_HAS_PICTURE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: true, order: false, pairs: false, groups: false, ruler: false, thermo: false, pattern: false, clock: false, money: true, count: true, trace: false, line: false, spell: true, fraction: false, pick: true, balance: true, build: false, path: false, chart: false, body: false, lab: true, place: true, tone: true, graph: false, area: false, shadow: true, map: false, calendar: false };
+export const KIND_HAS_PICTURE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: true, order: false, pairs: false, groups: false, ruler: false, thermo: false, pattern: false, clock: false, money: true, count: true, trace: false, line: false, spell: true, fraction: false, pick: true, balance: true, build: false, path: false, chart: false, body: false, lab: true, place: true, tone: true, graph: false, area: false, shadow: true, map: false, calendar: false, share: true };
 
 /** Form → câu hỏi (chưa gắn id/bộ đề). */
 export function draftToQuestion(d: Draft): Omit<CustomQuestion, "id"> {
@@ -206,6 +209,10 @@ function draftToQuestionText(d: Draft): Omit<CustomQuestion, "id"> {
       const name = d.image ? (THEME[d.image]?.label ?? "đồ vật") : "cái cây";
       const shadow: CustomShadow = { sun: d.shadow.sun, ...(d.shadow.ask === "sun" ? { ask: "sun" as const } : {}), ...(d.image ? { name } : {}) };
       return { kind: "shadow", prompt: prompt || shadowPrompt(shadow, name), answers: [], ...image, shadow };
+    }
+    case "share": {
+      const share: CustomShare = { total: d.share.total, groups: d.share.groups, ...(d.share.name.trim() ? { name: d.share.name.trim() } : {}) };
+      return { kind: "share", prompt: prompt || sharePrompt(share), answers: [], ...image, share };
     }
     case "calendar":
       return { kind: "calendar", prompt: prompt || calendarPrompt(d.calendar), answers: [], calendar: structuredClone(d.calendar) };
@@ -334,6 +341,9 @@ export function questionToDraft(q: CustomQuestion): Draft {
     case "calendar":
       if (q.calendar) d.calendar = structuredClone(q.calendar);
       break;
+    case "share":
+      if (q.share) d.share = { total: q.share.total, groups: q.share.groups, name: q.share.name ?? "" };
+      break;
     case "shadow":
       if (q.shadow) d.shadow = { sun: q.shadow.sun, ...(q.shadow.ask ? { ask: q.shadow.ask } : {}) };
       break;
@@ -404,6 +414,8 @@ export function answerSummary(q: CustomQuestion): string {
       return q.spell ? q.spell.letters.join("") : "";
     case "tone":
       return q.tone?.word ?? "";
+    case "share":
+      return q.share ? `${q.share.total} : ${q.share.groups}` : "";
     case "calendar":
       return q.calendar ? `${q.calendar.month}/${q.calendar.year}` : "";
     case "map":
