@@ -23,7 +23,8 @@ const ZONES: Record<PlaceId, Partial<Record<Spot, Box>>> = {
 };
 const HOME: Box = { x: 3, y: 60, w: 18, h: 27 };
 
-function PlaceArt({ place }: { place: PlaceId }) {
+/** Hình đồ đạc (khung 300 × 200) — dùng cả trên phiếu in của Xưởng. */
+export function PlaceArt({ place }: { place: PlaceId }) {
   const wood = "#b45309";
   const dark = "#78350f";
   return (

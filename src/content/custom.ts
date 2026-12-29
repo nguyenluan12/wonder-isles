@@ -11,12 +11,13 @@ import { shapeList, shapePicture, sparesFor } from "./shapes";
 import { nextSafeStep, PATH_CHARS, SAFE_CELLS } from "./safepath";
 import { BodyMapPayloadSchema, HundredChartPayloadSchema } from "./payloads";
 import { findBodyPart } from "./body";
+import { PLACE_IDS, PLACES, SPOTS, type PlaceId, type Spot } from "./place";
 import { lineHints, linePrompt, lineScaleFor, lineScaleOf, lineTargets } from "./numberline";
 import { onScale, sameScale, scaleFor, THERMO_PROMPT, THERMO_SCALES, thermoContext, thermoHints, thermoWrongValues } from "./thermo";
 import { TIERS, type Item, type Region, type SpeechLang, type SubjectModule, type Tier } from "./types";
 
 /** Dạng câu tự soạn, mỗi dạng ứng với một mini-game có sẵn. */
-export const CUSTOM_KINDS = ["choice", "truefalse", "number", "order", "pairs", "groups", "ruler", "thermo", "pattern", "clock", "money", "count", "trace", "line", "spell", "fraction", "pick", "balance", "build", "path", "chart", "body", "lab"] as const;
+export const CUSTOM_KINDS = ["choice", "truefalse", "number", "order", "pairs", "groups", "ruler", "thermo", "pattern", "clock", "money", "count", "trace", "line", "spell", "fraction", "pick", "balance", "build", "path", "chart", "body", "lab", "place"] as const;
 export type CustomKind = (typeof CUSTOM_KINDS)[number];
 
 /**
@@ -31,6 +32,7 @@ export type CustomKind = (typeof CUSTOM_KINDS)[number];
  * - pattern: `answers` là cả dãy 4–10 ô (kể cả ô bị ẩn), `patternGap` là ô ẩn (không phải ô đầu) — bé chọn thứ còn thiếu.
  * - count: `count.counts` là số hình của 1–3 nhóm (tổng ≤ 10); bé chạm từng hình để đếm rồi chọn số. Hình là hình của câu hỏi (mặc định quả táo).
  * - pick: `pick.right` (≥ 2) và `pick.wrong` (≥ 1), tổng 3–8 thẻ chữ không trùng — bé chọn mọi thẻ đúng rồi bấm Xong; `image` là hình cảnh.
+ * - place: `place` {name, place: table|chair|bed|box, where: on|under|beside|in} + `image` — đặt đồ vật đúng chỗ; câu tiếng Anh nói "Put the … under the table."
  * - lab: `lab` {lab: float|magnet|melt, name, yes, heat?} + `image` — thí nghiệm "đoán rồi xem": nổi/chìm, nam châm hút, tan chảy.
  * - body: `body` {parts: 1–4 mã bộ phận} — "Chạm vào …" trên hình bạn nhỏ; câu tiếng Anh (`lang`) thì "Touch your …".
  * - chart: `chart` {from, rows, find?: số cần tìm | skip?: {start, step}} — bảng số: tìm ô của số (ô trống gồm số đó và các ô quanh nó) hoặc tô số đếm thêm.
@@ -76,6 +78,7 @@ export type CustomQuestion = {
   chart?: CustomChart;
   body?: CustomBody;
   lab?: CustomLab;
+  place?: CustomPlace;
   /** Tìm quy luật: vị trí ô bị ẩn trong `answers`. */
   patternGap?: number;
   /** Tìm quy luật: hình cho từng ô (cùng thứ tự với `answers`; null = chỉ chữ) — tự gắn theo tên. */
@@ -101,6 +104,13 @@ export type CustomMoney = { price: number; notes: number[] };
 export type CustomCount = { counts: number[] };
 export type CustomTrace = { letter: string };
 /** `goalAsset`: hình ở đích khi chép từ ngân hàng (bệnh viện, công viên…); mặc định trường học. */
+export type CustomPlace = { name: string; place: PlaceId; where: Spot };
+export const PLACE_PROMPT = "Nghe rồi đặt đồ vật vào đúng chỗ nhé!";
+/** Hình khi câu đặt đồ vật chưa có hình. */
+export const PLACE_FALLBACK_ASSET = "teddy";
+const PLACE_NAME_MAX = 30;
+export const placeOk = (p: CustomPlace | undefined) =>
+  !!p && p.name.trim().length > 0 && p.name.trim().length <= PLACE_NAME_MAX && p.place in PLACES && (PLACES[p.place].spots as readonly string[]).includes(p.where);
 export const LAB_KINDS = ["float", "magnet", "melt", "light", "circuit"] as const;
 export type CustomLab = { lab: (typeof LAB_KINDS)[number]; name: string; yes: boolean; heat?: "sun" | "fire" };
 const LAB_NAME_MAX = 40;
@@ -205,7 +215,7 @@ export const PROMPT_MAX = 160;
 export const ANSWER_MAX = 60;
 export const PASSAGE_MAX = 500;
 /** Dạng câu hiện được đoạn văn đọc hiểu. */
-export const KIND_HAS_PASSAGE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: false, order: false, pairs: false, groups: false, ruler: false, thermo: false, pattern: false, clock: false, money: false, count: false, trace: false, line: false, spell: false, fraction: false, pick: false, balance: false, build: false, path: false, chart: false, body: false, lab: false };
+export const KIND_HAS_PASSAGE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: false, order: false, pairs: false, groups: false, ruler: false, thermo: false, pattern: false, clock: false, money: false, count: false, trace: false, line: false, spell: false, fraction: false, pick: false, balance: false, build: false, path: false, chart: false, body: false, lab: false, place: false };
 export const MAX_GROUPS = 3;
 export const PATTERN_MIN = 4;
 export const PATTERN_MAX = 10;
@@ -340,6 +350,8 @@ export function questionProblem(q: CustomQuestion): CustomKind | "prompt" | null
       return bodyOk(q.body) ? null : kind;
     case "lab":
       return labOk(q.lab) ? null : kind;
+    case "place":
+      return placeOk(q.place) ? null : kind;
     case "pattern":
       return patternOk(q) ? null : kind;
   }
@@ -473,6 +485,17 @@ function toItem(q: CustomQuestion, tier: Tier, skillId: string): Item | null {
       if (l.lab === "circuit")
         return { ...base, minigame: "circuit-lab", hints: ["Kim loại (sắt, đồng, nhôm) dẫn điện.", "Nhựa, gỗ, cao su, giấy, thủy tinh không dẫn điện.", `${object.name} ${l.yes ? "dẫn điện — đèn sáng" : "không dẫn điện — đèn tắt"}.`], payload: { object, conducts: l.yes } };
       return { ...base, minigame: "melt-lab", hints: ["Nước đá, kem, bơ, sô-cô-la, sáp dễ tan khi gặp nóng.", "Đá, sắt, gỗ, vải không tan vì chút nóng như vậy.", `${object.name} ${l.yes ? "tan chảy" : "vẫn cứng"}.`], payload: { object, melts: l.yes, ...(l.heat === "fire" ? { heat: "fire" as const } : {}) } };
+    }
+    case "place": {
+      // Đề đọc giọng Việt; câu "Đặt … ở …" trong trò chơi theo `lang`.
+      const p = q.place!;
+      return {
+        ...base,
+        promptLang: "vi-VN",
+        minigame: "place-it",
+        hints: ["Nghe lại câu: trên, dưới, trong hay bên cạnh?", "Trên là ở phía trên mặt, dưới là ở bên dưới, trong là ở bên trong.", "Chạm vào ô đang sáng nhé!"],
+        payload: { thing: { asset: q.image ?? PLACE_FALLBACK_ASSET, name: p.name.trim() }, place: p.place, where: p.where, ...(lang === "en-US" ? { lang } : {}) },
+      };
     }
     case "body":
       // Đề đọc giọng Việt; chỉ tên bộ phận theo `lang`.
@@ -671,6 +694,10 @@ const LINE_PART = /^tia\s*số\s*:\s*(\d{1,5})$/iu;
 /** "tô phân số: 3/4" (bánh chia 4) hoặc "tô phân số: 1/2 trên 8" (bánh chia 8). */
 /** "thí nghiệm: nổi / khúc gỗ", "không hút / nhẫn vàng", "tan chảy / cây nến / gần lửa". */
 const LAB_PART = /^thí\s*nghiệm\s*:\s*(nổi|chìm|hút|không\s*hút|tan(?:\s*chảy)?|không\s*tan(?:\s*chảy)?|trong\s*suốt|chắn\s*sáng|dẫn\s*điện|không\s*dẫn\s*điện)\s*\/\s*([^/]+?)(?:\s*\/\s*(gần\s*lửa|dưới\s*nắng))?$/iu;
+/** "đặt: con mèo / dưới / cái bàn". */
+const PLACE_PART = /^đặt\s*:\s*([^/]+?)\s*\/\s*(trên|dưới|trong|bên\s*cạnh|cạnh)\s*\/\s*(?:cái\s+)?(bàn|ghế|giường|hộp)$/iu;
+const PLACE_WORDS: Record<string, PlaceId> = { bàn: "table", ghế: "chair", giường: "bed", hộp: "box" };
+const SPOT_WORDS: Record<string, Spot> = { trên: "on", dưới: "under", trong: "in", "bên cạnh": "beside", cạnh: "beside" };
 /** "cơ thể: mũi, tai, đầu gối". */
 const BODY_PART_RE = /^cơ\s*thể\s*:\s*(.+)$/iu;
 /** "bảng số: 41-70 / tìm 57" hoặc "bảng số: 1-30 / đếm thêm 5 (từ 3)". */
@@ -753,7 +780,11 @@ export function parsePastedQuestions(text: string, set?: { setId: string; setNam
     const chartM = rest.length === 1 ? CHART_PART.exec(rest[0]) : null;
     const bodyM = rest.length === 1 ? BODY_PART_RE.exec(rest[0]) : null;
     const labM = rest.length === 1 ? LAB_PART.exec(rest[0]) : null;
-    if (labM) {
+    const placeM = rest.length === 1 ? PLACE_PART.exec(rest[0]) : null;
+    if (placeM) {
+      const place: CustomPlace = { name: placeM[1]!.trim(), place: PLACE_WORDS[placeM[3]!.toLocaleLowerCase("vi")]!, where: SPOT_WORDS[placeM[2]!.toLocaleLowerCase("vi").replace(/\s+/g, " ")]! };
+      q = { ...base, prompt: prompt || PLACE_PROMPT, kind: "place", answers: [], place };
+    } else if (labM) {
       const word = labM[1]!.toLocaleLowerCase("vi").replace(/\s+/g, " ");
       const kind = word === "nổi" || word === "chìm" ? "float" : word.includes("hút") ? "magnet" : word.includes("sáng") || word.includes("suốt") ? "light" : word.includes("điện") ? "circuit" : "melt";
       const yes = !word.startsWith("không") && word !== "chìm" && word !== "chắn sáng";
@@ -869,6 +900,7 @@ export const SAMPLE_SETS = [
     { kind: "count", prompt: "Có tất cả bao nhiêu con vịt? Chạm vào từng con để đếm nhé!", answers: [], image: "duck", count: { counts: [3, 2] } },
     { kind: "money", prompt: "Mua ổ bánh mì giá 8.000 đồng. Chạm vào tờ tiền để trả đúng nhé!", answers: [], image: "bread", money: { price: 8000, notes: [1000, 2000, 5000, 10000] } },
     { kind: "line", prompt: "Số 7 nằm ở vạch nào trên tia số? Chạm vào vạch đó nhé!", answers: [], line: { min: 0, max: 10, step: 1, target: 7 } },
+    { kind: "place", prompt: PLACE_PROMPT, answers: [], image: "cat", place: { name: "con mèo", place: "table", where: "under" } },
     { kind: "lab", prompt: "Đưa nam châm lại gần con ốc sắt: có bị hút không? Em đoán rồi chạm nút nhé!", answers: [], image: "nail", lab: { lab: "magnet", name: "con ốc sắt", yes: true } },
     { kind: "body", prompt: BODY_PROMPT, answers: [], body: { parts: ["nose", "shoulder", "knee"] } },
     { kind: "chart", prompt: "Đếm thêm 5: tô các số 5, 10, 15… trên bảng, rồi bấm Xong.", answers: [], chart: { from: 1, rows: 3, skip: { start: 5, step: 5 } } },
@@ -939,6 +971,7 @@ const SharedQuestionSchema = z.object({
   line: z.object({ min: z.number(), max: z.number(), step: z.number(), target: z.number() }).optional(),
   spell: z.object({ letters: z.array(z.string().max(3)).max(8), distractors: z.array(z.string().max(3)).max(4) }).optional(),
   fraction: z.object({ parts: z.number(), num: z.number(), den: z.number(), shape: z.enum(["circle", "bar"]) }).optional(),
+  place: z.object({ name: z.string().max(PLACE_NAME_MAX), place: z.enum(PLACE_IDS), where: z.enum(SPOTS) }).optional(),
   lab: z.object({ lab: z.enum(LAB_KINDS), name: z.string().max(LAB_NAME_MAX), yes: z.boolean(), heat: z.enum(["sun", "fire"]).optional() }).optional(),
   body: z.object({ parts: z.array(z.string().max(20)).max(8) }).optional(),
   chart: z.object({ from: z.number(), rows: z.number(), find: z.number().optional(), skip: z.object({ start: z.number(), step: z.number() }).optional() }).optional(),

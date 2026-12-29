@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { isRegionUnlocked } from "../core/progression";
-import { BALANCE_THING, balancePrompt, BODY_PROMPT, buildCustomSubject, buildPrompt, chartPrompt, labPrompt, PATH_PROMPT, CUSTOM_KINDS, CUSTOM_MIN, PASSAGE_MAX, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, walletFor, type CustomQuestion } from "./custom";
+import { BALANCE_THING, balancePrompt, BODY_PROMPT, buildCustomSubject, buildPrompt, chartPrompt, labPrompt, PATH_PROMPT, PLACE_FALLBACK_ASSET, PLACE_PROMPT, CUSTOM_KINDS, CUSTOM_MIN, PASSAGE_MAX, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, walletFor, type CustomQuestion } from "./custom";
 import type { MultipleChoicePayload } from "./types";
 import { validateItem } from "./validate";
 
@@ -1050,5 +1050,44 @@ describe("science lab questions (float or sink, magnet, melt)", () => {
     const file = parseQuestionsFile(exportQuestions([labQ(lab, "nail")]));
     expect(file.ok && file.value[0].lab).toEqual(lab);
     expect(parseSharedQuestions([labQ(lab)])[0].lab).toEqual(lab);
+  });
+});
+
+describe("put-it-in-its-place questions", () => {
+  const placeQ = (place?: CustomQuestion["place"], extra: Partial<CustomQuestion> = {}): CustomQuestion => ({ id: "p1", prompt: PLACE_PROMPT, answers: [], kind: "place", ...(place ? { place } : {}), ...extra });
+
+  it("turns into the place game, read in Vietnamese; the thing is said in the set's language", () => {
+    const vi = previewItem(placeQ({ name: "con mèo", place: "table", where: "under" }, { image: "cat" }))!;
+    expect(vi).toMatchObject({ minigame: "place-it", promptLang: "vi-VN", payload: { thing: { asset: "cat", name: "con mèo" }, place: "table", where: "under" } });
+    expect(vi.payload).not.toHaveProperty("lang");
+    const en = previewItem(placeQ({ name: "ball", place: "box", where: "in" }, { lang: "en-US" }))!;
+    expect(en).toMatchObject({ promptLang: "vi-VN", payload: { thing: { asset: PLACE_FALLBACK_ASSET, name: "ball" }, where: "in", lang: "en-US" } });
+    for (const item of [vi, en]) expect(validateItem(item).ok).toBe(true);
+  });
+
+  it("needs the thing's name and a spot the place has", () => {
+    expect(questionProblem(placeQ({ name: "con mèo", place: "box", where: "in" }))).toBeNull();
+    expect(questionProblem(placeQ({ name: "con mèo", place: "box", where: "under" }))).toBe("place");
+    expect(questionProblem(placeQ({ name: "", place: "bed", where: "on" }))).toBe("place");
+    expect(questionProblem(placeQ())).toBe("place");
+  });
+
+  it("reads `| đặt: con mèo / dưới / cái bàn`", () => {
+    const r = parsePastedQuestions("| đặt: con mèo / dưới / cái bàn\n| đặt: quả bóng / trong / hộp\n| đặt: gấu bông / bên cạnh / giường\n| đặt: quyển sách / trên / ghế\n| đặt: con mèo / trong / bàn\n| đặt: con mèo / sau / bàn");
+    expect(r.questions.map((q) => q.place)).toEqual([
+      { name: "con mèo", place: "table", where: "under" },
+      { name: "quả bóng", place: "box", where: "in" },
+      { name: "gấu bông", place: "bed", where: "beside" },
+      { name: "quyển sách", place: "chair", where: "on" },
+    ]);
+    expect(r.questions[0].prompt).toBe(PLACE_PROMPT);
+    expect(r.errors.map((e) => e.line)).toEqual([5, 6]);
+  });
+
+  it("travels in question files and class sets", () => {
+    const place = { name: "con mèo", place: "bed" as const, where: "under" as const };
+    const file = parseQuestionsFile(exportQuestions([placeQ(place)]));
+    expect(file.ok && file.value[0].place).toEqual(place);
+    expect(parseSharedQuestions([placeQ(place)])[0].place).toEqual(place);
   });
 });

@@ -1,5 +1,6 @@
 import { SHAPE_PICTURES } from "../../../content/shapes";
-import { BODY_MAX, chartDefaultStart, LAB_KINDS, labOk, pathOk } from "../../../content/custom";
+import { BODY_MAX, chartDefaultStart, LAB_KINDS, labOk, pathOk, placeOk } from "../../../content/custom";
+import { PLACE_IDS, PLACES, SPOTS, type PlaceId, type Spot } from "../../../content/place";
 import { BODY_PARTS } from "../../../content/body";
 import { useState, type CSSProperties } from "react";
 import { TRACE_DIGITS, TRACE_ENGLISH_EXTRA, TRACE_ENGLISH_UPPER, TRACE_LETTERS, TRACE_UPPER } from "../../../content/letters";
@@ -204,7 +205,7 @@ export function QuestionForm({
           <input
             value={draft.prompt}
             maxLength={PROMPT_MAX}
-            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" || draft.kind === "clock" || draft.kind === "money" || draft.kind === "count" || draft.kind === "trace" || draft.kind === "line" || draft.kind === "spell" || draft.kind === "fraction" || draft.kind === "pick" || draft.kind === "balance" || draft.kind === "build" || draft.kind === "path" || draft.kind === "chart" || draft.kind === "body" || draft.kind === "lab" ? question.prompt : undefined}
+            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" || draft.kind === "clock" || draft.kind === "money" || draft.kind === "count" || draft.kind === "trace" || draft.kind === "line" || draft.kind === "spell" || draft.kind === "fraction" || draft.kind === "pick" || draft.kind === "balance" || draft.kind === "build" || draft.kind === "path" || draft.kind === "chart" || draft.kind === "body" || draft.kind === "lab" || draft.kind === "place" ? question.prompt : undefined}
             onChange={(e) => setDraft({ ...draft, prompt: e.target.value })}
           />
         </label>
@@ -416,6 +417,7 @@ export function QuestionForm({
         {draft.kind === "count" && <CountFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "trace" && <TraceFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "line" && <LineFields draft={draft} setDraft={setDraft} />}
+        {draft.kind === "place" && <PlaceFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "lab" && <LabFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "body" && <BodyFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "chart" && <ChartFields draft={draft} setDraft={setDraft} question={question} />}
@@ -687,6 +689,54 @@ function TraceFields({ draft, setDraft }: { draft: Draft; setDraft(d: Draft): vo
 }
 
 /** Ghép hình: chọn bức hình và số mảnh thừa; chơi thử ngay bên dưới. */
+/** Đặt đồ vật: tên vật (tự gắn hình), đồ đạc, vị trí (chỉ những chỗ đồ đạc đó có); chơi thử ngay. */
+function PlaceFields({ draft, setDraft, question }: { draft: Draft; setDraft(d: Draft): void; question: Omit<CustomQuestion, "id"> }) {
+  const { t } = useTranslation();
+  const p = draft.place;
+  const setName = (name: string) => {
+    const auto = pictureFor(p.name);
+    const image = !draft.image || draft.image === auto ? pictureFor(name) : draft.image;
+    setDraft({ ...draft, image, place: { ...p, name } });
+  };
+  const setPlace = (place: PlaceId) => {
+    const spots = PLACES[place].spots as readonly Spot[];
+    setDraft({ ...draft, place: { ...p, place, where: spots.includes(p.where) ? p.where : spots[0]! } });
+  };
+  const item = placeOk(question.place) ? previewItem({ id: "place-preview", ...question }) : null;
+  const plugin = item ? getPlugin(item.minigame) : null;
+  return (
+    <>
+      <label className="studio-field">
+        {t("studio.placeName")}
+        <input type="text" value={p.name} maxLength={30} placeholder={t("studio.placeNameEx")} onChange={(e) => setName(e.target.value)} />
+      </label>
+      <div className="studio-radios" role="radiogroup" aria-label={t("studio.placeWhere")}>
+        {SPOTS.filter((s) => (PLACES[p.place].spots as readonly Spot[]).includes(s)).map((s) => (
+          <label key={s} className="studio-check">
+            <input type="radio" name="place-where" checked={p.where === s} onChange={() => setDraft({ ...draft, place: { ...p, where: s } })} />
+            {t(`studio.placeSpot_${s}`)}
+          </label>
+        ))}
+      </div>
+      <div className="studio-radios" role="radiogroup" aria-label={t("studio.placePlace")}>
+        {PLACE_IDS.map((id) => (
+          <label key={id} className="studio-check">
+            <input type="radio" name="place-place" checked={p.place === id} onChange={() => setPlace(id)} />
+            {PLACES[id].vi}
+          </label>
+        ))}
+      </div>
+      {item && plugin ? (
+        <div className="studio-build-preview">
+          <plugin.Component key={JSON.stringify(item.payload)} item={item} tier="mam" hintLevel={0} onAnswer={() => undefined} />
+        </div>
+      ) : (
+        <p className="studio-help">{t("studio.problem_place")}</p>
+      )}
+    </>
+  );
+}
+
 /** Thí nghiệm: loại (nổi/chìm, nam châm, tan chảy), tên vật (tự gắn hình nếu chưa chọn), đáp án; chơi thử ngay. */
 function LabFields({ draft, setDraft, question }: { draft: Draft; setDraft(d: Draft): void; question: Omit<CustomQuestion, "id"> }) {
   const { t } = useTranslation();

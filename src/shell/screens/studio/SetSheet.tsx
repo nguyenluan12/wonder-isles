@@ -10,6 +10,8 @@ import { NumberLineSketch } from "../../../minigames/number-line";
 import { FractionSketch } from "../../../minigames/fraction-shade";
 import { ShapeSvg } from "../../../minigames/shape-build";
 import { Kid } from "../../../minigames/body-map";
+import { PlaceArt } from "../../../minigames/place-it";
+import { PLACES, placePhrase } from "../../../content/place";
 import { bodyPartName } from "../../../content/body";
 import { shapePicture } from "../../../content/shapes";
 import { lineScaleOf } from "../../../content/numberline";
@@ -122,6 +124,14 @@ export function SetSheet({ set, onClose }: { set: CustomSet; onClose(): void }) 
                   <span>
                     ☐ {labAnswerText({ ...q.lab, yes: true })} &nbsp; ☐ {labAnswerText({ ...q.lab, yes: false })}
                   </span>
+                </div>
+              )}
+              {q.kind === "place" && q.place && (
+                <div className="sheet-build">
+                  <span className="sheet-place-art" role="img" aria-label={PLACES[q.place.place].vi}>
+                    <PlaceArt place={q.place.place} />
+                  </span>
+                  <span>{t("studio.placeSheet", { phrase: placePhrase(q.place.name, q.place.place, q.place.where, q.lang) })}</span>
                 </div>
               )}
               {q.kind === "body" && q.body && (

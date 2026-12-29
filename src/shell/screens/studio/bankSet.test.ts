@@ -72,6 +72,13 @@ describe("bankQuestions", () => {
     expect(qs.find((q) => q.pick!.right.includes("three"))!.lang).toBeUndefined();
   });
 
+  it("copies put-it-in-its-place questions, English ones staying English", () => {
+    const qs = (["mam", "choi"] as const).flatMap((tier) => bankRegions(SUBJECTS, tier).flatMap((r) => bankQuestions(SUBJECTS, r.region.id, tier, 500, 1))).filter((q) => q.kind === "place");
+    expect(qs.some((q) => q.lang === "en-US")).toBe(true);
+    expect(qs.some((q) => !q.lang)).toBe(true);
+    for (const q of qs) expect(questionProblem({ id: "x", ...q })).toBeNull();
+  });
+
   it("copies the guess-then-watch labs (float or sink, magnet, melt) with their picture", () => {
     const qs = (["mam", "choi", "tan"] as const).flatMap((tier) => bankRegions(SUBJECTS, tier).flatMap((r) => bankQuestions(SUBJECTS, r.region.id, tier, 500, 1))).filter((q) => q.kind === "lab");
     expect(new Set(qs.map((q) => q.lab!.lab))).toEqual(new Set(["float", "magnet", "melt", "light", "circuit"]));
