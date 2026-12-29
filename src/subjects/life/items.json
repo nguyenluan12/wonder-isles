@@ -25352,5 +25352,413 @@
       "goalAsset": "place-pagoda",
       "wallAsset": "tree"
     }
+  },
+  {
+    "id": "life.tan.414",
+    "skillId": "life.weather",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "word-search",
+    "prompt": "Tìm bốn từ về thời tiết: mưa, nắng, gió, mây. Chạm chữ đầu rồi chữ cuối của mỗi từ nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Dò từng hàng ngang, rồi từng cột dọc.",
+      "Tìm chữ cái đầu của từ, rồi xem các chữ tiếp theo có đúng không — để ý dấu thanh!",
+      "Chạm chữ đang sáng, rồi chạm chữ cuối của từ đó nhé!"
+    ],
+    "payload": {
+      "grid": [
+        [
+          "N",
+          "Ắ",
+          "N",
+          "G",
+          "L",
+          "Ụ"
+        ],
+        [
+          "C",
+          "K",
+          "G",
+          "I",
+          "Ó",
+          "I"
+        ],
+        [
+          "M",
+          "É",
+          "M",
+          "Q",
+          "Ớ",
+          "Ế"
+        ],
+        [
+          "Â",
+          "K",
+          "Ư",
+          "L",
+          "Ể",
+          "C"
+        ],
+        [
+          "Y",
+          "Ú",
+          "A",
+          "D",
+          "K",
+          "Q"
+        ],
+        [
+          "É",
+          "Ở",
+          "Ư",
+          "È",
+          "Ô",
+          "P"
+        ]
+      ],
+      "words": [
+        {
+          "text": "mưa",
+          "at": [
+            2,
+            2
+          ],
+          "dir": "d"
+        },
+        {
+          "text": "nắng",
+          "at": [
+            0,
+            0
+          ],
+          "dir": "r"
+        },
+        {
+          "text": "gió",
+          "at": [
+            1,
+            2
+          ],
+          "dir": "r"
+        },
+        {
+          "text": "mây",
+          "at": [
+            2,
+            0
+          ],
+          "dir": "d"
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.tan.415",
+    "skillId": "life.feelings",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "word-search",
+    "prompt": "Tìm bốn từ chỉ cảm xúc: vui, buồn, sợ, giận.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Dò từng hàng ngang, rồi từng cột dọc.",
+      "Tìm chữ cái đầu của từ, rồi xem các chữ tiếp theo có đúng không — để ý dấu thanh!",
+      "Chạm chữ đang sáng, rồi chạm chữ cuối của từ đó nhé!"
+    ],
+    "payload": {
+      "grid": [
+        [
+          "G",
+          "H",
+          "V",
+          "U",
+          "I",
+          "X"
+        ],
+        [
+          "I",
+          "Ạ",
+          "Y",
+          "S",
+          "Ợ",
+          "Ằ"
+        ],
+        [
+          "Ậ",
+          "D",
+          "È",
+          "Ờ",
+          "Á",
+          "Â"
+        ],
+        [
+          "N",
+          "Ó",
+          "A",
+          "É",
+          "Ế",
+          "Ố"
+        ],
+        [
+          "K",
+          "È",
+          "A",
+          "Ả",
+          "Ở",
+          "Ộ"
+        ],
+        [
+          "B",
+          "U",
+          "Ồ",
+          "N",
+          "Ằ",
+          "O"
+        ]
+      ],
+      "words": [
+        {
+          "text": "vui",
+          "at": [
+            0,
+            2
+          ],
+          "dir": "r"
+        },
+        {
+          "text": "buồn",
+          "at": [
+            5,
+            0
+          ],
+          "dir": "r"
+        },
+        {
+          "text": "sợ",
+          "at": [
+            1,
+            3
+          ],
+          "dir": "r"
+        },
+        {
+          "text": "giận",
+          "at": [
+            0,
+            0
+          ],
+          "dir": "d"
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.tan.416",
+    "skillId": "life.family",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "word-search",
+    "prompt": "Tìm năm từ chỉ người trong gia đình: bố, mẹ, anh, chị, em.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Dò từng hàng ngang, rồi từng cột dọc.",
+      "Tìm chữ cái đầu của từ, rồi xem các chữ tiếp theo có đúng không — để ý dấu thanh!",
+      "Chạm chữ đang sáng, rồi chạm chữ cuối của từ đó nhé!"
+    ],
+    "payload": {
+      "grid": [
+        [
+          "Á",
+          "Ù",
+          "É",
+          "È",
+          "N",
+          "Ù"
+        ],
+        [
+          "Ỏ",
+          "Ạ",
+          "X",
+          "Ụ",
+          "È",
+          "Á"
+        ],
+        [
+          "A",
+          "Ư",
+          "U",
+          "C",
+          "H",
+          "Ị"
+        ],
+        [
+          "N",
+          "Ụ",
+          "Ọ",
+          "E",
+          "M",
+          "Ẹ"
+        ],
+        [
+          "H",
+          "V",
+          "B",
+          "Ô",
+          "V",
+          "È"
+        ],
+        [
+          "Ả",
+          "D",
+          "Ố",
+          "E",
+          "M",
+          "Ể"
+        ]
+      ],
+      "words": [
+        {
+          "text": "bố",
+          "at": [
+            4,
+            2
+          ],
+          "dir": "d"
+        },
+        {
+          "text": "mẹ",
+          "at": [
+            3,
+            4
+          ],
+          "dir": "r"
+        },
+        {
+          "text": "anh",
+          "at": [
+            2,
+            0
+          ],
+          "dir": "d"
+        },
+        {
+          "text": "chị",
+          "at": [
+            2,
+            3
+          ],
+          "dir": "r"
+        },
+        {
+          "text": "em",
+          "at": [
+            5,
+            3
+          ],
+          "dir": "r"
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.tan.417",
+    "skillId": "life.health",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "word-search",
+    "prompt": "Tìm tên bốn món ăn tốt cho sức khỏe: rau, cá, sữa, trứng.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Dò từng hàng ngang, rồi từng cột dọc.",
+      "Tìm chữ cái đầu của từ, rồi xem các chữ tiếp theo có đúng không — để ý dấu thanh!",
+      "Chạm chữ đang sáng, rồi chạm chữ cuối của từ đó nhé!"
+    ],
+    "payload": {
+      "grid": [
+        [
+          "C",
+          "Á",
+          "Ằ",
+          "Q",
+          "T",
+          "B"
+        ],
+        [
+          "Đ",
+          "Â",
+          "S",
+          "R",
+          "R",
+          "E"
+        ],
+        [
+          "Ơ",
+          "V",
+          "Ữ",
+          "A",
+          "Ứ",
+          "Y"
+        ],
+        [
+          "H",
+          "Ò",
+          "A",
+          "U",
+          "N",
+          "Ạ"
+        ],
+        [
+          "Ừ",
+          "L",
+          "H",
+          "T",
+          "G",
+          "Ă"
+        ],
+        [
+          "Ỏ",
+          "A",
+          "Ộ",
+          "L",
+          "Ế",
+          "È"
+        ]
+      ],
+      "words": [
+        {
+          "text": "rau",
+          "at": [
+            1,
+            3
+          ],
+          "dir": "d"
+        },
+        {
+          "text": "cá",
+          "at": [
+            0,
+            0
+          ],
+          "dir": "r"
+        },
+        {
+          "text": "sữa",
+          "at": [
+            1,
+            2
+          ],
+          "dir": "d"
+        },
+        {
+          "text": "trứng",
+          "at": [
+            0,
+            4
+          ],
+          "dir": "d"
+        }
+      ]
+    }
   }
 ]

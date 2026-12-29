@@ -21,7 +21,9 @@ function WordSearch({ item, hintLevel, onAnswer }: MiniGameProps<WordSearchPaylo
   const { t } = useTranslation();
   const { grid, words, lang } = item.payload;
   const en = lang === "en-US" ? "En" : "";
-  const [found, setFound] = useState<number[]>([]);
+  // Từ đã tìm: chỉ số trong `words` và các ô bé đã chọn (một từ có thể xuất hiện hai lần trong bảng).
+  const [picked, setPicked] = useState<{ k: number; cells: Cell[] }[]>([]);
+  const found = picked.map((p) => p.k);
   const [sel, setSel] = useState<Cell | null>(null);
   const done = found.length === words.length;
   const answer = useRef(onAnswer);
@@ -38,7 +40,7 @@ function WordSearch({ item, hintLevel, onAnswer }: MiniGameProps<WordSearchPaylo
     return w.dir === "r" ? [w.at[0], w.at[1] + n] : [w.at[0] + n, w.at[1]];
   };
   const band = new Map<string, number>();
-  found.forEach((k) => cellsOf(words[k]!.at, endOf(k))!.forEach(([r, c]) => band.set(`${r}-${c}`, k)));
+  picked.forEach(({ k, cells }) => cells.forEach(([r, c]) => band.set(`${r}-${c}`, k)));
   const nextWord = words.findIndex((_, k) => !found.includes(k));
 
   const tap = (cell: Cell) => {
@@ -57,7 +59,7 @@ function WordSearch({ item, hintLevel, onAnswer }: MiniGameProps<WordSearchPaylo
     setSel(null);
     if (k >= 0) {
       playSfx("pop");
-      setFound((f) => [...f, k]);
+      setPicked((p) => [...p, { k, cells: cellsOf(sel, cell)! }]);
     } else {
       playSfx("boing");
       onAnswer({ correct: false, errorTag: "search.miss" });

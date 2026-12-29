@@ -2090,6 +2090,17 @@ describe("word-search", () => {
     expect(onAnswer).toHaveBeenCalledTimes(2);
   });
 
+  it("colours the letters the child picked when a word turns up twice", () => {
+    // EM ở hàng 1 (chỗ ghi trong payload) và ở hàng 3.
+    const grid = [["E", "M", "X", "B"], ["Q", "Z", "Y", "Ố"], ["E", "M", "K", "L"], ["P", "R", "S", "T"]];
+    renderPlugin(makeItem("word-search", { grid, words: [{ text: "em", at: [0, 0], dir: "r" }, { text: "bố", at: [0, 3], dir: "d" }] }));
+    const at = (r: number, c: number) => within(screen.getByRole("group", { name: "Bảng chữ" })).getByRole("button", { name: new RegExp(`hàng ${r}, cột ${c}$`) });
+    fireEvent.click(at(3, 1));
+    fireEvent.click(at(3, 2));
+    expect(at(3, 1)).toHaveAttribute("data-band", "true");
+    expect(at(1, 1)).not.toHaveAttribute("data-band");
+  });
+
   it("lights the first letter of a word still hidden at hint 3", () => {
     renderPlugin(makeItem("word-search", payload), 3);
     expect(cell(1, 1)).toHaveAttribute("data-hint", "true");
