@@ -16,9 +16,10 @@ import { areaGridItem } from "../../../subjects/math/areagrid";
 import { calendarItem } from "../../../subjects/math/calendar";
 import { shareItem } from "../../../subjects/math/share";
 import { sizeOrderItem } from "../../../subjects/math/sizeorder";
+import { codePathItem } from "../../../subjects/math/codepath";
 import { SPOT_THEME_IDS } from "../../../content/spot";
-import type { AreaGridPayload, BalanceWeighPayload, CalendarReadPayload, ShareEqualPayload, SizeOrderPayload, FractionShadePayload, HundredChartPayload, PictureGraphPayload, ShapeBuildPayload } from "../../../content/types";
-import { areaOk, areaPrompt, buildOk, calendarOk, calendarPrompt, shareOk, sharePrompt, sizeOk, sizePrompt, spotOk, spotPrompt, type CustomSize, type CustomSpot, buildPrompt, GRAPH_PROMPT, graphOk } from "../../../content/custom";
+import type { AreaGridPayload, BalanceWeighPayload, CalendarReadPayload, CodePathPayload, ShareEqualPayload, SizeOrderPayload, FractionShadePayload, HundredChartPayload, PictureGraphPayload, ShapeBuildPayload } from "../../../content/types";
+import { areaOk, areaPrompt, buildOk, calendarOk, calendarPrompt, shareOk, sharePrompt, sizeOk, sizePrompt, spotOk, spotPrompt, codeOk, CODE_PROMPT, type CustomCode, type CustomSize, type CustomSpot, buildPrompt, GRAPH_PROMPT, graphOk } from "../../../content/custom";
 import { fractionOk, fractionPrompt } from "../../../content/fraction";
 
 /** Các mức đề Toán tự động, từ dễ tới khó (dải tuổi + độ khó của bộ sinh). */
@@ -236,6 +237,25 @@ function spotQuestions(level: number, count: number, seed: number): Omit<CustomQ
     .filter((q) => spotOk(q.spot));
 }
 
+/** Lựa chọn "Lập trình đường đi": từ bộ sinh của Toán (mức 1–2 như Chồi; từ mức 3 như Tán: bản đồ lớn hơn, nhiều đá). Không trùng bản đồ. */
+export const CODE_SKILL = "code";
+
+function codeQuestions(level: number, count: number, seed: number): Omit<CustomQuestion, "id">[] {
+  const difficulty = (Math.min(Math.max(level, 0), 4) + 1) as Difficulty;
+  const rng = mulberry32(seed ^ 0x636f64);
+  const out: Omit<CustomQuestion, "id">[] = [];
+  const seen = new Set<string>();
+  for (let tries = 0; out.length < count && tries < count * 60; tries++) {
+    const p = codePathItem("math.patterns", "choi", difficulty, rng).payload as CodePathPayload;
+    const code: CustomCode = { cols: p.cols, rows: p.rows, start: p.start, goal: p.goal, walls: p.walls };
+    const key = JSON.stringify(code);
+    if (seen.has(key) || !codeOk(code)) continue;
+    seen.add(key);
+    out.push({ kind: "code", prompt: CODE_PROMPT, answers: [], code });
+  }
+  return out;
+}
+
 /** Lựa chọn "Xếp lớn nhỏ": từ bộ sinh của Toán Mầm (mức 1: ba vật từ nhỏ đến lớn; sau đó thêm chiều ngược, tháp khối, tới 5 vật). Không trùng câu. */
 export const SIZE_SKILL = "size";
 
@@ -330,6 +350,7 @@ export function mathQuestions({ skillId, level, count, kind, seed }: MathRequest
   if (skillId === CALENDAR_SKILL) return calendarQuestions(level, count, seed);
   if (skillId === SHARE_SKILL) return shareQuestions(level, count, seed);
   if (skillId === SPOT_SKILL) return spotQuestions(level, count, seed);
+  if (skillId === CODE_SKILL) return codeQuestions(level, count, seed);
   if (skillId === SIZE_SKILL) return sizeQuestions(level, count, seed);
   const { tier, difficulty } = MATH_LEVELS[level] ?? MATH_LEVELS[0]!;
   const rng = mulberry32(seed ^ 0x6d61);

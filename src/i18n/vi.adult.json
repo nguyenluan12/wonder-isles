@@ -781,7 +781,8 @@
     "codeCell": "Hàng {{r}}, cột {{c}}",
     "codeSteps": "Đường ngắn nhất: {{n}} bước — bé được xếp tới {{max}} mũi tên.",
     "codeBlocked": "Thỏ chưa tới được cà rốt — bỏ bớt đá nhé.",
-    "codeSheet": "Em vẽ mũi tên vào các ô để đưa thỏ tới cà rốt (mỗi mũi tên đi 1 ô, không đi qua đá)."
+    "codeSheet": "Em vẽ mũi tên vào các ô để đưa thỏ tới cà rốt (mỗi mũi tên đi 1 ô, không đi qua đá).",
+    "mathCode": "Lập trình đường đi (tư duy lập trình)"
   },
   "guide": {
     "title": "Góc phụ huynh có gì?",

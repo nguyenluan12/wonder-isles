@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { previewItem, questionProblem } from "../../../content/custom";
-import { AREA_SKILL, BALANCE_SKILL, CALENDAR_SKILL, SHARE_SKILL, SIZE_SKILL, SPOT_SKILL, BUILD_SKILL, CHART_SKILL, CLOCK_SKILL, FRACTION_SKILL, GRAPH_SKILL, MATH_LEVELS, mathQuestions, MONEY_SKILL, RULER_SKILL } from "./mathSet";
+import { AREA_SKILL, BALANCE_SKILL, CALENDAR_SKILL, SHARE_SKILL, SIZE_SKILL, SPOT_SKILL, CODE_SKILL, BUILD_SKILL, CHART_SKILL, CLOCK_SKILL, FRACTION_SKILL, GRAPH_SKILL, MATH_LEVELS, mathQuestions, MONEY_SKILL, RULER_SKILL } from "./mathSet";
 
 describe("mathQuestions", () => {
   it("makes ready-to-play number questions at the chosen level, all different", () => {
@@ -150,6 +150,17 @@ describe("mathQuestions", () => {
     expect(hard.every((q) => q.spot!.diffs >= 3)).toBe(true);
     expect(new Set(easy.map((q) => JSON.stringify(previewItem({ id: "x", ...q })!.payload))).size).toBe(6);
     expect(new Set(easy.map((q) => q.spot!.theme)).size).toBeGreaterThan(1);
+  });
+
+  it("makes code-a-path questions: open little maps first, stones and longer routes later, all different", () => {
+    const easy = mathQuestions({ skillId: CODE_SKILL, level: 0, count: 6, kind: "number", seed: 8 });
+    const hard = mathQuestions({ skillId: CODE_SKILL, level: 4, count: 6, kind: "number", seed: 8 });
+    expect(easy).toHaveLength(6);
+    expect(hard).toHaveLength(6);
+    for (const q of [...easy, ...hard]) expect(questionProblem({ id: "x", ...q })).toBeNull();
+    expect(easy.every((q) => q.code!.walls.length === 0)).toBe(true);
+    expect(hard.every((q) => q.code!.walls.length >= 3)).toBe(true);
+    expect(new Set(easy.map((q) => JSON.stringify(q.code))).size).toBe(6);
   });
 
   it("makes size-order questions: three things smallest first at level 1, towers and up to five things later", () => {
