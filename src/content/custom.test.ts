@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { isRegionUnlocked } from "../core/progression";
-import { buildCustomSubject, CUSTOM_KINDS, CUSTOM_MIN, PASSAGE_MAX, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, walletFor, type CustomQuestion } from "./custom";
+import { BALANCE_THING, balancePrompt, buildCustomSubject, CUSTOM_KINDS, CUSTOM_MIN, PASSAGE_MAX, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, walletFor, type CustomQuestion } from "./custom";
 import type { MultipleChoicePayload } from "./types";
 import { validateItem } from "./validate";
 
@@ -804,5 +804,41 @@ describe("pick them all", () => {
     const file = parseQuestionsFile(exportQuestions([pickQ(pick)]));
     expect(file.ok && file.value[0].pick).toEqual(pick);
     expect(parseSharedQuestions([pickQ(pick)])[0].pick).toEqual(pick);
+  });
+});
+
+describe("balance the scale", () => {
+  const balQ = (balance?: { mass: number; unit: "kg" | "g"; weights: number[] }, extra: Partial<CustomQuestion> = {}): CustomQuestion => ({ id: "b1", prompt: "Cân vật", answers: [], kind: "balance", ...(balance ? { balance } : {}), ...extra });
+
+  it("turns into a balance-scale item with the picture as the thing weighed", () => {
+    const item = previewItem(balQ({ mass: 7, unit: "kg", weights: [1, 2, 2, 5] }, { image: "watermelon", prompt: "Cân quả dưa" }))!;
+    expect(item.minigame).toBe("balance-scale");
+    expect(item.payload).toEqual({ object: { asset: "watermelon", mass: 7 }, unit: "kg", weights: [1, 2, 2, 5] });
+    expect(item.hints[2]).toBe("Đặt 5 kg + 2 kg = 7 kg.");
+    expect(validateItem(item).ok).toBe(true);
+    expect((previewItem(balQ({ mass: 300, unit: "g", weights: [100, 200] }))!.payload as { object: { asset: string } }).object.asset).toBe(BALANCE_THING);
+  });
+
+  it("needs 2–8 weights that can make the mass exactly", () => {
+    expect(questionProblem(balQ({ mass: 7, unit: "kg", weights: [2, 5] }))).toBeNull();
+    expect(questionProblem(balQ({ mass: 7, unit: "kg", weights: [2, 4] }))).toBe("balance");
+    expect(questionProblem(balQ({ mass: 7, unit: "kg", weights: [7] }))).toBe("balance");
+    expect(questionProblem(balQ({ mass: 0, unit: "kg", weights: [1, 2] }))).toBe("balance");
+    expect(questionProblem(balQ({ mass: 9, unit: "kg", weights: [1, 1, 1, 1, 1, 1, 1, 1, 1] }))).toBe("balance");
+    expect(questionProblem(balQ())).toBe("balance");
+  });
+
+  it("reads `Câu hỏi | cân: 7 kg / 1, 2, 2, 5` from a pasted line", () => {
+    const r = parsePastedQuestions("Cân con mèo | cân: 4 kg / 1, 2, 2\n| cân: 700 g / 100, 200, 500\nSai | cân: 9 kg / 2, 4");
+    expect(r.questions[0]).toMatchObject({ kind: "balance", prompt: "Cân con mèo", balance: { mass: 4, unit: "kg", weights: [1, 2, 2] } });
+    expect(r.questions[1]).toMatchObject({ prompt: balancePrompt(700, "g"), balance: { mass: 700, unit: "g", weights: [100, 200, 500] } });
+    expect(r.errors.map((e) => e.line)).toEqual([3]);
+  });
+
+  it("travels in question files and class sets", () => {
+    const balance = { mass: 7, unit: "kg" as const, weights: [2, 5] };
+    const file = parseQuestionsFile(exportQuestions([balQ(balance)]));
+    expect(file.ok && file.value[0].balance).toEqual(balance);
+    expect(parseSharedQuestions([balQ(balance)])[0].balance).toEqual(balance);
   });
 });

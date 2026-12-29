@@ -20,6 +20,7 @@ import {
   questionProblem,
   spellOk,
   pickOk,
+  balanceOk,
   TRUE,
   type CustomQuestion,
 } from "../../../content/custom";
@@ -199,7 +200,7 @@ export function QuestionForm({
           <input
             value={draft.prompt}
             maxLength={PROMPT_MAX}
-            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" || draft.kind === "clock" || draft.kind === "money" || draft.kind === "count" || draft.kind === "trace" || draft.kind === "line" || draft.kind === "spell" || draft.kind === "fraction" || draft.kind === "pick" ? question.prompt : undefined}
+            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" || draft.kind === "clock" || draft.kind === "money" || draft.kind === "count" || draft.kind === "trace" || draft.kind === "line" || draft.kind === "spell" || draft.kind === "fraction" || draft.kind === "pick" || draft.kind === "balance" ? question.prompt : undefined}
             onChange={(e) => setDraft({ ...draft, prompt: e.target.value })}
           />
         </label>
@@ -411,6 +412,7 @@ export function QuestionForm({
         {draft.kind === "count" && <CountFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "trace" && <TraceFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "line" && <LineFields draft={draft} setDraft={setDraft} />}
+        {draft.kind === "balance" && <BalanceFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "pick" && <PickFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "fraction" && <FractionFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "spell" && <SpellFields draft={draft} setDraft={setDraft} question={question} />}
@@ -672,6 +674,42 @@ function TraceFields({ draft, setDraft }: { draft: Draft; setDraft(d: Draft): vo
       </label>
       <LetterGlyph letter={letter} label={t("tracing.letter", { letter })} />
     </div>
+  );
+}
+
+/** Cân đĩa: vật nặng bao nhiêu (kg hoặc g) và các quả cân; khi cân được, chơi thử ngay bên dưới. */
+function BalanceFields({ draft, setDraft, question }: { draft: Draft; setDraft(d: Draft): void; question: Omit<CustomQuestion, "id"> }) {
+  const { t } = useTranslation();
+  const set = (patch: Partial<Draft["balance"]>) => setDraft({ ...draft, balance: { ...draft.balance, ...patch } });
+  const item = balanceOk(question.balance) ? previewItem({ id: "balance-preview", ...question }) : null;
+  const { Component } = getPlugin("balance-scale");
+  return (
+    <>
+      <div className="studio-ruler">
+        <label className="studio-field">
+          {t("studio.balanceMass")}
+          <input type="number" min={1} max={5000} value={draft.balance.mass} onChange={(e) => set({ mass: e.target.value })} />
+        </label>
+        <label className="studio-field">
+          {t("studio.balanceUnit")}
+          <select value={draft.balance.unit} onChange={(e) => set({ unit: e.target.value as "kg" | "g" })}>
+            <option value="kg">kg</option>
+            <option value="g">g</option>
+          </select>
+        </label>
+      </div>
+      <label className="studio-field">
+        {t("studio.balanceWeights")}
+        <input type="text" value={draft.balance.weights} maxLength={80} placeholder="1, 2, 2, 5" onChange={(e) => set({ weights: e.target.value })} />
+      </label>
+      {item ? (
+        <div className="studio-balance-preview">
+          <Component key={JSON.stringify(item.payload)} item={item} tier="choi" hintLevel={0} onAnswer={() => undefined} />
+        </div>
+      ) : (
+        <p className="studio-help">{t("studio.problem_balance")}</p>
+      )}
+    </>
   );
 }
 

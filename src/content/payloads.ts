@@ -95,7 +95,7 @@ export const MagnetLabPayloadSchema = z.object({
 /** Cân đĩa: vật nặng `mass` ở đĩa trái; bé đặt quả cân (2–8 quả, mỗi quả dùng một lần) lên đĩa phải rồi thả chốt. Phải cân được. */
 export const BalanceScalePayloadSchema = z
   .object({
-    object: z.object({ asset: z.string().min(1), name: z.string().min(1), mass: z.number().int().min(1).max(5000) }),
+    object: z.object({ asset: z.string().min(1), name: z.string().min(1).optional(), mass: z.number().int().min(1).max(5000) }),
     unit: z.enum(["kg", "g"]),
     weights: z.array(z.number().int().min(1).max(2000)).min(2).max(8),
     /** Cách viết khối lượng của vật (vd. "1 kg 200 g"); mặc định "<mass> <unit>". */

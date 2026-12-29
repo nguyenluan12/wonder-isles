@@ -6,12 +6,13 @@ import { clockHints, clockOk, clockPrompt } from "./clock";
 import { LETTER_STROKES } from "./letters";
 import { moneyText, payWith, VN_NOTES } from "./money";
 import { fractionHints, fractionOk, fractionPrompt, type FractionTask } from "./fraction";
+import { balanceSet } from "./balance";
 import { lineHints, linePrompt, lineScaleFor, lineScaleOf, lineTargets } from "./numberline";
 import { onScale, sameScale, scaleFor, THERMO_PROMPT, THERMO_SCALES, thermoContext, thermoHints, thermoWrongValues } from "./thermo";
 import { TIERS, type Item, type Region, type SpeechLang, type SubjectModule, type Tier } from "./types";
 
 /** Dạng câu tự soạn, mỗi dạng ứng với một mini-game có sẵn. */
-export const CUSTOM_KINDS = ["choice", "truefalse", "number", "order", "pairs", "groups", "ruler", "thermo", "pattern", "clock", "money", "count", "trace", "line", "spell", "fraction", "pick"] as const;
+export const CUSTOM_KINDS = ["choice", "truefalse", "number", "order", "pairs", "groups", "ruler", "thermo", "pattern", "clock", "money", "count", "trace", "line", "spell", "fraction", "pick", "balance"] as const;
 export type CustomKind = (typeof CUSTOM_KINDS)[number];
 
 /**
@@ -26,6 +27,7 @@ export type CustomKind = (typeof CUSTOM_KINDS)[number];
  * - pattern: `answers` là cả dãy 4–10 ô (kể cả ô bị ẩn), `patternGap` là ô ẩn (không phải ô đầu) — bé chọn thứ còn thiếu.
  * - count: `count.counts` là số hình của 1–3 nhóm (tổng ≤ 10); bé chạm từng hình để đếm rồi chọn số. Hình là hình của câu hỏi (mặc định quả táo).
  * - pick: `pick.right` (≥ 2) và `pick.wrong` (≥ 1), tổng 3–8 thẻ chữ không trùng — bé chọn mọi thẻ đúng rồi bấm Xong; `image` là hình cảnh.
+ * - balance: `balance` {mass 1–5000, unit kg|g, weights 2–8 quả 1–2000, cân được đúng mass} — bé đặt quả cân cho cân thăng bằng; `image` là vật được cân (mặc định `BALANCE_THING`).
  * - fraction: `fraction` {parts ≤ 12, num/den phân số thực sự, parts là bội của den, shape circle|bar} — bé tô num/den của hình.
  * - spell: `spell.letters` là 2–8 thẻ theo thứ tự (mỗi thẻ 1–3 kí tự: chữ, âm ghép, nguyên âm có dấu), `spell.distractors` tối đa 4 thẻ nhiễu không trùng — bé chạm thẻ để ghép từ; `image` là hình gợi ý.
  * - line: `line` là một thang dựng sẵn (`LINE_SCALES`) và số cần tìm — một vạch không ghi số; bé chạm vạch đó trên tia số.
@@ -59,6 +61,7 @@ export type CustomQuestion = {
   spell?: CustomSpell;
   fraction?: FractionTask;
   pick?: CustomPick;
+  balance?: CustomBalance;
   /** Tìm quy luật: vị trí ô bị ẩn trong `answers`. */
   patternGap?: number;
   /** Tìm quy luật: hình cho từng ô (cùng thứ tự với `answers`; null = chỉ chữ) — tự gắn theo tên. */
@@ -83,6 +86,16 @@ export type CustomClock = { hour: number; minute: number; both?: boolean };
 export type CustomMoney = { price: number; notes: number[] };
 export type CustomCount = { counts: number[] };
 export type CustomTrace = { letter: string };
+export type CustomBalance = { mass: number; unit: "kg" | "g"; weights: number[] };
+/** Vật mặc định trên đĩa cân khi câu không chọn hình. */
+export const BALANCE_THING = "backpack";
+export const balancePrompt = (mass: number, unit: string) => `Vật nặng ${mass} ${unit}. Đặt quả cân lên đĩa bên phải cho cân thăng bằng, rồi bấm "Thả cân".`;
+export const balanceOk = (b: CustomBalance | undefined) =>
+  !!b &&
+  Number.isInteger(b.mass) && b.mass >= 1 && b.mass <= 5000 &&
+  b.weights.length >= 2 && b.weights.length <= 8 &&
+  b.weights.every((w) => Number.isInteger(w) && w >= 1 && w <= 2000) &&
+  balanceSet(b.weights, b.mass) !== null;
 export type CustomPick = { right: string[]; wrong: string[] };
 export const PICK_PROMPT = "Chạm vào TẤT CẢ thẻ đúng, rồi bấm Xong.";
 export const PICK_MAX = 8;
@@ -131,7 +144,7 @@ export const PROMPT_MAX = 160;
 export const ANSWER_MAX = 60;
 export const PASSAGE_MAX = 500;
 /** Dạng câu hiện được đoạn văn đọc hiểu. */
-export const KIND_HAS_PASSAGE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: false, order: false, pairs: false, groups: false, ruler: false, thermo: false, pattern: false, clock: false, money: false, count: false, trace: false, line: false, spell: false, fraction: false, pick: false };
+export const KIND_HAS_PASSAGE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: false, order: false, pairs: false, groups: false, ruler: false, thermo: false, pattern: false, clock: false, money: false, count: false, trace: false, line: false, spell: false, fraction: false, pick: false, balance: false };
 export const MAX_GROUPS = 3;
 export const PATTERN_MIN = 4;
 export const PATTERN_MAX = 10;
@@ -254,6 +267,8 @@ export function questionProblem(q: CustomQuestion): CustomKind | "prompt" | null
       return fractionOk(q.fraction) ? null : kind;
     case "pick":
       return pickOk(q.pick) ? null : kind;
+    case "balance":
+      return balanceOk(q.balance) ? null : kind;
     case "pattern":
       return patternOk(q) ? null : kind;
   }
@@ -373,6 +388,16 @@ function toItem(q: CustomQuestion, tier: Tier, skillId: string): Item | null {
       const { hour, minute } = q.clock!;
       const both = clockBoth(q.clock!);
       return { ...base, minigame: "clock-set", hints: clockHints({ hour, minute }, both), payload: { hour, minute, move: both ? "both" : "hour" } };
+    }
+    case "balance": {
+      const { mass, unit, weights } = q.balance!;
+      const set = (balanceSet(weights, mass) ?? []).map((i) => weights[i]!).sort((a, b) => b - a);
+      return {
+        ...base,
+        minigame: "balance-scale",
+        hints: ["Cộng khối lượng các quả cân trên đĩa sao cho bằng khối lượng của vật.", `Thử quả cân nặng nhất mà không quá ${mass} ${unit} trước.`, `Đặt ${set.map((w) => `${w} ${unit}`).join(" + ")} = ${mass} ${unit}.`],
+        payload: { object: { asset: q.image ?? BALANCE_THING, mass }, unit, weights: [...weights] },
+      };
     }
     case "pick": {
       const { right, wrong } = q.pick!;
@@ -525,6 +550,8 @@ const TRACE_PART = /^tô\s*:\s*(\S)$/iu;
 const LINE_PART = /^tia\s*số\s*:\s*(\d{1,5})$/iu;
 /** "ghép: m-è-o / é, e" — thẻ theo thứ tự, sau dấu / là thẻ nhiễu. */
 /** "tô phân số: 3/4" (bánh chia 4) hoặc "tô phân số: 1/2 trên 8" (bánh chia 8). */
+/** "cân: 7 kg / 1, 2, 2, 5". */
+const BALANCE_PART = /^cân\s*:\s*(\d{1,4})\s*(kg|g)\s*\/\s*([\d\s,]+)$/iu;
 /** "chọn hết: đúng, đúng / sai, sai". */
 const PICK_PART = /^chọn\s*hết\s*:\s*([^/]+?)\s*\/\s*(.+)$/iu;
 const FRACTION_PART = /^tô\s*phân\s*số\s*:\s*(\d{1,2})\s*\/\s*(\d{1,2})(?:\s*trên\s*(\d{1,2}))?$/iu;
@@ -591,7 +618,12 @@ export function parsePastedQuestions(text: string, set?: { setId: string; setNam
     const fracM = rest.length === 1 ? FRACTION_PART.exec(rest[0]) : null;
     const pickM = rest.length === 1 ? PICK_PART.exec(rest[0]) : null;
     const listOf = (text: string) => text.split(",").map((x) => x.trim()).filter(Boolean);
-    if (pickM) {
+    const balM = rest.length === 1 ? BALANCE_PART.exec(rest[0]) : null;
+    if (balM) {
+      const unit = balM[2]!.toLowerCase() as "kg" | "g";
+      const mass = Number(balM[1]);
+      q = { ...base, prompt: prompt || balancePrompt(mass, unit), kind: "balance", answers: [], balance: { mass, unit, weights: listOf(balM[3]!).map(Number) } };
+    } else if (pickM) {
       q = { ...base, prompt: prompt || PICK_PROMPT, kind: "pick", answers: [], pick: { right: listOf(pickM[1]!), wrong: listOf(pickM[2]!) } };
     } else if (fracM) {
       const [num, den] = [Number(fracM[1]), Number(fracM[2])];
@@ -680,6 +712,7 @@ export const SAMPLE_SETS = [
     { kind: "count", prompt: "Có tất cả bao nhiêu con vịt? Chạm vào từng con để đếm nhé!", answers: [], image: "duck", count: { counts: [3, 2] } },
     { kind: "money", prompt: "Mua ổ bánh mì giá 8.000 đồng. Chạm vào tờ tiền để trả đúng nhé!", answers: [], image: "bread", money: { price: 8000, notes: [1000, 2000, 5000, 10000] } },
     { kind: "line", prompt: "Số 7 nằm ở vạch nào trên tia số? Chạm vào vạch đó nhé!", answers: [], line: { min: 0, max: 10, step: 1, target: 7 } },
+    { kind: "balance", prompt: "Con mèo nặng 4 kg. Đặt quả cân cho cân thăng bằng nhé!", answers: [], image: "cat", balance: { mass: 4, unit: "kg", weights: [1, 2, 2, 5] } },
     { kind: "fraction", prompt: "Mẹ cắt cái bánh thành 4 miếng bằng nhau, em ăn 1 miếng. Tô màu phần em đã ăn nhé!", answers: [], fraction: { parts: 4, num: 1, den: 4, shape: "circle" } },
   ]),
   sample("mau-tieng-viet", "Tiếng Việt lớp 1", [
@@ -744,6 +777,7 @@ const SharedQuestionSchema = z.object({
   line: z.object({ min: z.number(), max: z.number(), step: z.number(), target: z.number() }).optional(),
   spell: z.object({ letters: z.array(z.string().max(3)).max(8), distractors: z.array(z.string().max(3)).max(4) }).optional(),
   fraction: z.object({ parts: z.number(), num: z.number(), den: z.number(), shape: z.enum(["circle", "bar"]) }).optional(),
+  balance: z.object({ mass: z.number(), unit: z.enum(["kg", "g"]), weights: z.array(z.number()).max(8) }).optional(),
   pick: z.object({ right: z.array(z.string().max(ANSWER_MAX)).max(PICK_MAX), wrong: z.array(z.string().max(ANSWER_MAX)).max(PICK_MAX) }).optional(),
   patternGap: z.number().int().min(0).max(20).optional(),
   patternImages: z.array(z.string().min(1).max(40).nullable()).max(PATTERN_MAX).optional(),

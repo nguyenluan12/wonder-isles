@@ -739,7 +739,15 @@
     "problem_pick": "Cần ít nhất 2 thẻ đúng, 1 thẻ sai, tổng không quá 8 thẻ và không thẻ nào trùng nhau.",
     "pasteEx_pick": "Chọn hết số chẵn | chọn hết: 2, 4, 8 / 3, 7 — trước dấu / là thẻ đúng, sau là thẻ sai",
     "pickRight": "Các thẻ ĐÚNG (ngăn bằng dấu phẩy):",
-    "pickWrong": "Các thẻ SAI (ngăn bằng dấu phẩy):"
+    "pickWrong": "Các thẻ SAI (ngăn bằng dấu phẩy):",
+    "kind_balance": "Cân đĩa",
+    "help_balance": "Bé đặt quả cân lên đĩa cho cân thăng bằng với vật",
+    "problem_balance": "Cần 2–8 quả cân (số nguyên) cộng lại được đúng bằng khối lượng của vật (1–5000).",
+    "pasteEx_balance": "Cân con mèo | cân: 4 kg / 1, 2, 2, 5 — trước dấu / là vật nặng bao nhiêu, sau là các quả cân",
+    "balanceMass": "Vật nặng:",
+    "balanceUnit": "Đơn vị:",
+    "balanceWeights": "Các quả cân (ngăn bằng dấu phẩy):",
+    "balanceSheet": "Đánh dấu các quả cân cần đặt lên đĩa:"
   },
   "badges": {
     "title": "Bộ sưu tập huy hiệu",

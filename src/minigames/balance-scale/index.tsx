@@ -4,6 +4,7 @@ import { balanceSet } from "../../content/balance";
 import { BalanceScalePayloadSchema } from "../../content/payloads";
 import type { BalanceScalePayload } from "../../content/types";
 import { playSfx } from "../../platform/sfx";
+import { assetDef } from "../../assets/theme";
 import { Asset } from "../../shell/components/Asset";
 import type { MiniGamePlugin, MiniGameProps } from "../types";
 
@@ -109,7 +110,7 @@ function BalanceScale({ item, hintLevel, onAnswer }: MiniGameProps<BalanceScaleP
 
   return (
     <div className="minigame balance-scale" data-tilt={tilt} data-solved={solved ? "true" : undefined}>
-      <div className="bal-stage" aria-label={t("minigame.balanceScale", { name: object.name })} role="group">
+      <div className="bal-stage" aria-label={t("minigame.balanceScale", { name: object.name ?? assetDef(object.asset).label })} role="group">
         <svg className="bal-frame" viewBox="0 0 400 250" aria-hidden="true">
           <path className="bal-post" d={`M${PIVOT.x - 8} ${PIVOT.y} L${PIVOT.x - 14} 228 L${PIVOT.x + 14} 228 L${PIVOT.x + 8} ${PIVOT.y} Z`} />
           <ellipse className="bal-base" cx={PIVOT.x} cy="234" rx="70" ry="12" />

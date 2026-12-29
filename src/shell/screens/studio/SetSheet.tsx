@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import type { CustomSet } from "../../../content/custom";
-import { previewItem, questionProblem } from "../../../content/custom";
+import { BALANCE_THING, previewItem, questionProblem } from "../../../content/custom";
 import { hashString, mulberry32, shuffle } from "../../../lib/random";
 import { answerSummary } from "./draft";
 import { Asset } from "../../components/Asset";
@@ -109,6 +109,21 @@ export function SetSheet({ set, onClose }: { set: CustomSet; onClose(): void }) 
                     </li>
                   ))}
                 </ol>
+              )}
+              {q.kind === "balance" && q.balance && (
+                <div className="sheet-balance">
+                  <span className="sheet-balance-thing">
+                    <Asset k={q.image ?? BALANCE_THING} size="md" /> <strong>{q.balance.mass} {q.balance.unit}</strong>
+                  </span>
+                  <span>{t("studio.balanceSheet")}</span>
+                  <ul className="sheet-pick">
+                    {q.balance.weights.map((w, i) => (
+                      <li key={i}>
+                        <span className="sheet-pick-box" aria-hidden="true" /> {w} {q.balance!.unit}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               )}
               {q.kind === "pick" && q.pick && (
                 <ul className="sheet-pick">

@@ -1,5 +1,6 @@
+import { balanceSet } from "../../../content/balance";
 import { withPictures } from "./pictures";
-import { cleanGroups, FALSE, KIND_HAS_PASSAGE, MAX_GROUPS, PATTERN_PROMPT, TRUE, type CustomKind, type CustomQuestion, type CustomClock, type CustomCount, type CustomMoney, type CustomRuler, walletFor, COUNT_PROMPT, type CustomThermo, tracePrompt, type CustomLine, SPELL_PROMPT, splitSpell, PICK_PROMPT } from "../../../content/custom";
+import { cleanGroups, FALSE, KIND_HAS_PASSAGE, MAX_GROUPS, PATTERN_PROMPT, TRUE, type CustomKind, type CustomQuestion, type CustomClock, type CustomCount, type CustomMoney, type CustomRuler, walletFor, COUNT_PROMPT, type CustomThermo, tracePrompt, type CustomLine, SPELL_PROMPT, splitSpell, PICK_PROMPT, balancePrompt } from "../../../content/custom";
 import { linePrompt } from "../../../content/numberline";
 import { fractionPrompt, type FractionTask } from "../../../content/fraction";
 import { clockPrompt, clockText } from "../../../content/clock";
@@ -42,6 +43,8 @@ export type Draft = {
   fraction: FractionTask;
   /** Chọn hết: thẻ đúng và thẻ sai, gõ liền ngăn bằng dấu phẩy. */
   pick: { right: string; wrong: string };
+  /** Cân đĩa: khối lượng vật, đơn vị, các quả cân gõ liền ngăn bằng dấu phẩy. */
+  balance: { mass: string; unit: "kg" | "g"; weights: string };
   /** Tìm quy luật: các ô gõ liền, ngăn bằng dấu phẩy; `gap` = ô bị ẩn. */
   pattern: { cells: string; gap: number };
   image: string | null;
@@ -74,6 +77,7 @@ export const emptyDraft = (kind: CustomKind = "choice"): Draft => ({
   spell: { letters: "", distractors: "" },
   fraction: { parts: 4, num: 3, den: 4, shape: "circle" },
   pick: { right: "", wrong: "" },
+  balance: { mass: "7", unit: "kg", weights: "1, 2, 2, 5" },
   pattern: { cells: "", gap: 5 },
   image: null,
   answerImages: [null, null, null, null],
@@ -82,7 +86,7 @@ export const emptyDraft = (kind: CustomKind = "choice"): Draft => ({
   english: false,
 });
 
-export const KIND_HAS_PICTURE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: true, order: false, pairs: false, groups: false, ruler: false, thermo: false, pattern: false, clock: false, money: true, count: true, trace: false, line: false, spell: true, fraction: false, pick: true };
+export const KIND_HAS_PICTURE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: true, order: false, pairs: false, groups: false, ruler: false, thermo: false, pattern: false, clock: false, money: true, count: true, trace: false, line: false, spell: true, fraction: false, pick: true, balance: true };
 
 /** Form → câu hỏi (chưa gắn id/bộ đề). */
 export function draftToQuestion(d: Draft): Omit<CustomQuestion, "id"> {
@@ -129,6 +133,11 @@ function draftToQuestionText(d: Draft): Omit<CustomQuestion, "id"> {
     }
     case "thermo":
       return { kind: "thermo", prompt: prompt || THERMO_PROMPT, answers: [], thermo: { ...d.thermo } };
+    case "balance": {
+      const mass = Number(d.balance.mass);
+      const weights = d.balance.weights.split(",").map((x) => x.trim()).filter(Boolean).map(Number);
+      return { kind: "balance", prompt: prompt || balancePrompt(mass, d.balance.unit), answers: [], ...image, balance: { mass, unit: d.balance.unit, weights } };
+    }
     case "pick": {
       const list = (text: string) => text.split(",").map((x) => x.trim()).filter(Boolean);
       return { kind: "pick", prompt: prompt || PICK_PROMPT, answers: [], ...image, pick: { right: list(d.pick.right), wrong: list(d.pick.wrong) } };
@@ -202,6 +211,9 @@ export function questionToDraft(q: CustomQuestion): Draft {
     case "fraction":
       if (q.fraction) d.fraction = { ...q.fraction };
       break;
+    case "balance":
+      if (q.balance) d.balance = { mass: String(q.balance.mass), unit: q.balance.unit, weights: q.balance.weights.join(", ") };
+      break;
     case "pick":
       if (q.pick) d.pick = { right: q.pick.right.join(", "), wrong: q.pick.wrong.join(", ") };
       break;
@@ -247,6 +259,12 @@ export function answerSummary(q: CustomQuestion): string {
       return q.line ? String(q.line.target) : "";
     case "spell":
       return q.spell ? q.spell.letters.join("") : "";
+    case "balance": {
+      if (!q.balance) return "";
+      const { mass, unit, weights } = q.balance;
+      const set = balanceSet(weights, mass);
+      return set ? set.map((i) => weights[i]!).sort((a, b) => b - a).map((w) => `${w} ${unit}`).join(" + ") : "";
+    }
     case "pick":
       return q.pick ? q.pick.right.join(", ") : "";
     case "fraction":

@@ -1823,4 +1823,7 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .bal-weight[data-hint="true"]::before { border-color: #a16207; }
 .bal-total { margin: 0; font-weight: 800; color: #854d0e; }
 .balance-scale[data-tilt="level"] .bal-needle { fill: #16a34a; }
+.studio-balance-preview { margin: 8px 0; padding: 10px; border-radius: 16px; background: #fefce8; }
+.sheet-balance { display: flex; flex-direction: column; gap: 4px; margin: 6px 0; }
+.sheet-balance-thing { display: inline-flex; align-items: center; gap: 8px; font-size: 1.1rem; }
 
