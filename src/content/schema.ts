@@ -39,6 +39,7 @@ export const MiniGameTypeSchema = z.enum([
   "shape-build",
   "safe-path",
   "hundred-chart",
+  "body-map",
 ]);
 
 /** Một nhóm hình lặp lại, vd. 3 quả táo. */

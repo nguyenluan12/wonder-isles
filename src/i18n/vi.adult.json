@@ -143,7 +143,8 @@
     "chart_tens": "In hoặc vẽ bảng số 1–100. Đặt ngón tay lên một số, hỏi con: “Đi xuống một ô là số mấy?” — để con thấy đi xuống là thêm 10.",
     "chart_ones": "Trên bảng số 1–100, chơi “sang phải một ô là thêm 1”: chỉ một số, con nói số bên phải và bên trái.",
     "chart_place": "Chọn một số (vd. 47): cùng con tìm hàng “bốn mươi” trước, rồi đếm sang cột 7. Đổi vai để con đố bố mẹ.",
-    "chart_skip": "Đếm thêm 2, 5, 10 khi đi cầu thang hoặc xếp đồ chơi thành nhóm; tô các số đó trên bảng số để con thấy quy luật cột."
+    "chart_skip": "Đếm thêm 2, 5, 10 khi đi cầu thang hoặc xếp đồ chơi thành nhóm; tô các số đó trên bảng số để con thấy quy luật cột.",
+    "body_part": "Chơi “Simon bảo”: “Simon bảo chạm vào mũi… vào đầu gối…” — đổi vai cho con làm Simon; khi tắm, gọi tên từng bộ phận con đang rửa."
   },
   "errorTags": {
     "add_forgot-carry": "Quên nhớ khi cộng",
@@ -289,7 +290,8 @@
     "chart_tens": "Nhầm hàng chục trên bảng số",
     "chart_ones": "Nhầm hàng đơn vị trên bảng số",
     "chart_place": "Chưa tìm được chỗ của số trên bảng số",
-    "chart_skip": "Đếm thêm (đếm cách) chưa đúng"
+    "chart_skip": "Đếm thêm (đếm cách) chưa đúng",
+    "body_part": "Chạm nhầm bộ phận cơ thể"
   },
   "studio": {
     "tab": "Soạn bài",

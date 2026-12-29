@@ -1,4 +1,5 @@
 import { nextSafeStep, PATH_CHARS, SAFE_CELLS } from "./safepath";
+import { BODY_PART_IDS } from "./body";
 import { reachableMasses } from "./balance";
 import { z } from "zod";
 import { LETTER_STROKES } from "./letters";
@@ -165,6 +166,11 @@ export const HundredChartPayloadSchema = z
   .refine((p) => !!p.find !== !!p.skip, "find or skip")
   .refine((p) => !p.find || (p.find.blanks.includes(p.find.target) && new Set(p.find.blanks).size === p.find.blanks.length && p.find.blanks.every((b) => b >= p.from && b <= chartEnd(p))), "gaps lie in the chart, the number among them")
   .refine((p) => !p.skip || (p.skip.start >= p.from && chartSkipAnswers({ ...p, skip: p.skip }).length >= 4), "at least four numbers to colour");
+
+/** Cơ thể em: gọi tên lần lượt 1–4 bộ phận (không lặp), đọc bằng `lang` (mặc định tiếng Việt). */
+export const BodyMapPayloadSchema = z
+  .object({ asks: z.array(z.enum(BODY_PART_IDS)).min(1).max(4), lang: z.enum(["vi-VN", "en-US"]).optional() })
+  .refine((p) => new Set(p.asks).size === p.asks.length, "each part asked once");
 
 /** Chọn hết: 3–8 thẻ (hình và/hoặc chữ), ít nhất 2 thẻ đúng và 1 thẻ sai; bé chọn mọi thẻ đúng rồi bấm Xong. */
 export const PickAllPayloadSchema = z
@@ -433,4 +439,5 @@ export const PAYLOAD_SCHEMAS: Record<MiniGameType, z.ZodType> = {
   "shape-build": ShapeBuildPayloadSchema,
   "safe-path": SafePathPayloadSchema,
   "hundred-chart": HundredChartPayloadSchema,
+  "body-map": BodyMapPayloadSchema,
 };

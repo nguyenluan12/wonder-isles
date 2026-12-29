@@ -76,6 +76,33 @@
             "answerId": "eye"
           }
         }
+      },
+      {
+        "type": "say",
+        "text": "Giờ mình chơi “Chạm vào”: tớ gọi tên, em chạm vào đúng chỗ trên hình bạn nhỏ nhé!"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.vuon-co-the.mam.2",
+          "skillId": "life.body",
+          "tier": "mam",
+          "difficulty": 1,
+          "minigame": "body-map",
+          "prompt": "Bạn nhỏ gọi tên bộ phận nào, em chạm vào chỗ đó trên hình nhé!",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Nghe kỹ tên bộ phận, rồi chạm lên hình bạn nhỏ.",
+            "Thử chạm lên chính người em trước: cái mũi, cái tai.",
+            "Chạm vào chỗ đang sáng nhé."
+          ],
+          "payload": {
+            "asks": [
+              "nose",
+              "ear"
+            ]
+          }
+        }
       }
     ]
   },

@@ -20770,5 +20770,173 @@
         6
       ]
     }
+  },
+  {
+    "id": "life.mam.381",
+    "skillId": "life.body",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "body-map",
+    "prompt": "Bạn nhỏ gọi tên bộ phận nào, em chạm vào chỗ đó trên hình nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe kỹ tên bộ phận, rồi chạm lên hình bạn nhỏ.",
+      "Thử chạm lên chính người em trước: cái mũi, cái tai.",
+      "Chạm vào chỗ đang sáng nhé."
+    ],
+    "payload": {
+      "asks": [
+        "nose",
+        "ear"
+      ]
+    }
+  },
+  {
+    "id": "life.mam.382",
+    "skillId": "life.body",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "body-map",
+    "prompt": "Bạn nhỏ gọi tên bộ phận nào, em chạm vào chỗ đó trên hình nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe kỹ tên bộ phận, rồi chạm lên hình bạn nhỏ.",
+      "Thử chạm lên chính người em trước: đôi mắt, cái miệng.",
+      "Chạm vào chỗ đang sáng nhé."
+    ],
+    "payload": {
+      "asks": [
+        "eye",
+        "mouth"
+      ]
+    }
+  },
+  {
+    "id": "life.mam.383",
+    "skillId": "life.body",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "body-map",
+    "prompt": "Bạn nhỏ gọi tên bộ phận nào, em chạm vào chỗ đó trên hình nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe kỹ tên bộ phận, rồi chạm lên hình bạn nhỏ.",
+      "Thử chạm lên chính người em trước: bàn tay, bàn chân, cái đầu.",
+      "Chạm vào chỗ đang sáng nhé."
+    ],
+    "payload": {
+      "asks": [
+        "hand",
+        "foot",
+        "head"
+      ]
+    }
+  },
+  {
+    "id": "life.mam.384",
+    "skillId": "life.body",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "body-map",
+    "prompt": "Bạn nhỏ gọi tên bộ phận nào, em chạm vào chỗ đó trên hình nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe kỹ tên bộ phận, rồi chạm lên hình bạn nhỏ.",
+      "Thử chạm lên chính người em trước: cái bụng, đầu gối, mái tóc.",
+      "Chạm vào chỗ đang sáng nhé."
+    ],
+    "payload": {
+      "asks": [
+        "tummy",
+        "knee",
+        "hair"
+      ]
+    }
+  },
+  {
+    "id": "life.mam.385",
+    "skillId": "life.body",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "body-map",
+    "prompt": "Bạn nhỏ gọi tên bộ phận nào, em chạm vào chỗ đó trên hình nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe kỹ tên bộ phận, rồi chạm lên hình bạn nhỏ.",
+      "Thử chạm lên chính người em trước: cái cổ, đôi vai, cánh tay.",
+      "Chạm vào chỗ đang sáng nhé."
+    ],
+    "payload": {
+      "asks": [
+        "neck",
+        "shoulder",
+        "arm"
+      ]
+    }
+  },
+  {
+    "id": "life.choi.382",
+    "skillId": "life.body",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "body-map",
+    "prompt": "Chạm thật nhanh vào đúng bộ phận cơ thể được gọi tên nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe kỹ tên bộ phận, rồi chạm lên hình bạn nhỏ.",
+      "Thử chạm lên chính người em trước: đôi vai, đầu gối, cái cổ.",
+      "Chạm vào chỗ đang sáng nhé."
+    ],
+    "payload": {
+      "asks": [
+        "shoulder",
+        "knee",
+        "neck"
+      ]
+    }
+  },
+  {
+    "id": "life.choi.383",
+    "skillId": "life.body",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "body-map",
+    "prompt": "Chạm thật nhanh vào đúng bộ phận cơ thể được gọi tên nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe kỹ tên bộ phận, rồi chạm lên hình bạn nhỏ.",
+      "Thử chạm lên chính người em trước: cánh tay, cái chân, bàn tay, bàn chân.",
+      "Chạm vào chỗ đang sáng nhé."
+    ],
+    "payload": {
+      "asks": [
+        "arm",
+        "leg",
+        "hand",
+        "foot"
+      ]
+    }
+  },
+  {
+    "id": "life.choi.384",
+    "skillId": "life.body",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "body-map",
+    "prompt": "Chạm thật nhanh vào đúng bộ phận cơ thể được gọi tên nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe kỹ tên bộ phận, rồi chạm lên hình bạn nhỏ.",
+      "Thử chạm lên chính người em trước: mái tóc, cái tai, cái bụng, đôi vai.",
+      "Chạm vào chỗ đang sáng nhé."
+    ],
+    "payload": {
+      "asks": [
+        "hair",
+        "ear",
+        "tummy",
+        "shoulder"
+      ]
+    }
   }
 ]

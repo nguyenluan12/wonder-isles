@@ -1892,4 +1892,17 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .sheet-chart { display: flex; align-items: center; gap: 12px; margin: 6px 0; }
 .sheet-chart-grid { display: grid; grid-template-columns: repeat(10, 1fr); width: 260px; flex-shrink: 0; border: 1.5px solid #334155; }
 .sheet-chart-cell { aspect-ratio: 1; display: grid; place-items: center; border: 0.5px solid #94a3b8; font-size: 0.7rem; }
+/* Cơ thể em */
+.body-map { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.bm-ask { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 0; font-size: 1.2rem; min-height: 48px; }
+.bm-ask strong { font-size: 1.5rem; color: #7c3aed; }
+.bm-count { font-size: 0.9rem; color: #64748b; }
+.bm-stage { width: min(100%, 260px); height: auto; background: radial-gradient(circle at 50% 40%, #fef9c3, #ecfccb 70%); border-radius: 24px; }
+.bm-part { cursor: pointer; outline: none; }
+.bm-part > * { fill: transparent; stroke: transparent; stroke-width: 3; transition: fill 0.2s; }
+.bm-part:focus-visible > * { stroke: #2563eb; }
+.bm-part[data-found] > * { fill: #22c55e40; stroke: #16a34a; }
+.bm-part[data-hint="true"] > * { fill: #fde68a80; stroke: #f59e0b; }
+.bm-part[data-shaking] > * { fill: #ef444455; stroke: #dc2626; }
+.body-map[data-solved] .bm-stage { animation: sb-pop 0.6s; }
 

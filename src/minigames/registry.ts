@@ -28,6 +28,7 @@ import { balanceScalePlugin } from "./balance-scale";
 import { shapeBuildPlugin } from "./shape-build";
 import { safePathPlugin } from "./safe-path";
 import { hundredChartPlugin } from "./hundred-chart";
+import { bodyMapPlugin } from "./body-map";
 import type { MiniGamePlugin } from "./types";
 
 /** Thêm kiểu chơi mới: tạo thư mục plugin và thêm một dòng ở đây. */
@@ -61,6 +62,7 @@ const PLUGINS = {
   "shape-build": shapeBuildPlugin,
   "safe-path": safePathPlugin,
   "hundred-chart": hundredChartPlugin,
+  "body-map": bodyMapPlugin,
 } satisfies { [K in MiniGameType]: MiniGamePlugin<never> | MiniGamePlugin<any> };
 
 export function getPlugin(type: MiniGameType): MiniGamePlugin<unknown> {

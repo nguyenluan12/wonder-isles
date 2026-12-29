@@ -79,6 +79,14 @@ async function answerUntil(page: Page, done: () => Promise<boolean>, maxTaps = 8
       await page.waitForTimeout(1000);
       continue;
     }
+    const body = page.locator(".body-map:not([data-solved])").first();
+    if (await body.isVisible().catch(() => false)) {
+      const ask = await body.getAttribute("data-ask").catch(() => null);
+      // Bộ phận nhỏ nằm đè lên bộ phận to (mũi trên đầu): bấm thẳng vào phần tử, không theo tọa độ.
+      if (ask) await body.locator(`[data-part="${ask}"]`).dispatchEvent("click").catch(() => {});
+      await page.waitForTimeout(150);
+      continue;
+    }
     const chart = page.locator(".hundred-chart:not([data-solved])").first();
     if (await chart.isVisible().catch(() => false)) {
       const target = await chart.getAttribute("data-target").catch(() => null);
@@ -508,6 +516,29 @@ test("a 7-year-old in Xưởng Thước Đo picks the unit, reads a pencil off t
   await expect(page.locator(".lab-result")).toHaveText(/Bên vật nặng hơn/);
   await tray.getByRole("button", { name: "Quả cân 2 kg" }).click();
   await page.getByRole("button", { name: "Thả cân" }).click();
+  await expect(page.getByRole("heading", { name: "Khám phá xong!" })).toBeVisible();
+});
+
+test("a 5-year-old in Vườn Cơ Thể plays “touch your nose” on a picture of a child", async ({ page }) => {
+  await restoreChild(page, "Bi", 5, []);
+  await page.getByRole("button", { name: /Đảo Cuộc Sống/ }).click();
+  await page.getByRole("button", { name: /Vườn Cơ Thể/ }).click();
+  await listenToStory(page, "Vườn Cơ Thể");
+  await page.getByRole("button", { name: "Khám phá" }).click();
+  const next = page.getByRole("button", { name: /^Tiếp ▶/ });
+  await expect(next).toBeVisible();
+  while (await next.isVisible()) await next.click();
+  await answerUntil(page, () => next.isVisible());
+  while (await next.isVisible()) await next.click();
+  const kid = page.getByRole("group", { name: "Hình bạn nhỏ" });
+  // Bộ phận đôi (hai tai) có tâm khung ở giữa mặt: bấm vào một bên.
+  const part = (name: string) => kid.getByRole("button", { name }).locator(":scope > *").first();
+  await expect(page.locator(".bm-ask strong")).toHaveText("cái mũi");
+  await part("cái tai").click();
+  await expect(page.locator(".bm-ask strong")).toHaveText("cái mũi");
+  await part("cái mũi").click();
+  await expect(page.locator(".bm-ask strong")).toHaveText("cái tai");
+  await part("cái tai").click();
   await expect(page.getByRole("heading", { name: "Khám phá xong!" })).toBeVisible();
 });
 

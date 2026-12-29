@@ -21990,5 +21990,159 @@
       ],
       "lang": "en-US"
     }
+  },
+  {
+    "id": "en5.mam.038",
+    "skillId": "en.body",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "body-map",
+    "prompt": "Nghe tiếng Anh: “Touch your …” — chạm vào đúng chỗ trên hình bạn nhỏ nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe kỹ từ tiếng Anh, rồi chạm lên hình bạn nhỏ.",
+      "nose = cái mũi, eyes = đôi mắt.",
+      "Chạm vào chỗ đang sáng nhé."
+    ],
+    "payload": {
+      "asks": [
+        "nose",
+        "eye"
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en5.mam.039",
+    "skillId": "en.body",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "body-map",
+    "prompt": "Nghe tiếng Anh: “Touch your …” — chạm vào đúng chỗ trên hình bạn nhỏ nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe kỹ từ tiếng Anh, rồi chạm lên hình bạn nhỏ.",
+      "mouth = cái miệng, ears = cái tai.",
+      "Chạm vào chỗ đang sáng nhé."
+    ],
+    "payload": {
+      "asks": [
+        "mouth",
+        "ear"
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en5.mam.040",
+    "skillId": "en.body",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "body-map",
+    "prompt": "Nghe tiếng Anh: “Touch your …” — chạm vào đúng chỗ trên hình bạn nhỏ nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe kỹ từ tiếng Anh, rồi chạm lên hình bạn nhỏ.",
+      "hand = bàn tay, foot = bàn chân, head = cái đầu.",
+      "Chạm vào chỗ đang sáng nhé."
+    ],
+    "payload": {
+      "asks": [
+        "hand",
+        "foot",
+        "head"
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en5.mam.041",
+    "skillId": "en.body",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "body-map",
+    "prompt": "Nghe tiếng Anh: “Touch your …” — chạm vào đúng chỗ trên hình bạn nhỏ nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe kỹ từ tiếng Anh, rồi chạm lên hình bạn nhỏ.",
+      "tummy = cái bụng, knee = đầu gối, hair = mái tóc.",
+      "Chạm vào chỗ đang sáng nhé."
+    ],
+    "payload": {
+      "asks": [
+        "tummy",
+        "knee",
+        "hair"
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en5.choi.046",
+    "skillId": "en.body",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "body-map",
+    "prompt": "Nghe tiếng Anh: “Touch your …” — chạm vào đúng chỗ trên hình bạn nhỏ nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe kỹ từ tiếng Anh, rồi chạm lên hình bạn nhỏ.",
+      "shoulders = đôi vai, knee = đầu gối, neck = cái cổ.",
+      "Chạm vào chỗ đang sáng nhé."
+    ],
+    "payload": {
+      "asks": [
+        "shoulder",
+        "knee",
+        "neck"
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en5.choi.047",
+    "skillId": "en.body",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "body-map",
+    "prompt": "Nghe tiếng Anh: “Touch your …” — chạm vào đúng chỗ trên hình bạn nhỏ nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe kỹ từ tiếng Anh, rồi chạm lên hình bạn nhỏ.",
+      "arm = cánh tay, leg = cái chân, hand = bàn tay, foot = bàn chân.",
+      "Chạm vào chỗ đang sáng nhé."
+    ],
+    "payload": {
+      "asks": [
+        "arm",
+        "leg",
+        "hand",
+        "foot"
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en5.choi.048",
+    "skillId": "en.body",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "body-map",
+    "prompt": "Nghe tiếng Anh: “Touch your …” — chạm vào đúng chỗ trên hình bạn nhỏ nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe kỹ từ tiếng Anh, rồi chạm lên hình bạn nhỏ.",
+      "hair = mái tóc, ears = cái tai, tummy = cái bụng, shoulders = đôi vai.",
+      "Chạm vào chỗ đang sáng nhé."
+    ],
+    "payload": {
+      "asks": [
+        "hair",
+        "ear",
+        "tummy",
+        "shoulder"
+      ],
+      "lang": "en-US"
+    }
   }
 ]

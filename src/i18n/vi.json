@@ -236,7 +236,11 @@
     "chartOops_tens": "Gần rồi! Ô đó lệch một hàng — đi xuống một hàng là thêm 10.",
     "chartOops_ones": "Gần rồi! Ô đó lệch một chút — sang phải một ô là thêm 1.",
     "chartOops_place": "Chưa đúng. Tìm hàng có số chục trước, rồi tới cột của số đơn vị.",
-    "chartOops_skip": "Kiểm tra lại nhé: mỗi số tô cách số trước đúng bằng bước đếm."
+    "chartOops_skip": "Kiểm tra lại nhé: mỗi số tô cách số trước đúng bằng bước đếm.",
+    "bodyTouch": "Chạm vào",
+    "bodyCount": "{{n}}/{{total}}",
+    "bodyPicture": "Hình bạn nhỏ",
+    "bodyDone": "Giỏi quá! Em tìm đúng hết rồi!"
   },
   "placement": {
     "title": "Kiểm tra hành trang!",

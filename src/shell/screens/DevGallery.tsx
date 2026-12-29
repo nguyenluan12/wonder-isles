@@ -64,6 +64,11 @@ export function DevGallery() {
         <BuildDemo seed={2} hintLevel={0} />
         <BuildDemo seed={7} hintLevel={3} />
       </section>
+      <section className="dev-body">
+        <h2>Cơ thể em</h2>
+        <BodyDemo lang="vi-VN" hintLevel={0} />
+        <BodyDemo lang="en-US" hintLevel={3} />
+      </section>
       <section className="dev-chart">
         <h2>Bảng số</h2>
         <ChartDemo kind="find" hintLevel={2} />
@@ -234,6 +239,12 @@ function BuildDemo({ seed, hintLevel }: { seed: number; hintLevel: 0 | 3 }) {
   const { Component } = getPlugin("shape-build");
   const item = shapeBuildItem("math.shapes", "choi", 5, mulberry32(seed));
   return <Component item={item} tier="choi" hintLevel={hintLevel} onAnswer={() => undefined} />;
+}
+
+function BodyDemo({ lang, hintLevel }: { lang: "vi-VN" | "en-US"; hintLevel: 0 | 3 }) {
+  const { Component } = getPlugin("body-map");
+  const item = { id: `dev.body.${lang}`, skillId: "life.body", tier: "mam", difficulty: 1, minigame: "body-map", prompt: "?", hints: ["", "", ""], payload: { asks: ["nose", "knee", "shoulder"], lang } };
+  return <Component item={item as never} tier="mam" hintLevel={hintLevel} onAnswer={() => undefined} />;
 }
 
 function ChartDemo({ kind, hintLevel }: { kind: "find" | "skip"; hintLevel: 2 | 3 }) {

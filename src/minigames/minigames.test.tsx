@@ -10,6 +10,8 @@ import { BALANCE_MS } from "./balance-scale";
 import { BUILD_FINISH_MS } from "./shape-build";
 import { PATH_FINISH_MS } from "./safe-path";
 import { CHART_FINISH_MS } from "./hundred-chart";
+import { BODY_FINISH_MS } from "./body-map";
+import { BODY_PARTS } from "../content/body";
 import { validateItem } from "../content/validate";
 import { getPlugin } from "./registry";
 import type { HintLevel } from "./types";
@@ -1381,5 +1383,43 @@ describe("hundred-chart", () => {
     expect(validateItem(makeItem("hundred-chart", { ...find, from: 91 })).ok).toBe(false);
     expect(validateItem(makeItem("hundred-chart", { ...find, find: { target: 57, blanks: [47, 99] } })).ok).toBe(false);
     expect(validateItem(makeItem("hundred-chart", { from: 1, rows: 2, skip: { start: 9, step: 9 } })).ok).toBe(false);
+  });
+});
+
+describe("body-map", () => {
+  const part = (id: string) => document.querySelector(`[data-part="${id}"]`) as Element;
+
+  it("asks for each part in turn; a wrong part is a mistake but the child keeps going; all found is right", () => {
+    vi.useFakeTimers();
+    const { onAnswer } = renderPlugin(makeItem("body-map", { asks: ["nose", "knee"] }));
+    expect(screen.getByText("cái mũi")).toBeInTheDocument();
+    fireEvent.click(part("ear"));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "body.part" });
+    fireEvent.click(part("nose"));
+    expect(screen.getByText("đầu gối")).toBeInTheDocument();
+    expect(document.querySelector(".body-map")).toHaveAttribute("data-ask", "knee");
+    fireEvent.click(part("knee"));
+    act(() => vi.advanceTimersByTime(BODY_FINISH_MS));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: true });
+    expect(onAnswer).toHaveBeenCalledTimes(2);
+    vi.useRealTimers();
+  });
+
+  it("speaks English names on the English island", () => {
+    renderPlugin(makeItem("body-map", { asks: ["shoulder"], lang: "en-US" }));
+    expect(screen.getByText("shoulders")).toBeInTheDocument();
+    expect(screen.getByText("Touch your")).toBeInTheDocument();
+  });
+
+  it("lights the part at hint 3, and every part is a button with its name", () => {
+    renderPlugin(makeItem("body-map", { asks: ["hand"] }), 3);
+    expect(part("hand")).toHaveAttribute("data-hint", "true");
+    for (const id of BODY_PARTS.map((p) => p.id)) expect(part(id)).toHaveAttribute("role", "button");
+  });
+
+  it("rejects unknown parts and asking the same part twice", () => {
+    expect(validateItem(makeItem("body-map", { asks: ["nose"] })).ok).toBe(true);
+    expect(validateItem(makeItem("body-map", { asks: ["tail"] })).ok).toBe(false);
+    expect(validateItem(makeItem("body-map", { asks: ["nose", "nose"] })).ok).toBe(false);
   });
 });
