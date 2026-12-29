@@ -1,5 +1,6 @@
 import { SHAPE_PICTURES } from "../../../content/shapes";
-import { chartDefaultStart, pathOk } from "../../../content/custom";
+import { BODY_MAX, chartDefaultStart, pathOk } from "../../../content/custom";
+import { BODY_PARTS } from "../../../content/body";
 import { useState, type CSSProperties } from "react";
 import { TRACE_DIGITS, TRACE_ENGLISH_EXTRA, TRACE_ENGLISH_UPPER, TRACE_LETTERS, TRACE_UPPER } from "../../../content/letters";
 import { LetterGlyph } from "../TracingSheet";
@@ -202,7 +203,7 @@ export function QuestionForm({
           <input
             value={draft.prompt}
             maxLength={PROMPT_MAX}
-            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" || draft.kind === "clock" || draft.kind === "money" || draft.kind === "count" || draft.kind === "trace" || draft.kind === "line" || draft.kind === "spell" || draft.kind === "fraction" || draft.kind === "pick" || draft.kind === "balance" || draft.kind === "build" || draft.kind === "path" || draft.kind === "chart" ? question.prompt : undefined}
+            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" || draft.kind === "clock" || draft.kind === "money" || draft.kind === "count" || draft.kind === "trace" || draft.kind === "line" || draft.kind === "spell" || draft.kind === "fraction" || draft.kind === "pick" || draft.kind === "balance" || draft.kind === "build" || draft.kind === "path" || draft.kind === "chart" || draft.kind === "body" ? question.prompt : undefined}
             onChange={(e) => setDraft({ ...draft, prompt: e.target.value })}
           />
         </label>
@@ -414,6 +415,7 @@ export function QuestionForm({
         {draft.kind === "count" && <CountFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "trace" && <TraceFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "line" && <LineFields draft={draft} setDraft={setDraft} />}
+        {draft.kind === "body" && <BodyFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "chart" && <ChartFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "path" && <PathFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "build" && <BuildFields draft={draft} setDraft={setDraft} question={question} />}
@@ -683,6 +685,41 @@ function TraceFields({ draft, setDraft }: { draft: Draft; setDraft(d: Draft): vo
 }
 
 /** Ghép hình: chọn bức hình và số mảnh thừa; chơi thử ngay bên dưới. */
+/** Cơ thể em: chạm tên bộ phận để thêm (theo thứ tự hỏi, tối đa 4) hoặc bỏ; chơi thử ngay bên dưới. */
+function BodyFields({ draft, setDraft, question }: { draft: Draft; setDraft(d: Draft): void; question: Omit<CustomQuestion, "id"> }) {
+  const { t } = useTranslation();
+  const toggle = (id: string) => {
+    const has = draft.body.includes(id);
+    if (!has && draft.body.length >= BODY_MAX) return;
+    setDraft({ ...draft, body: has ? draft.body.filter((x) => x !== id) : [...draft.body, id] });
+  };
+  const item = previewItem({ id: "body-preview", ...question });
+  const { Component } = getPlugin("body-map");
+  return (
+    <>
+      <p className="studio-help">{t("studio.bodyHelp", { max: BODY_MAX })}</p>
+      <div className="studio-body-parts" role="group" aria-label={t("studio.bodyParts")}>
+        {BODY_PARTS.map((p) => {
+          const n = draft.body.indexOf(p.id);
+          return (
+            <button key={p.id} type="button" className="studio-path-tool" aria-pressed={n >= 0} onClick={() => toggle(p.id)}>
+              {n >= 0 && <span className="studio-body-n">{n + 1}</span>}
+              {draft.english ? p.en : p.vi}
+            </button>
+          );
+        })}
+      </div>
+      {item ? (
+        <div className="studio-build-preview">
+          <Component key={JSON.stringify(item.payload)} item={item} tier="mam" hintLevel={0} onAnswer={() => undefined} />
+        </div>
+      ) : (
+        <p className="studio-help">{t("studio.problem_body")}</p>
+      )}
+    </>
+  );
+}
+
 /** Bảng số: phạm vi (hàng đầu, số hàng), "Tìm số" hoặc "Đếm thêm"; chơi thử ngay bên dưới. */
 function ChartFields({ draft, setDraft, question }: { draft: Draft; setDraft(d: Draft): void; question: Omit<CustomQuestion, "id"> }) {
   const { t } = useTranslation();

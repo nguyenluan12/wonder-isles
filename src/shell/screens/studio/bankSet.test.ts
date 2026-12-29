@@ -72,6 +72,14 @@ describe("bankQuestions", () => {
     expect(qs.find((q) => q.pick!.right.includes("three"))!.lang).toBeUndefined();
   });
 
+  it("copies touch-your-body questions, English ones in English", () => {
+    const qs = (["mam", "choi"] as const).flatMap((tier) => [...bankQuestions(SUBJECTS, "vuon-co-the", tier, 500, 1), ...bankRegions(SUBJECTS, tier).flatMap((r) => bankQuestions(SUBJECTS, r.region.id, tier, 500, 1))]).filter((q) => q.kind === "body");
+    expect(qs.length).toBeGreaterThanOrEqual(15);
+    for (const q of qs) expect(questionProblem({ id: "x", ...q })).toBeNull();
+    const en = qs.find((q) => q.lang === "en-US")!;
+    expect(previewItem({ id: "x", ...en })!.payload).toMatchObject({ lang: "en-US" });
+  });
+
   it("copies safe-way maps, keeping where the way leads (school, hospital, park…)", () => {
     const qs = (["mam", "choi", "tan"] as const).flatMap((tier) => bankQuestions(SUBJECTS, "pho-an-toan", tier, 500, 1)).filter((q) => q.kind === "path");
     expect(qs.length).toBe(12);

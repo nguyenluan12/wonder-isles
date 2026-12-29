@@ -35,8 +35,8 @@ const HITS: { id: BodyPartId; shapes: React.ReactNode }[] = [
   { id: "foot", shapes: [<ellipse key="l" cx={80} cy={300} rx={19} ry={11} />, <ellipse key="r" cx={120} cy={300} rx={19} ry={11} />] },
 ];
 
-/** Bạn nhỏ đứng thẳng (chỉ để nhìn — vùng chạm nằm ở lớp trên). */
-function Kid() {
+/** Bạn nhỏ đứng thẳng (chỉ để nhìn — vùng chạm nằm ở lớp trên). Phiếu in của Xưởng cũng dùng. */
+export function Kid() {
   return (
     <g aria-hidden="true">
       <rect x={42} y={126} width={20} height={66} rx={10} fill={SKIN} stroke={SKIN_LINE} />

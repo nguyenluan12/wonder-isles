@@ -559,7 +559,14 @@
     "chartStart": "Bắt đầu từ (bỏ trống = bội đầu tiên trong bảng):",
     "chartSheetFind": "Viết các số còn thiếu vào ô trống.",
     "chartSheetSkip": "Tô màu các số đếm thêm {{step}}, bắt đầu từ {{start}}.",
-    "mathChart": "Bảng số (tìm số, đếm thêm)"
+    "mathChart": "Bảng số (tìm số, đếm thêm)",
+    "kind_body": "Cơ thể em",
+    "help_body": "Gọi tên bộ phận cơ thể, bé chạm vào hình bạn nhỏ (câu tiếng Anh: “Touch your …”)",
+    "problem_body": "Chọn từ 1 đến 4 bộ phận cơ thể.",
+    "pasteEx_body": "| cơ thể: mũi, tai, đầu gối — tên tiếng Anh cũng được (nose, knee)",
+    "bodyHelp": "Chạm vào tên bộ phận để thêm theo thứ tự hỏi (tối đa {{max}}); chạm lần nữa để bỏ. Đánh dấu “Câu bằng tiếng Anh” để hỏi “Touch your …”.",
+    "bodyParts": "Các bộ phận cơ thể",
+    "bodySheet": "Khoanh tròn trên hình: {{parts}}."
   },
   "guide": {
     "title": "Góc phụ huynh có gì?",
@@ -569,13 +576,13 @@
     "tips": "🏠 Lỗi hay gặp: mỗi lỗi kèm một hoạt động 5 phút để cùng con làm ở nhà.",
     "worksheet": "📝 Phiếu luyện tập: in 12 phép tính đúng trình độ của bé, có đáp án ở trang sau. Bé Mầm, Chồi có thêm vở tập tô chữ. Bé Chồi, Tán có phiếu ghép chữ tiếng Việt và tiếng Anh.",
     "cert": "🏆 Giấy khen: in cho mỗi vùng bé đã chinh phục.",
-    "studio": "📝 Soạn bài: tự soạn bộ đề (21 dạng câu từ trắc nghiệm tới cân đĩa, ghép hình, đáp án bằng hình, đoạn văn đọc hiểu, câu tiếng Anh đọc giọng Anh), tạo nhanh đề Toán, hoặc chép câu có sẵn của các đảo — bé chơi ngay trên Đảo Của Em, hoặc in thành phiếu.",
+    "studio": "📝 Soạn bài: tự soạn bộ đề (22 dạng câu từ trắc nghiệm tới cân đĩa, ghép hình, đáp án bằng hình, đoạn văn đọc hiểu, câu tiếng Anh đọc giọng Anh), tạo nhanh đề Toán, hoặc chép câu có sẵn của các đảo — bé chơi ngay trên Đảo Của Em, hoặc in thành phiếu.",
     "limit": "⏰ Giới hạn giờ chơi và giờ ở khu nhà; bật/tắt “Tính giúp thú” khi mua đồ.",
     "teacher_add": "👧 Thêm học sinh: dán danh sách tên cả lớp, mỗi bạn có hồ sơ riêng ngay.",
     "teacher_class": "📊 Lớp học: “Cả lớp tuần này”, bảng tiến độ, kết quả theo vùng, tải về Excel; in phiếu luyện tập và thẻ tên cho cả lớp.",
     "teacher_online": "🌐 Lớp học trên mạng: đăng nhập, tạo lớp, đưa mã cho phụ huynh. Bé chơi ở nhà vẫn hiện trong bảng lớp; thầy cô giao bài và chia sẻ bộ đề cho cả lớp.",
     "teacher_assign": "📌 Giao cho cả lớp: chọn một vùng hoặc một bộ đề tự soạn, thú đồng hành sẽ rủ cả lớp học trước.",
-    "teacher_studio": "📝 Soạn bài: bộ đề theo tuần/chủ đề, 21 dạng câu từ trắc nghiệm tới cân đĩa, ghép hình, đáp án bằng hình, đoạn văn đọc hiểu, câu tiếng Anh, tạo nhanh đề Toán, chép câu từ ngân hàng của đảo, dán từ Word/Excel, in phiếu có đáp án.",
+    "teacher_studio": "📝 Soạn bài: bộ đề theo tuần/chủ đề, 22 dạng câu từ trắc nghiệm tới cân đĩa, ghép hình, đáp án bằng hình, đoạn văn đọc hiểu, câu tiếng Anh, tạo nhanh đề Toán, chép câu từ ngân hàng của đảo, dán từ Word/Excel, in phiếu có đáp án.",
     "teacher_account": "☁️ Tài khoản: đăng nhập trên máy khác để mang lớp và bộ đề theo; hoặc sao lưu bằng file.",
     "hide": "Đã hiểu, ẩn đi"
   },

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { isRegionUnlocked } from "../core/progression";
-import { BALANCE_THING, balancePrompt, buildCustomSubject, buildPrompt, chartPrompt, PATH_PROMPT, CUSTOM_KINDS, CUSTOM_MIN, PASSAGE_MAX, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, walletFor, type CustomQuestion } from "./custom";
+import { BALANCE_THING, balancePrompt, BODY_PROMPT, buildCustomSubject, buildPrompt, chartPrompt, PATH_PROMPT, CUSTOM_KINDS, CUSTOM_MIN, PASSAGE_MAX, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, walletFor, type CustomQuestion } from "./custom";
 import type { MultipleChoicePayload } from "./types";
 import { validateItem } from "./validate";
 
@@ -964,5 +964,39 @@ describe("hundred chart questions", () => {
     const file = parseQuestionsFile(exportQuestions([chartQ(chart)]));
     expect(file.ok && file.value[0].chart).toEqual(chart);
     expect(parseSharedQuestions([chartQ(chart)])[0].chart).toEqual(chart);
+  });
+});
+
+describe("touch-your-body questions", () => {
+  const bodyQ = (body?: CustomQuestion["body"], lang?: "en-US"): CustomQuestion => ({ id: "b1", prompt: "Chạm vào", answers: [], kind: "body", ...(body ? { body } : {}), ...(lang ? { lang } : {}) });
+
+  it("turns into a body-map item, in English when the question is English", () => {
+    const item = previewItem(bodyQ({ parts: ["nose", "knee"] }))!;
+    expect(item.minigame).toBe("body-map");
+    expect(item.payload).toEqual({ asks: ["nose", "knee"] });
+    expect(validateItem(item).ok).toBe(true);
+    expect(previewItem(bodyQ({ parts: ["nose"] }, "en-US"))!.payload).toEqual({ asks: ["nose"], lang: "en-US" });
+  });
+
+  it("needs 1–4 different known parts", () => {
+    expect(questionProblem(bodyQ({ parts: ["nose"] }))).toBeNull();
+    expect(questionProblem(bodyQ({ parts: [] }))).toBe("body");
+    expect(questionProblem(bodyQ({ parts: ["nose", "ear", "eye", "hand", "foot"] }))).toBe("body");
+    expect(questionProblem(bodyQ({ parts: ["tail"] }))).toBe("body");
+    expect(questionProblem(bodyQ())).toBe("body");
+  });
+
+  it("reads `| cơ thể: mũi, tai, đầu gối` (with or without “cái”, “đôi”), English names too", () => {
+    const r = parsePastedQuestions("| cơ thể: mũi, cái tai, đầu gối\n| cơ thể: nose, shoulders\n| cơ thể: đuôi");
+    expect(r.questions[0]).toMatchObject({ kind: "body", prompt: BODY_PROMPT, body: { parts: ["nose", "ear", "knee"] } });
+    expect(r.questions[1]).toMatchObject({ body: { parts: ["nose", "shoulder"] } });
+    expect(r.errors.map((e) => e.line)).toEqual([3]);
+  });
+
+  it("travels in question files and class sets", () => {
+    const body = { parts: ["hand", "foot"] };
+    const file = parseQuestionsFile(exportQuestions([bodyQ(body)]));
+    expect(file.ok && file.value[0].body).toEqual(body);
+    expect(parseSharedQuestions([bodyQ(body)])[0].body).toEqual(body);
   });
 });

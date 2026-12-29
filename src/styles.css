@@ -1905,4 +1905,8 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .bm-part[data-hint="true"] > * { fill: #fde68a80; stroke: #f59e0b; }
 .bm-part[data-shaking] > * { fill: #ef444455; stroke: #dc2626; }
 .body-map[data-solved] .bm-stage { animation: sb-pop 0.6s; }
+.studio-body-parts { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.studio-body-parts [aria-pressed="true"] { border-color: #7c3aed; background: #f5f3ff; font-weight: 700; }
+.studio-body-n { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #7c3aed; color: #fff; font-size: 0.75rem; }
+.sheet-body-art { width: 90px; height: 150px; flex-shrink: 0; }
 

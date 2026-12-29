@@ -1,7 +1,8 @@
+import { bodyPartName } from "../../../content/body";
 import { shapeList, shapePicture } from "../../../content/shapes";
 import { balanceSet } from "../../../content/balance";
 import { withPictures } from "./pictures";
-import { cleanGroups, FALSE, KIND_HAS_PASSAGE, MAX_GROUPS, PATTERN_PROMPT, TRUE, type CustomKind, type CustomQuestion, type CustomClock, type CustomCount, type CustomMoney, type CustomRuler, walletFor, COUNT_PROMPT, type CustomThermo, tracePrompt, type CustomLine, SPELL_PROMPT, splitSpell, PICK_PROMPT, balancePrompt, buildPrompt, PATH_PROMPT, type CustomPath, chartPrompt, chartDefaultStart } from "../../../content/custom";
+import { cleanGroups, FALSE, KIND_HAS_PASSAGE, MAX_GROUPS, PATTERN_PROMPT, TRUE, type CustomKind, type CustomQuestion, type CustomClock, type CustomCount, type CustomMoney, type CustomRuler, walletFor, COUNT_PROMPT, type CustomThermo, tracePrompt, type CustomLine, SPELL_PROMPT, splitSpell, PICK_PROMPT, balancePrompt, buildPrompt, PATH_PROMPT, type CustomPath, chartPrompt, chartDefaultStart, BODY_PROMPT } from "../../../content/custom";
 import { linePrompt } from "../../../content/numberline";
 import { fractionPrompt, type FractionTask } from "../../../content/fraction";
 import { clockPrompt, clockText } from "../../../content/clock";
@@ -52,6 +53,8 @@ export type Draft = {
   path: CustomPath;
   /** Bảng số: phạm vi, chế độ và số / bước đếm (giữ dạng chữ khi đang gõ). */
   chart: { from: number; rows: number; mode: "find" | "skip"; find: string; step: number; start: string };
+  /** Cơ thể em: các bộ phận theo thứ tự hỏi. */
+  body: string[];
   /** Tìm quy luật: các ô gõ liền, ngăn bằng dấu phẩy; `gap` = ô bị ẩn. */
   pattern: { cells: string; gap: number };
   image: string | null;
@@ -88,6 +91,7 @@ export const emptyDraft = (kind: CustomKind = "choice"): Draft => ({
   build: { picture: "ngôi nhà", spares: 0 },
   path: { rows: ["....", "RZRR", "...."], start: [0, 0], goal: [2, 3] },
   chart: { from: 1, rows: 3, mode: "find", find: "17", step: 2, start: "" },
+  body: ["nose", "ear"],
   pattern: { cells: "", gap: 5 },
   image: null,
   answerImages: [null, null, null, null],
@@ -96,7 +100,7 @@ export const emptyDraft = (kind: CustomKind = "choice"): Draft => ({
   english: false,
 });
 
-export const KIND_HAS_PICTURE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: true, order: false, pairs: false, groups: false, ruler: false, thermo: false, pattern: false, clock: false, money: true, count: true, trace: false, line: false, spell: true, fraction: false, pick: true, balance: true, build: false, path: false, chart: false };
+export const KIND_HAS_PICTURE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: true, order: false, pairs: false, groups: false, ruler: false, thermo: false, pattern: false, clock: false, money: true, count: true, trace: false, line: false, spell: true, fraction: false, pick: true, balance: true, build: false, path: false, chart: false, body: false };
 
 /** Form → câu hỏi (chưa gắn id/bộ đề). */
 export function draftToQuestion(d: Draft): Omit<CustomQuestion, "id"> {
@@ -143,6 +147,8 @@ function draftToQuestionText(d: Draft): Omit<CustomQuestion, "id"> {
     }
     case "thermo":
       return { kind: "thermo", prompt: prompt || THERMO_PROMPT, answers: [], thermo: { ...d.thermo } };
+    case "body":
+      return { kind: "body", prompt: prompt || BODY_PROMPT, answers: [], body: { parts: [...d.body] } };
     case "chart": {
       const c = d.chart;
       const chart = c.mode === "find" ? { from: c.from, rows: c.rows, find: Number(c.find) } : { from: c.from, rows: c.rows, skip: { start: c.start.trim() ? Number(c.start) : chartDefaultStart(c.from, c.step), step: c.step } };
@@ -233,6 +239,9 @@ export function questionToDraft(q: CustomQuestion): Draft {
     case "build":
       if (q.build) d.build = { ...q.build };
       break;
+    case "body":
+      if (q.body) d.body = [...q.body.parts];
+      break;
     case "chart":
       if (q.chart)
         d.chart = {
@@ -295,6 +304,8 @@ export function answerSummary(q: CustomQuestion): string {
       return q.line ? String(q.line.target) : "";
     case "spell":
       return q.spell ? q.spell.letters.join("") : "";
+    case "body":
+      return q.body ? q.body.parts.map((p) => bodyPartName(p, q.lang)).join(", ") : "";
     case "chart":
       return q.chart ? (q.chart.find !== undefined ? String(q.chart.find) : `+${q.chart.skip?.step ?? ""}`) : "";
     case "path":

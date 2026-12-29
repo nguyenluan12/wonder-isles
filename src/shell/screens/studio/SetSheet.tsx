@@ -9,6 +9,8 @@ import { RulerSvg } from "../../../minigames/ruler-read";
 import { NumberLineSketch } from "../../../minigames/number-line";
 import { FractionSketch } from "../../../minigames/fraction-shade";
 import { ShapeSvg } from "../../../minigames/shape-build";
+import { Kid } from "../../../minigames/body-map";
+import { bodyPartName } from "../../../content/body";
 import { shapePicture } from "../../../content/shapes";
 import { lineScaleOf } from "../../../content/numberline";
 import { thermoContext } from "../../../content/thermo";
@@ -111,6 +113,14 @@ export function SetSheet({ set, onClose }: { set: CustomSet; onClose(): void }) 
                     </li>
                   ))}
                 </ol>
+              )}
+              {q.kind === "body" && q.body && (
+                <div className="sheet-build">
+                  <svg viewBox="0 0 200 330" className="sheet-body-art" role="img" aria-label={t("minigame.bodyPicture")}>
+                    <Kid />
+                  </svg>
+                  <span>{t("studio.bodySheet", { parts: q.body.parts.map((p) => bodyPartName(p, q.lang)).join(", ") })}</span>
+                </div>
               )}
               {q.kind === "chart" && q.chart && (
                 <div className="sheet-chart">
