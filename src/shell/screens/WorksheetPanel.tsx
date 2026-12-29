@@ -60,8 +60,8 @@ export function WorksheetPanel({ profile, progress }: { profile: Profile; progre
             <section className="ws-answers" aria-label={t("worksheet.answers")}>
               <h3>{t("worksheet.answers")}</h3>
               <ol>
-                {problems.map((p) => (
-                  <li key={p.question}>{answerLabel(p)}</li>
+                {problems.map((p, i) => (
+                  <li key={`${i}:${p.question}`}>{answerLabel(p)}</li>
                 ))}
               </ol>
             </section>
