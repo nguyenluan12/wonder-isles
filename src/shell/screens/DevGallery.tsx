@@ -61,6 +61,7 @@ export function DevGallery() {
         <h2>Cân đĩa</h2>
         <BalanceDemo hintLevel={0} unit="kg" />
         <BalanceDemo hintLevel={3} unit="g" />
+        <BalanceCompareDemo />
       </section>
       <section className="dev-pick">
         <h2>Chọn hết</h2>
@@ -210,6 +211,12 @@ function TraceDemo({ letter, hintLevel }: { letter: string; hintLevel: 2 | 3 }) 
   const { Component } = getPlugin("trace-letter");
   const item = { id: `dev.trace.${letter}`, skillId: "vi.letters", tier: "mam", difficulty: 1, minigame: "trace-letter", prompt: "?", hints: ["", "", ""], payload: { letter } };
   return <Component item={item as never} tier="mam" hintLevel={hintLevel} onAnswer={() => undefined} />;
+}
+
+function BalanceCompareDemo() {
+  const { Component } = getPlugin("balance-scale");
+  const item = { id: "dev.balance.compare", skillId: "math.length", tier: "mam", difficulty: 1, minigame: "balance-scale", prompt: "?", hints: ["", "", ""], payload: { compare: { left: { asset: "feather" }, right: { asset: "watermelon" }, heavier: "right", ask: "heavier" } } };
+  return <Component item={item as never} tier="mam" hintLevel={0} onAnswer={() => undefined} />;
 }
 
 function BalanceDemo({ hintLevel, unit }: { hintLevel: 0 | 3; unit: "kg" | "g" }) {

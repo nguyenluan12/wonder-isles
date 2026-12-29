@@ -2,11 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { balanceSet } from "../../content/balance";
 import { BalanceScalePayloadSchema } from "../../content/payloads";
-import type { BalanceScalePayload } from "../../content/types";
+import type { BalanceScalePayload, BalanceWeighPayload } from "../../content/types";
 import { playSfx } from "../../platform/sfx";
 import { assetDef } from "../../assets/theme";
 import { Asset } from "../../shell/components/Asset";
-import type { MiniGamePlugin, MiniGameProps } from "../types";
+import type { HintLevel, MiniGamePlugin, MiniGameProps } from "../types";
 
 /** Thời gian cân nghiêng / thăng bằng sau khi thả chốt, trước khi chấm. */
 export const BALANCE_MS = 1100;
@@ -46,9 +46,9 @@ function Pan({ side, deg, label, children }: { side: -1 | 1; deg: number; label?
  * thiếu → `balance.too-little`, thừa → `balance.too-much`. Đổi quả cân thì cân chốt lại.
  * Gợi ý bậc 2 hiện tổng trên đĩa phải; bậc 3 làm sáng một nhóm quả cân cân đúng (ít quả nhất).
  */
-function BalanceScale({ item, hintLevel, onAnswer }: MiniGameProps<BalanceScalePayload>) {
+function BalanceWeigh({ payload, hintLevel, onAnswer }: { payload: BalanceWeighPayload; hintLevel: HintLevel; onAnswer: MiniGameProps<BalanceScalePayload>["onAnswer"] }) {
   const { t } = useTranslation();
-  const { object, unit, weights, label } = item.payload;
+  const { object, unit, weights, label } = payload;
   const [placed, setPlaced] = useState<number[]>([]);
   const [released, setReleased] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -110,26 +110,15 @@ function BalanceScale({ item, hintLevel, onAnswer }: MiniGameProps<BalanceScaleP
 
   return (
     <div className="minigame balance-scale" data-tilt={tilt} data-solved={solved ? "true" : undefined}>
-      <div className="bal-stage" aria-label={t("minigame.balanceScale", { name: object.name ?? assetDef(object.asset).label })} role="group">
-        <svg className="bal-frame" viewBox="0 0 400 250" aria-hidden="true">
-          <path className="bal-post" d={`M${PIVOT.x - 8} ${PIVOT.y} L${PIVOT.x - 14} 228 L${PIVOT.x + 14} 228 L${PIVOT.x + 8} ${PIVOT.y} Z`} />
-          <ellipse className="bal-base" cx={PIVOT.x} cy="234" rx="70" ry="12" />
-          <g className="bal-beam" style={{ transform: `rotate(${-deg}deg)`, transformOrigin: `${PIVOT.x}px ${PIVOT.y}px` }}>
-            <rect x={PIVOT.x - HALF - 6} y={PIVOT.y - 6} width={HALF * 2 + 12} height="12" rx="6" />
-            <polygon className="bal-needle" points={`${PIVOT.x - 6},${PIVOT.y} ${PIVOT.x + 6},${PIVOT.y} ${PIVOT.x},${PIVOT.y + 46}`} />
-          </g>
-          <circle className="bal-pivot" cx={PIVOT.x} cy={PIVOT.y} r="9" />
-        </svg>
-        <Pan side={-1} deg={deg}>
+      <Stage deg={deg} label={t("minigame.balanceScale", { name: object.name ?? assetDef(object.asset).label })} rightLabel={t("minigame.balancePan")}
+        left={
           <span className="bal-object">
             <Asset k={object.asset} size="lg" />
             <span className="bal-tag">{label ?? massText(object.mass, unit)}</span>
           </span>
-        </Pan>
-        <Pan side={1} deg={deg} label={t("minigame.balancePan")}>
-          {placed.map((i) => weight(i, "pan"))}
-        </Pan>
-      </div>
+        }
+        right={placed.map((i) => weight(i, "pan"))}
+      />
       {hintLevel >= 2 && <p className="bal-total">{t("minigame.balanceTotal", { label: massText(total, unit) })}</p>}
       {released && !busy && (
         <p className="lab-result" role="status">
@@ -144,6 +133,94 @@ function BalanceScale({ item, hintLevel, onAnswer }: MiniGameProps<BalanceScaleP
       </button>
     </div>
   );
+}
+
+/** Khung cân: cột, đòn cân xoay `deg` độ (dương: bên trái hạ), hai đĩa treo. */
+function Stage({ deg, label, left, right, rightLabel }: { deg: number; label: string; left: React.ReactNode; right: React.ReactNode; rightLabel?: string }) {
+  return (
+    <div className="bal-stage" aria-label={label} role="group">
+      <svg className="bal-frame" viewBox="0 0 400 250" aria-hidden="true">
+        <path className="bal-post" d={`M${PIVOT.x - 8} ${PIVOT.y} L${PIVOT.x - 14} 228 L${PIVOT.x + 14} 228 L${PIVOT.x + 8} ${PIVOT.y} Z`} />
+        <ellipse className="bal-base" cx={PIVOT.x} cy="234" rx="70" ry="12" />
+        <g className="bal-beam" style={{ transform: `rotate(${-deg}deg)`, transformOrigin: `${PIVOT.x}px ${PIVOT.y}px` }}>
+          <rect x={PIVOT.x - HALF - 6} y={PIVOT.y - 6} width={HALF * 2 + 12} height="12" rx="6" />
+          <polygon className="bal-needle" points={`${PIVOT.x - 6},${PIVOT.y} ${PIVOT.x + 6},${PIVOT.y} ${PIVOT.x},${PIVOT.y + 46}`} />
+        </g>
+        <circle className="bal-pivot" cx={PIVOT.x} cy={PIVOT.y} r="9" />
+      </svg>
+      <Pan side={-1} deg={deg}>
+        {left}
+      </Pan>
+      <Pan side={1} deg={deg} label={rightLabel}>
+        {right}
+      </Pan>
+    </div>
+  );
+}
+
+/**
+ * So sánh (Mầm): hai vật trên hai đĩa, cân chốt. Bé chạm vật nặng hơn (`ask: heavier`) hoặc nhẹ hơn; cân thả ra nghiêng
+ * về vật nặng, rồi chấm (`length.compare` khi sai). Sai thì cân vẫn nghiêng — bé thấy và chạm lại. Gợi ý bậc 3 làm sáng đáp án.
+ */
+function BalanceCompare({ payload, hintLevel, onAnswer }: { payload: Extract<BalanceScalePayload, { compare: unknown }>; hintLevel: HintLevel; onAnswer: MiniGameProps<BalanceScalePayload>["onAnswer"] }) {
+  const { t } = useTranslation();
+  const { left, right, heavier, ask } = payload.compare;
+  const answer = ask === "heavier" ? heavier : heavier === "left" ? "right" : "left";
+  const [released, setReleased] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [solved, setSolved] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const deg = released ? (heavier === "left" ? TILT_DEG : -TILT_DEG) : 0;
+  const name = (x: { asset: string; name?: string }) => x.name ?? assetDef(x.asset).label;
+
+  const choose = (side: "left" | "right") => {
+    if (busy || solved) return;
+    playSfx("whoosh");
+    setReleased(true);
+    setBusy(true);
+    timer.current = setTimeout(() => {
+      setBusy(false);
+      if (side === answer) {
+        setSolved(true);
+        onAnswer({ correct: true });
+      } else onAnswer({ correct: false, errorTag: "length.compare" });
+    }, BALANCE_MS);
+  };
+  const thing = (side: "left" | "right") => {
+    const x = side === "left" ? left : right;
+    const hint = hintLevel >= 3 && side === answer && !solved;
+    return (
+      <button
+        type="button"
+        className={`bal-pick${hint ? " hint-glow" : ""}`}
+        data-right={side === answer ? "true" : undefined}
+        data-hint={hint ? "true" : undefined}
+        disabled={busy || solved}
+        aria-label={name(x)}
+        onClick={() => choose(side)}
+      >
+        <Asset k={x.asset} size="lg" decorative />
+      </button>
+    );
+  };
+
+  return (
+    <div className="minigame balance-scale" data-tilt={!released ? "0" : heavier} data-solved={solved ? "true" : undefined}>
+      <Stage deg={deg} label={t("minigame.balanceCompare", { left: name(left), right: name(right) })} left={thing("left")} right={thing("right")} />
+      {released && !busy && (
+        <p className="lab-result" role="status">
+          {t("minigame.balanceHeavier", { name: name(heavier === "left" ? left : right) })}
+        </p>
+      )}
+    </div>
+  );
+}
+
+/** Cân đĩa: chế độ cân (đặt quả cân) hoặc so sánh hai vật (Mầm). */
+function BalanceScale({ item, hintLevel, onAnswer }: MiniGameProps<BalanceScalePayload>) {
+  const p = item.payload;
+  return "compare" in p ? <BalanceCompare payload={p} hintLevel={hintLevel} onAnswer={onAnswer} /> : <BalanceWeigh payload={p} hintLevel={hintLevel} onAnswer={onAnswer} />;
 }
 
 export const balanceScalePlugin: MiniGamePlugin<BalanceScalePayload> = {

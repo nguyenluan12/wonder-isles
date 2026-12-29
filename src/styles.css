@@ -1826,4 +1826,7 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .studio-balance-preview { margin: 8px 0; padding: 10px; border-radius: 16px; background: #fefce8; }
 .sheet-balance { display: flex; flex-direction: column; gap: 4px; margin: 6px 0; }
 .sheet-balance-thing { display: inline-flex; align-items: center; gap: 8px; font-size: 1.1rem; }
+.bal-pick { border: 0; background: #fff; border-radius: 16px; padding: 4px 8px; box-shadow: 0 3px 0 #0002; cursor: pointer; touch-action: manipulation; }
+.bal-pick:disabled { cursor: default; }
+.balance-scale[data-solved] .bal-pick[data-right] { background: #dcfce7; }
 

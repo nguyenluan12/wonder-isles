@@ -1,6 +1,7 @@
 import { balanceSet, gramsLabel } from "../../content/balance";
 import type { Difficulty, Item, Tier } from "../../content/types";
 import { pick, randInt, shuffle, type Rng } from "../../lib/random";
+import { COMPARE_THINGS } from "./workshop";
 
 /** Phần câu Đo lường (Chồi, Tán; khi xin 1 câu) là "Cân đĩa". */
 export const BALANCE_SHARE = 0.25;
@@ -68,5 +69,36 @@ export function balanceItem(skillId: string, tier: Tier, d: Difficulty, rng: Rng
       `Đặt ${set.map((w) => `${w} ${unit}`).join(" + ")} = ${mass} ${unit}.`,
     ],
     payload: { object: { asset: thing.asset, name: thing.name, mass }, unit, weights, ...(label ? { label } : {}) },
+  };
+}
+
+/** Mầm: phần câu so sánh nặng – nhẹ (khi xin 1 câu) đặt hai vật lên cân. */
+export const SCALE_COMPARE_SHARE = 0.3;
+
+/** Hai vật chênh nhau rõ (≥ 3 bậc ở mức 1–2, ≥ 2 bậc sau đó); mức 1–2 hỏi "nặng hơn", từ mức 3 có cả "nhẹ hơn". Không đặt voi lên cân. */
+export function scaleCompareItem(skillId: string, d: Difficulty, rng: Rng): Item {
+  const things = COMPARE_THINGS.weight.filter((t) => t.asset !== "elephant");
+  const gap = d <= 2 ? 3 : 2;
+  const pairs = things.flatMap((a) => things.filter((b) => b.rank - a.rank >= gap).map((b) => [a, b] as const));
+  const [light, heavy] = pick(rng, pairs);
+  const heavier = rng() < 0.5 ? "left" : "right";
+  const [left, right] = heavier === "left" ? [heavy, light] : [light, heavy];
+  const ask = d <= 2 || rng() < 0.5 ? "heavier" : "lighter";
+  const word = ask === "heavier" ? "nặng hơn" : "nhẹ hơn";
+  const answer = ask === "heavier" ? heavy : light;
+  return {
+    id: `${skillId}:mam:scale:${left.asset}-${right.asset}:${ask}`,
+    skillId,
+    tier: "mam",
+    difficulty: d,
+    minigame: "balance-scale",
+    prompt: `Thứ nào ${word}? Chạm vào nó — rồi xem cái cân nhé!`,
+    promptLang: "vi-VN",
+    hints: [
+      "Tưởng tượng em cầm từng thứ trên tay: thứ nào làm tay em mỏi hơn?",
+      `Thứ nặng hơn làm đĩa cân hạ xuống${ask === "lighter" ? ", thứ nhẹ hơn thì được nâng lên" : ""}.`,
+      `${answer.label[0]!.toUpperCase()}${answer.label.slice(1)} ${word}.`,
+    ],
+    payload: { compare: { left: { asset: left.asset, name: left.label }, right: { asset: right.asset, name: right.label }, heavier, ask } },
   };
 }

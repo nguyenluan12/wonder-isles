@@ -93,7 +93,7 @@ export const MagnetLabPayloadSchema = z.object({
 });
 
 /** Cân đĩa: vật nặng `mass` ở đĩa trái; bé đặt quả cân (2–8 quả, mỗi quả dùng một lần) lên đĩa phải rồi thả chốt. Phải cân được. */
-export const BalanceScalePayloadSchema = z
+export const BalanceWeighPayloadSchema = z
   .object({
     object: z.object({ asset: z.string().min(1), name: z.string().min(1).optional(), mass: z.number().int().min(1).max(5000) }),
     unit: z.enum(["kg", "g"]),
@@ -102,6 +102,13 @@ export const BalanceScalePayloadSchema = z
     label: z.string().min(1).optional(),
   })
   .refine((p) => reachableMasses(p.weights).has(p.object.mass), "the weights can balance the object");
+
+/** Cân đĩa, chế độ so sánh (Mầm): hai vật trên hai đĩa; bé chạm vật nặng hơn (hoặc nhẹ hơn), cân nghiêng cho thấy kết quả. */
+const BalanceThing = z.object({ asset: z.string().min(1), name: z.string().min(1).optional() });
+export const BalanceComparePayloadSchema = z.object({
+  compare: z.object({ left: BalanceThing, right: BalanceThing, heavier: z.enum(["left", "right"]), ask: z.enum(["heavier", "lighter"]) }),
+});
+export const BalanceScalePayloadSchema = z.union([BalanceWeighPayloadSchema, BalanceComparePayloadSchema]);
 
 /** Chọn hết: 3–8 thẻ (hình và/hoặc chữ), ít nhất 2 thẻ đúng và 1 thẻ sai; bé chọn mọi thẻ đúng rồi bấm Xong. */
 export const PickAllPayloadSchema = z

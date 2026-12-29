@@ -1195,3 +1195,27 @@ describe("balance-scale", () => {
     expect(validateItem(makeItem("balance-scale", payload)).ok).toBe(true);
   });
 });
+
+describe("balance-scale: which is heavier (Mầm)", () => {
+  const payload = { compare: { left: { asset: "feather" }, right: { asset: "watermelon" }, heavier: "right", ask: "heavier" } };
+
+  it("puts both things on the pans; tapping one lets the beam go toward the heavier side, right only for the asked one", () => {
+    vi.useFakeTimers();
+    const { onAnswer } = renderPlugin(makeItem("balance-scale", payload));
+    expect(screen.queryByRole("button", { name: "Thả cân" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: /chiếc lông vũ/ }));
+    expect(document.querySelector(".balance-scale")).toHaveAttribute("data-tilt", "right");
+    act(() => vi.advanceTimersByTime(BALANCE_MS));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "length.compare" });
+    fireEvent.click(screen.getByRole("button", { name: /quả dưa hấu/ }));
+    act(() => vi.advanceTimersByTime(BALANCE_MS));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: true });
+    vi.useRealTimers();
+  });
+
+  it("asks for the lighter one too, and lights the answer at hint 3", () => {
+    renderPlugin(makeItem("balance-scale", { compare: { ...payload.compare, ask: "lighter" } }), 3);
+    expect(screen.getByRole("button", { name: /chiếc lông vũ/ })).toHaveAttribute("data-hint", "true");
+    expect(screen.getByRole("button", { name: /quả dưa hấu/ })).not.toHaveAttribute("data-hint");
+  });
+});

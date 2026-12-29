@@ -383,3 +383,25 @@ describe("balance the scale (Chồi kg, Tán g)", () => {
     expect(kinds).not.toContain("balance-scale");
   });
 });
+
+describe("which is heavier on the scale (Mầm)", () => {
+  type P = { compare: { left: { asset: string }; right: { asset: string }; heavier: "left" | "right"; ask: "heavier" | "lighter" } };
+  const items = (difficulty: Difficulty, n = 400) =>
+    Array.from({ length: n }, (_, seed) => generateMath({ skillId: "math.length", tier: "mam", difficulty, count: 1, seed })[0]!).filter((i) => i.minigame === "balance-scale");
+
+  it("now and then puts two things on a scale — the heavier first, the lighter one too from level 3", () => {
+    for (const d of [1, 2, 3, 4, 5] as const) {
+      const got = items(d);
+      expect(got.length, `d${d}`).toBeGreaterThan(50);
+      for (const item of got) {
+        const r = validateItem(item);
+        expect(r.ok, r.ok ? "" : r.error).toBe(true);
+        const p = item.payload as P;
+        expect(p.compare.left.asset).not.toBe(p.compare.right.asset);
+        expect(item.prompt).toContain(p.compare.ask === "heavier" ? "nặng hơn" : "nhẹ hơn");
+        if (d <= 2) expect(p.compare.ask).toBe("heavier");
+      }
+    }
+    expect(items(4).some((i) => (i.payload as P).compare.ask === "lighter")).toBe(true);
+  });
+});

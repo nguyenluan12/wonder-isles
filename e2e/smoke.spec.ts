@@ -83,7 +83,9 @@ async function answerUntil(page: Page, done: () => Promise<boolean>, maxTaps = 8
     if (await scale.isVisible().catch(() => false)) {
       for (const w of await scale.locator(".bal-pan .bal-weight:not([data-right])").all()) await w.click();
       for (const w of await scale.locator(".bal-tray .bal-weight[data-right]").all()) await w.click();
-      await scale.getByRole("button", { name: "Thả cân" }).click({ timeout: 2000 }).catch(() => {});
+      const pickRight = scale.locator(".bal-pick[data-right]:not([disabled])");
+      if (await pickRight.count()) await pickRight.first().click();
+      else await scale.getByRole("button", { name: "Thả cân" }).click({ timeout: 2000 }).catch(() => {});
       await page.waitForTimeout(1300);
       continue;
     }

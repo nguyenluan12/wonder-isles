@@ -4,11 +4,11 @@ import type { Difficulty, Item } from "../content/types";
 import vi from "./vi.adult.json";
 
 /** Thẻ lỗi do chính plugin gửi (không nằm trong nội dung). */
-const PLUGIN_TAGS = ["match.wrong", "order.wrong", "sort.wrong", "count.sequence", "count.skip", "count.only-one-group"];
+const PLUGIN_TAGS = ["match.wrong", "order.wrong", "sort.wrong", "count.sequence", "count.skip", "count.only-one-group", "pick.missed", "balance.too-little", "balance.too-much", "fraction.shade", "fraction.equivalent", "spell.letter", "numberline.off-by-one", "numberline.place"];
 
 function tagsOf(item: Item): string[] {
-  const p = item.payload as { misconceptionTag?: string; choices?: { errorTag?: string }[]; items?: { errorTag?: string }[] };
-  return [p.misconceptionTag, ...(p.choices ?? []).map((c) => c.errorTag), ...(p.items ?? []).map((c) => c.errorTag)].filter((t): t is string => !!t);
+  const p = item.payload as { misconceptionTag?: string; choices?: { errorTag?: string }[]; items?: { errorTag?: string }[]; cards?: { errorTag?: string }[] };
+  return [p.misconceptionTag, ...(p.choices ?? []).map((c) => c.errorTag), ...(p.items ?? []).map((c) => c.errorTag), ...(p.cards ?? []).map((c) => c.errorTag)].filter((t): t is string => !!t);
 }
 
 describe("error tag labels", () => {

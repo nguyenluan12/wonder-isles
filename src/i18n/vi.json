@@ -204,7 +204,9 @@
     "balanceLevel": "Thăng bằng! Hai bên nặng bằng nhau.",
     "balanceLeft": "Bên vật nặng hơn — thêm quả cân nhé.",
     "balanceRight": "Bên quả cân nặng hơn — bớt ra nhé.",
-    "balanceScale": "Cái cân: bên trái là {{name}}, bên phải là quả cân"
+    "balanceScale": "Cái cân: bên trái là {{name}}, bên phải là quả cân",
+    "balanceCompare": "Cái cân: bên trái là {{left}}, bên phải là {{right}}",
+    "balanceHeavier": "Đĩa có {{name}} hạ xuống — {{name}} nặng hơn!"
   },
   "placement": {
     "title": "Kiểm tra hành trang!",

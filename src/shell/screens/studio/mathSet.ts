@@ -8,7 +8,7 @@ import { moneyText } from "../../../content/money";
 import { walletFor } from "../../../content/custom";
 import { clockPrompt } from "../../../content/clock";
 import { balanceItem } from "../../../subjects/math/balance";
-import type { BalanceScalePayload } from "../../../content/types";
+import type { BalanceWeighPayload } from "../../../content/types";
 
 /** Các mức đề Toán tự động, từ dễ tới khó (dải tuổi + độ khó của bộ sinh). */
 export const MATH_LEVELS: readonly { key: string; tier: Tier; difficulty: Difficulty }[] = [
@@ -54,7 +54,7 @@ function balanceQuestions(level: number, count: number, seed: number): Omit<Cust
   const seen = new Set<string>();
   for (let tries = 0; out.length < count && tries < count * 40; tries++) {
     const item = balanceItem("math.length", tier, difficulty, rng);
-    const { object, unit, weights } = item.payload as BalanceScalePayload;
+    const { object, unit, weights } = item.payload as BalanceWeighPayload;
     const key = `${object.asset}:${object.mass}`;
     if (seen.has(key)) continue;
     seen.add(key);
