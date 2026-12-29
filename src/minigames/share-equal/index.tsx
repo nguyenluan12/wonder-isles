@@ -17,7 +17,8 @@ export const SHARE_MS = 800;
  */
 function ShareEqual({ item, hintLevel, onAnswer }: MiniGameProps<ShareEqualPayload>) {
   const { t } = useTranslation();
-  const { thing, total, groups } = item.payload;
+  const { thing, total, groups, lang } = item.payload;
+  const en = lang === "en-US" ? "En" : "";
   const each = Math.floor(total / groups);
   const [plates, setPlates] = useState<number[]>(() => Array.from({ length: groups }, () => 0));
   const [done, setDone] = useState(false);
@@ -55,7 +56,7 @@ function ShareEqual({ item, hintLevel, onAnswer }: MiniGameProps<ShareEqualPaylo
 
   return (
     <div className="minigame share-equal" data-done={done ? "true" : undefined}>
-      <div className="se-bowl" data-testid="share-bowl" data-left={left} aria-label={t("minigame.shareBowl", { n: left, name: thing.name })} role="img">
+      <div className="se-bowl" data-testid="share-bowl" data-left={left} aria-label={t(`minigame.shareBowl${en}`, { n: left, name: thing.name })} role="img">
         <Asset k="bowl" size="md" decorative />
         <span className="se-things" aria-hidden="true">
           {Array.from({ length: left }, (_, k) => (
@@ -71,7 +72,7 @@ function ShareEqual({ item, hintLevel, onAnswer }: MiniGameProps<ShareEqualPaylo
             <button
               type="button"
               className="se-plate"
-              aria-label={t("minigame.sharePlate", { k: k + 1, n, name: thing.name })}
+              aria-label={t(`minigame.sharePlate${en}`, { k: k + 1, n, name: thing.name })}
               disabled={done || left === 0}
               onClick={() => add(k)}
             >
@@ -83,7 +84,7 @@ function ShareEqual({ item, hintLevel, onAnswer }: MiniGameProps<ShareEqualPaylo
             </button>
             <div className="se-friend-foot">
               <b>{n}</b>
-              <button type="button" className="se-less" aria-label={t("minigame.shareLess", { k: k + 1, name: thing.name })} disabled={done || n === 0} onClick={() => remove(k)}>
+              <button type="button" className="se-less" aria-label={t(`minigame.shareLess${en}`, { k: k + 1, name: thing.name })} disabled={done || n === 0} onClick={() => remove(k)}>
                 −
               </button>
             </div>
@@ -91,7 +92,7 @@ function ShareEqual({ item, hintLevel, onAnswer }: MiniGameProps<ShareEqualPaylo
         ))}
       </div>
       <button type="button" className="btn btn-primary" disabled={done} onClick={check}>
-        {t("minigame.clockDone")}
+        {t(en ? "minigame.doneEn" : "minigame.clockDone")}
       </button>
     </div>
   );

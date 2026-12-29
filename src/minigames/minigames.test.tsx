@@ -1815,6 +1815,14 @@ describe("calendar-read", () => {
 describe("share-equal", () => {
   const payload = { thing: { asset: "candy", name: "cái kẹo" }, total: 6, groups: 3 };
 
+  it("speaks English on the English island", () => {
+    renderPlugin(makeItem("share-equal", { thing: { asset: "cookie", name: "cookies" }, total: 4, groups: 2, lang: "en-US" }));
+    fireEvent.click(screen.getByRole("button", { name: "Friend 1's plate: 0 cookies" }));
+    expect(screen.getByRole("img", { name: "3 cookies left in the bowl" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Take one back from friend 1" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Done" })).toBeInTheDocument();
+  });
+
   it("tapping a plate moves one thing from the bowl; Done checks equal shares", () => {
     vi.useFakeTimers();
     const { onAnswer } = renderPlugin(makeItem("share-equal", payload));

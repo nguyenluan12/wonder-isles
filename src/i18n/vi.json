@@ -308,7 +308,11 @@
     "spotCellEn": "Box {{n}}",
     "spotLeftCountEn": "{{n}} differences to find",
     "spotAllEn": "You found them all!",
-    "spotLeftCountEnOne": "1 difference to find"
+    "spotLeftCountEnOne": "1 difference to find",
+    "shareBowlEn": "{{n}} {{name}} left in the bowl",
+    "sharePlateEn": "Friend {{k}}'s plate: {{n}} {{name}}",
+    "shareLessEn": "Take one back from friend {{k}}",
+    "doneEn": "Done"
   },
   "placement": {
     "title": "Kiểm tra hành trang!",

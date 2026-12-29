@@ -226,6 +226,8 @@ export const ShareEqualPayloadSchema = z
     total: z.number().int().min(2).max(30),
     groups: z.number().int().min(2).max(SHARE_FRIENDS.length),
     remainder: z.boolean().optional(),
+    /** "en-US": chữ trên màn bằng tiếng Anh (đảo Ngôn Từ); `thing.name` khi đó là số nhiều tiếng Anh ("cookies"). */
+    lang: SpeechLangSchema.optional(),
   })
   .refine((p) => p.total >= p.groups, { message: "mỗi bạn phải được ít nhất một" })
   .refine((p) => p.remainder || p.total % p.groups === 0, { message: "không chia hết thì cần remainder" });

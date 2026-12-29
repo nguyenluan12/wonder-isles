@@ -23572,5 +23572,120 @@
       },
       "lang": "en-US"
     }
+  },
+  {
+    "id": "en.mam.253",
+    "skillId": "en.numbers",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "share-equal",
+    "prompt": "Share four cookies with two friends. Everyone gets the same!",
+    "promptLang": "en-US",
+    "hints": [
+      "Give one to each friend, then go around again.",
+      "Keep going until the bowl is empty.",
+      "Each friend gets two."
+    ],
+    "payload": {
+      "thing": {
+        "asset": "cookie",
+        "name": "cookies"
+      },
+      "total": 4,
+      "groups": 2,
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.mam.254",
+    "skillId": "en.numbers",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "share-equal",
+    "prompt": "Share six apples with three friends. Everyone gets the same!",
+    "promptLang": "en-US",
+    "hints": [
+      "Give one to each friend, then go around again.",
+      "Keep going until the bowl is empty.",
+      "Each friend gets two."
+    ],
+    "payload": {
+      "thing": {
+        "asset": "apple",
+        "name": "apples"
+      },
+      "total": 6,
+      "groups": 3,
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.choi.186",
+    "skillId": "en.numbers",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "share-equal",
+    "prompt": "Share eight strawberries with four friends. Everyone gets the same!",
+    "promptLang": "en-US",
+    "hints": [
+      "Give one to each friend, then go around again.",
+      "Keep going until the bowl is empty.",
+      "Each friend gets two."
+    ],
+    "payload": {
+      "thing": {
+        "asset": "strawberry",
+        "name": "strawberries"
+      },
+      "total": 8,
+      "groups": 4,
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.choi.187",
+    "skillId": "en.numbers",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "share-equal",
+    "prompt": "Share nine candies with three friends. Everyone gets the same!",
+    "promptLang": "en-US",
+    "hints": [
+      "Give one to each friend, then go around again.",
+      "Keep going until the bowl is empty.",
+      "Each friend gets three."
+    ],
+    "payload": {
+      "thing": {
+        "asset": "candy",
+        "name": "candies"
+      },
+      "total": 9,
+      "groups": 3,
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.choi.188",
+    "skillId": "en.numbers",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "share-equal",
+    "prompt": "Share twelve bananas with four friends. Everyone gets the same!",
+    "promptLang": "en-US",
+    "hints": [
+      "Give one to each friend, then go around again.",
+      "Keep going until the bowl is empty.",
+      "Each friend gets three."
+    ],
+    "payload": {
+      "thing": {
+        "asset": "banana",
+        "name": "bananas"
+      },
+      "total": 12,
+      "groups": 4,
+      "lang": "en-US"
+    }
   }
 ]
