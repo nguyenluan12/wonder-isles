@@ -18,9 +18,10 @@ import { shareItem } from "../../../subjects/math/share";
 import { sizeOrderItem } from "../../../subjects/math/sizeorder";
 import { codePathItem } from "../../../subjects/math/codepath";
 import { tenFrameItem } from "../../../subjects/math/tenframe";
+import { gridCopyItem } from "../../../subjects/math/gridcopy";
 import { SPOT_THEME_IDS } from "../../../content/spot";
-import type { AreaGridPayload, BalanceWeighPayload, CalendarReadPayload, CodePathPayload, TenFramePayload, ShareEqualPayload, SizeOrderPayload, FractionShadePayload, HundredChartPayload, PictureGraphPayload, ShapeBuildPayload } from "../../../content/types";
-import { areaOk, areaPrompt, buildOk, calendarOk, calendarPrompt, shareOk, sharePrompt, sizeOk, sizePrompt, spotOk, spotPrompt, codeOk, CODE_PROMPT, frameOk, type CustomFrame, type CustomCode, type CustomSize, type CustomSpot, buildPrompt, GRAPH_PROMPT, graphOk } from "../../../content/custom";
+import type { AreaGridPayload, BalanceWeighPayload, CalendarReadPayload, CodePathPayload, TenFramePayload, GridCopyPayload, ShareEqualPayload, SizeOrderPayload, FractionShadePayload, HundredChartPayload, PictureGraphPayload, ShapeBuildPayload } from "../../../content/types";
+import { areaOk, areaPrompt, buildOk, calendarOk, calendarPrompt, shareOk, sharePrompt, sizeOk, sizePrompt, spotOk, spotPrompt, codeOk, CODE_PROMPT, frameOk, type CustomFrame, copyOk, COPY_PROMPT, MIRROR_PROMPT, type CustomCopy, type CustomCode, type CustomSize, type CustomSpot, buildPrompt, GRAPH_PROMPT, graphOk } from "../../../content/custom";
 import { fractionOk, fractionPrompt } from "../../../content/fraction";
 
 /** Các mức đề Toán tự động, từ dễ tới khó (dải tuổi + độ khó của bộ sinh). */
@@ -257,6 +258,26 @@ function codeQuestions(level: number, count: number, seed: number): Omit<CustomQ
   return out;
 }
 
+/** Lựa chọn "Vẽ theo mẫu": mức 1–2 chép lưới 3×3, mức 3 lưới 4×4, mức 4–5 vẽ nửa đối xứng. Không trùng hình. */
+export const COPY_SKILL = "copy";
+const COPY_LEVELS: [Tier, Difficulty[]][] = [["mam", [1, 2]], ["mam", [3, 4, 5]], ["choi", [1, 2, 3, 4, 5]], ["tan", [1, 2, 3]], ["tan", [4, 5]]];
+
+function copyQuestions(level: number, count: number, seed: number): Omit<CustomQuestion, "id">[] {
+  const [tier, levels] = COPY_LEVELS[Math.min(Math.max(level, 0), 4)]!;
+  const rng = mulberry32(seed ^ 0x636f7079);
+  const out: Omit<CustomQuestion, "id">[] = [];
+  const seen = new Set<string>();
+  for (let tries = 0; out.length < count && tries < count * 60; tries++) {
+    const p = gridCopyItem(tier === "tan" ? "math.geometry" : "math.shapes", tier, levels[tries % levels.length]!, rng).payload as GridCopyPayload;
+    const copy: CustomCopy = { cols: p.cols, rows: p.rows, cells: p.cells.map(([r, c]) => [r, c] as [number, number]), ...(p.mirror ? { mirror: true as const } : {}) };
+    const key = JSON.stringify(copy);
+    if (seen.has(key) || !copyOk(copy)) continue;
+    seen.add(key);
+    out.push({ kind: "copy", prompt: copy.mirror ? MIRROR_PROMPT : COPY_PROMPT, answers: [], copy });
+  }
+  return out;
+}
+
 /** Lựa chọn "Khung mười": mức 1 đặt n hình, mức 2 có a thêm b, mức 3 thêm cho đủ 10, mức 4–5 cộng qua 10 trên hai khung. Không trùng câu. */
 export const FRAME_SKILL = "frame";
 const FRAME_LEVELS: [Tier, Difficulty[]][] = [["mam", [1, 2]], ["mam", [3, 4, 5]], ["choi", [1, 2]], ["choi", [3]], ["choi", [4, 5]]];
@@ -374,6 +395,7 @@ export function mathQuestions({ skillId, level, count, kind, seed }: MathRequest
   if (skillId === SPOT_SKILL) return spotQuestions(level, count, seed);
   if (skillId === CODE_SKILL) return codeQuestions(level, count, seed);
   if (skillId === FRAME_SKILL) return frameQuestions(level, count, seed);
+  if (skillId === COPY_SKILL) return copyQuestions(level, count, seed);
   if (skillId === SIZE_SKILL) return sizeQuestions(level, count, seed);
   const { tier, difficulty } = MATH_LEVELS[level] ?? MATH_LEVELS[0]!;
   const rng = mulberry32(seed ^ 0x6d61);

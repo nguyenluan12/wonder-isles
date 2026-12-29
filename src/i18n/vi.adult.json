@@ -825,7 +825,8 @@
     "copyDraw": "Chạm ô để tô hình mẫu:",
     "copyDrawMirror": "Chạm ô ở nửa trái để tô hình mẫu:",
     "copyModel": "Hình mẫu",
-    "copyCell": "Ô mẫu hàng {{r}}, cột {{c}}"
+    "copyCell": "Ô mẫu hàng {{r}}, cột {{c}}",
+    "mathCopy": "Vẽ theo mẫu (chép hình, hình đối xứng)"
   },
   "guide": {
     "title": "Góc phụ huynh có gì?",
