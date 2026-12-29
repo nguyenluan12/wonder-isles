@@ -60,6 +60,9 @@ export const ItemSchema = z.object({
   prompt: z.string().min(1),
   promptLang: SpeechLangSchema.optional(),
   hints: z.tuple([z.string().min(1), z.string().min(1), z.string().min(1)]),
+  /** Đoạn truyện hiện phía trên mọi kiểu chơi (trắc nghiệm còn có thể đặt truyện trong payload). */
+  passage: z.string().min(1).max(500).optional(),
+  passageLang: SpeechLangSchema.optional(),
   media: z
     .object({ image: z.string().optional(), audio: z.string().optional() })
     .optional(),

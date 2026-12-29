@@ -121,7 +121,10 @@ export const KIND_HAS_PICTURE: Record<CustomKind, boolean> = { choice: true, tru
 /** Form → câu hỏi (chưa gắn id/bộ đề). */
 export function draftToQuestion(d: Draft): Omit<CustomQuestion, "id"> {
   // Thẻ có tên trùng một hình (vd. "Con cá") tự có hình — bé chưa biết đọc vẫn xếp, nối được.
-  const q = withPictures(draftToQuestionText(d));
+  const text = draftToQuestionText(d);
+  // Đoạn truyện cho mọi dạng có thể hiện truyện (sắp xếp, ghép cặp, xếp nhóm, chọn hết… không chỉ trắc nghiệm).
+  const withPassage = KIND_HAS_PASSAGE[d.kind] && d.passage.trim() ? { ...text, passage: d.passage.trim() } : text;
+  const q = withPictures(withPassage);
   return d.english ? { ...q, lang: "en-US" } : q;
 }
 

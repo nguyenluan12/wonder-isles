@@ -64,6 +64,10 @@ export function DevGallery() {
         <BuildDemo seed={2} hintLevel={0} />
         <BuildDemo seed={7} hintLevel={3} />
       </section>
+      <section className="dev-passage">
+        <h2>Truyện kèm trò chơi</h2>
+        <PassageDemo />
+      </section>
       <section className="dev-place">
         <h2>Đặt đồ vật</h2>
         <PlaceDemo place="table" where="under" />
@@ -251,6 +255,23 @@ function BuildDemo({ seed, hintLevel }: { seed: number; hintLevel: 0 | 3 }) {
   const { Component } = getPlugin("shape-build");
   const item = shapeBuildItem("math.shapes", "choi", 5, mulberry32(seed));
   return <Component item={item} tier="choi" hintLevel={hintLevel} onAnswer={() => undefined} />;
+}
+
+function PassageDemo() {
+  const { Component } = getPlugin("pick-all");
+  const item = {
+    id: "dev.passage",
+    skillId: "en.reading",
+    tier: "choi",
+    difficulty: 1,
+    minigame: "pick-all",
+    prompt: "?",
+    hints: ["", "", ""],
+    passage: "I have a dog. I have a cat. I have a duck too. We play in the garden.",
+    passageLang: "en-US",
+    payload: { cards: [{ id: "a", asset: "dog", ok: true }, { id: "b", asset: "cat", ok: true }, { id: "c", asset: "duck", ok: true }, { id: "d", asset: "cow", ok: false }, { id: "e", asset: "fish", ok: false }] },
+  };
+  return <Component item={item as never} tier="choi" hintLevel={0} onAnswer={() => undefined} />;
 }
 
 function PlaceDemo({ place, where }: { place: string; where: string }) {

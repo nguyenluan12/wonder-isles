@@ -22328,5 +22328,323 @@
       "where": "under",
       "lang": "en-US"
     }
+  },
+  {
+    "id": "en5.choi.053",
+    "skillId": "en.reading",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "pick-all",
+    "prompt": "Đọc truyện rồi chạm vào TẤT CẢ con vật có trong truyện, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe truyện bằng nút loa nhé.",
+      "Tìm tên con vật trong từng câu: dog, cat, duck.",
+      "Chọn: dog, cat, duck."
+    ],
+    "passage": "I have a dog. I have a cat. I have a duck too. We play in the garden.",
+    "passageLang": "en-US",
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "asset": "dog",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "asset": "cat",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "asset": "duck",
+          "ok": true
+        },
+        {
+          "id": "c3",
+          "asset": "cow",
+          "ok": false,
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "c4",
+          "asset": "fish",
+          "ok": false,
+          "errorTag": "en.reading-detail"
+        }
+      ]
+    }
+  },
+  {
+    "id": "en5.choi.054",
+    "skillId": "en.reading",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "order-sequence",
+    "prompt": "Đọc truyện rồi sắp xếp các câu theo đúng thứ tự nhé:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Truyện bắt đầu khi Lan thức dậy.",
+      "Ăn sáng rồi mới đi học.",
+      "Lan wakes up. → Lan eats breakfast. → Lan goes to school."
+    ],
+    "passage": "Lan wakes up at six. She eats breakfast with her mum. Then she goes to school.",
+    "passageLang": "en-US",
+    "payload": {
+      "tokens": [
+        "Lan wakes up.",
+        "Lan eats breakfast.",
+        "Lan goes to school."
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en5.choi.055",
+    "skillId": "en.reading",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "pick-all",
+    "prompt": "Đọc truyện rồi chạm vào TẤT CẢ món Ben ăn, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Tìm câu có 'eats'.",
+      "Ben ăn táo và bánh mì.",
+      "Chọn: apple, bread."
+    ],
+    "passage": "Ben is hungry. He eats an apple. He eats some bread. He does not eat cake.",
+    "passageLang": "en-US",
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "asset": "apple",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "asset": "bread",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "asset": "cake",
+          "ok": false,
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "c3",
+          "asset": "fish",
+          "ok": false,
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "c4",
+          "asset": "banana",
+          "ok": false,
+          "errorTag": "en.reading-detail"
+        }
+      ]
+    }
+  },
+  {
+    "id": "en5.choi.056",
+    "skillId": "en.reading",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "drag-match",
+    "prompt": "Đọc truyện rồi ghép mỗi bạn với đồ vật của bạn ấy!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc từng câu: ai có gì?",
+      "Mai has a kite.",
+      "Mai–kite · Tom–ball · Nam–book"
+    ],
+    "passage": "Mai has a red kite. Tom has a big ball. Nam has a new book.",
+    "passageLang": "en-US",
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "Mai"
+          },
+          "right": {
+            "asset": "kite"
+          }
+        },
+        {
+          "left": {
+            "text": "Tom"
+          },
+          "right": {
+            "asset": "ball"
+          }
+        },
+        {
+          "left": {
+            "text": "Nam"
+          },
+          "right": {
+            "asset": "book"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "en5.choi.057",
+    "skillId": "en.reading",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Đọc truyện rồi sắp xếp các câu theo đúng thứ tự nhé:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Trời nắng trước, rồi mưa.",
+      "Mưa thì các bạn chạy vào nhà.",
+      "It is sunny. → It rains. → They run home."
+    ],
+    "passage": "It is sunny. The children play in the park. Then it rains! They run home.",
+    "passageLang": "en-US",
+    "payload": {
+      "tokens": [
+        "It is sunny.",
+        "It rains.",
+        "They run home."
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en5.choi.058",
+    "skillId": "en.reading",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "pick-all",
+    "prompt": "Đọc truyện rồi chạm vào TẤT CẢ thứ Mia thấy ở trang trại, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Tìm câu có 'sees'.",
+      "Mia thấy bò, gà và lợn.",
+      "Chọn: cow, chicken, pig."
+    ],
+    "passage": "Mia goes to the farm. She sees a cow and a chicken. She sees a pig in the mud. She does not see a lion.",
+    "passageLang": "en-US",
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "asset": "cow",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "asset": "chicken",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "asset": "pig",
+          "ok": true
+        },
+        {
+          "id": "c3",
+          "asset": "lion",
+          "ok": false,
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "c4",
+          "asset": "elephant",
+          "ok": false,
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "c5",
+          "asset": "monkey",
+          "ok": false,
+          "errorTag": "en.reading-detail"
+        }
+      ]
+    }
+  },
+  {
+    "id": "en5.tan.048",
+    "skillId": "en.reading",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Đọc truyện rồi sắp xếp các câu theo đúng thứ tự nhé:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Hạt giống được trồng trước tiên.",
+      "Cây cần nước để lớn.",
+      "Sam plants a seed. → Sam waters it. → A small plant grows. → A flower opens."
+    ],
+    "passage": "Sam plants a seed in a pot. Every day, he waters it. After a week, a small plant grows. One morning, a yellow flower opens.",
+    "passageLang": "en-US",
+    "payload": {
+      "tokens": [
+        "Sam plants a seed.",
+        "Sam waters it.",
+        "A small plant grows.",
+        "A flower opens."
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en5.tan.049",
+    "skillId": "en.reading",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "pick-all",
+    "prompt": "Đọc truyện rồi chạm vào TẤT CẢ thứ Kim mang đi biển, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Tìm câu có 'takes'.",
+      "Kim mang mũ, ô và một quả bóng.",
+      "Chọn: hat, umbrella, ball."
+    ],
+    "passage": "Kim goes to the beach. She takes a hat and an umbrella because it is sunny. She also takes a ball to play with her brother.",
+    "passageLang": "en-US",
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "asset": "hat",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "asset": "umbrella",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "asset": "ball",
+          "ok": true
+        },
+        {
+          "id": "c3",
+          "asset": "book",
+          "ok": false,
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "c4",
+          "asset": "pencil",
+          "ok": false,
+          "errorTag": "en.reading-detail"
+        },
+        {
+          "id": "c5",
+          "asset": "cake",
+          "ok": false,
+          "errorTag": "en.reading-detail"
+        }
+      ]
+    }
   }
 ]

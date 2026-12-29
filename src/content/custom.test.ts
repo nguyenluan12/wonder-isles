@@ -251,8 +251,18 @@ describe("reading passages", () => {
 
   it("ignores a blank passage and passages on kinds that cannot show one", () => {
     expect((previewItem({ ...reading, passage: "   " })!.payload as MultipleChoicePayload).passage).toBeUndefined();
-    const order = previewItem({ id: "o", kind: "order", prompt: "Xếp", answers: ["a", "b"], passage: story })!;
-    expect(order.payload).not.toHaveProperty("passage");
+    const number = previewItem({ id: "n", kind: "number", prompt: "Mướp có mấy chân?", answers: ["4"], passage: story })!;
+    expect(number).not.toHaveProperty("passage");
+  });
+
+  it("puts the passage above ordering, pairing, sorting and pick-all questions too", () => {
+    const order = previewItem({ id: "o", kind: "order", prompt: "Xếp theo truyện", answers: ["Mướp ngủ", "Mướp dậy"], passage: story, lang: "en-US" })!;
+    expect(order).toMatchObject({ passage: story, passageLang: "en-US" });
+    expect(validateItem(order).ok).toBe(true);
+    const pick = previewItem({ id: "p", kind: "pick", prompt: "Chọn hết", answers: [], pick: { right: ["Mướp", "nắng"], wrong: ["mưa"] }, passage: story })!;
+    expect(pick).toMatchObject({ passage: story, passageLang: "vi-VN" });
+    const r = parsePastedQuestions(["> " + story, "Xếp theo truyện | Mướp ngủ -> Mướp dậy"].join("\n"));
+    expect(r.questions[0]?.passage).toBe(story);
   });
 
   it("travels in question files and class sets, within the length limit", () => {

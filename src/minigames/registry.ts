@@ -1,4 +1,5 @@
 import type { MiniGameType } from "../content/types";
+import { withPassage } from "./shared/Passage";
 import { dragMatchPlugin } from "./drag-match";
 import { floatSinkLabPlugin } from "./float-sink-lab";
 import { listenChoosePlugin } from "./listen-choose";
@@ -69,6 +70,8 @@ const PLUGINS = {
   "place-it": placeItPlugin,
 } satisfies { [K in MiniGameType]: MiniGamePlugin<never> | MiniGamePlugin<any> };
 
+const WRAPPED = Object.fromEntries(Object.entries(PLUGINS).map(([type, plugin]) => [type, withPassage(plugin as unknown as MiniGamePlugin<unknown>)])) as Record<MiniGameType, MiniGamePlugin<unknown>>;
+
 export function getPlugin(type: MiniGameType): MiniGamePlugin<unknown> {
-  return PLUGINS[type] as unknown as MiniGamePlugin<unknown>;
+  return WRAPPED[type];
 }

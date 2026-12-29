@@ -21756,5 +21756,320 @@
       ],
       "lang": "vi-VN"
     }
+  },
+  {
+    "id": "vi5.mam.035",
+    "skillId": "vi.reading",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "pick-all",
+    "prompt": "Nghe truyện rồi chạm vào TẤT CẢ con vật có trong truyện, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm nút loa để nghe lại truyện.",
+      "Trong truyện có gà, vịt và mèo.",
+      "Chọn: gà, vịt, mèo."
+    ],
+    "passage": "Sáng sớm, gà gáy ò ó o. Vịt kêu cạp cạp. Mèo con vẫn còn ngủ.",
+    "passageLang": "vi-VN",
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "asset": "chicken",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "asset": "duck",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "asset": "cat",
+          "ok": true
+        },
+        {
+          "id": "c3",
+          "asset": "elephant",
+          "ok": false,
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "c4",
+          "asset": "fish",
+          "ok": false,
+          "errorTag": "viet.reading-detail"
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi5.mam.036",
+    "skillId": "vi.reading",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "order-sequence",
+    "prompt": "Nghe truyện rồi xếp các việc của bé theo đúng thứ tự nhé:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bé thức dậy trước tiên.",
+      "Đánh răng xong mới ăn sáng.",
+      "Thức dậy → Đánh răng → Ăn sáng"
+    ],
+    "passage": "Bé thức dậy. Bé đánh răng thật sạch. Rồi bé ăn sáng cùng mẹ.",
+    "passageLang": "vi-VN",
+    "payload": {
+      "tokens": [
+        "Thức dậy",
+        "Đánh răng",
+        "Ăn sáng"
+      ]
+    }
+  },
+  {
+    "id": "vi5.mam.037",
+    "skillId": "vi.reading",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "pick-all",
+    "prompt": "Nghe truyện rồi chạm vào TẤT CẢ quả mẹ mua, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe câu “Mẹ mua …”.",
+      "Mẹ mua táo và chuối.",
+      "Chọn: táo, chuối."
+    ],
+    "passage": "Mẹ đi chợ. Mẹ mua táo và chuối. Bé thích ăn chuối nhất.",
+    "passageLang": "vi-VN",
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "asset": "apple",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "asset": "banana",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "asset": "cake",
+          "ok": false,
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "c3",
+          "asset": "egg",
+          "ok": false,
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "c4",
+          "asset": "milk",
+          "ok": false,
+          "errorTag": "viet.reading-detail"
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi5.mam.038",
+    "skillId": "vi.reading",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "drag-match",
+    "prompt": "Nghe truyện rồi ghép mỗi bạn với đồ chơi của bạn ấy!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe từng câu: bạn nào có gì?",
+      "Na có con diều.",
+      "Na – diều · Bi – quả bóng · Tí – quyển sách"
+    ],
+    "passage": "Na có một con diều. Bi có một quả bóng. Tí có một quyển sách.",
+    "passageLang": "vi-VN",
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "Na"
+          },
+          "right": {
+            "asset": "kite"
+          }
+        },
+        {
+          "left": {
+            "text": "Bi"
+          },
+          "right": {
+            "asset": "ball"
+          }
+        },
+        {
+          "left": {
+            "text": "Tí"
+          },
+          "right": {
+            "asset": "book"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi5.tan.035",
+    "skillId": "vi.reading",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Đọc truyện rồi sắp xếp các sự việc theo đúng thứ tự nhé:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Truyện bắt đầu khi Quạ tìm thấy bình nước.",
+      "Quạ thả sỏi trước, nước dâng lên sau.",
+      "Thấy bình nước → Không uống được → Thả sỏi vào bình → Nước dâng lên, Quạ uống nước"
+    ],
+    "passage": "Một con quạ khát nước tìm thấy một cái bình. Nước trong bình ít quá, quạ không uống được. Quạ bèn gắp từng viên sỏi thả vào bình. Nước dâng dần lên, quạ uống được nước.",
+    "passageLang": "vi-VN",
+    "payload": {
+      "tokens": [
+        "Quạ thấy cái bình",
+        "Quạ không uống được",
+        "Quạ thả sỏi vào bình",
+        "Nước dâng lên, quạ uống nước"
+      ]
+    }
+  },
+  {
+    "id": "vi5.tan.036",
+    "skillId": "vi.reading",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "pick-all",
+    "prompt": "Đọc đoạn văn rồi chạm vào TẤT CẢ từ chỉ màu sắc, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Từ chỉ màu sắc trả lời câu hỏi “màu gì?”.",
+      "Đoạn văn có đỏ, vàng, xanh.",
+      "Chọn: đỏ, vàng, xanh."
+    ],
+    "passage": "Vườn nhà em có nhiều hoa. Hoa hồng đỏ thắm. Hoa cúc vàng tươi. Lá cây xanh mướt.",
+    "passageLang": "vi-VN",
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "text": "đỏ",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "vàng",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "text": "xanh",
+          "ok": true
+        },
+        {
+          "id": "c3",
+          "text": "vườn",
+          "ok": false,
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "c4",
+          "text": "hoa",
+          "ok": false,
+          "errorTag": "viet.reading-detail"
+        },
+        {
+          "id": "c5",
+          "text": "nhiều",
+          "ok": false,
+          "errorTag": "viet.reading-detail"
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi5.tan.037",
+    "skillId": "vi.reading",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "order-sequence",
+    "prompt": "Đọc truyện rồi sắp xếp các sự việc theo đúng thứ tự nhé:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Hạt đậu được gieo xuống đất trước.",
+      "Mầm nhú lên rồi mới ra lá.",
+      "Gieo hạt → Tưới nước → Mầm nhú lên → Cây ra hoa"
+    ],
+    "passage": "Hà gieo một hạt đậu vào chậu đất. Ngày nào Hà cũng tưới nước. Ít hôm sau, một mầm xanh nhú lên. Cây lớn dần và nở những bông hoa tím.",
+    "passageLang": "vi-VN",
+    "payload": {
+      "tokens": [
+        "Hà gieo hạt đậu",
+        "Hà tưới nước",
+        "Mầm xanh nhú lên",
+        "Cây nở hoa"
+      ]
+    }
+  },
+  {
+    "id": "vi5.tan.038",
+    "skillId": "vi.reading",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "drag-match",
+    "prompt": "Đọc truyện rồi ghép mỗi nhân vật với việc làm của mình!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc từng câu: ai làm gì?",
+      "Ông quét sân.",
+      "Ông – quét sân · Bà – nấu cơm · Bố – tưới cây · Mẹ – giặt áo"
+    ],
+    "passage": "Chủ nhật, cả nhà cùng làm việc. Ông quét sân. Bà nấu cơm. Bố tưới cây. Mẹ giặt áo. Bé phụ mẹ phơi áo.",
+    "passageLang": "vi-VN",
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "Ông"
+          },
+          "right": {
+            "text": "quét sân"
+          }
+        },
+        {
+          "left": {
+            "text": "Bà"
+          },
+          "right": {
+            "text": "nấu cơm"
+          }
+        },
+        {
+          "left": {
+            "text": "Bố"
+          },
+          "right": {
+            "text": "tưới cây"
+          }
+        },
+        {
+          "left": {
+            "text": "Mẹ"
+          },
+          "right": {
+            "text": "giặt áo"
+          }
+        }
+      ]
+    }
   }
 ]

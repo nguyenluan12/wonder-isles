@@ -215,7 +215,7 @@ export const PROMPT_MAX = 160;
 export const ANSWER_MAX = 60;
 export const PASSAGE_MAX = 500;
 /** Dạng câu hiện được đoạn văn đọc hiểu. */
-export const KIND_HAS_PASSAGE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: false, order: false, pairs: false, groups: false, ruler: false, thermo: false, pattern: false, clock: false, money: false, count: false, trace: false, line: false, spell: false, fraction: false, pick: false, balance: false, build: false, path: false, chart: false, body: false, lab: false, place: false };
+export const KIND_HAS_PASSAGE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: false, order: true, pairs: true, groups: true, ruler: false, thermo: false, pattern: false, clock: false, money: false, count: false, trace: false, line: false, spell: false, fraction: false, pick: true, balance: false, build: false, path: false, chart: false, body: false, lab: false, place: false };
 export const MAX_GROUPS = 3;
 export const PATTERN_MIN = 4;
 export const PATTERN_MAX = 10;
@@ -357,7 +357,15 @@ export function questionProblem(q: CustomQuestion): CustomKind | "prompt" | null
   }
 }
 
+/** Câu sắp xếp, ghép cặp, xếp nhóm, chọn hết mang đoạn truyện ở cấp câu (hiện trên trò chơi); trắc nghiệm đặt trong payload. */
 function toItem(q: CustomQuestion, tier: Tier, skillId: string): Item | null {
+  const item = toItemCore(q, tier, skillId);
+  const passage = q.passage?.trim().slice(0, PASSAGE_MAX);
+  if (!item || !passage || !KIND_HAS_PASSAGE[q.kind ?? "choice"] || item.minigame === "multiple-choice") return item;
+  return { ...item, passage, passageLang: q.lang ?? "vi-VN" };
+}
+
+function toItemCore(q: CustomQuestion, tier: Tier, skillId: string): Item | null {
   if (questionProblem(q) !== null) return null;
   const answers = clean(q.answers);
   const prompt = q.prompt.trim();

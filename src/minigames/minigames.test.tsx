@@ -1495,3 +1495,23 @@ describe("place-it", () => {
     expect(validateItem(makeItem("place-it", { ...under, place: "box", where: "under" })).ok).toBe(false);
   });
 });
+
+describe("a reading passage above any game", () => {
+  const story = "Tom has a red ball. He kicks the ball. The ball goes into the box.";
+
+  it("shows the item's passage (English marked as English) above an ordering game", () => {
+    const item = { ...makeItem("order-sequence", { tokens: ["Tom has a red ball.", "He kicks the ball."], lang: "en-US" }), passage: story, passageLang: "en-US" as const };
+    expect(validateItem(item).ok).toBe(true);
+    renderPlugin(item);
+    expect(screen.getByTestId("passage")).toHaveTextContent(story);
+    expect(screen.getByTestId("passage").querySelector("p")).toHaveAttribute("lang", "en");
+  });
+
+  it("multiple choice falls back to the item's passage; long passages are refused", () => {
+    renderPlugin({ ...makeItem("multiple-choice", { choices: [{ id: "a", text: "ball" }, { id: "b", text: "cat" }], answerId: "a" }), passage: story });
+    expect(screen.getByTestId("mc-passage")).toHaveTextContent(story);
+    expect(screen.queryByTestId("passage")).toBeNull();
+    expect(validateItem({ ...makeItem("order-sequence", { tokens: ["a", "b"] }), passage: "a".repeat(501) }).ok).toBe(false);
+  });
+});
+

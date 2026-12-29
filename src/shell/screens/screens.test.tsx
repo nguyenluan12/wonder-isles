@@ -663,6 +663,20 @@ describe("question studio", () => {
     expect(screen.getByRole("checkbox", { name: /Chỉ hiện hình/ })).toBeChecked();
   });
 
+  it("gives an ordering question a reading passage too: put the story's events in order", async () => {
+    const story = "Mướp ngủ dậy. Mướp ăn cá. Mướp ra vườn chơi.";
+    const store = await renderApp("#/parent", withChild());
+    await enterStudio();
+    fireEvent.click(await screen.findByRole("radio", { name: /Sắp xếp/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Thêm đoạn văn đọc hiểu/ }));
+    fireEvent.change(screen.getByLabelText(/Đoạn văn đọc hiểu/), { target: { value: story } });
+    fireEvent.change(screen.getByLabelText("Câu hỏi"), { target: { value: "Xếp theo thứ tự trong truyện" } });
+    ["Mướp ngủ dậy", "Mướp ăn cá", "Mướp ra vườn chơi"].forEach((v, i) => fireEvent.change(screen.getByLabelText(`Bước ${i + 1}`), { target: { value: v } }));
+    fireEvent.click(screen.getByRole("button", { name: "Thêm câu hỏi" }));
+    await waitFor(() => expect(store.getState().customQuestions).toHaveLength(1));
+    expect(store.getState().customQuestions[0]).toMatchObject({ kind: "order", passage: story });
+  });
+
   it("adds a reading passage to a question, keeps it when editing, and prints it once for questions that share it", async () => {
     const story = "Bé Na có một chú mèo tên là Mướp.";
     const store = await renderApp("#/parent", withChild());
