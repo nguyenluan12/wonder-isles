@@ -40,6 +40,7 @@ import type {
   BalanceWeighPayloadSchema,
   ShapeBuildPayloadSchema,
   SafePathPayloadSchema,
+  HundredChartPayloadSchema,
   FloatSinkPayloadSchema,
   ListenChoosePayloadSchema,
   MultipleChoicePayloadSchema,
@@ -90,6 +91,7 @@ export type BalanceScalePayload = z.infer<typeof BalanceScalePayloadSchema>;
 export type BalanceWeighPayload = z.infer<typeof BalanceWeighPayloadSchema>;
 export type ShapeBuildPayload = z.infer<typeof ShapeBuildPayloadSchema>;
 export type SafePathPayload = z.infer<typeof SafePathPayloadSchema>;
+export type HundredChartPayload = z.infer<typeof HundredChartPayloadSchema>;
 export type OrderSequencePayload = z.infer<typeof OrderSequencePayloadSchema>;
 export type ListenChoosePayload = z.infer<typeof ListenChoosePayloadSchema>;
 export type FloatSinkPayload = z.infer<typeof FloatSinkPayloadSchema>;

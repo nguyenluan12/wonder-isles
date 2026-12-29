@@ -420,6 +420,35 @@
             ]
           }
         }
+      },
+      {
+        "type": "say",
+        "text": "Phép nhân là đếm thêm nhiều lần. Mình cùng đếm thêm 2 trên bảng số nhé: 2, 4, 6…"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.nui-nhan-chia.choi.3",
+          "skillId": "math.mul",
+          "tier": "choi",
+          "difficulty": 1,
+          "minigame": "hundred-chart",
+          "prompt": "Đếm thêm 2: tô các số 2, 4, 6… trên bảng, rồi bấm Xong.",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Bắt đầu từ 2, mỗi lần đếm thêm 2.",
+            "Các số đầu tiên: 2, 4, 6.",
+            "Nhìn số vừa tô, đếm thêm 2 ô nữa là tới số tiếp theo."
+          ],
+          "payload": {
+            "from": 1,
+            "rows": 2,
+            "skip": {
+              "start": 2,
+              "step": 2
+            }
+          }
+        }
       }
     ]
   },

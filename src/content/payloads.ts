@@ -145,6 +145,27 @@ export const SafePathPayloadSchema = z
   .refine((p) => [p.start, p.goal].every(([r, c]) => SAFE_CELLS.has(p.rows[r]?.[c] ?? "")), "start and goal are safe cells")
   .refine((p) => p.start.join() !== p.goal.join() && nextSafeStep(p.rows, p.start, p.goal) !== null, "a safe way leads from start to goal");
 
+/** Bảng số: các hàng 10 số liền nhau, từ `from` (1, 11, … 91), `rows` hàng, không quá 100. */
+const chartEnd = (p: { from: number; rows: number }) => p.from + p.rows * 10 - 1;
+/** Các số bé tô khi "đếm thêm" (`start`, `start + step`, … trong bảng). */
+export function chartSkipAnswers(p: { from: number; rows: number; skip: { start: number; step: number } }): number[] {
+  const out: number[] = [];
+  for (let n = p.skip.start; n <= chartEnd(p); n += p.skip.step) out.push(n);
+  return out;
+}
+/** Bảng số: `find` — tìm ô trống của `target` trong 2–6 ô trống; `skip` — tô mọi số đếm thêm `step` từ `start` (≥ 4 số). */
+export const HundredChartPayloadSchema = z
+  .object({
+    from: z.number().int().min(1).max(91),
+    rows: z.number().int().min(2).max(10),
+    find: z.object({ target: z.number().int(), blanks: z.array(z.number().int()).min(2).max(6) }).optional(),
+    skip: z.object({ start: z.number().int(), step: z.number().int().min(2).max(10) }).optional(),
+  })
+  .refine((p) => p.from % 10 === 1 && chartEnd(p) <= 100, "rows start at 1, 11, … and end by 100")
+  .refine((p) => !!p.find !== !!p.skip, "find or skip")
+  .refine((p) => !p.find || (p.find.blanks.includes(p.find.target) && new Set(p.find.blanks).size === p.find.blanks.length && p.find.blanks.every((b) => b >= p.from && b <= chartEnd(p))), "gaps lie in the chart, the number among them")
+  .refine((p) => !p.skip || (p.skip.start >= p.from && chartSkipAnswers({ ...p, skip: p.skip }).length >= 4), "at least four numbers to colour");
+
 /** Chọn hết: 3–8 thẻ (hình và/hoặc chữ), ít nhất 2 thẻ đúng và 1 thẻ sai; bé chọn mọi thẻ đúng rồi bấm Xong. */
 export const PickAllPayloadSchema = z
   .object({
@@ -411,4 +432,5 @@ export const PAYLOAD_SCHEMAS: Record<MiniGameType, z.ZodType> = {
   "balance-scale": BalanceScalePayloadSchema,
   "shape-build": ShapeBuildPayloadSchema,
   "safe-path": SafePathPayloadSchema,
+  "hundred-chart": HundredChartPayloadSchema,
 };

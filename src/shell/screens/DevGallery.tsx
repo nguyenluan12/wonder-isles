@@ -1,3 +1,4 @@
+import { chartFindItem, chartSkipItem } from "../../subjects/math/chart";
 import { shapeBuildItem } from "../../subjects/math/shapebuild";
 import { physicsSubject } from "../../subjects/physics";
 import { DOTS_SHAPES } from "../../subjects/math/dots";
@@ -62,6 +63,11 @@ export function DevGallery() {
         <h2>Ghép hình</h2>
         <BuildDemo seed={2} hintLevel={0} />
         <BuildDemo seed={7} hintLevel={3} />
+      </section>
+      <section className="dev-chart">
+        <h2>Bảng số</h2>
+        <ChartDemo kind="find" hintLevel={2} />
+        <ChartDemo kind="skip" hintLevel={3} />
       </section>
       <section className="dev-path">
         <h2>Đường an toàn</h2>
@@ -228,6 +234,12 @@ function BuildDemo({ seed, hintLevel }: { seed: number; hintLevel: 0 | 3 }) {
   const { Component } = getPlugin("shape-build");
   const item = shapeBuildItem("math.shapes", "choi", 5, mulberry32(seed));
   return <Component item={item} tier="choi" hintLevel={hintLevel} onAnswer={() => undefined} />;
+}
+
+function ChartDemo({ kind, hintLevel }: { kind: "find" | "skip"; hintLevel: 2 | 3 }) {
+  const { Component } = getPlugin("hundred-chart");
+  const item = kind === "find" ? chartFindItem("math.compare", "tan", 4, mulberry32(5)) : chartSkipItem("math.mul", "choi", 1, mulberry32(3));
+  return <Component item={item} tier={item.tier} hintLevel={hintLevel} onAnswer={() => undefined} />;
 }
 
 function PathDemo({ hintLevel }: { hintLevel: 0 | 3 }) {

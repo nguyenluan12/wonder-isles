@@ -139,7 +139,11 @@
     "balance_too-much": "Cùng con cân rau quả ở chợ hoặc trong bếp: nếu kim vượt quá thì bớt ra một ít — tập nghĩ “nhiều quá thì bớt, ít quá thì thêm”.",
     "shapes_build": "Cắt giấy màu thành hình tròn, vuông, tam giác, chữ nhật; cùng con xếp thành ngôi nhà, ô tô, cái cây — vừa xếp vừa gọi tên từng hình.",
     "path_road": "Trên đường đi học, để con chỉ đường: “Mình đi chỗ nào? Qua đường ở đâu?” — khen khi con chọn vỉa hè và vạch kẻ đường.",
-    "path_hazard": "Vẽ bản đồ khu nhà mình lên giấy, đánh dấu chỗ nguy hiểm (ao, hố, công trường); cùng con tìm đường tránh xa những chỗ đó."
+    "path_hazard": "Vẽ bản đồ khu nhà mình lên giấy, đánh dấu chỗ nguy hiểm (ao, hố, công trường); cùng con tìm đường tránh xa những chỗ đó.",
+    "chart_tens": "In hoặc vẽ bảng số 1–100. Đặt ngón tay lên một số, hỏi con: “Đi xuống một ô là số mấy?” — để con thấy đi xuống là thêm 10.",
+    "chart_ones": "Trên bảng số 1–100, chơi “sang phải một ô là thêm 1”: chỉ một số, con nói số bên phải và bên trái.",
+    "chart_place": "Chọn một số (vd. 47): cùng con tìm hàng “bốn mươi” trước, rồi đếm sang cột 7. Đổi vai để con đố bố mẹ.",
+    "chart_skip": "Đếm thêm 2, 5, 10 khi đi cầu thang hoặc xếp đồ chơi thành nhóm; tô các số đó trên bảng số để con thấy quy luật cột."
   },
   "errorTags": {
     "add_forgot-carry": "Quên nhớ khi cộng",
@@ -281,7 +285,11 @@
     "balance_too-much": "Đặt quả cân nặng quá",
     "shapes_build": "Đặt hình chưa đúng chỗ",
     "path_road": "Bước xuống lòng đường",
-    "path_hazard": "Đi vào chỗ nguy hiểm (nước, công trường)"
+    "path_hazard": "Đi vào chỗ nguy hiểm (nước, công trường)",
+    "chart_tens": "Nhầm hàng chục trên bảng số",
+    "chart_ones": "Nhầm hàng đơn vị trên bảng số",
+    "chart_place": "Chưa tìm được chỗ của số trên bảng số",
+    "chart_skip": "Đếm thêm (đếm cách) chưa đúng"
   },
   "studio": {
     "tab": "Soạn bài",

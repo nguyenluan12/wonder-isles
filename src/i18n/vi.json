@@ -230,7 +230,13 @@
     "pathGoal": "Đích đến",
     "pathDone": "Tới nơi an toàn rồi!",
     "pathOops_road": "Ôi, lòng đường nhiều xe lắm! Đi trên vỉa hè hoặc vạch kẻ đường nhé.",
-    "pathOops_hazard": "Chỗ đó nguy hiểm! Tìm lối khác nhé."
+    "pathOops_hazard": "Chỗ đó nguy hiểm! Tìm lối khác nhé.",
+    "chartLabel": "Bảng số từ {{from}} đến {{to}}",
+    "chartBlank": "Ô trống ở hàng {{r}}, cột {{c}}",
+    "chartOops_tens": "Gần rồi! Ô đó lệch một hàng — đi xuống một hàng là thêm 10.",
+    "chartOops_ones": "Gần rồi! Ô đó lệch một chút — sang phải một ô là thêm 1.",
+    "chartOops_place": "Chưa đúng. Tìm hàng có số chục trước, rồi tới cột của số đơn vị.",
+    "chartOops_skip": "Kiểm tra lại nhé: mỗi số tô cách số trước đúng bằng bước đếm."
   },
   "placement": {
     "title": "Kiểm tra hành trang!",

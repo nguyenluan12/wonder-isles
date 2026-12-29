@@ -79,6 +79,17 @@ async function answerUntil(page: Page, done: () => Promise<boolean>, maxTaps = 8
       await page.waitForTimeout(1000);
       continue;
     }
+    const chart = page.locator(".hundred-chart:not([data-solved])").first();
+    if (await chart.isVisible().catch(() => false)) {
+      const target = await chart.getAttribute("data-target").catch(() => null);
+      if (target) await chart.locator(`[data-cell="${target}"]`).click({ timeout: 2000 }).catch(() => {});
+      else {
+        for (const cell of await chart.locator('[data-answer="true"][aria-pressed="false"]').all()) await cell.click({ timeout: 2000 }).catch(() => {});
+        await chart.getByRole("button", { name: "Xong" }).click({ timeout: 2000 }).catch(() => {});
+      }
+      await page.waitForTimeout(150);
+      continue;
+    }
     const path = page.locator(".safe-path:not([data-solved])").first();
     if (await path.isVisible().catch(() => false)) {
       const step = await path.getAttribute("data-next").catch(() => null);
@@ -357,6 +368,31 @@ test("a 5-year-old in Bãi Hình Khối finds the missing fruit in a repeating r
   await page.getByRole("button", { name: "Chỗ trống 1" }).click(corner);
   await tray.getByRole("button", { name: "Hình tam giác" }).click();
   await page.getByRole("button", { name: "Chỗ trống 2" }).click();
+  await expect(page.getByRole("heading", { name: "Khám phá xong!" })).toBeVisible();
+});
+
+test("a 7-year-old in Núi Nhân Chia multiplies, divides, then colours counting on by 2 on the number chart", async ({ page }) => {
+  await restoreChild(page, "Ti", 7, ["rung-cong-tru", "bai-hinh-khoi"]);
+  await page.getByRole("button", { name: /Đảo Số Học/ }).click();
+  await page.getByRole("button", { name: /Núi Nhân Chia/ }).click();
+  await listenToStory(page, "Núi Nhân Chia");
+  await page.getByRole("button", { name: "Khám phá" }).click();
+  const next = page.getByRole("button", { name: /^Tiếp ▶/ });
+  for (const digit of ["8", "5"]) {
+    // 2 × 4 = 8, rồi 10 : 2 = 5 (bàn phím số).
+    await expect(next).toBeVisible();
+    while (await next.isVisible()) await next.click();
+    await page.getByRole("button", { name: digit, exact: true }).click();
+    await page.getByRole("button", { name: "OK" }).click();
+  }
+  await expect(next).toBeVisible();
+  while (await next.isVisible()) await next.click();
+  const chart = page.getByRole("group", { name: "Bảng số từ 1 đến 20" });
+  for (const n of [2, 4, 6, 8, 10, 12, 14, 16, 18]) await chart.getByRole("button", { name: String(n), exact: true }).click();
+  await page.getByRole("button", { name: "Xong" }).click();
+  await expect(page.getByText(/mỗi số tô cách số trước/)).toBeVisible();
+  await chart.getByRole("button", { name: "20", exact: true }).click();
+  await page.getByRole("button", { name: "Xong" }).click();
   await expect(page.getByRole("heading", { name: "Khám phá xong!" })).toBeVisible();
 });
 

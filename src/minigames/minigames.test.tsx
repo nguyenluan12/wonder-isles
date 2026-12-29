@@ -9,6 +9,7 @@ import { DOTS_REVEAL_MS } from "./connect-dots";
 import { BALANCE_MS } from "./balance-scale";
 import { BUILD_FINISH_MS } from "./shape-build";
 import { PATH_FINISH_MS } from "./safe-path";
+import { CHART_FINISH_MS } from "./hundred-chart";
 import { validateItem } from "../content/validate";
 import { getPlugin } from "./registry";
 import type { HintLevel } from "./types";
@@ -1326,5 +1327,59 @@ describe("safe-path", () => {
   it("rejects maps with no safe way through", () => {
     expect(validateItem(makeItem("safe-path", { rows: ["...", "RRR", "..."], start: [0, 0], goal: [2, 2] })).ok).toBe(false);
     expect(validateItem(makeItem("safe-path", payload)).ok).toBe(true);
+  });
+});
+
+describe("hundred-chart", () => {
+  const find = { from: 41, rows: 3, find: { target: 57, blanks: [47, 56, 57, 67] } };
+  const cell = (n: number) => document.querySelector(`[data-cell="${n}"]`) as HTMLElement;
+
+  it("find: a gap one row off is a tens mistake, one square off is a ones mistake; the right gap is right", () => {
+    vi.useFakeTimers();
+    const { onAnswer } = renderPlugin(makeItem("hundred-chart", find));
+    expect(screen.getAllByRole("button")).toHaveLength(4);
+    expect(screen.getByText("55")).toBeInTheDocument();
+    fireEvent.click(cell(47));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "chart.tens" });
+    fireEvent.click(cell(56));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "chart.ones" });
+    fireEvent.click(cell(57));
+    expect(cell(57)).toHaveTextContent("57");
+    act(() => vi.advanceTimersByTime(CHART_FINISH_MS));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: true });
+    vi.useRealTimers();
+  });
+
+  it("find: hint 2 lights the row, hint 3 the gap", () => {
+    renderPlugin(makeItem("hundred-chart", find), 3);
+    expect(cell(57)).toHaveAttribute("data-hint", "true");
+    expect(cell(51)).toHaveAttribute("data-row-hint", "true");
+    expect(cell(41)).not.toHaveAttribute("data-row-hint");
+  });
+
+  it("skip: colour every number counting on by 5, then Xong", () => {
+    const { onAnswer } = renderPlugin(makeItem("hundred-chart", { from: 1, rows: 3, skip: { start: 5, step: 5 } }));
+    for (const n of [5, 10, 15, 20, 25]) fireEvent.click(cell(n));
+    fireEvent.click(screen.getByRole("button", { name: "Xong" }));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "chart.skip" });
+    fireEvent.click(cell(30));
+    expect(cell(30)).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(screen.getByRole("button", { name: "Xong" }));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: true });
+  });
+
+  it("skip: hint 2 colours the first two for the child, hint 3 lights the next one", () => {
+    renderPlugin(makeItem("hundred-chart", { from: 1, rows: 3, skip: { start: 5, step: 5 } }), 3);
+    expect(cell(5)).toHaveAttribute("aria-pressed", "true");
+    expect(cell(10)).toHaveAttribute("aria-pressed", "true");
+    expect(cell(15)).toHaveAttribute("data-hint", "true");
+  });
+
+  it("rejects charts that do not start a row or run past 100, and gaps outside the chart", () => {
+    expect(validateItem(makeItem("hundred-chart", find)).ok).toBe(true);
+    expect(validateItem(makeItem("hundred-chart", { ...find, from: 40 })).ok).toBe(false);
+    expect(validateItem(makeItem("hundred-chart", { ...find, from: 91 })).ok).toBe(false);
+    expect(validateItem(makeItem("hundred-chart", { ...find, find: { target: 57, blanks: [47, 99] } })).ok).toBe(false);
+    expect(validateItem(makeItem("hundred-chart", { from: 1, rows: 2, skip: { start: 9, step: 9 } })).ok).toBe(false);
   });
 });

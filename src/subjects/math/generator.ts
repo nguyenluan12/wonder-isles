@@ -24,6 +24,7 @@ import { SHADE_SHARE, fractionShadeItem } from "./fractionshade";
 import { PICK_SHARE, pickSumsItem } from "./pickall";
 import { BALANCE_SHARE, balanceItem, SCALE_COMPARE_SHARE, scaleCompareItem } from "./balance";
 import { SHAPE_BUILD_SHARE, shapeBuildItem } from "./shapebuild";
+import { CHART_SHARE, chartFindItem, chartSkipItem } from "./chart";
 
 export type MathOp = "+" | "-";
 export type Problem = { op: MathOp; a: number; b: number; answer: number; word: boolean };
@@ -256,6 +257,9 @@ export function generateMath(req: GenerateRequest): Item[] {
     if (req.tier === "mam" && req.skillId === "math.length" && scale() < SCALE_COMPARE_SHARE) return [scaleCompareItem(req.skillId, req.difficulty, scale)];
     const build = mulberry32(req.seed ^ 0x165667b1);
     if (req.tier !== "tan" && req.skillId === "math.shapes" && build() < SHAPE_BUILD_SHARE) return [shapeBuildItem(req.skillId, req.tier, req.difficulty, build)];
+    const chart = mulberry32(req.seed ^ 0x5bd1e995);
+    if (req.tier !== "mam" && req.skillId === "math.compare" && chart() < CHART_SHARE) return [chartFindItem(req.skillId, req.tier, req.difficulty, chart)];
+    if (req.tier !== "mam" && req.skillId === "math.mul" && chart() < CHART_SHARE) return [chartSkipItem(req.skillId, req.tier, req.difficulty, chart)];
   }
   if (req.skillId === "math.mul" || req.skillId === "math.div") return generateMulDiv(req);
   if (req.skillId === "math.shapes") return generateShapes(req);
