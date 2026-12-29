@@ -381,7 +381,7 @@ function toItem(q: CustomQuestion, tier: Tier, skillId: string): Item | null {
         ...base,
         minigame: "pick-all",
         hints: ["Đọc từng thẻ, chọn mọi thẻ đúng — có thể có nhiều thẻ.", `Có ${right.length} thẻ đúng.`, `Chọn: ${right.join(", ")}.`],
-        payload: { ...(q.image ? { scene: q.image } : {}), cards },
+        payload: { ...(q.image ? { scene: q.image } : {}), ...(q.lang === "en-US" ? { lang: "en-US" } : {}), cards },
       };
     }
     case "fraction": {

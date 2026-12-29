@@ -1109,6 +1109,21 @@ describe("pick-all", () => {
     expect(onAnswer).toHaveBeenLastCalledWith({ correct: true });
   });
 
+  it("says a card's words when it is picked (not when it is put back), in English when the payload is English", () => {
+    const said: { text: string; lang?: string }[] = [];
+    vi.stubGlobal("SpeechSynthesisUtterance", class { lang = ""; constructor(public text: string) {} });
+    vi.stubGlobal("speechSynthesis", { speak: (u: { text: string; lang: string }) => said.push({ text: u.text, lang: u.lang }), cancel() {}, getVoices: () => [] });
+    renderPlugin(makeItem("pick-all", payload));
+    fireEvent.click(card("Ô"));
+    fireEvent.click(card("Ô"));
+    expect(said).toEqual([{ text: "Ô", lang: "vi-VN" }]);
+    cleanup();
+    renderPlugin(makeItem("pick-all", { lang: "en-US", cards: [{ id: "a", text: "cat", ok: true }, { id: "b", text: "dog", ok: true }, { id: "c", text: "book", ok: false }] }));
+    fireEvent.click(card("cat"));
+    expect(said.at(-1)).toEqual({ text: "cat", lang: "en-US" });
+    vi.unstubAllGlobals();
+  });
+
   it("drops a wrong card at hint 2 and lights the right ones still to pick at hint 3", () => {
     const item = makeItem("pick-all", payload);
     const { rerender, onAnswer } = renderPlugin(item, 2);

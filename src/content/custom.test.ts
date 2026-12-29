@@ -779,6 +779,7 @@ describe("pick them all", () => {
     expect(p.cards.filter((c) => !c.ok).map((c) => c.text).sort()).toEqual(["3", "7"]);
     expect(previewItem(pickQ({ right: ["2", "4", "8"], wrong: ["3", "7"] }))!.payload).toEqual(previewItem(pickQ({ right: ["2", "4", "8"], wrong: ["3", "7"] }))!.payload);
     expect(item.hints[2]).toBe("Chọn: 2, 4, 8.");
+    expect(previewItem(pickQ({ right: ["cat", "dog"], wrong: ["book"] }, { lang: "en-US" }))!.payload).toMatchObject({ lang: "en-US" });
     expect(validateItem(item).ok).toBe(true);
   });
 

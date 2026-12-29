@@ -95,6 +95,8 @@ export const MagnetLabPayloadSchema = z.object({
 export const PickAllPayloadSchema = z
   .object({
     scene: z.string().min(1).optional(),
+    /** Giọng đọc chữ trên thẻ khi bé chọn (mặc định tiếng Việt). */
+    lang: z.enum(["vi-VN", "en-US"]).optional(),
     cards: z
       .array(
         z

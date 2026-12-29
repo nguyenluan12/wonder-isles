@@ -68,6 +68,8 @@ describe("bankQuestions", () => {
     const rain = qs.find((q) => q.pick!.right.includes("Cái ô"))!;
     expect(rain).toMatchObject({ image: "rain", pick: { right: expect.arrayContaining(["Cái ô", "Đôi ủng"]), wrong: expect.arrayContaining(["Kính râm"]) } });
     expect(previewItem({ id: "x", ...rain })!.minigame).toBe("pick-all");
+    // Đề tiếng Việt (thẻ tiếng Anh) giữ giọng Việt, vì giọng của câu tự soạn đọc cả đề.
+    expect(qs.find((q) => q.pick!.right.includes("three"))!.lang).toBeUndefined();
   });
 
   it("copies thermometer readings too, keeping the scale and a hint picture the studio knows", () => {

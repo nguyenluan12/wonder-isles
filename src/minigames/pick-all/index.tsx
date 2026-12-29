@@ -2,18 +2,20 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { PickAllPayloadSchema } from "../../content/payloads";
 import type { PickAllPayload } from "../../content/types";
+import { canSpeak, speak } from "../../platform/audio";
 import { playSfx } from "../../platform/sfx";
 import { Asset } from "../../shell/components/Asset";
 import type { MiniGamePlugin, MiniGameProps } from "../types";
 
 /**
  * Chọn hết: bé chạm để chọn / bỏ chọn mọi thẻ hợp (vd. "Trời mưa, em mang gì?"), rồi bấm "Xong".
+ * Chọn một thẻ có chữ thì đọc to chữ đó (`lang`, mặc định tiếng Việt).
  * Đúng khi chọn đủ mọi thẻ `ok` và không thẻ sai nào. Sai: có thẻ sai → `errorTag` của thẻ sai đầu tiên (nếu có);
  * chỉ thiếu → `pick.missed`. Gợi ý bậc 2 bỏ một thẻ sai chưa chọn; bậc 3 làm nổi bật các thẻ đúng còn thiếu.
  */
 function PickAll({ item, hintLevel, onAnswer }: MiniGameProps<PickAllPayload>) {
   const { t } = useTranslation();
-  const { cards, scene } = item.payload;
+  const { cards, scene, lang = "vi-VN" } = item.payload;
   const [picked, setPicked] = useState<string[]>([]);
   const [solved, setSolved] = useState(false);
   const removed = hintLevel >= 2 ? cards.find((c) => !c.ok && !picked.includes(c.id))?.id : undefined;
@@ -21,6 +23,9 @@ function PickAll({ item, hintLevel, onAnswer }: MiniGameProps<PickAllPayload>) {
   const toggle = (id: string) => {
     if (solved) return;
     playSfx("pop");
+    const text = cards.find((c) => c.id === id)?.text;
+    // Bé chưa đọc được: chọn thẻ thì nghe chữ trên thẻ (bỏ chọn thì thôi).
+    if (text && !picked.includes(id) && canSpeak(lang)) speak(text, lang);
     setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
   };
   const check = () => {

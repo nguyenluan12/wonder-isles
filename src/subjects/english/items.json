@@ -21126,6 +21126,7 @@
       "Chọn: cat, horse, duck."
     ],
     "payload": {
+      "lang": "en-US",
       "cards": [
         {
           "id": "c0",
@@ -21169,6 +21170,7 @@
       "Chọn: pencil, ruler, book."
     ],
     "payload": {
+      "lang": "en-US",
       "cards": [
         {
           "id": "c0",
@@ -21212,6 +21214,7 @@
       "Chọn: red, blue, green."
     ],
     "payload": {
+      "lang": "en-US",
       "cards": [
         {
           "id": "c0",
@@ -21255,6 +21258,7 @@
       "Chọn: hand, nose, leg."
     ],
     "payload": {
+      "lang": "en-US",
       "cards": [
         {
           "id": "c0",
@@ -21298,6 +21302,7 @@
       "Chọn: bed, chair, lamp."
     ],
     "payload": {
+      "lang": "en-US",
       "cards": [
         {
           "id": "c0",
@@ -21341,6 +21346,7 @@
       "Chọn: three, seven, ten."
     ],
     "payload": {
+      "lang": "en-US",
       "cards": [
         {
           "id": "c0",
@@ -21384,6 +21390,7 @@
       "Chọn: She is my sister., They are happy., We like pizza."
     ],
     "payload": {
+      "lang": "en-US",
       "cards": [
         {
           "id": "c0",
@@ -21427,6 +21434,7 @@
       "Chọn: run, swim, jump."
     ],
     "payload": {
+      "lang": "en-US",
       "cards": [
         {
           "id": "c0",
@@ -21470,6 +21478,7 @@
       "Chọn: big, tall, happy."
     ],
     "payload": {
+      "lang": "en-US",
       "cards": [
         {
           "id": "c0",
@@ -21513,6 +21522,7 @@
       "Chọn: bird, bee, butterfly."
     ],
     "payload": {
+      "lang": "en-US",
       "cards": [
         {
           "id": "c0",
@@ -21556,6 +21566,7 @@
       "Chọn: Maths, Music, Art."
     ],
     "payload": {
+      "lang": "en-US",
       "cards": [
         {
           "id": "c0",
@@ -21599,6 +21610,7 @@
       "Chọn: kitchen, bedroom, bathroom."
     ],
     "payload": {
+      "lang": "en-US",
       "cards": [
         {
           "id": "c0",
@@ -21642,6 +21654,7 @@
       "Chọn: eye, nose, mouth."
     ],
     "payload": {
+      "lang": "en-US",
       "cards": [
         {
           "id": "c0",
