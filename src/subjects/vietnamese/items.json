@@ -22071,5 +22071,275 @@
         }
       ]
     }
+  },
+  {
+    "id": "vi5.choi.035",
+    "skillId": "vi.tones",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "tone-mark",
+    "prompt": "Đây là con cá. Chọn dấu thanh cho đúng rồi bấm Xong nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chạm từng dấu để nghe tiếng đổi thế nào.",
+      "Đọc to tên con cá: giọng đi lên, đi xuống hay gãy?",
+      "“cá” có dấu sắc."
+    ],
+    "payload": {
+      "word": "cá",
+      "asset": "fish"
+    }
+  },
+  {
+    "id": "vi5.choi.036",
+    "skillId": "vi.tones",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "tone-mark",
+    "prompt": "Đây là con gà. Chọn dấu thanh cho đúng rồi bấm Xong nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chạm từng dấu để nghe tiếng đổi thế nào.",
+      "Đọc to tên con gà: giọng đi lên, đi xuống hay gãy?",
+      "“gà” có dấu huyền."
+    ],
+    "payload": {
+      "word": "gà",
+      "asset": "chicken"
+    }
+  },
+  {
+    "id": "vi5.choi.037",
+    "skillId": "vi.tones",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "tone-mark",
+    "prompt": "Đây là con thỏ. Chọn dấu thanh cho đúng rồi bấm Xong nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chạm từng dấu để nghe tiếng đổi thế nào.",
+      "Đọc to tên con thỏ: giọng đi lên, đi xuống hay gãy?",
+      "“thỏ” có dấu hỏi."
+    ],
+    "payload": {
+      "word": "thỏ",
+      "asset": "rabbit"
+    }
+  },
+  {
+    "id": "vi5.choi.038",
+    "skillId": "vi.tones",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "tone-mark",
+    "prompt": "Đây là con mèo. Chọn dấu thanh cho đúng rồi bấm Xong nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chạm từng dấu để nghe tiếng đổi thế nào.",
+      "Đọc to tên con mèo: giọng đi lên, đi xuống hay gãy?",
+      "“mèo” có dấu huyền."
+    ],
+    "payload": {
+      "word": "mèo",
+      "asset": "cat"
+    }
+  },
+  {
+    "id": "vi5.choi.039",
+    "skillId": "vi.tones",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "tone-mark",
+    "prompt": "Đây là con chó. Chọn dấu thanh cho đúng rồi bấm Xong nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chạm từng dấu để nghe tiếng đổi thế nào.",
+      "Đọc to tên con chó: giọng đi lên, đi xuống hay gãy?",
+      "“chó” có dấu sắc."
+    ],
+    "payload": {
+      "word": "chó",
+      "asset": "dog"
+    }
+  },
+  {
+    "id": "vi5.choi.040",
+    "skillId": "vi.tones",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "tone-mark",
+    "prompt": "Đây là cốc sữa. Chọn dấu thanh cho đúng rồi bấm Xong nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chạm từng dấu để nghe tiếng đổi thế nào.",
+      "Sữa đọc giọng gãy rồi vút lên: đó là dấu ngã.",
+      "“sữa” có dấu ngã."
+    ],
+    "payload": {
+      "word": "sữa",
+      "asset": "milk"
+    }
+  },
+  {
+    "id": "vi5.choi.041",
+    "skillId": "vi.tones",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "tone-mark",
+    "prompt": "Đây là con hổ. Chọn dấu thanh cho đúng rồi bấm Xong nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chạm từng dấu để nghe tiếng đổi thế nào.",
+      "Hổ đọc giọng uốn xuống rồi lên nhẹ: dấu hỏi.",
+      "“hổ” có dấu hỏi."
+    ],
+    "payload": {
+      "word": "hổ",
+      "asset": "tiger"
+    }
+  },
+  {
+    "id": "vi5.choi.042",
+    "skillId": "vi.tones",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "tone-mark",
+    "prompt": "Đây là con gấu. Chọn dấu thanh cho đúng rồi bấm Xong nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chạm từng dấu để nghe tiếng đổi thế nào.",
+      "Đọc to tên con gấu: giọng đi lên, đi xuống hay gãy?",
+      "“gấu” có dấu sắc."
+    ],
+    "payload": {
+      "word": "gấu",
+      "asset": "bear"
+    }
+  },
+  {
+    "id": "vi5.choi.043",
+    "skillId": "vi.tones",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "tone-mark",
+    "prompt": "Đây là con ngựa. Chọn dấu thanh cho đúng rồi bấm Xong nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chạm từng dấu để nghe tiếng đổi thế nào.",
+      "Ngựa đọc giọng dằn xuống: dấu nặng.",
+      "“ngựa” có dấu nặng."
+    ],
+    "payload": {
+      "word": "ngựa",
+      "asset": "horse"
+    }
+  },
+  {
+    "id": "vi5.choi.044",
+    "skillId": "vi.tones",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "tone-mark",
+    "prompt": "Đây là quả trứng. Chọn dấu thanh cho đúng rồi bấm Xong nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chạm từng dấu để nghe tiếng đổi thế nào.",
+      "Đọc to tên quả trứng: giọng đi lên, đi xuống hay gãy?",
+      "“trứng” có dấu sắc."
+    ],
+    "payload": {
+      "word": "trứng",
+      "asset": "egg"
+    }
+  },
+  {
+    "id": "vi5.tan.039",
+    "skillId": "vi.tones",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "tone-mark",
+    "prompt": "Đây là con rắn. Chọn dấu thanh cho đúng rồi bấm Xong nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chạm từng dấu để nghe tiếng đổi thế nào.",
+      "Đọc to tên con rắn: giọng đi lên, đi xuống hay gãy?",
+      "“rắn” có dấu sắc."
+    ],
+    "payload": {
+      "word": "rắn",
+      "asset": "snake"
+    }
+  },
+  {
+    "id": "vi5.tan.040",
+    "skillId": "vi.tones",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "tone-mark",
+    "prompt": "Đây là quả chuối. Chọn dấu thanh cho đúng rồi bấm Xong nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chạm từng dấu để nghe tiếng đổi thế nào.",
+      "Đọc to tên quả chuối: giọng đi lên, đi xuống hay gãy?",
+      "“chuối” có dấu sắc."
+    ],
+    "payload": {
+      "word": "chuối",
+      "asset": "banana"
+    }
+  },
+  {
+    "id": "vi5.tan.041",
+    "skillId": "vi.tones",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "tone-mark",
+    "prompt": "Đây là con diều. Chọn dấu thanh cho đúng rồi bấm Xong nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chạm từng dấu để nghe tiếng đổi thế nào.",
+      "Đọc to tên con diều: giọng đi lên, đi xuống hay gãy?",
+      "“diều” có dấu huyền."
+    ],
+    "payload": {
+      "word": "diều",
+      "asset": "kite"
+    }
+  },
+  {
+    "id": "vi5.tan.042",
+    "skillId": "vi.tones",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "tone-mark",
+    "prompt": "Đây là cái thước. Chọn dấu thanh cho đúng rồi bấm Xong nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chạm từng dấu để nghe tiếng đổi thế nào.",
+      "Thước đọc giọng đi lên: dấu sắc, đặt trên chữ ơ.",
+      "“thước” có dấu sắc."
+    ],
+    "payload": {
+      "word": "thước",
+      "asset": "ruler"
+    }
+  },
+  {
+    "id": "vi5.tan.043",
+    "skillId": "vi.tones",
+    "tier": "tan",
+    "difficulty": 5,
+    "minigame": "tone-mark",
+    "prompt": "Đây là chiếc lá. Chọn dấu thanh cho đúng rồi bấm Xong nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chạm từng dấu để nghe tiếng đổi thế nào.",
+      "Đọc to tên chiếc lá: giọng đi lên, đi xuống hay gãy?",
+      "“lá” có dấu sắc."
+    ],
+    "payload": {
+      "word": "lá",
+      "asset": "leaf"
+    }
   }
 ]

@@ -247,7 +247,19 @@
     "meltByFire": "Đặt gần lửa (người lớn làm, em đứng xa xem)…",
     "meltResultYes": "{{name}} tan chảy rồi!",
     "meltResultNo": "{{name}} vẫn cứng như cũ.",
-    "placeDone": "Đúng chỗ rồi!"
+    "placeDone": "Đúng chỗ rồi!",
+    "tone_none": "Không dấu",
+    "tone_sac": "Dấu sắc",
+    "tone_huyen": "Dấu huyền",
+    "tone_hoi": "Dấu hỏi",
+    "tone_nga": "Dấu ngã",
+    "tone_nang": "Dấu nặng",
+    "toneShort_none": "ngang",
+    "toneShort_sac": "sắc",
+    "toneShort_huyen": "huyền",
+    "toneShort_hoi": "hỏi",
+    "toneShort_nga": "ngã",
+    "toneShort_nang": "nặng"
   },
   "placement": {
     "title": "Kiểm tra hành trang!",

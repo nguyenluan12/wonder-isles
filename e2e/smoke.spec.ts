@@ -91,6 +91,13 @@ async function answerUntil(page: Page, done: () => Promise<boolean>, maxTaps = 8
       await page.waitForTimeout(150);
       continue;
     }
+    const toneMark = page.locator(".tone-mark:not([data-solved])").first();
+    if (await toneMark.isVisible().catch(() => false)) {
+      await toneMark.locator('.tm-tone[data-right="true"]').click({ timeout: 2000 }).catch(() => {});
+      await toneMark.locator(".tm-done").click({ timeout: 2000 }).catch(() => {});
+      await page.waitForTimeout(150);
+      continue;
+    }
     const placeIt = page.locator(".place-it:not([data-solved])").first();
     if (await placeIt.isVisible().catch(() => false)) {
       await placeIt.locator('.pi-zone[data-right="true"]').click({ timeout: 2000 }).catch(() => {});
@@ -262,7 +269,7 @@ test("a 9-year-old in Xưởng Ánh Sáng guesses a coin leaves the bulb dark, t
   await expect(page.getByRole("heading", { name: "Khám phá xong!" })).toBeVisible();
 });
 
-test("a 7-year-old learns the tones in Làng Chữ Cái, then spells “gà” with the right tile", async ({ page }) => {
+test("a 7-year-old learns the tones in Làng Chữ Cái, spells “gà” with the right tile, then puts the tone mark on “thỏ”", async ({ page }) => {
   await restoreChild(page, "Ly", 7, []);
   await page.getByRole("button", { name: /Đảo Chữ Việt/ }).click();
   await page.getByRole("button", { name: /Làng Chữ Cái/ }).click();
@@ -278,6 +285,14 @@ test("a 7-year-old learns the tones in Làng Chữ Cái, then spells “gà” w
   await expect(page.locator(".spell-slot").nth(1)).toBeEmpty();
   await tiles.getByRole("button", { name: "Chữ à" }).click();
   await expect(page.locator(".spell-slot").nth(1)).toHaveText("à");
+  // Đặt dấu thanh (câu thử kế tiếp hiện ngay): nghe "thõ" rồi chọn lại dấu hỏi.
+  await expect(page.getByTestId("tone-word")).toHaveText("tho");
+  await page.getByRole("button", { name: "Dấu ngã" }).click();
+  await expect(page.getByTestId("tone-word")).toHaveText("thõ");
+  await page.getByRole("button", { name: "Xong" }).click();
+  await page.getByRole("button", { name: "Dấu hỏi" }).click();
+  await expect(page.getByTestId("tone-word")).toHaveText("thỏ");
+  await page.getByRole("button", { name: "Xong" }).click();
   await expect(page.getByRole("heading", { name: "Khám phá xong!" })).toBeVisible();
 });
 

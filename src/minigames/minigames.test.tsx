@@ -1515,3 +1515,43 @@ describe("a reading passage above any game", () => {
   });
 });
 
+
+describe("tone-mark", () => {
+  const fish = { word: "cá", asset: "fish" };
+
+  it("shows the bare syllable; a tone button puts that mark on it; Xong checks", () => {
+    const { onAnswer } = renderPlugin(makeItem("tone-mark", fish));
+    expect(screen.getByTestId("tone-word")).toHaveTextContent("ca");
+    expect(screen.getAllByRole("button", { name: /^Dấu|Không dấu/ })).toHaveLength(6);
+    fireEvent.click(screen.getByRole("button", { name: "Dấu huyền" }));
+    expect(screen.getByTestId("tone-word")).toHaveTextContent("cà");
+    fireEvent.click(screen.getByRole("button", { name: "Xong" }));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "tone.mark" });
+    fireEvent.click(screen.getByRole("button", { name: "Dấu sắc" }));
+    expect(screen.getByTestId("tone-word")).toHaveTextContent("cá");
+    fireEvent.click(screen.getByRole("button", { name: "Xong" }));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: true });
+  });
+
+  it("names the hỏi/ngã mix-up", () => {
+    const { onAnswer } = renderPlugin(makeItem("tone-mark", { word: "sữa" }));
+    fireEvent.click(screen.getByRole("button", { name: "Dấu hỏi" }));
+    expect(screen.getByTestId("tone-word")).toHaveTextContent("sửa");
+    fireEvent.click(screen.getByRole("button", { name: "Xong" }));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "tone.hoi-nga" });
+  });
+
+  it("Xong waits for a choice; hint 2 hides a wrong tone, hint 3 lights the right one", () => {
+    renderPlugin(makeItem("tone-mark", fish), 3);
+    expect(screen.getByRole("button", { name: "Xong" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Dấu sắc" })).toHaveAttribute("data-hint", "true");
+    expect(screen.getAllByRole("button", { name: /^Dấu|Không dấu/ })).toHaveLength(5);
+  });
+
+  it("accepts one syllable whose mark sits where the rules put it", () => {
+    expect(validateItem(makeItem("tone-mark", fish)).ok).toBe(true);
+    expect(validateItem(makeItem("tone-mark", { word: "con cá" })).ok).toBe(false);
+    expect(validateItem(makeItem("tone-mark", { word: "thuyền" })).ok).toBe(true);
+    expect(validateItem(makeItem("tone-mark", { word: "hòa" })).ok).toBe(false);
+  });
+});

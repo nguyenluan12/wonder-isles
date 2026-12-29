@@ -214,6 +214,27 @@
             "say": "gà"
           }
         }
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.lang-chu-cai.choi.3",
+          "skillId": "vi.tones",
+          "tier": "choi",
+          "difficulty": 2,
+          "minigame": "tone-mark",
+          "prompt": "Còn con thỏ thì sao? Chạm từng dấu để nghe, chọn dấu đúng rồi bấm Xong nhé!",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Chạm từng dấu để nghe tiếng đổi thế nào.",
+            "Thỏ đọc giọng uốn xuống rồi lên nhẹ.",
+            "“thỏ” có dấu hỏi."
+          ],
+          "payload": {
+            "word": "thỏ",
+            "asset": "rabbit"
+          }
+        }
       }
     ]
   },

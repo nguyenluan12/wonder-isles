@@ -64,6 +64,11 @@ export function DevGallery() {
         <BuildDemo seed={2} hintLevel={0} />
         <BuildDemo seed={7} hintLevel={3} />
       </section>
+      <section className="dev-tone">
+        <h2>Đặt dấu thanh</h2>
+        <ToneDemo word="cá" asset="fish" hint={0} />
+        <ToneDemo word="sữa" asset="milk" hint={3} />
+      </section>
       <section className="dev-passage">
         <h2>Truyện kèm trò chơi</h2>
         <PassageDemo />
@@ -255,6 +260,12 @@ function BuildDemo({ seed, hintLevel }: { seed: number; hintLevel: 0 | 3 }) {
   const { Component } = getPlugin("shape-build");
   const item = shapeBuildItem("math.shapes", "choi", 5, mulberry32(seed));
   return <Component item={item} tier="choi" hintLevel={hintLevel} onAnswer={() => undefined} />;
+}
+
+function ToneDemo({ word, asset, hint }: { word: string; asset: string; hint: 0 | 3 }) {
+  const { Component } = getPlugin("tone-mark");
+  const item = { id: `dev.tone.${word}`, skillId: "vi.tones", tier: "choi", difficulty: 1, minigame: "tone-mark", prompt: "?", hints: ["", "", ""], payload: { word, asset } };
+  return <Component item={item as never} tier="choi" hintLevel={hint} onAnswer={() => undefined} />;
 }
 
 function PassageDemo() {

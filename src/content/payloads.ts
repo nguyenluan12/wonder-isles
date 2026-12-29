@@ -1,6 +1,7 @@
 import { nextSafeStep, PATH_CHARS, SAFE_CELLS } from "./safepath";
 import { BODY_PART_IDS } from "./body";
 import { PLACE_IDS, PLACES, SPOTS } from "./place";
+import { placeTone, stripTone, toneOf } from "./tones";
 import { reachableMasses } from "./balance";
 import { z } from "zod";
 import { LETTER_STROKES } from "./letters";
@@ -180,6 +181,11 @@ export const HundredChartPayloadSchema = z
 export const BodyMapPayloadSchema = z
   .object({ asks: z.array(z.enum(BODY_PART_IDS)).min(1).max(4), lang: z.enum(["vi-VN", "en-US"]).optional() })
   .refine((p) => new Set(p.asks).size === p.asks.length, "each part asked once");
+
+/** Đặt dấu thanh: một tiếng (có dấu đúng chỗ theo quy tắc mới) và hình tùy chọn. */
+export const ToneMarkPayloadSchema = z
+  .object({ word: z.string().min(1).max(8).regex(/^\p{L}+$/u), asset: z.string().min(1).optional() })
+  .refine((p) => placeTone(stripTone(p.word), toneOf(p.word)) === p.word.normalize("NFC"), "the tone mark sits on the right vowel");
 
 /** Đặt đồ vật: vật (`name` theo ngôn ngữ `lang`) đặt ở `where` của `place`; chỗ phải có vị trí đó (hộp: trong, bên cạnh). */
 export const PlaceItPayloadSchema = z
@@ -461,4 +467,5 @@ export const PAYLOAD_SCHEMAS: Record<MiniGameType, z.ZodType> = {
   "body-map": BodyMapPayloadSchema,
   "melt-lab": MeltLabPayloadSchema,
   "place-it": PlaceItPayloadSchema,
+  "tone-mark": ToneMarkPayloadSchema,
 };
