@@ -710,7 +710,17 @@
     "pasteEx_spell": "Con gì kêu meo meo? | ghép: m-è-o / é, e — các thẻ ngăn bằng dấu gạch, sau dấu / là thẻ nhiễu (hình chọn ở ô Hình minh họa)",
     "spellLetters": "Các thẻ chữ, theo thứ tự (ngăn bằng dấu gạch -):",
     "spellExtra": "Thẻ nhiễu (không bắt buộc, ngăn bằng dấu phẩy):",
-    "spellSheetAsk": "Viết vào ô bằng các chữ: {{tiles}}"
+    "spellSheetAsk": "Viết vào ô bằng các chữ: {{tiles}}",
+    "kind_fraction": "Tô phân số",
+    "help_fraction": "Bé chạm tô các phần của cái bánh hoặc băng giấy cho đúng phân số",
+    "problem_fraction": "Tử số phải nhỏ hơn mẫu số; hình chia thành một bội của mẫu số (tối đa 12 phần).",
+    "pasteEx_fraction": "Tô ba phần tư cái bánh | tô phân số: 3/4 — thêm “trên 8” để chia bánh 8 phần (1/2 trên 8 là tô 4 miếng)",
+    "fractionDen": "Mẫu số:",
+    "fractionNum": "Tử số:",
+    "fractionParts": "Chia hình thành:",
+    "fractionShape": "Hình",
+    "fractionShape_circle": "Cái bánh",
+    "fractionShape_bar": "Băng giấy"
   },
   "badges": {
     "title": "Bộ sưu tập huy hiệu",

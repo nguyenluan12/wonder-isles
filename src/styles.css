@@ -1775,4 +1775,7 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .fs-part[data-hint] { stroke: #a855f7; stroke-width: 3.5; }
 .fraction-shade[data-solved] .fs-part[data-shaded] { fill: #22c55e; }
 .fs-count { margin: 0; font-weight: 700; color: #475569; }
+.studio-fraction-preview { margin: 8px 0; padding: 10px; border-radius: 16px; background: #fff7ed; }
+.fs-sketch { width: 100%; max-width: 360px; height: auto; display: block; }
+.fs-sketch-circle { max-width: 140px; }
 

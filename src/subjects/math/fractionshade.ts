@@ -1,4 +1,5 @@
 import type { Difficulty, Item } from "../../content/types";
+import { fractionHints, fractionPrompt } from "../../content/fraction";
 import { pick, randInt, type Rng } from "../../lib/random";
 
 /** Phần câu Phân số của Tán (khi xin 1 câu) là "Tô phân số". */
@@ -14,21 +15,15 @@ export function fractionShadeItem(skillId: string, d: Difficulty, rng: Rng): Ite
   const times = d <= 3 ? 1 : d === 4 ? 2 : pick(rng, den <= 4 ? [2, 3] : [2]);
   const parts = Math.min(12, den * times);
   const shape = parts > 8 ? "bar" : pick(rng, ["circle", "bar"] as const);
-  const need = (num * parts) / den;
-  const what = shape === "circle" ? "cái bánh" : "băng giấy";
   return {
     id: `${skillId}:tan:shade:${num}/${den}:${parts}:${shape}`,
     skillId,
     tier: "tan",
     difficulty: d,
     minigame: "fraction-shade",
-    prompt: `Tô màu ${num}/${den} ${what} nhé! Chạm vào từng phần để tô, rồi bấm Xong.`,
+    prompt: fractionPrompt({ num, den, shape }),
     promptLang: "vi-VN",
-    hints: [
-      "Mẫu số (số dưới) cho biết cả hình chia thành mấy phần bằng nhau; tử số (số trên) là số phần lấy ra.",
-      parts === den ? `Hình có ${den} phần bằng nhau — tô ${num} phần.` : `Hình có ${parts} phần nhỏ: mỗi phần 1/${den} gồm ${parts / den} phần nhỏ.`,
-      `Tô đúng ${need} phần rồi bấm Xong.`,
-    ],
+    hints: fractionHints({ parts, num, den, shape }),
     payload: { parts, num, den, shape },
   };
 }

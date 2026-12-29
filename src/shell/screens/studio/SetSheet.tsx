@@ -7,6 +7,7 @@ import { Asset } from "../../components/Asset";
 import { rulerThing } from "../../../content/ruler";
 import { RulerSvg } from "../../../minigames/ruler-read";
 import { NumberLineSketch } from "../../../minigames/number-line";
+import { FractionSketch } from "../../../minigames/fraction-shade";
 import { lineScaleOf } from "../../../content/numberline";
 import { thermoContext } from "../../../content/thermo";
 import { ThermoSvg } from "../../../minigames/thermometer-read";
@@ -108,6 +109,11 @@ export function SetSheet({ set, onClose }: { set: CustomSet; onClose(): void }) 
                     </li>
                   ))}
                 </ol>
+              )}
+              {q.kind === "fraction" && q.fraction && (
+                <div className="sheet-fraction">
+                  <FractionSketch {...q.fraction} />
+                </div>
               )}
               {q.kind === "spell" && q.spell && (
                 <div className="sheet-spell">

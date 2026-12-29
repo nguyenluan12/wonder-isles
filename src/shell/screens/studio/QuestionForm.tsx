@@ -43,6 +43,7 @@ import { Note } from "../../../minigames/money-pay";
 import { NumberLine } from "../../../minigames/number-line";
 import { getPlugin } from "../../../minigames/registry";
 import { LINE_SCALES, lineScaleKey, lineScaleOf, lineTargets } from "../../../content/numberline";
+import { FRACTION_MAX_PARTS, type FractionTask } from "../../../content/fraction";
 import { moneyText, payWith, VN_NOTES } from "../../../content/money";
 import { clockText } from "../../../content/clock";
 import { QuestionPreview } from "./QuestionPreview";
@@ -197,7 +198,7 @@ export function QuestionForm({
           <input
             value={draft.prompt}
             maxLength={PROMPT_MAX}
-            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" || draft.kind === "clock" || draft.kind === "money" || draft.kind === "count" || draft.kind === "trace" || draft.kind === "line" || draft.kind === "spell" ? question.prompt : undefined}
+            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" || draft.kind === "clock" || draft.kind === "money" || draft.kind === "count" || draft.kind === "trace" || draft.kind === "line" || draft.kind === "spell" || draft.kind === "fraction" ? question.prompt : undefined}
             onChange={(e) => setDraft({ ...draft, prompt: e.target.value })}
           />
         </label>
@@ -409,6 +410,7 @@ export function QuestionForm({
         {draft.kind === "count" && <CountFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "trace" && <TraceFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "line" && <LineFields draft={draft} setDraft={setDraft} />}
+        {draft.kind === "fraction" && <FractionFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "spell" && <SpellFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "pattern" && <PatternFields draft={draft} setDraft={setDraft} />}
 
@@ -668,6 +670,52 @@ function TraceFields({ draft, setDraft }: { draft: Draft; setDraft(d: Draft): vo
       </label>
       <LetterGlyph letter={letter} label={t("tracing.letter", { letter })} />
     </div>
+  );
+}
+
+/** Tô phân số: mẫu số, tử số, số phần chia (bội của mẫu số, tối đa 12), bánh tròn hay băng giấy; xem trước bằng chính trò chơi. */
+function FractionFields({ draft, setDraft }: { draft: Draft; setDraft(d: Draft): void }) {
+  const { t } = useTranslation();
+  const f = draft.fraction;
+  const set = (patch: Partial<FractionTask>) => {
+    const next = { ...f, ...patch };
+    // Giữ hợp lệ: tử số < mẫu số, số phần là bội của mẫu số.
+    if (next.num >= next.den) next.num = next.den - 1;
+    if (next.parts % next.den !== 0 || next.parts > FRACTION_MAX_PARTS) next.parts = next.den;
+    setDraft({ ...draft, fraction: next });
+  };
+  const multiples = Array.from({ length: Math.floor(FRACTION_MAX_PARTS / f.den) }, (_, k) => f.den * (k + 1));
+  const num = (label: string, value: number, options: number[], onChange: (v: number) => void) => (
+    <label>
+      {label}
+      <select value={value} onChange={(e) => onChange(Number(e.target.value))}>
+        {options.map((n) => (
+          <option key={n} value={n}>
+            {n}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+  const { Component } = getPlugin("fraction-shade");
+  return (
+    <>
+      <div className="studio-ruler">
+        {num(t("studio.fractionDen"), f.den, Array.from({ length: 11 }, (_, k) => k + 2), (den) => set({ den }))}
+        {num(t("studio.fractionNum"), f.num, Array.from({ length: f.den - 1 }, (_, k) => k + 1), (n) => set({ num: n }))}
+        {num(t("studio.fractionParts"), f.parts, multiples, (parts) => set({ parts }))}
+      </div>
+      <div className="studio-ruler" role="radiogroup" aria-label={t("studio.fractionShape")}>
+        {(["circle", "bar"] as const).map((shape) => (
+          <label key={shape}>
+            <input type="radio" name="fraction-shape" checked={f.shape === shape} onChange={() => set({ shape })} /> {t(`studio.fractionShape_${shape}`)}
+          </label>
+        ))}
+      </div>
+      <div className="studio-fraction-preview">
+        <Component key={JSON.stringify(f)} item={{ id: "fraction-preview", skillId: "custom", tier: "tan", difficulty: 1, minigame: "fraction-shade", prompt: "", hints: ["", "", ""], payload: f }} tier="tan" hintLevel={0} onAnswer={() => undefined} />
+      </div>
+    </>
   );
 }
 

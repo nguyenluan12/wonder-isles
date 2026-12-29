@@ -732,3 +732,37 @@ describe("spell a word", () => {
     expect(parseSharedQuestions([spellQ(spell)])[0].spell).toEqual(spell);
   });
 });
+
+describe("shade a fraction", () => {
+  const fracQ = (fraction?: { parts: number; num: number; den: number; shape: "circle" | "bar" }): CustomQuestion => ({ id: "f1", prompt: "Tô 3/4 nhé", answers: [], kind: "fraction", ...(fraction ? { fraction } : {}) });
+
+  it("turns into a fraction-shade item", () => {
+    const item = previewItem(fracQ({ parts: 8, num: 1, den: 2, shape: "circle" }))!;
+    expect(item.minigame).toBe("fraction-shade");
+    expect(item.payload).toEqual({ parts: 8, num: 1, den: 2, shape: "circle" });
+    expect(item.hints[2]).toBe("Tô đúng 4 phần rồi bấm Xong.");
+    expect(validateItem(item).ok).toBe(true);
+  });
+
+  it("needs a proper fraction on a shape cut into a multiple of the denominator, at most 12 parts", () => {
+    expect(questionProblem(fracQ({ parts: 6, num: 2, den: 3, shape: "bar" }))).toBeNull();
+    expect(questionProblem(fracQ({ parts: 4, num: 4, den: 4, shape: "bar" }))).toBe("fraction");
+    expect(questionProblem(fracQ({ parts: 5, num: 1, den: 2, shape: "bar" }))).toBe("fraction");
+    expect(questionProblem(fracQ({ parts: 14, num: 1, den: 7, shape: "bar" }))).toBe("fraction");
+    expect(questionProblem(fracQ())).toBe("fraction");
+  });
+
+  it("reads `Câu hỏi | tô phân số: 3/4` and `… 1/2 trên 8` from a pasted line", () => {
+    const r = parsePastedQuestions("Tô ba phần tư cái bánh | tô phân số: 3/4\n| tô phân số: 1/2 trên 8\nSai | tô phân số: 5/4");
+    expect(r.questions[0]).toMatchObject({ kind: "fraction", prompt: "Tô ba phần tư cái bánh", answers: [], fraction: { parts: 4, num: 3, den: 4, shape: "circle" } });
+    expect(r.questions[1]).toMatchObject({ prompt: "Tô màu 1/2 cái bánh nhé! Chạm vào từng phần để tô, rồi bấm Xong.", fraction: { parts: 8, num: 1, den: 2, shape: "circle" } });
+    expect(r.errors.map((e) => e.line)).toEqual([3]);
+  });
+
+  it("travels in question files and class sets", () => {
+    const fraction = { parts: 10, num: 3, den: 5, shape: "bar" as const };
+    const file = parseQuestionsFile(exportQuestions([fracQ(fraction)]));
+    expect(file.ok && file.value[0].fraction).toEqual(fraction);
+    expect(parseSharedQuestions([fracQ(fraction)])[0].fraction).toEqual(fraction);
+  });
+});

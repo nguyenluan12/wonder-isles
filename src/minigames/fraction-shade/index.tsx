@@ -99,6 +99,23 @@ function FractionShade({ item, hintLevel, onAnswer }: MiniGameProps<FractionShad
   );
 }
 
+/** Hình tĩnh cho phiếu in: chỉ có đường chia phần, bé tô bằng bút màu. */
+export function FractionSketch({ parts, shape }: Pick<FractionShadePayload, "parts" | "shape">) {
+  return shape === "circle" ? (
+    <svg className="fs-sketch fs-sketch-circle" viewBox="0 0 100 100" aria-hidden="true">
+      {Array.from({ length: parts }, (_, k) => (
+        <path key={k} d={slice(k, parts)} fill="#fff" stroke="#334155" strokeWidth="1.5" />
+      ))}
+    </svg>
+  ) : (
+    <svg className="fs-sketch" viewBox={`0 0 ${parts * 40} 60`} aria-hidden="true">
+      {Array.from({ length: parts }, (_, k) => (
+        <rect key={k} x={k * 40 + 1} y="1" width="38" height="58" fill="#fff" stroke="#334155" strokeWidth="2" />
+      ))}
+    </svg>
+  );
+}
+
 export const fractionShadePlugin: MiniGamePlugin<FractionShadePayload> = {
   type: "fraction-shade",
   payloadSchema: FractionShadePayloadSchema,

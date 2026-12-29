@@ -5,12 +5,13 @@ import { RULER_THINGS, rulerHints, rulerPrompt, rulerThing, rulerWrongValues } f
 import { clockHints, clockOk, clockPrompt } from "./clock";
 import { LETTER_STROKES } from "./letters";
 import { moneyText, payWith, VN_NOTES } from "./money";
+import { fractionHints, fractionOk, fractionPrompt, type FractionTask } from "./fraction";
 import { lineHints, linePrompt, lineScaleFor, lineScaleOf, lineTargets } from "./numberline";
 import { onScale, sameScale, scaleFor, THERMO_PROMPT, THERMO_SCALES, thermoContext, thermoHints, thermoWrongValues } from "./thermo";
 import { TIERS, type Item, type Region, type SpeechLang, type SubjectModule, type Tier } from "./types";
 
 /** Dạng câu tự soạn, mỗi dạng ứng với một mini-game có sẵn. */
-export const CUSTOM_KINDS = ["choice", "truefalse", "number", "order", "pairs", "groups", "ruler", "thermo", "pattern", "clock", "money", "count", "trace", "line", "spell"] as const;
+export const CUSTOM_KINDS = ["choice", "truefalse", "number", "order", "pairs", "groups", "ruler", "thermo", "pattern", "clock", "money", "count", "trace", "line", "spell", "fraction"] as const;
 export type CustomKind = (typeof CUSTOM_KINDS)[number];
 
 /**
@@ -24,6 +25,7 @@ export type CustomKind = (typeof CUSTOM_KINDS)[number];
  * - ruler: `ruler` là một vật (trong `RULER_THINGS`) đặt trên thước 15 cm — bé đọc độ dài; đáp án sai tự sinh.
  * - pattern: `answers` là cả dãy 4–10 ô (kể cả ô bị ẩn), `patternGap` là ô ẩn (không phải ô đầu) — bé chọn thứ còn thiếu.
  * - count: `count.counts` là số hình của 1–3 nhóm (tổng ≤ 10); bé chạm từng hình để đếm rồi chọn số. Hình là hình của câu hỏi (mặc định quả táo).
+ * - fraction: `fraction` {parts ≤ 12, num/den phân số thực sự, parts là bội của den, shape circle|bar} — bé tô num/den của hình.
  * - spell: `spell.letters` là 2–8 thẻ theo thứ tự (mỗi thẻ 1–3 kí tự: chữ, âm ghép, nguyên âm có dấu), `spell.distractors` tối đa 4 thẻ nhiễu không trùng — bé chạm thẻ để ghép từ; `image` là hình gợi ý.
  * - line: `line` là một thang dựng sẵn (`LINE_SCALES`) và số cần tìm — một vạch không ghi số; bé chạm vạch đó trên tia số.
  * - trace: `trace.letter` là một chữ hoặc chữ số có nét trong `LETTER_STROKES` (29 chữ Việt thường và hoa, f j w z, 0–9) — bé kéo ngón tay tô theo nét.
@@ -54,6 +56,7 @@ export type CustomQuestion = {
   trace?: CustomTrace;
   line?: CustomLine;
   spell?: CustomSpell;
+  fraction?: FractionTask;
   /** Tìm quy luật: vị trí ô bị ẩn trong `answers`. */
   patternGap?: number;
   /** Tìm quy luật: hình cho từng ô (cùng thứ tự với `answers`; null = chỉ chữ) — tự gắn theo tên. */
@@ -118,7 +121,7 @@ export const PROMPT_MAX = 160;
 export const ANSWER_MAX = 60;
 export const PASSAGE_MAX = 500;
 /** Dạng câu hiện được đoạn văn đọc hiểu. */
-export const KIND_HAS_PASSAGE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: false, order: false, pairs: false, groups: false, ruler: false, thermo: false, pattern: false, clock: false, money: false, count: false, trace: false, line: false, spell: false };
+export const KIND_HAS_PASSAGE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: false, order: false, pairs: false, groups: false, ruler: false, thermo: false, pattern: false, clock: false, money: false, count: false, trace: false, line: false, spell: false, fraction: false };
 export const MAX_GROUPS = 3;
 export const PATTERN_MIN = 4;
 export const PATTERN_MAX = 10;
@@ -237,6 +240,8 @@ export function questionProblem(q: CustomQuestion): CustomKind | "prompt" | null
       return lineOk(q.line) ? null : kind;
     case "spell":
       return spellOk(q.spell) ? null : kind;
+    case "fraction":
+      return fractionOk(q.fraction) ? null : kind;
     case "pattern":
       return patternOk(q) ? null : kind;
   }
@@ -356,6 +361,10 @@ function toItem(q: CustomQuestion, tier: Tier, skillId: string): Item | null {
       const { hour, minute } = q.clock!;
       const both = clockBoth(q.clock!);
       return { ...base, minigame: "clock-set", hints: clockHints({ hour, minute }, both), payload: { hour, minute, move: both ? "both" : "hour" } };
+    }
+    case "fraction": {
+      const { parts, num, den, shape } = q.fraction!;
+      return { ...base, minigame: "fraction-shade", hints: fractionHints(q.fraction!), payload: { parts, num, den, shape } };
     }
     case "spell": {
       const { letters, distractors } = q.spell!;
@@ -493,6 +502,8 @@ const TRACE_PART = /^tô\s*:\s*(\S)$/iu;
 /** "tia số: 7" — thang nhỏ nhất mà 7 là một vạch không ghi số. */
 const LINE_PART = /^tia\s*số\s*:\s*(\d{1,5})$/iu;
 /** "ghép: m-è-o / é, e" — thẻ theo thứ tự, sau dấu / là thẻ nhiễu. */
+/** "tô phân số: 3/4" (bánh chia 4) hoặc "tô phân số: 1/2 trên 8" (bánh chia 8). */
+const FRACTION_PART = /^tô\s*phân\s*số\s*:\s*(\d{1,2})\s*\/\s*(\d{1,2})(?:\s*trên\s*(\d{1,2}))?$/iu;
 const SPELL_PART = /^ghép\s*:\s*([^/]+?)(?:\s*\/\s*(.*))?$/iu;
 const COUNT_PART = /^đếm\s*:\s*(\d{1,2}(?:\s*\+\s*\d{1,2}){0,2})$/iu;
 const MONEY_PART = /^trả\s*tiền\s*:\s*([\d.]+)\s*(?:đ|đồng)?$/iu;
@@ -553,7 +564,12 @@ export function parsePastedQuestions(text: string, set?: { setId: string; setNam
     const lineM = rest.length === 1 ? LINE_PART.exec(rest[0]) : null;
     const lineScale = lineM ? lineScaleFor(Number(lineM[1])) : undefined;
     const spellM = rest.length === 1 ? SPELL_PART.exec(rest[0]) : null;
-    if (spellM) {
+    const fracM = rest.length === 1 ? FRACTION_PART.exec(rest[0]) : null;
+    if (fracM) {
+      const [num, den] = [Number(fracM[1]), Number(fracM[2])];
+      const fraction: FractionTask = { parts: fracM[3] ? Number(fracM[3]) : den, num, den, shape: "circle" };
+      q = { ...base, prompt: prompt || fractionPrompt(fraction), kind: "fraction", answers: [], fraction };
+    } else if (spellM) {
       q = { ...base, prompt: prompt || SPELL_PROMPT, kind: "spell", answers: [], spell: { letters: splitSpell(spellM[1]!), distractors: splitSpell(spellM[2] ?? "") } };
     } else if (lineScale) {
       const target = Number(lineM![1]);
@@ -636,6 +652,7 @@ export const SAMPLE_SETS = [
     { kind: "count", prompt: "Có tất cả bao nhiêu con vịt? Chạm vào từng con để đếm nhé!", answers: [], image: "duck", count: { counts: [3, 2] } },
     { kind: "money", prompt: "Mua ổ bánh mì giá 8.000 đồng. Chạm vào tờ tiền để trả đúng nhé!", answers: [], image: "bread", money: { price: 8000, notes: [1000, 2000, 5000, 10000] } },
     { kind: "line", prompt: "Số 7 nằm ở vạch nào trên tia số? Chạm vào vạch đó nhé!", answers: [], line: { min: 0, max: 10, step: 1, target: 7 } },
+    { kind: "fraction", prompt: "Mẹ cắt cái bánh thành 4 miếng bằng nhau, em ăn 1 miếng. Tô màu phần em đã ăn nhé!", answers: [], fraction: { parts: 4, num: 1, den: 4, shape: "circle" } },
   ]),
   sample("mau-tieng-viet", "Tiếng Việt lớp 1", [
     { kind: "trace", prompt: "Tô chữ b nhé — b là bờ trong “bà”, “bé”!", answers: [], trace: { letter: "b" } },
@@ -697,6 +714,7 @@ const SharedQuestionSchema = z.object({
   trace: z.object({ letter: z.string().min(1).max(2) }).optional(),
   line: z.object({ min: z.number(), max: z.number(), step: z.number(), target: z.number() }).optional(),
   spell: z.object({ letters: z.array(z.string().max(3)).max(8), distractors: z.array(z.string().max(3)).max(4) }).optional(),
+  fraction: z.object({ parts: z.number(), num: z.number(), den: z.number(), shape: z.enum(["circle", "bar"]) }).optional(),
   patternGap: z.number().int().min(0).max(20).optional(),
   patternImages: z.array(z.string().min(1).max(40).nullable()).max(PATTERN_MAX).optional(),
   setId: z.string().min(1).max(40).optional(),
