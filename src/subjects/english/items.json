@@ -23700,5 +23700,181 @@
       "groups": 4,
       "lang": "en-US"
     }
+  },
+  {
+    "id": "en.choi.189",
+    "skillId": "en.house",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "code-path",
+    "prompt": "Up, up! Xếp mũi tên rồi bấm Run để thỏ tới cà rốt nhé — up = lên.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Up = lên, down = xuống.",
+      "Thỏ cần đi lên hai ô — up, up.",
+      "Chạm vào nút đang sáng nhé!"
+    ],
+    "payload": {
+      "cols": 3,
+      "rows": 3,
+      "start": [
+        2,
+        0
+      ],
+      "goal": [
+        0,
+        0
+      ],
+      "walls": [],
+      "maxSteps": 4,
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.choi.190",
+    "skillId": "en.house",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "code-path",
+    "prompt": "Right, right! Xếp mũi tên rồi bấm Run nhé — right = sang phải.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Right = sang phải, left = sang trái.",
+      "Thỏ cần sang phải hai ô — right, right.",
+      "Chạm vào nút đang sáng nhé!"
+    ],
+    "payload": {
+      "cols": 3,
+      "rows": 3,
+      "start": [
+        0,
+        0
+      ],
+      "goal": [
+        0,
+        2
+      ],
+      "walls": [],
+      "maxSteps": 4,
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.choi.191",
+    "skillId": "en.house",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "code-path",
+    "prompt": "Down, right… Xếp mũi tên để thỏ tránh tảng đá tới cà rốt nhé — down = xuống, right = phải.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Down = xuống, right = sang phải.",
+      "Thử: down, down, right, right.",
+      "Chạm vào nút đang sáng nhé!"
+    ],
+    "payload": {
+      "cols": 3,
+      "rows": 3,
+      "start": [
+        0,
+        0
+      ],
+      "goal": [
+        2,
+        2
+      ],
+      "walls": [
+        [
+          1,
+          1
+        ]
+      ],
+      "maxSteps": 6,
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.tan.227",
+    "skillId": "en.house",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "code-path",
+    "prompt": "Program the rabbit: up, down, left or right. Get to the carrot and miss the stones!",
+    "promptLang": "en-US",
+    "hints": [
+      "Say each step aloud: up, right…",
+      "One route: up, up, up, right, right, right.",
+      "Tap the shining button!"
+    ],
+    "payload": {
+      "cols": 4,
+      "rows": 4,
+      "start": [
+        3,
+        0
+      ],
+      "goal": [
+        0,
+        3
+      ],
+      "walls": [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "maxSteps": 8,
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.tan.228",
+    "skillId": "en.house",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "code-path",
+    "prompt": "Program the rabbit to the carrot. Use left and right, up and down!",
+    "promptLang": "en-US",
+    "hints": [
+      "Look for a way round the stones first.",
+      "Go right before you go down.",
+      "Tap the shining button!"
+    ],
+    "payload": {
+      "cols": 5,
+      "rows": 4,
+      "start": [
+        0,
+        0
+      ],
+      "goal": [
+        3,
+        4
+      ],
+      "walls": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "maxSteps": 9,
+      "lang": "en-US"
+    }
   }
 ]

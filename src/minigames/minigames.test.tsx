@@ -2008,6 +2008,15 @@ describe("code-path", () => {
     expect(screen.getByRole("button", { name: "Xóa bước cuối" })).toHaveAttribute("data-hint", "true");
   });
 
+  it("speaks English on the English island", () => {
+    renderPlugin(makeItem("code-path", { ...map, lang: "en-US" }));
+    fireEvent.click(screen.getByRole("button", { name: "Add a step: up" }));
+    expect(screen.getByRole("list", { name: "Program" })).toBeInTheDocument();
+    expect(screen.getByText("1/6 steps")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Run" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Take the last step back" })).toBeEnabled();
+  });
+
   it("refuses a map whose carrot can't be reached in maxSteps", () => {
     const schema = getPlugin("code-path").payloadSchema;
     expect(schema.safeParse(map).success).toBe(true);

@@ -22,7 +22,8 @@ const ARROW: Record<Dir, string> = { u: "↑", r: "→", d: "↓", l: "←" };
 function CodePath({ item, hintLevel, onAnswer }: MiniGameProps<CodePathPayload>) {
   const { t } = useTranslation();
   const p = item.payload;
-  const { cols, rows, goal, walls, maxSteps, hero = "rabbit", goalAsset = "carrot" } = p;
+  const { cols, rows, goal, walls, maxSteps, hero = "rabbit", goalAsset = "carrot", lang } = p;
+  const en = lang === "en-US" ? "En" : "";
   const [program, setProgram] = useState<Dir[]>([]);
   const [at, setAt] = useState<Cell>(p.start);
   const [bump, setBump] = useState<Cell | null>(null);
@@ -75,13 +76,13 @@ function CodePath({ item, hintLevel, onAnswer }: MiniGameProps<CodePathPayload>)
   const busy = running || done;
   return (
     <div className="minigame code-path" data-done={done ? "true" : undefined} data-next={next ?? undefined}>
-      <div className="cp-map" role="group" aria-label={t("minigame.codeMap")} style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>
+      <div className="cp-map" role="group" aria-label={t(`minigame.codeMap${en}`)} style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>
         {Array.from({ length: rows * cols }, (_, k) => {
           const r = Math.floor(k / cols);
           const c = k % cols;
           const stone = walls.some((w) => isAt(w, r, c));
           const here = isAt(at, r, c);
-          const label = here ? t("minigame.codeHero") : isAt(goal, r, c) ? t("minigame.codeGoal") : stone ? t("minigame.codeStone") : undefined;
+          const label = here ? t(`minigame.codeHero${en}`) : isAt(goal, r, c) ? t(`minigame.codeGoal${en}`) : stone ? t(`minigame.codeStone${en}`) : undefined;
           return (
             <span
               key={k}
@@ -101,7 +102,7 @@ function CodePath({ item, hintLevel, onAnswer }: MiniGameProps<CodePathPayload>)
           );
         })}
       </div>
-      <ol className="cp-program" aria-label={t("minigame.codeProgram")}>
+      <ol className="cp-program" aria-label={t(`minigame.codeProgram${en}`)}>
         {program.map((d, i) => (
           <li key={i} className="cp-step">
             {ARROW[d]}
@@ -111,7 +112,7 @@ function CodePath({ item, hintLevel, onAnswer }: MiniGameProps<CodePathPayload>)
           <span key={`e${i}`} className="cp-slot" aria-hidden="true" />
         ))}
       </ol>
-      <p className="cp-count">{t("minigame.codeSteps", { n: program.length, max: maxSteps })}</p>
+      <p className="cp-count">{t(`minigame.codeSteps${en}`, { n: program.length, max: maxSteps })}</p>
       <div className="cp-pad">
         {DIRS.map((d) => (
           <button
@@ -119,7 +120,7 @@ function CodePath({ item, hintLevel, onAnswer }: MiniGameProps<CodePathPayload>)
             type="button"
             className="cp-arrow"
             data-dir={d}
-            aria-label={t("minigame.codeAdd", { dir: t(`minigame.codeDir_${d}`) })}
+            aria-label={t(`minigame.codeAdd${en}`, { dir: t(`minigame.codeDir${en}_${d}`) })}
             data-hint={hintLevel >= 3 && next === d ? "true" : undefined}
             disabled={busy || program.length >= maxSteps}
             onClick={() => setProgram((x) => [...x, d])}
@@ -130,7 +131,7 @@ function CodePath({ item, hintLevel, onAnswer }: MiniGameProps<CodePathPayload>)
         <button
           type="button"
           className="cp-back"
-          aria-label={t("minigame.codeBack")}
+          aria-label={t(`minigame.codeBack${en}`)}
           data-hint={hintLevel >= 3 && next === "back" ? "true" : undefined}
           disabled={busy || program.length === 0}
           onClick={() => setProgram((x) => x.slice(0, -1))}
@@ -140,12 +141,12 @@ function CodePath({ item, hintLevel, onAnswer }: MiniGameProps<CodePathPayload>)
         <button
           type="button"
           className="btn cp-run"
-          aria-label={t("minigame.codeRun")}
+          aria-label={t(`minigame.codeRun${en}`)}
           data-hint={hintLevel >= 3 && next === "run" ? "true" : undefined}
           disabled={busy || program.length === 0}
           onClick={run}
         >
-          {t("minigame.codeRun")} ▶
+          {t(`minigame.codeRun${en}`)} ▶
         </button>
       </div>
     </div>

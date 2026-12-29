@@ -332,7 +332,20 @@
     "codeSteps": "{{n}}/{{max}} bước",
     "codeHero": "Thỏ",
     "codeGoal": "Cà rốt",
-    "codeStone": "Tảng đá"
+    "codeStone": "Tảng đá",
+    "codeMapEn": "Map",
+    "codeProgramEn": "Program",
+    "codeAddEn": "Add a step: {{dir}}",
+    "codeDirEn_u": "up",
+    "codeDirEn_r": "right",
+    "codeDirEn_d": "down",
+    "codeDirEn_l": "left",
+    "codeBackEn": "Take the last step back",
+    "codeRunEn": "Run",
+    "codeStepsEn": "{{n}}/{{max}} steps",
+    "codeHeroEn": "Rabbit",
+    "codeGoalEn": "Carrot",
+    "codeStoneEn": "Stone"
   },
   "placement": {
     "title": "Kiểm tra hành trang!",

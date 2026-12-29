@@ -199,6 +199,8 @@ export const CodePathPayloadSchema = z
     /** Hình nhân vật và đích (mặc định thỏ và cà rốt). */
     hero: z.string().min(1).optional(),
     goalAsset: z.string().min(1).optional(),
+    /** "en-US": chữ trên màn bằng tiếng Anh ("Run", "Add a step: up") — đảo Ngôn Từ. */
+    lang: SpeechLangSchema.optional(),
   })
   .refine((p) => [p.start, p.goal, ...p.walls].every(([r, c]) => r < p.rows && c < p.cols), { message: "ô nằm ngoài bản đồ" })
   .refine((p) => !p.walls.some((w) => (w[0] === p.start[0] && w[1] === p.start[1]) || (w[0] === p.goal[0] && w[1] === p.goal[1])), { message: "đá không đè lên thỏ hay cà rốt" })
