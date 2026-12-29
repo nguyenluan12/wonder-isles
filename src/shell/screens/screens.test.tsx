@@ -918,6 +918,17 @@ describe("question studio", () => {
     expect(store.getState().customQuestions[0]).toMatchObject({ kind: "fraction", fraction: { parts: 6, num: 2, den: 3, shape: "bar" } });
   });
 
+  it("writes a punctuation question: type the sentence with its marks, play it without them", async () => {
+    const store = await renderApp("#/parent", withChild());
+    await enterStudio();
+    fireEvent.click(await screen.findByRole("radio", { name: /^Đặt dấu câu/ }));
+    fireEvent.change(screen.getByLabelText(/Câu có đủ dấu câu/), { target: { value: "Bạn tên là gì?" } });
+    expect(document.querySelectorAll(".studio-build-preview .pu-gap")).toHaveLength(4);
+    fireEvent.click(screen.getByRole("button", { name: "Thêm câu hỏi" }));
+    await waitFor(() => expect(store.getState().customQuestions).toHaveLength(1));
+    expect(store.getState().customQuestions[0]).toMatchObject({ kind: "punct", punct: { text: "Bạn tên là gì?" } });
+  });
+
   it("writes a copy-a-picture question: tap model cells, switch to mirror", async () => {
     const store = await renderApp("#/parent", withChild());
     await enterStudio();
@@ -1361,14 +1372,14 @@ describe("question studio", () => {
     const store = await renderApp("#/parent", withChild());
     await enterStudio();
     fireEvent.click(await screen.findByRole("button", { name: /Dùng bộ mẫu “Thế giới quanh em”/ }));
-    expect(await screen.findByText(/đang mở trên Đảo Của Em với 37 câu/)).toBeInTheDocument();
+    expect(await screen.findByText(/đang mở trên Đảo Của Em với 38 câu/)).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Sửa câu: Một tuần có mấy ngày?" }));
     expect(screen.getByLabelText("Đáp số")).toHaveValue("7");
     fireEvent.change(screen.getByLabelText("Câu hỏi"), { target: { value: "Một tuần có bao nhiêu ngày?" } });
     fireEvent.click(screen.getByRole("button", { name: "Lưu thay đổi" }));
     expect(await screen.findByText("Một tuần có bao nhiêu ngày?")).toBeInTheDocument();
-    expect(store.getState().customQuestions).toHaveLength(37);
+    expect(store.getState().customQuestions).toHaveLength(38);
 
     fireEvent.click(screen.getByRole("button", { name: "Chơi thử: Con vật nào biết bay?" }));
     const preview = await screen.findByRole("dialog", { name: "Chơi thử" });
@@ -1396,7 +1407,7 @@ describe("question studio", () => {
     fireEvent.click(within(sheet).getByRole("button", { name: "Quay lại" }));
 
     fireEvent.click(screen.getByRole("button", { name: "Xóa câu: Con mèo có mấy chân?" }));
-    expect(await screen.findByText(/với 36 câu/)).toBeInTheDocument();
+    expect(await screen.findByText(/với 37 câu/)).toBeInTheDocument();
 
     const file = new File([exportQuestions([{ id: "new", prompt: "Câu nhập?", answers: ["A", "B"] }])], "bo.json", { type: "application/json" });
     fireEvent.change(screen.getByLabelText(/Nhập file/), { target: { files: [file] } });

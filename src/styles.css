@@ -2178,3 +2178,5 @@ button.gc-cell:disabled { cursor: default; }
 .pu-gap[data-hint="true"] { background: #fef3c7; animation: pi-glow 1s ease-in-out infinite; }
 .pu-gap:disabled, .pu-mark:disabled { cursor: default; }
 .punctuate[data-done] .pu-gap[data-filled] { color: #16a34a; border-bottom-color: #16a34a; }
+.sheet-punct { font-size: 1.15rem; line-height: 2; margin: 6px 0; }
+.sheet-punct span { white-space: nowrap; }

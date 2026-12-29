@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { daysInMonth, firstWeekday, WEEKDAYS_SHORT } from "../../../content/calendar";
 import type { CustomQuestion, CustomSet } from "../../../content/custom";
-import { BALANCE_THING, codeArt, CODE_SPARE, codeSteps, chartBlanks, graphAssets, LAB_FALLBACK_ASSET, previewItem, questionProblem, type CustomGraph } from "../../../content/custom";
+import { BALANCE_THING, codeArt, CODE_SPARE, codeSteps, splitPunct, chartBlanks, graphAssets, LAB_FALLBACK_ASSET, previewItem, questionProblem, type CustomGraph } from "../../../content/custom";
 import { GRAPH_MAX } from "../../../content/payloads";
 import { hashString, mulberry32, shuffle } from "../../../lib/random";
 import { answerSummary, labAnswerText } from "./draft";
@@ -139,6 +139,9 @@ export function SetSheet({ set, onClose }: { set: CustomSet; onClose(): void }) 
               {q.kind === "spot" && q.spot && <SpotSheet q={q} />}
               {q.kind === "code" && q.code && <CodeSheet q={q} />}
               {q.kind === "words" && q.words && <WordsSheet q={q} />}
+              {q.kind === "punct" && q.punct && (
+                <p className="sheet-punct">{(splitPunct(q.punct.text)?.words ?? []).map((w, i) => <span key={i}>{w} ▢ </span>)}</p>
+              )}
               {q.kind === "copy" && q.copy && (
                 <div className="sheet-frames" aria-hidden="true">
                   {(q.copy.mirror ? [true] : [true, false]).map((withModel, g) => (

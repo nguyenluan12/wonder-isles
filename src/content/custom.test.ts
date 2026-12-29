@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { isRegionUnlocked } from "../core/progression";
-import { areaPrompt, BALANCE_THING, balancePrompt, BODY_PROMPT, buildCustomSubject, calendarPrompt, buildPrompt, chartPrompt, GRAPH_PROMPT, labPrompt, mapPrompt, PATH_PROMPT, PLACE_FALLBACK_ASSET, PLACE_PROMPT, shadowPrompt, sharePrompt, SIZE_SHUFFLES, sizePrompt, spotPrompt, CODE_PROMPT, CODE_SCHOOL_PROMPT, codeSteps, WORDS_PROMPT, framePrompt, COPY_PROMPT, MIRROR_PROMPT, TONE_PROMPT, CUSTOM_KINDS, CUSTOM_MIN, KIND_GROUPS, PASSAGE_MAX, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, walletFor, type CustomQuestion } from "./custom";
+import { areaPrompt, BALANCE_THING, balancePrompt, BODY_PROMPT, buildCustomSubject, calendarPrompt, buildPrompt, chartPrompt, GRAPH_PROMPT, labPrompt, mapPrompt, PATH_PROMPT, PLACE_FALLBACK_ASSET, PLACE_PROMPT, shadowPrompt, sharePrompt, SIZE_SHUFFLES, sizePrompt, spotPrompt, CODE_PROMPT, CODE_SCHOOL_PROMPT, codeSteps, WORDS_PROMPT, framePrompt, COPY_PROMPT, PUNCT_PROMPT, splitPunct, MIRROR_PROMPT, TONE_PROMPT, CUSTOM_KINDS, CUSTOM_MIN, KIND_GROUPS, PASSAGE_MAX, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, walletFor, type CustomQuestion } from "./custom";
 import type { MultipleChoicePayload } from "./types";
 import { validateItem } from "./validate";
 
@@ -1600,5 +1600,31 @@ describe("copy-a-picture questions", () => {
     expect(r.questions[0]!.copy).toEqual({ cols: 3, rows: 3, cells: [[0, 1], [1, 0], [1, 1]] });
     expect(r.questions[1]!.copy).toEqual({ cols: 4, rows: 3, cells: [[0, 0], [2, 1]], mirror: true });
     expect(r.questions[1]!.prompt).toMatch(/đối xứng/);
+  });
+});
+
+describe("punctuation questions", () => {
+  const pq = (text: string, extra: Partial<CustomQuestion> = {}): CustomQuestion => ({ id: "p1", prompt: PUNCT_PROMPT, answers: [], kind: "punct", punct: { text }, ...extra });
+
+  it("splits the typed sentence into words and the marks after them; the palette adds a look-alike choice", () => {
+    expect(splitPunct("Em thích cam, xoài.")).toEqual({ words: ["Em", "thích", "cam", "xoài"], marks: [null, null, ",", "."] });
+    expect(splitPunct("Mẹ ơi , con về !")).toEqual({ words: ["Mẹ", "ơi", "con", "về"], marks: [null, ",", null, "!"] });
+    const item = previewItem(pq("Bạn tên là gì?"))!;
+    expect(item.minigame).toBe("punctuate");
+    expect(item.payload).toMatchObject({ words: ["Bạn", "tên", "là", "gì"], palette: [".", "?"] });
+    expect(validateItem(item).ok).toBe(true);
+    expect((previewItem(pq("I like cats.", { lang: "en-US" }))!.payload as { lang?: string }).lang).toBe("en-US");
+  });
+
+  it("needs at least one mark, no two marks in a row, and 2–14 words", () => {
+    expect(questionProblem(pq("Em đi học"))).toBe("punct");
+    expect(questionProblem(pq("Ồ!!"))).toBe("punct");
+    expect(questionProblem(pq(", em đi."))).toBe("punct");
+    expect(questionProblem(pq("Em đi học."))).toBeNull();
+  });
+
+  it("reads `| dấu câu: …`", () => {
+    const r = parsePastedQuestions("| dấu câu: Mẹ ơi, con đi học nhé.");
+    expect(r.questions[0]).toMatchObject({ kind: "punct", punct: { text: "Mẹ ơi, con đi học nhé." } });
   });
 });

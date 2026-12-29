@@ -14,7 +14,7 @@ import { fractionHints, fractionOk, fractionPrompt, type FractionTask } from "./
 import { balanceSet } from "./balance";
 import { shapeList, shapePicture, sparesFor } from "./shapes";
 import { nextSafeStep, PATH_CHARS, SAFE_CELLS } from "./safepath";
-import { AreaGridPayloadSchema, BodyMapPayloadSchema, CalendarReadPayloadSchema, CodePathPayloadSchema, CompassMapPayloadSchema, GridCopyPayloadSchema, ShareEqualPayloadSchema, GRAPH_MAX, HundredChartPayloadSchema, ToneMarkPayloadSchema } from "./payloads";
+import { AreaGridPayloadSchema, BodyMapPayloadSchema, CalendarReadPayloadSchema, CodePathPayloadSchema, CompassMapPayloadSchema, GridCopyPayloadSchema, PUNCT_MARKS, PunctuatePayloadSchema, ShareEqualPayloadSchema, GRAPH_MAX, HundredChartPayloadSchema, ToneMarkPayloadSchema } from "./payloads";
 import { toneOf, type Tone } from "./tones";
 import { findBodyPart } from "./body";
 import { PLACE_IDS, PLACES, SPOTS, type PlaceId, type Spot } from "./place";
@@ -23,12 +23,12 @@ import { onScale, sameScale, scaleFor, THERMO_PROMPT, THERMO_SCALES, thermoConte
 import { TIERS, type Item, type Region, type SpeechLang, type SubjectModule, type Tier } from "./types";
 
 /** Dạng câu tự soạn, mỗi dạng ứng với một mini-game có sẵn. */
-export const CUSTOM_KINDS = ["choice", "truefalse", "number", "order", "pairs", "groups", "ruler", "thermo", "pattern", "clock", "money", "count", "trace", "line", "spell", "fraction", "pick", "balance", "build", "path", "chart", "body", "lab", "place", "tone", "graph", "area", "shadow", "map", "calendar", "share", "size", "spot", "code", "words", "frame", "copy"] as const;
+export const CUSTOM_KINDS = ["choice", "truefalse", "number", "order", "pairs", "groups", "ruler", "thermo", "pattern", "clock", "money", "count", "trace", "line", "spell", "fraction", "pick", "balance", "build", "path", "chart", "body", "lab", "place", "tone", "graph", "area", "shadow", "map", "calendar", "share", "size", "spot", "code", "words", "frame", "copy", "punct"] as const;
 /** Nhóm dạng câu trong Xưởng (để giáo viên dễ tìm). Mỗi dạng thuộc đúng một nhóm — có test kiểm. */
 export const KIND_GROUPS: readonly { id: "basic" | "math" | "words" | "world"; kinds: readonly CustomKind[] }[] = [
   { id: "basic", kinds: ["choice", "truefalse", "number", "order", "pairs", "groups", "pick"] },
   { id: "math", kinds: ["count", "frame", "line", "chart", "pattern", "fraction", "build", "ruler", "thermo", "clock", "calendar", "money", "balance", "share", "size", "spot", "code", "copy", "graph", "area"] },
-  { id: "words", kinds: ["trace", "spell", "tone", "words"] },
+  { id: "words", kinds: ["trace", "spell", "tone", "words", "punct"] },
   { id: "world", kinds: ["path", "body", "lab", "place", "shadow", "map"] },
 ];
 export type CustomKind = (typeof CUSTOM_KINDS)[number];
@@ -45,6 +45,7 @@ export type CustomKind = (typeof CUSTOM_KINDS)[number];
  * - pattern: `answers` là cả dãy 4–10 ô (kể cả ô bị ẩn), `patternGap` là ô ẩn (không phải ô đầu) — bé chọn thứ còn thiếu.
  * - count: `count.counts` là số hình của 1–3 nhóm (tổng ≤ 10); bé chạm từng hình để đếm rồi chọn số. Hình là hình của câu hỏi (mặc định quả táo).
  * - pick: `pick.right` (≥ 2) và `pick.wrong` (≥ 1), tổng 3–8 thẻ chữ không trùng — bé chọn mọi thẻ đúng rồi bấm Xong; `image` là hình cảnh.
+ * - punct: `punct` {text} — câu gõ đủ dấu; `splitPunct` tách chữ và dấu sau mỗi chữ, bảng dấu thêm một dấu dễ nhầm.
  * - copy: `copy` {cols, rows, cells [r,c] từ 0, mirror?} — vẽ theo mẫu; `mirror`: mẫu ở nửa trái, bé tô nửa phải đối xứng.
  * - frame: `frame` {given, target} + `image` tùy chọn (thay chấm bằng hình) — khung mười; target > 10 thì hai khung.
  * - words: `words` {list 2–5 từ, size 4–7, seed} — tìm chữ; bảng dựng cố định từ `seed` (`buildWordSearch`).
@@ -118,6 +119,7 @@ export type CustomQuestion = {
   words?: CustomWords;
   frame?: CustomFrame;
   copy?: CustomCopy;
+  punct?: CustomPunct;
   /** Tìm quy luật: vị trí ô bị ẩn trong `answers`. */
   patternGap?: number;
   /** Tìm quy luật: hình cho từng ô (cùng thứ tự với `answers`; null = chỉ chữ) — tự gắn theo tên. */
@@ -143,6 +145,39 @@ export type CustomMoney = { price: number; notes: number[] };
 export type CustomCount = { counts: number[] };
 export type CustomTrace = { letter: string };
 /** `goalAsset`: hình ở đích khi chép từ ngân hàng (bệnh viện, công viên…); mặc định trường học. */
+export type CustomPunct = { text: string };
+export const PUNCT_PROMPT = "Chọn dấu câu rồi chạm vào chỗ trống sau chữ để đặt dấu cho đúng nhé!";
+type PunctMark = (typeof PUNCT_MARKS)[number];
+/** Tách câu đủ dấu thành chữ và dấu đứng sau mỗi chữ; null nếu câu mở đầu bằng dấu hay có hai dấu liền nhau. */
+export function splitPunct(text: string): { words: string[]; marks: (PunctMark | null)[] } | null {
+  const words: string[] = [];
+  const marks: (PunctMark | null)[] = [];
+  for (const tok of text.match(/[^\s.,?!:]+|[.,?!:]/gu) ?? []) {
+    if ((PUNCT_MARKS as readonly string[]).includes(tok)) {
+      if (!marks.length || marks[marks.length - 1] !== null) return null;
+      marks[marks.length - 1] = tok as PunctMark;
+    } else {
+      words.push(tok);
+      marks.push(null);
+    }
+  }
+  return { words, marks };
+}
+/** Bảng dấu: các dấu có trong câu (theo thứ tự chuẩn), thêm dấu chấm / chấm hỏi cho đủ 2 lựa chọn. */
+const punctPalette = (marks: (PunctMark | null)[]) => {
+  const used = PUNCT_MARKS.filter((m) => marks.includes(m));
+  if (used.length >= 2) return used;
+  const extra = PUNCT_MARKS.find((m) => !used.includes(m) && (m === "." || m === "?"))!;
+  return PUNCT_MARKS.filter((m) => used.includes(m) || m === extra);
+};
+const punctPayload = (p: CustomPunct) => {
+  const s = splitPunct(p.text);
+  return s ? { words: s.words, marks: s.marks, palette: punctPalette(s.marks) } : null;
+};
+export const punctOk = (p: CustomPunct | undefined) => {
+  const pl = p ? punctPayload(p) : null;
+  return !!pl && PunctuatePayloadSchema.safeParse(pl).success;
+};
 export type CustomCopy = { cols: number; rows: number; cells: [number, number][]; mirror?: true };
 export const COPY_PROMPT = "Tô các ô ở lưới của em cho giống hệt hình mẫu nhé!";
 export const MIRROR_PROMPT = "Vẽ nốt nửa bên phải để được hình đối xứng qua đường đỏ nhé!";
@@ -392,7 +427,7 @@ export const PROMPT_MAX = 160;
 export const ANSWER_MAX = 60;
 export const PASSAGE_MAX = 500;
 /** Dạng câu hiện được đoạn văn đọc hiểu. */
-export const KIND_HAS_PASSAGE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: false, order: true, pairs: true, groups: true, ruler: false, thermo: false, pattern: false, clock: false, money: false, count: false, trace: false, line: false, spell: false, fraction: false, pick: true, balance: false, build: false, path: false, chart: false, body: false, lab: false, place: false, tone: false, graph: false, area: false, shadow: false, map: false, calendar: false, share: false, size: false, spot: false, code: false, words: false, frame: false, copy: false };
+export const KIND_HAS_PASSAGE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: false, order: true, pairs: true, groups: true, ruler: false, thermo: false, pattern: false, clock: false, money: false, count: false, trace: false, line: false, spell: false, fraction: false, pick: true, balance: false, build: false, path: false, chart: false, body: false, lab: false, place: false, tone: false, graph: false, area: false, shadow: false, map: false, calendar: false, share: false, size: false, spot: false, code: false, words: false, frame: false, copy: false, punct: false };
 export const MAX_GROUPS = 3;
 export const PATTERN_MIN = 4;
 export const PATTERN_MAX = 10;
@@ -555,6 +590,8 @@ export function questionProblem(q: CustomQuestion): CustomKind | "prompt" | null
       return frameOk(q.frame) ? null : kind;
     case "copy":
       return copyOk(q.copy) ? null : kind;
+    case "punct":
+      return punctOk(q.punct) ? null : kind;
     case "pattern":
       return patternOk(q) ? null : kind;
   }
@@ -698,6 +735,18 @@ function toItemCore(q: CustomQuestion, tier: Tier, skillId: string): Item | null
       if (l.lab === "circuit")
         return { ...base, minigame: "circuit-lab", hints: ["Kim loại (sắt, đồng, nhôm) dẫn điện.", "Nhựa, gỗ, cao su, giấy, thủy tinh không dẫn điện.", `${object.name} ${l.yes ? "dẫn điện — đèn sáng" : "không dẫn điện — đèn tắt"}.`], payload: { object, conducts: l.yes } };
       return { ...base, minigame: "melt-lab", hints: ["Nước đá, kem, bơ, sô-cô-la, sáp dễ tan khi gặp nóng.", "Đá, sắt, gỗ, vải không tan vì chút nóng như vậy.", `${object.name} ${l.yes ? "tan chảy" : "vẫn cứng"}.`], payload: { object, melts: l.yes, ...(l.heat === "fire" ? { heat: "fire" as const } : {}) } };
+    }
+    case "punct": {
+      const en = q.lang === "en-US";
+      return {
+        ...base,
+        promptLang: lang,
+        minigame: "punctuate",
+        hints: en
+          ? ["Read the sentence aloud: where do you stop?", "A question ends with a question mark; a list has commas between the things.", `The sentence is: ${q.punct!.text}`]
+          : ["Đọc to cả câu: chỗ nào ngắt hơi, chỗ nào hết ý?", "Câu hỏi thì có dấu chấm hỏi; kể nhiều thứ liền nhau thì có dấu phẩy; câu reo lên thì có dấu chấm than.", `Câu đúng là: ${q.punct!.text}`],
+        payload: { ...punctPayload(q.punct!)!, ...(en ? { lang: "en-US" as const } : {}) },
+      };
     }
     case "copy": {
       const c = q.copy!;
@@ -1080,6 +1129,8 @@ const LINE_PART = /^tia\s*số\s*:\s*(\d{1,5})$/iu;
 /** "tô phân số: 3/4" (bánh chia 4) hoặc "tô phân số: 1/2 trên 8" (bánh chia 8). */
 /** "thí nghiệm: nổi / khúc gỗ", "không hút / nhẫn vàng", "tan chảy / cây nến / gần lửa". */
 const LAB_PART = /^thí\s*nghiệm\s*:\s*(nổi|chìm|hút|không\s*hút|tan(?:\s*chảy)?|không\s*tan(?:\s*chảy)?|trong\s*suốt|chắn\s*sáng|dẫn\s*điện|không\s*dẫn\s*điện)\s*\/\s*([^/]+?)(?:\s*\/\s*(gần\s*lửa|dưới\s*nắng))?$/iu;
+/** "dấu câu: Mẹ ơi, con đi học nhé." */
+const PUNCT_PART = /^dấu\s*câu\s*:\s*(.+)$/iu;
 /** "vẽ theo mẫu: 3x3; 1,2 2,1 2,2[; đối xứng]" — hàng, cột đếm từ 1. */
 const COPY_PART = /^vẽ\s*theo\s*mẫu\s*:\s*(\d)\s*[x×]\s*(\d)\s*;\s*((?:\d\s*,\s*\d\s*)+?)\s*(;\s*đối\s*xứng)?$/iu;
 /** "khung mười: 8 + 5" | "khung mười: 7" | "khung mười: 6 → 10" (thêm cho đủ). */
@@ -1253,7 +1304,10 @@ export function parsePastedQuestions(text: string, set?: { setId: string; setNam
     const wordsM = rest.length === 1 && !codeM ? WORDS_PART.exec(rest[0]!) : null;
     const frameM = rest.length === 1 && !codeM && !wordsM ? FRAME_PART.exec(rest[0]!) : null;
     const copyM = rest.length === 1 && !codeM && !wordsM && !frameM ? COPY_PART.exec(rest[0]!) : null;
-    if (copyM) {
+    const punctM = rest.length === 1 && !codeM && !wordsM && !frameM && !copyM ? PUNCT_PART.exec(rest[0]!) : null;
+    if (punctM) {
+      q = { ...base, prompt: prompt || PUNCT_PROMPT, kind: "punct", answers: [], punct: { text: punctM[1]!.trim() } };
+    } else if (copyM) {
       const cells = [...copyM[3]!.matchAll(/(\d)\s*,\s*(\d)/g)].map((m) => [Number(m[1]) - 1, Number(m[2]) - 1] as [number, number]);
       const copy: CustomCopy = { cols: Number(copyM[1]), rows: Number(copyM[2]), cells, ...(copyM[4] ? { mirror: true as const } : {}) };
       q = { ...base, prompt: prompt || (copy.mirror ? MIRROR_PROMPT : COPY_PROMPT), kind: "copy", answers: [], copy };
@@ -1419,6 +1473,7 @@ export const SAMPLE_SETS = [
     { kind: "count", prompt: "Có tất cả bao nhiêu con vịt? Chạm vào từng con để đếm nhé!", answers: [], image: "duck", count: { counts: [3, 2] } },
     { kind: "money", prompt: "Mua ổ bánh mì giá 8.000 đồng. Chạm vào tờ tiền để trả đúng nhé!", answers: [], image: "bread", money: { price: 8000, notes: [1000, 2000, 5000, 10000] } },
     { kind: "line", prompt: "Số 7 nằm ở vạch nào trên tia số? Chạm vào vạch đó nhé!", answers: [], line: { min: 0, max: 10, step: 1, target: 7 } },
+    { kind: "punct", prompt: PUNCT_PROMPT, answers: [], punct: { text: "Mẹ ơi, con đi học nhé." } },
     { kind: "copy", prompt: MIRROR_PROMPT, answers: [], copy: { cols: 4, rows: 3, cells: [[0, 1], [1, 0], [1, 1], [2, 1]], mirror: true } },
     { kind: "frame", prompt: framePrompt({ given: 7, target: 10 }), answers: [], frame: { given: 7, target: 10 } },
     { kind: "words", prompt: WORDS_PROMPT, answers: [], words: { list: ["mèo", "vịt", "thỏ"], size: 5, seed: 2027 } },
@@ -1503,6 +1558,7 @@ const SharedQuestionSchema = z.object({
   line: z.object({ min: z.number(), max: z.number(), step: z.number(), target: z.number() }).optional(),
   spell: z.object({ letters: z.array(z.string().max(3)).max(8), distractors: z.array(z.string().max(3)).max(4) }).optional(),
   fraction: z.object({ parts: z.number(), num: z.number(), den: z.number(), shape: z.enum(["circle", "bar"]) }).optional(),
+  punct: z.object({ text: z.string().max(200) }).optional(),
   copy: z.object({ cols: z.number().int(), rows: z.number().int(), cells: z.array(z.tuple([z.number().int(), z.number().int()])).max(36), mirror: z.literal(true).optional() }).optional(),
   frame: z.object({ given: z.number().int(), target: z.number().int(), take: z.literal(true).optional() }).optional(),
   words: z.object({ list: z.array(z.string().max(20)).max(5), size: z.number().int(), seed: z.number().int() }).optional(),
