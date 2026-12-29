@@ -293,7 +293,8 @@
     "shareLess": "Bớt một {{name}} của bạn {{k}}",
     "sizeSmallFirst": "Nhỏ nhất → lớn nhất",
     "sizeBigFirst": "Lớn nhất → nhỏ nhất",
-    "sizeThing": "{{name}} cỡ {{size}}"
+    "sizeThing": "{{name}} cỡ {{size}}",
+    "mapPlace": "{{name}} — hàng {{r}}, cột {{c}}"
   },
   "placement": {
     "title": "Kiểm tra hành trang!",

@@ -1737,6 +1737,12 @@ describe("compass-map", () => {
     expect(screen.getByRole("button", { name: "Hàng 2, cột 2" })).toHaveAttribute("data-hint", "true");
   });
 
+  it("names each place and where it is for screen readers", () => {
+    renderPlugin(makeItem("compass-map", { cols: 4, rows: 3, places, ask: { kind: "dir", from: 0, to: 2 } }));
+    expect(screen.getByRole("img", { name: "trường học — hàng 3, cột 2" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "bệnh viện — hàng 3, cột 4" })).toBeInTheDocument();
+  });
+
   it("refuses a straight-only question about places not in a line, and walks off the map", () => {
     const schema = getPlugin("compass-map").payloadSchema;
     expect(schema.safeParse({ cols: 4, rows: 3, places, ask: { kind: "dir", from: 2, to: 1 } }).success).toBe(false);

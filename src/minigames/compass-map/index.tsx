@@ -92,7 +92,7 @@ function CompassMap({ item, hintLevel, onAnswer }: MiniGameProps<CompassMapPaylo
             {content}
           </button>
         ) : (
-          <div key={key} {...common}>
+          <div key={key} {...common} {...(p ? { role: "img", "aria-label": t("minigame.mapPlace", { name: p.name, r: r + 1, c: c + 1 }) } : { "aria-hidden": true })}>
             {content}
           </div>
         ),
