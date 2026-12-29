@@ -3,6 +3,7 @@ import { cleanup } from "@testing-library/react";
 import "fake-indexeddb/auto";
 import { afterEach } from "vitest";
 import "../i18n";
+import "../i18n/adult";
 import { loadItemBanks } from "../content/bank";
 
 afterEach(() => cleanup());

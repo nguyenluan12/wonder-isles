@@ -506,7 +506,7 @@ describe("finding a pattern", () => {
 
 describe("studio wording", () => {
   it("has a name, a help line, a problem message and a paste example for every kind", async () => {
-    const vi = (await import("../i18n/vi.json")).default as { studio: Record<string, string> };
+    const vi = (await import("../i18n/vi.adult.json")).default as { studio: Record<string, string> };
     const { CUSTOM_KINDS } = await import("./custom");
     for (const k of CUSTOM_KINDS) for (const key of [`kind_${k}`, `help_${k}`, `problem_${k}`, `pasteEx_${k}`]) expect(vi.studio[key], key).toBeTruthy();
   });

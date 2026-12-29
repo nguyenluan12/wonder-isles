@@ -165,7 +165,7 @@ describe("mistake labels", () => {
   }
 
   it("names every mistake in the banks, lessons and mini-games, with a tip for parents", async () => {
-    const vi = (await import("../i18n/vi.json")).default as { errorTags: Record<string, string>; homeTips: Record<string, string> };
+    const vi = (await import("../i18n/vi.adult.json")).default as { errorTags: Record<string, string>; homeTips: Record<string, string> };
     const tags = new Set(["sort.wrong", "hazard.safe", "match.wrong", "order.wrong"]);
     for (const s of SUBJECTS) {
       collectTags(s.items ?? [], tags);

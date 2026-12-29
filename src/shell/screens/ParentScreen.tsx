@@ -1,3 +1,4 @@
+import "../../i18n/adult";
 import { useEffect, useState } from "react";
 import { SkillMastery } from "./adult/SkillMastery";
 import { useTranslation } from "react-i18next";

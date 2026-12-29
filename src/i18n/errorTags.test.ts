@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { SUBJECTS } from "../content/registry";
 import type { Difficulty, Item } from "../content/types";
-import vi from "./vi.json";
+import vi from "./vi.adult.json";
 
 /** Thẻ lỗi do chính plugin gửi (không nằm trong nội dung). */
 const PLUGIN_TAGS = ["match.wrong", "order.wrong", "sort.wrong", "count.sequence", "count.skip", "count.only-one-group"];

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { getPlugin } from "../../minigames/registry";
 import type { Difficulty, Item, Tier } from "../../content/types";
-import vi from "../../i18n/vi.json";
+import vi from "../../i18n/vi.adult.json";
 import { formatMoney, formatNumber, generateMeasure, MEASURE_SKILLS } from "./measure";
 
 const TIERS: Record<string, Tier[]> = { "math.compare": ["mam", "choi", "tan"], "math.time": ["choi", "tan"], "math.money": ["choi", "tan"] };

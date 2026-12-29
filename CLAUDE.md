@@ -30,7 +30,8 @@ Trước khi commit: `npm run verify` (typecheck → unit → E2E, dừng ở l�
 | `platform/` | `storage/` (`ProgressRepo`: Dexie + MemoryRepo + `SyncedRepo`, `openRepo`), `remote/` (Supabase: `syncService`, `supabaseRemote`, `memoryRemote` cho test), `audio.ts`, `sfx.ts` | content, core (kiểu), lib, state/merge |
 | `shell/` | Màn hình (`screens/`), người chơi bài (`play/`), thành phần chung (`components/`), `hooks.ts` | mọi thứ |
 | `assets/theme.ts` | Theme pack: khóa tài nguyên → emoji tạm | — |
-| `i18n/vi.json` | Mọi chuỗi UI. Khóa chứa `.` thì thay bằng `_` (vd. errorTags) | — |
+| `i18n/vi.json` | Chuỗi UI phần trẻ em (nạp lúc mở app). Khóa chứa `.` thì thay bằng `_` (vd. errorTags) | — |
+| `i18n/vi.adult.json` | Chuỗi khu người lớn (`homeTips`, `errorTags`, `studio`, lớp học, phiếu in…) — `i18n/adult.ts` nạp khi mở ParentScreen; `split.test.ts` bắt màn trẻ em dùng nhầm khóa người lớn | — |
 
 Router: HashRouter (`src/App.tsx`, các màn lazy-load). Luồng: `/` hồ sơ → `/new` (tên → tuổi → trứng → nở → kiểm tra hành trang) → `/map` → `/island/:id` (nếu đảo có >1 vùng cho dải tuổi) → `/region/:id` → `/play/:regionId/:nodeId` | `/patrol/:regionId`; `/shop`, `/home` → `/home/:roomId`, `/parent` (cổng phép nhân → chọn vai trò Phụ huynh/Giáo viên → các mục; code ở `shell/screens/adult/`, soạn đề ở `shell/screens/studio/`).
 

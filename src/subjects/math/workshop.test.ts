@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Difficulty, Item, Tier } from "../../content/types";
-import vi from "../../i18n/vi.json";
+import vi from "../../i18n/vi.adult.json";
 import { getPlugin } from "../../minigames/registry";
 import { generateMath } from "./generator";
 import { COMPARE_THINGS, generateWorkshop, WORKSHOP_SKILLS } from "./workshop";
