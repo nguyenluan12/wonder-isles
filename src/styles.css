@@ -1844,4 +1844,7 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .sb-piece { border: 3px solid transparent; background: #fff; border-radius: 14px; padding: 6px; cursor: pointer; touch-action: manipulation; box-shadow: 0 3px 0 #0001; }
 .sb-piece[aria-pressed="true"] { border-color: #2563eb; transform: translateY(-4px); }
 .sb-piece-art { stroke: #0f172a33; stroke-width: 2; }
+.studio-build-preview { margin: 8px 0; padding: 10px; border-radius: 16px; background: #f0f9ff; }
+.sheet-build { display: flex; align-items: center; gap: 12px; margin: 6px 0; }
+.sheet-build-art { width: 140px; height: 140px; flex-shrink: 0; }
 

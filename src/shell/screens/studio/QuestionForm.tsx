@@ -1,3 +1,4 @@
+import { SHAPE_PICTURES } from "../../../content/shapes";
 import { useState, type CSSProperties } from "react";
 import { TRACE_DIGITS, TRACE_ENGLISH_EXTRA, TRACE_ENGLISH_UPPER, TRACE_LETTERS, TRACE_UPPER } from "../../../content/letters";
 import { LetterGlyph } from "../TracingSheet";
@@ -200,7 +201,7 @@ export function QuestionForm({
           <input
             value={draft.prompt}
             maxLength={PROMPT_MAX}
-            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" || draft.kind === "clock" || draft.kind === "money" || draft.kind === "count" || draft.kind === "trace" || draft.kind === "line" || draft.kind === "spell" || draft.kind === "fraction" || draft.kind === "pick" || draft.kind === "balance" ? question.prompt : undefined}
+            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" || draft.kind === "clock" || draft.kind === "money" || draft.kind === "count" || draft.kind === "trace" || draft.kind === "line" || draft.kind === "spell" || draft.kind === "fraction" || draft.kind === "pick" || draft.kind === "balance" || draft.kind === "build" ? question.prompt : undefined}
             onChange={(e) => setDraft({ ...draft, prompt: e.target.value })}
           />
         </label>
@@ -412,6 +413,7 @@ export function QuestionForm({
         {draft.kind === "count" && <CountFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "trace" && <TraceFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "line" && <LineFields draft={draft} setDraft={setDraft} />}
+        {draft.kind === "build" && <BuildFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "balance" && <BalanceFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "pick" && <PickFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "fraction" && <FractionFields draft={draft} setDraft={setDraft} />}
@@ -674,6 +676,45 @@ function TraceFields({ draft, setDraft }: { draft: Draft; setDraft(d: Draft): vo
       </label>
       <LetterGlyph letter={letter} label={t("tracing.letter", { letter })} />
     </div>
+  );
+}
+
+/** Ghép hình: chọn bức hình và số mảnh thừa; chơi thử ngay bên dưới. */
+function BuildFields({ draft, setDraft, question }: { draft: Draft; setDraft(d: Draft): void; question: Omit<CustomQuestion, "id"> }) {
+  const { t } = useTranslation();
+  const set = (patch: Partial<Draft["build"]>) => setDraft({ ...draft, build: { ...draft.build, ...patch } });
+  const item = previewItem({ id: "build-preview", ...question });
+  const { Component } = getPlugin("shape-build");
+  return (
+    <>
+      <div className="studio-ruler">
+        <label className="studio-field">
+          {t("studio.buildPicture")}
+          <select value={draft.build.picture} onChange={(e) => set({ picture: e.target.value })}>
+            {SHAPE_PICTURES.map((p) => (
+              <option key={p.name} value={p.name}>
+                {p.name} ({p.slots.length})
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="studio-field">
+          {t("studio.buildSpares")}
+          <select value={draft.build.spares} onChange={(e) => set({ spares: Number(e.target.value) })}>
+            {[0, 1, 2, 3].map((n) => (
+              <option key={n} value={n}>
+                {n}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      {item && (
+        <div className="studio-build-preview">
+          <Component key={JSON.stringify(item.payload)} item={item} tier="mam" hintLevel={0} onAnswer={() => undefined} />
+        </div>
+      )}
+    </>
   );
 }
 

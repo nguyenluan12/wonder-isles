@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { isRegionUnlocked } from "../core/progression";
-import { BALANCE_THING, balancePrompt, buildCustomSubject, CUSTOM_KINDS, CUSTOM_MIN, PASSAGE_MAX, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, walletFor, type CustomQuestion } from "./custom";
+import { BALANCE_THING, balancePrompt, buildCustomSubject, buildPrompt, CUSTOM_KINDS, CUSTOM_MIN, PASSAGE_MAX, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, walletFor, type CustomQuestion } from "./custom";
 import type { MultipleChoicePayload } from "./types";
 import { validateItem } from "./validate";
 
@@ -840,5 +840,42 @@ describe("balance the scale", () => {
     const file = parseQuestionsFile(exportQuestions([balQ(balance)]));
     expect(file.ok && file.value[0].balance).toEqual(balance);
     expect(parseSharedQuestions([balQ(balance)])[0].balance).toEqual(balance);
+  });
+});
+
+describe("build a picture from shapes", () => {
+  const buildQ = (build?: { picture: string; spares: number }): CustomQuestion => ({ id: "g1", prompt: "Ghép hình", answers: [], kind: "build", ...(build ? { build } : {}) });
+
+  it("turns into a shape-build item of the chosen picture, with the asked number of spare pieces", () => {
+    const item = previewItem(buildQ({ picture: "ngôi nhà", spares: 2 }))!;
+    expect(item.minigame).toBe("shape-build");
+    const p = item.payload as { name: string; slots: unknown[]; extras?: unknown[] };
+    expect(p.name).toBe("ngôi nhà");
+    expect(p.slots).toHaveLength(3);
+    expect(p.extras).toHaveLength(2);
+    expect(item.hints[1]).toContain("1 hình vuông");
+    expect(validateItem(item).ok).toBe(true);
+    expect((previewItem(buildQ({ picture: "ngôi nhà", spares: 0 }))!.payload as { extras?: unknown[] }).extras).toBeUndefined();
+  });
+
+  it("needs a known picture and 0–3 spare pieces", () => {
+    expect(questionProblem(buildQ({ picture: "tên lửa", spares: 3 }))).toBeNull();
+    expect(questionProblem(buildQ({ picture: "lâu đài", spares: 0 }))).toBe("build");
+    expect(questionProblem(buildQ({ picture: "tên lửa", spares: 4 }))).toBe("build");
+    expect(questionProblem(buildQ())).toBe("build");
+  });
+
+  it("reads `Câu hỏi | ghép hình: ngôi nhà / 1` from a pasted line", () => {
+    const r = parsePastedQuestions("Ghép ô tô | ghép hình: chiếc ô tô / 2\n| ghép hình: cái cây\nSai | ghép hình: lâu đài");
+    expect(r.questions[0]).toMatchObject({ kind: "build", prompt: "Ghép ô tô", build: { picture: "chiếc ô tô", spares: 2 } });
+    expect(r.questions[1]).toMatchObject({ prompt: buildPrompt("cái cây"), build: { picture: "cái cây", spares: 0 } });
+    expect(r.errors.map((e) => e.line)).toEqual([3]);
+  });
+
+  it("travels in question files and class sets", () => {
+    const build = { picture: "con cá", spares: 1 };
+    const file = parseQuestionsFile(exportQuestions([buildQ(build)]));
+    expect(file.ok && file.value[0].build).toEqual(build);
+    expect(parseSharedQuestions([buildQ(build)])[0].build).toEqual(build);
   });
 });

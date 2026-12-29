@@ -8,6 +8,8 @@ import { rulerThing } from "../../../content/ruler";
 import { RulerSvg } from "../../../minigames/ruler-read";
 import { NumberLineSketch } from "../../../minigames/number-line";
 import { FractionSketch } from "../../../minigames/fraction-shade";
+import { ShapeSvg } from "../../../minigames/shape-build";
+import { shapePicture } from "../../../content/shapes";
 import { lineScaleOf } from "../../../content/numberline";
 import { thermoContext } from "../../../content/thermo";
 import { ThermoSvg } from "../../../minigames/thermometer-read";
@@ -109,6 +111,16 @@ export function SetSheet({ set, onClose }: { set: CustomSet; onClose(): void }) 
                     </li>
                   ))}
                 </ol>
+              )}
+              {q.kind === "build" && q.build && shapePicture(q.build.picture) && (
+                <div className="sheet-build">
+                  <svg viewBox="0 0 200 200" className="sheet-build-art" role="img" aria-label={q.build.picture}>
+                    {shapePicture(q.build.picture)!.slots.map((s) => (
+                      <ShapeSvg key={s.id} {...s} fill="none" stroke="#334155" strokeWidth={2} />
+                    ))}
+                  </svg>
+                  <span>{t("studio.buildSheet")}</span>
+                </div>
               )}
               {q.kind === "balance" && q.balance && (
                 <div className="sheet-balance">

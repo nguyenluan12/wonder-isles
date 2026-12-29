@@ -507,7 +507,14 @@
     "balanceUnit": "Đơn vị:",
     "balanceWeights": "Các quả cân (ngăn bằng dấu phẩy):",
     "balanceSheet": "Đánh dấu các quả cân cần đặt lên đĩa:",
-    "mathBalance": "Cân đĩa"
+    "mathBalance": "Cân đĩa",
+    "kind_build": "Ghép hình",
+    "help_build": "Bé ghép hình tròn, vuông, tam giác… thành ngôi nhà, ô tô, tên lửa",
+    "problem_build": "Chọn một bức hình có sẵn và 0–3 mảnh thừa.",
+    "pasteEx_build": "Ghép ô tô | ghép hình: chiếc ô tô / 1 — sau dấu / là số mảnh thừa (không bắt buộc)",
+    "buildPicture": "Bức hình (số mảnh):",
+    "buildSpares": "Mảnh thừa:",
+    "buildSheet": "Tô màu mỗi loại hình một màu, rồi gọi tên các hình."
   },
   "guide": {
     "title": "Góc phụ huynh có gì?",
