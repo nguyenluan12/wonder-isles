@@ -28,7 +28,7 @@ import { withPictures } from "./studio/pictures";
 
 const newSetId = () => crypto.randomUUID().replace(/-/g, "").slice(0, 10);
 
-/** Soạn bài: phụ huynh/giáo viên soạn các bộ đề (5 dạng câu) cho "Đảo Của Em", chơi thử, in phiếu, chia sẻ file. */
+/** Soạn bài: phụ huynh/giáo viên soạn các bộ đề (mọi dạng trong `CUSTOM_KINDS`) cho "Đảo Của Em", chơi thử, in phiếu, chia sẻ file. */
 export function QuestionStudio() {
   const { t } = useTranslation();
   const questions = useGame((s) => s.customQuestions);

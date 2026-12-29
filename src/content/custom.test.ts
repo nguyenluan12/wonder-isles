@@ -879,3 +879,10 @@ describe("build a picture from shapes", () => {
     expect(parseSharedQuestions([buildQ(build)])[0].build).toEqual(build);
   });
 });
+
+describe("grown-ups' guide", () => {
+  it("says how many question kinds the studio has", async () => {
+    const adult = (await import("../i18n/vi.adult.json")).default as { guide: Record<string, string> };
+    for (const k of ["studio", "teacher_studio"]) expect(adult.guide[k], k).toContain(`${CUSTOM_KINDS.length} dạng câu`);
+  });
+});
