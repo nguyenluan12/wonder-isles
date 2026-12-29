@@ -22322,5 +22322,290 @@
         }
       ]
     }
+  },
+  {
+    "id": "ph4.tan.041",
+    "skillId": "phys.materials",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "drag-match",
+    "prompt": "Nối mỗi đồ vật với vật liệu làm ra nó!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem đồ vật đó cứng, trong suốt hay co giãn.",
+      "Cửa kính trong suốt, lốp xe co giãn được.",
+      "Cửa sổ – thủy tinh · Lốp xe – cao su · Bàn học – gỗ · Xoong – kim loại"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "Cửa sổ"
+          },
+          "right": {
+            "text": "Thủy tinh"
+          }
+        },
+        {
+          "left": {
+            "text": "Lốp xe"
+          },
+          "right": {
+            "text": "Cao su"
+          }
+        },
+        {
+          "left": {
+            "text": "Bàn học"
+          },
+          "right": {
+            "text": "Gỗ"
+          }
+        },
+        {
+          "left": {
+            "text": "Xoong nấu ăn"
+          },
+          "right": {
+            "text": "Kim loại"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph4.tan.042",
+    "skillId": "phys.materials",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Vật liệu nào trong suốt (nhìn xuyên qua được), vật liệu nào không?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Trong suốt là nhìn xuyên qua được.",
+      "Kính, nước trong, ni lông trong là trong suốt.",
+      "Trong suốt: kính cửa sổ, chai nước trong · Không: gỗ, sắt, bìa"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "ts",
+          "label": "Trong suốt"
+        },
+        {
+          "id": "k",
+          "label": "Không trong suốt"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "text": "Kính cửa sổ"
+          },
+          "bin": "ts"
+        },
+        {
+          "card": {
+            "text": "Tấm gỗ"
+          },
+          "bin": "k"
+        },
+        {
+          "card": {
+            "text": "Túi ni lông trong"
+          },
+          "bin": "ts"
+        },
+        {
+          "card": {
+            "text": "Miếng sắt"
+          },
+          "bin": "k"
+        },
+        {
+          "card": {
+            "text": "Tấm bìa"
+          },
+          "bin": "k"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph4.tan.043",
+    "skillId": "phys.materials",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "pick-all",
+    "prompt": "Chọn TẤT CẢ đồ vật làm bằng kim loại, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Kim loại cứng, sáng bóng, thường lạnh khi chạm vào.",
+      "Thìa, chìa khóa, đồng xu, cái đinh là kim loại.",
+      "Chọn: cái thìa, chìa khóa, đồng xu, cái đinh."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "asset": "spoon",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "asset": "key",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "asset": "coin",
+          "ok": true
+        },
+        {
+          "id": "c3",
+          "asset": "nail",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "asset": "log",
+          "ok": false
+        },
+        {
+          "id": "c5",
+          "asset": "balloon",
+          "ok": false
+        },
+        {
+          "id": "c6",
+          "asset": "paper",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph4.tan.044",
+    "skillId": "phys.materials",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "order-sequence",
+    "prompt": "Xếp các bước tái chế chai nhựa theo đúng thứ tự:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chai nhựa được thu gom trước tiên.",
+      "Phải rửa sạch và cắt nhỏ trước khi nấu chảy.",
+      "Thu gom → Rửa sạch, cắt nhỏ → Nấu chảy → Làm thành đồ mới"
+    ],
+    "payload": {
+      "tokens": [
+        "Thu gom chai nhựa",
+        "Rửa sạch, cắt nhỏ",
+        "Nấu chảy nhựa",
+        "Làm thành đồ dùng mới"
+      ]
+    }
+  },
+  {
+    "id": "ph4.tan.045",
+    "skillId": "phys.density",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "float-sink-lab",
+    "prompt": "Quả trứng tươi thả vào cốc nước muối thật mặn sẽ nổi hay chìm?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nước muối mặn đỡ vật tốt hơn nước thường.",
+      "Trong nước thường quả trứng chìm, nhưng nước muối rất mặn thì khác.",
+      "Quả trứng nổi lên. Chạm nút Nổi nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "egg",
+        "name": "Trứng trong nước muối"
+      },
+      "floats": true,
+      "misconceptionTag": "physics.heavy-always-sinks"
+    }
+  },
+  {
+    "id": "ph4.tan.046",
+    "skillId": "phys.density",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "float-sink-lab",
+    "prompt": "Viên đất nặn nặn thành hình chiếc thuyền rỗng lòng sẽ nổi hay chìm?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Hình dạng thay đổi thì vật có thể nổi được.",
+      "Thuyền rỗng lòng chiếm nhiều chỗ nước nên được nước đỡ.",
+      "Thuyền đất nặn nổi. Chạm nút Nổi nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "boat",
+        "name": "Thuyền đất nặn"
+      },
+      "floats": true,
+      "misconceptionTag": "physics.heavy-always-sinks"
+    }
+  },
+  {
+    "id": "ph4.tan.047",
+    "skillId": "phys.density",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "sort-bins",
+    "prompt": "Rót vào cốc nước: chất nào nổi lên trên, chất nào chìm xuống dưới?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chất nhẹ hơn nước (cùng một thể tích) thì nổi.",
+      "Dầu ăn và nút bần nổi; mật ong và cát chìm.",
+      "Nổi: dầu ăn, nút bần, viên đá lạnh · Chìm: mật ong, cát"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "noi",
+          "label": "Nổi lên trên"
+        },
+        {
+          "id": "chim",
+          "label": "Chìm xuống dưới"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "text": "Dầu ăn"
+          },
+          "bin": "noi"
+        },
+        {
+          "card": {
+            "text": "Mật ong"
+          },
+          "bin": "chim"
+        },
+        {
+          "card": {
+            "text": "Viên đá lạnh"
+          },
+          "bin": "noi"
+        },
+        {
+          "card": {
+            "text": "Cát"
+          },
+          "bin": "chim"
+        },
+        {
+          "card": {
+            "text": "Nút bần"
+          },
+          "bin": "noi"
+        }
+      ]
+    }
   }
 ]

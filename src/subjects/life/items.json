@@ -21316,5 +21316,580 @@
       "place": "box",
       "where": "in"
     }
+  },
+  {
+    "id": "life.choi.385",
+    "skillId": "life.community",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "drag-match",
+    "prompt": "Nối mỗi ngày với ngày lễ của nó!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhớ lại: ngày nào em tặng hoa cô giáo?",
+      "20/11 là ngày Nhà giáo Việt Nam.",
+      "1/6 – Thiếu nhi · 20/11 – Nhà giáo · 8/3 – Phụ nữ"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "1 tháng 6"
+          },
+          "right": {
+            "text": "Quốc tế Thiếu nhi"
+          }
+        },
+        {
+          "left": {
+            "text": "20 tháng 11"
+          },
+          "right": {
+            "text": "Nhà giáo Việt Nam"
+          }
+        },
+        {
+          "left": {
+            "text": "8 tháng 3"
+          },
+          "right": {
+            "text": "Quốc tế Phụ nữ"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.choi.386",
+    "skillId": "life.community",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "pick-all",
+    "prompt": "Chọn TẤT CẢ việc làm đúng khi đi xe buýt, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem việc nào giữ an toàn và lịch sự.",
+      "Xếp hàng, ngồi yên, nhường ghế là việc đúng.",
+      "Chọn: xếp hàng lên xe, ngồi yên, nhường ghế cho cụ già."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "text": "Xếp hàng lên xe",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "Ngồi yên tại chỗ",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "text": "Nhường ghế cho cụ già",
+          "ok": true
+        },
+        {
+          "id": "c3",
+          "text": "Thò tay ra cửa sổ",
+          "ok": false,
+          "errorTag": "life.manners"
+        },
+        {
+          "id": "c4",
+          "text": "Chạy nhảy trên xe",
+          "ok": false,
+          "errorTag": "life.manners"
+        },
+        {
+          "id": "c5",
+          "text": "Nói thật to",
+          "ok": false,
+          "errorTag": "life.manners"
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.choi.387",
+    "skillId": "life.community",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Mỗi việc này làm ở đâu? Xếp vào đúng chỗ nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bưu điện gửi thư, bệnh viện chữa bệnh.",
+      "Khám bệnh ở bệnh viện, gửi bưu phẩm ở bưu điện.",
+      "Bệnh viện: khám bệnh, tiêm phòng · Bưu điện: gửi thư, gửi quà"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "bv",
+          "label": "Bệnh viện"
+        },
+        {
+          "id": "bd",
+          "label": "Bưu điện"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "text": "Khám bệnh"
+          },
+          "bin": "bv"
+        },
+        {
+          "card": {
+            "text": "Gửi thư"
+          },
+          "bin": "bd"
+        },
+        {
+          "card": {
+            "text": "Tiêm phòng"
+          },
+          "bin": "bv"
+        },
+        {
+          "card": {
+            "text": "Gửi quà cho bà"
+          },
+          "bin": "bd"
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.tan.380",
+    "skillId": "life.community",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Phân loại rác: bỏ mỗi thứ vào đúng thùng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Giấy, chai nhựa, lon sắt tái chế được.",
+      "Vỏ trái cây, lá cây là rác hữu cơ, ủ làm phân.",
+      "Tái chế: giấy, chai nhựa, hộp sắt · Hữu cơ: lõi táo, lá cây"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "tc",
+          "label": "Tái chế",
+          "asset": "recycle"
+        },
+        {
+          "id": "hc",
+          "label": "Hữu cơ",
+          "asset": "leaf"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "paper"
+          },
+          "bin": "tc"
+        },
+        {
+          "card": {
+            "asset": "apple-core"
+          },
+          "bin": "hc"
+        },
+        {
+          "card": {
+            "asset": "bottle"
+          },
+          "bin": "tc"
+        },
+        {
+          "card": {
+            "asset": "leaf"
+          },
+          "bin": "hc"
+        },
+        {
+          "card": {
+            "asset": "can"
+          },
+          "bin": "tc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.tan.381",
+    "skillId": "life.community",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "drag-match",
+    "prompt": "Nối mỗi ngày lễ với hoạt động của ngày đó!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Mỗi ngày lễ có một nét riêng.",
+      "Trung thu rước đèn, Tết gói bánh chưng.",
+      "Tết – gói bánh chưng · Trung thu – rước đèn · Giỗ Tổ – dâng hương vua Hùng"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "Tết Nguyên đán"
+          },
+          "right": {
+            "text": "Gói bánh chưng"
+          }
+        },
+        {
+          "left": {
+            "text": "Tết Trung thu"
+          },
+          "right": {
+            "text": "Rước đèn, phá cỗ"
+          }
+        },
+        {
+          "left": {
+            "text": "Giỗ Tổ Hùng Vương"
+          },
+          "right": {
+            "text": "Dâng hương các vua Hùng"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.choi.388",
+    "skillId": "life.weather",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "sort-bins",
+    "prompt": "Đồ nào dùng ngày nắng nóng, đồ nào dùng ngày mưa?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Trời nắng cần che nắng, trời mưa cần che mưa.",
+      "Kính râm và mũ cho ngày nắng; ô và ủng cho ngày mưa.",
+      "Nắng: mũ, kính râm · Mưa: ô, đôi ủng"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "nang",
+          "label": "Ngày nắng",
+          "asset": "sun"
+        },
+        {
+          "id": "mua",
+          "label": "Ngày mưa",
+          "asset": "rain"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "sunglasses"
+          },
+          "bin": "nang"
+        },
+        {
+          "card": {
+            "asset": "umbrella"
+          },
+          "bin": "mua"
+        },
+        {
+          "card": {
+            "asset": "hat"
+          },
+          "bin": "nang"
+        },
+        {
+          "card": {
+            "asset": "boots"
+          },
+          "bin": "mua"
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.choi.389",
+    "skillId": "life.weather",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "pick-all",
+    "prompt": "Chọn TẤT CẢ dấu hiệu trời sắp mưa, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Trước cơn mưa, bầu trời và gió thay đổi.",
+      "Mây đen, gió mạnh, chuồn chuồn bay thấp.",
+      "Chọn: mây đen kéo đến, gió thổi mạnh, chuồn chuồn bay thấp."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "text": "Mây đen kéo đến",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "Gió thổi mạnh",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "text": "Chuồn chuồn bay thấp",
+          "ok": true
+        },
+        {
+          "id": "c3",
+          "text": "Trời xanh không mây",
+          "ok": false,
+          "errorTag": "life.weather"
+        },
+        {
+          "id": "c4",
+          "text": "Nắng chói chang",
+          "ok": false,
+          "errorTag": "life.weather"
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.tan.382",
+    "skillId": "life.weather",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "drag-match",
+    "prompt": "Nối mỗi dụng cụ với thứ nó đo hoặc chỉ!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhiệt kế có vạch chia độ.",
+      "La bàn chỉ hướng Bắc.",
+      "Nhiệt kế – nhiệt độ · La bàn – phương hướng · Đồng hồ – thời gian"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "asset": "thermometer"
+          },
+          "right": {
+            "text": "Nhiệt độ"
+          }
+        },
+        {
+          "left": {
+            "asset": "compass"
+          },
+          "right": {
+            "text": "Phương hướng"
+          }
+        },
+        {
+          "left": {
+            "text": "Đồng hồ"
+          },
+          "right": {
+            "text": "Thời gian"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.tan.383",
+    "skillId": "life.weather",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Xếp vị trí Mặt Trời trong một ngày theo thứ tự:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Mặt Trời mọc ở phía đông.",
+      "Buổi trưa Mặt Trời ở trên cao nhất.",
+      "Mọc ở phía đông → Lên cao giữa trưa → Lặn ở phía tây"
+    ],
+    "payload": {
+      "tokens": [
+        "Mọc ở phía đông",
+        "Lên cao giữa trưa",
+        "Lặn ở phía tây"
+      ]
+    }
+  },
+  {
+    "id": "life.tan.384",
+    "skillId": "life.weather",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "sort-bins",
+    "prompt": "Mùa hè hay mùa đông (miền Bắc)? Xếp mỗi điều vào đúng mùa nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Mùa hè nóng, mùa đông lạnh.",
+      "Ve kêu, ăn kem là mùa hè; mặc áo ấm, quàng khăn là mùa đông.",
+      "Hè: ve kêu, đi tắm biển · Đông: áo ấm, gió mùa đông bắc"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "he",
+          "label": "Mùa hè",
+          "asset": "sun"
+        },
+        {
+          "id": "dong",
+          "label": "Mùa đông",
+          "asset": "snowman"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "text": "Ve kêu râm ran"
+          },
+          "bin": "he"
+        },
+        {
+          "card": {
+            "asset": "coat"
+          },
+          "bin": "dong"
+        },
+        {
+          "card": {
+            "text": "Đi tắm biển"
+          },
+          "bin": "he"
+        },
+        {
+          "card": {
+            "text": "Gió mùa đông bắc"
+          },
+          "bin": "dong"
+        },
+        {
+          "card": {
+            "asset": "scarf"
+          },
+          "bin": "dong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.tan.385",
+    "skillId": "life.family",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "drag-match",
+    "prompt": "Nối mỗi người với cách em gọi cho đúng!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bên bố là họ nội, bên mẹ là họ ngoại.",
+      "Anh trai của bố là bác, em trai của mẹ là cậu.",
+      "Anh trai của bố – bác · Em trai của mẹ – cậu · Em gái của mẹ – dì · Em gái của bố – cô"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "Anh trai của bố"
+          },
+          "right": {
+            "text": "Bác"
+          }
+        },
+        {
+          "left": {
+            "text": "Em trai của mẹ"
+          },
+          "right": {
+            "text": "Cậu"
+          }
+        },
+        {
+          "left": {
+            "text": "Em gái của mẹ"
+          },
+          "right": {
+            "text": "Dì"
+          }
+        },
+        {
+          "left": {
+            "text": "Em gái của bố"
+          },
+          "right": {
+            "text": "Cô"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.tan.386",
+    "skillId": "life.family",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "pick-all",
+    "prompt": "Chọn TẤT CẢ người thuộc họ NỘI của em, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Họ nội là họ hàng bên bố.",
+      "Ông bà nội, chú, cô là họ nội.",
+      "Chọn: ông nội, bà nội, chú, cô."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "text": "Ông nội",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "Bà nội",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "text": "Chú",
+          "ok": true
+        },
+        {
+          "id": "c3",
+          "text": "Cô",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "text": "Bà ngoại",
+          "ok": false,
+          "errorTag": "life.family"
+        },
+        {
+          "id": "c5",
+          "text": "Cậu",
+          "ok": false,
+          "errorTag": "life.family"
+        },
+        {
+          "id": "c6",
+          "text": "Dì",
+          "ok": false,
+          "errorTag": "life.family"
+        }
+      ]
+    }
   }
 ]
