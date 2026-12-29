@@ -1912,6 +1912,13 @@ describe("spot-difference", () => {
     expect(onAnswer).toHaveBeenLastCalledWith({ correct: true });
   });
 
+  it("speaks English on the English island", () => {
+    renderPlugin(makeItem("spot-difference", { cols: 3, rows: 2, left, right, lang: "en-US" }));
+    expect(screen.getByText("2 differences to find")).toBeInTheDocument();
+    fireEvent.click(within(screen.getByRole("group", { name: "Right picture" })).getByRole("button", { name: "Box 2" }));
+    expect(screen.getByText("1 difference to find")).toBeInTheDocument();
+  });
+
   it("lights one difference left at hint 3", () => {
     renderPlugin(makeItem("spot-difference", { cols: 3, rows: 2, left, right }), 3);
     expect(document.querySelectorAll('[data-hint="true"]')).toHaveLength(1);

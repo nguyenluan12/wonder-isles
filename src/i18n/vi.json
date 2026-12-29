@@ -302,7 +302,13 @@
     "spotAll": "Tìm đủ rồi!",
     "sizeSmallFirstEn": "Smallest → biggest",
     "sizeBigFirstEn": "Biggest → smallest",
-    "sizeThingEn": "{{name}}, size {{size}}"
+    "sizeThingEn": "{{name}}, size {{size}}",
+    "spotLeftEn": "Left picture",
+    "spotRightEn": "Right picture",
+    "spotCellEn": "Box {{n}}",
+    "spotLeftCountEn": "{{n}} differences to find",
+    "spotAllEn": "You found them all!",
+    "spotLeftCountEnOne": "1 difference to find"
   },
   "placement": {
     "title": "Kiểm tra hành trang!",

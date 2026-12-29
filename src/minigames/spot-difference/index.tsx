@@ -16,10 +16,12 @@ export const SPOT_MS = 900;
  */
 function SpotDifference({ item, hintLevel, onAnswer }: MiniGameProps<SpotDifferencePayload>) {
   const { t } = useTranslation();
-  const { cols, left, right } = item.payload;
+  const { cols, left, right, lang } = item.payload;
+  const en = lang === "en-US" ? "En" : "";
   const diffs = left.flatMap((a, k) => (a !== right[k] ? [k] : []));
   const [found, setFound] = useState<number[]>([]);
   const done = found.length === diffs.length;
+  const left1 = diffs.length - found.length === 1;
   const hintAt = hintLevel >= 3 ? diffs.find((k) => !found.includes(k)) : undefined;
   const answer = useRef(onAnswer);
   answer.current = onAnswer;
@@ -41,7 +43,7 @@ function SpotDifference({ item, hintLevel, onAnswer }: MiniGameProps<SpotDiffere
   };
 
   const panel = (cells: (string | null)[], side: "left" | "right") => (
-    <div className="sd-panel" role="group" aria-label={t(side === "left" ? "minigame.spotLeft" : "minigame.spotRight")} style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>
+    <div className="sd-panel" role="group" aria-label={t(side === "left" ? `minigame.spotLeft${en}` : `minigame.spotRight${en}`)} style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>
       {cells.map((a, k) => {
         const pic = a ? <Asset k={a} size="md" decorative /> : null;
         const mark = found.includes(k) ? "true" : undefined;
@@ -50,7 +52,7 @@ function SpotDifference({ item, hintLevel, onAnswer }: MiniGameProps<SpotDiffere
             key={k}
             type="button"
             className="sd-cell"
-            aria-label={t("minigame.spotCell", { n: k + 1 })}
+            aria-label={t(`minigame.spotCell${en}`, { n: k + 1 })}
             data-found={mark}
             data-hint={k === hintAt ? "true" : undefined}
             disabled={done || !!mark}
@@ -70,7 +72,7 @@ function SpotDifference({ item, hintLevel, onAnswer }: MiniGameProps<SpotDiffere
   return (
     <div className="minigame spot-difference" data-done={done ? "true" : undefined}>
       <p className="sd-left-count" role="status">
-        {done ? t("minigame.spotAll") : t("minigame.spotLeftCount", { n: diffs.length - found.length })}
+        {done ? t(`minigame.spotAll${en}`) : t(`minigame.spotLeftCount${en}${en && left1 ? "One" : ""}`, { n: diffs.length - found.length })}
       </p>
       <div className="sd-pics">
         {panel(left, "left")}

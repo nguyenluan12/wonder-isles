@@ -193,6 +193,8 @@ export const SpotDifferencePayloadSchema = z
     rows: z.number().int().min(2).max(4),
     left: z.array(SpotCell),
     right: z.array(SpotCell),
+    /** "en-US": chữ trên màn bằng tiếng Anh (đảo Ngôn Từ). */
+    lang: SpeechLangSchema.optional(),
   })
   .refine((p) => p.left.length === p.cols * p.rows && p.right.length === p.cols * p.rows, { message: "mỗi tranh phải đủ cols × rows ô" })
   .refine(

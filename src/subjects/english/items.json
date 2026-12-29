@@ -23266,5 +23266,147 @@
       "lang": "en-US",
       "style": "tower"
     }
+  },
+  {
+    "id": "en.mam.251",
+    "skillId": "en.animals",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "spot-difference",
+    "prompt": "Look at the animals. Find 1 difference in the right picture!",
+    "promptLang": "en-US",
+    "hints": [
+      "Look at each box, one by one.",
+      "Something is new, gone, or changed.",
+      "Tap the shining box!"
+    ],
+    "payload": {
+      "cols": 2,
+      "rows": 2,
+      "left": [
+        "cat",
+        "dog",
+        "fish",
+        "bird"
+      ],
+      "right": [
+        "cat",
+        "dog",
+        "duck",
+        "bird"
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.choi.181",
+    "skillId": "en.animals",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "spot-difference",
+    "prompt": "Look at the farm. Find 2 differences in the right picture!",
+    "promptLang": "en-US",
+    "hints": [
+      "Look at each box, one by one.",
+      "Something is new, gone, or changed.",
+      "Tap the shining box!"
+    ],
+    "payload": {
+      "cols": 3,
+      "rows": 2,
+      "left": [
+        "cow",
+        "pig",
+        null,
+        "sheep",
+        "horse",
+        "chicken"
+      ],
+      "right": [
+        "cow",
+        "duck",
+        null,
+        "sheep",
+        "horse",
+        null
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.mam.252",
+    "skillId": "en.vocab",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "spot-difference",
+    "prompt": "Look at the fruit. Find 2 differences in the right picture!",
+    "promptLang": "en-US",
+    "hints": [
+      "Look at each box, one by one.",
+      "Something is new, gone, or changed.",
+      "Tap the shining box!"
+    ],
+    "payload": {
+      "cols": 3,
+      "rows": 2,
+      "left": [
+        "apple",
+        "banana",
+        "orange",
+        null,
+        "strawberry",
+        "apple"
+      ],
+      "right": [
+        "apple",
+        "banana",
+        "watermelon",
+        null,
+        "strawberry",
+        "banana"
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.choi.182",
+    "skillId": "en.vocab",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "spot-difference",
+    "prompt": "Look at the fruit bowl. Find 3 differences in the right picture!",
+    "promptLang": "en-US",
+    "hints": [
+      "Look at each box, one by one.",
+      "Something is new, gone, or changed.",
+      "Tap the shining box!"
+    ],
+    "payload": {
+      "cols": 3,
+      "rows": 3,
+      "left": [
+        "apple",
+        "banana",
+        null,
+        "orange",
+        "apple",
+        "strawberry",
+        "watermelon",
+        null,
+        "banana"
+      ],
+      "right": [
+        "apple",
+        "orange",
+        null,
+        "orange",
+        "apple",
+        "strawberry",
+        "watermelon",
+        "apple",
+        null
+      ],
+      "lang": "en-US"
+    }
   }
 ]
