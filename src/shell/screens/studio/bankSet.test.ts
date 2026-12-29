@@ -86,6 +86,16 @@ describe("bankQuestions", () => {
     }
   });
 
+  it("copies village-map questions with each place's picture", () => {
+    const qs = (["choi", "tan"] as const).flatMap((tier) => bankRegions(SUBJECTS, tier).flatMap((r) => bankQuestions(SUBJECTS, r.region.id, tier, 500, 1))).filter((q) => q.kind === "map");
+    expect(qs.length).toBeGreaterThanOrEqual(15);
+    expect(qs.some((q) => q.map!.ask.kind === "walk")).toBe(true);
+    for (const q of qs) {
+      expect(questionProblem({ id: "x", ...q })).toBeNull();
+      expect(q.map!.places.every((p) => p.image)).toBe(true);
+    }
+  });
+
   it("copies tone-mark questions with their pictures", () => {
     const qs = (["choi", "tan"] as const).flatMap((tier) => bankRegions(SUBJECTS, tier).flatMap((r) => bankQuestions(SUBJECTS, r.region.id, tier, 500, 1))).filter((q) => q.kind === "tone");
     expect(qs.length).toBeGreaterThanOrEqual(10);
