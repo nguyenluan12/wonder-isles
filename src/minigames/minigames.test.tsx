@@ -1596,3 +1596,52 @@ describe("picture-graph", () => {
     expect(validateItem(makeItem("picture-graph", { rows: [fruit.rows[0], { ...fruit.rows[1], count: 9 }] })).ok).toBe(false);
   });
 });
+
+describe("area-grid", () => {
+  const six = { cols: 6, rows: 4, area: 6 };
+
+  it("tapping squares colours them and counts the area; Xong checks a rectangle of that area", () => {
+    const { onAnswer } = renderPlugin(makeItem("area-grid", six));
+    const grid = screen.getByRole("group", { name: "Lưới ô vuông" });
+    const tap = (r: number, c: number) => fireEvent.click(within(grid).getByRole("button", { name: `Hàng ${r}, cột ${c}` }));
+    // 2 × 3 = 6 nhưng tô lệch một ô → không phải hình chữ nhật.
+    [[1, 1], [1, 2], [1, 3], [2, 1], [2, 2], [2, 4]].forEach(([r, c]) => tap(r!, c!));
+    expect(screen.getByRole("status")).toHaveTextContent("Diện tích: 6 ô vuông");
+    fireEvent.click(screen.getByRole("button", { name: "Xong" }));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "area.shape" });
+    tap(2, 4);
+    fireEvent.click(screen.getByRole("button", { name: "Xong" }));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "area.count" });
+    tap(2, 3);
+    fireEvent.click(screen.getByRole("button", { name: "Xong" }));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: true });
+  });
+
+  it("with a perimeter, only the rectangle with both is right", () => {
+    const { onAnswer } = renderPlugin(makeItem("area-grid", { cols: 8, rows: 4, area: 6, perimeter: 14 }));
+    expect(screen.getByRole("status")).toHaveTextContent("Chu vi: 0");
+    const grid = screen.getByRole("group", { name: "Lưới ô vuông" });
+    const tap = (r: number, c: number) => fireEvent.click(within(grid).getByRole("button", { name: `Hàng ${r}, cột ${c}` }));
+    [[1, 1], [1, 2], [1, 3], [2, 1], [2, 2], [2, 3]].forEach(([r, c]) => tap(r!, c!));
+    expect(screen.getByRole("status")).toHaveTextContent("Chu vi: 10");
+    fireEvent.click(screen.getByRole("button", { name: "Xong" }));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "area.perimeter" });
+    [[2, 1], [2, 2], [2, 3]].forEach(([r, c]) => tap(r!, c!));
+    [[1, 4], [1, 5], [1, 6]].forEach(([r, c]) => tap(r!, c!));
+    expect(screen.getByRole("status")).toHaveTextContent("Chu vi: 14");
+    fireEvent.click(screen.getByRole("button", { name: "Xong" }));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: true });
+  });
+
+  it("hint 3 lights a rectangle that works", () => {
+    renderPlugin(makeItem("area-grid", { cols: 8, rows: 4, area: 6, perimeter: 14 }), 3);
+    const lit = document.querySelectorAll('.ag-cell[data-hint="true"]');
+    expect(lit).toHaveLength(6);
+  });
+
+  it("refuses an area or perimeter no rectangle on the grid can have", () => {
+    expect(validateItem(makeItem("area-grid", six)).ok).toBe(true);
+    expect(validateItem(makeItem("area-grid", { cols: 4, rows: 3, area: 7 })).ok).toBe(false);
+    expect(validateItem(makeItem("area-grid", { cols: 6, rows: 4, area: 6, perimeter: 11 })).ok).toBe(false);
+  });
+});

@@ -262,7 +262,11 @@
     "toneShort_nang": "nặng",
     "graphScene": "Các đồ vật cần đếm",
     "graphRow": "Hàng {{name}}",
-    "graphCell": "Ô {{n}}"
+    "graphCell": "Ô {{n}}",
+    "areaGrid": "Lưới ô vuông",
+    "areaCell": "Hàng {{r}}, cột {{c}}",
+    "areaNow": "Diện tích: {{n}} ô vuông",
+    "perimeterNow": "Chu vi: {{n}} cạnh ô"
   },
   "placement": {
     "title": "Kiểm tra hành trang!",

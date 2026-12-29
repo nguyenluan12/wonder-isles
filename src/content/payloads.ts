@@ -2,6 +2,7 @@ import { nextSafeStep, PATH_CHARS, SAFE_CELLS } from "./safepath";
 import { BODY_PART_IDS } from "./body";
 import { PLACE_IDS, PLACES, SPOTS } from "./place";
 import { placeTone, stripTone, toneOf } from "./tones";
+import { areaRects } from "./area";
 import { reachableMasses } from "./balance";
 import { z } from "zod";
 import { LETTER_STROKES } from "./letters";
@@ -181,6 +182,16 @@ export const HundredChartPayloadSchema = z
 export const BodyMapPayloadSchema = z
   .object({ asks: z.array(z.enum(BODY_PART_IDS)).min(1).max(4), lang: z.enum(["vi-VN", "en-US"]).optional() })
   .refine((p) => new Set(p.asks).size === p.asks.length, "each part asked once");
+
+/** Lưới diện tích: lưới cols × rows; tô một hình chữ nhật có diện tích `area` (và chu vi `perimeter` nếu có) — phải vừa lưới. */
+export const AreaGridPayloadSchema = z
+  .object({
+    cols: z.number().int().min(3).max(10),
+    rows: z.number().int().min(3).max(8),
+    area: z.number().int().min(1).max(80),
+    perimeter: z.number().int().min(4).max(40).optional(),
+  })
+  .refine((p) => areaRects(p.cols, p.rows, p.area, p.perimeter).length > 0, "a rectangle on the grid has that area (and perimeter)");
 
 /** Biểu đồ tranh: 2–4 hàng (hình khác nhau), mỗi hàng 0–`GRAPH_MAX` đồ vật; tổng ít nhất 1. */
 export const GRAPH_MAX = 8;
@@ -478,4 +489,5 @@ export const PAYLOAD_SCHEMAS: Record<MiniGameType, z.ZodType> = {
   "place-it": PlaceItPayloadSchema,
   "tone-mark": ToneMarkPayloadSchema,
   "picture-graph": PictureGraphPayloadSchema,
+  "area-grid": AreaGridPayloadSchema,
 };

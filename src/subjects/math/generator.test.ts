@@ -478,3 +478,24 @@ describe("picture graphs (Chồi, comparing numbers)", () => {
     expect(Array.from({ length: 100 }, (_, seed) => generateMath({ skillId: "math.compare", tier: "mam", difficulty: 3, count: 1, seed })[0]!).some((i) => i.minigame === "picture-graph")).toBe(false);
   });
 });
+
+describe("draw a rectangle on the square grid (Tán, area and perimeter)", () => {
+  type P = { cols: number; rows: number; area: number; perimeter?: number };
+  const items = (difficulty: Difficulty, n = 300) =>
+    Array.from({ length: n }, (_, seed) => generateMath({ skillId: "math.area", tier: "tan", difficulty, count: 1, seed })[0]!).filter((i) => i.minigame === "area-grid");
+
+  it("now and then asks to colour a rectangle of a given area — with a perimeter too from level 3", () => {
+    for (const d of [1, 3, 5] as const) {
+      const got = items(d);
+      expect(got.length, `d${d}`).toBeGreaterThan(40);
+      for (const item of got) {
+        const r = validateItem(item);
+        expect(r.ok, r.ok ? "" : r.error).toBe(true);
+        const p = item.payload as P;
+        expect(item.prompt).toContain(`${p.area} ô vuông`);
+        if (d === 1) expect(p.perimeter).toBeUndefined();
+        if (d >= 3) expect(p.perimeter).toBeDefined();
+      }
+    }
+  });
+});

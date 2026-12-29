@@ -26,6 +26,7 @@ import { BALANCE_SHARE, balanceItem, SCALE_COMPARE_SHARE, scaleCompareItem } fro
 import { SHAPE_BUILD_SHARE, shapeBuildItem } from "./shapebuild";
 import { PLACE_SHARE, placeItItem } from "./placeit";
 import { GRAPH_SHARE, pictureGraphItem } from "./graph";
+import { AREA_GRID_SHARE, areaGridItem } from "./areagrid";
 import { CHART_SHARE, chartFindItem, chartSkipItem } from "./chart";
 
 export type MathOp = "+" | "-";
@@ -263,6 +264,8 @@ export function generateMath(req: GenerateRequest): Item[] {
     if (req.tier === "mam" && req.skillId === "math.shapes" && place() < PLACE_SHARE) return [placeItItem(req.skillId, req.difficulty, place)];
     const graph = mulberry32(req.seed ^ 0x68e31da4);
     if (req.tier === "choi" && req.skillId === "math.compare" && graph() < GRAPH_SHARE) return [pictureGraphItem(req.skillId, req.difficulty, graph)];
+    const areaGrid = mulberry32(req.seed ^ 0x3243f6a8);
+    if (req.tier === "tan" && req.skillId === "math.area" && areaGrid() < AREA_GRID_SHARE) return [areaGridItem(req.skillId, req.difficulty, areaGrid)];
     const chart = mulberry32(req.seed ^ 0x5bd1e995);
     if (req.tier !== "mam" && req.skillId === "math.compare" && chart() < CHART_SHARE) return [chartFindItem(req.skillId, req.tier, req.difficulty, chart)];
     if (req.tier !== "mam" && req.skillId === "math.mul" && chart() < CHART_SHARE) return [chartSkipItem(req.skillId, req.tier, req.difficulty, chart)];

@@ -80,7 +80,7 @@
     "fraction_part": "Cắt bánh hoặc gấp tờ giấy thành các phần bằng nhau. Số dưới (mẫu) là có tất cả mấy phần, số trên (tử) là lấy mấy phần.",
     "fraction_of": "Chia đồ vật thật thành các nhóm bằng nhau: “1/3 của 12 cái kẹo” là chia 12 cái kẹo thành 3 phần rồi lấy 1 phần.",
     "fraction_compare": "Cùng mẫu số: so tử số. Cùng tử số 1: chia càng nhiều phần thì mỗi phần càng bé — cắt hai cái bánh giống nhau thành 2 và 4 phần để so.",
-    "area_perimeter": "Cho con đi một vòng quanh mép bàn, chạm từng cạnh: chu vi là cộng đủ tất cả các cạnh (hình chữ nhật có 2 cạnh dài, 2 cạnh ngắn).",
+    "area_perimeter": "Chu vi là đi vòng quanh mép (dùng ngón tay đi theo viền và đếm cạnh), diện tích là phần bên trong (đếm ô). Thử hai hình cùng 6 ô nhưng chu vi khác nhau: 1 × 6 và 2 × 3.",
     "area_area": "Kẻ ô vuông lên giấy và đếm số ô bên trong hình chữ nhật; con sẽ thấy đếm theo hàng chính là dài × rộng.",
     "area_mixup": "Chu vi là “sợi dây bao quanh” (đơn vị cm), diện tích là “tấm thảm phủ kín bên trong” (đơn vị cm²). Dùng sợi len và tờ giấy ô li để con phân biệt.",
     "life_family": "Vẽ cây gia đình cùng con: ông bà ở trên, bố mẹ ở giữa, con ở dưới. Nhắc “bên bố là nội, bên mẹ là ngoại” mỗi khi gọi điện cho ông bà.",
@@ -148,7 +148,9 @@
     "place_wrong": "Chơi “giấu đồ chơi”: bố mẹ giấu gấu bông dưới gối, trên ghế, trong hộp — con tìm rồi nói “gấu ở DƯỚI cái gối”; đổi vai cho con giấu.",
     "tone_mark": "Đọc kéo dài một tiếng rồi đổi dấu: ca – cá – cà – cả – cã – cạ. Cho con đưa tay theo giọng: sắc đi lên, huyền đi xuống, nặng dằn xuống.",
     "tone_hoi-nga": "Hỏi đọc như hỏi lại (giọng uốn xuống rồi lên nhẹ), ngã đọc như bị vấp (giọng gãy rồi vút lên). Tập vài cặp: cửa – cữa? (chỉ “cửa” đúng), sữa – sửa, nghỉ – nghĩ.",
-    "graph_count": "Đổ một nắm đồ chơi ra bàn, cùng con xếp thành hàng theo loại (ô tô một hàng, gấu một hàng) rồi đếm: hàng nào dài nhất là nhiều nhất. Đếm xong đồ nào thì đẩy sang một bên để khỏi đếm lại."
+    "graph_count": "Đổ một nắm đồ chơi ra bàn, cùng con xếp thành hàng theo loại (ô tô một hàng, gấu một hàng) rồi đếm: hàng nào dài nhất là nhiều nhất. Đếm xong đồ nào thì đẩy sang một bên để khỏi đếm lại.",
+    "area_shape": "Xếp các viên gạch lego hoặc ô giấy thành hình chữ nhật: hàng nào cũng dài bằng nhau, không thụt ra thụt vào.",
+    "area_count": "Đếm ô theo từng hàng: 3 ô một hàng, 2 hàng là 3 + 3 = 6 — dẫn tới phép nhân 3 × 2."
   },
   "errorTags": {
     "add_forgot-carry": "Quên nhớ khi cộng",
@@ -231,7 +233,7 @@
     "fraction_part": "Đọc phân số chưa đúng (tử số, mẫu số)",
     "fraction_of": "Tìm một phần mấy của một số chưa đúng",
     "fraction_compare": "So sánh phân số chưa đúng",
-    "area_perimeter": "Tính chu vi chưa đủ các cạnh",
+    "area_perimeter": "Nhầm chu vi với diện tích",
     "area_area": "Tính diện tích chưa đúng (dài × rộng)",
     "area_mixup": "Nhầm chu vi với diện tích",
     "life_family": "Chưa rõ cách gọi người thân, các thế hệ trong gia đình",
@@ -299,7 +301,9 @@
     "place_wrong": "Nhầm vị trí trên – dưới – trong – bên cạnh",
     "tone_mark": "Chọn nhầm dấu thanh khi đặt dấu",
     "tone_hoi-nga": "Nhầm dấu hỏi với dấu ngã",
-    "graph_count": "Đếm chưa đúng khi tô biểu đồ tranh"
+    "graph_count": "Đếm chưa đúng khi tô biểu đồ tranh",
+    "area_shape": "Tô chưa thành một hình chữ nhật",
+    "area_count": "Đếm sai số ô vuông (diện tích)"
   },
   "studio": {
     "tab": "Soạn bài",

@@ -1965,4 +1965,12 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .pg-cell[data-on] { border-style: solid; border-color: #a78bfa; background: #f5f3ff; }
 .pg-cell[data-hint="true"]:not([data-on]) { border-color: #f59e0b; background: #fef3c7; }
 .pg-cell .asset { width: 80%; height: 80%; }
+/* Lưới diện tích */
+.area-grid { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.ag-grid { display: grid; gap: 0; width: min(100%, 420px); border: 2px solid #64748b; background: #fff; }
+.ag-cell { aspect-ratio: 1; min-width: 0; padding: 0; border: 1px solid #cbd5e1; background: #fff; cursor: pointer; }
+.ag-cell[aria-pressed="true"] { background: #93c5fd; border-color: #60a5fa; }
+.ag-cell[data-hint="true"]:not([aria-pressed="true"]) { background: #fef3c7; }
+.area-grid[data-solved] .ag-cell[aria-pressed="true"] { background: #86efac; border-color: #4ade80; }
+.ag-readout { margin: 0; font-weight: 800; color: #1e3a8a; font-size: 1.1rem; }
 

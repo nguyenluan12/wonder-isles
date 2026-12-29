@@ -91,6 +91,14 @@ async function answerUntil(page: Page, done: () => Promise<boolean>, maxTaps = 8
       await page.waitForTimeout(150);
       continue;
     }
+    const areaGrid = page.locator(".area-grid:not([data-solved])").first();
+    if (await areaGrid.isVisible().catch(() => false)) {
+      const [w, h] = ((await areaGrid.getAttribute("data-answer")) ?? "1x1").split("x").map(Number);
+      for (let r = 1; r <= h!; r++) for (let c = 1; c <= w!; c++) await areaGrid.getByRole("button", { name: `Hàng ${r}, cột ${c}`, exact: true }).click({ timeout: 2000 }).catch(() => {});
+      await areaGrid.getByRole("button", { name: "Xong" }).click({ timeout: 2000 }).catch(() => {});
+      await page.waitForTimeout(150);
+      continue;
+    }
     const graph = page.locator(".picture-graph:not([data-solved])").first();
     if (await graph.isVisible().catch(() => false)) {
       // Không biết số đúng: đếm đồ vật theo tên hàng trong cảnh rồi tô.
@@ -547,7 +555,7 @@ test("a 7-year-old reaches Làng Của Em, meets the rooster and learns who “�
   await expect(page.getByRole("heading", { name: "Khám phá xong!" })).toBeVisible();
 });
 
-test("a 9-year-old in Xưởng Thước Đo reads a fraction, then shades 3/4 of a cake — two slices are not enough", async ({ page }) => {
+test("a 9-year-old in Xưởng Thước Đo reads a fraction, shades 3/4 of a cake — two slices are not enough — then colours a rectangle of 6 squares", async ({ page }) => {
   await restoreChild(page, "Vy", 9, ["rung-cong-tru", "bai-hinh-khoi", "nui-nhan-chia", "cho-dong-ho"]);
   await page.getByRole("button", { name: /Đảo Số Học/ }).click();
   await page.getByRole("button", { name: /Xưởng Thước Đo/ }).click();
@@ -562,6 +570,15 @@ test("a 9-year-old in Xưởng Thước Đo reads a fraction, then shades 3/4 of
   await page.getByRole("button", { name: "Xong" }).click();
   await expect(page.getByText("Đã tô 2 / 4 phần")).toBeVisible();
   await page.getByRole("button", { name: "Phần 3", exact: true }).click();
+  await page.getByRole("button", { name: "Xong" }).click();
+  // Lưới diện tích: 5 ô chưa đủ; thêm ô thứ 6 thành hình 2 × 3.
+  await expect(next).toBeVisible();
+  while (await next.isVisible()) await next.click();
+  const grid = page.getByRole("group", { name: "Lưới ô vuông" });
+  for (const [r, c] of [[1, 1], [1, 2], [1, 3], [2, 1], [2, 2]]) await grid.getByRole("button", { name: `Hàng ${r}, cột ${c}`, exact: true }).click();
+  await page.getByRole("button", { name: "Xong" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "Diện tích: 5 ô vuông" })).toBeVisible();
+  await grid.getByRole("button", { name: "Hàng 2, cột 3", exact: true }).click();
   await page.getByRole("button", { name: "Xong" }).click();
   await expect(page.getByRole("heading", { name: "Khám phá xong!" })).toBeVisible();
 });

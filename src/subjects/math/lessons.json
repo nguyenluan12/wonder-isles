@@ -1800,6 +1800,32 @@
             "shape": "circle"
           }
         }
+      },
+      {
+        "type": "say",
+        "text": "Diện tích là số ô vuông bên trong một hình. Hình chữ nhật 2 hàng, mỗi hàng 3 ô thì có 2 × 3 = 6 ô vuông."
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.xuong-thuoc-do.tan.3",
+          "skillId": "math.area",
+          "tier": "tan",
+          "difficulty": 1,
+          "minigame": "area-grid",
+          "prompt": "Tô một hình chữ nhật có diện tích 6 ô vuông nhé! Chạm vào ô để tô, xong thì bấm Xong.",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Diện tích là số ô vuông bên trong hình.",
+            "Tìm hai số nhân với nhau được 6: 2 × 3 hoặc 1 × 6.",
+            "Tô 2 hàng, mỗi hàng 3 ô."
+          ],
+          "payload": {
+            "cols": 6,
+            "rows": 4,
+            "area": 6
+          }
+        }
       }
     ]
   }

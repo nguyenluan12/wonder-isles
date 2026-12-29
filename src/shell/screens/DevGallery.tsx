@@ -64,6 +64,10 @@ export function DevGallery() {
         <BuildDemo seed={2} hintLevel={0} />
         <BuildDemo seed={7} hintLevel={3} />
       </section>
+      <section className="dev-area">
+        <h2>Lưới diện tích</h2>
+        <AreaDemo />
+      </section>
       <section className="dev-graph">
         <h2>Biểu đồ tranh</h2>
         <GraphDemo />
@@ -264,6 +268,12 @@ function BuildDemo({ seed, hintLevel }: { seed: number; hintLevel: 0 | 3 }) {
   const { Component } = getPlugin("shape-build");
   const item = shapeBuildItem("math.shapes", "choi", 5, mulberry32(seed));
   return <Component item={item} tier="choi" hintLevel={hintLevel} onAnswer={() => undefined} />;
+}
+
+function AreaDemo() {
+  const { Component } = getPlugin("area-grid");
+  const item = { id: "dev.area", skillId: "math.area", tier: "tan", difficulty: 4, minigame: "area-grid", prompt: "?", hints: ["", "", ""], payload: { cols: 10, rows: 6, area: 12, perimeter: 16 } };
+  return <Component item={item as never} tier="tan" hintLevel={3} onAnswer={() => undefined} />;
 }
 
 function GraphDemo() {

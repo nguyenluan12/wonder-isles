@@ -46,6 +46,7 @@ import type {
   PlaceItPayloadSchema,
   ToneMarkPayloadSchema,
   PictureGraphPayloadSchema,
+  AreaGridPayloadSchema,
   FloatSinkPayloadSchema,
   ListenChoosePayloadSchema,
   MultipleChoicePayloadSchema,
@@ -102,6 +103,7 @@ export type MeltLabPayload = z.infer<typeof MeltLabPayloadSchema>;
 export type PlaceItPayload = z.infer<typeof PlaceItPayloadSchema>;
 export type ToneMarkPayload = z.infer<typeof ToneMarkPayloadSchema>;
 export type PictureGraphPayload = z.infer<typeof PictureGraphPayloadSchema>;
+export type AreaGridPayload = z.infer<typeof AreaGridPayloadSchema>;
 export type OrderSequencePayload = z.infer<typeof OrderSequencePayloadSchema>;
 export type ListenChoosePayload = z.infer<typeof ListenChoosePayloadSchema>;
 export type FloatSinkPayload = z.infer<typeof FloatSinkPayloadSchema>;
