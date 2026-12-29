@@ -803,12 +803,14 @@
     "wordsShuffle": "🔀 Đổi bảng khác",
     "wordsSheet": "Em khoanh các từ trốn trong bảng (ngang hoặc dọc): {{words}}.",
     "kind_frame": "Khung mười",
-    "help_frame": "Khung 2×5 có sẵn vài chấm, bé thêm chấm cho đủ số — quá 10 thì có hai khung",
-    "problem_frame": "Số chấm có sẵn phải nhỏ hơn tổng cần đạt (tối đa 20).",
-    "pasteEx_frame": "| khung mười: 8 + 5 — hoặc “khung mười: 7” (đặt 7 chấm), “khung mười: 6 → 10” (thêm cho đủ 10)",
+    "help_frame": "Khung 2×5 có sẵn vài chấm, bé thêm chấm cho đủ số — hoặc gạch bớt (phép trừ); quá 10 thì có hai khung",
+    "problem_frame": "Thêm: số có sẵn phải nhỏ hơn tổng cần đạt; bớt: số còn lại phải nhỏ hơn số có sẵn (tối đa 20).",
+    "pasteEx_frame": "| khung mười: 8 + 5 — hoặc “khung mười: 7” (đặt 7 chấm), “khung mười: 6 → 10” (thêm cho đủ 10), “khung mười: 13 − 5” (gạch bớt)",
     "frameGiven": "Có sẵn",
     "frameTarget": "Tổng cần đạt",
-    "mathFrame": "Khung mười (đặt chấm, cho đủ 10, cộng qua 10)"
+    "mathFrame": "Khung mười (đặt chấm, cho đủ 10, cộng qua 10)",
+    "frameTake": "Bớt (phép trừ): bé gạch bớt chấm có sẵn",
+    "frameLeft": "Còn lại"
   },
   "guide": {
     "title": "Góc phụ huynh có gì?",

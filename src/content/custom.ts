@@ -141,10 +141,14 @@ export type CustomMoney = { price: number; notes: number[] };
 export type CustomCount = { counts: number[] };
 export type CustomTrace = { letter: string };
 /** `goalAsset`: hình ở đích khi chép từ ngân hàng (bệnh viện, công viên…); mặc định trường học. */
-export type CustomFrame = { given: number; target: number };
-export const frameOk = (f: CustomFrame | undefined) => !!f && Number.isInteger(f.given) && Number.isInteger(f.target) && f.given >= 0 && f.given < f.target && f.target <= 20;
+/** `take`: phép trừ — có sẵn `given` chấm, bé gạch bớt còn `target`. */
+export type CustomFrame = { given: number; target: number; take?: true };
+export const frameOk = (f: CustomFrame | undefined) =>
+  !!f && Number.isInteger(f.given) && Number.isInteger(f.target) && (f.take ? f.target >= 0 && f.target < f.given && f.given <= 20 : f.given >= 0 && f.given < f.target && f.target <= 20);
 export const framePrompt = (f: CustomFrame) =>
-  f.given === 0
+  f.take
+    ? `${f.given} − ${f.given - f.target} = ? Có ${f.given} chấm. Chạm vào chấm để gạch bớt ${f.given - f.target} chấm${f.given > 10 && f.target < 10 ? " — gạch hết khung sau rồi gạch tiếp ở khung đầu" : ""}.`
+    : f.given === 0
     ? `Đặt ${f.target} chấm vào khung nhé! Chạm vào ô trống, mỗi ô một chấm.`
     : f.target === 10
       ? `Khung có ${f.given} chấm. Thêm chấm cho đủ 10 nhé!`
@@ -694,13 +698,14 @@ function toItemCore(q: CustomQuestion, tier: Tier, skillId: string): Item | null
         ...base,
         promptLang: lang,
         minigame: "ten-frame",
-        hints:
-          f.given === 0
+        hints: f.take
+          ? ["Chạm vào một chấm là gạch nó đi.", `Gạch từng chấm và đếm tới ${f.given - f.target} thì dừng.`, `${f.given} − ${f.given - f.target} = ${f.target}. Gạch ${f.given - f.target} chấm rồi bấm Xong.`]
+          : f.given === 0
             ? ["Mỗi ô chỉ đặt một thôi.", `Vừa chạm vừa đếm to: một, hai, ba… tới ${f.target} thì dừng.`, f.target > 5 ? `Đầy hàng trên là 5, rồi thêm ${f.target - 5} nữa.` : `Đặt ${f.target} ô rồi bấm Xong.`]
             : f.target > 10 && f.given < 10
               ? ["Lấp đầy khung đầu trước: khung đầy là 10.", `${f.given} thêm ${10 - f.given} là 10, còn ${b - (10 - f.given)} chấm đặt sang khung sau.`, `${f.given} + ${b} = ${f.target}. Thêm ${b} chấm rồi bấm Xong.`]
               : [`Khung có sẵn ${f.given} chấm — đếm tiếp từ ${f.given}.`, f.target === 10 ? "Khung đầy là 10: đếm xem còn mấy ô trống." : `Đếm tiếp: ${f.given + 1}, ${f.given + 2}…`, `${f.given} + ${b} = ${f.target}. Thêm ${b} chấm rồi bấm Xong.`],
-        payload: { frames: f.target > 10 ? 2 : 1, given: f.given, target: f.target, ...(q.image ? { asset: q.image } : {}), ...en },
+        payload: { frames: Math.max(f.target, f.given) > 10 ? 2 : 1, given: f.given, target: f.target, ...(f.take ? { take: true as const } : {}), ...(q.image ? { asset: q.image } : {}), ...en },
       };
     }
     case "words": {
@@ -1056,7 +1061,7 @@ const LINE_PART = /^tia\s*số\s*:\s*(\d{1,5})$/iu;
 /** "thí nghiệm: nổi / khúc gỗ", "không hút / nhẫn vàng", "tan chảy / cây nến / gần lửa". */
 const LAB_PART = /^thí\s*nghiệm\s*:\s*(nổi|chìm|hút|không\s*hút|tan(?:\s*chảy)?|không\s*tan(?:\s*chảy)?|trong\s*suốt|chắn\s*sáng|dẫn\s*điện|không\s*dẫn\s*điện)\s*\/\s*([^/]+?)(?:\s*\/\s*(gần\s*lửa|dưới\s*nắng))?$/iu;
 /** "khung mười: 8 + 5" | "khung mười: 7" | "khung mười: 6 → 10" (thêm cho đủ). */
-const FRAME_PART = /^khung\s*m[ưu][ờo]i\s*:\s*(\d+)(?:\s*(\+|→|->)\s*(\d+))?$/iu;
+const FRAME_PART = /^khung\s*m[ưu][ờo]i\s*:\s*(\d+)(?:\s*(\+|→|->|−|-)\s*(\d+))?$/iu;
 /** "tìm chữ: mèo, vịt, thỏ" — bảng vuông vừa từ dài nhất. */
 const WORDS_PART = /^tìm\s*chữ\s*:\s*(.+)$/iu;
 /** "lập trình: 4x3; thỏ 3,1; cà rốt 1,4; đá 2,2 3,3" — hàng, cột tính từ 1. */
@@ -1227,7 +1232,9 @@ export function parsePastedQuestions(text: string, set?: { setId: string; setNam
     const frameM = rest.length === 1 && !codeM && !wordsM ? FRAME_PART.exec(rest[0]!) : null;
     if (frameM) {
       const a = Number(frameM[1]);
-      const frame: CustomFrame = !frameM[2] ? { given: 0, target: a } : frameM[2] === "+" ? { given: a, target: a + Number(frameM[3]) } : { given: a, target: Number(frameM[3]) };
+      const op = frameM[2];
+      const b = Number(frameM[3]);
+      const frame: CustomFrame = !op ? { given: 0, target: a } : op === "+" ? { given: a, target: a + b } : op === "−" || op === "-" ? { given: a, target: a - b, take: true } : { given: a, target: b };
       q = { ...base, prompt: prompt || framePrompt(frame), kind: "frame", answers: [], frame };
     } else if (wordsM) {
       const list = wordsM[1]!.split(/[,;]/).map((x) => x.trim()).filter(Boolean);
@@ -1468,7 +1475,7 @@ const SharedQuestionSchema = z.object({
   line: z.object({ min: z.number(), max: z.number(), step: z.number(), target: z.number() }).optional(),
   spell: z.object({ letters: z.array(z.string().max(3)).max(8), distractors: z.array(z.string().max(3)).max(4) }).optional(),
   fraction: z.object({ parts: z.number(), num: z.number(), den: z.number(), shape: z.enum(["circle", "bar"]) }).optional(),
-  frame: z.object({ given: z.number().int(), target: z.number().int() }).optional(),
+  frame: z.object({ given: z.number().int(), target: z.number().int(), take: z.literal(true).optional() }).optional(),
   words: z.object({ list: z.array(z.string().max(20)).max(5), size: z.number().int(), seed: z.number().int() }).optional(),
   code: z.object({ cols: z.number().int(), rows: z.number().int(), start: z.tuple([z.number().int(), z.number().int()]), goal: z.tuple([z.number().int(), z.number().int()]), walls: z.array(z.tuple([z.number().int(), z.number().int()])).max(30), scene: z.literal("school").optional() }).optional(),
   spot: z.object({ cols: z.number().int(), rows: z.number().int(), diffs: z.number().int(), theme: z.enum(["shapes", "animals", "fruits", "toys", "letters"]), seed: z.number().int() }).optional(),

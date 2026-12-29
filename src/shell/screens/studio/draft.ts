@@ -84,7 +84,7 @@ export type Draft = {
   /** Tìm chữ: các từ gõ cách nhau bằng dấu phẩy; `seed` cố định bảng. */
   words: { text: string; seed: number };
   /** Khung mười: số chấm có sẵn và tổng cần đạt. */
-  frame: { given: number; target: number };
+  frame: { given: number; target: number; take: boolean };
   /** Tìm quy luật: các ô gõ liền, ngăn bằng dấu phẩy; `gap` = ô bị ẩn. */
   pattern: { cells: string; gap: number };
   image: string | null;
@@ -144,7 +144,7 @@ export const emptyDraft = (kind: CustomKind = "choice"): Draft => ({
   calendar: { year: 2027, month: 1, ask: { kind: "weekday", day: 15 } },
   share: { total: 12, groups: 3, name: "" },
   size: { count: 3, order: "small-first", tower: false, name: "" },
-  frame: { given: 6, target: 10 },
+  frame: { given: 6, target: 10, take: false },
   words: { text: "", seed: Math.floor(Math.random() * 100000) },
   code: { cols: 4, rows: 3, start: [2, 0], goal: [0, 3], walls: [[1, 1], [2, 2]] },
   spot: { cols: 3, rows: 3, diffs: 2, theme: "animals", seed: Math.floor(Math.random() * 100000) },
@@ -225,8 +225,10 @@ function draftToQuestionText(d: Draft): Omit<CustomQuestion, "id"> {
       const shadow: CustomShadow = { sun: d.shadow.sun, ...(d.shadow.ask === "sun" ? { ask: "sun" as const } : {}), ...(d.image ? { name } : {}) };
       return { kind: "shadow", prompt: prompt || shadowPrompt(shadow, name), answers: [], ...image, shadow };
     }
-    case "frame":
-      return { kind: "frame", prompt: prompt || framePrompt(d.frame), answers: [], ...image, frame: { ...d.frame } };
+    case "frame": {
+      const frame = { given: d.frame.given, target: d.frame.target, ...(d.frame.take ? { take: true as const } : {}) };
+      return { kind: "frame", prompt: prompt || framePrompt(frame), answers: [], ...image, frame };
+    }
     case "words": {
       const list = d.words.text.split(/[,;]/).map((x) => x.trim()).filter(Boolean);
       return { kind: "words", prompt: prompt || WORDS_PROMPT, answers: [], words: { list, size: wordsSize(list), seed: d.words.seed } };
@@ -371,7 +373,7 @@ export function questionToDraft(q: CustomQuestion): Draft {
       if (q.calendar) d.calendar = structuredClone(q.calendar);
       break;
     case "frame":
-      if (q.frame) d.frame = { ...q.frame };
+      if (q.frame) d.frame = { given: q.frame.given, target: q.frame.target, take: !!q.frame.take };
       break;
     case "words":
       if (q.words) d.words = { text: q.words.list.join(", "), seed: q.words.seed };
@@ -459,7 +461,7 @@ export function answerSummary(q: CustomQuestion): string {
     case "tone":
       return q.tone?.word ?? "";
     case "frame":
-      return q.frame ? (q.frame.given ? `${q.frame.given} → ${q.frame.target}` : String(q.frame.target)) : "";
+      return q.frame ? (q.frame.take ? `${q.frame.given} − ${q.frame.given - q.frame.target}` : q.frame.given ? `${q.frame.given} → ${q.frame.target}` : String(q.frame.target)) : "";
     case "words":
       return q.words ? q.words.list.join(", ") : "";
     case "code":

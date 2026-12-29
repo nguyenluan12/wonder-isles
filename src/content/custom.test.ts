@@ -1554,6 +1554,16 @@ describe("ten-frame questions", () => {
     expect(apples.payload).toMatchObject({ asset: "apple" });
   });
 
+  it("can take away: `| khung mười: 13 − 5` crosses out counters on two frames", () => {
+    const r = parsePastedQuestions("| khung mười: 13 − 5\n| khung mười: 7 - 2");
+    expect(r.questions.map((q) => q.frame)).toEqual([{ given: 13, target: 8, take: true }, { given: 7, target: 5, take: true }]);
+    expect(r.questions[0]!.prompt).toMatch(/13 − 5/);
+    const item = previewItem(r.questions[0]!)!;
+    expect(item.payload).toMatchObject({ frames: 2, given: 13, target: 8, take: true });
+    expect(validateItem(item).ok).toBe(true);
+    expect(questionProblem(fq({ given: 4, target: 6, take: true }, { prompt: "x" }))).toBe("frame");
+  });
+
   it("needs given < target ≤ 20", () => {
     expect(questionProblem(fq({ given: 5, target: 5 }, { prompt: "x" }))).toBe("frame");
     expect(questionProblem(fq({ given: 3, target: 21 }, { prompt: "x" }))).toBe("frame");

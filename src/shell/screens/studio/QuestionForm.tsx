@@ -730,9 +730,17 @@ function FrameFields({ draft, setDraft, question }: { draft: Draft; setDraft(d: 
   return (
     <>
       <div className="studio-ruler">
-        {num(t("studio.frameGiven"), f.given, 0, 19, (given) => setDraft({ ...draft, frame: { ...f, given } }))}
-        {num(t("studio.frameTarget"), f.target, 1, 20, (target) => setDraft({ ...draft, frame: { ...f, target } }))}
+        {num(t("studio.frameGiven"), f.given, f.take ? 1 : 0, f.take ? 20 : 19, (given) => setDraft({ ...draft, frame: { ...f, given } }))}
+        {num(t(f.take ? "studio.frameLeft" : "studio.frameTarget"), f.target, f.take ? 0 : 1, f.take ? 19 : 20, (target) => setDraft({ ...draft, frame: { ...f, target } }))}
       </div>
+      <label className="studio-check">
+        <input
+          type="checkbox"
+          checked={f.take}
+          onChange={(e) => setDraft({ ...draft, frame: e.target.checked ? { given: Math.max(f.given, f.target), target: Math.min(f.given, f.target), take: true } : { given: Math.min(f.given, f.target), target: Math.max(f.given, f.target), take: false } })}
+        />
+        {t("studio.frameTake")}
+      </label>
       {item && plugin ? (
         <div className="studio-build-preview">
           <plugin.Component key={JSON.stringify(item.payload)} item={item} tier="choi" hintLevel={0} onAnswer={() => undefined} />

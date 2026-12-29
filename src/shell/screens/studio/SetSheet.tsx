@@ -141,7 +141,7 @@ export function SetSheet({ set, onClose }: { set: CustomSet; onClose(): void }) 
               {q.kind === "words" && q.words && <WordsSheet q={q} />}
               {q.kind === "frame" && q.frame && (
                 <div className="sheet-frames" aria-hidden="true">
-                  {Array.from({ length: q.frame.target > 10 ? 2 : 1 }, (_, f) => (
+                  {Array.from({ length: Math.max(q.frame.target, q.frame.given) > 10 ? 2 : 1 }, (_, f) => (
                     <div key={f} className="sheet-frame">
                       {Array.from({ length: 10 }, (_, k) => (
                         <span key={k}>{f * 10 + k < q.frame!.given ? "●" : ""}</span>

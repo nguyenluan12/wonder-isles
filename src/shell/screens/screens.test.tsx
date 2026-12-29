@@ -929,6 +929,14 @@ describe("question studio", () => {
     fireEvent.click(screen.getByRole("button", { name: "Thêm câu hỏi" }));
     await waitFor(() => expect(store.getState().customQuestions).toHaveLength(1));
     expect(store.getState().customQuestions[0]).toMatchObject({ kind: "frame", frame: { given: 8, target: 13 }, prompt: expect.stringMatching(/8 \+ 5/) });
+    fireEvent.click(await screen.findByRole("radio", { name: /^Khung mười/ }));
+    fireEvent.click(screen.getByRole("checkbox", { name: /Bớt/ }));
+    fireEvent.change(screen.getByLabelText("Có sẵn"), { target: { value: "13" } });
+    fireEvent.change(screen.getByLabelText("Còn lại"), { target: { value: "8" } });
+    expect(document.querySelectorAll(".studio-build-preview .tf-cell")).toHaveLength(20);
+    fireEvent.click(screen.getByRole("button", { name: "Thêm câu hỏi" }));
+    await waitFor(() => expect(store.getState().customQuestions).toHaveLength(2));
+    expect(store.getState().customQuestions[1]).toMatchObject({ frame: { given: 13, target: 8, take: true }, prompt: expect.stringMatching(/13 − 5/) });
   });
 
   it("writes a word-search question: words in, a playable grid, another grid on demand", async () => {
