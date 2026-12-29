@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { questionProblem } from "../../../content/custom";
-import { AREA_SKILL, BALANCE_SKILL, CALENDAR_SKILL, SHARE_SKILL, BUILD_SKILL, CHART_SKILL, CLOCK_SKILL, FRACTION_SKILL, GRAPH_SKILL, MATH_LEVELS, mathQuestions, MONEY_SKILL, RULER_SKILL } from "./mathSet";
+import { previewItem, questionProblem } from "../../../content/custom";
+import { AREA_SKILL, BALANCE_SKILL, CALENDAR_SKILL, SHARE_SKILL, SIZE_SKILL, SPOT_SKILL, BUILD_SKILL, CHART_SKILL, CLOCK_SKILL, FRACTION_SKILL, GRAPH_SKILL, MATH_LEVELS, mathQuestions, MONEY_SKILL, RULER_SKILL } from "./mathSet";
 
 describe("mathQuestions", () => {
   it("makes ready-to-play number questions at the chosen level, all different", () => {
@@ -139,6 +139,28 @@ describe("mathQuestions", () => {
       expect(q.image).toBeTruthy();
     }
     expect(easy.every((q) => q.share!.total % q.share!.groups === 0)).toBe(true);
+  });
+
+  it("makes spot-the-difference questions, bigger pictures with more differences at higher levels, each picture different", () => {
+    const easy = mathQuestions({ skillId: SPOT_SKILL, level: 0, count: 6, kind: "number", seed: 5 });
+    const hard = mathQuestions({ skillId: SPOT_SKILL, level: 4, count: 6, kind: "number", seed: 5 });
+    expect(easy).toHaveLength(6);
+    for (const q of [...easy, ...hard]) expect(questionProblem({ id: "x", ...q })).toBeNull();
+    expect(easy.every((q) => q.spot!.cols * q.spot!.rows === 4 && q.spot!.diffs === 1)).toBe(true);
+    expect(hard.every((q) => q.spot!.diffs >= 3)).toBe(true);
+    expect(new Set(easy.map((q) => JSON.stringify(previewItem({ id: "x", ...q })!.payload))).size).toBe(6);
+    expect(new Set(easy.map((q) => q.spot!.theme)).size).toBeGreaterThan(1);
+  });
+
+  it("makes size-order questions: three things smallest first at level 1, towers and up to five things later", () => {
+    const easy = mathQuestions({ skillId: SIZE_SKILL, level: 0, count: 6, kind: "number", seed: 6 });
+    const hard = mathQuestions({ skillId: SIZE_SKILL, level: 4, count: 6, kind: "number", seed: 6 });
+    expect(easy).toHaveLength(6);
+    expect(hard).toHaveLength(6);
+    for (const q of [...easy, ...hard]) expect(questionProblem({ id: "x", ...q })).toBeNull();
+    expect(easy.every((q) => q.size!.count === 3 && q.size!.order === "small-first" && !q.size!.tower)).toBe(true);
+    expect(easy.every((q) => q.image)).toBe(true);
+    expect(hard.some((q) => q.size!.count >= 4)).toBe(true);
   });
 
   it("makes calendar questions, all different and valid, finding a first or last weekday only from level 3", () => {

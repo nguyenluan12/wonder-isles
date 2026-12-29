@@ -760,7 +760,9 @@
     "spotTheme_fruits": "Hoa quả",
     "spotTheme_toys": "Đồ chơi",
     "spotShuffle": "🔀 Đổi tranh khác",
-    "spotSheet": "Em khoanh {{n}} chỗ khác nhau ở tranh bên phải."
+    "spotSheet": "Em khoanh {{n}} chỗ khác nhau ở tranh bên phải.",
+    "mathSize": "Xếp lớn nhỏ (Mầm)",
+    "mathSpot": "Tìm điểm khác (quan sát)"
   },
   "guide": {
     "title": "Góc phụ huynh có gì?",

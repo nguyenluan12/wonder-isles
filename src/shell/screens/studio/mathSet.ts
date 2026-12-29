@@ -15,8 +15,10 @@ import { pictureGraphItem } from "../../../subjects/math/graph";
 import { areaGridItem } from "../../../subjects/math/areagrid";
 import { calendarItem } from "../../../subjects/math/calendar";
 import { shareItem } from "../../../subjects/math/share";
-import type { AreaGridPayload, BalanceWeighPayload, CalendarReadPayload, ShareEqualPayload, FractionShadePayload, HundredChartPayload, PictureGraphPayload, ShapeBuildPayload } from "../../../content/types";
-import { areaOk, areaPrompt, buildOk, calendarOk, calendarPrompt, shareOk, sharePrompt, buildPrompt, GRAPH_PROMPT, graphOk } from "../../../content/custom";
+import { sizeOrderItem } from "../../../subjects/math/sizeorder";
+import { SPOT_THEME_IDS } from "../../../content/spot";
+import type { AreaGridPayload, BalanceWeighPayload, CalendarReadPayload, ShareEqualPayload, SizeOrderPayload, FractionShadePayload, HundredChartPayload, PictureGraphPayload, ShapeBuildPayload } from "../../../content/types";
+import { areaOk, areaPrompt, buildOk, calendarOk, calendarPrompt, shareOk, sharePrompt, sizeOk, sizePrompt, spotOk, spotPrompt, type CustomSize, type CustomSpot, buildPrompt, GRAPH_PROMPT, graphOk } from "../../../content/custom";
 import { fractionOk, fractionPrompt } from "../../../content/fraction";
 
 /** Các mức đề Toán tự động, từ dễ tới khó (dải tuổi + độ khó của bộ sinh). */
@@ -210,6 +212,54 @@ function shareQuestions(level: number, count: number, seed: number): Omit<Custom
   return out;
 }
 
+/** Lựa chọn "Tìm điểm khác": lưới và số chỗ khác tăng theo mức (2×2 một chỗ → 4×3 bốn chỗ); chủ đề hình xoay vòng; mỗi câu một tranh. */
+export const SPOT_SKILL = "spot";
+const SPOT_LEVELS = [
+  [2, 2, 1],
+  [3, 2, 2],
+  [3, 3, 2],
+  [3, 3, 3],
+  [4, 3, 4],
+] as const;
+
+function spotQuestions(level: number, count: number, seed: number): Omit<CustomQuestion, "id">[] {
+  const [cols, rows, diffs] = SPOT_LEVELS[Math.min(Math.max(level, 0), 4)]!;
+  const rng = mulberry32(seed ^ 0x73706f);
+  const themes = shuffle(rng, SPOT_THEME_IDS);
+  const seeds = new Set<number>();
+  while (seeds.size < count) seeds.add(Math.floor(rng() * 100000));
+  return [...seeds]
+    .map((s, i): Omit<CustomQuestion, "id"> => {
+      const spot: CustomSpot = { cols, rows, diffs, theme: themes[i % themes.length]!, seed: s };
+      return { kind: "spot", prompt: spotPrompt(diffs), answers: [], spot };
+    })
+    .filter((q) => spotOk(q.spot));
+}
+
+/** Lựa chọn "Xếp lớn nhỏ": từ bộ sinh của Toán Mầm (mức 1: ba vật từ nhỏ đến lớn; sau đó thêm chiều ngược, tháp khối, tới 5 vật). Không trùng câu. */
+export const SIZE_SKILL = "size";
+
+function sizeQuestions(level: number, count: number, seed: number): Omit<CustomQuestion, "id">[] {
+  const difficulty = (Math.min(Math.max(level, 0), 4) + 1) as Difficulty;
+  const rng = mulberry32(seed ^ 0x73697a);
+  const out: Omit<CustomQuestion, "id">[] = [];
+  const seen = new Set<string>();
+  for (let tries = 0; out.length < count && tries < count * 60; tries++) {
+    const p = sizeOrderItem("math.length", difficulty, rng).payload as SizeOrderPayload;
+    const tower = p.style === "tower";
+    const size: CustomSize = { count: p.sizes.length, order: p.order, ...(tower ? { tower: true } : { name: p.name }) };
+    const key = JSON.stringify(size);
+    if (seen.has(key) || !sizeOk(size)) continue;
+    seen.add(key);
+    out.push({ kind: "size", prompt: sizePrompt(size), answers: [], ...(tower ? {} : { image: p.asset }), size });
+  }
+  if (out.length < count) {
+    // Mức 1 chỉ có 6 vật × một chiều: lặp lại khi cần nhiều câu hơn.
+    for (let i = 0; out.length < count && out.length > 0; i++) out.push(structuredClone(out[i]!));
+  }
+  return out;
+}
+
 const GOODS = [
   { asset: "candy", name: "gói kẹo" },
   { asset: "bread", name: "ổ bánh mì" },
@@ -279,6 +329,8 @@ export function mathQuestions({ skillId, level, count, kind, seed }: MathRequest
   if (skillId === AREA_SKILL) return areaQuestions(level, count, seed);
   if (skillId === CALENDAR_SKILL) return calendarQuestions(level, count, seed);
   if (skillId === SHARE_SKILL) return shareQuestions(level, count, seed);
+  if (skillId === SPOT_SKILL) return spotQuestions(level, count, seed);
+  if (skillId === SIZE_SKILL) return sizeQuestions(level, count, seed);
   const { tier, difficulty } = MATH_LEVELS[level] ?? MATH_LEVELS[0]!;
   const rng = mulberry32(seed ^ 0x6d61);
   // Phiếu in dồn câu thước xuống cuối — đề trên máy thì trộn lại để câu thước nằm xen giữa.
