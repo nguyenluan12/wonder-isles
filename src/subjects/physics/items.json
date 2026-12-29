@@ -22821,5 +22821,393 @@
       },
       "ask": "sun"
     }
+  },
+  {
+    "id": "ph4.tan.048",
+    "skillId": "phys.density",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "float-sink-lab",
+    "prompt": "Quả dưa hấu to và nặng thả vào bể nước sẽ nổi hay chìm?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nặng chưa chắc đã chìm: quan trọng là vật nặng hơn hay nhẹ hơn nước cùng thể tích.",
+      "Ruột dưa hấu nhiều nước và có chỗ xốp, vỏ dày giữ không khí.",
+      "Quả dưa hấu nổi. Chạm nút Nổi nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "watermelon",
+        "name": "Quả dưa hấu"
+      },
+      "floats": true,
+      "misconceptionTag": "physics.heavy-always-sinks"
+    }
+  },
+  {
+    "id": "ph4.tan.049",
+    "skillId": "phys.density",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "float-sink-lab",
+    "prompt": "Đồng xu bé tí thả vào cốc nước sẽ nổi hay chìm?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhỏ chưa chắc đã nổi.",
+      "Đồng xu làm bằng kim loại đặc, nặng hơn nước cùng thể tích.",
+      "Đồng xu chìm. Chạm nút Chìm nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "coin",
+        "name": "Đồng xu"
+      },
+      "floats": false,
+      "misconceptionTag": "physics.small-always-floats"
+    }
+  },
+  {
+    "id": "ph4.tan.050",
+    "skillId": "phys.density",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "float-sink-lab",
+    "prompt": "Cây nến thả vào chậu nước sẽ nổi hay chìm?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nến làm bằng sáp.",
+      "Sáp nhẹ hơn nước cùng thể tích.",
+      "Cây nến nổi. Chạm nút Nổi nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "candle",
+        "name": "Cây nến"
+      },
+      "floats": true,
+      "misconceptionTag": "physics.heavy-always-sinks"
+    }
+  },
+  {
+    "id": "ph4.tan.051",
+    "skillId": "phys.density",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "float-sink-lab",
+    "prompt": "Quả táo thả vào chậu nước sẽ nổi hay chìm?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Trong quả táo có nhiều khoảng không khí nhỏ.",
+      "Táo nhẹ hơn nước cùng thể tích.",
+      "Quả táo nổi. Chạm nút Nổi nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "apple",
+        "name": "Quả táo"
+      },
+      "floats": true,
+      "misconceptionTag": "physics.heavy-always-sinks"
+    }
+  },
+  {
+    "id": "ph4.tan.052",
+    "skillId": "phys.density",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "float-sink-lab",
+    "prompt": "Quả cam còn vỏ thì nổi. Bóc hết vỏ rồi thả vào nước, quả cam sẽ nổi hay chìm?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vỏ cam xốp, chứa nhiều bọt khí nhỏ như chiếc phao.",
+      "Bóc vỏ đi là mất “phao” — múi cam nặng hơn nước cùng thể tích.",
+      "Quả cam đã bóc vỏ chìm. Chạm nút Chìm nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "orange",
+        "name": "Quả cam đã bóc vỏ"
+      },
+      "floats": false,
+      "misconceptionTag": "physics.small-always-floats"
+    }
+  },
+  {
+    "id": "ph4.tan.053",
+    "skillId": "phys.density",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "float-sink-lab",
+    "prompt": "Chiếc chìa khóa nhỏ thả vào chậu nước sẽ nổi hay chìm?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nhỏ chưa chắc đã nổi.",
+      "Chìa khóa làm bằng kim loại đặc.",
+      "Chiếc chìa khóa chìm. Chạm nút Chìm nhé!"
+    ],
+    "payload": {
+      "object": {
+        "asset": "key",
+        "name": "Chiếc chìa khóa"
+      },
+      "floats": false,
+      "misconceptionTag": "physics.small-always-floats"
+    }
+  },
+  {
+    "id": "ph4.choi.027",
+    "skillId": "phys.materials",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "sort-bins",
+    "prompt": "Mỗi đồ vật làm bằng gì? Xếp vào đúng nhóm!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem đồ vật cứng, ấm hay lạnh khi sờ, có bóng loáng không.",
+      "Bàn ghế thường bằng gỗ; thìa, nồi bằng kim loại; chai, xô bằng nhựa.",
+      "Gỗ: cái ghế, đôi đũa tre · Kim loại: chiếc thìa, chìa khóa · Nhựa: chai nước, cái xô"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "go",
+          "label": "Gỗ, tre"
+        },
+        {
+          "id": "kl",
+          "label": "Kim loại"
+        },
+        {
+          "id": "nhua",
+          "label": "Nhựa"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "chair",
+            "text": "Cái ghế gỗ"
+          },
+          "bin": "go"
+        },
+        {
+          "card": {
+            "text": "Đôi đũa tre"
+          },
+          "bin": "go"
+        },
+        {
+          "card": {
+            "asset": "spoon",
+            "text": "Chiếc thìa"
+          },
+          "bin": "kl"
+        },
+        {
+          "card": {
+            "asset": "key",
+            "text": "Chìa khóa"
+          },
+          "bin": "kl"
+        },
+        {
+          "card": {
+            "asset": "bottle",
+            "text": "Chai nước"
+          },
+          "bin": "nhua"
+        },
+        {
+          "card": {
+            "text": "Cái xô nhựa"
+          },
+          "bin": "nhua"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph4.choi.028",
+    "skillId": "phys.materials",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "drag-match",
+    "prompt": "Nối mỗi đặc điểm với vật liệu đúng:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ về một đồ vật làm bằng vật liệu đó.",
+      "Cửa sổ kính trong suốt nhưng dễ vỡ; khăn len mềm và ấm.",
+      "Trong suốt, dễ vỡ → thủy tinh · Mềm, ấm → len, vải · Nhẹ, không thấm nước → nhựa"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "Trong suốt, dễ vỡ"
+          },
+          "right": {
+            "asset": "window",
+            "text": "Thủy tinh"
+          }
+        },
+        {
+          "left": {
+            "text": "Mềm, giữ ấm"
+          },
+          "right": {
+            "asset": "scarf",
+            "text": "Len, vải"
+          }
+        },
+        {
+          "left": {
+            "text": "Nhẹ, không thấm nước"
+          },
+          "right": {
+            "asset": "bottle",
+            "text": "Nhựa"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph4.choi.029",
+    "skillId": "phys.materials",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "pick-all",
+    "prompt": "Chọn TẤT CẢ đồ vật làm bằng vải, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vải mềm, may được, gấp lại được.",
+      "Áo, tất, khăn là đồ vải.",
+      "Chọn: chiếc áo, chiếc tất, khăn quàng."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "asset": "shirt",
+          "text": "Chiếc áo",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "asset": "spoon",
+          "text": "Chiếc thìa",
+          "ok": false
+        },
+        {
+          "id": "c2",
+          "asset": "sock",
+          "text": "Chiếc tất",
+          "ok": true
+        },
+        {
+          "id": "c3",
+          "asset": "scarf",
+          "text": "Khăn quàng",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "asset": "chair",
+          "text": "Cái ghế gỗ",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph4.tan.054",
+    "skillId": "phys.materials",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Vật liệu nào có sẵn trong tự nhiên, vật liệu nào do con người làm ra?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật liệu tự nhiên lấy thẳng từ cây cối, đất đá, con vật.",
+      "Gỗ, bông, đá có sẵn; nhựa, thủy tinh, ni-lông do nhà máy làm ra.",
+      "Tự nhiên: gỗ, bông, đá · Nhân tạo: nhựa, thủy tinh, túi ni-lông"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "tn",
+          "label": "Tự nhiên"
+        },
+        {
+          "id": "nt",
+          "label": "Con người làm ra"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "log",
+            "text": "Gỗ"
+          },
+          "bin": "tn"
+        },
+        {
+          "card": {
+            "text": "Bông"
+          },
+          "bin": "tn"
+        },
+        {
+          "card": {
+            "asset": "stone",
+            "text": "Đá"
+          },
+          "bin": "tn"
+        },
+        {
+          "card": {
+            "asset": "bottle",
+            "text": "Nhựa"
+          },
+          "bin": "nt"
+        },
+        {
+          "card": {
+            "asset": "window",
+            "text": "Thủy tinh"
+          },
+          "bin": "nt"
+        },
+        {
+          "card": {
+            "text": "Túi ni-lông"
+          },
+          "bin": "nt"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph4.tan.055",
+    "skillId": "phys.materials",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Giấy được làm từ gỗ. Xếp các bước làm giấy theo đúng thứ tự:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bắt đầu từ cây trong rừng trồng.",
+      "Gỗ được nghiền nát thành bột trước khi ép.",
+      "Chặt gỗ từ rừng trồng → Nghiền gỗ thành bột giấy → Ép bột thành tấm mỏng → Phơi khô, cuộn thành giấy"
+    ],
+    "payload": {
+      "tokens": [
+        "Chặt gỗ từ rừng trồng",
+        "Nghiền gỗ thành bột giấy",
+        "Ép bột thành tấm mỏng",
+        "Phơi khô, cuộn thành giấy"
+      ],
+      "lang": "vi-VN"
+    }
   }
 ]
