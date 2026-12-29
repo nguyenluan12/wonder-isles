@@ -22066,5 +22066,636 @@
         }
       ]
     }
+  },
+  {
+    "id": "life.mam.396",
+    "skillId": "life.kindness",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "sort-bins",
+    "prompt": "Việc nào làm bạn vui, việc nào làm bạn buồn? Xếp vào đúng chỗ nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem nếu bạn làm vậy với em, em thấy thế nào.",
+      "Ôm, chia đồ là làm bạn vui; giật đồ làm bạn buồn.",
+      "Tử tế: ôm bạn, cho bạn mượn bút màu · Chưa tốt: giật bóng, vứt rác bừa"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "nen",
+          "label": "Tử tế",
+          "asset": "ui-check"
+        },
+        {
+          "id": "khong",
+          "label": "Chưa tốt",
+          "asset": "ui-cross"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "hug",
+            "text": "Ôm bạn khi bạn buồn"
+          },
+          "bin": "nen",
+          "errorTag": "life.friends"
+        },
+        {
+          "card": {
+            "asset": "crayon",
+            "text": "Cho bạn mượn bút màu"
+          },
+          "bin": "nen",
+          "errorTag": "life.friends"
+        },
+        {
+          "card": {
+            "asset": "ball",
+            "text": "Giật bóng của bạn"
+          },
+          "bin": "khong",
+          "errorTag": "life.friends"
+        },
+        {
+          "card": {
+            "asset": "trash",
+            "text": "Vứt rác ra sân"
+          },
+          "bin": "khong",
+          "errorTag": "life.friends"
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.mam.397",
+    "skillId": "life.kindness",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "pick-all",
+    "prompt": "Bé nào đang giúp đỡ người khác? Chạm vào TẤT CẢ, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Giúp đỡ là làm việc tốt cho người khác.",
+      "Quét nhà giúp mẹ, dắt bà, cho em bé chơi cùng.",
+      "Chọn: Quét nhà giúp mẹ, Đỡ bà đi chậm, Cho em bé chơi gấu."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "asset": "broom",
+          "text": "Quét nhà giúp mẹ",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "asset": "grandma",
+          "text": "Đỡ bà đi chậm",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "asset": "feel-angry",
+          "text": "Hét vào mặt bạn",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "asset": "teddy",
+          "text": "Cho em bé chơi gấu",
+          "ok": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.mam.398",
+    "skillId": "life.kindness",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "drag-match",
+    "prompt": "Bạn đang gặp chuyện gì? Ghép với việc tử tế em có thể làm!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem bạn cần gì nhất lúc đó.",
+      "Bạn ngã thì đỡ bạn dậy; bạn buồn thì ôm bạn.",
+      "Bạn bị ngã → Đỡ bạn dậy · Bạn đang buồn → Ôm bạn · Bạn quên bút → Cho bạn mượn"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "Bạn bị ngã"
+          },
+          "right": {
+            "asset": "bandage",
+            "text": "Đỡ bạn dậy"
+          }
+        },
+        {
+          "left": {
+            "text": "Bạn đang buồn"
+          },
+          "right": {
+            "asset": "hug",
+            "text": "Ôm bạn"
+          }
+        },
+        {
+          "left": {
+            "text": "Bạn quên bút"
+          },
+          "right": {
+            "asset": "pencil",
+            "text": "Cho bạn mượn"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.choi.393",
+    "skillId": "life.kindness",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "sort-bins",
+    "prompt": "Lời nói nào tử tế, lời nói nào chưa tốt?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Lời tử tế làm người nghe thấy vui và được tôn trọng.",
+      "“Cảm ơn”, “Xin lỗi”, “Bạn chơi cùng không?” là lời tử tế.",
+      "Tử tế: Cảm ơn bạn, Bạn chơi cùng mình nhé, Mình xin lỗi · Chưa tốt: Đồ chậm chạp, Tránh ra"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "nen",
+          "label": "Tử tế",
+          "asset": "ui-check"
+        },
+        {
+          "id": "khong",
+          "label": "Chưa tốt",
+          "asset": "ui-cross"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "text": "“Cảm ơn bạn!”"
+          },
+          "bin": "nen",
+          "errorTag": "life.manners"
+        },
+        {
+          "card": {
+            "text": "“Bạn chơi cùng mình nhé?”"
+          },
+          "bin": "nen",
+          "errorTag": "life.manners"
+        },
+        {
+          "card": {
+            "text": "“Mình xin lỗi.”"
+          },
+          "bin": "nen",
+          "errorTag": "life.manners"
+        },
+        {
+          "card": {
+            "text": "“Đồ chậm chạp!”"
+          },
+          "bin": "khong",
+          "errorTag": "life.manners"
+        },
+        {
+          "card": {
+            "text": "“Tránh ra!”"
+          },
+          "bin": "khong",
+          "errorTag": "life.manners"
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.choi.394",
+    "skillId": "life.kindness",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "order-sequence",
+    "prompt": "Bạn mới vào lớp, chưa quen ai. Xếp các bước làm quen với bạn:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bắt đầu bằng nụ cười và lời chào.",
+      "Chào và giới thiệu tên mình trước, rồi hỏi tên bạn.",
+      "Mỉm cười → Chào bạn → Nói tên mình → Hỏi tên bạn → Rủ bạn chơi"
+    ],
+    "payload": {
+      "tokens": [
+        "Mỉm cười với bạn",
+        "Chào bạn",
+        "Nói tên mình",
+        "Hỏi tên bạn",
+        "Rủ bạn cùng chơi"
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "life.choi.395",
+    "skillId": "life.kindness",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "pick-all",
+    "prompt": "Bạn Na bị các bạn trêu vì đeo kính. Em có thể làm gì? Chọn TẤT CẢ cách tốt, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Cách tốt giúp Na thấy an toàn và không làm ai bị đau.",
+      "Đứng cạnh Na, nói “Đừng trêu bạn”, kể với cô giáo.",
+      "Chọn: Đứng cạnh bạn Na, Nói “Đừng trêu bạn nữa”, Kể với cô giáo."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "text": "Đứng cạnh bạn Na",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "Cười theo các bạn",
+          "ok": false
+        },
+        {
+          "id": "c2",
+          "text": "Nói “Đừng trêu bạn nữa”",
+          "ok": true
+        },
+        {
+          "id": "c3",
+          "text": "Kể với cô giáo",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "text": "Trêu lại các bạn kia",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.choi.396",
+    "skillId": "life.kindness",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "drag-match",
+    "prompt": "Ghép mỗi lời nói với lúc nên nói:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Mỗi lời hay có một lúc dùng riêng.",
+      "Được cho quà thì cảm ơn; làm bạn đau thì xin lỗi.",
+      "Được bạn cho kẹo → Cảm ơn · Lỡ giẫm chân bạn → Xin lỗi · Muốn mượn bút → Cho mình mượn nhé"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "Được bạn cho kẹo"
+          },
+          "right": {
+            "text": "“Cảm ơn bạn!”"
+          }
+        },
+        {
+          "left": {
+            "text": "Lỡ giẫm chân bạn"
+          },
+          "right": {
+            "text": "“Mình xin lỗi!”"
+          }
+        },
+        {
+          "left": {
+            "text": "Muốn mượn bút"
+          },
+          "right": {
+            "text": "“Cho mình mượn nhé?”"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.tan.389",
+    "skillId": "life.kindness",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Việc nào là giúp đỡ thật sự, việc nào chỉ làm thay một cách chưa đúng?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Giúp đỡ thật sự làm bạn tiến bộ và không vi phạm luật.",
+      "Giảng lại bài cho bạn là giúp; làm bài kiểm tra hộ là sai.",
+      "Giúp thật: giảng lại bài, rủ bạn ôn cùng, nhắc bạn mang sách · Chưa đúng: nhắc bài trong giờ kiểm tra, làm bài tập hộ"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "nen",
+          "label": "Giúp thật sự",
+          "asset": "ui-check"
+        },
+        {
+          "id": "khong",
+          "label": "Chưa đúng",
+          "asset": "ui-cross"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "text": "Giảng lại bài bạn chưa hiểu"
+          },
+          "bin": "nen",
+          "errorTag": "life.friends"
+        },
+        {
+          "card": {
+            "text": "Rủ bạn cùng ôn bài"
+          },
+          "bin": "nen",
+          "errorTag": "life.friends"
+        },
+        {
+          "card": {
+            "text": "Nhắc bạn mang sách"
+          },
+          "bin": "nen",
+          "errorTag": "life.friends"
+        },
+        {
+          "card": {
+            "text": "Nhắc bài trong giờ kiểm tra"
+          },
+          "bin": "khong",
+          "errorTag": "life.friends"
+        },
+        {
+          "card": {
+            "text": "Làm bài tập hộ bạn"
+          },
+          "bin": "khong",
+          "errorTag": "life.friends"
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.tan.390",
+    "skillId": "life.kindness",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Hai bạn cãi nhau vì cùng muốn chơi một quả bóng. Xếp các bước làm hòa:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bình tĩnh trước, rồi mới nói chuyện.",
+      "Mỗi bạn nói điều mình muốn, rồi cùng tìm cách chia lượt.",
+      "Dừng lại và hít thở → Lần lượt nói điều mình muốn → Lắng nghe bạn → Cùng chọn cách chia lượt"
+    ],
+    "payload": {
+      "tokens": [
+        "Dừng lại, hít thở",
+        "Lần lượt nói điều mình muốn",
+        "Lắng nghe bạn nói",
+        "Cùng chọn cách chia lượt"
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "life.tan.391",
+    "skillId": "life.kindness",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "pick-all",
+    "prompt": "Trong lớp có bạn khiếm thị (không nhìn thấy). Những việc nào giúp bạn thật tử tế? Chọn TẤT CẢ, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Tử tế là giúp theo cách bạn cần, và hỏi bạn trước.",
+      "Hỏi “Mình giúp bạn được không?”, nói rõ đường đi, để đồ đúng chỗ.",
+      "Chọn: Hỏi bạn có cần giúp không, Nói rõ chỗ có bậc thềm, Cất đồ đúng chỗ cũ."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "text": "Hỏi bạn có cần giúp không",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "Nói rõ chỗ có bậc thềm",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "text": "Kéo tay bạn đi mà không nói",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "text": "Cất đồ đúng chỗ cũ",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "text": "Đổi chỗ đồ của bạn cho vui",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.tan.392",
+    "skillId": "life.kindness",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "drag-match",
+    "prompt": "Ghép mỗi việc làm với giá trị tốt đẹp của nó:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem việc làm đó cho thấy em là người thế nào.",
+      "Trả lại đồ nhặt được là trung thực; nhường ghế là lễ phép, biết quan tâm.",
+      "Trả lại ví nhặt được → Trung thực · Nhường ghế cho cụ già → Kính trọng người già · Chia bánh cho bạn → Biết chia sẻ"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "Trả lại ví nhặt được"
+          },
+          "right": {
+            "text": "Trung thực"
+          }
+        },
+        {
+          "left": {
+            "text": "Nhường ghế cho cụ già"
+          },
+          "right": {
+            "text": "Kính trọng người già"
+          }
+        },
+        {
+          "left": {
+            "text": "Chia bánh cho bạn"
+          },
+          "right": {
+            "text": "Biết chia sẻ"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.choi.397",
+    "skillId": "life.feelings",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "drag-match",
+    "prompt": "Ghép mỗi chuyện với cảm xúc bạn nhỏ có thể có:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem nếu là em thì em thấy thế nào.",
+      "Sấm to làm sợ; được tặng quà bất ngờ làm ngạc nhiên.",
+      "Nghe sấm to → sợ hãi · Được quà bất ngờ → ngạc nhiên · Lần đầu đứng hát trước lớp → ngại ngùng"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "Nghe tiếng sấm thật to"
+          },
+          "right": {
+            "asset": "feel-scared",
+            "text": "sợ hãi"
+          }
+        },
+        {
+          "left": {
+            "text": "Được quà bất ngờ"
+          },
+          "right": {
+            "asset": "feel-surprised",
+            "text": "ngạc nhiên"
+          }
+        },
+        {
+          "left": {
+            "text": "Lần đầu hát trước lớp"
+          },
+          "right": {
+            "asset": "feel-shy",
+            "text": "ngại ngùng"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.choi.398",
+    "skillId": "life.feelings",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "sort-bins",
+    "prompt": "Khi buồn, cách nào giúp em dễ chịu hơn, cách nào không nên?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Cách tốt không làm đau ai, kể cả chính em.",
+      "Kể với bố mẹ, ôm gấu bông là tốt; đập phá đồ là không nên.",
+      "Nên: kể với bố mẹ, ôm gấu bông, vẽ một bức tranh · Không nên: đập đồ, trốn một mình cả ngày"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "nen",
+          "label": "Nên làm",
+          "asset": "ui-check"
+        },
+        {
+          "id": "khong",
+          "label": "Không nên",
+          "asset": "ui-cross"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "text": "Kể với bố mẹ"
+          },
+          "bin": "nen",
+          "errorTag": "life.calm"
+        },
+        {
+          "card": {
+            "asset": "teddy",
+            "text": "Ôm gấu bông"
+          },
+          "bin": "nen",
+          "errorTag": "life.calm"
+        },
+        {
+          "card": {
+            "asset": "crayon",
+            "text": "Vẽ một bức tranh"
+          },
+          "bin": "nen",
+          "errorTag": "life.calm"
+        },
+        {
+          "card": {
+            "text": "Đập đồ chơi"
+          },
+          "bin": "khong",
+          "errorTag": "life.calm"
+        },
+        {
+          "card": {
+            "text": "Trốn một mình cả ngày"
+          },
+          "bin": "khong",
+          "errorTag": "life.calm"
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.tan.393",
+    "skillId": "life.feelings",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Em thấy bạn ngồi khóc một mình. Xếp các bước hỏi han bạn cho tử tế:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Lại gần nhẹ nhàng trước, chưa hỏi dồn.",
+      "Hỏi bạn, rồi lắng nghe, sau đó mới tìm cách giúp.",
+      "Lại gần nhẹ nhàng → Hỏi “Bạn ổn không?” → Lắng nghe bạn kể → Rủ bạn tìm người lớn giúp nếu cần"
+    ],
+    "payload": {
+      "tokens": [
+        "Lại gần nhẹ nhàng",
+        "Hỏi “Bạn ổn không?”",
+        "Lắng nghe bạn kể",
+        "Cùng tìm người lớn giúp nếu cần"
+      ],
+      "lang": "vi-VN"
+    }
   }
 ]
