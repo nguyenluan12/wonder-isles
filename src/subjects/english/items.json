@@ -22646,5 +22646,137 @@
         }
       ]
     }
+  },
+  {
+    "id": "en5.choi.059",
+    "skillId": "en.numbers",
+    "tier": "choi",
+    "difficulty": 1,
+    "minigame": "picture-graph",
+    "prompt": "Count and colour! Đếm từng loại (apples, bananas) rồi tô biểu đồ nhé.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Count one kind at a time — đếm từng loại một nhé.",
+      "'apples' là táo, 'bananas' là chuối.",
+      "apples: 4 · bananas: 2"
+    ],
+    "payload": {
+      "rows": [
+        {
+          "asset": "apple",
+          "name": "apples",
+          "count": 4
+        },
+        {
+          "asset": "banana",
+          "name": "bananas",
+          "count": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "en5.choi.060",
+    "skillId": "en.numbers",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "picture-graph",
+    "prompt": "How many? Đếm cats, dogs, ducks rồi tô biểu đồ tranh nhé.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Count one kind at a time — đếm từng loại một nhé.",
+      "'cats' là mèo, 'dogs' là chó, 'ducks' là vịt.",
+      "cats: 3 · dogs: 5 · ducks: 1"
+    ],
+    "payload": {
+      "rows": [
+        {
+          "asset": "cat",
+          "name": "cats",
+          "count": 3
+        },
+        {
+          "asset": "dog",
+          "name": "dogs",
+          "count": 5
+        },
+        {
+          "asset": "duck",
+          "name": "ducks",
+          "count": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "en5.choi.061",
+    "skillId": "en.numbers",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "picture-graph",
+    "prompt": "Count the toys! Đếm balls, kites, books rồi tô biểu đồ nhé.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Count one kind at a time — đếm từng loại một nhé.",
+      "'balls' là bóng, 'kites' là diều, 'books' là sách.",
+      "balls: 6 · kites: 2 · books: 4"
+    ],
+    "payload": {
+      "rows": [
+        {
+          "asset": "ball",
+          "name": "balls",
+          "count": 6
+        },
+        {
+          "asset": "kite",
+          "name": "kites",
+          "count": 2
+        },
+        {
+          "asset": "book",
+          "name": "books",
+          "count": 4
+        }
+      ]
+    }
+  },
+  {
+    "id": "en5.choi.062",
+    "skillId": "en.numbers",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "picture-graph",
+    "prompt": "Count and colour: birds, bees, butterflies, frogs. Which is the most?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Count one kind at a time — đếm từng loại một nhé.",
+      "The longest row is the most — hàng dài nhất là nhiều nhất.",
+      "birds: 7 · bees: 3 · butterflies: 5 · frogs: 2"
+    ],
+    "payload": {
+      "rows": [
+        {
+          "asset": "bird",
+          "name": "birds",
+          "count": 7
+        },
+        {
+          "asset": "bee",
+          "name": "bees",
+          "count": 3
+        },
+        {
+          "asset": "butterfly",
+          "name": "butterflies",
+          "count": 5
+        },
+        {
+          "asset": "frog",
+          "name": "frogs",
+          "count": 2
+        }
+      ]
+    }
   }
 ]
