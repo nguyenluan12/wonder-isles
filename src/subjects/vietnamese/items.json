@@ -23856,5 +23856,374 @@
         }
       ]
     }
+  },
+  {
+    "id": "vi.tan.184",
+    "skillId": "vi.sentences",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "sort-bins",
+    "prompt": "Câu nào là câu hỏi, câu nào là câu kể, câu nào là câu cảm?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu hỏi dùng để hỏi, cuối câu có dấu “?”. Câu cảm bộc lộ cảm xúc, thường có “ôi, chà, quá”.",
+      "“Bạn có khỏe không?” là câu hỏi; “Ôi, đẹp quá!” là câu cảm.",
+      "Câu hỏi: Bạn có khỏe không?, Mấy giờ rồi? · Câu kể: Em đi học., Mẹ trồng rau. · Câu cảm: Ôi, đẹp quá!, Chà, cao thật!"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "hoi",
+          "label": "Câu hỏi"
+        },
+        {
+          "id": "ke",
+          "label": "Câu kể"
+        },
+        {
+          "id": "cam",
+          "label": "Câu cảm"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "text": "Bạn có khỏe không?"
+          },
+          "bin": "hoi",
+          "errorTag": "viet.punctuation"
+        },
+        {
+          "card": {
+            "text": "Mấy giờ rồi?"
+          },
+          "bin": "hoi",
+          "errorTag": "viet.punctuation"
+        },
+        {
+          "card": {
+            "text": "Em đi học."
+          },
+          "bin": "ke",
+          "errorTag": "viet.punctuation"
+        },
+        {
+          "card": {
+            "text": "Mẹ trồng rau."
+          },
+          "bin": "ke",
+          "errorTag": "viet.punctuation"
+        },
+        {
+          "card": {
+            "text": "Ôi, đẹp quá!"
+          },
+          "bin": "cam",
+          "errorTag": "viet.punctuation"
+        },
+        {
+          "card": {
+            "text": "Chà, cao thật!"
+          },
+          "bin": "cam",
+          "errorTag": "viet.punctuation"
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.tan.185",
+    "skillId": "vi.sentences",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "drag-match",
+    "prompt": "Nối bộ phận “Ai?” với bộ phận “Làm gì?” cho thành câu hợp lí:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Hỏi: Ai làm việc đó thì hợp lí?",
+      "Bác nông dân thì cày ruộng; cô giáo thì giảng bài.",
+      "Bác nông dân → cày ruộng · Cô giáo → giảng bài · Chú bộ đội → canh giữ biển đảo"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "Bác nông dân"
+          },
+          "right": {
+            "text": "cày ruộng."
+          }
+        },
+        {
+          "left": {
+            "text": "Cô giáo"
+          },
+          "right": {
+            "text": "giảng bài."
+          }
+        },
+        {
+          "left": {
+            "text": "Chú bộ đội"
+          },
+          "right": {
+            "text": "canh giữ biển đảo."
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.tan.186",
+    "skillId": "vi.sentences",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "drag-match",
+    "prompt": "Nối bộ phận “Ai (cái gì)?” với bộ phận “Thế nào?” cho thành câu tả đúng:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem đặc điểm đó hợp với sự vật nào.",
+      "Hoa hồng thì thơm; nước suối thì trong veo.",
+      "Bông hoa hồng → thơm ngát · Dòng suối → trong veo · Chú voi → to lớn, khỏe mạnh"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "Bông hoa hồng"
+          },
+          "right": {
+            "text": "thơm ngát."
+          }
+        },
+        {
+          "left": {
+            "text": "Dòng suối"
+          },
+          "right": {
+            "text": "trong veo."
+          }
+        },
+        {
+          "left": {
+            "text": "Chú voi"
+          },
+          "right": {
+            "text": "to lớn, khỏe mạnh."
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.tan.187",
+    "skillId": "vi.sentences",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "pick-all",
+    "prompt": "Chọn TẤT CẢ câu có hình ảnh so sánh, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu so sánh thường có từ “như”, “tựa”, “là”.",
+      "“Trăng tròn như cái đĩa” so sánh trăng với cái đĩa.",
+      "Chọn: Trăng tròn như cái đĩa., Hai má em đỏ như quả táo., Tiếng suối trong như tiếng hát."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "text": "Trăng tròn như cái đĩa.",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "Em đi học bằng xe đạp.",
+          "ok": false
+        },
+        {
+          "id": "c2",
+          "text": "Hai má em đỏ như quả táo.",
+          "ok": true
+        },
+        {
+          "id": "c3",
+          "text": "Tiếng suối trong như tiếng hát.",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "text": "Bà kể chuyện cho em nghe.",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.tan.188",
+    "skillId": "vi.sentences",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "pick-all",
+    "prompt": "Chọn TẤT CẢ câu viết đúng dấu câu, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu kể kết thúc bằng dấu chấm, câu hỏi bằng dấu chấm hỏi.",
+      "Câu “Bạn ăn cơm chưa.” là câu hỏi nhưng lại dùng dấu chấm.",
+      "Chọn: Hôm nay em được điểm mười., Bạn ăn cơm chưa?, Ôi, con mèo dễ thương quá!"
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "text": "Hôm nay em được điểm mười.",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "Bạn ăn cơm chưa.",
+          "ok": false
+        },
+        {
+          "id": "c2",
+          "text": "Bạn ăn cơm chưa?",
+          "ok": true
+        },
+        {
+          "id": "c3",
+          "text": "Ôi, con mèo dễ thương quá!",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "text": "Em là học sinh lớp ba?",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.tan.189",
+    "skillId": "vi.sentences",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu đúng:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Tìm từ chỉ người, vật đứng đầu câu.",
+      "Dấu câu luôn đứng cuối (hoặc sau tiếng cảm thán).",
+      "Bạn có thích đọc sách không?"
+    ],
+    "payload": {
+      "tokens": [
+        "Bạn",
+        "có",
+        "thích",
+        "đọc",
+        "sách",
+        "không",
+        "?"
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "vi.tan.190",
+    "skillId": "vi.sentences",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu đúng:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Tìm từ chỉ người, vật đứng đầu câu.",
+      "Dấu câu luôn đứng cuối (hoặc sau tiếng cảm thán).",
+      "Ôi! Bầu trời đầy sao."
+    ],
+    "payload": {
+      "tokens": [
+        "Ôi",
+        "!",
+        "Bầu",
+        "trời",
+        "đầy",
+        "sao",
+        "."
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "vi.tan.191",
+    "skillId": "vi.sentences",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu đúng:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Tìm từ chỉ người, vật đứng đầu câu.",
+      "Dấu câu luôn đứng cuối (hoặc sau tiếng cảm thán).",
+      "Bà em kể chuyện cổ tích."
+    ],
+    "payload": {
+      "tokens": [
+        "Bà",
+        "em",
+        "kể",
+        "chuyện",
+        "cổ",
+        "tích",
+        "."
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "vi.tan.192",
+    "skillId": "vi.sentences",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp thành câu đúng:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Tìm từ chỉ người, vật đứng đầu câu.",
+      "Dấu câu luôn đứng cuối (hoặc sau tiếng cảm thán).",
+      "Mùa xuân cây cối đâm chồi nảy lộc."
+    ],
+    "payload": {
+      "tokens": [
+        "Mùa xuân",
+        "cây cối",
+        "đâm chồi",
+        "nảy lộc",
+        "."
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "vi.tan.193",
+    "skillId": "vi.sentences",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp các câu thành một đoạn văn hợp lí:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu mở đầu giới thiệu chuyện gì.",
+      "Rồi kể việc xảy ra theo thứ tự, câu cuối nói cảm nghĩ.",
+      "Sáng chủ nhật, cả nhà em đi công viên. → Em được chơi cầu trượt và đu quay. → Buổi trưa, cả nhà ăn cơm dưới gốc cây. → Em thấy ngày hôm ấy thật vui."
+    ],
+    "payload": {
+      "tokens": [
+        "Sáng chủ nhật, cả nhà em đi công viên.",
+        "Em được chơi cầu trượt và đu quay.",
+        "Buổi trưa, cả nhà ăn cơm dưới gốc cây.",
+        "Em thấy ngày hôm ấy thật vui."
+      ],
+      "lang": "vi-VN"
+    }
   }
 ]
