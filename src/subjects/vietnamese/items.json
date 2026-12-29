@@ -20914,5 +20914,126 @@
         }
       ]
     }
+  },
+  {
+    "id": "vi.choi.185",
+    "skillId": "vi.folk",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "order-sequence",
+    "prompt": "Xếp lại câu tục ngữ cho đúng:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu tục ngữ khuyên ta biết ơn người làm ra thứ mình hưởng.",
+      "Bắt đầu bằng “Ăn quả”.",
+      "Ăn quả nhớ kẻ trồng cây."
+    ],
+    "payload": {
+      "tokens": [
+        "Ăn quả",
+        "nhớ",
+        "kẻ",
+        "trồng cây"
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "vi.choi.186",
+    "skillId": "vi.folk",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Xếp lại câu ca dao cho đúng:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu ca dao nói công lao của cha to lớn như núi.",
+      "Bắt đầu bằng “Công cha”.",
+      "Công cha như núi Thái Sơn."
+    ],
+    "payload": {
+      "tokens": [
+        "Công cha",
+        "như",
+        "núi",
+        "Thái Sơn"
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "vi.mam.156",
+    "skillId": "vi.folk",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Xếp lại câu tục ngữ cho đúng nhé — chạm vào từ để nghe:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu tục ngữ có bốn tiếng, khuyên ta nhớ ơn.",
+      "Bắt đầu bằng “Uống”.",
+      "Uống nước nhớ nguồn."
+    ],
+    "payload": {
+      "tokens": [
+        "Uống",
+        "nước",
+        "nhớ",
+        "nguồn"
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "vi.tan.173",
+    "skillId": "vi.folk",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Câu nào khuyên ta chăm chỉ, kiên trì? Câu nào khuyên ta biết ơn?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Kiên trì là làm mãi không bỏ cuộc; biết ơn là nhớ công người khác.",
+      "“Mài sắt”, “kiến tha” nói về sự bền bỉ.",
+      "Chăm chỉ: Có công mài sắt…, Kiến tha lâu… · Biết ơn: Uống nước nhớ nguồn, Ăn quả nhớ kẻ trồng cây"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "cham",
+          "label": "Chăm chỉ, kiên trì"
+        },
+        {
+          "id": "on",
+          "label": "Biết ơn"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "text": "Có công mài sắt, có ngày nên kim"
+          },
+          "bin": "cham"
+        },
+        {
+          "card": {
+            "text": "Uống nước nhớ nguồn"
+          },
+          "bin": "on"
+        },
+        {
+          "card": {
+            "text": "Kiến tha lâu cũng đầy tổ"
+          },
+          "bin": "cham"
+        },
+        {
+          "card": {
+            "text": "Ăn quả nhớ kẻ trồng cây"
+          },
+          "bin": "on"
+        }
+      ]
+    }
   }
 ]

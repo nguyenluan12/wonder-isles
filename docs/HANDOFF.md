@@ -20,7 +20,7 @@ Remote `origin` = GitHub `nguyenluan12/wonder-isles` (2026-12-23). Sau mỗi com
 - Tiệm: thú đứng dưới đèn sân khấu (`.shop-stage`), món đồ đặt trên bệ (`.pedestal`); chạm bệ = **thử đồ** (chưa cần mua, `aria-pressed`, phụ kiện rơi xuống đầu + pháo giấy + "… trông thế nào nhỉ?").
 - Màn kết quả: mỗi sao bật ra kèm tiếng `ting` (nhịp `STAR_STEP`), rồi khúc mừng; vỏ sò kiếm được bay về bộ đếm góc trên (`components/ShellFlight.tsx`, tối đa 8 chiếc, mỗi chiếc tiếng `coin` + bộ đếm nảy).
 - Nhạc nền tự sinh (`platform/music.ts`): vòng giai điệu ngũ cung ~16 giây + nốt trầm, **mặc định tắt**, nút 🎵 trên bản đồ (localStorage `qdtt-music`). Im khi bấm tắt tiếng (`onMuteChange` trong `sfx.ts`) hoặc khi trang bị ẩn; nếu đã bật từ trước thì phát sau lần chạm đầu (`startMusicOnGesture` trong `main.tsx`). Hiệu ứng và nhạc dùng chung `audio()` của `sfx.ts`.
-- **Lưu ý test E2E:** đừng dùng animation `transform` lặp vô hạn trên phần tử cần bấm — Playwright chờ phần tử "đứng yên" mãi. Dùng `box-shadow`/màu cho hiệu ứng lặp.
+- **Lưu ý test E2E:** đừng dùng animation `transform` lặp vô hạn trên phần tử cần bấm — Playwright chờ phần tử "đứng yên" mãi. Dùng `box-shadow`/màu cho hiệu ứng lặp. Tương tự, nếu tâm phần tử bị phần tử khác che (SVG chồng nhau, vd. cửa nằm giữa thân nhà trong Ghép hình) Playwright cũng chờ mãi mà không báo "intercepts": bấm lệch bằng `{ position }` hoặc cho lớp trên `pointer-events: none`.
 - Xem nhanh: `npm run dev` → `#/dev/gallery` (chỉ có ở dev).
 - Mọi hoạt ảnh tôn trọng `prefers-reduced-motion` (`useReducedMotion` / media query).
 

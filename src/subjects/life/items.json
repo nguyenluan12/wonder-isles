@@ -20124,5 +20124,273 @@
         }
       ]
     }
+  },
+  {
+    "id": "life.mam.373",
+    "skillId": "life.traffic",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "pick-all",
+    "prompt": "Chạm vào TẤT CẢ việc làm an toàn khi đi đường, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Việc an toàn giúp em không bị xe va vào.",
+      "Đá bóng dưới lòng đường rất nguy hiểm.",
+      "Chọn: đội mũ bảo hiểm, chờ đèn xanh, nắm tay người lớn."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "asset": "helmet",
+          "text": "Đội mũ bảo hiểm",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "asset": "traffic-light",
+          "text": "Chờ đèn xanh",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "asset": "ball",
+          "text": "Đá bóng dưới lòng đường",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "asset": "handshake",
+          "text": "Nắm tay người lớn khi qua đường",
+          "ok": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.mam.374",
+    "skillId": "life.traffic",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "order-sequence",
+    "prompt": "Xếp các bước qua đường cho đúng nhé:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Trước tiên phải dừng lại ở lề đường.",
+      "Nhìn hai bên rồi mới đi.",
+      "Dừng ở lề → nhìn trái, nhìn phải → nắm tay người lớn đi qua"
+    ],
+    "payload": {
+      "tokens": [
+        "Dừng lại ở lề đường",
+        "Nhìn trái, nhìn phải",
+        "Nắm tay người lớn đi qua"
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "life.mam.375",
+    "skillId": "life.feelings",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "sort-bins",
+    "prompt": "Chuyện nào làm em vui, chuyện nào làm em buồn?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem nếu chuyện đó xảy ra với em, em thấy thế nào.",
+      "Được ăn kem, có bạn mới thì vui; mất đồ chơi thì buồn.",
+      "Vui: ăn kem, bạn mới · Buồn: mất gấu bông, trời mưa không được đi chơi"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "vui",
+          "label": "Vui",
+          "asset": "feel-happy"
+        },
+        {
+          "id": "buon",
+          "label": "Buồn",
+          "asset": "feel-sad"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "ice-cream",
+            "text": "Được ăn kem"
+          },
+          "bin": "vui"
+        },
+        {
+          "card": {
+            "asset": "teddy",
+            "text": "Làm mất gấu bông"
+          },
+          "bin": "buon"
+        },
+        {
+          "card": {
+            "asset": "handshake",
+            "text": "Có thêm bạn mới"
+          },
+          "bin": "vui"
+        },
+        {
+          "card": {
+            "asset": "rain",
+            "text": "Trời mưa, không được đi chơi"
+          },
+          "bin": "buon"
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.tan.372",
+    "skillId": "life.feelings",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Khi đang rất tức giận, em làm theo thứ tự nào để bình tĩnh lại?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Việc đầu tiên là dừng lại, chưa nói hay làm gì vội.",
+      "Bình tĩnh rồi mới nói ra và tìm cách giải quyết.",
+      "Dừng lại → hít thở sâu → nói ra điều làm em bực → cùng tìm cách giải quyết"
+    ],
+    "payload": {
+      "tokens": [
+        "Dừng lại, không la hét",
+        "Hít thở thật sâu ba lần",
+        "Nói ra điều làm em bực",
+        "Cùng tìm cách giải quyết"
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "life.tan.373",
+    "skillId": "life.feelings",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "pick-all",
+    "prompt": "Chọn TẤT CẢ cách tốt giúp em bình tĩnh lại, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Cách tốt không làm đau ai, kể cả chính em.",
+      "Ném đồ, đánh bạn làm mọi chuyện tệ hơn.",
+      "Chọn: hít thở thật chậm, đếm từ 1 đến 10, nói với người lớn em tin."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "text": "Hít thở thật chậm",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "Đếm từ 1 đến 10",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "text": "Ném đồ đạc",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "text": "Nói với người lớn em tin",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "text": "Đánh bạn",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.mam.376",
+    "skillId": "life.kindness",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "sort-bins",
+    "prompt": "Việc nào tốt, việc nào chưa tốt?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Việc tốt làm bạn vui.",
+      "Giật đồ chơi, ném bóng vào bạn làm bạn buồn, đau.",
+      "Việc tốt: ôm an ủi, rủ bạn chơi · Chưa tốt: giật đồ chơi, ném bóng vào bạn"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "tot",
+          "label": "Việc tốt",
+          "asset": "ui-check"
+        },
+        {
+          "id": "chua",
+          "label": "Chưa tốt",
+          "asset": "ui-cross"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "hug",
+            "text": "Ôm an ủi bạn"
+          },
+          "bin": "tot"
+        },
+        {
+          "card": {
+            "asset": "feel-angry",
+            "text": "Giật đồ chơi của bạn"
+          },
+          "bin": "chua"
+        },
+        {
+          "card": {
+            "asset": "handshake",
+            "text": "Rủ bạn cùng chơi"
+          },
+          "bin": "tot"
+        },
+        {
+          "card": {
+            "asset": "ball",
+            "text": "Ném bóng vào bạn"
+          },
+          "bin": "chua"
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.choi.377",
+    "skillId": "life.kindness",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "order-sequence",
+    "prompt": "Khi lỡ làm bạn buồn, em làm theo thứ tự nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Trước hết, dừng ngay việc làm bạn buồn.",
+      "Xin lỗi xong thì giúp bạn hoặc sửa lại lỗi.",
+      "Dừng lại → xin lỗi bạn → giúp bạn hoặc sửa lỗi"
+    ],
+    "payload": {
+      "tokens": [
+        "Dừng việc làm bạn buồn",
+        "Nói: “Tớ xin lỗi bạn”",
+        "Giúp bạn hoặc sửa lại lỗi"
+      ],
+      "lang": "vi-VN"
+    }
   }
 ]

@@ -21803,5 +21803,177 @@
         }
       ]
     }
+  },
+  {
+    "id": "ph.tan.127",
+    "skillId": "phys.materials",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Vật liệu nào thấm nước, vật liệu nào không thấm nước?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Thử tưởng tượng nhỏ nước lên: nước ngấm vào hay đọng lại?",
+      "Vải bông, giấy, bọt biển hút nước; ni lông, nhựa, cao su thì không.",
+      "Thấm: khăn bông, giấy ăn, bọt biển · Không thấm: áo mưa ni lông, cốc nhựa, ủng cao su"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "tham",
+          "label": "Thấm nước"
+        },
+        {
+          "id": "khong",
+          "label": "Không thấm nước"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "text": "Khăn bông"
+          },
+          "bin": "tham"
+        },
+        {
+          "card": {
+            "text": "Áo mưa ni lông"
+          },
+          "bin": "khong"
+        },
+        {
+          "card": {
+            "text": "Giấy ăn"
+          },
+          "bin": "tham"
+        },
+        {
+          "card": {
+            "text": "Cốc nhựa"
+          },
+          "bin": "khong"
+        },
+        {
+          "card": {
+            "text": "Miếng bọt biển"
+          },
+          "bin": "tham"
+        },
+        {
+          "card": {
+            "text": "Ủng cao su"
+          },
+          "bin": "khong"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph.tan.128",
+    "skillId": "phys.materials",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "pick-all",
+    "prompt": "Chọn TẤT CẢ vật uốn cong được mà không gãy, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vật dẻo uốn cong được; vật giòn thì vỡ, gãy.",
+      "Thủy tinh và gạch giòn — uốn là vỡ.",
+      "Chọn: sợi dây thép mảnh, sợi dây chun, cục đất nặn."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "text": "Sợi dây thép mảnh",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "Cốc thủy tinh",
+          "ok": false
+        },
+        {
+          "id": "c2",
+          "text": "Sợi dây chun",
+          "ok": true
+        },
+        {
+          "id": "c3",
+          "text": "Viên gạch",
+          "ok": false
+        },
+        {
+          "id": "c4",
+          "text": "Cục đất nặn",
+          "ok": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph.tan.129",
+    "skillId": "phys.density",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "pick-all",
+    "prompt": "Chọn TẤT CẢ thứ nhẹ hơn nước (cùng một thể tích) nên nổi, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Thứ nhẹ hơn nước cùng thể tích thì nổi; nặng hơn thì chìm.",
+      "Sỏi và sắt nặng hơn nước nên chìm.",
+      "Chọn: khúc gỗ, quả bóng nhựa rỗng, dầu ăn."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "text": "Khúc gỗ",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "Hòn sỏi",
+          "ok": false
+        },
+        {
+          "id": "c2",
+          "text": "Quả bóng nhựa rỗng",
+          "ok": true
+        },
+        {
+          "id": "c3",
+          "text": "Chiếc đinh sắt",
+          "ok": false
+        },
+        {
+          "id": "c4",
+          "text": "Dầu ăn",
+          "ok": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "ph.tan.130",
+    "skillId": "phys.density",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "order-sequence",
+    "prompt": "Rót mật ong, nước và dầu ăn vào một cốc. Xếp từ lớp dưới đáy lên lớp trên cùng:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chất lỏng nặng hơn (cùng thể tích) chìm xuống dưới.",
+      "Mật ong nặng hơn nước, dầu ăn nhẹ hơn nước.",
+      "Dưới đáy: mật ong → giữa: nước → trên cùng: dầu ăn"
+    ],
+    "payload": {
+      "tokens": [
+        "Mật ong",
+        "Nước",
+        "Dầu ăn"
+      ],
+      "lang": "vi-VN"
+    }
   }
 ]
