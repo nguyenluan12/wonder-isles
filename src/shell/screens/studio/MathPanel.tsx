@@ -4,7 +4,7 @@ import type { CustomQuestion } from "../../../content/custom";
 import { getSubjects } from "../../../content/registry";
 import { WORKSHEET_SKILLS } from "../worksheet";
 import { answerSummary } from "./draft";
-import { AREA_SKILL, BALANCE_SKILL, BUILD_SKILL, CHART_SKILL, CLOCK_SKILL, FRACTION_SKILL, GRAPH_SKILL, MATH_LEVELS, mathQuestions, MONEY_SKILL, RULER_SKILL } from "./mathSet";
+import { AREA_SKILL, BALANCE_SKILL, CALENDAR_SKILL, BUILD_SKILL, CHART_SKILL, CLOCK_SKILL, FRACTION_SKILL, GRAPH_SKILL, MATH_LEVELS, mathQuestions, MONEY_SKILL, RULER_SKILL } from "./mathSet";
 
 const COUNTS = [6, 10, 15, 20];
 
@@ -54,6 +54,7 @@ export function MathPanel({
               <option value={FRACTION_SKILL}>{t("studio.mathFraction")}</option>
               <option value={GRAPH_SKILL}>{t("studio.mathGraph")}</option>
               <option value={AREA_SKILL}>{t("studio.mathArea")}</option>
+              <option value={CALENDAR_SKILL}>{t("studio.mathCalendar")}</option>
             </select>
           </label>
           <label>
@@ -83,7 +84,7 @@ export function MathPanel({
             </select>
           </label>
         </div>
-        {skillId !== RULER_SKILL && skillId !== CLOCK_SKILL && skillId !== MONEY_SKILL && ![BALANCE_SKILL, CHART_SKILL, BUILD_SKILL, FRACTION_SKILL, GRAPH_SKILL, AREA_SKILL].includes(skillId) && (
+        {skillId !== RULER_SKILL && skillId !== CLOCK_SKILL && skillId !== MONEY_SKILL && ![BALANCE_SKILL, CHART_SKILL, BUILD_SKILL, FRACTION_SKILL, GRAPH_SKILL, AREA_SKILL, CALENDAR_SKILL].includes(skillId) && (
           <fieldset className="studio-math-kind">
             <legend>{t("studio.mathKind")}</legend>
             {(["number", "choice"] as const).map((k) => (

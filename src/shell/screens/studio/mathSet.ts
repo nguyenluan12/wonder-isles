@@ -13,8 +13,9 @@ import { shapeBuildItem } from "../../../subjects/math/shapebuild";
 import { fractionShadeItem } from "../../../subjects/math/fractionshade";
 import { pictureGraphItem } from "../../../subjects/math/graph";
 import { areaGridItem } from "../../../subjects/math/areagrid";
-import type { AreaGridPayload, BalanceWeighPayload, FractionShadePayload, HundredChartPayload, PictureGraphPayload, ShapeBuildPayload } from "../../../content/types";
-import { areaOk, areaPrompt, buildOk, buildPrompt, GRAPH_PROMPT, graphOk } from "../../../content/custom";
+import { calendarItem } from "../../../subjects/math/calendar";
+import type { AreaGridPayload, BalanceWeighPayload, CalendarReadPayload, FractionShadePayload, HundredChartPayload, PictureGraphPayload, ShapeBuildPayload } from "../../../content/types";
+import { areaOk, areaPrompt, buildOk, calendarOk, calendarPrompt, buildPrompt, GRAPH_PROMPT, graphOk } from "../../../content/custom";
 import { fractionOk, fractionPrompt } from "../../../content/fraction";
 
 /** Các mức đề Toán tự động, từ dễ tới khó (dải tuổi + độ khó của bộ sinh). */
@@ -169,6 +170,25 @@ function areaQuestions(level: number, count: number, seed: number): Omit<CustomQ
   return out;
 }
 
+/** Lựa chọn "Xem lịch": từ bộ sinh của Toán (mức 1–2 như Chồi; từ mức 3 như Tán, có "đầu tiên/cuối cùng"). Không trùng câu. */
+export const CALENDAR_SKILL = "calendar";
+
+function calendarQuestions(level: number, count: number, seed: number): Omit<CustomQuestion, "id">[] {
+  const difficulty = (Math.min(Math.max(level, 0), 4) + 1) as Difficulty;
+  const tier = difficulty >= 3 ? "tan" : "choi";
+  const rng = mulberry32(seed ^ 0x63616c);
+  const out: Omit<CustomQuestion, "id">[] = [];
+  const seen = new Set<string>();
+  for (let tries = 0; out.length < count && tries < count * 60; tries++) {
+    const calendar = structuredClone(calendarItem("math.time", tier, difficulty, rng).payload as CalendarReadPayload);
+    const key = JSON.stringify(calendar);
+    if (seen.has(key) || !calendarOk(calendar)) continue;
+    seen.add(key);
+    out.push({ kind: "calendar", prompt: calendarPrompt(calendar), answers: [], calendar });
+  }
+  return out;
+}
+
 const GOODS = [
   { asset: "candy", name: "gói kẹo" },
   { asset: "bread", name: "ổ bánh mì" },
@@ -236,6 +256,7 @@ export function mathQuestions({ skillId, level, count, kind, seed }: MathRequest
   if (skillId === FRACTION_SKILL) return fractionQuestions(level, count, seed);
   if (skillId === GRAPH_SKILL) return graphQuestions(level, count, seed);
   if (skillId === AREA_SKILL) return areaQuestions(level, count, seed);
+  if (skillId === CALENDAR_SKILL) return calendarQuestions(level, count, seed);
   const { tier, difficulty } = MATH_LEVELS[level] ?? MATH_LEVELS[0]!;
   const rng = mulberry32(seed ^ 0x6d61);
   // Phiếu in dồn câu thước xuống cuối — đề trên máy thì trộn lại để câu thước nằm xen giữa.

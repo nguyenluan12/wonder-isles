@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { isRegionUnlocked } from "../core/progression";
-import { areaPrompt, BALANCE_THING, balancePrompt, BODY_PROMPT, buildCustomSubject, buildPrompt, chartPrompt, GRAPH_PROMPT, labPrompt, mapPrompt, PATH_PROMPT, PLACE_FALLBACK_ASSET, PLACE_PROMPT, shadowPrompt, TONE_PROMPT, CUSTOM_KINDS, CUSTOM_MIN, KIND_GROUPS, PASSAGE_MAX, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, walletFor, type CustomQuestion } from "./custom";
+import { areaPrompt, BALANCE_THING, balancePrompt, BODY_PROMPT, buildCustomSubject, calendarPrompt, buildPrompt, chartPrompt, GRAPH_PROMPT, labPrompt, mapPrompt, PATH_PROMPT, PLACE_FALLBACK_ASSET, PLACE_PROMPT, shadowPrompt, TONE_PROMPT, CUSTOM_KINDS, CUSTOM_MIN, KIND_GROUPS, PASSAGE_MAX, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, walletFor, type CustomQuestion } from "./custom";
 import type { MultipleChoicePayload } from "./types";
 import { validateItem } from "./validate";
 
@@ -1292,5 +1292,45 @@ describe("map questions", () => {
     const file = parseQuestionsFile(exportQuestions([mapQ(m)]));
     expect(file.ok && file.value[0].map).toEqual(m);
     expect(parseSharedQuestions([mapQ(m)])[0].map).toEqual(m);
+  });
+});
+
+describe("calendar questions", () => {
+  const calQ = (calendar?: CustomQuestion["calendar"]): CustomQuestion => ({ id: "c1", prompt: calendar ? calendarPrompt(calendar) : "Lịch", answers: [], kind: "calendar", ...(calendar ? { calendar } : {}) });
+
+  it("turns into the calendar game, with a prompt for each kind of question", () => {
+    const w = { year: 2027, month: 1, ask: { kind: "weekday" as const, day: 15 } };
+    expect(calendarPrompt(w)).toBe("Xem lịch tháng 1: ngày 15 là thứ mấy? Chạm vào tên thứ ở hàng trên cùng.");
+    expect(calendarPrompt({ year: 2027, month: 1, ask: { kind: "shift", from: 12, by: -7 } })).toBe("Hôm nay là ngày 12. Một tuần trước là ngày nào? Chạm vào ngày đó trên lịch.");
+    expect(calendarPrompt({ year: 2027, month: 1, ask: { kind: "find", weekday: 6, last: true } })).toBe("Chủ nhật cuối cùng của tháng 1 là ngày nào? Chạm vào ngày đó trên lịch.");
+    const item = previewItem(calQ(w))!;
+    expect(item).toMatchObject({ minigame: "calendar-read", payload: w });
+    expect(item.hints[2]).toBe("Ngày 15 là Thứ Sáu.");
+    expect(validateItem(item).ok).toBe(true);
+  });
+
+  it("refuses days outside the month", () => {
+    expect(questionProblem(calQ({ year: 2027, month: 2, ask: { kind: "weekday", day: 29 } }))).toBe("calendar");
+    expect(questionProblem(calQ({ year: 2027, month: 1, ask: { kind: "shift", from: 30, by: 3 } }))).toBe("calendar");
+    expect(questionProblem(calQ())).toBe("calendar");
+  });
+
+  it("reads `| lịch: 1/2027, ngày 15`, `từ 12, 3 ngày nữa`, `từ 12, 1 tuần trước`, `chủ nhật cuối cùng`", () => {
+    const r = parsePastedQuestions("| lịch: 1/2027, ngày 15\n| lịch: 1/2027, từ 12, 3 ngày nữa\n| lịch: 1/2027, từ 12, 1 tuần trước\n| lịch: 1/2027, chủ nhật cuối cùng\n| lịch: 1/2027, thứ hai đầu tiên\n| lịch: 2/2027, ngày 30");
+    expect(r.questions.map((q) => q.calendar!.ask)).toEqual([
+      { kind: "weekday", day: 15 },
+      { kind: "shift", from: 12, by: 3 },
+      { kind: "shift", from: 12, by: -7 },
+      { kind: "find", weekday: 6, last: true },
+      { kind: "find", weekday: 0 },
+    ]);
+    expect(r.errors.map((e) => e.line)).toEqual([6]);
+  });
+
+  it("travels in question files and class sets", () => {
+    const c = { year: 2027, month: 1, ask: { kind: "find" as const, weekday: 0 } };
+    const file = parseQuestionsFile(exportQuestions([calQ(c)]));
+    expect(file.ok && file.value[0].calendar).toEqual(c);
+    expect(parseSharedQuestions([calQ(c)])[0].calendar).toEqual(c);
   });
 });

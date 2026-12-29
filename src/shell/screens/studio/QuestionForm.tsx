@@ -1,5 +1,6 @@
 import { SHAPE_PICTURES } from "../../../content/shapes";
-import { areaOk, type CustomMap, MAP_PLACES_MAX, mapOk, BODY_MAX, chartDefaultStart, type CustomArea, GRAPH_ROWS_MAX, graphOk, LAB_KINDS, labOk, pathOk, placeOk, toneOk } from "../../../content/custom";
+import { daysInMonth, shiftPhrase, WEEKDAYS } from "../../../content/calendar";
+import { areaOk, calendarOk, type CustomCalendar, type CustomMap, MAP_PLACES_MAX, mapOk, BODY_MAX, chartDefaultStart, type CustomArea, GRAPH_ROWS_MAX, graphOk, LAB_KINDS, labOk, pathOk, placeOk, toneOk } from "../../../content/custom";
 import { GRAPH_MAX } from "../../../content/payloads";
 import { PLACE_IDS, PLACES, SPOTS, type PlaceId, type Spot } from "../../../content/place";
 import { BODY_PARTS } from "../../../content/body";
@@ -211,7 +212,7 @@ export function QuestionForm({
           <input
             value={draft.prompt}
             maxLength={PROMPT_MAX}
-            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" || draft.kind === "clock" || draft.kind === "money" || draft.kind === "count" || draft.kind === "trace" || draft.kind === "line" || draft.kind === "spell" || draft.kind === "fraction" || draft.kind === "pick" || draft.kind === "balance" || draft.kind === "build" || draft.kind === "path" || draft.kind === "chart" || draft.kind === "body" || draft.kind === "lab" || draft.kind === "place" || draft.kind === "tone" || draft.kind === "graph" || draft.kind === "area" || draft.kind === "shadow" || draft.kind === "map" ? question.prompt : undefined}
+            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" || draft.kind === "clock" || draft.kind === "money" || draft.kind === "count" || draft.kind === "trace" || draft.kind === "line" || draft.kind === "spell" || draft.kind === "fraction" || draft.kind === "pick" || draft.kind === "balance" || draft.kind === "build" || draft.kind === "path" || draft.kind === "chart" || draft.kind === "body" || draft.kind === "lab" || draft.kind === "place" || draft.kind === "tone" || draft.kind === "graph" || draft.kind === "area" || draft.kind === "shadow" || draft.kind === "map" || draft.kind === "calendar" ? question.prompt : undefined}
             onChange={(e) => setDraft({ ...draft, prompt: e.target.value })}
           />
         </label>
@@ -423,6 +424,7 @@ export function QuestionForm({
         {draft.kind === "count" && <CountFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "trace" && <TraceFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "line" && <LineFields draft={draft} setDraft={setDraft} />}
+        {draft.kind === "calendar" && <CalendarFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "map" && <MapFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "shadow" && <ShadowFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "area" && <AreaFields draft={draft} setDraft={setDraft} question={question} />}
@@ -700,6 +702,74 @@ function TraceFields({ draft, setDraft }: { draft: Draft; setDraft(d: Draft): vo
 }
 
 /** Ghép hình: chọn bức hình và số mảnh thừa; chơi thử ngay bên dưới. */
+const SHIFTS = [-14, -7, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 7, 14];
+/** Xem lịch: tháng, năm, rồi một trong ba câu hỏi — ngày này thứ mấy, đếm tới/lùi, thứ … đầu tiên/cuối cùng; chơi thử ngay. */
+function CalendarFields({ draft, setDraft, question }: { draft: Draft; setDraft(d: Draft): void; question: Omit<CustomQuestion, "id"> }) {
+  const { t } = useTranslation();
+  const c = draft.calendar;
+  const set = (patch: Partial<CustomCalendar>) => setDraft({ ...draft, calendar: { ...c, ...patch } });
+  const end = daysInMonth(c.year, c.month);
+  const select = (label: string, value: number, options: { v: number; text: string }[], onChange: (n: number) => void) => (
+    <label>
+      {label}
+      <select value={value} onChange={(e) => onChange(Number(e.target.value))}>
+        {options.map((o) => (
+          <option key={o.v} value={o.v}>
+            {o.text}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+  const days = Array.from({ length: end }, (_, k) => ({ v: k + 1, text: String(k + 1) }));
+  const ask = c.ask;
+  const item = calendarOk(question.calendar) ? previewItem({ id: "calendar-preview", ...question }) : null;
+  const plugin = item ? getPlugin(item.minigame) : null;
+  return (
+    <>
+      <div className="studio-ruler">
+        {select(t("studio.calMonth"), c.month, Array.from({ length: 12 }, (_, k) => ({ v: k + 1, text: String(k + 1) })), (month) => set({ month }))}
+        {select(t("studio.calYear"), c.year, Array.from({ length: 8 }, (_, k) => ({ v: 2025 + k, text: String(2025 + k) })), (year) => set({ year }))}
+      </div>
+      <div className="studio-radios" role="radiogroup" aria-label={t("studio.calAsk")}>
+        {(["weekday", "shift", "find"] as const).map((k) => (
+          <label key={k} className="studio-check">
+            <input
+              type="radio"
+              name="cal-ask"
+              checked={ask.kind === k}
+              onChange={() => set({ ask: k === "weekday" ? { kind: k, day: 15 } : k === "shift" ? { kind: k, from: 12, by: 3 } : { kind: k, weekday: 0 } })}
+            />
+            {t(`studio.calAsk_${k}`)}
+          </label>
+        ))}
+      </div>
+      <div className="studio-ruler">
+        {ask.kind === "weekday" && select(t("studio.calDay"), ask.day, days, (day) => set({ ask: { kind: "weekday", day } }))}
+        {ask.kind === "shift" && (
+          <>
+            {select(t("studio.calFrom"), ask.from, days, (from) => set({ ask: { ...ask, from } }))}
+            {select(t("studio.calBy"), ask.by, SHIFTS.map((by) => ({ v: by, text: shiftPhrase(by) })), (by) => set({ ask: { ...ask, by } }))}
+          </>
+        )}
+        {ask.kind === "find" && (
+          <>
+            {select(t("studio.calWeekday"), ask.weekday, WEEKDAYS.map((w, k) => ({ v: k, text: w })), (weekday) => set({ ask: { kind: "find", weekday, ...(ask.last ? { last: true } : {}) } }))}
+            {select(t("studio.calWhich"), ask.last ? 1 : 0, [{ v: 0, text: t("studio.calFirst") }, { v: 1, text: t("studio.calLast") }], (n) => set({ ask: { kind: "find", weekday: ask.weekday, ...(n ? { last: true } : {}) } }))}
+          </>
+        )}
+      </div>
+      {item && plugin ? (
+        <div className="studio-build-preview">
+          <plugin.Component key={JSON.stringify(item.payload)} item={item} tier="tan" hintLevel={0} onAnswer={() => undefined} />
+        </div>
+      ) : (
+        <p className="studio-help">{t("studio.problem_calendar")}</p>
+      )}
+    </>
+  );
+}
+
 const MAP_DIRS = ["n", "e", "s", "w"] as const;
 /** Bản đồ: cỡ lưới, 2–6 nơi (tên + hàng + cột), rồi hỏi hướng (4 hoặc 8 hướng) hay đi theo 1–3 chặng; chơi thử ngay. */
 function MapFields({ draft, setDraft, question }: { draft: Draft; setDraft(d: Draft): void; question: Omit<CustomQuestion, "id"> }) {

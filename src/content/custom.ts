@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { findDay, shiftPhrase, weekdayOf, WEEKDAYS } from "./calendar";
 import { DIR_WORDS, DIRS, directionOf, placeAsset, stepsPhrase, walkTo } from "./compass";
 import { hashString, mulberry32, shuffle } from "../lib/random";
 import { RULER_MAX_CM } from "./payloads";
@@ -10,7 +11,7 @@ import { fractionHints, fractionOk, fractionPrompt, type FractionTask } from "./
 import { balanceSet } from "./balance";
 import { shapeList, shapePicture, sparesFor } from "./shapes";
 import { nextSafeStep, PATH_CHARS, SAFE_CELLS } from "./safepath";
-import { AreaGridPayloadSchema, BodyMapPayloadSchema, CompassMapPayloadSchema, GRAPH_MAX, HundredChartPayloadSchema, ToneMarkPayloadSchema } from "./payloads";
+import { AreaGridPayloadSchema, BodyMapPayloadSchema, CalendarReadPayloadSchema, CompassMapPayloadSchema, GRAPH_MAX, HundredChartPayloadSchema, ToneMarkPayloadSchema } from "./payloads";
 import { toneOf, type Tone } from "./tones";
 import { findBodyPart } from "./body";
 import { PLACE_IDS, PLACES, SPOTS, type PlaceId, type Spot } from "./place";
@@ -19,11 +20,11 @@ import { onScale, sameScale, scaleFor, THERMO_PROMPT, THERMO_SCALES, thermoConte
 import { TIERS, type Item, type Region, type SpeechLang, type SubjectModule, type Tier } from "./types";
 
 /** Dạng câu tự soạn, mỗi dạng ứng với một mini-game có sẵn. */
-export const CUSTOM_KINDS = ["choice", "truefalse", "number", "order", "pairs", "groups", "ruler", "thermo", "pattern", "clock", "money", "count", "trace", "line", "spell", "fraction", "pick", "balance", "build", "path", "chart", "body", "lab", "place", "tone", "graph", "area", "shadow", "map"] as const;
+export const CUSTOM_KINDS = ["choice", "truefalse", "number", "order", "pairs", "groups", "ruler", "thermo", "pattern", "clock", "money", "count", "trace", "line", "spell", "fraction", "pick", "balance", "build", "path", "chart", "body", "lab", "place", "tone", "graph", "area", "shadow", "map", "calendar"] as const;
 /** Nhóm dạng câu trong Xưởng (để giáo viên dễ tìm). Mỗi dạng thuộc đúng một nhóm — có test kiểm. */
 export const KIND_GROUPS: readonly { id: "basic" | "math" | "words" | "world"; kinds: readonly CustomKind[] }[] = [
   { id: "basic", kinds: ["choice", "truefalse", "number", "order", "pairs", "groups", "pick"] },
-  { id: "math", kinds: ["count", "line", "chart", "pattern", "fraction", "build", "ruler", "thermo", "clock", "money", "balance", "graph", "area"] },
+  { id: "math", kinds: ["count", "line", "chart", "pattern", "fraction", "build", "ruler", "thermo", "clock", "calendar", "money", "balance", "graph", "area"] },
   { id: "words", kinds: ["trace", "spell", "tone"] },
   { id: "world", kinds: ["path", "body", "lab", "place", "shadow", "map"] },
 ];
@@ -41,6 +42,7 @@ export type CustomKind = (typeof CUSTOM_KINDS)[number];
  * - pattern: `answers` là cả dãy 4–10 ô (kể cả ô bị ẩn), `patternGap` là ô ẩn (không phải ô đầu) — bé chọn thứ còn thiếu.
  * - count: `count.counts` là số hình của 1–3 nhóm (tổng ≤ 10); bé chạm từng hình để đếm rồi chọn số. Hình là hình của câu hỏi (mặc định quả táo).
  * - pick: `pick.right` (≥ 2) và `pick.wrong` (≥ 1), tổng 3–8 thẻ chữ không trùng — bé chọn mọi thẻ đúng rồi bấm Xong; `image` là hình cảnh.
+ * - calendar: `calendar` {year, month, ask: weekday {day} | shift {from, by} | find {weekday, last?}} — xem lịch.
  * - map: `map` {cols, rows, places[{name, at, image?}], ask: dir {from,to,eight?} | walk {from, steps}} — bản đồ phương hướng.
  * - shadow: `shadow` {sun: morning|noon|afternoon, ask?: shadow|sun} + `image` (mặc định cái cây) — bóng nắng.
  * - area: `area` {cols, rows, area, perimeter?} — tô hình chữ nhật có diện tích (và chu vi) cho trước trên lưới ô vuông.
@@ -98,6 +100,7 @@ export type CustomQuestion = {
   area?: CustomArea;
   shadow?: CustomShadow;
   map?: CustomMap;
+  calendar?: CustomCalendar;
   /** Tìm quy luật: vị trí ô bị ẩn trong `answers`. */
   patternGap?: number;
   /** Tìm quy luật: hình cho từng ô (cùng thứ tự với `answers`; null = chỉ chữ) — tự gắn theo tên. */
@@ -123,6 +126,18 @@ export type CustomMoney = { price: number; notes: number[] };
 export type CustomCount = { counts: number[] };
 export type CustomTrace = { letter: string };
 /** `goalAsset`: hình ở đích khi chép từ ngân hàng (bệnh viện, công viên…); mặc định trường học. */
+export type CustomCalendar = {
+  year: number;
+  month: number;
+  ask: { kind: "weekday"; day: number } | { kind: "shift"; from: number; by: number } | { kind: "find"; weekday: number; last?: boolean };
+};
+export const calendarOk = (c: CustomCalendar | undefined) => !!c && CalendarReadPayloadSchema.safeParse(c).success;
+export const calendarPrompt = (c: CustomCalendar) =>
+  c.ask.kind === "weekday"
+    ? `Xem lịch tháng ${c.month}: ngày ${c.ask.day} là thứ mấy? Chạm vào tên thứ ở hàng trên cùng.`
+    : c.ask.kind === "shift"
+      ? `Hôm nay là ngày ${c.ask.from}. ${shiftPhrase(c.ask.by)} là ngày nào? Chạm vào ngày đó trên lịch.`
+      : `${WEEKDAYS[c.ask.weekday]} ${c.ask.last ? "cuối cùng" : "đầu tiên"} của tháng ${c.month} là ngày nào? Chạm vào ngày đó trên lịch.`;
 export type CustomMap = {
   cols: number;
   rows: number;
@@ -296,7 +311,7 @@ export const PROMPT_MAX = 160;
 export const ANSWER_MAX = 60;
 export const PASSAGE_MAX = 500;
 /** Dạng câu hiện được đoạn văn đọc hiểu. */
-export const KIND_HAS_PASSAGE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: false, order: true, pairs: true, groups: true, ruler: false, thermo: false, pattern: false, clock: false, money: false, count: false, trace: false, line: false, spell: false, fraction: false, pick: true, balance: false, build: false, path: false, chart: false, body: false, lab: false, place: false, tone: false, graph: false, area: false, shadow: false, map: false };
+export const KIND_HAS_PASSAGE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: false, order: true, pairs: true, groups: true, ruler: false, thermo: false, pattern: false, clock: false, money: false, count: false, trace: false, line: false, spell: false, fraction: false, pick: true, balance: false, build: false, path: false, chart: false, body: false, lab: false, place: false, tone: false, graph: false, area: false, shadow: false, map: false, calendar: false };
 export const MAX_GROUPS = 3;
 export const PATTERN_MIN = 4;
 export const PATTERN_MAX = 10;
@@ -443,6 +458,8 @@ export function questionProblem(q: CustomQuestion): CustomKind | "prompt" | null
       return shadowOk(q.shadow) ? null : kind;
     case "map":
       return mapOk(q.map) ? null : kind;
+    case "calendar":
+      return calendarOk(q.calendar) ? null : kind;
     case "pattern":
       return patternOk(q) ? null : kind;
   }
@@ -584,6 +601,26 @@ function toItemCore(q: CustomQuestion, tier: Tier, skillId: string): Item | null
       if (l.lab === "circuit")
         return { ...base, minigame: "circuit-lab", hints: ["Kim loại (sắt, đồng, nhôm) dẫn điện.", "Nhựa, gỗ, cao su, giấy, thủy tinh không dẫn điện.", `${object.name} ${l.yes ? "dẫn điện — đèn sáng" : "không dẫn điện — đèn tắt"}.`], payload: { object, conducts: l.yes } };
       return { ...base, minigame: "melt-lab", hints: ["Nước đá, kem, bơ, sô-cô-la, sáp dễ tan khi gặp nóng.", "Đá, sắt, gỗ, vải không tan vì chút nóng như vậy.", `${object.name} ${l.yes ? "tan chảy" : "vẫn cứng"}.`], payload: { object, melts: l.yes, ...(l.heat === "fire" ? { heat: "fire" as const } : {}) } };
+    }
+    case "calendar": {
+      const c = q.calendar!;
+      const last =
+        c.ask.kind === "weekday"
+          ? `Ngày ${c.ask.day} là ${WEEKDAYS[weekdayOf(c.year, c.month, c.ask.day)]}.`
+          : c.ask.kind === "shift"
+            ? `Đó là ngày ${c.ask.from + c.ask.by}.`
+            : `Đó là ngày ${findDay(c.year, c.month, c.ask.weekday, c.ask.last)}.`;
+      return {
+        ...base,
+        promptLang: "vi-VN",
+        minigame: "calendar-read",
+        hints: [
+          c.ask.kind === "find" ? `Tìm cột ${WEEKDAYS[c.ask.weekday]} ở hàng trên cùng.` : "Tìm ô ngày có viền xanh.",
+          c.ask.kind === "weekday" ? "Dò thẳng lên hàng trên cùng để đọc thứ." : c.ask.kind === "shift" ? "Nhảy từng ô một — không đếm ô hôm nay." : "Dò cột đó xuống để tìm ô có số.",
+          last,
+        ],
+        payload: { year: c.year, month: c.month, ask: structuredClone(c.ask) },
+      };
     }
     case "map": {
       const m = q.map!;
@@ -856,6 +893,24 @@ const LINE_PART = /^tia\s*số\s*:\s*(\d{1,5})$/iu;
 /** "tô phân số: 3/4" (bánh chia 4) hoặc "tô phân số: 1/2 trên 8" (bánh chia 8). */
 /** "thí nghiệm: nổi / khúc gỗ", "không hút / nhẫn vàng", "tan chảy / cây nến / gần lửa". */
 const LAB_PART = /^thí\s*nghiệm\s*:\s*(nổi|chìm|hút|không\s*hút|tan(?:\s*chảy)?|không\s*tan(?:\s*chảy)?|trong\s*suốt|chắn\s*sáng|dẫn\s*điện|không\s*dẫn\s*điện)\s*\/\s*([^/]+?)(?:\s*\/\s*(gần\s*lửa|dưới\s*nắng))?$/iu;
+/** "lịch: 1/2027, ngày 15" · "lịch: 1/2027, từ 12, 3 ngày nữa" (hoặc "2 tuần trước") · "lịch: 1/2027, chủ nhật cuối cùng". */
+const CAL_PART = /^lịch\s*:\s*(\d{1,2})\s*\/\s*(\d{4})\s*,\s*(.+)$/iu;
+function parseCalendar(m: RegExpExecArray): CustomCalendar | null {
+  const year = Number(m[2]);
+  const month = Number(m[1]);
+  const rest = m[3]!.trim().toLocaleLowerCase("vi");
+  const day = /^ngày\s*(\d{1,2})$/u.exec(rest);
+  if (day) return { year, month, ask: { kind: "weekday", day: Number(day[1]) } };
+  const shift = /^từ\s*(?:ngày\s*)?(\d{1,2})\s*,\s*(\d{1,2})\s*(ngày|tuần)\s*(nữa|sau|trước)$/u.exec(rest);
+  if (shift) {
+    const n = Number(shift[2]) * (shift[3] === "tuần" ? 7 : 1);
+    return { year, month, ask: { kind: "shift", from: Number(shift[1]), by: shift[4] === "trước" ? -n : n } };
+  }
+  const find = /^(.+?)\s+(đầu tiên|cuối cùng)$/u.exec(rest);
+  const weekday = find ? WEEKDAYS.findIndex((w) => w.toLocaleLowerCase("vi") === find[1]) : -1;
+  if (find && weekday >= 0) return { year, month, ask: { kind: "find", weekday, ...(find[2] === "cuối cùng" ? { last: true } : {}) } };
+  return null;
+}
 /** "bản đồ: nhà em 3,1; chợ 3,4 / hướng: nhà em > chợ" (hướng 8: thêm 4 hướng chéo) hoặc "/ đi: nhà em, 2 bắc, 1 đông". Ô đánh số từ 1 (hàng, cột). */
 const MAP_PART = /^bản\s*đồ\s*:\s*(.+?)\s*\/\s*(hướng(?:\s*8)?|đi)\s*:\s*(.+)$/iu;
 function parseMap(m: RegExpExecArray): CustomMap | null {
@@ -987,7 +1042,11 @@ export function parsePastedQuestions(text: string, set?: { setId: string; setNam
     const full = parts.slice(1).filter(Boolean);
     const mapM = full.length === 1 ? MAP_PART.exec(full[0]!.slice(0, 200)) : null;
     const map = mapM ? parseMap(mapM) : null;
-    if (mapM) {
+    const calM = rest.length === 1 ? CAL_PART.exec(rest[0]) : null;
+    const calendar = calM ? parseCalendar(calM) : null;
+    if (calM) {
+      q = calendar ? { ...base, prompt: prompt || calendarPrompt(calendar), kind: "calendar", answers: [], calendar } : { ...base, prompt: prompt || "Lịch", kind: "calendar", answers: [] };
+    } else if (mapM) {
       q = map ? { ...base, prompt: prompt || mapPrompt(map), kind: "map", answers: [], map } : { ...base, prompt: prompt || "Bản đồ", kind: "map", answers: [] };
     } else if (shadowM) {
       const shadow: CustomShadow = { sun: SUN_OF_WORD[shadowM[1]!.toLocaleLowerCase("vi")]!, ...(shadowM[2] ? { ask: "sun" as const } : {}) };
@@ -1122,6 +1181,7 @@ export const SAMPLE_SETS = [
     { kind: "count", prompt: "Có tất cả bao nhiêu con vịt? Chạm vào từng con để đếm nhé!", answers: [], image: "duck", count: { counts: [3, 2] } },
     { kind: "money", prompt: "Mua ổ bánh mì giá 8.000 đồng. Chạm vào tờ tiền để trả đúng nhé!", answers: [], image: "bread", money: { price: 8000, notes: [1000, 2000, 5000, 10000] } },
     { kind: "line", prompt: "Số 7 nằm ở vạch nào trên tia số? Chạm vào vạch đó nhé!", answers: [], line: { min: 0, max: 10, step: 1, target: 7 } },
+    { kind: "calendar", prompt: "Hôm nay là ngày 12. Một tuần nữa là ngày nào? Chạm vào ngày đó trên lịch.", answers: [], calendar: { year: 2027, month: 1, ask: { kind: "shift", from: 12, by: 7 } } },
     { kind: "map", prompt: "Nhìn bản đồ: chợ ở phía nào của nhà em?", answers: [], map: { cols: 4, rows: 3, places: [{ name: "nhà em", at: [2, 0] }, { name: "chợ", at: [2, 3] }, { name: "trường học", at: [0, 0] }], ask: { kind: "dir", from: 0, to: 1 } } },
     { kind: "shadow", prompt: shadowPrompt({ sun: "afternoon" }, "cái cây"), answers: [], shadow: { sun: "afternoon" } },
     { kind: "area", prompt: areaPrompt({ cols: 8, rows: 5, area: 6, perimeter: 14 }), answers: [], area: { cols: 8, rows: 5, area: 6, perimeter: 14 } },
@@ -1198,6 +1258,17 @@ const SharedQuestionSchema = z.object({
   line: z.object({ min: z.number(), max: z.number(), step: z.number(), target: z.number() }).optional(),
   spell: z.object({ letters: z.array(z.string().max(3)).max(8), distractors: z.array(z.string().max(3)).max(4) }).optional(),
   fraction: z.object({ parts: z.number(), num: z.number(), den: z.number(), shape: z.enum(["circle", "bar"]) }).optional(),
+  calendar: z
+    .object({
+      year: z.number().int(),
+      month: z.number().int(),
+      ask: z.union([
+        z.object({ kind: z.literal("weekday"), day: z.number().int() }),
+        z.object({ kind: z.literal("shift"), from: z.number().int(), by: z.number().int() }),
+        z.object({ kind: z.literal("find"), weekday: z.number().int(), last: z.boolean().optional() }),
+      ]),
+    })
+    .optional(),
   map: z
     .object({
       cols: z.number().int(),

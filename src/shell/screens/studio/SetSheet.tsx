@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { daysInMonth, firstWeekday, WEEKDAYS_SHORT } from "../../../content/calendar";
 import type { CustomSet } from "../../../content/custom";
 import { BALANCE_THING, chartBlanks, graphAssets, LAB_FALLBACK_ASSET, previewItem, questionProblem, type CustomGraph } from "../../../content/custom";
 import { GRAPH_MAX } from "../../../content/payloads";
@@ -132,6 +133,22 @@ export function SetSheet({ set, onClose }: { set: CustomSet; onClose(): void }) 
                   <span>
                     ☐ {labAnswerText({ ...q.lab, yes: true })} &nbsp; ☐ {labAnswerText({ ...q.lab, yes: false })}
                   </span>
+                </div>
+              )}
+              {q.kind === "calendar" && q.calendar && (
+                <div className="sheet-cal" aria-hidden="true">
+                  <p>{t("minigame.calTitle", { month: q.calendar.month, year: q.calendar.year })}</p>
+                  <div>
+                    {WEEKDAYS_SHORT.map((w) => (
+                      <b key={w}>{w}</b>
+                    ))}
+                    {Array.from({ length: firstWeekday(q.calendar.year, q.calendar.month) }, (_, k) => (
+                      <span key={`b${k}`} />
+                    ))}
+                    {Array.from({ length: daysInMonth(q.calendar.year, q.calendar.month) }, (_, k) => (
+                      <span key={k}>{k + 1}</span>
+                    ))}
+                  </div>
                 </div>
               )}
               {q.kind === "map" && q.map && (
