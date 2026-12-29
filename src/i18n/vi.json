@@ -290,7 +290,10 @@
     "calDay": "Ngày {{day}}",
     "shareBowl": "Trong bát còn {{n}} {{name}}",
     "sharePlate": "Đĩa của bạn {{k}}: {{n}} {{name}}",
-    "shareLess": "Bớt một {{name}} của bạn {{k}}"
+    "shareLess": "Bớt một {{name}} của bạn {{k}}",
+    "sizeSmallFirst": "Nhỏ nhất → lớn nhất",
+    "sizeBigFirst": "Lớn nhất → nhỏ nhất",
+    "sizeThing": "{{name}} cỡ {{size}}"
   },
   "placement": {
     "title": "Kiểm tra hành trang!",

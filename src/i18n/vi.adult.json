@@ -162,7 +162,8 @@
     "calendar_shift": "Đánh dấu sinh nhật hay ngày đi chơi trên lịch, rồi cùng con đếm “còn mấy ngày nữa”.",
     "calendar_nth": "Hỏi con: “Chủ nhật đầu tiên của tháng là ngày nào?” — tìm cột CN, rồi ô có số đầu tiên trong cột.",
     "share_unequal": "Chia kẹo, hạt lạc cho cả nhà: “mỗi người một cái, lượt nữa mỗi người một cái…” rồi đếm xem các phần có bằng nhau không.",
-    "share_leftover": "Khi chia xong, hỏi con: “Trong bát còn đủ để mỗi người thêm một cái nữa không?” — còn đủ thì chia tiếp."
+    "share_leftover": "Khi chia xong, hỏi con: “Trong bát còn đủ để mỗi người thêm một cái nữa không?” — còn đủ thì chia tiếp.",
+    "size_order": "Xếp bát, cốc hay giày của cả nhà từ nhỏ đến lớn. Hỏi con: “Cái nào nhỏ nhất? Cái nào nhỏ tiếp theo?” — mỗi lần chỉ tìm một cái."
   },
   "errorTags": {
     "add_forgot-carry": "Quên nhớ khi cộng",
@@ -327,7 +328,8 @@
     "calendar_shift": "Đếm tới/lùi nhiều ngày trên lịch chưa đúng",
     "calendar_nth": "Tìm đúng thứ nhưng nhầm tuần (đầu tiên / cuối cùng)",
     "share_unequal": "Chia chưa đều — các phần chưa bằng nhau",
-    "share_leftover": "Chia đều nhưng còn thừa đủ để chia tiếp"
+    "share_leftover": "Chia đều nhưng còn thừa đủ để chia tiếp",
+    "size_order": "Xếp thứ tự to – nhỏ, cao – thấp chưa đúng"
   },
   "studio": {
     "tab": "Soạn bài",

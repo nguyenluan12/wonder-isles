@@ -64,6 +64,11 @@ export function DevGallery() {
         <BuildDemo seed={2} hintLevel={0} />
         <BuildDemo seed={7} hintLevel={3} />
       </section>
+      <section className="dev-size">
+        <h2>Xếp theo thứ tự lớn nhỏ</h2>
+        <SizeDemo sizes={[3, 1, 4, 2]} />
+        <SizeDemo sizes={[2, 5, 3, 1, 4]} tower />
+      </section>
       <section className="dev-share">
         <h2>Chia đều</h2>
         <ShareDemo total={12} groups={4} />
@@ -288,6 +293,12 @@ function BuildDemo({ seed, hintLevel }: { seed: number; hintLevel: 0 | 3 }) {
   const { Component } = getPlugin("shape-build");
   const item = shapeBuildItem("math.shapes", "choi", 5, mulberry32(seed));
   return <Component item={item} tier="choi" hintLevel={hintLevel} onAnswer={() => undefined} />;
+}
+
+function SizeDemo({ sizes, tower }: { sizes: number[]; tower?: boolean }) {
+  const { Component } = getPlugin("size-order");
+  const item = { id: `dev.size.${sizes.join("")}`, skillId: "math.length", tier: "mam", difficulty: 2, minigame: "size-order", prompt: "?", hints: ["", "", ""], payload: { asset: "teddy", name: tower ? "tháp" : "gấu bông", sizes, order: "small-first", ...(tower ? { style: "tower" } : {}) } };
+  return <Component item={item as never} tier="mam" hintLevel={0} onAnswer={() => undefined} />;
 }
 
 function ShareDemo({ total, groups, remainder }: { total: number; groups: number; remainder?: boolean }) {

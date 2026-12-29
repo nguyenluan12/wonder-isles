@@ -49,6 +49,7 @@ export const MiniGameTypeSchema = z.enum([
   "compass-map",
   "calendar-read",
   "share-equal",
+  "size-order",
 ]);
 
 /** Một nhóm hình lặp lại, vd. 3 quả táo. */

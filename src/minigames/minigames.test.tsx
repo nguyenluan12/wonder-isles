@@ -17,6 +17,7 @@ import { SHADOW_MS } from "./shadow-lab";
 import { MAP_MS } from "./compass-map";
 import { CAL_MS } from "./calendar-read";
 import { SHARE_MS } from "./share-equal";
+import { SIZE_MS } from "./size-order";
 import { BODY_PARTS } from "../content/body";
 import { validateItem } from "../content/validate";
 import { getPlugin } from "./registry";
@@ -1840,5 +1841,41 @@ describe("share-equal", () => {
     expect(schema.safeParse({ ...payload, total: 7 }).success).toBe(false);
     expect(schema.safeParse({ ...payload, total: 7, remainder: true }).success).toBe(true);
     expect(schema.safeParse({ ...payload, total: 2 }).success).toBe(false);
+  });
+});
+
+describe("size-order", () => {
+  const thing = (n: string) => screen.getByRole("button", { name: n });
+
+  it("taps from the smallest to the biggest; a wrong tap is named and progress stays", () => {
+    vi.useFakeTimers();
+    const { onAnswer } = renderPlugin(makeItem("size-order", { asset: "teddy", name: "gấu bông", sizes: [3, 1, 2], order: "small-first" }));
+    // Nút gọi theo cỡ: "gấu bông cỡ 1" là nhỏ nhất.
+    fireEvent.click(thing("gấu bông cỡ 1"));
+    expect(thing("gấu bông cỡ 1")).toHaveAttribute("data-rank", "1");
+    fireEvent.click(thing("gấu bông cỡ 3"));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "size.order" });
+    expect(thing("gấu bông cỡ 1")).toHaveAttribute("data-rank", "1");
+    fireEvent.click(thing("gấu bông cỡ 2"));
+    fireEvent.click(thing("gấu bông cỡ 3"));
+    act(() => vi.advanceTimersByTime(SIZE_MS));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: true });
+  });
+
+  it("can go from the biggest, and draws towers of blocks", () => {
+    const { onAnswer } = renderPlugin(makeItem("size-order", { asset: "teddy", name: "tháp", sizes: [2, 4, 3], order: "big-first", style: "tower" }));
+    expect(document.querySelectorAll(".so-block")).toHaveLength(9);
+    fireEvent.click(thing("tháp cỡ 2"));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "size.order" });
+  });
+
+  it("lights the next one at hint 3", () => {
+    renderPlugin(makeItem("size-order", { asset: "ball", name: "quả bóng", sizes: [2, 3, 1], order: "big-first" }), 3);
+    expect(thing("quả bóng cỡ 3")).toHaveAttribute("data-hint", "true");
+  });
+
+  it("needs different sizes", () => {
+    const schema = getPlugin("size-order").payloadSchema;
+    expect(schema.safeParse({ asset: "ball", name: "quả bóng", sizes: [2, 2, 1], order: "big-first" }).success).toBe(false);
   });
 });

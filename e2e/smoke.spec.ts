@@ -91,6 +91,18 @@ async function answerUntil(page: Page, done: () => Promise<boolean>, maxTaps = 8
       await page.waitForTimeout(150);
       continue;
     }
+    const sizes = page.locator(".size-order:not([data-done])").first();
+    if (await sizes.isVisible().catch(() => false)) {
+      // Đọc cỡ trong tên nút ("… cỡ 3") và chiều xếp, rồi chạm vật nhỏ nhất / lớn nhất còn lại.
+      const open = sizes.locator(".so-thing:not([disabled])");
+      const labels = await open.evaluateAll((els) => els.map((e) => e.getAttribute("aria-label") ?? ""));
+      const nums = labels.map((l) => Number(/cỡ (\d+)/.exec(l)?.[1]));
+      const smallFirst = (await sizes.locator(".so-direction").textContent())?.startsWith("Nhỏ");
+      const want = smallFirst ? Math.min(...nums) : Math.max(...nums);
+      await open.nth(nums.indexOf(want)).click({ timeout: 2000 }).catch(() => {});
+      await page.waitForTimeout(150);
+      continue;
+    }
     const share = page.locator(".share-equal:not([data-done])").first();
     if (await share.isVisible().catch(() => false)) {
       // Chia lần lượt từng đĩa tới khi bát còn ít hơn số đĩa, rồi bấm Xong.
@@ -631,6 +643,26 @@ test("a 9-year-old in Làng Của Em counts three generations, then reads the vi
   await page.getByRole("button", { name: "Phía Tây" }).click();
   await expect(page.getByRole("button", { name: "Phía Tây" })).toBeDisabled();
   await page.getByRole("button", { name: "Phía Đông" }).click();
+  await expect(page.getByRole("heading", { name: "Khám phá xong!" })).toBeVisible();
+});
+
+test("a 5-year-old in Xưởng Thước Đo picks the bigger animal, then lines the teddies up from smallest to biggest", async ({ page }) => {
+  await restoreChild(page, "Na", 5, ["rung-cong-tru", "bai-hinh-khoi", "cho-dong-ho"]);
+  await page.getByRole("button", { name: /Đảo Số Học/ }).click();
+  await page.getByRole("button", { name: /Xưởng Thước Đo/ }).click();
+  await listenToStory(page, "Xưởng Thước Đo", /Hải Ly Thợ Mộc Hộ Vệ/);
+  await page.getByRole("button", { name: "Khám phá" }).click();
+  const next = page.getByRole("button", { name: /^Tiếp ▶/ });
+  await expect(next).toBeVisible();
+  while (await next.isVisible()) await next.click();
+  await page.getByRole("button", { name: "con voi" }).click();
+  await expect(next).toBeVisible();
+  while (await next.isVisible()) await next.click();
+  await page.getByRole("button", { name: "gấu bông cỡ 1" }).click();
+  await page.getByRole("button", { name: "gấu bông cỡ 3" }).click();
+  await expect(page.getByRole("button", { name: "gấu bông cỡ 3" })).not.toHaveAttribute("data-rank");
+  await page.getByRole("button", { name: "gấu bông cỡ 2" }).click();
+  await page.getByRole("button", { name: "gấu bông cỡ 3" }).click();
   await expect(page.getByRole("heading", { name: "Khám phá xong!" })).toBeVisible();
 });
 

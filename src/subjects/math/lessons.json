@@ -1569,6 +1569,37 @@
             "answerId": "elephant"
           }
         }
+      },
+      {
+        "type": "say",
+        "text": "Giờ mình xếp hàng cho các bạn gấu bông nhé: bạn nhỏ nhất đứng đầu, rồi đến bạn nhỡ, bạn to nhất đứng cuối."
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.xuong-thuoc-do.mam.2",
+          "skillId": "math.length",
+          "tier": "mam",
+          "difficulty": 1,
+          "minigame": "size-order",
+          "prompt": "Chạm vào các gấu bông từ nhỏ nhất đến lớn nhất nhé!",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Nhìn kỹ: cái nào bé xíu, cái nào to nhất?",
+            "Tìm cái nhỏ nhất trước.",
+            "Chạm vào cái đang sáng nhé!"
+          ],
+          "payload": {
+            "asset": "teddy",
+            "name": "gấu bông",
+            "sizes": [
+              2,
+              3,
+              1
+            ],
+            "order": "small-first"
+          }
+        }
       }
     ]
   },

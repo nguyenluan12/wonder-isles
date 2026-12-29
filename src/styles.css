@@ -2067,4 +2067,16 @@ button.cal-day { cursor: pointer; }
 .se-slot { width: 22px; height: 22px; border-radius: 50%; border: 2px dashed #f59e0b; background: #fef3c7; }
 .se-friend-foot { display: flex; align-items: center; gap: 8px; font-weight: 900; }
 .se-less { width: 34px; height: 34px; border-radius: 50%; border: 2px solid #cbd5e1; background: #f8fafc; font: inherit; font-size: 1.2rem; font-weight: 900; cursor: pointer; }
+/* Xếp theo thứ tự lớn nhỏ */
+.size-order { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.so-direction { margin: 0; padding: 4px 14px; border-radius: 999px; background: #e0f2fe; font-weight: 900; color: #0c4a6e; }
+.so-row { display: flex; align-items: flex-end; justify-content: center; gap: 6px; flex-wrap: wrap; min-height: 140px; }
+.so-thing { position: relative; display: flex; align-items: flex-end; justify-content: center; min-width: 48px; min-height: 60px; padding: 4px; border-radius: 16px; border: 3px solid #e2e8f0; background: #fff; cursor: pointer; }
+.so-thing[data-rank] { border-color: #16a34a; background: #dcfce7; }
+.so-thing[data-hint="true"] { border-color: #f59e0b; background: #fef3c7; animation: pi-glow 1s ease-in-out infinite; }
+.so-pic { display: block; }
+.so-pic > * { width: 100% !important; height: auto !important; }
+.so-tower { display: flex; flex-direction: column-reverse; gap: 2px; }
+.so-block { width: 34px; height: 18px; border-radius: 4px; background: #f97316; box-shadow: inset 0 -3px 0 #c2410c; }
+.so-rank { position: absolute; top: -10px; right: -10px; width: 26px; height: 26px; border-radius: 50%; background: #16a34a; color: #fff; font-weight: 900; display: flex; align-items: center; justify-content: center; }
 

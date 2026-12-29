@@ -542,3 +542,29 @@ describe("share things equally (Chồi/Tán, division)", () => {
     }
   });
 });
+
+describe("put things in order of size (Mầm, measuring)", () => {
+  type P = { sizes: number[]; order: string; style?: string };
+  const items = (difficulty: Difficulty, n = 300) =>
+    Array.from({ length: n }, (_, seed) => generateMath({ skillId: "math.length", tier: "mam", difficulty, count: 1, seed })[0]!).filter((i) => i.minigame === "size-order");
+
+  it("now and then asks to tap things from smallest to biggest — three at first, towers and the other way round later", () => {
+    for (const d of [1, 3, 5] as const) {
+      const got = items(d);
+      expect(got.length, `d${d}`).toBeGreaterThan(30);
+      for (const item of got) {
+        const r = validateItem(item);
+        expect(r.ok, r.ok ? "" : r.error).toBe(true);
+        const p = item.payload as P;
+        if (d === 1) {
+          expect(p.order).toBe("small-first");
+          expect(p.sizes).toHaveLength(3);
+        }
+        const sorted = [...p.sizes].sort((a, b) => a - b);
+        expect(p.sizes).not.toEqual(sorted);
+        expect(p.sizes).not.toEqual([...sorted].reverse());
+      }
+      if (d === 5) expect(got.some((i) => (i.payload as P).style === "tower")).toBe(true);
+    }
+  });
+});

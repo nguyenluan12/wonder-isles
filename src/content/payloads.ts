@@ -185,6 +185,17 @@ export const BodyMapPayloadSchema = z
   .object({ asks: z.array(z.enum(BODY_PART_IDS)).min(1).max(4), lang: z.enum(["vi-VN", "en-US"]).optional() })
   .refine((p) => new Set(p.asks).size === p.asks.length, "each part asked once");
 
+/** Xếp theo thứ tự lớn nhỏ: cùng một vật ở 3–5 cỡ khác nhau (hoặc tháp 1–8 khối), chạm từ nhỏ đến lớn hay ngược lại. */
+export const SizeOrderPayloadSchema = z
+  .object({
+    asset: z.string().min(1),
+    name: z.string().min(1),
+    sizes: z.array(z.number().int().min(1).max(8)).min(3).max(5),
+    order: z.enum(["small-first", "big-first"]),
+    style: z.enum(["scale", "tower"]).optional(),
+  })
+  .refine((p) => new Set(p.sizes).size === p.sizes.length, { message: "các cỡ phải khác nhau" });
+
 /** Chia đều: `total` đồ vật cho `groups` bạn (mỗi bạn ít nhất 1); không chia hết thì phải bật `remainder`. */
 export const SHARE_FRIENDS = ["bear", "rabbit", "cat", "dog", "pig", "monkey"] as const;
 export const ShareEqualPayloadSchema = z
@@ -562,4 +573,5 @@ export const PAYLOAD_SCHEMAS: Record<MiniGameType, z.ZodType> = {
   "compass-map": CompassMapPayloadSchema,
   "calendar-read": CalendarReadPayloadSchema,
   "share-equal": ShareEqualPayloadSchema,
+  "size-order": SizeOrderPayloadSchema,
 };

@@ -4,7 +4,7 @@ import type { Difficulty, Item } from "../content/types";
 import vi from "./vi.adult.json";
 
 /** Thẻ lỗi do chính plugin gửi (không nằm trong nội dung). */
-const PLUGIN_TAGS = ["match.wrong", "order.wrong", "sort.wrong", "count.sequence", "count.skip", "count.only-one-group", "pick.missed", "balance.too-little", "balance.too-much", "fraction.shade", "fraction.equivalent", "spell.letter", "numberline.off-by-one", "numberline.place", "path.road", "path.hazard", "chart.tens", "chart.ones", "chart.place", "chart.skip", "body.part", "place.wrong", "tone.mark", "tone.hoi-nga", "graph.count", "area.shape", "area.count", "area.perimeter", "shadow.side", "shadow.length", "map.opposite", "map.direction", "map.walk", "calendar.off-by-one", "calendar.weekday", "calendar.direction", "calendar.shift", "calendar.nth", "share.unequal", "share.leftover"];
+const PLUGIN_TAGS = ["match.wrong", "order.wrong", "sort.wrong", "count.sequence", "count.skip", "count.only-one-group", "pick.missed", "balance.too-little", "balance.too-much", "fraction.shade", "fraction.equivalent", "spell.letter", "numberline.off-by-one", "numberline.place", "path.road", "path.hazard", "chart.tens", "chart.ones", "chart.place", "chart.skip", "body.part", "place.wrong", "tone.mark", "tone.hoi-nga", "graph.count", "area.shape", "area.count", "area.perimeter", "shadow.side", "shadow.length", "map.opposite", "map.direction", "map.walk", "calendar.off-by-one", "calendar.weekday", "calendar.direction", "calendar.shift", "calendar.nth", "share.unequal", "share.leftover", "size.order"];
 
 function tagsOf(item: Item): string[] {
   const p = item.payload as { misconceptionTag?: string; choices?: { errorTag?: string }[]; items?: { errorTag?: string }[]; cards?: { errorTag?: string }[] };

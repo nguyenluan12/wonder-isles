@@ -29,6 +29,7 @@ import { GRAPH_SHARE, pictureGraphItem } from "./graph";
 import { AREA_GRID_SHARE, areaGridItem } from "./areagrid";
 import { CALENDAR_SHARE, calendarItem } from "./calendar";
 import { SHARE_SHARE, shareItem } from "./share";
+import { SIZE_ORDER_SHARE, sizeOrderItem } from "./sizeorder";
 import { CHART_SHARE, chartFindItem, chartSkipItem } from "./chart";
 
 export type MathOp = "+" | "-";
@@ -270,6 +271,8 @@ export function generateMath(req: GenerateRequest): Item[] {
     if (req.tier === "tan" && req.skillId === "math.area" && areaGrid() < AREA_GRID_SHARE) return [areaGridItem(req.skillId, req.difficulty, areaGrid)];
     const calendar = mulberry32(req.seed ^ 0x4f1bbcdc);
     if (req.tier !== "mam" && req.skillId === "math.time" && calendar() < CALENDAR_SHARE) return [calendarItem(req.skillId, req.tier, req.difficulty, calendar)];
+    const sizeOrder = mulberry32(req.seed ^ 0x1f83d9ab);
+    if (req.tier === "mam" && req.skillId === "math.length" && sizeOrder() < SIZE_ORDER_SHARE) return [sizeOrderItem(req.skillId, req.difficulty, sizeOrder)];
     const share = mulberry32(req.seed ^ 0x2f8a3c71);
     if (req.tier !== "mam" && req.skillId === "math.div" && share() < SHARE_SHARE) return [shareItem(req.skillId, req.tier, req.difficulty, share)];
     const chart = mulberry32(req.seed ^ 0x5bd1e995);
