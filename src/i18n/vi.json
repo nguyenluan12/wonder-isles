@@ -317,7 +317,9 @@
     "fraction_shade": "Tô chưa đúng số phần của phân số",
     "fraction_equivalent": "Chưa hiểu phân số bằng nhau (1/2 của 8 phần là 4 phần)",
     "pick_missed": "Chọn chưa đủ (còn sót thứ đúng)",
-    "weather_dress": "Chọn đồ chưa hợp thời tiết"
+    "weather_dress": "Chọn đồ chưa hợp thời tiết",
+    "balance_too-little": "Đặt quả cân chưa đủ nặng",
+    "balance_too-much": "Đặt quả cân nặng quá"
   },
   "minigame": {
     "listenAgain": "Nghe lại",
@@ -380,7 +382,16 @@
     "resultInsulates": "Đèn không sáng: {{name}} không cho dòng điện đi qua — là vật cách điện.",
     "fractionPart": "Phần {{k}}",
     "fractionShape": "Hình chia {{parts}} phần bằng nhau",
-    "fractionCount": "Đã tô {{count}} / {{parts}} phần"
+    "fractionCount": "Đã tô {{count}} / {{parts}} phần",
+    "balanceTray": "Quả cân",
+    "balancePan": "Đĩa bên phải",
+    "balanceWeight": "Quả cân {{label}}",
+    "balanceRelease": "Thả cân",
+    "balanceTotal": "Đĩa phải: {{label}}",
+    "balanceLevel": "Thăng bằng! Hai bên nặng bằng nhau.",
+    "balanceLeft": "Bên vật nặng hơn — thêm quả cân nhé.",
+    "balanceRight": "Bên quả cân nặng hơn — bớt ra nhé.",
+    "balanceScale": "Cái cân: bên trái là {{name}}, bên phải là quả cân"
   },
   "placement": {
     "title": "Kiểm tra hành trang!",
@@ -982,7 +993,9 @@
     "fraction_shade": "Cắt bánh mì hoặc gấp tờ giấy thành các phần bằng nhau. Hỏi con: muốn lấy 3/4 thì chia mấy phần, lấy mấy phần?",
     "fraction_equivalent": "Chia một cái bánh làm 8 miếng. Một nửa cái bánh là mấy miếng? Cùng con đếm: 1/2 = 4/8.",
     "pick_missed": "Chơi “tìm hết”: bày 6–8 món đồ, nhờ con nhặt TẤT CẢ món dùng khi trời mưa (hoặc món ăn tốt cho răng). Xong hỏi lại: còn sót món nào không?",
-    "weather_dress": "Mỗi sáng nhìn trời cùng con rồi để con tự chọn đồ: nắng thì mũ, kính râm; mưa thì ô, ủng; lạnh thì áo ấm, khăn."
+    "weather_dress": "Mỗi sáng nhìn trời cùng con rồi để con tự chọn đồ: nắng thì mũ, kính râm; mưa thì ô, ủng; lạnh thì áo ấm, khăn.",
+    "balance_too-little": "Chơi “cân bằng tay”: mỗi tay cầm một món, đoán món nào nặng hơn rồi thử bằng cân nhà bếp. Thêm dần cho tới khi bằng nhau.",
+    "balance_too-much": "Cùng con cân rau quả ở chợ hoặc trong bếp: nếu kim vượt quá thì bớt ra một ít — tập nghĩ “nhiều quá thì bớt, ít quá thì thêm”."
   },
   "assign": {
     "title": "Giao bài",

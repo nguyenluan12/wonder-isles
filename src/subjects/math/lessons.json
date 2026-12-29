@@ -1528,6 +1528,40 @@
             "answerId": "a"
           }
         }
+      },
+      {
+        "type": "say",
+        "text": "Cân đĩa: khi hai bên nặng bằng nhau, cân nằm thăng bằng. Bên nào nặng hơn thì đĩa bên đó hạ xuống."
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.xuong-thuoc-do.choi.3",
+          "skillId": "math.length",
+          "tier": "choi",
+          "difficulty": 1,
+          "minigame": "balance-scale",
+          "prompt": "Quả dưa hấu nặng 7 kg. Đặt quả cân lên đĩa bên phải cho cân thăng bằng, rồi bấm \"Thả cân\".",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Cộng khối lượng các quả cân sao cho bằng 7 kg.",
+            "Thử quả 5 kg trước — còn thiếu bao nhiêu?",
+            "Đặt 5 kg + 2 kg = 7 kg."
+          ],
+          "payload": {
+            "object": {
+              "asset": "watermelon",
+              "name": "quả dưa hấu",
+              "mass": 7
+            },
+            "unit": "kg",
+            "weights": [
+              1,
+              5,
+              2
+            ]
+          }
+        }
       }
     ]
   },

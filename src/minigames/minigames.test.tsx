@@ -6,6 +6,8 @@ import { FLIP_BACK_MS, previewMs } from "./memory-flip";
 import { PULL_MS } from "./magnet-lab";
 import { SHINE_MS } from "./light-lab";
 import { DOTS_REVEAL_MS } from "./connect-dots";
+import { BALANCE_MS } from "./balance-scale";
+import { validateItem } from "../content/validate";
 import { getPlugin } from "./registry";
 import type { HintLevel } from "./types";
 
@@ -1132,5 +1134,64 @@ describe("pick-all", () => {
     fireEvent.click(card("Ô"));
     rerender(<Component item={item} tier="choi" hintLevel={3} onAnswer={onAnswer} />);
     expect(document.querySelectorAll('[data-hint="true"]')).toHaveLength(2);
+  });
+});
+
+describe("balance-scale", () => {
+  const payload = { object: { asset: "watermelon", name: "quả dưa hấu", mass: 7 }, unit: "kg", weights: [1, 2, 2, 5] };
+  const tray = () => screen.getByRole("group", { name: "Quả cân" });
+  const pan = () => screen.getByRole("group", { name: "Đĩa bên phải" });
+  const release = () => screen.getByRole("button", { name: "Thả cân" });
+
+  it("moves weights from the tray to the pan and back; the beam stays locked until it is let go", () => {
+    const { onAnswer } = renderPlugin(makeItem("balance-scale", payload));
+    expect(screen.getByText("7 kg")).toBeInTheDocument();
+    expect(release()).toBeDisabled();
+    fireEvent.click(within(tray()).getByRole("button", { name: "Quả cân 5 kg" }));
+    expect(within(pan()).getByRole("button", { name: "Quả cân 5 kg" })).toBeInTheDocument();
+    fireEvent.click(within(pan()).getByRole("button", { name: "Quả cân 5 kg" }));
+    expect(within(tray()).getAllByRole("button")).toHaveLength(4);
+    expect(document.querySelector(".balance-scale")).toHaveAttribute("data-tilt", "0");
+    expect(onAnswer).not.toHaveBeenCalled();
+  });
+
+  it("tips toward the heavier side when let go, and is right only when level", () => {
+    vi.useFakeTimers();
+    const { onAnswer } = renderPlugin(makeItem("balance-scale", payload));
+    fireEvent.click(within(tray()).getByRole("button", { name: "Quả cân 5 kg" }));
+    fireEvent.click(release());
+    expect(document.querySelector(".balance-scale")).toHaveAttribute("data-tilt", "left");
+    act(() => vi.advanceTimersByTime(BALANCE_MS));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "balance.too-little" });
+    fireEvent.click(within(tray()).getAllByRole("button", { name: "Quả cân 2 kg" })[0]!);
+    expect(document.querySelector(".balance-scale")).toHaveAttribute("data-tilt", "0");
+    fireEvent.click(within(tray()).getByRole("button", { name: "Quả cân 2 kg" }));
+    fireEvent.click(release());
+    expect(document.querySelector(".balance-scale")).toHaveAttribute("data-tilt", "right");
+    act(() => vi.advanceTimersByTime(BALANCE_MS));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "balance.too-much" });
+    fireEvent.click(within(pan()).getAllByRole("button", { name: "Quả cân 2 kg" })[0]!);
+    fireEvent.click(release());
+    expect(document.querySelector(".balance-scale")).toHaveAttribute("data-tilt", "level");
+    act(() => vi.advanceTimersByTime(BALANCE_MS));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: true });
+    vi.useRealTimers();
+  });
+
+  it("shows the pan's total at hint 2 and lights a set of weights that balances at hint 3", () => {
+    const item = makeItem("balance-scale", payload);
+    const { rerender, onAnswer } = renderPlugin(item, 1);
+    expect(screen.queryByText(/Đĩa phải:/)).toBeNull();
+    const { Component } = getPlugin("balance-scale");
+    rerender(<Component item={item} tier="choi" hintLevel={2} onAnswer={onAnswer} />);
+    expect(screen.getByText("Đĩa phải: 0 kg")).toBeInTheDocument();
+    rerender(<Component item={item} tier="choi" hintLevel={3} onAnswer={onAnswer} />);
+    const lit = [...document.querySelectorAll('[data-hint="true"]')].map((b) => b.getAttribute("aria-label"));
+    expect(lit.sort()).toEqual(["Quả cân 2 kg", "Quả cân 5 kg"]);
+  });
+
+  it("rejects weights that can never balance the object", () => {
+    expect(validateItem(makeItem("balance-scale", { ...payload, weights: [2, 4] })).ok).toBe(false);
+    expect(validateItem(makeItem("balance-scale", payload)).ok).toBe(true);
   });
 });

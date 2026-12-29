@@ -79,6 +79,14 @@ async function answerUntil(page: Page, done: () => Promise<boolean>, maxTaps = 8
       await page.waitForTimeout(1000);
       continue;
     }
+    const scale = page.locator(".balance-scale:not([data-solved])").first();
+    if (await scale.isVisible().catch(() => false)) {
+      for (const w of await scale.locator(".bal-pan .bal-weight:not([data-right])").all()) await w.click();
+      for (const w of await scale.locator(".bal-tray .bal-weight[data-right]").all()) await w.click();
+      await scale.getByRole("button", { name: "Thả cân" }).click({ timeout: 2000 }).catch(() => {});
+      await page.waitForTimeout(1300);
+      continue;
+    }
     const pick = page.locator(".pick-all:not([data-solved])").first();
     if (await pick.isVisible().catch(() => false)) {
       for (const c of await pick.locator('.pick-card[data-right][aria-pressed="false"]').all()) await c.click();
@@ -404,7 +412,7 @@ test("a 9-year-old in Xưởng Thước Đo reads a fraction, then shades 3/4 of
   await expect(page.getByRole("heading", { name: "Khám phá xong!" })).toBeVisible();
 });
 
-test("a 7-year-old in Xưởng Thước Đo picks the unit, then reads a pencil off the ruler", async ({ page }) => {
+test("a 7-year-old in Xưởng Thước Đo picks the unit, reads a pencil off the ruler, then balances a 7 kg watermelon", async ({ page }) => {
   await restoreChild(page, "Su", 7, ["rung-cong-tru", "bai-hinh-khoi", "nui-nhan-chia", "cho-dong-ho"]);
   await page.getByRole("button", { name: /Đảo Số Học/ }).click();
   await page.getByRole("button", { name: /Xưởng Thước Đo/ }).click();
@@ -419,6 +427,15 @@ test("a 7-year-old in Xưởng Thước Đo picks the unit, then reads a pencil 
   await expect(page.getByRole("img", { name: "Thước kẻ: bút chì đặt từ vạch 0 đến vạch 6" })).toBeVisible();
   await page.getByRole("button", { name: "7", exact: true }).click();
   await page.getByRole("button", { name: "6", exact: true }).click();
+  // Cân đĩa: 5 kg chưa đủ — cân nghiêng về quả dưa; thêm 2 kg thì thăng bằng.
+  await expect(next).toBeVisible();
+  while (await next.isVisible()) await next.click();
+  const tray = page.getByRole("group", { name: "Quả cân" });
+  await tray.getByRole("button", { name: "Quả cân 5 kg" }).click();
+  await page.getByRole("button", { name: "Thả cân" }).click();
+  await expect(page.locator(".lab-result")).toHaveText(/Bên vật nặng hơn/);
+  await tray.getByRole("button", { name: "Quả cân 2 kg" }).click();
+  await page.getByRole("button", { name: "Thả cân" }).click();
   await expect(page.getByRole("heading", { name: "Khám phá xong!" })).toBeVisible();
 });
 

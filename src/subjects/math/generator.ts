@@ -22,6 +22,7 @@ import { TRACE_SHARE, traceDigitItem } from "./tracedigit";
 import { NUMBERLINE_SHARE, numberLineItem } from "./numberline";
 import { SHADE_SHARE, fractionShadeItem } from "./fractionshade";
 import { PICK_SHARE, pickSumsItem } from "./pickall";
+import { BALANCE_SHARE, balanceItem } from "./balance";
 
 export type MathOp = "+" | "-";
 export type Problem = { op: MathOp; a: number; b: number; answer: number; word: boolean };
@@ -248,6 +249,8 @@ export function generateMath(req: GenerateRequest): Item[] {
     if (((req.skillId === "math.add" && req.tier !== "mam") || (req.skillId === "math.mul" && req.tier === "tan")) && pickAll() < PICK_SHARE) {
       return [pickSumsItem(req.skillId, req.tier, req.difficulty, pickAll)];
     }
+    const balance = mulberry32(req.seed ^ 0x09e3779b);
+    if (req.tier !== "mam" && req.skillId === "math.length" && balance() < BALANCE_SHARE) return [balanceItem(req.skillId, req.tier, req.difficulty, balance)];
   }
   if (req.skillId === "math.mul" || req.skillId === "math.div") return generateMulDiv(req);
   if (req.skillId === "math.shapes") return generateShapes(req);

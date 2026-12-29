@@ -352,3 +352,34 @@ describe("pick every sum that makes the number (Chồi, Tán)", () => {
     expect(kinds).not.toContain("pick-all");
   });
 });
+
+describe("balance the scale (Chồi kg, Tán g)", () => {
+  type P = { object: { mass: number; asset: string }; unit: string; weights: number[]; label?: string };
+  const items = (tier: Tier, difficulty: Difficulty, n = 400) =>
+    Array.from({ length: n }, (_, seed) => generateMath({ skillId: "math.length", tier, difficulty, count: 1, seed })[0]!).filter((i) => i.minigame === "balance-scale");
+
+  it("now and then asks to balance an object with weights — kilograms for Chồi, grams for Tán, kg and g together at the top", () => {
+    for (const tier of ["choi", "tan"] as const) {
+      for (const d of [1, 2, 3, 4, 5] as const) {
+        const got = items(tier, d);
+        expect(got.length, `${tier} d${d}`).toBeGreaterThan(40);
+        for (const item of got) {
+          const r = validateItem(item);
+          expect(r.ok, r.ok ? "" : r.error).toBe(true);
+          const p = item.payload as P;
+          expect(p.unit).toBe(tier === "choi" ? "kg" : "g");
+          // Từ mức 2, không quả cân nào nặng đúng bằng vật: phải ghép.
+          if (d >= 2) expect(p.weights).not.toContain(p.object.mass);
+          if (p.label) expect(p.label).toMatch(/^\d+ kg( \d+ g)?$/);
+        }
+      }
+    }
+    expect(items("tan", 5).some((i) => (i.payload as P).label)).toBe(true);
+    expect(items("tan", 1).some((i) => (i.payload as P).label)).toBe(false);
+  });
+
+  it("stays out of Mầm and lists of several questions", () => {
+    const kinds = Array.from({ length: 200 }, (_, seed) => generateMath({ skillId: "math.length", tier: "choi", difficulty: 3, count: 2, seed })[0]!.minigame);
+    expect(kinds).not.toContain("balance-scale");
+  });
+});

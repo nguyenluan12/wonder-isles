@@ -57,6 +57,11 @@ export function DevGallery() {
         <TraceDemo letter="đ" hintLevel={2} />
         <TraceDemo letter="m" hintLevel={3} />
       </section>
+      <section className="dev-balance">
+        <h2>Cân đĩa</h2>
+        <BalanceDemo hintLevel={0} unit="kg" />
+        <BalanceDemo hintLevel={3} unit="g" />
+      </section>
       <section className="dev-pick">
         <h2>Chọn hết</h2>
         <PickDemo hintLevel={0} />
@@ -205,6 +210,16 @@ function TraceDemo({ letter, hintLevel }: { letter: string; hintLevel: 2 | 3 }) 
   const { Component } = getPlugin("trace-letter");
   const item = { id: `dev.trace.${letter}`, skillId: "vi.letters", tier: "mam", difficulty: 1, minigame: "trace-letter", prompt: "?", hints: ["", "", ""], payload: { letter } };
   return <Component item={item as never} tier="mam" hintLevel={hintLevel} onAnswer={() => undefined} />;
+}
+
+function BalanceDemo({ hintLevel, unit }: { hintLevel: 0 | 3; unit: "kg" | "g" }) {
+  const { Component } = getPlugin("balance-scale");
+  const payload =
+    unit === "kg"
+      ? { object: { asset: "watermelon", name: "quả dưa hấu", mass: 7 }, unit, weights: [1, 2, 2, 5] }
+      : { object: { asset: "book", name: "quyển sách", mass: 1300 }, unit, weights: [100, 200, 200, 500, 1000], label: "1 kg 300 g" };
+  const item = { id: `dev.balance.${unit}`, skillId: "math.length", tier: "choi", difficulty: 1, minigame: "balance-scale", prompt: "?", hints: ["", "", ""], payload };
+  return <Component item={item as never} tier="choi" hintLevel={hintLevel} onAnswer={() => undefined} />;
 }
 
 function PickDemo({ hintLevel }: { hintLevel: 0 | 3 }) {

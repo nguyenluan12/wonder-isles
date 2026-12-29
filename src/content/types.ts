@@ -36,6 +36,7 @@ import type {
   CircuitLabPayloadSchema,
   FractionShadePayloadSchema,
   PickAllPayloadSchema,
+  BalanceScalePayloadSchema,
   FloatSinkPayloadSchema,
   ListenChoosePayloadSchema,
   MultipleChoicePayloadSchema,
@@ -82,6 +83,7 @@ export type SpellWordPayload = z.infer<typeof SpellWordPayloadSchema>;
 export type CircuitLabPayload = z.infer<typeof CircuitLabPayloadSchema>;
 export type FractionShadePayload = z.infer<typeof FractionShadePayloadSchema>;
 export type PickAllPayload = z.infer<typeof PickAllPayloadSchema>;
+export type BalanceScalePayload = z.infer<typeof BalanceScalePayloadSchema>;
 export type OrderSequencePayload = z.infer<typeof OrderSequencePayloadSchema>;
 export type ListenChoosePayload = z.infer<typeof ListenChoosePayloadSchema>;
 export type FloatSinkPayload = z.infer<typeof FloatSinkPayloadSchema>;

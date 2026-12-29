@@ -1,3 +1,4 @@
+import { reachableMasses } from "./balance";
 import { z } from "zod";
 import { LETTER_STROKES } from "./letters";
 import { MONEY_MAX, payWith, VN_NOTES } from "./money";
@@ -90,6 +91,17 @@ export const MagnetLabPayloadSchema = z.object({
   /** Gắn khi trẻ đoán sai, vd. "physics.all-metals-magnetic". */
   misconceptionTag: z.string().min(1).optional(),
 });
+
+/** Cân đĩa: vật nặng `mass` ở đĩa trái; bé đặt quả cân (2–8 quả, mỗi quả dùng một lần) lên đĩa phải rồi thả chốt. Phải cân được. */
+export const BalanceScalePayloadSchema = z
+  .object({
+    object: z.object({ asset: z.string().min(1), name: z.string().min(1), mass: z.number().int().min(1).max(5000) }),
+    unit: z.enum(["kg", "g"]),
+    weights: z.array(z.number().int().min(1).max(2000)).min(2).max(8),
+    /** Cách viết khối lượng của vật (vd. "1 kg 200 g"); mặc định "<mass> <unit>". */
+    label: z.string().min(1).optional(),
+  })
+  .refine((p) => reachableMasses(p.weights).has(p.object.mass), "the weights can balance the object");
 
 /** Chọn hết: 3–8 thẻ (hình và/hoặc chữ), ít nhất 2 thẻ đúng và 1 thẻ sai; bé chọn mọi thẻ đúng rồi bấm Xong. */
 export const PickAllPayloadSchema = z
@@ -354,4 +366,5 @@ export const PAYLOAD_SCHEMAS: Record<MiniGameType, z.ZodType> = {
   "circuit-lab": CircuitLabPayloadSchema,
   "fraction-shade": FractionShadePayloadSchema,
   "pick-all": PickAllPayloadSchema,
+  "balance-scale": BalanceScalePayloadSchema,
 };
