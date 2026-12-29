@@ -1684,6 +1684,11 @@ describe("paint questions", () => {
     expect(paintPrompt({ things: [{ name: "ball", color: "red" }, { name: "cat", color: "blue" }] }, "en-US")).toBe("Colour the ball red and the cat blue!");
   });
 
+  it("draws shapes to paint into when a thing is named after a shape", () => {
+    const item = previewItem(pq([{ name: "Hình tròn", color: "red" }, { name: "hình tam giác", color: null }, { name: "con mèo", color: "blue", image: "cat" }], { prompt: "x" }))!;
+    expect((item.payload as { objects: unknown[] }).objects).toEqual([{ shape: "circle", name: "Hình tròn" }, { shape: "triangle", name: "hình tam giác" }, { asset: "cat", name: "con mèo" }]);
+  });
+
   it("needs 2–6 things, at least one to paint", () => {
     expect(questionProblem(pq([{ name: "quả bóng", color: "red" }], { prompt: "x" }))).toBe("paint");
     expect(questionProblem(pq([{ name: "quả bóng", color: null }, { name: "con mèo", color: null }], { prompt: "x" }))).toBe("paint");

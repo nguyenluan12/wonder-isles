@@ -44,7 +44,7 @@ function structuredQuestion(item: Item): Omit<CustomQuestion, "id"> | null {
   }
   if (item.minigame === "paint-it") {
     const p = item.payload as PaintItPayload;
-    return { kind: "paint", prompt: item.prompt, answers: [], paint: { things: p.objects.map((o, i) => ({ name: o.name, color: p.targets[i] ?? null, image: o.asset })) }, ...(p.lang === "en-US" ? { lang: "en-US" as const } : {}) };
+    return { kind: "paint", prompt: item.prompt, answers: [], paint: { things: p.objects.map((o, i) => ({ name: o.name, color: p.targets[i] ?? null, ...(o.asset ? { image: o.asset } : {}) })) }, ...(p.lang === "en-US" ? { lang: "en-US" as const } : {}) };
   }
   if (item.minigame === "clap-syllables") {
     const p = item.payload as ClapSyllablesPayload;

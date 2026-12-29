@@ -14,7 +14,7 @@ import { fractionHints, fractionOk, fractionPrompt, type FractionTask } from "./
 import { balanceSet } from "./balance";
 import { shapeList, shapePicture, sparesFor } from "./shapes";
 import { nextSafeStep, PATH_CHARS, SAFE_CELLS } from "./safepath";
-import { AreaGridPayloadSchema, BodyMapPayloadSchema, CalendarReadPayloadSchema, CodePathPayloadSchema, CompassMapPayloadSchema, GridCopyPayloadSchema, PUNCT_MARKS, PunctuatePayloadSchema, ClapSyllablesPayloadSchema, PAINT_COLORS, ShareEqualPayloadSchema, GRAPH_MAX, HundredChartPayloadSchema, ToneMarkPayloadSchema } from "./payloads";
+import { AreaGridPayloadSchema, BodyMapPayloadSchema, CalendarReadPayloadSchema, CodePathPayloadSchema, CompassMapPayloadSchema, GridCopyPayloadSchema, PUNCT_MARKS, PunctuatePayloadSchema, ClapSyllablesPayloadSchema, PAINT_COLORS, PAINT_SHAPES, ShareEqualPayloadSchema, GRAPH_MAX, HundredChartPayloadSchema, ToneMarkPayloadSchema } from "./payloads";
 import { toneOf, type Tone } from "./tones";
 import { findBodyPart } from "./body";
 import { PLACE_IDS, PLACES, SPOTS, type PlaceId, type Spot } from "./place";
@@ -159,6 +159,11 @@ const PAINT_WORDS: Record<string, PaintColorName> = {
   "xanh da trời": "blue",
   "xanh nước biển": "blue",
   "xanh lục": "green",
+};
+/** Tên hình → hình vẽ để tô thẳng vào. */
+const PAINT_SHAPE_NAMES: Record<string, (typeof PAINT_SHAPES)[number]> = {
+  "hình tròn": "circle", "hình vuông": "square", "hình tam giác": "triangle", "hình chữ nhật": "rect", "hình ngôi sao": "star", "hình trái tim": "heart",
+  circle: "circle", square: "square", triangle: "triangle", rectangle: "rect", star: "star", heart: "heart",
 };
 /** Hình thay thế khi đồ vật chưa có hình. */
 const PAINT_FALLBACK = ["shape-circle", "shape-square", "shape-triangle", "star", "balloon", "ball"];
@@ -792,7 +797,10 @@ function toItemCore(q: CustomQuestion, tier: Tier, skillId: string): Item | null
           ? ["Choose a colour first, then tap the thing.", "Tap a thing again with the same colour to wash it off.", named.map((x) => `${x.name.trim()}: ${x.color}`).join("; ") + "."]
           : ["Chọn màu trước rồi chạm vào đồ vật.", "Chạm lại đồ vật bằng đúng màu đó thì màu được xóa đi.", named.map((x) => `${x.name.trim()}: màu ${PAINT_VI[x.color!]}`).join("; ") + "."],
         payload: {
-          objects: things.map((x, i) => ({ asset: x.image ?? PAINT_FALLBACK[i]!, name: x.name.trim() })),
+          objects: things.map((x, i) => {
+            const shape = PAINT_SHAPE_NAMES[x.name.trim().toLocaleLowerCase("vi")];
+            return x.image ? { asset: x.image, name: x.name.trim() } : shape ? { shape, name: x.name.trim() } : { asset: PAINT_FALLBACK[i]!, name: x.name.trim() };
+          }),
           palette: paintPalette(q.paint!),
           targets: things.map((x) => x.color),
           ...(en ? { lang: "en-US" as const } : {}),
