@@ -22443,5 +22443,578 @@
     "payload": {
       "word": "nhỏ"
     }
+  },
+  {
+    "id": "vi5.mam.039",
+    "skillId": "vi.rhymes",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "pick-all",
+    "prompt": "Chạm TẤT CẢ hình có vần “ao” giống “sao”, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chạm vào hình để nghe tên, nghe phần cuối của tiếng.",
+      "sao – táo – dao: đều kết thúc bằng “ao”.",
+      "Chọn: quả táo, con dao."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "asset": "apple",
+          "text": "táo",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "asset": "knife",
+          "text": "dao",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "asset": "fish",
+          "text": "cá",
+          "ok": false,
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "c3",
+          "asset": "cat",
+          "text": "mèo",
+          "ok": false,
+          "errorTag": "viet.rhyme"
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi5.mam.040",
+    "skillId": "vi.rhymes",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "pick-all",
+    "prompt": "Chạm TẤT CẢ hình có vần “ua” giống “cua”, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chạm vào hình để nghe tên.",
+      "cua – rùa: đều kết thúc bằng “ua”.",
+      "Chọn: con rùa."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "asset": "turtle",
+          "text": "rùa",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "asset": "crab",
+          "text": "cua",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "asset": "cow",
+          "text": "bò",
+          "ok": false,
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "c3",
+          "asset": "bee",
+          "text": "ong",
+          "ok": false,
+          "errorTag": "viet.rhyme"
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi5.mam.041",
+    "skillId": "vi.rhymes",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "sort-bins",
+    "prompt": "Xếp mỗi hình vào nhóm cùng vần nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe phần cuối của tên mỗi con vật.",
+      "cá, gà có vần “a”; mèo, kẹo có vần “eo”.",
+      "Vần a: cá, gà · Vần eo: mèo, kẹo"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "a",
+          "label": "Vần a (cá)"
+        },
+        {
+          "id": "eo",
+          "label": "Vần eo (mèo)"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "chicken",
+            "text": "gà"
+          },
+          "bin": "a"
+        },
+        {
+          "card": {
+            "asset": "candy",
+            "text": "kẹo"
+          },
+          "bin": "eo"
+        },
+        {
+          "card": {
+            "asset": "fish",
+            "text": "cá"
+          },
+          "bin": "a"
+        },
+        {
+          "card": {
+            "asset": "cat",
+            "text": "mèo"
+          },
+          "bin": "eo"
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi5.mam.042",
+    "skillId": "vi.rhymes",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "drag-match",
+    "prompt": "Nối hai hình có tên cùng vần với nhau!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc tên hai hình, nghe phần cuối.",
+      "ong – bóng cùng vần “ong”; sao – táo cùng vần “ao”.",
+      "ong – bóng · sao – táo · cua – rùa"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "asset": "bee",
+            "text": "ong"
+          },
+          "right": {
+            "asset": "ball",
+            "text": "bóng"
+          }
+        },
+        {
+          "left": {
+            "asset": "star",
+            "text": "sao"
+          },
+          "right": {
+            "asset": "apple",
+            "text": "táo"
+          }
+        },
+        {
+          "left": {
+            "asset": "crab",
+            "text": "cua"
+          },
+          "right": {
+            "asset": "turtle",
+            "text": "rùa"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi5.mam.043",
+    "skillId": "vi.rhymes",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "pick-all",
+    "prompt": "Chạm TẤT CẢ hình có vần “ong” giống “ong”, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chạm vào hình để nghe tên.",
+      "ong – bóng – trống? Trống có vần “ông”, khác “ong” đó!",
+      "Chọn: quả bóng."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "asset": "ball",
+          "text": "bóng",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "asset": "bee",
+          "text": "ong",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "asset": "drum",
+          "text": "trống",
+          "ok": false,
+          "errorTag": "viet.rhyme"
+        },
+        {
+          "id": "c3",
+          "asset": "moon",
+          "text": "trăng",
+          "ok": false,
+          "errorTag": "viet.rhyme"
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi5.tan.050",
+    "skillId": "vi.rhymes",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Xếp mỗi tiếng vào nhóm vần đúng: “an” hay “ang”?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc to, nghe cuối tiếng có “ng” không.",
+      "bàn, ngan có “an”; bàng, vàng có “ang”.",
+      "an: bàn học, con ngan · ang: cây bàng, màu vàng"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "an",
+          "label": "Vần an"
+        },
+        {
+          "id": "ang",
+          "label": "Vần ang"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "text": "bàn học"
+          },
+          "bin": "an"
+        },
+        {
+          "card": {
+            "text": "cây bàng"
+          },
+          "bin": "ang"
+        },
+        {
+          "card": {
+            "text": "con ngan"
+          },
+          "bin": "an"
+        },
+        {
+          "card": {
+            "text": "màu vàng"
+          },
+          "bin": "ang"
+        },
+        {
+          "card": {
+            "text": "lan can"
+          },
+          "bin": "an"
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi5.tan.051",
+    "skillId": "vi.rhymes",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "pick-all",
+    "prompt": "Chọn TẤT CẢ từ viết đúng chính tả, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc to từng từ, nghĩ xem chữ cuối là c hay t, n hay ng.",
+      "“con mắt”, “bát cơm”, “cái thang” viết đúng.",
+      "Chọn: con mắt, bát cơm, cái thang."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "text": "con mắt",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "bát cơm",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "text": "cái thang",
+          "ok": true
+        },
+        {
+          "id": "c3",
+          "text": "con mắc",
+          "ok": false,
+          "errorTag": "viet.final"
+        },
+        {
+          "id": "c4",
+          "text": "bác cơm",
+          "ok": false,
+          "errorTag": "viet.final"
+        },
+        {
+          "id": "c5",
+          "text": "cái than",
+          "ok": false,
+          "errorTag": "viet.final"
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi5.tan.052",
+    "skillId": "vi.rhymes",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "drag-match",
+    "prompt": "Nối hai tiếng cùng vần với nhau!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Phần vần là phần sau âm đầu.",
+      "khoai – ngoài cùng vần “oai”; xuân – tuần cùng vần “uân”.",
+      "khoai – ngoài · xuân – tuần · thuyền – chuyện"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "khoai"
+          },
+          "right": {
+            "text": "ngoài"
+          }
+        },
+        {
+          "left": {
+            "text": "xuân"
+          },
+          "right": {
+            "text": "tuần"
+          }
+        },
+        {
+          "left": {
+            "text": "thuyền"
+          },
+          "right": {
+            "text": "chuyện"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi5.mam.044",
+    "skillId": "vi.folk",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "drag-match",
+    "prompt": "Nối mỗi câu đố với con vật!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe từng câu đố thật kỹ.",
+      "Mào đỏ, gáy ò ó o là con gà trống.",
+      "Gáy ò ó o – gà trống · Kêu cạc cạc – vịt · Kêu be be – dê"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "Mào đỏ, gáy ò ó o"
+          },
+          "right": {
+            "asset": "rooster"
+          }
+        },
+        {
+          "left": {
+            "text": "Chân có màng, kêu cạc cạc"
+          },
+          "right": {
+            "asset": "duck"
+          }
+        },
+        {
+          "left": {
+            "text": "Hai sừng, kêu be be"
+          },
+          "right": {
+            "asset": "goat"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi5.mam.045",
+    "skillId": "vi.folk",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "pick-all",
+    "prompt": "Đố em: con nào sống dưới nước? Chạm TẤT CẢ, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem con nào bơi được trong nước.",
+      "Cá, cua và rùa sống dưới nước.",
+      "Chọn: cá, cua, rùa."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "asset": "fish",
+          "text": "cá",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "asset": "crab",
+          "text": "cua",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "asset": "turtle",
+          "text": "rùa",
+          "ok": true
+        },
+        {
+          "id": "c3",
+          "asset": "buffalo",
+          "text": "trâu",
+          "ok": false,
+          "errorTag": "vi.riddle"
+        },
+        {
+          "id": "c4",
+          "asset": "owl",
+          "text": "cú",
+          "ok": false,
+          "errorTag": "vi.riddle"
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi5.tan.053",
+    "skillId": "vi.folk",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "drag-match",
+    "prompt": "Nối hai vế để thành câu tục ngữ đúng!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Mỗi câu tục ngữ có hai vế đi với nhau.",
+      "“Có công mài sắt” – “có ngày nên kim”.",
+      "Có công mài sắt – có ngày nên kim · Uống nước – nhớ nguồn · Lá lành – đùm lá rách"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "Có công mài sắt"
+          },
+          "right": {
+            "text": "có ngày nên kim"
+          }
+        },
+        {
+          "left": {
+            "text": "Uống nước"
+          },
+          "right": {
+            "text": "nhớ nguồn"
+          }
+        },
+        {
+          "left": {
+            "text": "Lá lành"
+          },
+          "right": {
+            "text": "đùm lá rách"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi5.tan.054",
+    "skillId": "vi.folk",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "sort-bins",
+    "prompt": "Câu nào nói về thời tiết, câu nào khuyên cách sống?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ: câu có nói tới mưa, nắng, gió không?",
+      "“Chuồn chuồn bay thấp thì mưa” là kinh nghiệm thời tiết.",
+      "Thời tiết: chuồn chuồn bay thấp…, ráng mỡ gà… · Cách sống: uống nước nhớ nguồn, lá lành đùm lá rách"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "tt",
+          "label": "Thời tiết"
+        },
+        {
+          "id": "song",
+          "label": "Cách sống"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "text": "Chuồn chuồn bay thấp thì mưa"
+          },
+          "bin": "tt"
+        },
+        {
+          "card": {
+            "text": "Uống nước nhớ nguồn"
+          },
+          "bin": "song"
+        },
+        {
+          "card": {
+            "text": "Ráng mỡ gà thì gió"
+          },
+          "bin": "tt"
+        },
+        {
+          "card": {
+            "text": "Lá lành đùm lá rách"
+          },
+          "bin": "song"
+        }
+      ]
+    }
   }
 ]
