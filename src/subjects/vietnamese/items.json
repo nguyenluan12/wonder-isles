@@ -20345,5 +20345,574 @@
       "asset": "monkey",
       "say": "khỉ"
     }
+  },
+  {
+    "id": "vi.mam.153",
+    "skillId": "vi.letters",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "pick-all",
+    "prompt": "Chạm vào TẤT CẢ tiếng bắt đầu bằng chữ b, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc to từng tiếng, nghe âm đầu tiên.",
+      "“bò”, “bút”, “bánh” đều mở đầu bằng bờ.",
+      "Chọn: bò, bút, bánh."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "asset": "cow",
+          "text": "bò",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "asset": "pencil",
+          "text": "bút",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "asset": "cat",
+          "text": "mèo",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "asset": "bread",
+          "text": "bánh",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "asset": "fish",
+          "text": "cá",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.mam.154",
+    "skillId": "vi.words",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "pick-all",
+    "prompt": "Chạm vào TẤT CẢ từ chỉ con vật, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Con vật biết đi, biết kêu.",
+      "Cái ghế, quả bóng là đồ vật.",
+      "Chọn: con mèo, con vịt, con gà."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "asset": "cat",
+          "text": "con mèo",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "asset": "duckling",
+          "text": "con vịt",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "asset": "chair",
+          "text": "cái ghế",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "asset": "chicken",
+          "text": "con gà",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "asset": "ball",
+          "text": "quả bóng",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.mam.155",
+    "skillId": "vi.rhymes",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "pick-all",
+    "prompt": "Chạm vào TẤT CẢ tiếng có vần a, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc to, nghe tiếng kết thúc bằng “a”.",
+      "gà, cá, nhà — đều có vần a.",
+      "Chọn: gà, cá, nhà."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "asset": "chicken",
+          "text": "gà",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "asset": "fish",
+          "text": "cá",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "asset": "cat",
+          "text": "mèo",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "asset": "house-3",
+          "text": "nhà",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "asset": "cow",
+          "text": "bò",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.choi.180",
+    "skillId": "vi.spelling",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "pick-all",
+    "prompt": "Chọn TẤT CẢ từ viết ĐÚNG chính tả, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Viết k trước e, ê, i; viết c trước các vần khác.",
+      "“cẹo” phải viết “kẹo”; “kon” phải viết “con”.",
+      "Chọn: cái kéo, kính râm, con cò."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "text": "cái kéo",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "kính râm",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "text": "cái cẹo",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "text": "con cò",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "text": "kon mèo",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.choi.181",
+    "skillId": "vi.spelling",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "pick-all",
+    "prompt": "Chọn TẤT CẢ từ viết ĐÚNG chính tả, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Viết gh trước e, ê, i; viết g trước các vần khác.",
+      "“ghà” phải viết “gà”; “ghỗ” phải viết “gỗ”.",
+      "Chọn: cái ghế, con gà, gồ ghề."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "text": "cái ghế",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "con gà",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "text": "con ghà",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "text": "gồ ghề",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "text": "cây ghỗ",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.choi.182",
+    "skillId": "vi.tones",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "pick-all",
+    "prompt": "Chọn TẤT CẢ tiếng có dấu sắc, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Dấu sắc là nét xiên lên trên đầu chữ ( ´ ).",
+      "“mèo”, “gà” có dấu huyền ( ` ).",
+      "Chọn: cá, lá, bé."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "text": "cá",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "lá",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "text": "mèo",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "text": "bé",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "text": "gà",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.choi.183",
+    "skillId": "vi.words",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "pick-all",
+    "prompt": "Chọn TẤT CẢ từ chỉ hoạt động, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Từ chỉ hoạt động là việc ta làm.",
+      "“cái bàn” là sự vật, “xinh đẹp” là đặc điểm.",
+      "Chọn: chạy, nhảy, hát."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "text": "chạy",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "nhảy",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "text": "cái bàn",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "text": "hát",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "text": "xinh đẹp",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.choi.184",
+    "skillId": "vi.rhymes",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "pick-all",
+    "prompt": "Chọn TẤT CẢ tiếng có vần an, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Vần an kết thúc bằng âm n, không có g.",
+      "“bằng” có vần ăng, “lang” có vần ang.",
+      "Chọn: bàn, lan, ngan."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "text": "bàn",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "lan",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "text": "bằng",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "text": "ngan",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "text": "lang",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.tan.168",
+    "skillId": "vi.words",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "pick-all",
+    "prompt": "Chọn TẤT CẢ từ chỉ đặc điểm, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Từ chỉ đặc điểm trả lời câu hỏi “như thế nào?”.",
+      "“chạy nhảy” là hoạt động, “quyển vở” là sự vật.",
+      "Chọn: cao, xanh biếc, chăm chỉ."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "text": "cao",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "xanh biếc",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "text": "chạy nhảy",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "text": "chăm chỉ",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "text": "quyển vở",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.tan.169",
+    "skillId": "vi.sentences",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "pick-all",
+    "prompt": "Chọn TẤT CẢ câu hỏi, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Câu hỏi dùng để hỏi, cuối câu có dấu chấm hỏi.",
+      "Câu có “gì”, “đâu”, “mấy” và dấu “?” là câu hỏi.",
+      "Chọn: Em tên là gì?, Bạn đi đâu đấy?, Mấy giờ rồi?"
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "text": "Em tên là gì?",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "Bạn đi đâu đấy?",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "text": "Hôm nay trời đẹp quá!",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "text": "Mấy giờ rồi?",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "text": "Em đi học.",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.tan.170",
+    "skillId": "vi.spelling",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "pick-all",
+    "prompt": "Chọn TẤT CẢ từ viết ĐÚNG chính tả, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Viết ngh trước e, ê, i; viết ng trước các vần khác.",
+      "“ngệ” phải viết “nghệ”; “nghựa” phải viết “ngựa”.",
+      "Chọn: nghỉ ngơi, ngõ nhỏ, nghe nhạc."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "text": "nghỉ ngơi",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "ngõ nhỏ",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "text": "củ ngệ",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "text": "nghe nhạc",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "text": "con nghựa",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.tan.171",
+    "skillId": "vi.tones",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "pick-all",
+    "prompt": "Chọn TẤT CẢ tiếng có dấu ngã, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Dấu ngã là nét lượn sóng ( ~ ); dấu hỏi trông như cái móc nhỏ, giống nửa trên dấu chấm hỏi.",
+      "“cổ”, “mủ” mang dấu hỏi.",
+      "Chọn: gỗ, nghĩ, mũ."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "text": "gỗ",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "nghĩ",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "text": "cổ",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "text": "mũ",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "text": "mủ",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.tan.172",
+    "skillId": "vi.folk",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "pick-all",
+    "prompt": "Chọn TẤT CẢ câu tục ngữ khuyên ta kiên trì, chăm chỉ, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Kiên trì là làm mãi, không bỏ cuộc.",
+      "Hai câu “Ăn quả…”, “Uống nước…” khuyên ta biết ơn.",
+      "Chọn: Có công mài sắt, có ngày nên kim; Kiến tha lâu cũng đầy tổ."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "text": "Có công mài sắt, có ngày nên kim.",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "Kiến tha lâu cũng đầy tổ.",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "text": "Ăn quả nhớ kẻ trồng cây.",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "text": "Uống nước nhớ nguồn.",
+          "ok": false
+        }
+      ]
+    }
   }
 ]

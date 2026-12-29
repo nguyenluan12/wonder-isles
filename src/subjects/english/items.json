@@ -21025,5 +21025,650 @@
       "say": "snake",
       "lang": "en-US"
     }
+  },
+  {
+    "id": "en.mam.246",
+    "skillId": "en.vocab",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "pick-all",
+    "prompt": "Chạm vào TẤT CẢ hình là 'fruit' (quả), rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "'Fruit' là quả — ăn được, ngọt.",
+      "Táo, chuối, nho là 'fruit'.",
+      "Chọn: apple, banana, grapes."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "asset": "apple",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "asset": "banana",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "asset": "grapes",
+          "ok": true
+        },
+        {
+          "id": "c3",
+          "asset": "dog",
+          "ok": false
+        },
+        {
+          "id": "c4",
+          "asset": "ball",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "en.mam.247",
+    "skillId": "en.animals",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "pick-all",
+    "prompt": "Chạm vào TẤT CẢ hình là 'animal' (con vật), rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "'Animal' là con vật.",
+      "Mèo, bò, lợn là 'animals'.",
+      "Chọn: cat, cow, pig."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "asset": "cat",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "asset": "cow",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "asset": "pencil",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "asset": "pig",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "asset": "apple",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "en.choi.161",
+    "skillId": "en.animals",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "pick-all",
+    "prompt": "Chọn TẤT CẢ từ chỉ con vật (animals), rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc từng từ, nghĩ xem nó là gì.",
+      "'book' là quyển sách, 'chair' là cái ghế.",
+      "Chọn: cat, horse, duck."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "text": "cat",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "horse",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "text": "book",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "text": "duck",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "text": "chair",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "en.choi.162",
+    "skillId": "en.school",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "pick-all",
+    "prompt": "Chọn TẤT CẢ đồ dùng học tập (school things), rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đồ dùng học tập em mang tới lớp.",
+      "'banana' là quả chuối, 'bed' là cái giường.",
+      "Chọn: pencil, ruler, book."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "text": "pencil",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "ruler",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "text": "banana",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "text": "book",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "text": "bed",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "en.choi.163",
+    "skillId": "en.vocab",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "pick-all",
+    "prompt": "Chọn TẤT CẢ từ chỉ màu sắc (colours), rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Red, blue… là tên màu.",
+      "'cat' là con mèo, 'milk' là sữa.",
+      "Chọn: red, blue, green."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "text": "red",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "blue",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "text": "cat",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "text": "green",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "text": "milk",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "en.choi.164",
+    "skillId": "en.body",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "pick-all",
+    "prompt": "Chọn TẤT CẢ từ chỉ bộ phận cơ thể (body), rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bộ phận cơ thể: tay, mũi, chân…",
+      "'bus' là xe buýt, 'apple' là quả táo.",
+      "Chọn: hand, nose, leg."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "text": "hand",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "nose",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "text": "bus",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "text": "leg",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "text": "apple",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "en.choi.165",
+    "skillId": "en.house",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "pick-all",
+    "prompt": "Chọn TẤT CẢ đồ vật trong nhà (in the house), rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đồ vật em thấy trong nhà.",
+      "'lion' là sư tử, 'rain' là mưa.",
+      "Chọn: bed, chair, lamp."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "text": "bed",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "chair",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "text": "lion",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "text": "lamp",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "text": "rain",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "en.choi.166",
+    "skillId": "en.numbers",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "pick-all",
+    "prompt": "Chọn TẤT CẢ từ chỉ số (numbers), rồi bấm Xong. Cẩn thận từ trông giống nhau!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "'tree' (cái cây) gần giống 'three' (số 3).",
+      "'pen' là cái bút, gần giống 'ten' (số 10).",
+      "Chọn: three, seven, ten."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "text": "three",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "seven",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "text": "tree",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "text": "ten",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "text": "pen",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "en.tan.213",
+    "skillId": "en.sentences",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "pick-all",
+    "prompt": "Chọn TẤT CẢ câu viết ĐÚNG, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "I/You/We/They đi với 'are', 'have'; He/She đi với 'is', 'has'.",
+      "'I has' sai → 'I have'; 'He are' sai → 'He is'.",
+      "Chọn: She is my sister., They are happy., We like pizza."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "text": "She is my sister.",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "They are happy.",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "text": "I has a dog.",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "text": "He are tall.",
+          "ok": false
+        },
+        {
+          "id": "c4",
+          "text": "We like pizza.",
+          "ok": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "en.tan.214",
+    "skillId": "en.vocab",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "pick-all",
+    "prompt": "Chọn TẤT CẢ từ chỉ hành động (verbs — việc ta làm), rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Hành động là việc ta làm được: chạy, bơi…",
+      "'happy' là vui, 'table' là cái bàn.",
+      "Chọn: run, swim, jump."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "text": "run",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "swim",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "text": "happy",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "text": "jump",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "text": "table",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "en.tan.215",
+    "skillId": "en.vocab",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "pick-all",
+    "prompt": "Chọn TẤT CẢ từ chỉ đặc điểm (adjectives — như thế nào), rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đặc điểm trả lời câu 'như thế nào?': to, cao, vui…",
+      "'run' là chạy (hành động), 'book' là quyển sách.",
+      "Chọn: big, tall, happy."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "text": "big",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "tall",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "text": "run",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "text": "happy",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "text": "book",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "en.tan.216",
+    "skillId": "en.animals",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "pick-all",
+    "prompt": "Chọn TẤT CẢ con vật biết bay (can fly), rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Con vật có cánh và bay được.",
+      "'fish' là con cá, 'cow' là con bò.",
+      "Chọn: bird, bee, butterfly."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "text": "bird",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "bee",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "text": "fish",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "text": "butterfly",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "text": "cow",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "en.tan.217",
+    "skillId": "en.school",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "pick-all",
+    "prompt": "Chọn TẤT CẢ môn học (school subjects), rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Môn học: Toán, Âm nhạc, Mĩ thuật…",
+      "'Monday' là thứ Hai, 'pencil' là bút chì.",
+      "Chọn: Maths, Music, Art."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "text": "Maths",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "Music",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "text": "Monday",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "text": "Art",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "text": "pencil",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "en.tan.218",
+    "skillId": "en.house",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "pick-all",
+    "prompt": "Chọn TẤT CẢ phòng trong nhà (rooms), rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Phòng: bếp, phòng ngủ, phòng tắm…",
+      "'sofa' là ghế sô-pha, 'spoon' là cái thìa.",
+      "Chọn: kitchen, bedroom, bathroom."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "text": "kitchen",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "bedroom",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "text": "sofa",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "text": "bathroom",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "text": "spoon",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "en.tan.219",
+    "skillId": "en.body",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "pick-all",
+    "prompt": "Chọn TẤT CẢ bộ phận trên khuôn mặt (face), rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Khuôn mặt có mắt, mũi, miệng…",
+      "'foot' là bàn chân, 'knee' là đầu gối.",
+      "Chọn: eye, nose, mouth."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "text": "eye",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "nose",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "text": "foot",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "text": "mouth",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "text": "knee",
+          "ok": false
+        }
+      ]
+    }
   }
 ]
