@@ -340,7 +340,13 @@ function PaintDemo() {
   const { Component } = getPlugin("paint-it");
   const payload = { objects: [{ asset: "kite", name: "kite" }, { asset: "tree", name: "tree" }, { asset: "bus", name: "bus" }, { asset: "cat", name: "cat" }], palette: ["red", "yellow", "green", "blue", "white"], targets: ["red", "green", "yellow", null], lang: "en-US" };
   const item = { id: "dev.pt", skillId: "en.vocab", tier: "choi", difficulty: 2, minigame: "paint-it", prompt: "?", hints: ["", "", ""], payload };
-  return <Component item={item as never} tier="choi" hintLevel={0} onAnswer={() => undefined} />;
+  const shapes = { ...item, id: "dev.pt2", payload: { objects: [{ shape: "circle", name: "hình tròn" }, { shape: "triangle", name: "hình tam giác" }, { shape: "star", name: "hình ngôi sao" }, { shape: "heart", name: "hình trái tim" }, { shape: "rect", name: "hình chữ nhật" }], palette: ["red", "yellow", "blue"], targets: ["red", "yellow", null, "red", null] } };
+  return (
+    <>
+      <Component item={item as never} tier="choi" hintLevel={0} onAnswer={() => undefined} />
+      <Component item={shapes as never} tier="mam" hintLevel={0} onAnswer={() => undefined} />
+    </>
+  );
 }
 
 function ClapDemo() {

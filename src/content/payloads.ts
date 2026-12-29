@@ -112,13 +112,22 @@ export const MeltLabPayloadSchema = z.object({
 /** Màu bé tô được trong "Tô màu theo lời". */
 export const PAINT_COLORS = ["red", "yellow", "blue", "green", "orange", "purple", "pink", "brown", "black", "white"] as const;
 const PaintColor = z.enum(PAINT_COLORS);
+/** Hình vẽ để tô thẳng vào (thay cho hình minh họa) — bé phải nhận ra hình nên tên hình không hiện. */
+export const PAINT_SHAPES = ["circle", "square", "triangle", "rect", "star", "heart"] as const;
 /**
- * Tô màu theo lời: `objects` (2–6 đồ vật), `palette` (2–6 màu), `targets[i]` là màu đồ vật i phải được tô (null = để trống).
+ * Tô màu theo lời: `objects` (2–6 đồ vật: `asset` hình minh họa hoặc `shape` hình vẽ để tô thẳng vào), `palette` (2–6 màu), `targets[i]` là màu đồ vật i phải được tô (null = để trống).
  * Lời dặn nằm trong `prompt` ("Tô quả bóng màu đỏ, con mèo màu vàng").
  */
 export const PaintItPayloadSchema = z
   .object({
-    objects: z.array(z.object({ asset: z.string().min(1), name: z.string().min(1) })).min(2).max(6),
+    objects: z
+      .array(
+        z
+          .object({ asset: z.string().min(1).optional(), shape: z.enum(PAINT_SHAPES).optional(), name: z.string().min(1) })
+          .refine((o) => !!o.asset !== !!o.shape, { message: "mỗi đồ vật có hình minh họa hoặc hình vẽ" }),
+      )
+      .min(2)
+      .max(6),
     palette: z.array(PaintColor).min(2).max(6),
     targets: z.array(PaintColor.nullable()),
     /** "en-US": tên màu bằng tiếng Anh (đảo Ngôn Từ). */

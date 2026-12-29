@@ -2343,6 +2343,16 @@ describe("paint-it", () => {
     expect(onAnswer).toHaveBeenLastCalledWith({ correct: true });
   });
 
+  it("paints a drawn shape itself — its name stays hidden, since knowing the shape is the task", () => {
+    renderPlugin(makeItem("paint-it", { objects: [{ shape: "circle", name: "hình tròn" }, { shape: "triangle", name: "hình tam giác" }], palette: ["red", "blue"], targets: ["red", null] }));
+    expect(screen.queryByText("hình tròn")).not.toBeInTheDocument();
+    fireEvent.click(obj("hình tròn"));
+    expect(document.querySelector('.pt-shape[data-shape="circle"] .pt-fill')).toHaveAttribute("fill", "#ef4444");
+    const schema = getPlugin("paint-it").payloadSchema;
+    expect(schema.safeParse({ objects: [{ name: "x" }, { shape: "circle", name: "y" }], palette: ["red", "blue"], targets: ["red", null] }).success).toBe(false);
+    expect(schema.safeParse({ objects: [{ shape: "blob", name: "x" }, { shape: "circle", name: "y" }], palette: ["red", "blue"], targets: ["red", null] }).success).toBe(false);
+  });
+
   it("speaks English colours, lights a thing to fix at hint 3, and refuses a target colour missing from the palette", () => {
     renderPlugin(makeItem("paint-it", { ...payload, objects: [{ asset: "ball", name: "ball" }, { asset: "cat", name: "cat" }, { asset: "star", name: "star" }], lang: "en-US" }), 3);
     expect(screen.getByRole("button", { name: "Red" })).toBeInTheDocument();

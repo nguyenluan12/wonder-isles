@@ -24,6 +24,26 @@ const SWATCH: Record<Color, string> = {
   white: "#ffffff",
 };
 
+type Shape = NonNullable<PaintItPayload["objects"][number]["shape"]>;
+/** Hình vẽ trong khung 100 × 100. */
+const SHAPE_PATH: Record<Shape, React.ReactElement> = {
+  circle: <circle cx="50" cy="50" r="40" />,
+  square: <rect x="12" y="12" width="76" height="76" rx="4" />,
+  rect: <rect x="4" y="26" width="92" height="48" rx="4" />,
+  triangle: <polygon points="50,8 94,88 6,88" strokeLinejoin="round" />,
+  star: <polygon points="50,6 62,38 96,38 68,58 79,92 50,72 21,92 32,58 4,38 38,38" strokeLinejoin="round" />,
+  heart: <path d="M50 88 C20 66 4 50 4 30 C4 16 15 6 28 6 C38 6 46 12 50 20 C54 12 62 6 72 6 C85 6 96 16 96 30 C96 50 80 66 50 88 Z" />,
+};
+
+function ShapeArt({ shape, fill }: { shape: Shape; fill: string }) {
+  const el = SHAPE_PATH[shape];
+  return (
+    <svg className="pt-shape" data-shape={shape} viewBox="0 0 100 100" aria-hidden="true">
+      {{ ...el, props: { ...(el.props as object), className: "pt-fill", fill, stroke: "#1e293b", strokeWidth: 4 } }}
+    </svg>
+  );
+}
+
 /**
  * Tô màu theo lời: bảng màu (chọn một) và các thẻ đồ vật. Chạm thẻ → tô màu đang chọn; chạm lại bằng đúng màu đó → bỏ màu.
  * "Xong": mọi thẻ khớp `targets` (null = để trống) → đúng sau `PAINT_MS`, sai → `paint.color` (giữ nguyên để sửa).
@@ -80,6 +100,7 @@ function PaintIt({ item, hintLevel, onAnswer }: MiniGameProps<PaintItPayload>) {
       <div className="pt-things" role="group" aria-label={t(`minigame.paintThings${en}`)}>
         {objects.map((o, i) => {
           const c = painted[i];
+          const tint = c && !o.shape ? { background: SWATCH[c], borderColor: c === "white" ? "#64748b" : SWATCH[c] } : undefined;
           return (
             <button
               key={i}
@@ -89,11 +110,17 @@ function PaintIt({ item, hintLevel, onAnswer }: MiniGameProps<PaintItPayload>) {
               data-painted={c ?? undefined}
               data-hint={hintLevel >= 3 && !done && i === wrong ? "true" : undefined}
               disabled={done}
-              style={c ? { background: SWATCH[c], borderColor: c === "white" ? "#64748b" : SWATCH[c] } : undefined}
+              style={tint}
               onClick={() => paint(i)}
             >
-              <Asset k={o.asset} size="lg" decorative />
-              <span className="pt-name">{o.name}</span>
+              {o.shape ? (
+                <ShapeArt shape={o.shape} fill={c ? SWATCH[c] : "#ffffff"} />
+              ) : (
+                <>
+                  <Asset k={o.asset!} size="lg" decorative />
+                  <span className="pt-name">{o.name}</span>
+                </>
+              )}
               {c && <span className="pt-badge" aria-hidden="true" style={{ background: SWATCH[c] }} />}
             </button>
           );
