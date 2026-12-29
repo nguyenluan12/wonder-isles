@@ -294,7 +294,12 @@
     "sizeSmallFirst": "Nhỏ nhất → lớn nhất",
     "sizeBigFirst": "Lớn nhất → nhỏ nhất",
     "sizeThing": "{{name}} cỡ {{size}}",
-    "mapPlace": "{{name}} — hàng {{r}}, cột {{c}}"
+    "mapPlace": "{{name}} — hàng {{r}}, cột {{c}}",
+    "spotLeft": "Tranh bên trái",
+    "spotRight": "Tranh bên phải",
+    "spotCell": "Ô {{n}}",
+    "spotLeftCount": "Còn {{n}} chỗ khác",
+    "spotAll": "Tìm đủ rồi!"
   },
   "placement": {
     "title": "Kiểm tra hành trang!",

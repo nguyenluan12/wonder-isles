@@ -91,6 +91,17 @@ async function answerUntil(page: Page, done: () => Promise<boolean>, maxTaps = 8
       await page.waitForTimeout(150);
       continue;
     }
+    const spot = page.locator(".spot-difference:not([data-done])").first();
+    if (await spot.isVisible().catch(() => false)) {
+      // So hai tranh từng ô; chạm ô đầu tiên của tranh phải khác tranh trái mà chưa tìm.
+      const k = await spot.evaluate((el) => {
+        const [l, r] = [...el.querySelectorAll(".sd-panel")].map((p) => [...p.querySelectorAll(".sd-cell")]);
+        return r!.findIndex((c, i) => !c.hasAttribute("data-found") && c.innerHTML !== l![i]!.innerHTML);
+      });
+      if (k >= 0) await spot.locator(".sd-panel").nth(1).locator(".sd-cell").nth(k).click({ timeout: 2000 }).catch(() => {});
+      await page.waitForTimeout(150);
+      continue;
+    }
     const sizes = page.locator(".size-order:not([data-done])").first();
     if (await sizes.isVisible().catch(() => false)) {
       // Đọc cỡ trong tên nút ("… cỡ 3") và chiều xếp, rồi chạm vật nhỏ nhất / lớn nhất còn lại.
@@ -449,6 +460,31 @@ test("an 8-year-old in Vườn Nhiệt Độ meets the penguin and reads a therm
   await page.getByRole("button", { name: "23", exact: true }).click();
   await page.getByRole("button", { name: "26", exact: true }).click();
   await expect(next).toBeVisible();
+});
+
+test("a 6-year-old in Bãi Hình Khối sorts shapes, continues a pattern, then spots the two differences between pictures", async ({ page }) => {
+  await restoreChild(page, "Bo", 6, ["rung-cong-tru"]);
+  await page.getByRole("button", { name: /Đảo Số Học/ }).click();
+  await page.getByRole("button", { name: /Bãi Hình Khối/ }).click();
+  await listenToStory(page, "Bãi Hình Khối", /Bạch Tuộc Hộ Vệ/);
+  await page.getByRole("button", { name: "Khám phá" }).click();
+  const next = page.getByRole("button", { name: /^Tiếp ▶/ });
+  await expect(next).toBeVisible();
+  while (await next.isVisible()) await next.click();
+  const right = page.getByRole("group", { name: "Tranh bên phải" });
+  // Xếp nhóm và tìm quy luật: để bộ trả lời tự làm, bấm "Tiếp" qua các đoạn kể.
+  for (let i = 0; i < 10 && !(await right.isVisible()); i++) {
+    await answerUntil(page, async () => (await right.isVisible()) || (await next.isVisible()), 40);
+    while (await next.isVisible()) await next.click();
+  }
+  await expect(page.getByText("Còn 2 chỗ khác")).toBeVisible();
+  // Ô 1 giống nhau → chưa tính; Ô 2 (vuông thành tam giác) và Ô 5 (thêm trái tim) là chỗ khác.
+  await right.getByRole("button", { name: "Ô 1" }).click();
+  await expect(page.getByText("Còn 2 chỗ khác")).toBeVisible();
+  await right.getByRole("button", { name: "Ô 2" }).click();
+  await expect(page.getByText("Còn 1 chỗ khác")).toBeVisible();
+  await right.getByRole("button", { name: "Ô 5" }).click();
+  await expect(page.getByRole("heading", { name: "Khám phá xong!" })).toBeVisible();
 });
 
 test("a 5-year-old in Bãi Hình Khối finds the missing fruit in a repeating row, then builds a house from shapes", async ({ page }) => {

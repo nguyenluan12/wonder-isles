@@ -52,6 +52,7 @@ import type {
   CalendarReadPayloadSchema,
   ShareEqualPayloadSchema,
   SizeOrderPayloadSchema,
+  SpotDifferencePayloadSchema,
   FloatSinkPayloadSchema,
   ListenChoosePayloadSchema,
   MultipleChoicePayloadSchema,
@@ -114,6 +115,7 @@ export type CompassMapPayload = z.infer<typeof CompassMapPayloadSchema>;
 export type CalendarReadPayload = z.infer<typeof CalendarReadPayloadSchema>;
 export type ShareEqualPayload = z.infer<typeof ShareEqualPayloadSchema>;
 export type SizeOrderPayload = z.infer<typeof SizeOrderPayloadSchema>;
+export type SpotDifferencePayload = z.infer<typeof SpotDifferencePayloadSchema>;
 export type OrderSequencePayload = z.infer<typeof OrderSequencePayloadSchema>;
 export type ListenChoosePayload = z.infer<typeof ListenChoosePayloadSchema>;
 export type FloatSinkPayload = z.infer<typeof FloatSinkPayloadSchema>;

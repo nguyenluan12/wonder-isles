@@ -18,6 +18,7 @@ import { MAP_MS } from "./compass-map";
 import { CAL_MS } from "./calendar-read";
 import { SHARE_MS } from "./share-equal";
 import { SIZE_MS } from "./size-order";
+import { SPOT_MS } from "./spot-difference";
 import { BODY_PARTS } from "../content/body";
 import { validateItem } from "../content/validate";
 import { getPlugin } from "./registry";
@@ -1883,5 +1884,36 @@ describe("size-order", () => {
   it("needs different sizes", () => {
     const schema = getPlugin("size-order").payloadSchema;
     expect(schema.safeParse({ asset: "ball", name: "quả bóng", sizes: [2, 2, 1], order: "big-first" }).success).toBe(false);
+  });
+});
+
+describe("spot-difference", () => {
+  const left = ["apple", "cat", null, "ball", "fish", "star"];
+  const right = ["apple", "dog", null, "ball", null, "star"];
+
+  it("taps the differences in the right picture; a same spot is named", () => {
+    vi.useFakeTimers();
+    const { onAnswer } = renderPlugin(makeItem("spot-difference", { cols: 3, rows: 2, left, right }));
+    const pic = screen.getByRole("group", { name: "Tranh bên phải" });
+    expect(screen.getByText("Còn 2 chỗ khác")).toBeInTheDocument();
+    fireEvent.click(within(pic).getByRole("button", { name: "Ô 1" }));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "spot.miss" });
+    fireEvent.click(within(pic).getByRole("button", { name: "Ô 2" }));
+    expect(within(pic).getByRole("button", { name: "Ô 2" })).toHaveAttribute("data-found", "true");
+    expect(screen.getByText("Còn 1 chỗ khác")).toBeInTheDocument();
+    fireEvent.click(within(pic).getByRole("button", { name: "Ô 5" }));
+    act(() => vi.advanceTimersByTime(SPOT_MS));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: true });
+  });
+
+  it("lights one difference left at hint 3", () => {
+    renderPlugin(makeItem("spot-difference", { cols: 3, rows: 2, left, right }), 3);
+    expect(document.querySelectorAll('[data-hint="true"]')).toHaveLength(1);
+  });
+
+  it("needs one to five differences and pictures of the same size", () => {
+    const schema = getPlugin("spot-difference").payloadSchema;
+    expect(schema.safeParse({ cols: 3, rows: 2, left, right: left }).success).toBe(false);
+    expect(schema.safeParse({ cols: 3, rows: 2, left, right: right.slice(1) }).success).toBe(false);
   });
 });

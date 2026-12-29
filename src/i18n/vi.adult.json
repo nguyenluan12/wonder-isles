@@ -163,7 +163,8 @@
     "calendar_nth": "Hỏi con: “Chủ nhật đầu tiên của tháng là ngày nào?” — tìm cột CN, rồi ô có số đầu tiên trong cột.",
     "share_unequal": "Chia kẹo, hạt lạc cho cả nhà: “mỗi người một cái, lượt nữa mỗi người một cái…” rồi đếm xem các phần có bằng nhau không.",
     "share_leftover": "Khi chia xong, hỏi con: “Trong bát còn đủ để mỗi người thêm một cái nữa không?” — còn đủ thì chia tiếp.",
-    "size_order": "Xếp bát, cốc hay giày của cả nhà từ nhỏ đến lớn. Hỏi con: “Cái nào nhỏ nhất? Cái nào nhỏ tiếp theo?” — mỗi lần chỉ tìm một cái."
+    "size_order": "Xếp bát, cốc hay giày của cả nhà từ nhỏ đến lớn. Hỏi con: “Cái nào nhỏ nhất? Cái nào nhỏ tiếp theo?” — mỗi lần chỉ tìm một cái.",
+    "spot_miss": "Chơi “Cái gì biến mất?”: bày 5 đồ vật, con nhắm mắt, bố mẹ cất đi một món hoặc đổi chỗ — con mở mắt tìm xem khác chỗ nào. So từng món một, từ trái sang phải."
   },
   "errorTags": {
     "add_forgot-carry": "Quên nhớ khi cộng",
@@ -329,7 +330,8 @@
     "calendar_nth": "Tìm đúng thứ nhưng nhầm tuần (đầu tiên / cuối cùng)",
     "share_unequal": "Chia chưa đều — các phần chưa bằng nhau",
     "share_leftover": "Chia đều nhưng còn thừa đủ để chia tiếp",
-    "size_order": "Xếp thứ tự to – nhỏ, cao – thấp chưa đúng"
+    "size_order": "Xếp thứ tự to – nhỏ, cao – thấp chưa đúng",
+    "spot_miss": "Chạm nhầm chỗ giống nhau khi tìm điểm khác"
   },
   "studio": {
     "tab": "Soạn bài",

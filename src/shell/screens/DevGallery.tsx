@@ -64,6 +64,10 @@ export function DevGallery() {
         <BuildDemo seed={2} hintLevel={0} />
         <BuildDemo seed={7} hintLevel={3} />
       </section>
+      <section className="dev-spot">
+        <h2>Tìm điểm khác nhau</h2>
+        <SpotDemo />
+      </section>
       <section className="dev-size">
         <h2>Xếp theo thứ tự lớn nhỏ</h2>
         <SizeDemo sizes={[3, 1, 4, 2]} />
@@ -293,6 +297,12 @@ function BuildDemo({ seed, hintLevel }: { seed: number; hintLevel: 0 | 3 }) {
   const { Component } = getPlugin("shape-build");
   const item = shapeBuildItem("math.shapes", "choi", 5, mulberry32(seed));
   return <Component item={item} tier="choi" hintLevel={hintLevel} onAnswer={() => undefined} />;
+}
+
+function SpotDemo() {
+  const { Component } = getPlugin("spot-difference");
+  const item = { id: "dev.spot", skillId: "life.nature", tier: "mam", difficulty: 2, minigame: "spot-difference", prompt: "?", hints: ["", "", ""], payload: { cols: 3, rows: 3, left: ["sun", null, "rainbow", "tree", "cat", null, "tulip", "dog", "tulip"], right: ["sun", "bird", "rainbow", "tree", "rabbit", null, "tulip", "dog", null] } };
+  return <Component item={item as never} tier="mam" hintLevel={0} onAnswer={() => undefined} />;
 }
 
 function SizeDemo({ sizes, tower }: { sizes: number[]; tower?: boolean }) {

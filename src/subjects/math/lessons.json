@@ -900,6 +900,47 @@
             "answerId": "a"
           }
         }
+      },
+      {
+        "type": "say",
+        "text": "Mắt tinh nào! Hai bức tranh hình khối trông giống nhau, nhưng có chỗ khác. So từng ô một nhé."
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.bai-hinh-khoi.choi.s1",
+          "skillId": "math.shapes",
+          "tier": "choi",
+          "difficulty": 1,
+          "minigame": "spot-difference",
+          "prompt": "Hai bức tranh có 2 chỗ khác nhau. Chạm vào chỗ khác ở tranh bên phải nhé!",
+          "promptLang": "vi-VN",
+          "hints": [
+            "So từng ô của hai tranh, từ trên xuống dưới.",
+            "Có ô đổi hình, có ô mất hình hoặc thêm hình.",
+            "Chạm vào ô đang sáng nhé!"
+          ],
+          "payload": {
+            "cols": 3,
+            "rows": 2,
+            "left": [
+              "shape-circle",
+              "shape-square",
+              "shape-triangle",
+              "shape-star",
+              null,
+              "shape-heart"
+            ],
+            "right": [
+              "shape-circle",
+              "shape-triangle",
+              "shape-triangle",
+              "shape-star",
+              "shape-heart",
+              "shape-heart"
+            ]
+          }
+        }
       }
     ]
   },

@@ -568,3 +568,27 @@ describe("put things in order of size (Mầm, measuring)", () => {
     }
   });
 });
+
+describe("spot the difference (Mầm/Chồi, shapes)", () => {
+  type P = { cols: number; rows: number; left: (string | null)[]; right: (string | null)[] };
+  const items = (tier: "mam" | "choi", difficulty: Difficulty, n = 300) =>
+    Array.from({ length: n }, (_, seed) => generateMath({ skillId: "math.shapes", tier, difficulty, count: 1, seed })[0]!).filter((i) => i.minigame === "spot-difference");
+  const diffs = (p: P) => p.left.filter((a, k) => a !== p.right[k]).length;
+
+  it("now and then shows two pictures of shapes — small with one difference at first, bigger with more later", () => {
+    for (const [tier, d] of [["mam", 1], ["mam", 5], ["choi", 3]] as const) {
+      const got = items(tier, d);
+      expect(got.length, `${tier} d${d}`).toBeGreaterThan(20);
+      for (const item of got) {
+        const r = validateItem(item);
+        expect(r.ok, r.ok ? "" : r.error).toBe(true);
+        expect(item.prompt).toContain(`${diffs(item.payload as P)} chỗ khác`);
+      }
+    }
+    for (const item of items("mam", 1)) {
+      expect(item.payload).toMatchObject({ cols: 2, rows: 2 });
+      expect(diffs(item.payload as P)).toBe(1);
+    }
+    expect(items("mam", 5).every((i) => diffs(i.payload as P) >= 3)).toBe(true);
+  });
+});

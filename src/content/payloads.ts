@@ -185,6 +185,24 @@ export const BodyMapPayloadSchema = z
   .object({ asks: z.array(z.enum(BODY_PART_IDS)).min(1).max(4), lang: z.enum(["vi-VN", "en-US"]).optional() })
   .refine((p) => new Set(p.asks).size === p.asks.length, "each part asked once");
 
+/** Tìm điểm khác nhau: hai tranh lưới cùng cỡ (mỗi ô một hình hoặc trống), khác nhau ở 1–5 ô. */
+const SpotCell = z.string().min(1).nullable();
+export const SpotDifferencePayloadSchema = z
+  .object({
+    cols: z.number().int().min(2).max(5),
+    rows: z.number().int().min(2).max(4),
+    left: z.array(SpotCell),
+    right: z.array(SpotCell),
+  })
+  .refine((p) => p.left.length === p.cols * p.rows && p.right.length === p.cols * p.rows, { message: "mỗi tranh phải đủ cols × rows ô" })
+  .refine(
+    (p) => {
+      const n = p.left.filter((a, k) => a !== p.right[k]).length;
+      return n >= 1 && n <= 5;
+    },
+    { message: "cần 1–5 chỗ khác" },
+  );
+
 /** Xếp theo thứ tự lớn nhỏ: cùng một vật ở 3–5 cỡ khác nhau (hoặc tháp 1–8 khối), chạm từ nhỏ đến lớn hay ngược lại. */
 export const SizeOrderPayloadSchema = z
   .object({
@@ -574,4 +592,5 @@ export const PAYLOAD_SCHEMAS: Record<MiniGameType, z.ZodType> = {
   "calendar-read": CalendarReadPayloadSchema,
   "share-equal": ShareEqualPayloadSchema,
   "size-order": SizeOrderPayloadSchema,
+  "spot-difference": SpotDifferencePayloadSchema,
 };
