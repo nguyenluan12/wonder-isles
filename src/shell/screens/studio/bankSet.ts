@@ -1,10 +1,10 @@
 import { assetDef } from "../../../assets/theme";
 import { questionProblem, type CustomPlace, type CustomQuestion } from "../../../content/custom";
-import type { Card, ClockSetPayload, CompassMapPayload, PictureGraphPayload, ShadowLabPayload, BodyMapPayload, PickAllPayload, SafePathPayload, SpellWordPayload, TapCountPayload, DragMatchPayload, Item, MultipleChoicePayload, OrderSequencePayload, Region, SortBinsPayload, SubjectModule, ThermometerReadPayload, Tier } from "../../../content/types";
+import type { CalendarReadPayload, Card, ClockSetPayload, CompassMapPayload, ShareEqualPayload, PictureGraphPayload, ShadowLabPayload, BodyMapPayload, PickAllPayload, SafePathPayload, SpellWordPayload, TapCountPayload, DragMatchPayload, Item, MultipleChoicePayload, OrderSequencePayload, Region, SortBinsPayload, SubjectModule, ThermometerReadPayload, Tier } from "../../../content/types";
 import { thermoContext } from "../../../content/thermo";
 import { mulberry32, shuffle } from "../../../lib/random";
 
-const COPYABLE = new Set(["multiple-choice", "thermometer-read", "clock-set", "order-sequence", "drag-match", "memory-flip", "sort-bins", "tap-count", "spell-word", "pick-all", "safe-path", "body-map", "float-sink-lab", "magnet-lab", "melt-lab", "light-lab", "circuit-lab", "place-it", "tone-mark", "shadow-lab", "picture-graph", "compass-map"]);
+const COPYABLE = new Set(["multiple-choice", "thermometer-read", "clock-set", "order-sequence", "drag-match", "memory-flip", "sort-bins", "tap-count", "spell-word", "pick-all", "safe-path", "body-map", "float-sink-lab", "magnet-lab", "melt-lab", "light-lab", "circuit-lab", "place-it", "tone-mark", "shadow-lab", "picture-graph", "compass-map", "calendar-read", "share-equal"]);
 const usable = (s: SubjectModule, region: Region, tier: Tier) => (s.items ?? []).filter((i) => COPYABLE.has(i.minigame) && i.tier === tier && region.skills.includes(i.skillId));
 
 /** Chữ của một thẻ: chữ có sẵn, không thì tên hình. Thẻ lặp hình nhiều lần (3 quả táo) không chép được → null. */
@@ -29,6 +29,14 @@ function structuredQuestion(item: Item): Omit<CustomQuestion, "id"> | null {
     const lab = LABS[item.minigame as keyof typeof LABS];
     const yes = !!(p.floats ?? p.magnetic ?? p.melts ?? p.transparent ?? p.conducts);
     return { kind: "lab", prompt: item.prompt, answers: [], image: p.object.asset, lab: { lab, name: p.object.name, yes, ...(p.heat === "fire" ? { heat: "fire" as const } : {}) } };
+  }
+  if (item.minigame === "calendar-read") {
+    const p = item.payload as CalendarReadPayload;
+    return { kind: "calendar", prompt: item.prompt, answers: [], calendar: structuredClone(p) };
+  }
+  if (item.minigame === "share-equal") {
+    const p = item.payload as ShareEqualPayload;
+    return { kind: "share", prompt: item.prompt, answers: [], image: p.thing.asset, share: { total: p.total, groups: p.groups, name: p.thing.name } };
   }
   if (item.minigame === "compass-map") {
     const p = item.payload as CompassMapPayload;

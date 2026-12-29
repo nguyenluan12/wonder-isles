@@ -86,6 +86,19 @@ describe("bankQuestions", () => {
     }
   });
 
+  it("copies calendar and share-equally questions", () => {
+    const all = (["mam", "choi", "tan"] as const).flatMap((tier) => bankRegions(SUBJECTS, tier).flatMap((r) => bankQuestions(SUBJECTS, r.region.id, tier, 500, 1)));
+    const cals = all.filter((q) => q.kind === "calendar");
+    const shares = all.filter((q) => q.kind === "share");
+    expect(cals.length).toBeGreaterThanOrEqual(3);
+    expect(shares.length).toBeGreaterThanOrEqual(3);
+    for (const q of [...cals, ...shares]) {
+      expect(questionProblem({ id: "x", ...q })).toBeNull();
+      expect(previewItem({ id: "x", ...q })!.prompt).toBe(q.prompt);
+    }
+    expect(shares.every((q) => q.image && q.share!.name)).toBe(true);
+  });
+
   it("copies village-map questions with each place's picture", () => {
     const qs = (["choi", "tan"] as const).flatMap((tier) => bankRegions(SUBJECTS, tier).flatMap((r) => bankQuestions(SUBJECTS, r.region.id, tier, 500, 1))).filter((q) => q.kind === "map");
     expect(qs.length).toBeGreaterThanOrEqual(15);
