@@ -64,6 +64,13 @@ export function DevGallery() {
         <BuildDemo seed={2} hintLevel={0} />
         <BuildDemo seed={7} hintLevel={3} />
       </section>
+      <section className="dev-place">
+        <h2>Đặt đồ vật</h2>
+        <PlaceDemo place="table" where="under" />
+        <PlaceDemo place="chair" where="on" />
+        <PlaceDemo place="bed" where="beside" />
+        <PlaceDemo place="box" where="in" />
+      </section>
       <section className="dev-melt">
         <h2>Tan chảy</h2>
         <MeltDemo heat="sun" />
@@ -244,6 +251,12 @@ function BuildDemo({ seed, hintLevel }: { seed: number; hintLevel: 0 | 3 }) {
   const { Component } = getPlugin("shape-build");
   const item = shapeBuildItem("math.shapes", "choi", 5, mulberry32(seed));
   return <Component item={item} tier="choi" hintLevel={hintLevel} onAnswer={() => undefined} />;
+}
+
+function PlaceDemo({ place, where }: { place: string; where: string }) {
+  const { Component } = getPlugin("place-it");
+  const item = { id: `dev.place.${place}`, skillId: "math.shapes", tier: "mam", difficulty: 1, minigame: "place-it", prompt: "?", hints: ["", "", ""], payload: { thing: { asset: "cat", name: "con mèo" }, place, where } };
+  return <Component item={item as never} tier="mam" hintLevel={3} onAnswer={() => undefined} />;
 }
 
 function MeltDemo({ heat }: { heat: "sun" | "fire" }) {

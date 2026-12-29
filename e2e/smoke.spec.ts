@@ -91,6 +91,12 @@ async function answerUntil(page: Page, done: () => Promise<boolean>, maxTaps = 8
       await page.waitForTimeout(150);
       continue;
     }
+    const placeIt = page.locator(".place-it:not([data-solved])").first();
+    if (await placeIt.isVisible().catch(() => false)) {
+      await placeIt.locator('.pi-zone[data-right="true"]').click({ timeout: 2000 }).catch(() => {});
+      await page.waitForTimeout(150);
+      continue;
+    }
     const body = page.locator(".body-map:not([data-solved])").first();
     if (await body.isVisible().catch(() => false)) {
       const ask = await body.getAttribute("data-ask").catch(() => null);

@@ -21228,5 +21228,93 @@
         }
       ]
     }
+  },
+  {
+    "id": "life.mam.392",
+    "skillId": "life.family",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "place-it",
+    "prompt": "Dọn phòng nào! Đặt gấu bông lên giường nhé.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đồ chơi dùng xong thì cất đúng chỗ, phòng sẽ gọn gàng.",
+      "Nghe lại: trên, dưới, trong hay bên cạnh?",
+      "Chạm vào ô đang sáng nhé!"
+    ],
+    "payload": {
+      "thing": {
+        "asset": "teddy",
+        "name": "gấu bông"
+      },
+      "place": "bed",
+      "where": "on"
+    }
+  },
+  {
+    "id": "life.mam.393",
+    "skillId": "life.family",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "place-it",
+    "prompt": "Chơi xong cất đồ chơi: đặt quả bóng vào trong hộp nhé.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đồ chơi dùng xong thì cất đúng chỗ, phòng sẽ gọn gàng.",
+      "Nghe lại: trên, dưới, trong hay bên cạnh?",
+      "Chạm vào ô đang sáng nhé!"
+    ],
+    "payload": {
+      "thing": {
+        "asset": "ball",
+        "name": "quả bóng"
+      },
+      "place": "box",
+      "where": "in"
+    }
+  },
+  {
+    "id": "life.mam.394",
+    "skillId": "life.family",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "place-it",
+    "prompt": "Đọc sách xong, đặt quyển sách lên bàn nhé.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đồ chơi dùng xong thì cất đúng chỗ, phòng sẽ gọn gàng.",
+      "Nghe lại: trên, dưới, trong hay bên cạnh?",
+      "Chạm vào ô đang sáng nhé!"
+    ],
+    "payload": {
+      "thing": {
+        "asset": "book",
+        "name": "quyển sách"
+      },
+      "place": "table",
+      "where": "on"
+    }
+  },
+  {
+    "id": "life.mam.395",
+    "skillId": "life.family",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "place-it",
+    "prompt": "Tắm xong cất vịt cao su vào trong hộp nhé.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đồ chơi dùng xong thì cất đúng chỗ, phòng sẽ gọn gàng.",
+      "Nghe lại: trên, dưới, trong hay bên cạnh?",
+      "Chạm vào ô đang sáng nhé!"
+    ],
+    "payload": {
+      "thing": {
+        "asset": "duck",
+        "name": "vịt cao su"
+      },
+      "place": "box",
+      "where": "in"
+    }
   }
 ]

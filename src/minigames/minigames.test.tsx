@@ -12,6 +12,7 @@ import { PATH_FINISH_MS } from "./safe-path";
 import { CHART_FINISH_MS } from "./hundred-chart";
 import { BODY_FINISH_MS } from "./body-map";
 import { MELT_MS } from "./melt-lab";
+import { PLACE_MS } from "./place-it";
 import { BODY_PARTS } from "../content/body";
 import { validateItem } from "../content/validate";
 import { getPlugin } from "./registry";
@@ -1456,5 +1457,41 @@ describe("melt-lab", () => {
     renderPlugin(makeItem("melt-lab", { object: { asset: "candle", name: "Cây nến" }, melts: true, heat: "fire" }), 3);
     expect(screen.getByText(/Đặt gần lửa/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /^Tan chảy/ })).toHaveAttribute("data-hint", "true");
+  });
+});
+
+describe("place-it", () => {
+  const under = { thing: { asset: "ball", name: "quả bóng" }, place: "table", where: "under" };
+
+  it("says where to put the thing; a wrong spot is a mistake, the right spot is right", () => {
+    vi.useFakeTimers();
+    const { onAnswer } = renderPlugin(makeItem("place-it", under));
+    expect(screen.getByText(/Đặt quả bóng ở/)).toHaveTextContent("Đặt quả bóng ở dưới cái bàn");
+    expect(screen.getAllByRole("button").map((b) => b.getAttribute("aria-label"))).toEqual(["trên cái bàn", "dưới cái bàn", "bên cạnh cái bàn"]);
+    fireEvent.click(screen.getByRole("button", { name: "trên cái bàn" }));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "place.wrong" });
+    fireEvent.click(screen.getByRole("button", { name: "dưới cái bàn" }));
+    expect(document.querySelector(".place-it")).toHaveAttribute("data-at", "under");
+    act(() => vi.advanceTimersByTime(PLACE_MS));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: true });
+    vi.useRealTimers();
+  });
+
+  it("a box has an inside; English says “Put the … in the box.”", () => {
+    renderPlugin(makeItem("place-it", { thing: { asset: "cat", name: "cat" }, place: "box", where: "in", lang: "en-US" }));
+    expect(screen.getByText("Put the cat in the box.")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "in the box" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "under the box" })).toBeNull();
+  });
+
+  it("lights the right spot at hint 3", () => {
+    renderPlugin(makeItem("place-it", under), 3);
+    expect(screen.getByRole("button", { name: "dưới cái bàn" })).toHaveAttribute("data-hint", "true");
+  });
+
+  it("rejects spots a place does not have", () => {
+    expect(validateItem(makeItem("place-it", under)).ok).toBe(true);
+    expect(validateItem(makeItem("place-it", { ...under, where: "in" })).ok).toBe(false);
+    expect(validateItem(makeItem("place-it", { ...under, place: "box", where: "under" })).ok).toBe(false);
   });
 });

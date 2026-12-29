@@ -22144,5 +22144,189 @@
       ],
       "lang": "en-US"
     }
+  },
+  {
+    "id": "en5.mam.042",
+    "skillId": "en.house",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "place-it",
+    "prompt": "Nghe và đặt đồ vật vào đúng chỗ nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ: on, under, in hay next to?",
+      "'on' là trên, 'under' là dưới, 'in' là trong, 'next to' là bên cạnh.",
+      "'on' là trên."
+    ],
+    "payload": {
+      "thing": {
+        "asset": "cat",
+        "name": "cat"
+      },
+      "place": "table",
+      "where": "on",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en5.mam.043",
+    "skillId": "en.house",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "place-it",
+    "prompt": "Nghe và đặt đồ vật vào đúng chỗ nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ: on, under, in hay next to?",
+      "'on' là trên, 'under' là dưới, 'in' là trong, 'next to' là bên cạnh.",
+      "'in' là trong."
+    ],
+    "payload": {
+      "thing": {
+        "asset": "ball",
+        "name": "ball"
+      },
+      "place": "box",
+      "where": "in",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en5.mam.044",
+    "skillId": "en.house",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "place-it",
+    "prompt": "Nghe và đặt đồ vật vào đúng chỗ nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ: on, under, in hay next to?",
+      "'on' là trên, 'under' là dưới, 'in' là trong, 'next to' là bên cạnh.",
+      "'under' là dưới."
+    ],
+    "payload": {
+      "thing": {
+        "asset": "dog",
+        "name": "dog"
+      },
+      "place": "table",
+      "where": "under",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en5.mam.045",
+    "skillId": "en.house",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "place-it",
+    "prompt": "Nghe và đặt đồ vật vào đúng chỗ nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ: on, under, in hay next to?",
+      "'on' là trên, 'under' là dưới, 'in' là trong, 'next to' là bên cạnh.",
+      "'on' là trên."
+    ],
+    "payload": {
+      "thing": {
+        "asset": "teddy",
+        "name": "teddy bear"
+      },
+      "place": "bed",
+      "where": "on",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en5.choi.049",
+    "skillId": "en.house",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "place-it",
+    "prompt": "Nghe và đặt đồ vật vào đúng chỗ nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ: on, under, in hay next to?",
+      "'on' là trên, 'under' là dưới, 'in' là trong, 'next to' là bên cạnh.",
+      "'under' là dưới."
+    ],
+    "payload": {
+      "thing": {
+        "asset": "book",
+        "name": "book"
+      },
+      "place": "chair",
+      "where": "under",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en5.choi.050",
+    "skillId": "en.house",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "place-it",
+    "prompt": "Nghe và đặt đồ vật vào đúng chỗ nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ: on, under, in hay next to?",
+      "'on' là trên, 'under' là dưới, 'in' là trong, 'next to' là bên cạnh.",
+      "'next to' là bên cạnh."
+    ],
+    "payload": {
+      "thing": {
+        "asset": "duck",
+        "name": "duck"
+      },
+      "place": "box",
+      "where": "beside",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en5.choi.051",
+    "skillId": "en.house",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "place-it",
+    "prompt": "Nghe và đặt đồ vật vào đúng chỗ nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ: on, under, in hay next to?",
+      "'on' là trên, 'under' là dưới, 'in' là trong, 'next to' là bên cạnh.",
+      "'next to' là bên cạnh."
+    ],
+    "payload": {
+      "thing": {
+        "asset": "apple",
+        "name": "apple"
+      },
+      "place": "table",
+      "where": "beside",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en5.choi.052",
+    "skillId": "en.house",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "place-it",
+    "prompt": "Nghe và đặt đồ vật vào đúng chỗ nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghe lại thật kỹ: on, under, in hay next to?",
+      "'on' là trên, 'under' là dưới, 'in' là trong, 'next to' là bên cạnh.",
+      "'under' là dưới."
+    ],
+    "payload": {
+      "thing": {
+        "asset": "rabbit",
+        "name": "rabbit"
+      },
+      "place": "bed",
+      "where": "under",
+      "lang": "en-US"
+    }
   }
 ]

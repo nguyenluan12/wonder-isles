@@ -246,7 +246,8 @@
     "meltInSun": "Đặt dưới nắng hè thật lâu…",
     "meltByFire": "Đặt gần lửa (người lớn làm, em đứng xa xem)…",
     "meltResultYes": "{{name}} tan chảy rồi!",
-    "meltResultNo": "{{name}} vẫn cứng như cũ."
+    "meltResultNo": "{{name}} vẫn cứng như cũ.",
+    "placeDone": "Đúng chỗ rồi!"
   },
   "placement": {
     "title": "Kiểm tra hành trang!",

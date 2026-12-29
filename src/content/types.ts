@@ -43,6 +43,7 @@ import type {
   HundredChartPayloadSchema,
   BodyMapPayloadSchema,
   MeltLabPayloadSchema,
+  PlaceItPayloadSchema,
   FloatSinkPayloadSchema,
   ListenChoosePayloadSchema,
   MultipleChoicePayloadSchema,
@@ -96,6 +97,7 @@ export type SafePathPayload = z.infer<typeof SafePathPayloadSchema>;
 export type HundredChartPayload = z.infer<typeof HundredChartPayloadSchema>;
 export type BodyMapPayload = z.infer<typeof BodyMapPayloadSchema>;
 export type MeltLabPayload = z.infer<typeof MeltLabPayloadSchema>;
+export type PlaceItPayload = z.infer<typeof PlaceItPayloadSchema>;
 export type OrderSequencePayload = z.infer<typeof OrderSequencePayloadSchema>;
 export type ListenChoosePayload = z.infer<typeof ListenChoosePayloadSchema>;
 export type FloatSinkPayload = z.infer<typeof FloatSinkPayloadSchema>;

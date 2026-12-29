@@ -1,5 +1,6 @@
 import { nextSafeStep, PATH_CHARS, SAFE_CELLS } from "./safepath";
 import { BODY_PART_IDS } from "./body";
+import { PLACE_IDS, PLACES, SPOTS } from "./place";
 import { reachableMasses } from "./balance";
 import { z } from "zod";
 import { LETTER_STROKES } from "./letters";
@@ -179,6 +180,16 @@ export const HundredChartPayloadSchema = z
 export const BodyMapPayloadSchema = z
   .object({ asks: z.array(z.enum(BODY_PART_IDS)).min(1).max(4), lang: z.enum(["vi-VN", "en-US"]).optional() })
   .refine((p) => new Set(p.asks).size === p.asks.length, "each part asked once");
+
+/** Đặt đồ vật: vật (`name` theo ngôn ngữ `lang`) đặt ở `where` của `place`; chỗ phải có vị trí đó (hộp: trong, bên cạnh). */
+export const PlaceItPayloadSchema = z
+  .object({
+    thing: z.object({ asset: z.string().min(1), name: z.string().min(1) }),
+    place: z.enum(PLACE_IDS),
+    where: z.enum(SPOTS),
+    lang: z.enum(["vi-VN", "en-US"]).optional(),
+  })
+  .refine((p) => (PLACES[p.place].spots as readonly string[]).includes(p.where), "the place has that spot");
 
 /** Chọn hết: 3–8 thẻ (hình và/hoặc chữ), ít nhất 2 thẻ đúng và 1 thẻ sai; bé chọn mọi thẻ đúng rồi bấm Xong. */
 export const PickAllPayloadSchema = z
@@ -449,4 +460,5 @@ export const PAYLOAD_SCHEMAS: Record<MiniGameType, z.ZodType> = {
   "hundred-chart": HundredChartPayloadSchema,
   "body-map": BodyMapPayloadSchema,
   "melt-lab": MeltLabPayloadSchema,
+  "place-it": PlaceItPayloadSchema,
 };

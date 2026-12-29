@@ -432,3 +432,25 @@ describe("build a picture from shapes (Mầm, Chồi)", () => {
     expect(new Set(items("choi", 5).map((i) => (i.payload as P).name)).size).toBeGreaterThanOrEqual(5);
   });
 });
+
+describe("put the thing in its place (Mầm)", () => {
+  type P = { thing: { name: string }; place: string; where: string };
+  const items = (difficulty: Difficulty, n = 300) =>
+    Array.from({ length: n }, (_, seed) => generateMath({ skillId: "math.shapes", tier: "mam", difficulty, count: 1, seed })[0]!).filter((i) => i.minigame === "place-it");
+
+  it("now and then asks to put a toy on, under, in or next to the furniture — “next to” only from level 3", () => {
+    for (const d of [1, 3, 5] as const) {
+      const got = items(d);
+      expect(got.length, `d${d}`).toBeGreaterThan(25);
+      for (const item of got) {
+        const r = validateItem(item);
+        expect(r.ok, r.ok ? "" : r.error).toBe(true);
+        const p = item.payload as P;
+        expect(item.prompt).toContain(p.thing.name);
+        if (d === 1) expect(p.where).not.toBe("beside");
+      }
+    }
+    expect(new Set(items(5).map((i) => (i.payload as P).where))).toEqual(new Set(["on", "under", "beside", "in"]));
+    expect(Array.from({ length: 100 }, (_, seed) => generateMath({ skillId: "math.shapes", tier: "choi", difficulty: 3, count: 1, seed })[0]!).some((i) => i.minigame === "place-it")).toBe(false);
+  });
+});

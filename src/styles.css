@@ -1921,4 +1921,17 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .melt-object { position: absolute; left: 58%; bottom: 26px; display: inline-block; }
 .melt-puddle { position: absolute; left: calc(58% - 18px); bottom: 18px; width: 110px; height: 18px; border-radius: 50%; background: #93c5fdcc; transform-origin: 50% 50%; }
 @media (prefers-reduced-motion: reduce) { .melt-waves { animation: none; } }
+/* Đặt đồ vật */
+.place-it { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.pi-phrase { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 0; font-size: 1.25rem; color: #7c3aed; text-align: center; }
+.pi-stage { position: relative; width: min(100%, 440px); aspect-ratio: 3 / 2; border-radius: 22px; background: linear-gradient(#e0f2fe, #f0f9ff 70%); overflow: hidden; }
+.pi-art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pi-zone { position: absolute; border: 2px dashed #94a3b8; border-radius: 14px; background: #ffffff55; cursor: pointer; padding: 0; }
+.pi-zone:focus-visible { outline: 3px solid #2563eb; }
+/* Gợi ý chỉ nhấp nháy bóng (không transform): Playwright và trẻ đều bấm được ngay. */
+.pi-zone[data-hint="true"] { border-color: #f59e0b; background: #fef3c780; animation: pi-glow 1s ease-in-out infinite; }
+@keyframes pi-glow { 50% { box-shadow: 0 0 0 8px #facc1566; } }
+.pi-zone[data-shaking] { animation: shake 0.4s; border-color: #dc2626; }
+.place-it[data-solved] .pi-zone[data-right] { border-color: #16a34a; border-style: solid; background: #dcfce780; }
+.pi-thing { position: absolute; display: grid; place-items: center; pointer-events: none; filter: drop-shadow(0 3px 3px #0004); }
 
