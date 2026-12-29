@@ -79,6 +79,16 @@ async function answerUntil(page: Page, done: () => Promise<boolean>, maxTaps = 8
       await page.waitForTimeout(1000);
       continue;
     }
+    const shade = page.locator(".fraction-shade:not([data-solved])").first();
+    if (await shade.isVisible().catch(() => false)) {
+      const need = Number(await shade.getAttribute("data-need"));
+      const shaded = shade.locator(".fs-part[data-shaded]");
+      while ((await shaded.count()) > need) await shaded.first().click();
+      while ((await shaded.count()) < need) await shade.locator(".fs-part:not([data-shaded])").first().click();
+      await shade.getByRole("button", { name: "Xong" }).click({ timeout: 2000 }).catch(() => {});
+      await page.waitForTimeout(150);
+      continue;
+    }
     const spell = page.locator(".spell-word[data-next]").first();
     if (await spell.isVisible().catch(() => false)) {
       const want = await spell.getAttribute("data-next");

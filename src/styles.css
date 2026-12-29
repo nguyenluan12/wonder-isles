@@ -1762,4 +1762,17 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .clab-socket { fill: #64748b; }
 .clab-object { position: absolute; transform: translate(-50%, -50%); }
 @media (prefers-reduced-motion: reduce) { .clab-flow, .clab-glow { animation: none; } }
+/* Tô phân số */
+.fraction-shade { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.fs-fraction { display: inline-flex; flex-direction: column; align-items: center; margin: 0; font-size: 2rem; font-weight: 800; line-height: 1.05; color: #0f172a; }
+.fs-bar { width: 1.6em; height: 4px; background: #0f172a; border-radius: 2px; margin: 2px 0; }
+.fs-cake { width: min(70vw, 240px); height: auto; }
+.fs-strip { width: min(100%, 460px); height: auto; }
+.fs-part { fill: #fff7ed; stroke: #9a3412; stroke-width: 1.5; cursor: pointer; transition: fill .15s; outline: none; }
+.fs-strip .fs-part { stroke-width: 2.5; }
+.fs-part[data-shaded] { fill: #fb923c; }
+.fs-part:focus-visible { stroke: #2563eb; stroke-width: 3; }
+.fs-part[data-hint] { stroke: #a855f7; stroke-width: 3.5; }
+.fraction-shade[data-solved] .fs-part[data-shaded] { fill: #22c55e; }
+.fs-count { margin: 0; font-weight: 700; color: #475569; }
 

@@ -290,3 +290,29 @@ describe("number line (Chồi, Tán)", () => {
     expect(kinds({ skillId: "math.compare", tier: "mam", difficulty: 2, count: 1 })).not.toContain("number-line");
   });
 });
+
+describe("shade a fraction (Tán)", () => {
+  const items = (difficulty: Difficulty, n = 400) =>
+    Array.from({ length: n }, (_, seed) => generateMath({ skillId: "math.fraction", tier: "tan", difficulty, count: 1, seed })[0]!).filter((i) => i.minigame === "fraction-shade");
+
+  it("now and then asks to shade a share of a cake or a strip, with equal shares at the top levels", () => {
+    for (const d of [1, 2, 3, 4, 5] as const) {
+      const got = items(d);
+      expect(got.length, `d${d}`).toBeGreaterThan(50);
+      for (const item of got) {
+        const r = validateItem(item);
+        expect(r.ok, r.ok ? "" : r.error).toBe(true);
+        const p = item.payload as { parts: number; num: number; den: number };
+        expect(item.prompt).toContain(`${p.num}/${p.den}`);
+        if (d === 1) expect(p.num).toBe(1);
+        if (d <= 3) expect(p.parts).toBe(p.den);
+      }
+    }
+    expect(items(5).some((i) => (i.payload as { parts: number; den: number }).parts > (i.payload as { den: number }).den)).toBe(true);
+  });
+
+  it("stays out of lists of several questions", () => {
+    const kinds = Array.from({ length: 200 }, (_, seed) => generateMath({ skillId: "math.fraction", tier: "tan", difficulty: 3, count: 2, seed })[0]!.minigame);
+    expect(kinds).not.toContain("fraction-shade");
+  });
+});

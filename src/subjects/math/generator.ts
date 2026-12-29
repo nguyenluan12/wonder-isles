@@ -20,6 +20,7 @@ import { generateWorkshop, WORKSHOP_SKILLS } from "./workshop";
 import { TAP_SHARE, tapCountItem } from "./tapcount";
 import { TRACE_SHARE, traceDigitItem } from "./tracedigit";
 import { NUMBERLINE_SHARE, numberLineItem } from "./numberline";
+import { SHADE_SHARE, fractionShadeItem } from "./fractionshade";
 
 export type MathOp = "+" | "-";
 export type Problem = { op: MathOp; a: number; b: number; answer: number; word: boolean };
@@ -240,6 +241,8 @@ export function generateMath(req: GenerateRequest): Item[] {
     if (req.tier === "mam" && req.skillId === "math.compare" && trace() < TRACE_SHARE) return [traceDigitItem(req.skillId, req.difficulty, trace)];
     const line = mulberry32(req.seed ^ 0x2545f491);
     if (req.tier !== "mam" && req.skillId === "math.compare" && line() < NUMBERLINE_SHARE) return [numberLineItem(req.skillId, req.tier, req.difficulty, line)];
+    const shade = mulberry32(req.seed ^ 0x1b873593);
+    if (req.tier === "tan" && req.skillId === "math.fraction" && shade() < SHADE_SHARE) return [fractionShadeItem(req.skillId, req.difficulty, shade)];
   }
   if (req.skillId === "math.mul" || req.skillId === "math.div") return generateMulDiv(req);
   if (req.skillId === "math.shapes") return generateShapes(req);

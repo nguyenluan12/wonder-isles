@@ -1040,3 +1040,41 @@ describe("circuit-lab", () => {
     expect(document.querySelector('[data-hint="true"]')).toHaveTextContent(/Đèn sáng/);
   });
 });
+
+describe("fraction-shade", () => {
+  const parts = () => screen.getAllByRole("button", { name: /^Phần \d+/ });
+  const done = () => screen.getByRole("button", { name: "Xong" });
+
+  it("shades and unshades parts by tapping; Xong checks that exactly the asked share is shaded", () => {
+    const { onAnswer } = renderPlugin(makeItem("fraction-shade", { parts: 4, num: 3, den: 4, shape: "circle" }));
+    expect(parts()).toHaveLength(4);
+    expect(done()).toBeDisabled();
+    fireEvent.click(parts()[0]!);
+    fireEvent.click(parts()[1]!);
+    expect(parts()[0]).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(done());
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "fraction.shade" });
+    fireEvent.click(parts()[3]!);
+    fireEvent.click(done());
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: true });
+    expect(parts()[2]).toHaveAttribute("aria-disabled", "true");
+  });
+
+  it("asks for an equal share on more parts: 1/2 of a bar of 6 is 3 parts; shading 1 part is the numerator mix-up", () => {
+    const { onAnswer } = renderPlugin(makeItem("fraction-shade", { parts: 6, num: 1, den: 2, shape: "bar" }));
+    fireEvent.click(parts()[4]!);
+    fireEvent.click(done());
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "fraction.equivalent" });
+    fireEvent.click(parts()[0]!);
+    fireEvent.click(parts()[1]!);
+    fireEvent.click(done());
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: true });
+  });
+
+  it("lights the parts still to shade at hint 3", () => {
+    renderPlugin(makeItem("fraction-shade", { parts: 5, num: 2, den: 5, shape: "bar" }), 3);
+    expect(document.querySelectorAll('[data-hint="true"]')).toHaveLength(2);
+    fireEvent.click(parts()[3]!);
+    expect(document.querySelectorAll('[data-hint="true"]')).toHaveLength(1);
+  });
+});

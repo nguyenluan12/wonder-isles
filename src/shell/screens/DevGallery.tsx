@@ -57,6 +57,11 @@ export function DevGallery() {
         <TraceDemo letter="đ" hintLevel={2} />
         <TraceDemo letter="m" hintLevel={3} />
       </section>
+      <section className="dev-fraction">
+        <h2>Tô phân số</h2>
+        <FractionDemo parts={8} num={3} den={4} shape="circle" />
+        <FractionDemo parts={10} num={2} den={5} shape="bar" />
+      </section>
       <section className="dev-circuit">
         <h2>Mạch điện</h2>
         <CircuitDemo asset="coin" name="đồng xu" conducts />
@@ -195,6 +200,12 @@ function TraceDemo({ letter, hintLevel }: { letter: string; hintLevel: 2 | 3 }) 
   const { Component } = getPlugin("trace-letter");
   const item = { id: `dev.trace.${letter}`, skillId: "vi.letters", tier: "mam", difficulty: 1, minigame: "trace-letter", prompt: "?", hints: ["", "", ""], payload: { letter } };
   return <Component item={item as never} tier="mam" hintLevel={hintLevel} onAnswer={() => undefined} />;
+}
+
+function FractionDemo(p: { parts: number; num: number; den: number; shape: "circle" | "bar" }) {
+  const { Component } = getPlugin("fraction-shade");
+  const item = { id: `dev.fraction.${p.parts}`, skillId: "math.fraction", tier: "tan", difficulty: 4, minigame: "fraction-shade", prompt: "?", hints: ["", "", ""], payload: p };
+  return <Component item={item as never} tier="tan" hintLevel={3} onAnswer={() => undefined} />;
 }
 
 function CircuitDemo({ asset, name, conducts }: { asset: string; name: string; conducts: boolean }) {

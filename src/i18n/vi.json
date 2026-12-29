@@ -313,7 +313,9 @@
     "numberline_place": "Chưa biết tìm vị trí của số trên tia số",
     "spell_letter": "Chọn nhầm chữ khi ghép từ",
     "electric_insulator": "Nghĩ vật cách điện (nhựa, gỗ, cao su…) cũng dẫn điện",
-    "electric_conductor": "Chưa nhận ra kim loại dẫn điện"
+    "electric_conductor": "Chưa nhận ra kim loại dẫn điện",
+    "fraction_shade": "Tô chưa đúng số phần của phân số",
+    "fraction_equivalent": "Chưa hiểu phân số bằng nhau (1/2 của 8 phần là 4 phần)"
   },
   "minigame": {
     "listenAgain": "Nghe lại",
@@ -373,7 +375,10 @@
     "bulbOff": "Đèn không sáng",
     "circuit": "Mạch điện: pin, dây, bóng đèn và một chỗ hở",
     "resultConducts": "Đèn sáng! {{name}} cho dòng điện đi qua — là vật dẫn điện.",
-    "resultInsulates": "Đèn không sáng: {{name}} không cho dòng điện đi qua — là vật cách điện."
+    "resultInsulates": "Đèn không sáng: {{name}} không cho dòng điện đi qua — là vật cách điện.",
+    "fractionPart": "Phần {{k}}",
+    "fractionShape": "Hình chia {{parts}} phần bằng nhau",
+    "fractionCount": "Đã tô {{count}} / {{parts}} phần"
   },
   "placement": {
     "title": "Kiểm tra hành trang!",
@@ -955,7 +960,9 @@
     "numberline_place": "Dán số 0, 5, 10 lên các bậc cầu thang. Hỏi con số 7 ở bậc nào — đứng ở số 5 rồi đếm tiếp 6, 7.",
     "spell_letter": "Viết từng chữ của một từ ngắn lên mẩu giấy, xáo lên. Cùng con đọc chậm từ đó, nghe âm đầu rồi tìm mẩu giấy có chữ ấy, cứ thế đến hết.",
     "electric_insulator": "Nhìn dây điện trong nhà cùng con: lõi đồng bên trong dẫn điện, lớp nhựa bên ngoài để chặn điện, giữ tay mình an toàn.",
-    "electric_conductor": "Cùng con phân loại đồ trong bếp: thìa, nồi, chìa khóa bằng kim loại (dẫn điện) và bát nhựa, đũa gỗ (cách điện). Nhắc con không bao giờ chọc đồ kim loại vào ổ điện."
+    "electric_conductor": "Cùng con phân loại đồ trong bếp: thìa, nồi, chìa khóa bằng kim loại (dẫn điện) và bát nhựa, đũa gỗ (cách điện). Nhắc con không bao giờ chọc đồ kim loại vào ổ điện.",
+    "fraction_shade": "Cắt bánh mì hoặc gấp tờ giấy thành các phần bằng nhau. Hỏi con: muốn lấy 3/4 thì chia mấy phần, lấy mấy phần?",
+    "fraction_equivalent": "Chia một cái bánh làm 8 miếng. Một nửa cái bánh là mấy miếng? Cùng con đếm: 1/2 = 4/8."
   },
   "assign": {
     "title": "Giao bài",
