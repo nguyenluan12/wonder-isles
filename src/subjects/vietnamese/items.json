@@ -21397,5 +21397,191 @@
       ],
       "lang": "vi-VN"
     }
+  },
+  {
+    "id": "vi.mam.163",
+    "skillId": "vi.folk",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "order-sequence",
+    "prompt": "Xếp lại bài đồng dao “Nu na nu nống” cho đúng nhé — chạm vào câu để nghe:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa nghe lại bài đồng dao nhé!",
+      "Bài bắt đầu bằng “Nu na nu nống”.",
+      "Nu na nu nống → Cái bống nằm trong → Con ong nằm ngoài → Củ khoai chấm mật"
+    ],
+    "payload": {
+      "tokens": [
+        "Nu na nu nống",
+        "Cái bống nằm trong",
+        "Con ong nằm ngoài",
+        "Củ khoai chấm mật"
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "vi.mam.164",
+    "skillId": "vi.folk",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "order-sequence",
+    "prompt": "Xếp lại bài đồng dao “Dung dăng dung dẻ” cho đúng nhé — chạm vào câu để nghe:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa nghe lại bài đồng dao nhé!",
+      "Bài bắt đầu bằng “Dung dăng dung dẻ”.",
+      "Dung dăng dung dẻ → Dắt trẻ đi chơi → Đến cổng nhà trời → Lạy cậu lạy mợ"
+    ],
+    "payload": {
+      "tokens": [
+        "Dung dăng dung dẻ",
+        "Dắt trẻ đi chơi",
+        "Đến cổng nhà trời",
+        "Lạy cậu lạy mợ"
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "vi.mam.165",
+    "skillId": "vi.folk",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Xếp lại bài đồng dao “Chi chi chành chành” cho đúng nhé — chạm vào câu để nghe:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa nghe lại bài đồng dao nhé!",
+      "Bài bắt đầu bằng “Chi chi chành chành”.",
+      "Chi chi chành chành → Cái đanh thổi lửa → Con ngựa chết trương → Ba vương ngũ đế"
+    ],
+    "payload": {
+      "tokens": [
+        "Chi chi chành chành",
+        "Cái đanh thổi lửa",
+        "Con ngựa chết trương",
+        "Ba vương ngũ đế"
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "vi.mam.166",
+    "skillId": "vi.folk",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "pick-all",
+    "prompt": "Nghe bài đồng dao: “Nu na nu nống, cái bống nằm trong, con ong nằm ngoài, củ khoai chấm mật.” Chạm vào TẤT CẢ những gì có trong bài, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa nghe lại bài đồng dao nhé!",
+      "Trong bài có một con cá bống, một con vật biết bay và một món ăn.",
+      "Có: cá bống, con ong, củ khoai, mật."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "asset": "fish",
+          "text": "cá bống",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "asset": "bee",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "asset": "potato",
+          "text": "củ khoai",
+          "ok": true
+        },
+        {
+          "id": "c3",
+          "asset": "honey",
+          "text": "mật",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "asset": "horse",
+          "ok": false
+        },
+        {
+          "id": "c5",
+          "asset": "butterfly",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.choi.189",
+    "skillId": "vi.folk",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "order-sequence",
+    "prompt": "Xếp lại bài đồng dao “Con cò bé bé” cho đúng:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bài kể về một chú cò nhỏ.",
+      "Bắt đầu bằng “Con cò bé bé”.",
+      "Con cò bé bé → Nó đậu cành tre → Đi không hỏi mẹ → Biết đi đường nào"
+    ],
+    "payload": {
+      "tokens": [
+        "Con cò bé bé",
+        "Nó đậu cành tre",
+        "Đi không hỏi mẹ",
+        "Biết đi đường nào"
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "vi.choi.190",
+    "skillId": "vi.folk",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "pick-all",
+    "prompt": "Chọn TẤT CẢ câu là bài đồng dao, câu hát quen thuộc của trẻ em, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đồng dao là bài hát ngắn trẻ em vừa hát vừa chơi.",
+      "“Uống nước nhớ nguồn” là tục ngữ, không phải đồng dao.",
+      "Đồng dao: Nu na nu nống; Dung dăng dung dẻ; Chi chi chành chành."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "text": "Nu na nu nống",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "Dung dăng dung dẻ",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "text": "Uống nước nhớ nguồn",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "text": "Chi chi chành chành",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "text": "Ăn quả nhớ kẻ trồng cây",
+          "ok": false
+        }
+      ]
+    }
   }
 ]
