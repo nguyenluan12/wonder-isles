@@ -2008,6 +2008,17 @@ describe("code-path", () => {
     expect(screen.getByRole("button", { name: "Xóa bước cuối" })).toHaveAttribute("data-hint", "true");
   });
 
+  it("works from the keyboard: arrows add steps, Backspace takes one back, Enter runs", () => {
+    vi.useFakeTimers();
+    const { onAnswer } = renderPlugin(makeItem("code-path", map));
+    const game = document.querySelector(".code-path")!;
+    for (const key of ["ArrowUp", "ArrowUp", "ArrowLeft", "Backspace", "ArrowRight", "ArrowRight", "ArrowRight"]) fireEvent.keyDown(game, { key });
+    expect(program()).toEqual(["↑", "↑", "→", "→", "→"]);
+    fireEvent.keyDown(game, { key: "Enter" });
+    act(() => vi.advanceTimersByTime(CODE_STEP_MS * 6 + CODE_MS));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: true });
+  });
+
   it("can walk a child to school around the trees", () => {
     renderPlugin(makeItem("code-path", { ...map, hero: "girl", goalAsset: "school", wallAsset: "tree" }));
     expect(screen.getAllByRole("img", { name: "cây xanh" })).toHaveLength(2);

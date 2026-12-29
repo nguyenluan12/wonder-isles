@@ -14,6 +14,7 @@ export const CODE_STEP_MS = 380;
 export const CODE_MS = 700;
 
 const ARROW: Record<Dir, string> = { u: "↑", r: "→", d: "↓", l: "←" };
+const KEY_DIR: Record<string, Dir> = { ArrowUp: "u", ArrowRight: "r", ArrowDown: "d", ArrowLeft: "l" };
 
 /**
  * Lập trình đường đi: bé xếp các mũi tên (tối đa `maxSteps`) rồi bấm Chạy; nhân vật đi từng bước. Đâm vào đá hay mép bản đồ
@@ -76,7 +77,25 @@ function CodePath({ item, hintLevel, onAnswer }: MiniGameProps<CodePathPayload>)
   const isAt = (cell: Cell, r: number, c: number) => cell[0] === r && cell[1] === c;
   const busy = running || done;
   return (
-    <div className="minigame code-path" data-done={done ? "true" : undefined} data-next={next ?? undefined}>
+    <div
+      className="minigame code-path"
+      data-done={done ? "true" : undefined}
+      data-next={next ?? undefined}
+      onKeyDown={(e) => {
+        // Bàn phím: mũi tên thêm bước, Backspace bỏ bước cuối, Enter chạy (khi không đang bấm vào nút khác).
+        const dir = KEY_DIR[e.key];
+        if (dir) {
+          e.preventDefault();
+          if (!busy && program.length < maxSteps) setProgram((x) => [...x, dir]);
+        } else if (e.key === "Backspace") {
+          e.preventDefault();
+          if (!busy) setProgram((x) => x.slice(0, -1));
+        } else if (e.key === "Enter" && !(e.target instanceof HTMLButtonElement)) {
+          e.preventDefault();
+          run();
+        }
+      }}
+    >
       <div className="cp-map" role="group" aria-label={t(`minigame.codeMap${en}`)} style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>
         {Array.from({ length: rows * cols }, (_, k) => {
           const r = Math.floor(k / cols);
