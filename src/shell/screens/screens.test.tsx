@@ -923,10 +923,11 @@ describe("question studio", () => {
     await enterStudio();
     fireEvent.click(await screen.findByRole("radio", { name: /^Tô màu theo lời/ }));
     fireEvent.change(screen.getByLabelText("Đồ vật 2"), { target: { value: "con cá" } });
+    fireEvent.change(screen.getByLabelText("Màu 3"), { target: { value: "blue" } });
     expect(screen.getByRole("button", { name: /^con cá/ })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Thêm câu hỏi" }));
     await waitFor(() => expect(store.getState().customQuestions).toHaveLength(1));
-    expect(store.getState().customQuestions[0]).toMatchObject({ kind: "paint", prompt: "Tô quả bóng màu đỏ, con cá màu vàng nhé!", paint: { things: [{ name: "quả bóng", image: "ball" }, { name: "con cá", image: "fish" }, { name: "ngôi sao" }] } });
+    expect(store.getState().customQuestions[0]).toMatchObject({ kind: "paint", prompt: "Tô quả bóng màu đỏ, con cá màu vàng, ngôi sao màu xanh dương nhé!", paint: { things: [{ name: "quả bóng", image: "ball" }, { name: "con cá", image: "fish" }, { name: "ngôi sao" }] } });
   });
 
   it("writes a clap question: the word picks its picture, the preview has a drum", async () => {

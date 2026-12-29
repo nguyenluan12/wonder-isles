@@ -853,7 +853,7 @@
     "problem_paint": "Cần 2–6 đồ vật có tên, ít nhất một đồ vật có màu.",
     "pasteEx_paint": "| tô màu: quả bóng = đỏ; con mèo = vàng; ngôi sao — màu: đỏ, vàng, xanh dương, xanh lá, cam, tím, hồng, nâu, đen, trắng (hoặc red, blue…)",
     "paintThing": "Đồ vật {{n}}",
-    "paintColor": "Màu",
+    "paintColor": "Màu {{n}}",
     "paintNone": "(để trống)",
     "paintAdd": "+ Thêm đồ vật",
     "paintRemove": "− Bớt đồ vật"

@@ -156,9 +156,9 @@ export const emptyDraft = (kind: CustomKind = "choice"): Draft => ({
   punct: "",
   clap: "",
   paint: [
-    { name: "quả bóng", color: "red" },
-    { name: "con mèo", color: "yellow" },
-    { name: "ngôi sao", color: null },
+    { name: "quả bóng", color: "red", image: "ball" },
+    { name: "con mèo", color: "yellow", image: "cat" },
+    { name: "ngôi sao", color: null, image: "star" },
   ],
   copy: { cols: 3, rows: 3, cells: [[0, 1], [1, 0], [1, 1], [1, 2], [2, 1]], mirror: false },
   words: { text: "", seed: Math.floor(Math.random() * 100000) },
