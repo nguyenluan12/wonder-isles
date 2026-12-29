@@ -611,7 +611,9 @@
     "problem_tone": "Gõ một tiếng có dấu đặt đúng chỗ, vd. cá, mèo, ngựa, thuyền.",
     "pasteEx_tone": "| dấu thanh: cá — gõ tiếng có dấu, bé sẽ thấy tiếng chưa dấu",
     "toneWord": "Tiếng (có dấu):",
-    "toneSheet": "Em thêm dấu thanh cho đúng."
+    "toneSheet": "Em thêm dấu thanh cho đúng.",
+    "mathBuild": "Ghép hình (dựng nhà, ô tô… từ các hình)",
+    "mathFraction": "Tô phân số (bánh, băng giấy)"
   },
   "guide": {
     "title": "Góc phụ huynh có gì?",

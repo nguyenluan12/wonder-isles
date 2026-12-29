@@ -9,7 +9,11 @@ import { chartDefaultStart, chartOk, chartPrompt, walletFor } from "../../../con
 import { clockPrompt } from "../../../content/clock";
 import { balanceItem } from "../../../subjects/math/balance";
 import { chartFindItem, chartSkipItem } from "../../../subjects/math/chart";
-import type { BalanceWeighPayload, HundredChartPayload } from "../../../content/types";
+import { shapeBuildItem } from "../../../subjects/math/shapebuild";
+import { fractionShadeItem } from "../../../subjects/math/fractionshade";
+import type { BalanceWeighPayload, FractionShadePayload, HundredChartPayload, ShapeBuildPayload } from "../../../content/types";
+import { buildOk, buildPrompt } from "../../../content/custom";
+import { fractionOk, fractionPrompt } from "../../../content/fraction";
 
 /** Các mức đề Toán tự động, từ dễ tới khó (dải tuổi + độ khó của bộ sinh). */
 export const MATH_LEVELS: readonly { key: string; tier: Tier; difficulty: Difficulty }[] = [
@@ -87,6 +91,45 @@ function chartQuestions(level: number, count: number, seed: number): Omit<Custom
   return out;
 }
 
+/** Lựa chọn "Ghép hình": bức hình từ bộ sinh của Toán — mức càng cao càng nhiều mảnh và hình thừa. Không trùng bức hình. */
+export const BUILD_SKILL = "build";
+
+function buildQuestions(level: number, count: number, seed: number): Omit<CustomQuestion, "id">[] {
+  // Ghép hình là bài của Mầm/Chồi: các mức Tán dùng mức khó của Chồi.
+  const difficulty = ([1, 3, 5, 4, 5] as const)[level] ?? 1;
+  const rng = mulberry32(seed ^ 0x6275);
+  const out: Omit<CustomQuestion, "id">[] = [];
+  const seen = new Set<string>();
+  for (let tries = 0; out.length < count && tries < count * 60; tries++) {
+    const p = shapeBuildItem("math.shapes", "choi", difficulty, rng).payload as ShapeBuildPayload;
+    const build = { picture: p.name, spares: p.extras?.length ?? 0 };
+    if (seen.has(p.name) || !buildOk(build)) continue;
+    seen.add(p.name);
+    out.push({ kind: "build", prompt: buildPrompt(p.name), answers: [], build });
+  }
+  return out;
+}
+
+/** Lựa chọn "Tô phân số": từ bộ sinh của Toán Tán (mức 1 chủ yếu một phần mấy … mức 5 phân số bằng nhau). Không trùng câu. */
+export const FRACTION_SKILL = "fraction";
+
+function fractionQuestions(level: number, count: number, seed: number): Omit<CustomQuestion, "id">[] {
+  const difficulty = (Math.min(Math.max(level, 0), 4) + 1) as Difficulty;
+  const rng = mulberry32(seed ^ 0x6672);
+  const out: Omit<CustomQuestion, "id">[] = [];
+  const seen = new Set<string>();
+  for (let tries = 0; out.length < count && tries < count * 80; tries++) {
+    // Mức 1 chỉ có 6 câu "một phần mấy": trộn thêm câu của mức 2 khi cần nhiều câu.
+    const d = difficulty === 1 && out.length >= 3 && tries % 2 === 1 ? 2 : difficulty;
+    const fraction = { ...(fractionShadeItem("math.fraction", d, rng).payload as FractionShadePayload) };
+    const key = JSON.stringify(fraction);
+    if (seen.has(key) || !fractionOk(fraction)) continue;
+    seen.add(key);
+    out.push({ kind: "fraction", prompt: fractionPrompt(fraction), answers: [], fraction });
+  }
+  return out;
+}
+
 const GOODS = [
   { asset: "candy", name: "gói kẹo" },
   { asset: "bread", name: "ổ bánh mì" },
@@ -150,6 +193,8 @@ export function mathQuestions({ skillId, level, count, kind, seed }: MathRequest
   if (skillId === MONEY_SKILL) return moneyQuestions(level, count, seed);
   if (skillId === BALANCE_SKILL) return balanceQuestions(level, count, seed);
   if (skillId === CHART_SKILL) return chartQuestions(level, count, seed);
+  if (skillId === BUILD_SKILL) return buildQuestions(level, count, seed);
+  if (skillId === FRACTION_SKILL) return fractionQuestions(level, count, seed);
   const { tier, difficulty } = MATH_LEVELS[level] ?? MATH_LEVELS[0]!;
   const rng = mulberry32(seed ^ 0x6d61);
   // Phiếu in dồn câu thước xuống cuối — đề trên máy thì trộn lại để câu thước nằm xen giữa.

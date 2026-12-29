@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { questionProblem } from "../../../content/custom";
-import { BALANCE_SKILL, CHART_SKILL, CLOCK_SKILL, MATH_LEVELS, mathQuestions, MONEY_SKILL, RULER_SKILL } from "./mathSet";
+import { BALANCE_SKILL, BUILD_SKILL, CHART_SKILL, CLOCK_SKILL, FRACTION_SKILL, MATH_LEVELS, mathQuestions, MONEY_SKILL, RULER_SKILL } from "./mathSet";
 
 describe("mathQuestions", () => {
   it("makes ready-to-play number questions at the chosen level, all different", () => {
@@ -102,6 +102,27 @@ describe("mathQuestions", () => {
       expect(new Set(qs.map((q) => JSON.stringify(q.chart))).size).toBe(8);
       // Lời đề khớp với điểm bắt đầu đếm (bảng đã dời).
       for (const q of qs.filter((x) => x.chart!.skip)) expect(q.prompt).toContain(`tô các số ${q.chart!.skip!.start},`);
+    }
+  });
+
+  it("makes build-a-picture questions: more pieces and spare shapes as the level rises, no picture twice", () => {
+    const easy = mathQuestions({ skillId: BUILD_SKILL, level: 0, count: 4, kind: "number", seed: 3 });
+    expect(easy).toHaveLength(4);
+    for (const q of easy) {
+      expect(questionProblem({ id: "x", ...q })).toBeNull();
+      expect(q.prompt).toContain(q.build!.picture);
+    }
+    expect(new Set(easy.map((q) => q.build!.picture)).size).toBe(4);
+    const hard = mathQuestions({ skillId: BUILD_SKILL, level: 4, count: 4, kind: "number", seed: 3 });
+    expect(Math.min(...hard.map((q) => q.build!.spares))).toBeGreaterThan(Math.max(...easy.map((q) => q.build!.spares)));
+  });
+
+  it("makes shade-the-fraction questions, all different and valid", () => {
+    for (const level of [0, 4]) {
+      const qs = mathQuestions({ skillId: FRACTION_SKILL, level, count: 8, kind: "number", seed: 11 });
+      expect(qs).toHaveLength(8);
+      for (const q of qs) expect(questionProblem({ id: "x", ...q }), JSON.stringify(q.fraction)).toBeNull();
+      expect(new Set(qs.map((q) => JSON.stringify(q.fraction))).size).toBe(8);
     }
   });
 
