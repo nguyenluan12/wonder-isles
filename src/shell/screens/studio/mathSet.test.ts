@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { questionProblem } from "../../../content/custom";
-import { BALANCE_SKILL, CLOCK_SKILL, MATH_LEVELS, mathQuestions, MONEY_SKILL, RULER_SKILL } from "./mathSet";
+import { BALANCE_SKILL, CHART_SKILL, CLOCK_SKILL, MATH_LEVELS, mathQuestions, MONEY_SKILL, RULER_SKILL } from "./mathSet";
 
 describe("mathQuestions", () => {
   it("makes ready-to-play number questions at the chosen level, all different", () => {
@@ -91,6 +91,18 @@ describe("mathQuestions", () => {
     expect(hard.every((q) => q.balance!.unit === "g" && questionProblem({ id: "x", ...q }) === null)).toBe(true);
     const keys = hard.map((q) => `${q.image}:${q.balance!.mass}`);
     expect(new Set(keys).size).toBe(keys.length);
+  });
+
+  it("makes hundred-chart questions, finding numbers and counting on in turn, never the same twice", () => {
+    for (const level of [0, 2, 4]) {
+      const qs = mathQuestions({ skillId: CHART_SKILL, level, count: 8, kind: "number", seed: 9 });
+      expect(qs).toHaveLength(8);
+      for (const q of qs) expect(questionProblem({ id: "x", ...q }), JSON.stringify(q.chart)).toBeNull();
+      expect(qs.filter((q) => q.chart!.find !== undefined)).toHaveLength(4);
+      expect(new Set(qs.map((q) => JSON.stringify(q.chart))).size).toBe(8);
+      // Lời đề khớp với điểm bắt đầu đếm (bảng đã dời).
+      for (const q of qs.filter((x) => x.chart!.skip)) expect(q.prompt).toContain(`tô các số ${q.chart!.skip!.start},`);
+    }
   });
 
   it("makes clock questions: whole hours with the short hand first, both hands to five minutes at the top level", () => {

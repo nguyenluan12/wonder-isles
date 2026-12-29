@@ -556,7 +556,8 @@
     "chartStep": "Đếm thêm:",
     "chartStart": "Bắt đầu từ (bỏ trống = bội đầu tiên trong bảng):",
     "chartSheetFind": "Viết các số còn thiếu vào ô trống.",
-    "chartSheetSkip": "Tô màu các số đếm thêm {{step}}, bắt đầu từ {{start}}."
+    "chartSheetSkip": "Tô màu các số đếm thêm {{step}}, bắt đầu từ {{start}}.",
+    "mathChart": "Bảng số (tìm số, đếm thêm)"
   },
   "guide": {
     "title": "Góc phụ huynh có gì?",

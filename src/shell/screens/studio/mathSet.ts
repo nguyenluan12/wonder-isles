@@ -5,10 +5,11 @@ import { worksheetProblems } from "../worksheet";
 import { RULER_MAX_CM } from "../../../content/payloads";
 import { RULER_THINGS, rulerPrompt } from "../../../content/ruler";
 import { moneyText } from "../../../content/money";
-import { walletFor } from "../../../content/custom";
+import { chartDefaultStart, chartOk, chartPrompt, walletFor } from "../../../content/custom";
 import { clockPrompt } from "../../../content/clock";
 import { balanceItem } from "../../../subjects/math/balance";
-import type { BalanceWeighPayload } from "../../../content/types";
+import { chartFindItem, chartSkipItem } from "../../../subjects/math/chart";
+import type { BalanceWeighPayload, HundredChartPayload } from "../../../content/types";
 
 /** Các mức đề Toán tự động, từ dễ tới khó (dải tuổi + độ khó của bộ sinh). */
 export const MATH_LEVELS: readonly { key: string; tier: Tier; difficulty: Difficulty }[] = [
@@ -59,6 +60,29 @@ function balanceQuestions(level: number, count: number, seed: number): Omit<Cust
     if (seen.has(key)) continue;
     seen.add(key);
     out.push({ kind: "balance", prompt: item.prompt, answers: [], image: object.asset, balance: { mass: object.mass, unit, weights: [...weights] } });
+  }
+  return out;
+}
+
+/** Lựa chọn "Bảng số": xen kẽ câu tìm chỗ của số và câu đếm thêm, từ bộ sinh của Toán theo mức. */
+export const CHART_SKILL = "chart";
+
+function chartQuestions(level: number, count: number, seed: number): Omit<CustomQuestion, "id">[] {
+  const { tier, difficulty } = MATH_LEVELS[level] ?? MATH_LEVELS[0]!;
+  const rng = mulberry32(seed ^ 0x6368);
+  const out: Omit<CustomQuestion, "id">[] = [];
+  const seen = new Set<string>();
+  for (let tries = 0; out.length < count && tries < count * 60; tries++) {
+    const find = out.length % 2 === 0;
+    const item = find ? chartFindItem("math.compare", tier, difficulty, rng) : chartSkipItem("math.mul", tier, difficulty, rng);
+    const p = item.payload as HundredChartPayload;
+    // Đếm thêm: dời bảng tới một đoạn khác của 1–100 (bắt đầu ở bội đầu tiên) để đề không lặp.
+    const from = p.skip && out.length > 1 ? 1 + 10 * Math.floor(rng() * (11 - p.rows)) : p.from;
+    const chart = p.find ? { from: p.from, rows: p.rows, find: p.find.target } : { from, rows: p.rows, skip: { start: chartDefaultStart(from, p.skip!.step), step: p.skip!.step } };
+    const key = JSON.stringify(chart);
+    if (seen.has(key) || !chartOk(chart)) continue;
+    seen.add(key);
+    out.push({ kind: "chart", prompt: chartPrompt(chart), answers: [], chart });
   }
   return out;
 }
@@ -125,6 +149,7 @@ export function mathQuestions({ skillId, level, count, kind, seed }: MathRequest
   if (skillId === CLOCK_SKILL) return clockQuestions(level, count, seed);
   if (skillId === MONEY_SKILL) return moneyQuestions(level, count, seed);
   if (skillId === BALANCE_SKILL) return balanceQuestions(level, count, seed);
+  if (skillId === CHART_SKILL) return chartQuestions(level, count, seed);
   const { tier, difficulty } = MATH_LEVELS[level] ?? MATH_LEVELS[0]!;
   const rng = mulberry32(seed ^ 0x6d61);
   // Phiếu in dồn câu thước xuống cuối — đề trên máy thì trộn lại để câu thước nằm xen giữa.
