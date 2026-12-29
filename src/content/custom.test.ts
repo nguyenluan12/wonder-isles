@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { isRegionUnlocked } from "../core/progression";
-import { areaPrompt, BALANCE_THING, balancePrompt, BODY_PROMPT, buildCustomSubject, buildPrompt, chartPrompt, GRAPH_PROMPT, labPrompt, PATH_PROMPT, PLACE_FALLBACK_ASSET, PLACE_PROMPT, TONE_PROMPT, CUSTOM_KINDS, CUSTOM_MIN, KIND_GROUPS, PASSAGE_MAX, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, walletFor, type CustomQuestion } from "./custom";
+import { areaPrompt, BALANCE_THING, balancePrompt, BODY_PROMPT, buildCustomSubject, buildPrompt, chartPrompt, GRAPH_PROMPT, labPrompt, PATH_PROMPT, PLACE_FALLBACK_ASSET, PLACE_PROMPT, shadowPrompt, TONE_PROMPT, CUSTOM_KINDS, CUSTOM_MIN, KIND_GROUPS, PASSAGE_MAX, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, walletFor, type CustomQuestion } from "./custom";
 import type { MultipleChoicePayload } from "./types";
 import { validateItem } from "./validate";
 
@@ -1214,5 +1214,35 @@ describe("question kinds in groups", () => {
     expect([...all].sort()).toEqual([...CUSTOM_KINDS].sort());
     expect(new Set(all).size).toBe(all.length);
     expect(KIND_GROUPS.map((g) => g.id)).toEqual(["basic", "math", "words", "world"]);
+  });
+});
+
+describe("sun-and-shadow questions", () => {
+  const shadowQ = (shadow?: CustomQuestion["shadow"], extra: Partial<CustomQuestion> = {}): CustomQuestion => ({ id: "s1", prompt: shadow ? shadowPrompt(shadow, "cái cây") : "Bóng", answers: [], kind: "shadow", ...(shadow ? { shadow } : {}), ...extra });
+
+  it("turns into the shadow lab — a tree unless a picture is chosen", () => {
+    const item = previewItem(shadowQ({ sun: "morning" }))!;
+    expect(item).toMatchObject({ minigame: "shadow-lab", payload: { sun: "morning", object: { asset: "tree", name: "cái cây" } } });
+    expect(item.prompt).toContain("Mặt Trời ở phía Đông");
+    const sun = previewItem(shadowQ({ sun: "noon", ask: "sun" }, { image: "house" }))!;
+    expect(sun.payload).toMatchObject({ sun: "noon", ask: "sun", object: { asset: "house" } });
+    for (const i of [item, sun]) expect(validateItem(i).ok).toBe(true);
+  });
+
+  it("needs a time of day", () => {
+    expect(questionProblem(shadowQ({ sun: "afternoon" }))).toBeNull();
+    expect(questionProblem(shadowQ())).toBe("shadow");
+  });
+
+  it("reads `| bóng nắng: sáng`, `trưa`, `chiều / tìm Mặt Trời`", () => {
+    const r = parsePastedQuestions("| bóng nắng: sáng\n| bóng nắng: trưa\n| bóng nắng: chiều / tìm Mặt Trời\n| bóng nắng: tối");
+    expect(r.questions.map((q) => q.shadow)).toEqual([{ sun: "morning" }, { sun: "noon" }, { sun: "afternoon", ask: "sun" }]);
+    expect(r.errors.map((e) => e.line)).toEqual([4]);
+  });
+
+  it("travels in question files and class sets", () => {
+    const file = parseQuestionsFile(exportQuestions([shadowQ({ sun: "noon", ask: "sun" })]));
+    expect(file.ok && file.value[0].shadow).toEqual({ sun: "noon", ask: "sun" });
+    expect(parseSharedQuestions([shadowQ({ sun: "noon" })])[0].shadow).toEqual({ sun: "noon" });
   });
 });

@@ -211,7 +211,7 @@ export function QuestionForm({
           <input
             value={draft.prompt}
             maxLength={PROMPT_MAX}
-            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" || draft.kind === "clock" || draft.kind === "money" || draft.kind === "count" || draft.kind === "trace" || draft.kind === "line" || draft.kind === "spell" || draft.kind === "fraction" || draft.kind === "pick" || draft.kind === "balance" || draft.kind === "build" || draft.kind === "path" || draft.kind === "chart" || draft.kind === "body" || draft.kind === "lab" || draft.kind === "place" || draft.kind === "tone" || draft.kind === "graph" || draft.kind === "area" ? question.prompt : undefined}
+            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" || draft.kind === "clock" || draft.kind === "money" || draft.kind === "count" || draft.kind === "trace" || draft.kind === "line" || draft.kind === "spell" || draft.kind === "fraction" || draft.kind === "pick" || draft.kind === "balance" || draft.kind === "build" || draft.kind === "path" || draft.kind === "chart" || draft.kind === "body" || draft.kind === "lab" || draft.kind === "place" || draft.kind === "tone" || draft.kind === "graph" || draft.kind === "area" || draft.kind === "shadow" ? question.prompt : undefined}
             onChange={(e) => setDraft({ ...draft, prompt: e.target.value })}
           />
         </label>
@@ -423,6 +423,7 @@ export function QuestionForm({
         {draft.kind === "count" && <CountFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "trace" && <TraceFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "line" && <LineFields draft={draft} setDraft={setDraft} />}
+        {draft.kind === "shadow" && <ShadowFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "area" && <AreaFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "graph" && <GraphFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "tone" && <ToneFields draft={draft} setDraft={setDraft} question={question} />}
@@ -698,6 +699,39 @@ function TraceFields({ draft, setDraft }: { draft: Draft; setDraft(d: Draft): vo
 }
 
 /** Ghép hình: chọn bức hình và số mảnh thừa; chơi thử ngay bên dưới. */
+/** Bóng nắng: buổi (sáng/trưa/chiều) và hỏi bóng hay hỏi Mặt Trời; vật là hình đã chọn (mặc định cái cây). Chơi thử ngay. */
+function ShadowFields({ draft, setDraft, question }: { draft: Draft; setDraft(d: Draft): void; question: Omit<CustomQuestion, "id"> }) {
+  const { t } = useTranslation();
+  const s = draft.shadow;
+  const item = previewItem({ id: "shadow-preview", ...question });
+  const plugin = item ? getPlugin(item.minigame) : null;
+  return (
+    <>
+      <div className="studio-radios" role="radiogroup" aria-label={t("studio.shadowSun")}>
+        {(["morning", "noon", "afternoon"] as const).map((sun) => (
+          <label key={sun} className="studio-check">
+            <input type="radio" name="shadow-sun" checked={s.sun === sun} onChange={() => setDraft({ ...draft, shadow: { ...s, sun } })} />
+            {t(`studio.shadowSun_${sun}`)}
+          </label>
+        ))}
+      </div>
+      <div className="studio-radios" role="radiogroup" aria-label={t("studio.shadowAsk")}>
+        {(["shadow", "sun"] as const).map((ask) => (
+          <label key={ask} className="studio-check">
+            <input type="radio" name="shadow-ask" checked={(s.ask ?? "shadow") === ask} onChange={() => setDraft({ ...draft, shadow: { sun: s.sun, ...(ask === "sun" ? { ask } : {}) } })} />
+            {t(`studio.shadowAsk_${ask}`)}
+          </label>
+        ))}
+      </div>
+      {item && plugin && (
+        <div className="studio-build-preview">
+          <plugin.Component key={JSON.stringify(item.payload)} item={item} tier="tan" hintLevel={0} onAnswer={() => undefined} />
+        </div>
+      )}
+    </>
+  );
+}
+
 /** Lưới diện tích: diện tích, chu vi (tùy chọn), cỡ lưới; báo ngay khi không có hình chữ nhật nào vừa; chơi thử ngay. */
 function AreaFields({ draft, setDraft, question }: { draft: Draft; setDraft(d: Draft): void; question: Omit<CustomQuestion, "id"> }) {
   const { t } = useTranslation();

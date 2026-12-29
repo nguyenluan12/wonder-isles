@@ -134,6 +134,9 @@ export function SetSheet({ set, onClose }: { set: CustomSet; onClose(): void }) 
                   </span>
                 </div>
               )}
+              {q.kind === "shadow" && q.shadow && (
+                <p className="sheet-balance">{t(q.shadow.ask === "sun" ? "studio.shadowSheet_sun" : "studio.shadowSheet_shadow")}</p>
+              )}
               {q.kind === "area" && q.area && (
                 <div className="sheet-area" style={{ gridTemplateColumns: `repeat(${q.area.cols}, 1.3rem)` }} aria-hidden="true">
                   {Array.from({ length: q.area.cols * q.area.rows }, (_, k) => (
