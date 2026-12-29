@@ -24225,5 +24225,213 @@
       ],
       "lang": "vi-VN"
     }
+  },
+  {
+    "id": "vi.choi.194",
+    "skillId": "vi.rhymes",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "spell-word",
+    "prompt": "Hình gì đây? Chạm âm đầu rồi chạm vần để ghép tiếng nhé",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc chậm tên hình, nghe kỹ phần cuối của tiếng.",
+      "Tiếng “rắn” có vần “ắn”.",
+      "r + ắn → rắn"
+    ],
+    "payload": {
+      "letters": [
+        "r",
+        "ắn"
+      ],
+      "distractors": [
+        "ắng",
+        "ắt"
+      ],
+      "asset": "snake",
+      "say": "rắn"
+    }
+  },
+  {
+    "id": "vi.choi.195",
+    "skillId": "vi.rhymes",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "spell-word",
+    "prompt": "Hình gì đây? Chạm âm đầu rồi chạm vần để ghép tiếng nhé",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc chậm tên hình, nghe kỹ phần cuối của tiếng.",
+      "Tiếng “sóc” có vần “óc”.",
+      "s + óc → sóc"
+    ],
+    "payload": {
+      "letters": [
+        "s",
+        "óc"
+      ],
+      "distractors": [
+        "ót",
+        "óng"
+      ],
+      "asset": "squirrel",
+      "say": "sóc"
+    }
+  },
+  {
+    "id": "vi.choi.196",
+    "skillId": "vi.rhymes",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "spell-word",
+    "prompt": "Hình gì đây? Chạm âm đầu rồi chạm vần để ghép tiếng nhé",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc chậm tên hình, nghe kỹ phần cuối của tiếng.",
+      "Tiếng “trống” có vần “ống”.",
+      "tr + ống → trống"
+    ],
+    "payload": {
+      "letters": [
+        "tr",
+        "ống"
+      ],
+      "distractors": [
+        "ốn",
+        "ốc"
+      ],
+      "asset": "drum",
+      "say": "trống"
+    }
+  },
+  {
+    "id": "vi.choi.197",
+    "skillId": "vi.rhymes",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "spell-word",
+    "prompt": "Hình gì đây? Chạm âm đầu rồi chạm vần để ghép tiếng nhé",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc chậm tên hình, nghe kỹ phần cuối của tiếng.",
+      "Tiếng “trăng” có vần “ăng”.",
+      "tr + ăng → trăng"
+    ],
+    "payload": {
+      "letters": [
+        "tr",
+        "ăng"
+      ],
+      "distractors": [
+        "ăn",
+        "ăm"
+      ],
+      "asset": "moon",
+      "say": "trăng"
+    }
+  },
+  {
+    "id": "vi.choi.198",
+    "skillId": "vi.rhymes",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "spell-word",
+    "prompt": "Hình gì đây? Chạm âm đầu rồi chạm vần để ghép tiếng nhé",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc chậm tên hình, nghe kỹ phần cuối của tiếng.",
+      "Tiếng “bút” có vần “út”.",
+      "b + út → bút"
+    ],
+    "payload": {
+      "letters": [
+        "b",
+        "út"
+      ],
+      "distractors": [
+        "úc",
+        "ụt"
+      ],
+      "asset": "pencil",
+      "say": "bút"
+    }
+  },
+  {
+    "id": "vi.tan.194",
+    "skillId": "vi.rhymes",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "spell-word",
+    "prompt": "Hình gì đây? Chạm âm đầu rồi chạm vần để ghép tiếng nhé — chú ý vần cuối là n hay ng, t hay c!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc chậm tên hình, nghe kỹ phần cuối của tiếng.",
+      "Tiếng “bướm” có vần “ướm”.",
+      "b + ướm → bướm"
+    ],
+    "payload": {
+      "letters": [
+        "b",
+        "ướm"
+      ],
+      "distractors": [
+        "ươm",
+        "ướn"
+      ],
+      "asset": "butterfly",
+      "say": "bướm"
+    }
+  },
+  {
+    "id": "vi.tan.195",
+    "skillId": "vi.rhymes",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "spell-word",
+    "prompt": "Hình gì đây? Chạm âm đầu rồi chạm vần để ghép tiếng nhé — chú ý vần cuối là n hay ng, t hay c!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc chậm tên hình, nghe kỹ phần cuối của tiếng.",
+      "Tiếng “lợn” có vần “ợn”.",
+      "l + ợn → lợn"
+    ],
+    "payload": {
+      "letters": [
+        "l",
+        "ợn"
+      ],
+      "distractors": [
+        "ợng",
+        "ờn"
+      ],
+      "asset": "pig",
+      "say": "lợn"
+    }
+  },
+  {
+    "id": "vi.tan.196",
+    "skillId": "vi.rhymes",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "spell-word",
+    "prompt": "Hình gì đây? Chạm âm đầu rồi chạm vần để ghép tiếng nhé — chú ý vần cuối là n hay ng, t hay c!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc chậm tên hình, nghe kỹ phần cuối của tiếng.",
+      "Tiếng “vịt” có vần “ịt”.",
+      "v + ịt → vịt"
+    ],
+    "payload": {
+      "letters": [
+        "v",
+        "ịt"
+      ],
+      "distractors": [
+        "ịc",
+        "ích"
+      ],
+      "asset": "duck",
+      "say": "vịt"
+    }
   }
 ]
