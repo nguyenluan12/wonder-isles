@@ -188,6 +188,24 @@ export const BodyMapPayloadSchema = z
   .refine((p) => new Set(p.asks).size === p.asks.length, "each part asked once");
 
 /**
+ * Vẽ theo mẫu: lưới `cols`×`rows`, `cells` là các ô tô màu của mẫu. Thường: bé tô lưới trống cho giống mẫu.
+ * `mirror`: một lưới có trục dọc ở giữa (`cols` chẵn), mẫu nằm ở nửa trái, bé tô nửa phải đối xứng qua trục.
+ */
+const GcCell = z.tuple([z.number().int().min(0).max(5), z.number().int().min(0).max(5)]);
+export const GridCopyPayloadSchema = z
+  .object({
+    cols: z.number().int().min(2).max(6),
+    rows: z.number().int().min(2).max(6),
+    cells: z.array(GcCell).min(1).max(18),
+    mirror: z.literal(true).optional(),
+    /** "en-US": chữ trên màn bằng tiếng Anh (đảo Ngôn Từ). */
+    lang: SpeechLangSchema.optional(),
+  })
+  .refine((p) => p.cells.every(([r, c]) => r < p.rows && c < (p.mirror ? p.cols / 2 : p.cols)), { message: "ô mẫu nằm trong lưới (khi đối xứng: nửa trái)" })
+  .refine((p) => !p.mirror || p.cols % 2 === 0, { message: "đối xứng cần số cột chẵn" })
+  .refine((p) => new Set(p.cells.map(([r, c]) => `${r},${c}`)).size === p.cells.length, { message: "ô mẫu không trùng" });
+
+/**
  * Khung mười: `frames` khung 2×5; `given` chấm có sẵn (khóa), bé thêm chấm cho đủ `target`. `asset`: thay chấm bằng hình.
  * `take`: phép trừ — bé chạm chấm có sẵn để gạch bớt, còn lại đúng `target` (ô trống khóa).
  */
@@ -680,4 +698,5 @@ export const PAYLOAD_SCHEMAS: Record<MiniGameType, z.ZodType> = {
   "code-path": CodePathPayloadSchema,
   "word-search": WordSearchPayloadSchema,
   "ten-frame": TenFramePayloadSchema,
+  "grid-copy": GridCopyPayloadSchema,
 };

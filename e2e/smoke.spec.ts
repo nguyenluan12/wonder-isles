@@ -91,6 +91,17 @@ async function answerUntil(page: Page, done: () => Promise<boolean>, maxTaps = 8
       await page.waitForTimeout(150);
       continue;
     }
+    const copy = page.locator(".grid-copy:not([data-done])").first();
+    if (await copy.isVisible().catch(() => false)) {
+      // data-next="r,c": ô cần tô/bỏ tô tiếp theo (đếm từ 0); trống thì bấm Xong.
+      const want = await copy.getAttribute("data-next");
+      if (want) {
+        const [r, c] = want.split(",").map(Number);
+        await copy.getByRole("button", { name: new RegExp(`^(Hàng ${r! + 1}, cột ${c! + 1}|Row ${r! + 1}, column ${c! + 1})$`) }).click({ timeout: 2000 }).catch(() => {});
+      } else await copy.locator(".btn-primary").click({ timeout: 2000 }).catch(() => {});
+      await page.waitForTimeout(100);
+      continue;
+    }
     const frame = page.locator(".ten-frame:not([data-done])").first();
     if (await frame.isVisible().catch(() => false)) {
       const need = Number(await frame.getAttribute("data-target")) - Number(await frame.getAttribute("data-total"));
@@ -609,7 +620,7 @@ test("a 6-year-old in Bãi Hình Khối sorts shapes, continues a pattern, then 
   await expect(page.getByRole("heading", { name: "Khám phá xong!" })).toBeVisible();
 });
 
-test("a 5-year-old in Bãi Hình Khối finds the missing fruit in a repeating row, then builds a house from shapes", async ({ page }) => {
+test("a 5-year-old in Bãi Hình Khối finds the missing fruit in a repeating row, builds a house from shapes, then copies a picture", async ({ page }) => {
   await restoreChild(page, "Na", 5, ["rung-cong-tru"]);
   await page.getByRole("button", { name: /Đảo Số Học/ }).click();
   await page.getByRole("button", { name: /Bãi Hình Khối/ }).click();
@@ -641,6 +652,15 @@ test("a 5-year-old in Bãi Hình Khối finds the missing fruit in a repeating r
   await page.getByRole("button", { name: "Chỗ trống 1" }).click(corner);
   await tray.getByRole("button", { name: "Hình tam giác" }).click();
   await page.getByRole("button", { name: "Chỗ trống 2" }).click();
+  // Vẽ theo mẫu: dấu cộng — tô thiếu một ô thì chưa đúng, tô đủ thì xong.
+  await expect(next).toBeVisible();
+  while (await next.isVisible()) await next.click();
+  const mine = page.getByRole("group", { name: "Hình của em" });
+  for (const [r, c] of [[1, 2], [2, 1], [2, 2], [2, 3]]) await mine.getByRole("button", { name: `Hàng ${r}, cột ${c}` }).click();
+  await page.getByRole("button", { name: "Xong" }).click();
+  await expect(mine.getByRole("button", { name: "Hàng 3, cột 2" })).toBeEnabled();
+  await mine.getByRole("button", { name: "Hàng 3, cột 2" }).click();
+  await page.getByRole("button", { name: "Xong" }).click();
   await expect(page.getByRole("heading", { name: "Khám phá xong!" })).toBeVisible();
 });
 
@@ -701,6 +721,8 @@ test("a 7-year-old in Núi Nhân Chia multiplies, divides, colours counting on b
 });
 
 test("a 7-year-old in Chợ Đồng Hồ sets the short hand to 4 o'clock, reads a clock, pays for sweets, finds 7 on the number line, fills a picture graph and reads the weekday of the 15th", async ({ page }) => {
+  // Sáu hoạt động liền nhau: khi máy bận (chạy song song), 60 giây có lúc không đủ.
+  test.setTimeout(120_000);
   await restoreChild(page, "Ti", 7, ["rung-cong-tru", "bai-hinh-khoi", "nui-nhan-chia"]);
   await page.getByRole("button", { name: /Đảo Số Học/ }).click();
   await page.getByRole("button", { name: /Chợ Đồng Hồ/ }).click();

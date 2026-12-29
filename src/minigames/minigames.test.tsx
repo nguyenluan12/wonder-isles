@@ -22,6 +22,7 @@ import { SPOT_MS } from "./spot-difference";
 import { CODE_MS, CODE_STEP_MS } from "./code-path";
 import { WS_MS } from "./word-search";
 import { FRAME_MS } from "./ten-frame";
+import { GC_MS } from "./grid-copy";
 import { BODY_PARTS } from "../content/body";
 import { validateItem } from "../content/validate";
 import { getPlugin } from "./registry";
@@ -2164,5 +2165,48 @@ describe("ten-frame", () => {
     const schema = getPlugin("ten-frame").payloadSchema;
     expect(schema.safeParse({ frames: 1, given: 3, target: 12 }).success).toBe(false);
     expect(schema.safeParse({ frames: 1, given: 5, target: 5 }).success).toBe(false);
+  });
+});
+
+describe("grid-copy", () => {
+  const yours = () => screen.getByRole("group", { name: "Hình của em" });
+  const cell = (r: number, c: number) => within(yours()).getByRole("button", { name: `Hàng ${r}, cột ${c}` });
+
+  it("copy the model cell by cell; a wrong picture is named; the right one is correct", () => {
+    vi.useFakeTimers();
+    const { onAnswer } = renderPlugin(makeItem("grid-copy", { cols: 3, rows: 3, cells: [[0, 0], [1, 1], [2, 2]] }));
+    expect(within(screen.getByRole("img", { name: /Mẫu/ })).getAllByTestId("gc-on")).toHaveLength(3);
+    fireEvent.click(cell(1, 1));
+    fireEvent.click(cell(2, 2));
+    fireEvent.click(cell(3, 1));
+    fireEvent.click(screen.getByRole("button", { name: "Xong" }));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "grid.copy" });
+    fireEvent.click(cell(3, 1));
+    expect(cell(3, 1)).toHaveAttribute("aria-pressed", "false");
+    fireEvent.click(cell(3, 3));
+    fireEvent.click(screen.getByRole("button", { name: "Xong" }));
+    act(() => vi.advanceTimersByTime(GC_MS));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: true });
+  });
+
+  it("mirror mode: one grid, the left half given, the child draws the reflection on the right", () => {
+    vi.useFakeTimers();
+    const { onAnswer } = renderPlugin(makeItem("grid-copy", { cols: 4, rows: 2, cells: [[0, 0], [1, 1]], mirror: true }), 3);
+    expect(cell(1, 1)).toBeDisabled();
+    expect(cell(1, 1)).toHaveAttribute("data-model", "true");
+    // Gợi ý bậc 3 sáng một ô còn thiếu bên phải.
+    expect(document.querySelectorAll('[data-hint="true"]')).toHaveLength(1);
+    fireEvent.click(cell(1, 4));
+    fireEvent.click(cell(2, 3));
+    fireEvent.click(screen.getByRole("button", { name: "Xong" }));
+    act(() => vi.advanceTimersByTime(GC_MS));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: true });
+  });
+
+  it("refuses model cells outside the grid, or on the right half in mirror mode", () => {
+    const schema = getPlugin("grid-copy").payloadSchema;
+    expect(schema.safeParse({ cols: 3, rows: 3, cells: [[3, 0]] }).success).toBe(false);
+    expect(schema.safeParse({ cols: 4, rows: 2, cells: [[0, 2]], mirror: true }).success).toBe(false);
+    expect(schema.safeParse({ cols: 3, rows: 2, cells: [[0, 0]], mirror: true }).success).toBe(false);
   });
 });

@@ -56,6 +56,7 @@ import type {
   CodePathPayloadSchema,
   WordSearchPayloadSchema,
   TenFramePayloadSchema,
+  GridCopyPayloadSchema,
   FloatSinkPayloadSchema,
   ListenChoosePayloadSchema,
   MultipleChoicePayloadSchema,
@@ -122,6 +123,7 @@ export type SpotDifferencePayload = z.infer<typeof SpotDifferencePayloadSchema>;
 export type CodePathPayload = z.infer<typeof CodePathPayloadSchema>;
 export type WordSearchPayload = z.infer<typeof WordSearchPayloadSchema>;
 export type TenFramePayload = z.infer<typeof TenFramePayloadSchema>;
+export type GridCopyPayload = z.infer<typeof GridCopyPayloadSchema>;
 export type OrderSequencePayload = z.infer<typeof OrderSequencePayloadSchema>;
 export type ListenChoosePayload = z.infer<typeof ListenChoosePayloadSchema>;
 export type FloatSinkPayload = z.infer<typeof FloatSinkPayloadSchema>;

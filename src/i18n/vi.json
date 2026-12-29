@@ -364,7 +364,13 @@
     "frameGroupEn": "Ten frame",
     "frameGroup2En": "Second ten frame",
     "frameCellEn": "Box {{n}}",
-    "frameGivenEn": "Box {{n}}, already filled"
+    "frameGivenEn": "Box {{n}}, already filled",
+    "gcModel": "Mẫu",
+    "gcYours": "Hình của em",
+    "gcCell": "Hàng {{r}}, cột {{c}}",
+    "gcModelEn": "Model",
+    "gcYoursEn": "Your picture",
+    "gcCellEn": "Row {{r}}, column {{c}}"
   },
   "placement": {
     "title": "Kiểm tra hành trang!",

@@ -64,6 +64,11 @@ export function DevGallery() {
         <BuildDemo seed={2} hintLevel={0} />
         <BuildDemo seed={7} hintLevel={3} />
       </section>
+      <section className="dev-gc">
+        <h2>Vẽ theo mẫu</h2>
+        <GridCopyDemo />
+        <GridCopyDemo mirror />
+      </section>
       <section className="dev-tf">
         <h2>Khung mười</h2>
         <TenFrameDemo />
@@ -312,6 +317,13 @@ function BuildDemo({ seed, hintLevel }: { seed: number; hintLevel: 0 | 3 }) {
   const { Component } = getPlugin("shape-build");
   const item = shapeBuildItem("math.shapes", "choi", 5, mulberry32(seed));
   return <Component item={item} tier="choi" hintLevel={hintLevel} onAnswer={() => undefined} />;
+}
+
+function GridCopyDemo({ mirror }: { mirror?: boolean }) {
+  const { Component } = getPlugin("grid-copy");
+  const payload = mirror ? { cols: 6, rows: 4, cells: [[0, 2], [1, 1], [1, 2], [2, 0], [2, 1], [3, 2]], mirror: true } : { cols: 3, rows: 3, cells: [[0, 1], [1, 0], [1, 1], [2, 1]] };
+  const item = { id: mirror ? "dev.gc.m" : "dev.gc", skillId: "math.shapes", tier: "mam", difficulty: 2, minigame: "grid-copy", prompt: "?", hints: ["", "", ""], payload };
+  return <Component item={item as never} tier="mam" hintLevel={0} onAnswer={() => undefined} />;
 }
 
 function TenFrameDemo({ take }: { take?: boolean }) {

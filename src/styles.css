@@ -2151,3 +2151,18 @@ button.sd-cell { cursor: pointer; }
 .tf-cell[data-crossed] > * { opacity: 0.35; }
 .tf-cell[data-crossed]::after { content: ""; position: absolute; inset: 18%; background: linear-gradient(45deg, transparent 44%, #1e293b 44%, #1e293b 56%, transparent 56%), linear-gradient(-45deg, transparent 44%, #1e293b 44%, #1e293b 56%, transparent 56%); pointer-events: none; }
 
+/* Vẽ theo mẫu */
+.grid-copy { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.gc-boards { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px; width: 100%; }
+.gc-grid { display: grid; gap: 3px; width: min(100%, 220px, 34dvh); padding: 6px; border-radius: 12px; background: #e2e8f0; border: 3px solid #94a3b8; box-sizing: border-box; }
+.gc-grid[data-mirror] { width: min(100%, 320px, 46dvh); }
+.gc-model { background: #fef3c7; border-color: #f59e0b; }
+.gc-cell { aspect-ratio: 1; min-width: 0; padding: 0; border-radius: 6px; border: 2px solid #cbd5e1; background: #fff; display: block; }
+button.gc-cell { cursor: pointer; }
+.gc-cell[data-on] { background: #3b82f6; border-color: #1d4ed8; }
+.gc-model .gc-cell[data-on], .gc-cell[data-model] { background: #f97316; border-color: #c2410c; }
+.gc-grid[data-mirror] { position: relative; }
+.gc-grid[data-mirror]::after { content: ""; position: absolute; top: 2px; bottom: 2px; left: calc(50% - 2px); border-left: 4px dashed #dc2626; pointer-events: none; }
+.gc-cell[data-hint="true"] { border-color: #f59e0b; animation: pi-glow 1s ease-in-out infinite; }
+button.gc-cell:disabled { cursor: default; }
+.grid-copy[data-done] .gc-grid { border-color: #16a34a; }

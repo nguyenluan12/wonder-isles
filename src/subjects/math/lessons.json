@@ -759,6 +759,53 @@
             ]
           }
         }
+      },
+      {
+        "type": "say",
+        "text": "Giờ mình làm họa sĩ nhé! Nhìn hình mẫu thật kỹ rồi tô lưới của em cho giống hệt."
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.bai-hinh-khoi.mam.copy",
+          "skillId": "math.shapes",
+          "tier": "mam",
+          "difficulty": 1,
+          "minigame": "grid-copy",
+          "prompt": "Tô các ô ở lưới của em cho giống hệt hình mẫu nhé!",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Nhìn hình mẫu: ô màu nằm ở đâu?",
+            "Hình mẫu là một dấu cộng: ô giữa và bốn ô xung quanh.",
+            "Tô ô ở giữa, ô trên, ô dưới, ô bên trái và ô bên phải rồi bấm Xong."
+          ],
+          "payload": {
+            "cols": 3,
+            "rows": 3,
+            "cells": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                1
+              ]
+            ]
+          }
+        }
       }
     ]
   },

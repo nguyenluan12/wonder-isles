@@ -168,7 +168,9 @@
     "code_wall": "Chơi “Rô-bốt nghe lệnh”: con là rô-bốt, bố mẹ đọc lệnh “tiến 2 bước, quay phải…” để con đi tới đồ chơi; rồi đổi vai. Trước khi đi, chỉ tay theo từng lệnh xem có vướng ghế bàn không.",
     "code_miss": "Cùng con vẽ một bản đồ ô vuông trên giấy, đặt đồ chơi ở đích. Con đếm số ô cần đi theo từng hướng rồi viết mũi tên ra giấy, sau đó đi thử bằng ngón tay để xem đã tới đích chưa.",
     "search_miss": "Viết một từ quen thuộc lên giấy rồi chơi “tìm từ trên báo”: con dò từng dòng tìm đúng chữ cái đầu, rồi đọc tiếp xem các chữ sau có khớp không. Đánh vần to từng chữ giúp con không bỏ sót.",
-    "frame_count": "Vẽ một khung 2 hàng × 5 ô lên giấy và dùng hạt đậu: “Có 7 hạt rồi, thiếu mấy ô nữa thì đầy?” Khung đầy là 10, một hàng đầy là 5 — con sẽ nhìn ra số mà không phải đếm từng hạt."
+    "frame_count": "Vẽ một khung 2 hàng × 5 ô lên giấy và dùng hạt đậu: “Có 7 hạt rồi, thiếu mấy ô nữa thì đầy?” Khung đầy là 10, một hàng đầy là 5 — con sẽ nhìn ra số mà không phải đếm từng hạt.",
+    "grid_copy": "Chơi “xếp theo mẫu” với khối gỗ hay hạt đậu trên giấy kẻ ô: bố mẹ xếp một hình nhỏ, con xếp lại bên cạnh. Gợi ý con đếm “hàng thứ mấy, ô thứ mấy” trước khi đặt.",
+    "grid_mirror": "Gấp đôi tờ giấy, chấm vài giọt màu nước ở một nửa rồi gấp lại: mở ra là thấy hình đối xứng. Sau đó thử với giấy kẻ ô: ô cách trục 1 bước bên trái thì bên phải cũng cách trục 1 bước."
   },
   "errorTags": {
     "add_forgot-carry": "Quên nhớ khi cộng",
@@ -339,7 +341,9 @@
     "code_wall": "Lập trình đường đi: cho nhân vật đâm vào đá hoặc ra ngoài bản đồ",
     "code_miss": "Lập trình đường đi: chương trình dừng khi chưa tới đích",
     "search_miss": "Tìm chữ: chọn một dãy chữ không phải từ cần tìm",
-    "frame_count": "Khung mười: thêm thừa hoặc thiếu chấm"
+    "frame_count": "Khung mười: thêm thừa hoặc thiếu chấm",
+    "grid_copy": "Vẽ theo mẫu: tô lệch ô so với mẫu",
+    "grid_mirror": "Hình đối xứng: tô nửa còn lại chưa đối xứng qua trục"
   },
   "studio": {
     "tab": "Soạn bài",

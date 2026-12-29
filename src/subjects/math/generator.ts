@@ -31,6 +31,7 @@ import { CALENDAR_SHARE, calendarItem } from "./calendar";
 import { SHARE_SHARE, shareItem } from "./share";
 import { SIZE_ORDER_SHARE, sizeOrderItem } from "./sizeorder";
 import { TEN_SHARE, tenFrameItem } from "./tenframe";
+import { GRID_COPY_SHARE, gridCopyItem } from "./gridcopy";
 import { SPOT_SHARE, spotItem } from "./spot";
 import { CODE_SHARE, codePathItem } from "./codepath";
 import { CHART_SHARE, chartFindItem, chartSkipItem } from "./chart";
@@ -284,6 +285,10 @@ export function generateMath(req: GenerateRequest): Item[] {
     if (req.tier !== "mam" && req.skillId === "math.div" && share() < SHARE_SHARE) return [shareItem(req.skillId, req.tier, req.difficulty, share)];
     const ten = mulberry32(req.seed ^ 0x510e527f);
     if (req.tier !== "tan" && (req.skillId === "math.add" || req.skillId === "math.sub") && ten() < TEN_SHARE) return [tenFrameItem(req.skillId, req.tier, req.difficulty, ten)];
+    const grid = mulberry32(req.seed ^ 0x9b05688c);
+    if (((req.tier !== "tan" && req.skillId === "math.shapes") || (req.tier === "tan" && req.skillId === "math.geometry")) && grid() < GRID_COPY_SHARE) {
+      return [gridCopyItem(req.skillId, req.tier, req.difficulty, grid)];
+    }
     const chart = mulberry32(req.seed ^ 0x5bd1e995);
     if (req.tier !== "mam" && req.skillId === "math.compare" && chart() < CHART_SHARE) return [chartFindItem(req.skillId, req.tier, req.difficulty, chart)];
     if (req.tier !== "mam" && req.skillId === "math.mul" && chart() < CHART_SHARE) return [chartSkipItem(req.skillId, req.tier, req.difficulty, chart)];
