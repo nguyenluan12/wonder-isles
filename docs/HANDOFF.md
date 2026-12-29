@@ -438,6 +438,8 @@ Payload `{letter, say?}`; nét của 29 chữ thường ở `content/letters.ts`
 
 **Chọn hết ở Chữ Việt và Ngôn Từ:** 13 câu Tiếng Việt (`vi.mam.153–155`, `vi.choi.180–184`, `vi.tan.168–172`: âm đầu b, từ chỉ con vật/hoạt động/đặc điểm, vần a/an, c/k, g/gh, ng/ngh, dấu sắc, dấu ngã–hỏi, câu hỏi, tục ngữ kiên trì) và 15 câu Tiếng Anh (`en.mam.246–247`, `en.choi.161–166`, `en.tan.213–219`: fruit/animal bằng hình cho Mầm; nhóm từ, số "three/tree", câu đúng ngữ pháp, verbs/adjectives, môn học, phòng trong nhà).
 
+**Bài Khám phá Rừng Thiên Nhiên Chồi** kết thúc bằng "Con nào đẻ trứng? Chọn TẤT CẢ" (gà, rùa, vịt; E2E kiểm quên vịt thì chưa xong).
+
 **Chọn hết ở Đảo Năng Lượng:** 13 câu (ánh sáng: vật tự phát sáng, vật trong suốt, nguồn sáng vs Mặt Trăng/gương; âm thanh: đồ tạo tiếng, làm tiếng to hơn, môi trường truyền âm; nam châm; nhiệt: thứ nóng, thứ tan chảy, dẫn nhiệt; điện: việc an toàn, vật dẫn điện).
 
 **Toán — Chọn hết phép tính** (`subjects/math/pickall.ts`, `PICK_SHARE` 0.2, rng `seed ^ 0x6c078965`, chỉ khi xin 1 câu): Cộng Chồi/Tán và Nhân Tán — "Chọn TẤT CẢ phép cộng có kết quả bằng N": 2–3 thẻ đúng, 3 thẻ sai sát nút (lệch 1–3; Cộng mức 4–5 lệch 10 mang nhãn `add.forgot-carry`).

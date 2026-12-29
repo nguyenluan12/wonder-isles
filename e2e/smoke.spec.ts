@@ -350,6 +350,28 @@ test("a 7-year-old in Chợ Đồng Hồ sets the short hand to 4 o'clock, reads
   await expect(page.getByRole("heading", { name: "Khám phá xong!" })).toBeVisible();
 });
 
+test("a 7-year-old in Rừng Thiên Nhiên picks every animal that lays eggs — forgetting the duck is not enough", async ({ page }) => {
+  await restoreChild(page, "Bin", 7, ["vuon-co-the", "pho-an-toan"]);
+  await page.getByRole("button", { name: /Đảo Cuộc Sống/ }).click();
+  await page.getByRole("button", { name: /Rừng Thiên Nhiên/ }).click();
+  await listenToStory(page, "Rừng Thiên Nhiên", /Hộ Vệ/);
+  await page.getByRole("button", { name: "Khám phá" }).click();
+  const next = page.getByRole("button", { name: /^Tiếp ▶/ });
+  await expect(next).toBeVisible();
+  while (await next.isVisible()) await next.click();
+  await page.getByRole("button", { name: "Rễ", exact: true }).click();
+  await expect(next).toBeVisible();
+  while (await next.isVisible()) await next.click();
+  await page.getByRole("button", { name: "Con gà", exact: true }).click();
+  await page.getByRole("button", { name: "Con rùa", exact: true }).click();
+  await page.getByRole("button", { name: "Xong" }).click();
+  await expect(page.getByRole("heading", { name: "Khám phá xong!" })).toBeHidden();
+  await expect(page.getByRole("button", { name: "Con gà", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "Con vịt", exact: true }).click();
+  await page.getByRole("button", { name: "Xong" }).click();
+  await expect(page.getByRole("heading", { name: "Khám phá xong!" })).toBeVisible();
+});
+
 test("a 7-year-old reaches Làng Của Em, meets the rooster and learns who “ông nội” is", async ({ page }) => {
   await restoreChild(page, "Bin", 7, ["vuon-co-the", "pho-an-toan", "rung-thien-nhien"]);
   await page.getByRole("button", { name: /Đảo Cuộc Sống/ }).click();

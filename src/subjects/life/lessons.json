@@ -763,6 +763,61 @@
             "answerId": "a"
           }
         }
+      },
+      {
+        "type": "say",
+        "text": "Giờ tìm hết các con đẻ trứng nhé — có nhiều con đấy!"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.rung-thien-nhien.choi.2",
+          "skillId": "life.nature",
+          "tier": "choi",
+          "difficulty": 1,
+          "minigame": "pick-all",
+          "prompt": "Con nào đẻ trứng? Chọn TẤT CẢ, rồi bấm Xong.",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Gà, rùa đẻ trứng; mèo, chó đẻ con.",
+            "Còn một con biết bơi, kêu cạp cạp, cũng đẻ trứng.",
+            "Chọn: con gà, con rùa, con vịt."
+          ],
+          "payload": {
+            "cards": [
+              {
+                "id": "c0",
+                "asset": "chicken",
+                "text": "Con gà",
+                "ok": true
+              },
+              {
+                "id": "c1",
+                "asset": "cat",
+                "text": "Con mèo",
+                "ok": false
+              },
+              {
+                "id": "c2",
+                "asset": "turtle",
+                "text": "Con rùa",
+                "ok": true
+              },
+              {
+                "id": "c3",
+                "asset": "dog",
+                "text": "Con chó",
+                "ok": false
+              },
+              {
+                "id": "c4",
+                "asset": "duckling",
+                "text": "Con vịt",
+                "ok": true
+              }
+            ]
+          }
+        }
       }
     ]
   },
