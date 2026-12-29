@@ -24534,5 +24534,377 @@
         "weekday": 6
       }
     }
+  },
+  {
+    "id": "life.mam.403",
+    "skillId": "life.safety",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "sort-bins",
+    "prompt": "Đồ nào bé được chơi, đồ nào không được chạm vào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đồ sắc nhọn, nóng hay có điện thì không được chạm.",
+      "Dao, kéo, phích cắm điện, lửa là nguy hiểm.",
+      "Chơi được: gấu bông, quả bóng, bút màu · Không chạm: con dao, ổ cắm điện, ngọn lửa"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "nen",
+          "label": "Chơi được",
+          "asset": "ui-check"
+        },
+        {
+          "id": "khong",
+          "label": "Không được chạm",
+          "asset": "ui-cross"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "asset": "teddy",
+            "text": "Gấu bông"
+          },
+          "bin": "nen",
+          "errorTag": "life.danger"
+        },
+        {
+          "card": {
+            "asset": "ball",
+            "text": "Quả bóng"
+          },
+          "bin": "nen",
+          "errorTag": "life.danger"
+        },
+        {
+          "card": {
+            "asset": "crayon",
+            "text": "Bút màu"
+          },
+          "bin": "nen",
+          "errorTag": "life.danger"
+        },
+        {
+          "card": {
+            "asset": "knife",
+            "text": "Con dao"
+          },
+          "bin": "khong",
+          "errorTag": "life.danger"
+        },
+        {
+          "card": {
+            "asset": "plug",
+            "text": "Phích cắm điện"
+          },
+          "bin": "khong",
+          "errorTag": "life.danger"
+        },
+        {
+          "card": {
+            "asset": "fire",
+            "text": "Ngọn lửa"
+          },
+          "bin": "khong",
+          "errorTag": "life.danger"
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.mam.404",
+    "skillId": "life.safety",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "pick-all",
+    "prompt": "Thấy những thứ này ở nhà, bé phải nhờ người lớn, không tự lấy. Chạm vào TẤT CẢ, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Thuốc, dao kéo, đồ có điện là việc của người lớn.",
+      "Thuốc không phải là kẹo!",
+      "Chọn: viên thuốc, cái kéo, phích cắm điện."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "asset": "pill",
+          "text": "Viên thuốc",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "asset": "book",
+          "text": "Quyển truyện",
+          "ok": false
+        },
+        {
+          "id": "c2",
+          "asset": "scissors",
+          "text": "Cái kéo",
+          "ok": true
+        },
+        {
+          "id": "c3",
+          "asset": "plug",
+          "text": "Phích cắm điện",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "asset": "teddy",
+          "text": "Gấu bông",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.choi.415",
+    "skillId": "life.safety",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "order-sequence",
+    "prompt": "Em bị lạc bố mẹ ở siêu thị. Xếp các việc em nên làm theo thứ tự:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Việc đầu tiên: đứng yên, đừng chạy đi tìm lung tung.",
+      "Tìm cô chú nhân viên mặc đồng phục để nhờ giúp.",
+      "Đứng yên tại chỗ → Tìm cô chú nhân viên mặc đồng phục → Nói tên và số điện thoại của bố mẹ → Chờ bố mẹ đến đón"
+    ],
+    "payload": {
+      "tokens": [
+        "Đứng yên tại chỗ",
+        "Tìm cô chú nhân viên mặc đồng phục",
+        "Nói tên và số điện thoại của bố mẹ",
+        "Chờ bố mẹ đến đón"
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "life.choi.416",
+    "skillId": "life.safety",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "pick-all",
+    "prompt": "Đi bơi thế nào cho an toàn? Chọn TẤT CẢ việc đúng, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đi bơi luôn cần người lớn trông.",
+      "Khởi động trước, mặc áo phao, không ra chỗ sâu.",
+      "Chọn: Có người lớn đi cùng, Khởi động trước khi xuống nước, Mặc áo phao."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "text": "Có người lớn đi cùng",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "Bơi một mình ở sông",
+          "ok": false
+        },
+        {
+          "id": "c2",
+          "text": "Khởi động trước khi xuống nước",
+          "ok": true
+        },
+        {
+          "id": "c3",
+          "text": "Mặc áo phao",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "text": "Nhảy xuống chỗ nước sâu",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.choi.417",
+    "skillId": "life.safety",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "sort-bins",
+    "prompt": "Người lạ rủ em đi chơi và cho kẹo. Việc nào nên làm, việc nào không nên?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Không đi theo, không nhận quà của người lạ.",
+      "Nói “Không!”, chạy về chỗ đông người và kể với bố mẹ.",
+      "Nên: Nói “Không!” thật to, Chạy về chỗ đông người, Kể ngay với bố mẹ · Không nên: Nhận kẹo, Đi theo người lạ, Nói địa chỉ nhà"
+    ],
+    "payload": {
+      "bins": [
+        {
+          "id": "nen",
+          "label": "Nên làm",
+          "asset": "ui-check"
+        },
+        {
+          "id": "khong",
+          "label": "Không nên",
+          "asset": "ui-cross"
+        }
+      ],
+      "items": [
+        {
+          "card": {
+            "text": "Nói “Không!” thật to"
+          },
+          "bin": "nen",
+          "errorTag": "life.stranger"
+        },
+        {
+          "card": {
+            "text": "Chạy về chỗ đông người"
+          },
+          "bin": "nen",
+          "errorTag": "life.stranger"
+        },
+        {
+          "card": {
+            "text": "Kể ngay với bố mẹ"
+          },
+          "bin": "nen",
+          "errorTag": "life.stranger"
+        },
+        {
+          "card": {
+            "text": "Nhận kẹo"
+          },
+          "bin": "khong",
+          "errorTag": "life.stranger"
+        },
+        {
+          "card": {
+            "text": "Đi theo người lạ"
+          },
+          "bin": "khong",
+          "errorTag": "life.stranger"
+        },
+        {
+          "card": {
+            "text": "Nói địa chỉ nhà"
+          },
+          "bin": "khong",
+          "errorTag": "life.stranger"
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.tan.409",
+    "skillId": "life.safety",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "drag-match",
+    "prompt": "Nối mỗi tình huống với cách xử lí đúng:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nghĩ xem việc nào giúp an toàn ngay lúc đó.",
+      "Bỏng nhẹ thì xả nước mát; chảy máu cam thì cúi đầu về trước.",
+      "Bị bỏng nhẹ → Xả nước mát 15–20 phút · Chảy máu cam → Ngồi cúi đầu về trước, bóp cánh mũi · Bị chó lạ đuổi → Đứng yên, không chạy"
+    ],
+    "payload": {
+      "pairs": [
+        {
+          "left": {
+            "text": "Bị bỏng nhẹ"
+          },
+          "right": {
+            "text": "Xả nước mát 15–20 phút"
+          }
+        },
+        {
+          "left": {
+            "text": "Chảy máu cam"
+          },
+          "right": {
+            "text": "Ngồi cúi đầu về trước, bóp cánh mũi"
+          }
+        },
+        {
+          "left": {
+            "text": "Bị chó lạ đuổi"
+          },
+          "right": {
+            "text": "Đứng yên, không chạy"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "life.tan.410",
+    "skillId": "life.safety",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Thấy một bạn bị điện giật. Xếp các việc cần làm theo thứ tự:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Tuyệt đối không chạm tay vào bạn khi điện còn chạy.",
+      "Ngắt điện trước, rồi mới tách bạn ra bằng vật khô.",
+      "Không chạm vào bạn → Ngắt cầu dao điện → Dùng que gỗ khô tách bạn khỏi dây điện → Gọi người lớn, gọi 115"
+    ],
+    "payload": {
+      "tokens": [
+        "Không chạm vào bạn",
+        "Ngắt cầu dao điện",
+        "Dùng que gỗ khô tách bạn khỏi dây điện",
+        "Gọi người lớn, gọi 115"
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "life.tan.411",
+    "skillId": "life.safety",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "pick-all",
+    "prompt": "Chọn TẤT CẢ thông tin em KHÔNG được kể cho người lạ trên mạng, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Thông tin giúp người lạ tìm ra em là thông tin riêng tư.",
+      "Địa chỉ nhà, tên trường, mật khẩu là bí mật.",
+      "Chọn: Địa chỉ nhà, Tên trường em học, Mật khẩu."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "text": "Địa chỉ nhà",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "Màu em thích",
+          "ok": false
+        },
+        {
+          "id": "c2",
+          "text": "Tên trường em học",
+          "ok": true
+        },
+        {
+          "id": "c3",
+          "text": "Mật khẩu",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "text": "Con vật em thích",
+          "ok": false
+        }
+      ]
+    }
   }
 ]
