@@ -1,5 +1,5 @@
 import { withPictures } from "./pictures";
-import { cleanGroups, FALSE, KIND_HAS_PASSAGE, MAX_GROUPS, PATTERN_PROMPT, TRUE, type CustomKind, type CustomQuestion, type CustomClock, type CustomCount, type CustomMoney, type CustomRuler, walletFor, COUNT_PROMPT, type CustomThermo, tracePrompt, type CustomLine, SPELL_PROMPT, splitSpell } from "../../../content/custom";
+import { cleanGroups, FALSE, KIND_HAS_PASSAGE, MAX_GROUPS, PATTERN_PROMPT, TRUE, type CustomKind, type CustomQuestion, type CustomClock, type CustomCount, type CustomMoney, type CustomRuler, walletFor, COUNT_PROMPT, type CustomThermo, tracePrompt, type CustomLine, SPELL_PROMPT, splitSpell, PICK_PROMPT } from "../../../content/custom";
 import { linePrompt } from "../../../content/numberline";
 import { fractionPrompt, type FractionTask } from "../../../content/fraction";
 import { clockPrompt, clockText } from "../../../content/clock";
@@ -40,6 +40,8 @@ export type Draft = {
   spell: { letters: string; distractors: string };
   /** Tô phân số. */
   fraction: FractionTask;
+  /** Chọn hết: thẻ đúng và thẻ sai, gõ liền ngăn bằng dấu phẩy. */
+  pick: { right: string; wrong: string };
   /** Tìm quy luật: các ô gõ liền, ngăn bằng dấu phẩy; `gap` = ô bị ẩn. */
   pattern: { cells: string; gap: number };
   image: string | null;
@@ -71,6 +73,7 @@ export const emptyDraft = (kind: CustomKind = "choice"): Draft => ({
   line: { min: 0, max: 10, step: 1, target: 7 },
   spell: { letters: "", distractors: "" },
   fraction: { parts: 4, num: 3, den: 4, shape: "circle" },
+  pick: { right: "", wrong: "" },
   pattern: { cells: "", gap: 5 },
   image: null,
   answerImages: [null, null, null, null],
@@ -79,7 +82,7 @@ export const emptyDraft = (kind: CustomKind = "choice"): Draft => ({
   english: false,
 });
 
-export const KIND_HAS_PICTURE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: true, order: false, pairs: false, groups: false, ruler: false, thermo: false, pattern: false, clock: false, money: true, count: true, trace: false, line: false, spell: true, fraction: false };
+export const KIND_HAS_PICTURE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: true, order: false, pairs: false, groups: false, ruler: false, thermo: false, pattern: false, clock: false, money: true, count: true, trace: false, line: false, spell: true, fraction: false, pick: true };
 
 /** Form → câu hỏi (chưa gắn id/bộ đề). */
 export function draftToQuestion(d: Draft): Omit<CustomQuestion, "id"> {
@@ -126,6 +129,10 @@ function draftToQuestionText(d: Draft): Omit<CustomQuestion, "id"> {
     }
     case "thermo":
       return { kind: "thermo", prompt: prompt || THERMO_PROMPT, answers: [], thermo: { ...d.thermo } };
+    case "pick": {
+      const list = (text: string) => text.split(",").map((x) => x.trim()).filter(Boolean);
+      return { kind: "pick", prompt: prompt || PICK_PROMPT, answers: [], ...image, pick: { right: list(d.pick.right), wrong: list(d.pick.wrong) } };
+    }
     case "fraction":
       return { kind: "fraction", prompt: prompt || fractionPrompt(d.fraction), answers: [], fraction: { ...d.fraction } };
     case "spell":
@@ -195,6 +202,9 @@ export function questionToDraft(q: CustomQuestion): Draft {
     case "fraction":
       if (q.fraction) d.fraction = { ...q.fraction };
       break;
+    case "pick":
+      if (q.pick) d.pick = { right: q.pick.right.join(", "), wrong: q.pick.wrong.join(", ") };
+      break;
     case "spell":
       if (q.spell) d.spell = { letters: q.spell.letters.join(" - "), distractors: q.spell.distractors.join(", ") };
       break;
@@ -237,6 +247,8 @@ export function answerSummary(q: CustomQuestion): string {
       return q.line ? String(q.line.target) : "";
     case "spell":
       return q.spell ? q.spell.letters.join("") : "";
+    case "pick":
+      return q.pick ? q.pick.right.join(", ") : "";
     case "fraction":
       return q.fraction ? `${(q.fraction.num * q.fraction.parts) / q.fraction.den}/${q.fraction.parts} phần` : "";
     case "count":

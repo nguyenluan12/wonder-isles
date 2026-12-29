@@ -722,7 +722,13 @@
     "fractionParts": "Chia hình thành:",
     "fractionShape": "Hình",
     "fractionShape_circle": "Cái bánh",
-    "fractionShape_bar": "Băng giấy"
+    "fractionShape_bar": "Băng giấy",
+    "kind_pick": "Chọn hết",
+    "help_pick": "Bé chọn TẤT CẢ thẻ đúng (có thể nhiều thẻ) rồi bấm Xong",
+    "problem_pick": "Cần ít nhất 2 thẻ đúng, 1 thẻ sai, tổng không quá 8 thẻ và không thẻ nào trùng nhau.",
+    "pasteEx_pick": "Chọn hết số chẵn | chọn hết: 2, 4, 8 / 3, 7 — trước dấu / là thẻ đúng, sau là thẻ sai",
+    "pickRight": "Các thẻ ĐÚNG (ngăn bằng dấu phẩy):",
+    "pickWrong": "Các thẻ SAI (ngăn bằng dấu phẩy):"
   },
   "badges": {
     "title": "Bộ sưu tập huy hiệu",

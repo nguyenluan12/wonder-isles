@@ -766,3 +766,42 @@ describe("shade a fraction", () => {
     expect(parseSharedQuestions([fracQ(fraction)])[0].fraction).toEqual(fraction);
   });
 });
+
+describe("pick them all", () => {
+  const pickQ = (pick?: { right: string[]; wrong: string[] }, extra: Partial<CustomQuestion> = {}): CustomQuestion => ({ id: "p1", prompt: "Chọn hết số chẵn", answers: [], kind: "pick", ...(pick ? { pick } : {}), ...extra });
+
+  it("turns into a pick-all item with the cards mixed the same way each time", () => {
+    const item = previewItem(pickQ({ right: ["2", "4", "8"], wrong: ["3", "7"] }, { image: "book" }))!;
+    expect(item.minigame).toBe("pick-all");
+    const p = item.payload as { scene?: string; cards: { text: string; ok: boolean }[] };
+    expect(p.scene).toBe("book");
+    expect(p.cards.filter((c) => c.ok).map((c) => c.text).sort()).toEqual(["2", "4", "8"]);
+    expect(p.cards.filter((c) => !c.ok).map((c) => c.text).sort()).toEqual(["3", "7"]);
+    expect(previewItem(pickQ({ right: ["2", "4", "8"], wrong: ["3", "7"] }))!.payload).toEqual(previewItem(pickQ({ right: ["2", "4", "8"], wrong: ["3", "7"] }))!.payload);
+    expect(item.hints[2]).toBe("Chọn: 2, 4, 8.");
+    expect(validateItem(item).ok).toBe(true);
+  });
+
+  it("needs at least two right cards, one wrong card, at most eight in all, no repeats", () => {
+    expect(questionProblem(pickQ({ right: ["a", "b"], wrong: ["c"] }))).toBeNull();
+    expect(questionProblem(pickQ({ right: ["a"], wrong: ["c"] }))).toBe("pick");
+    expect(questionProblem(pickQ({ right: ["a", "b"], wrong: [] }))).toBe("pick");
+    expect(questionProblem(pickQ({ right: ["a", "b", "c", "d", "e"], wrong: ["f", "g", "h", "i"] }))).toBe("pick");
+    expect(questionProblem(pickQ({ right: ["a", "B"], wrong: ["b"] }))).toBe("pick");
+    expect(questionProblem(pickQ())).toBe("pick");
+  });
+
+  it("reads `Câu hỏi | chọn hết: đúng, đúng / sai` from a pasted line", () => {
+    const r = parsePastedQuestions("Chọn hết con vật | chọn hết: con mèo, con gà / cái bàn, quả cam\n| chọn hết: 2, 4 / 5\nSai | chọn hết: 2 / 5");
+    expect(r.questions[0]).toMatchObject({ kind: "pick", prompt: "Chọn hết con vật", answers: [], pick: { right: ["con mèo", "con gà"], wrong: ["cái bàn", "quả cam"] } });
+    expect(r.questions[1]).toMatchObject({ prompt: "Chạm vào TẤT CẢ thẻ đúng, rồi bấm Xong.", pick: { right: ["2", "4"], wrong: ["5"] } });
+    expect(r.errors.map((e) => e.line)).toEqual([3]);
+  });
+
+  it("travels in question files and class sets", () => {
+    const pick = { right: ["a", "b"], wrong: ["c"] };
+    const file = parseQuestionsFile(exportQuestions([pickQ(pick)]));
+    expect(file.ok && file.value[0].pick).toEqual(pick);
+    expect(parseSharedQuestions([pickQ(pick)])[0].pick).toEqual(pick);
+  });
+});

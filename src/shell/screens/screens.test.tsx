@@ -904,6 +904,18 @@ describe("question studio", () => {
     expect(store.getState().customQuestions[0]).toMatchObject({ kind: "fraction", fraction: { parts: 6, num: 2, den: 3, shape: "bar" } });
   });
 
+  it("writes a pick-them-all question: the right cards, the wrong ones, and a playable preview", async () => {
+    const store = await renderApp("#/parent", withChild());
+    await enterStudio();
+    fireEvent.click(await screen.findByRole("radio", { name: /Chọn hết/ }));
+    fireEvent.change(screen.getByLabelText(/Các thẻ ĐÚNG/), { target: { value: "2, 4, 6" } });
+    fireEvent.change(screen.getByLabelText(/Các thẻ SAI/), { target: { value: "3, 5" } });
+    expect(document.querySelectorAll(".studio-pick-preview .pick-card")).toHaveLength(5);
+    fireEvent.click(screen.getByRole("button", { name: "Thêm câu hỏi" }));
+    await screen.findByText("Chạm vào TẤT CẢ thẻ đúng, rồi bấm Xong.");
+    expect(store.getState().customQuestions[0]).toMatchObject({ kind: "pick", pick: { right: ["2", "4", "6"], wrong: ["3", "5"] } });
+  });
+
   it("writes a paying question: a price, the notes in the wallet, and a picture of what is bought", async () => {
     const store = await renderApp("#/parent", withChild());
     await enterStudio();

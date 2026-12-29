@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import type { CustomSet } from "../../../content/custom";
-import { questionProblem } from "../../../content/custom";
+import { previewItem, questionProblem } from "../../../content/custom";
 import { hashString, mulberry32, shuffle } from "../../../lib/random";
 import { answerSummary } from "./draft";
 import { Asset } from "../../components/Asset";
@@ -109,6 +109,15 @@ export function SetSheet({ set, onClose }: { set: CustomSet; onClose(): void }) 
                     </li>
                   ))}
                 </ol>
+              )}
+              {q.kind === "pick" && q.pick && (
+                <ul className="sheet-pick">
+                  {(previewItem(q)?.payload as { cards: { id: string; text: string }[] } | undefined)?.cards.map((c) => (
+                    <li key={c.id}>
+                      <span className="sheet-pick-box" aria-hidden="true" /> {c.text}
+                    </li>
+                  ))}
+                </ul>
               )}
               {q.kind === "fraction" && q.fraction && (
                 <div className="sheet-fraction">

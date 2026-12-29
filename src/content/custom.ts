@@ -11,7 +11,7 @@ import { onScale, sameScale, scaleFor, THERMO_PROMPT, THERMO_SCALES, thermoConte
 import { TIERS, type Item, type Region, type SpeechLang, type SubjectModule, type Tier } from "./types";
 
 /** Dạng câu tự soạn, mỗi dạng ứng với một mini-game có sẵn. */
-export const CUSTOM_KINDS = ["choice", "truefalse", "number", "order", "pairs", "groups", "ruler", "thermo", "pattern", "clock", "money", "count", "trace", "line", "spell", "fraction"] as const;
+export const CUSTOM_KINDS = ["choice", "truefalse", "number", "order", "pairs", "groups", "ruler", "thermo", "pattern", "clock", "money", "count", "trace", "line", "spell", "fraction", "pick"] as const;
 export type CustomKind = (typeof CUSTOM_KINDS)[number];
 
 /**
@@ -25,6 +25,7 @@ export type CustomKind = (typeof CUSTOM_KINDS)[number];
  * - ruler: `ruler` là một vật (trong `RULER_THINGS`) đặt trên thước 15 cm — bé đọc độ dài; đáp án sai tự sinh.
  * - pattern: `answers` là cả dãy 4–10 ô (kể cả ô bị ẩn), `patternGap` là ô ẩn (không phải ô đầu) — bé chọn thứ còn thiếu.
  * - count: `count.counts` là số hình của 1–3 nhóm (tổng ≤ 10); bé chạm từng hình để đếm rồi chọn số. Hình là hình của câu hỏi (mặc định quả táo).
+ * - pick: `pick.right` (≥ 2) và `pick.wrong` (≥ 1), tổng 3–8 thẻ chữ không trùng — bé chọn mọi thẻ đúng rồi bấm Xong; `image` là hình cảnh.
  * - fraction: `fraction` {parts ≤ 12, num/den phân số thực sự, parts là bội của den, shape circle|bar} — bé tô num/den của hình.
  * - spell: `spell.letters` là 2–8 thẻ theo thứ tự (mỗi thẻ 1–3 kí tự: chữ, âm ghép, nguyên âm có dấu), `spell.distractors` tối đa 4 thẻ nhiễu không trùng — bé chạm thẻ để ghép từ; `image` là hình gợi ý.
  * - line: `line` là một thang dựng sẵn (`LINE_SCALES`) và số cần tìm — một vạch không ghi số; bé chạm vạch đó trên tia số.
@@ -57,6 +58,7 @@ export type CustomQuestion = {
   line?: CustomLine;
   spell?: CustomSpell;
   fraction?: FractionTask;
+  pick?: CustomPick;
   /** Tìm quy luật: vị trí ô bị ẩn trong `answers`. */
   patternGap?: number;
   /** Tìm quy luật: hình cho từng ô (cùng thứ tự với `answers`; null = chỉ chữ) — tự gắn theo tên. */
@@ -81,6 +83,14 @@ export type CustomClock = { hour: number; minute: number; both?: boolean };
 export type CustomMoney = { price: number; notes: number[] };
 export type CustomCount = { counts: number[] };
 export type CustomTrace = { letter: string };
+export type CustomPick = { right: string[]; wrong: string[] };
+export const PICK_PROMPT = "Chạm vào TẤT CẢ thẻ đúng, rồi bấm Xong.";
+export const PICK_MAX = 8;
+export const pickOk = (p: CustomPick | undefined) => {
+  if (!p || p.right.length < 2 || p.wrong.length < 1 || p.right.length + p.wrong.length > PICK_MAX) return false;
+  const all = [...p.right, ...p.wrong];
+  return all.every((x) => x.trim() && x.length <= ANSWER_MAX) && new Set(all.map((x) => x.trim().toLocaleLowerCase("vi"))).size === all.length;
+};
 export type CustomSpell = { letters: string[]; distractors: string[] };
 export const SPELL_PROMPT = "Chạm các chữ theo thứ tự để ghép thành từ nhé!";
 export const spellOk = (sp: CustomSpell | undefined) =>
@@ -121,7 +131,7 @@ export const PROMPT_MAX = 160;
 export const ANSWER_MAX = 60;
 export const PASSAGE_MAX = 500;
 /** Dạng câu hiện được đoạn văn đọc hiểu. */
-export const KIND_HAS_PASSAGE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: false, order: false, pairs: false, groups: false, ruler: false, thermo: false, pattern: false, clock: false, money: false, count: false, trace: false, line: false, spell: false, fraction: false };
+export const KIND_HAS_PASSAGE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: false, order: false, pairs: false, groups: false, ruler: false, thermo: false, pattern: false, clock: false, money: false, count: false, trace: false, line: false, spell: false, fraction: false, pick: false };
 export const MAX_GROUPS = 3;
 export const PATTERN_MIN = 4;
 export const PATTERN_MAX = 10;
@@ -242,6 +252,8 @@ export function questionProblem(q: CustomQuestion): CustomKind | "prompt" | null
       return spellOk(q.spell) ? null : kind;
     case "fraction":
       return fractionOk(q.fraction) ? null : kind;
+    case "pick":
+      return pickOk(q.pick) ? null : kind;
     case "pattern":
       return patternOk(q) ? null : kind;
   }
@@ -361,6 +373,16 @@ function toItem(q: CustomQuestion, tier: Tier, skillId: string): Item | null {
       const { hour, minute } = q.clock!;
       const both = clockBoth(q.clock!);
       return { ...base, minigame: "clock-set", hints: clockHints({ hour, minute }, both), payload: { hour, minute, move: both ? "both" : "hour" } };
+    }
+    case "pick": {
+      const { right, wrong } = q.pick!;
+      const cards = shuffle(mulberry32(hashString(q.id)), [...right.map((text) => ({ text, ok: true })), ...wrong.map((text) => ({ text, ok: false }))]).map((c, i) => ({ id: `c${i}`, ...c }));
+      return {
+        ...base,
+        minigame: "pick-all",
+        hints: ["Đọc từng thẻ, chọn mọi thẻ đúng — có thể có nhiều thẻ.", `Có ${right.length} thẻ đúng.`, `Chọn: ${right.join(", ")}.`],
+        payload: { ...(q.image ? { scene: q.image } : {}), cards },
+      };
     }
     case "fraction": {
       const { parts, num, den, shape } = q.fraction!;
@@ -503,6 +525,8 @@ const TRACE_PART = /^tô\s*:\s*(\S)$/iu;
 const LINE_PART = /^tia\s*số\s*:\s*(\d{1,5})$/iu;
 /** "ghép: m-è-o / é, e" — thẻ theo thứ tự, sau dấu / là thẻ nhiễu. */
 /** "tô phân số: 3/4" (bánh chia 4) hoặc "tô phân số: 1/2 trên 8" (bánh chia 8). */
+/** "chọn hết: đúng, đúng / sai, sai". */
+const PICK_PART = /^chọn\s*hết\s*:\s*([^/]+?)\s*\/\s*(.+)$/iu;
 const FRACTION_PART = /^tô\s*phân\s*số\s*:\s*(\d{1,2})\s*\/\s*(\d{1,2})(?:\s*trên\s*(\d{1,2}))?$/iu;
 const SPELL_PART = /^ghép\s*:\s*([^/]+?)(?:\s*\/\s*(.*))?$/iu;
 const COUNT_PART = /^đếm\s*:\s*(\d{1,2}(?:\s*\+\s*\d{1,2}){0,2})$/iu;
@@ -565,7 +589,11 @@ export function parsePastedQuestions(text: string, set?: { setId: string; setNam
     const lineScale = lineM ? lineScaleFor(Number(lineM[1])) : undefined;
     const spellM = rest.length === 1 ? SPELL_PART.exec(rest[0]) : null;
     const fracM = rest.length === 1 ? FRACTION_PART.exec(rest[0]) : null;
-    if (fracM) {
+    const pickM = rest.length === 1 ? PICK_PART.exec(rest[0]) : null;
+    const listOf = (text: string) => text.split(",").map((x) => x.trim()).filter(Boolean);
+    if (pickM) {
+      q = { ...base, prompt: prompt || PICK_PROMPT, kind: "pick", answers: [], pick: { right: listOf(pickM[1]!), wrong: listOf(pickM[2]!) } };
+    } else if (fracM) {
       const [num, den] = [Number(fracM[1]), Number(fracM[2])];
       const fraction: FractionTask = { parts: fracM[3] ? Number(fracM[3]) : den, num, den, shape: "circle" };
       q = { ...base, prompt: prompt || fractionPrompt(fraction), kind: "fraction", answers: [], fraction };
@@ -656,6 +684,7 @@ export const SAMPLE_SETS = [
   ]),
   sample("mau-tieng-viet", "Tiếng Việt lớp 1", [
     { kind: "trace", prompt: "Tô chữ b nhé — b là bờ trong “bà”, “bé”!", answers: [], trace: { letter: "b" } },
+    { kind: "pick", prompt: "Chọn TẤT CẢ từ chỉ con vật, rồi bấm Xong.", answers: [], pick: { right: ["con mèo", "con cá", "con chim"], wrong: ["cái bàn", "quả cam"] } },
     { kind: "spell", prompt: "Con gì kêu meo meo? Ghép tên con vật nhé!", answers: [], image: "cat", spell: { letters: ["m", "è", "o"], distractors: ["é", "e"] } },
     { kind: "choice", prompt: "Từ nào viết đúng chính tả?", answers: ["con nghé", "con ngé", "con nghẹ"] },
     { kind: "choice", prompt: "Chữ nào đứng đầu từ “bóng”?", answers: ["b", "d", "p"], image: "ball" },
@@ -715,6 +744,7 @@ const SharedQuestionSchema = z.object({
   line: z.object({ min: z.number(), max: z.number(), step: z.number(), target: z.number() }).optional(),
   spell: z.object({ letters: z.array(z.string().max(3)).max(8), distractors: z.array(z.string().max(3)).max(4) }).optional(),
   fraction: z.object({ parts: z.number(), num: z.number(), den: z.number(), shape: z.enum(["circle", "bar"]) }).optional(),
+  pick: z.object({ right: z.array(z.string().max(ANSWER_MAX)).max(PICK_MAX), wrong: z.array(z.string().max(ANSWER_MAX)).max(PICK_MAX) }).optional(),
   patternGap: z.number().int().min(0).max(20).optional(),
   patternImages: z.array(z.string().min(1).max(40).nullable()).max(PATTERN_MAX).optional(),
   setId: z.string().min(1).max(40).optional(),

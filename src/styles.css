@@ -1789,4 +1789,8 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .pick-check { position: absolute; top: 6px; right: 8px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; color: #fff; background: transparent; }
 .pick-card[aria-pressed="true"] .pick-check { background: #22c55e; }
 .pick-all[data-solved] .pick-card[data-ok] { background: #dcfce7; }
+.studio-pick-preview { margin: 8px 0; padding: 10px; border-radius: 16px; background: #f0fdf4; }
+.sheet-pick { list-style: none; padding: 0; margin: 6px 0; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.sheet-pick li { display: inline-flex; align-items: center; gap: 6px; font-size: 1.05rem; }
+.sheet-pick-box { width: 18px; height: 18px; border: 2px solid #334155; border-radius: 4px; display: inline-block; }
 

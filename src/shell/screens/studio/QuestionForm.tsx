@@ -19,6 +19,7 @@ import {
   previewItem,
   questionProblem,
   spellOk,
+  pickOk,
   TRUE,
   type CustomQuestion,
 } from "../../../content/custom";
@@ -198,7 +199,7 @@ export function QuestionForm({
           <input
             value={draft.prompt}
             maxLength={PROMPT_MAX}
-            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" || draft.kind === "clock" || draft.kind === "money" || draft.kind === "count" || draft.kind === "trace" || draft.kind === "line" || draft.kind === "spell" || draft.kind === "fraction" ? question.prompt : undefined}
+            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" || draft.kind === "clock" || draft.kind === "money" || draft.kind === "count" || draft.kind === "trace" || draft.kind === "line" || draft.kind === "spell" || draft.kind === "fraction" || draft.kind === "pick" ? question.prompt : undefined}
             onChange={(e) => setDraft({ ...draft, prompt: e.target.value })}
           />
         </label>
@@ -410,6 +411,7 @@ export function QuestionForm({
         {draft.kind === "count" && <CountFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "trace" && <TraceFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "line" && <LineFields draft={draft} setDraft={setDraft} />}
+        {draft.kind === "pick" && <PickFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "fraction" && <FractionFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "spell" && <SpellFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "pattern" && <PatternFields draft={draft} setDraft={setDraft} />}
@@ -670,6 +672,33 @@ function TraceFields({ draft, setDraft }: { draft: Draft; setDraft(d: Draft): vo
       </label>
       <LetterGlyph letter={letter} label={t("tracing.letter", { letter })} />
     </div>
+  );
+}
+
+/** Chọn hết: thẻ đúng, thẻ sai (ngăn bằng dấu phẩy); khi hợp lệ, chơi thử ngay bên dưới. */
+function PickFields({ draft, setDraft, question }: { draft: Draft; setDraft(d: Draft): void; question: Omit<CustomQuestion, "id"> }) {
+  const { t } = useTranslation();
+  const set = (patch: Partial<Draft["pick"]>) => setDraft({ ...draft, pick: { ...draft.pick, ...patch } });
+  const item = pickOk(question.pick) ? previewItem({ id: "pick-preview", ...question }) : null;
+  const { Component } = getPlugin("pick-all");
+  return (
+    <>
+      <label className="studio-field">
+        {t("studio.pickRight")}
+        <input type="text" value={draft.pick.right} maxLength={200} placeholder="con mèo, con cá" onChange={(e) => set({ right: e.target.value })} />
+      </label>
+      <label className="studio-field">
+        {t("studio.pickWrong")}
+        <input type="text" value={draft.pick.wrong} maxLength={200} placeholder="cái bàn" onChange={(e) => set({ wrong: e.target.value })} />
+      </label>
+      {item ? (
+        <div className="studio-pick-preview">
+          <Component key={JSON.stringify(item.payload)} item={item} tier="choi" hintLevel={0} onAnswer={() => undefined} />
+        </div>
+      ) : (
+        <p className="studio-help">{t("studio.problem_pick")}</p>
+      )}
+    </>
   );
 }
 
