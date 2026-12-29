@@ -81,6 +81,7 @@ export function DevGallery() {
       <section className="dev-calendar">
         <h2>Xem lịch</h2>
         <CalendarDemo ask={{ kind: "weekday", day: 15 }} />
+        <CalendarDemo ask={{ kind: "weekday", day: 15 }} en />
         <CalendarDemo ask={{ kind: "shift", from: 12, by: 7 }} />
       </section>
       <section className="dev-compass">
@@ -317,9 +318,9 @@ function ShareDemo({ total, groups, remainder }: { total: number; groups: number
   return <Component item={item as never} tier="tan" hintLevel={0} onAnswer={() => undefined} />;
 }
 
-function CalendarDemo({ ask }: { ask: object }) {
+function CalendarDemo({ ask, en }: { ask: object; en?: boolean }) {
   const { Component } = getPlugin("calendar-read");
-  const item = { id: `dev.cal.${JSON.stringify(ask)}`, skillId: "math.time", tier: "choi", difficulty: 2, minigame: "calendar-read", prompt: "?", hints: ["", "", ""], payload: { year: 2027, month: 1, ask } };
+  const item = { id: `dev.cal.${JSON.stringify(ask)}${en ? ".en" : ""}`, skillId: "math.time", tier: "choi", difficulty: 2, minigame: "calendar-read", prompt: "?", hints: ["", "", ""], payload: { year: 2027, month: 1, ask, ...(en ? { lang: "en-US" } : {}) } };
   return <Component item={item as never} tier="choi" hintLevel={0} onAnswer={() => undefined} />;
 }
 

@@ -1753,6 +1753,16 @@ describe("compass-map", () => {
 });
 
 describe("calendar-read", () => {
+  it("speaks English on the English island: month name, weekday names", () => {
+    vi.useFakeTimers();
+    const { onAnswer } = renderPlugin(makeItem("calendar-read", { year: 2027, month: 1, ask: { kind: "weekday", day: 15 }, lang: "en-US" }));
+    expect(screen.getByText("January 2027")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Friday" })).toHaveTextContent("Fri");
+    fireEvent.click(screen.getByRole("button", { name: "Friday" }));
+    act(() => vi.advanceTimersByTime(CAL_MS));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: true });
+  });
+
   // Tháng 1/2027: ngày 1 là thứ Sáu.
   it("asks the weekday of a date; a neighbouring day is named", () => {
     vi.useFakeTimers();

@@ -240,6 +240,8 @@ export const CalendarReadPayloadSchema = z
       z.object({ kind: z.literal("shift"), from: z.number().int().min(1), by: z.number().int().min(-28).max(28).refine((n) => n !== 0) }),
       z.object({ kind: z.literal("find"), weekday: z.number().int().min(0).max(6), last: z.boolean().optional() }),
     ]),
+    /** "en-US": tên tháng, tên thứ bằng tiếng Anh (đảo Ngôn Từ). */
+    lang: SpeechLangSchema.optional(),
   })
   .refine(
     (p) => {

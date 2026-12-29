@@ -23408,5 +23408,169 @@
       ],
       "lang": "en-US"
     }
+  },
+  {
+    "id": "en.choi.183",
+    "skillId": "en.school",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "calendar-read",
+    "prompt": "Look at the calendar. What day is March 10? Tap the day!",
+    "promptLang": "en-US",
+    "hints": [
+      "Find the number on the calendar.",
+      "Go up to the top row to read the day.",
+      "March 10 is a Wednesday."
+    ],
+    "payload": {
+      "year": 2027,
+      "month": 3,
+      "ask": {
+        "kind": "weekday",
+        "day": 10
+      },
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.choi.184",
+    "skillId": "en.school",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "calendar-read",
+    "prompt": "Look at the calendar. What day is May 1? Tap the day!",
+    "promptLang": "en-US",
+    "hints": [
+      "Find the number on the calendar.",
+      "Go up to the top row to read the day.",
+      "May 1 is a Saturday."
+    ],
+    "payload": {
+      "year": 2027,
+      "month": 5,
+      "ask": {
+        "kind": "weekday",
+        "day": 1
+      },
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.choi.185",
+    "skillId": "en.school",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "calendar-read",
+    "prompt": "Look at the calendar. What day is September 24? Tap the day!",
+    "promptLang": "en-US",
+    "hints": [
+      "Find the number on the calendar.",
+      "Go up to the top row to read the day.",
+      "September 24 is a Friday."
+    ],
+    "payload": {
+      "year": 2027,
+      "month": 9,
+      "ask": {
+        "kind": "weekday",
+        "day": 24
+      },
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.tan.223",
+    "skillId": "en.school",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "calendar-read",
+    "prompt": "Tap the first Friday in June!",
+    "promptLang": "en-US",
+    "hints": [
+      "Find “Fri” in the top row.",
+      "Go down the Friday column to the first number.",
+      "The first Friday is June 4."
+    ],
+    "payload": {
+      "year": 2027,
+      "month": 6,
+      "ask": {
+        "kind": "find",
+        "weekday": 4
+      },
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.tan.224",
+    "skillId": "en.school",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "calendar-read",
+    "prompt": "Tap the last Sunday in October!",
+    "promptLang": "en-US",
+    "hints": [
+      "Find “Sun” in the top row.",
+      "Go down the Sunday column to the last number.",
+      "The last Sunday is October 31."
+    ],
+    "payload": {
+      "year": 2027,
+      "month": 10,
+      "ask": {
+        "kind": "find",
+        "weekday": 6,
+        "last": true
+      },
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.tan.225",
+    "skillId": "en.school",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "calendar-read",
+    "prompt": "Today is April 8. Tap the day one week from today!",
+    "promptLang": "en-US",
+    "hints": [
+      "One week is seven days.",
+      "Count seven days after the 8th — or go straight down one row.",
+      "April 15."
+    ],
+    "payload": {
+      "year": 2027,
+      "month": 4,
+      "ask": {
+        "kind": "shift",
+        "from": 8,
+        "by": 7
+      },
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.tan.226",
+    "skillId": "en.school",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "calendar-read",
+    "prompt": "Today is November 20. Tap the day three days ago!",
+    "promptLang": "en-US",
+    "hints": [
+      "“Ago” means before today.",
+      "Count back three days.",
+      "November 17."
+    ],
+    "payload": {
+      "year": 2027,
+      "month": 11,
+      "ask": {
+        "kind": "shift",
+        "from": 20,
+        "by": -3
+      },
+      "lang": "en-US"
+    }
   }
 ]

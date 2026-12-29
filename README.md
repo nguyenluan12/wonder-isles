@@ -15,7 +15,7 @@ Lần đầu chạy E2E cần cài trình duyệt cho Playwright: `npx playwrigh
 - **5 đảo, 25 vùng:**
   - **Đảo Số Học (Toán):** Rừng Cộng Trừ, Bãi Hình Khối (hình phẳng, khối, góc, tìm quy luật), Núi Nhân Chia, Chợ Đồng Hồ (so sánh số, xem giờ, tiền Việt Nam), Xưởng Thước Đo (so sánh to–nhỏ, đọc thước, đổi đơn vị, phân số, chu vi – diện tích). Câu hỏi sinh tự động, không giới hạn.
   - **Đảo Chữ Việt:** Làng Chữ Cái, Phố Từ Ngữ, Vườn Vần, Thư Viện Truyện, Sân Đình Câu Đố (717 câu).
-  - **Đảo Ngôn Từ (Tiếng Anh):** Chợ Cảng, Vườn Thú, Nhà Của Em, Góc Truyện Tranh, Lớp Học Vui (666 câu).
+  - **Đảo Ngôn Từ (Tiếng Anh):** Chợ Cảng, Vườn Thú, Nhà Của Em, Góc Truyện Tranh, Lớp Học Vui (673 câu).
   - **Đảo Năng Lượng (Khoa học):** Hồ Chìm Nổi, Thung Lũng Nam Châm, Xưởng Ánh Sáng, Đồi Âm Thanh, Vườn Nhiệt Độ (618 câu).
   - **Đảo Cuộc Sống (Tự nhiên & Xã hội, kỹ năng an toàn):** Vườn Cơ Thể, Phố An Toàn, Rừng Thiên Nhiên, Làng Của Em, Nhà Cây Bạn Bè — cảm xúc & ứng xử (640 câu).
 - **Đảo Của Em:** do bố mẹ hoặc thầy cô tự soạn câu hỏi trong Xưởng câu hỏi — 33 dạng câu (trắc nghiệm, đúng/sai, điền số, sắp xếp, nối cặp, xếp nhóm, đọc thước, đọc nhiệt kế, tìm quy luật, chỉnh đồng hồ, trả tiền, chạm để đếm, tô chữ, tia số, ghép chữ, tô phân số, chọn hết, cân đĩa, ghép hình, đường an toàn, bảng số, cơ thể em, thí nghiệm, đặt đồ vật, đặt dấu thanh, biểu đồ tranh, lưới diện tích, bóng nắng, bản đồ, xem lịch, chia đều, xếp lớn nhỏ, tìm điểm khác), dán nhiều câu một lúc, tạo nhanh đề Toán, chép từ ngân hàng câu, in phiếu bài tập.

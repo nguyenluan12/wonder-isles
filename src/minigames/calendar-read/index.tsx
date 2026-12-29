@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { daysInMonth, findDay, firstWeekday, weekdayOf, WEEKDAYS, WEEKDAYS_SHORT } from "../../content/calendar";
+import { daysInMonth, findDay, firstWeekday, MONTHS_EN, weekdayOf, WEEKDAYS, WEEKDAYS_EN, WEEKDAYS_SHORT, WEEKDAYS_SHORT_EN } from "../../content/calendar";
 import { CalendarReadPayloadSchema } from "../../content/payloads";
 import type { CalendarReadPayload } from "../../content/types";
 import { playSfx } from "../../platform/sfx";
@@ -17,7 +17,11 @@ export const CAL_MS = 800;
  */
 function CalendarRead({ item, hintLevel, onAnswer }: MiniGameProps<CalendarReadPayload>) {
   const { t } = useTranslation();
-  const { year, month, ask } = item.payload;
+  const { year, month, ask, lang } = item.payload;
+  const en = lang === "en-US";
+  const names = en ? WEEKDAYS_EN : WEEKDAYS;
+  const shorts = en ? WEEKDAYS_SHORT_EN : WEEKDAYS_SHORT;
+  const title = en ? `${MONTHS_EN[month - 1]} ${year}` : t("minigame.calTitle", { month, year });
   const days = daysInMonth(year, month);
   const lead = firstWeekday(year, month);
   const answerDay = ask.kind === "shift" ? ask.from + ask.by : ask.kind === "find" ? findDay(year, month, ask.weekday, ask.last) : null;
@@ -58,15 +62,15 @@ function CalendarRead({ item, hintLevel, onAnswer }: MiniGameProps<CalendarReadP
   return (
     <div className="minigame calendar-read" data-done={done ? "true" : undefined}>
       <div className="cal-sheet">
-        <p className="cal-title">{t("minigame.calTitle", { month, year })}</p>
-        <div className="cal-grid" role="group" aria-label={t("minigame.calTitle", { month, year })}>
-          {WEEKDAYS_SHORT.map((w, i) =>
+        <p className="cal-title">{title}</p>
+        <div className="cal-grid" role="group" aria-label={title}>
+          {shorts.map((w, i) =>
             ask.kind === "weekday" ? (
               <button
                 key={w}
                 type="button"
                 className="cal-head"
-                aria-label={WEEKDAYS[i]}
+                aria-label={names[i]}
                 data-sunday={i === 6 ? "true" : undefined}
                 data-hint={hintLevel >= 3 && i === answerWeekday ? "true" : undefined}
                 data-right={done && i === answerWeekday ? "true" : undefined}
@@ -77,7 +81,7 @@ function CalendarRead({ item, hintLevel, onAnswer }: MiniGameProps<CalendarReadP
                 {w}
               </button>
             ) : (
-              <span key={w} className="cal-head" data-sunday={i === 6 ? "true" : undefined} title={WEEKDAYS[i]}>
+              <span key={w} className="cal-head" data-sunday={i === 6 ? "true" : undefined} title={names[i]}>
                 {w}
               </span>
             ),
@@ -97,7 +101,7 @@ function CalendarRead({ item, hintLevel, onAnswer }: MiniGameProps<CalendarReadP
                 key={d}
                 type="button"
                 {...common}
-                aria-label={t("minigame.calDay", { day: d })}
+                aria-label={en ? `${MONTHS_EN[month - 1]} ${d}` : t("minigame.calDay", { day: d })}
                 data-hint={hintLevel >= 3 && d === answerDay ? "true" : undefined}
                 data-right={done && d === answerDay ? "true" : undefined}
                 data-tried={tried.includes(`d${d}`) ? "true" : undefined}
