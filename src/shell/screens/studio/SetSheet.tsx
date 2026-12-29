@@ -1,8 +1,8 @@
 import { useTranslation } from "react-i18next";
 import type { CustomSet } from "../../../content/custom";
-import { BALANCE_THING, chartBlanks, previewItem, questionProblem } from "../../../content/custom";
+import { BALANCE_THING, chartBlanks, LAB_FALLBACK_ASSET, previewItem, questionProblem } from "../../../content/custom";
 import { hashString, mulberry32, shuffle } from "../../../lib/random";
-import { answerSummary } from "./draft";
+import { answerSummary, labAnswerText } from "./draft";
 import { Asset } from "../../components/Asset";
 import { rulerThing } from "../../../content/ruler";
 import { RulerSvg } from "../../../minigames/ruler-read";
@@ -113,6 +113,16 @@ export function SetSheet({ set, onClose }: { set: CustomSet; onClose(): void }) 
                     </li>
                   ))}
                 </ol>
+              )}
+              {q.kind === "lab" && q.lab && (
+                <div className="sheet-balance">
+                  <span className="sheet-balance-thing">
+                    <Asset k={q.image ?? LAB_FALLBACK_ASSET} size="md" /> <strong>{q.lab.name}</strong>
+                  </span>
+                  <span>
+                    ☐ {labAnswerText({ ...q.lab, yes: true })} &nbsp; ☐ {labAnswerText({ ...q.lab, yes: false })}
+                  </span>
+                </div>
               )}
               {q.kind === "body" && q.body && (
                 <div className="sheet-build">

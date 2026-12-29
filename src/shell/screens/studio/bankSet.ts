@@ -4,7 +4,7 @@ import type { Card, ClockSetPayload, BodyMapPayload, PickAllPayload, SafePathPay
 import { thermoContext } from "../../../content/thermo";
 import { mulberry32, shuffle } from "../../../lib/random";
 
-const COPYABLE = new Set(["multiple-choice", "thermometer-read", "clock-set", "order-sequence", "drag-match", "memory-flip", "sort-bins", "tap-count", "spell-word", "pick-all", "safe-path", "body-map"]);
+const COPYABLE = new Set(["multiple-choice", "thermometer-read", "clock-set", "order-sequence", "drag-match", "memory-flip", "sort-bins", "tap-count", "spell-word", "pick-all", "safe-path", "body-map", "float-sink-lab", "magnet-lab", "melt-lab"]);
 const usable = (s: SubjectModule, region: Region, tier: Tier) => (s.items ?? []).filter((i) => COPYABLE.has(i.minigame) && i.tier === tier && region.skills.includes(i.skillId));
 
 /** Chữ của một thẻ: chữ có sẵn, không thì tên hình. Thẻ lặp hình nhiều lần (3 quả táo) không chép được → null. */
@@ -22,6 +22,12 @@ function structuredQuestion(item: Item): Omit<CustomQuestion, "id"> | null {
   if (item.minigame === "spell-word") {
     const p = item.payload as SpellWordPayload;
     return { kind: "spell", prompt: item.prompt, answers: [], ...(p.asset ? { image: p.asset } : {}), spell: { letters: [...p.letters], distractors: [...(p.distractors ?? [])] }, ...(p.lang === "en-US" ? { lang: "en-US" as const } : {}) };
+  }
+  if (item.minigame === "float-sink-lab" || item.minigame === "magnet-lab" || item.minigame === "melt-lab") {
+    const p = item.payload as { object: { asset: string; name: string }; floats?: boolean; magnetic?: boolean; melts?: boolean; heat?: "sun" | "fire" };
+    const lab = item.minigame === "float-sink-lab" ? "float" : item.minigame === "magnet-lab" ? "magnet" : "melt";
+    const yes = !!(p.floats ?? p.magnetic ?? p.melts);
+    return { kind: "lab", prompt: item.prompt, answers: [], image: p.object.asset, lab: { lab, name: p.object.name, yes, ...(p.heat === "fire" ? { heat: "fire" as const } : {}) } };
   }
   if (item.minigame === "body-map") {
     const p = item.payload as BodyMapPayload;

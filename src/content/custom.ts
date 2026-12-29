@@ -16,7 +16,7 @@ import { onScale, sameScale, scaleFor, THERMO_PROMPT, THERMO_SCALES, thermoConte
 import { TIERS, type Item, type Region, type SpeechLang, type SubjectModule, type Tier } from "./types";
 
 /** Dạng câu tự soạn, mỗi dạng ứng với một mini-game có sẵn. */
-export const CUSTOM_KINDS = ["choice", "truefalse", "number", "order", "pairs", "groups", "ruler", "thermo", "pattern", "clock", "money", "count", "trace", "line", "spell", "fraction", "pick", "balance", "build", "path", "chart", "body"] as const;
+export const CUSTOM_KINDS = ["choice", "truefalse", "number", "order", "pairs", "groups", "ruler", "thermo", "pattern", "clock", "money", "count", "trace", "line", "spell", "fraction", "pick", "balance", "build", "path", "chart", "body", "lab"] as const;
 export type CustomKind = (typeof CUSTOM_KINDS)[number];
 
 /**
@@ -31,6 +31,7 @@ export type CustomKind = (typeof CUSTOM_KINDS)[number];
  * - pattern: `answers` là cả dãy 4–10 ô (kể cả ô bị ẩn), `patternGap` là ô ẩn (không phải ô đầu) — bé chọn thứ còn thiếu.
  * - count: `count.counts` là số hình của 1–3 nhóm (tổng ≤ 10); bé chạm từng hình để đếm rồi chọn số. Hình là hình của câu hỏi (mặc định quả táo).
  * - pick: `pick.right` (≥ 2) và `pick.wrong` (≥ 1), tổng 3–8 thẻ chữ không trùng — bé chọn mọi thẻ đúng rồi bấm Xong; `image` là hình cảnh.
+ * - lab: `lab` {lab: float|magnet|melt, name, yes, heat?} + `image` — thí nghiệm "đoán rồi xem": nổi/chìm, nam châm hút, tan chảy.
  * - body: `body` {parts: 1–4 mã bộ phận} — "Chạm vào …" trên hình bạn nhỏ; câu tiếng Anh (`lang`) thì "Touch your …".
  * - chart: `chart` {from, rows, find?: số cần tìm | skip?: {start, step}} — bảng số: tìm ô của số (ô trống gồm số đó và các ô quanh nó) hoặc tô số đếm thêm.
  * - path: `path` {rows, start, goal} như payload safe-path — bé đi từ nhà tới trường chỉ trên vỉa hè và vạch kẻ đường.
@@ -74,6 +75,7 @@ export type CustomQuestion = {
   path?: CustomPath;
   chart?: CustomChart;
   body?: CustomBody;
+  lab?: CustomLab;
   /** Tìm quy luật: vị trí ô bị ẩn trong `answers`. */
   patternGap?: number;
   /** Tìm quy luật: hình cho từng ô (cùng thứ tự với `answers`; null = chỉ chữ) — tự gắn theo tên. */
@@ -99,6 +101,18 @@ export type CustomMoney = { price: number; notes: number[] };
 export type CustomCount = { counts: number[] };
 export type CustomTrace = { letter: string };
 /** `goalAsset`: hình ở đích khi chép từ ngân hàng (bệnh viện, công viên…); mặc định trường học. */
+export const LAB_KINDS = ["float", "magnet", "melt"] as const;
+export type CustomLab = { lab: (typeof LAB_KINDS)[number]; name: string; yes: boolean; heat?: "sun" | "fire" };
+const LAB_NAME_MAX = 40;
+export const labOk = (l: CustomLab | undefined) => !!l && (LAB_KINDS as readonly string[]).includes(l.lab) && l.name.trim().length > 0 && l.name.trim().length <= LAB_NAME_MAX;
+export function labPrompt(l: CustomLab): string {
+  const name = l.name.trim();
+  if (l.lab === "float") return `Thả ${name} vào chậu nước: nổi hay chìm? Em đoán rồi chạm nút nhé!`;
+  if (l.lab === "magnet") return `Đưa nam châm lại gần ${name}: có bị hút không? Em đoán rồi chạm nút nhé!`;
+  return `Để ${name} ${l.heat === "fire" ? "gần lửa" : "dưới nắng hè thật lâu"}, nó có tan chảy không? Em đoán rồi chạm nút nhé!`;
+}
+/** Hình khi câu thí nghiệm chưa có hình. */
+export const LAB_FALLBACK_ASSET = "magnifier";
 export type CustomBody = { parts: string[] };
 export const BODY_PROMPT = "Bạn nhỏ gọi tên bộ phận nào, em chạm vào chỗ đó trên hình nhé!";
 export const BODY_MAX = 4;
@@ -189,7 +203,7 @@ export const PROMPT_MAX = 160;
 export const ANSWER_MAX = 60;
 export const PASSAGE_MAX = 500;
 /** Dạng câu hiện được đoạn văn đọc hiểu. */
-export const KIND_HAS_PASSAGE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: false, order: false, pairs: false, groups: false, ruler: false, thermo: false, pattern: false, clock: false, money: false, count: false, trace: false, line: false, spell: false, fraction: false, pick: false, balance: false, build: false, path: false, chart: false, body: false };
+export const KIND_HAS_PASSAGE: Record<CustomKind, boolean> = { choice: true, truefalse: true, number: false, order: false, pairs: false, groups: false, ruler: false, thermo: false, pattern: false, clock: false, money: false, count: false, trace: false, line: false, spell: false, fraction: false, pick: false, balance: false, build: false, path: false, chart: false, body: false, lab: false };
 export const MAX_GROUPS = 3;
 export const PATTERN_MIN = 4;
 export const PATTERN_MAX = 10;
@@ -322,6 +336,8 @@ export function questionProblem(q: CustomQuestion): CustomKind | "prompt" | null
       return chartOk(q.chart) ? null : kind;
     case "body":
       return bodyOk(q.body) ? null : kind;
+    case "lab":
+      return labOk(q.lab) ? null : kind;
     case "pattern":
       return patternOk(q) ? null : kind;
   }
@@ -441,6 +457,16 @@ function toItem(q: CustomQuestion, tier: Tier, skillId: string): Item | null {
       const { hour, minute } = q.clock!;
       const both = clockBoth(q.clock!);
       return { ...base, minigame: "clock-set", hints: clockHints({ hour, minute }, both), payload: { hour, minute, move: both ? "both" : "hour" } };
+    }
+    case "lab": {
+      const l = q.lab!;
+      const name = l.name.trim();
+      const object = { asset: q.image ?? LAB_FALLBACK_ASSET, name: `${name[0]!.toLocaleUpperCase("vi")}${name.slice(1)}` };
+      if (l.lab === "float")
+        return { ...base, minigame: "float-sink-lab", hints: ["Vật nhẹ, rỗng, làm bằng gỗ hay nhựa thường nổi.", "Vật đặc, làm bằng sắt hay đá thường chìm.", `${object.name} ${l.yes ? "nổi" : "chìm"}.`], payload: { object, floats: l.yes } };
+      if (l.lab === "magnet")
+        return { ...base, minigame: "magnet-lab", hints: ["Nam châm chỉ hút đồ làm bằng sắt.", "Gỗ, nhựa, giấy, vàng, nhôm không bị hút.", `${object.name} ${l.yes ? "bị hút" : "không bị hút"}.`], payload: { object, magnetic: l.yes } };
+      return { ...base, minigame: "melt-lab", hints: ["Nước đá, kem, bơ, sô-cô-la, sáp dễ tan khi gặp nóng.", "Đá, sắt, gỗ, vải không tan vì chút nóng như vậy.", `${object.name} ${l.yes ? "tan chảy" : "vẫn cứng"}.`], payload: { object, melts: l.yes, ...(l.heat === "fire" ? { heat: "fire" as const } : {}) } };
     }
     case "body":
       // Đề đọc giọng Việt; chỉ tên bộ phận theo `lang`.
@@ -637,6 +663,8 @@ const TRACE_PART = /^tô\s*:\s*(\S)$/iu;
 const LINE_PART = /^tia\s*số\s*:\s*(\d{1,5})$/iu;
 /** "ghép: m-è-o / é, e" — thẻ theo thứ tự, sau dấu / là thẻ nhiễu. */
 /** "tô phân số: 3/4" (bánh chia 4) hoặc "tô phân số: 1/2 trên 8" (bánh chia 8). */
+/** "thí nghiệm: nổi / khúc gỗ", "không hút / nhẫn vàng", "tan chảy / cây nến / gần lửa". */
+const LAB_PART = /^thí\s*nghiệm\s*:\s*(nổi|chìm|hút|không\s*hút|tan(?:\s*chảy)?|không\s*tan(?:\s*chảy)?)\s*\/\s*([^/]+?)(?:\s*\/\s*(gần\s*lửa|dưới\s*nắng))?$/iu;
 /** "cơ thể: mũi, tai, đầu gối". */
 const BODY_PART_RE = /^cơ\s*thể\s*:\s*(.+)$/iu;
 /** "bảng số: 41-70 / tìm 57" hoặc "bảng số: 1-30 / đếm thêm 5 (từ 3)". */
@@ -718,7 +746,14 @@ export function parsePastedQuestions(text: string, set?: { setId: string; setNam
     const pathM = rest.length === 1 ? PATH_PART.exec(rest[0]) : null;
     const chartM = rest.length === 1 ? CHART_PART.exec(rest[0]) : null;
     const bodyM = rest.length === 1 ? BODY_PART_RE.exec(rest[0]) : null;
-    if (bodyM) {
+    const labM = rest.length === 1 ? LAB_PART.exec(rest[0]) : null;
+    if (labM) {
+      const word = labM[1]!.toLocaleLowerCase("vi").replace(/\s+/g, " ");
+      const kind = word === "nổi" || word === "chìm" ? "float" : word.includes("hút") ? "magnet" : "melt";
+      const yes = !word.startsWith("không") && word !== "chìm";
+      const lab: CustomLab = { lab: kind, name: labM[2]!.trim(), yes, ...(kind === "melt" && labM[3]?.toLocaleLowerCase("vi").startsWith("gần") ? { heat: "fire" as const } : {}) };
+      q = { ...base, prompt: prompt || labPrompt(lab), kind: "lab", answers: [], lab };
+    } else if (bodyM) {
       const parts = listOf(bodyM[1]!).map((x) => findBodyPart(x) ?? x);
       q = { ...base, prompt: prompt || BODY_PROMPT, kind: "body", answers: [], body: { parts } };
     } else if (chartM) {
@@ -828,6 +863,7 @@ export const SAMPLE_SETS = [
     { kind: "count", prompt: "Có tất cả bao nhiêu con vịt? Chạm vào từng con để đếm nhé!", answers: [], image: "duck", count: { counts: [3, 2] } },
     { kind: "money", prompt: "Mua ổ bánh mì giá 8.000 đồng. Chạm vào tờ tiền để trả đúng nhé!", answers: [], image: "bread", money: { price: 8000, notes: [1000, 2000, 5000, 10000] } },
     { kind: "line", prompt: "Số 7 nằm ở vạch nào trên tia số? Chạm vào vạch đó nhé!", answers: [], line: { min: 0, max: 10, step: 1, target: 7 } },
+    { kind: "lab", prompt: "Đưa nam châm lại gần con ốc sắt: có bị hút không? Em đoán rồi chạm nút nhé!", answers: [], image: "nail", lab: { lab: "magnet", name: "con ốc sắt", yes: true } },
     { kind: "body", prompt: BODY_PROMPT, answers: [], body: { parts: ["nose", "shoulder", "knee"] } },
     { kind: "chart", prompt: "Đếm thêm 5: tô các số 5, 10, 15… trên bảng, rồi bấm Xong.", answers: [], chart: { from: 1, rows: 3, skip: { start: 5, step: 5 } } },
     { kind: "path", prompt: PATH_PROMPT, answers: [], path: { rows: [".....", "RRZRR", "W...X", "....."], start: [0, 0], goal: [3, 4] } },
@@ -897,6 +933,7 @@ const SharedQuestionSchema = z.object({
   line: z.object({ min: z.number(), max: z.number(), step: z.number(), target: z.number() }).optional(),
   spell: z.object({ letters: z.array(z.string().max(3)).max(8), distractors: z.array(z.string().max(3)).max(4) }).optional(),
   fraction: z.object({ parts: z.number(), num: z.number(), den: z.number(), shape: z.enum(["circle", "bar"]) }).optional(),
+  lab: z.object({ lab: z.enum(LAB_KINDS), name: z.string().max(LAB_NAME_MAX), yes: z.boolean(), heat: z.enum(["sun", "fire"]).optional() }).optional(),
   body: z.object({ parts: z.array(z.string().max(20)).max(8) }).optional(),
   chart: z.object({ from: z.number(), rows: z.number(), find: z.number().optional(), skip: z.object({ start: z.number(), step: z.number() }).optional() }).optional(),
   path: z.object({ rows: z.array(z.string().max(PATH_MAX)).max(PATH_MAX), start: z.tuple([z.number(), z.number()]), goal: z.tuple([z.number(), z.number()]), goalAsset: z.string().max(40).optional() }).optional(),

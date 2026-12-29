@@ -1,5 +1,5 @@
 import { SHAPE_PICTURES } from "../../../content/shapes";
-import { BODY_MAX, chartDefaultStart, pathOk } from "../../../content/custom";
+import { BODY_MAX, chartDefaultStart, LAB_KINDS, labOk, pathOk } from "../../../content/custom";
 import { BODY_PARTS } from "../../../content/body";
 import { useState, type CSSProperties } from "react";
 import { TRACE_DIGITS, TRACE_ENGLISH_EXTRA, TRACE_ENGLISH_UPPER, TRACE_LETTERS, TRACE_UPPER } from "../../../content/letters";
@@ -31,6 +31,7 @@ import { Asset } from "../../components/Asset";
 import {
   draftToQuestion,
   KIND_HAS_PICTURE,
+  labAnswerText,
   MAX_PAIRS,
   MAX_STEPS,
   splitCards,
@@ -203,7 +204,7 @@ export function QuestionForm({
           <input
             value={draft.prompt}
             maxLength={PROMPT_MAX}
-            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" || draft.kind === "clock" || draft.kind === "money" || draft.kind === "count" || draft.kind === "trace" || draft.kind === "line" || draft.kind === "spell" || draft.kind === "fraction" || draft.kind === "pick" || draft.kind === "balance" || draft.kind === "build" || draft.kind === "path" || draft.kind === "chart" || draft.kind === "body" ? question.prompt : undefined}
+            placeholder={draft.kind === "ruler" || draft.kind === "thermo" || draft.kind === "pattern" || draft.kind === "clock" || draft.kind === "money" || draft.kind === "count" || draft.kind === "trace" || draft.kind === "line" || draft.kind === "spell" || draft.kind === "fraction" || draft.kind === "pick" || draft.kind === "balance" || draft.kind === "build" || draft.kind === "path" || draft.kind === "chart" || draft.kind === "body" || draft.kind === "lab" ? question.prompt : undefined}
             onChange={(e) => setDraft({ ...draft, prompt: e.target.value })}
           />
         </label>
@@ -415,6 +416,7 @@ export function QuestionForm({
         {draft.kind === "count" && <CountFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "trace" && <TraceFields draft={draft} setDraft={setDraft} />}
         {draft.kind === "line" && <LineFields draft={draft} setDraft={setDraft} />}
+        {draft.kind === "lab" && <LabFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "body" && <BodyFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "chart" && <ChartFields draft={draft} setDraft={setDraft} question={question} />}
         {draft.kind === "path" && <PathFields draft={draft} setDraft={setDraft} />}
@@ -685,6 +687,61 @@ function TraceFields({ draft, setDraft }: { draft: Draft; setDraft(d: Draft): vo
 }
 
 /** Ghép hình: chọn bức hình và số mảnh thừa; chơi thử ngay bên dưới. */
+/** Thí nghiệm: loại (nổi/chìm, nam châm, tan chảy), tên vật (tự gắn hình nếu chưa chọn), đáp án; chơi thử ngay. */
+function LabFields({ draft, setDraft, question }: { draft: Draft; setDraft(d: Draft): void; question: Omit<CustomQuestion, "id"> }) {
+  const { t } = useTranslation();
+  const l = draft.lab;
+  const set = (patch: Partial<Draft["lab"]>) => setDraft({ ...draft, lab: { ...l, ...patch } });
+  const setName = (name: string) => {
+    // Chưa chọn hình (hoặc hình đang là hình tự gắn) thì gắn theo tên mới.
+    const auto = pictureFor(l.name);
+    const image = !draft.image || draft.image === auto ? pictureFor(name) : draft.image;
+    setDraft({ ...draft, image, lab: { ...l, name } });
+  };
+  const item = labOk(question.lab) ? previewItem({ id: "lab-preview", ...question }) : null;
+  const plugin = item ? getPlugin(item.minigame) : null;
+  return (
+    <>
+      <div className="studio-radios" role="radiogroup" aria-label={t("studio.labKind")}>
+        {LAB_KINDS.map((k) => (
+          <label key={k} className="studio-check">
+            <input type="radio" name="lab-kind" checked={l.lab === k} onChange={() => set({ lab: k })} />
+            {t(`studio.lab_${k}`)}
+          </label>
+        ))}
+      </div>
+      <label className="studio-field">
+        {t("studio.labName")}
+        <input type="text" value={l.name} maxLength={40} placeholder={t(`studio.labNameEx_${l.lab}`)} onChange={(e) => setName(e.target.value)} />
+      </label>
+      <div className="studio-radios" role="radiogroup" aria-label={t("studio.labAnswer")}>
+        {[true, false].map((yes) => (
+          <label key={String(yes)} className="studio-check">
+            <input type="radio" name="lab-answer" checked={l.yes === yes} onChange={() => set({ yes })} />
+            {labAnswerText({ ...l, yes })}
+          </label>
+        ))}
+      </div>
+      {l.lab === "melt" && (
+        <label className="studio-field">
+          {t("studio.labHeat")}
+          <select value={l.heat ?? "sun"} onChange={(e) => set({ heat: e.target.value as "sun" | "fire" })}>
+            <option value="sun">{t("studio.labHeat_sun")}</option>
+            <option value="fire">{t("studio.labHeat_fire")}</option>
+          </select>
+        </label>
+      )}
+      {item && plugin ? (
+        <div className="studio-build-preview">
+          <plugin.Component key={JSON.stringify(item.payload)} item={item} tier="mam" hintLevel={0} onAnswer={() => undefined} />
+        </div>
+      ) : (
+        <p className="studio-help">{t("studio.problem_lab")}</p>
+      )}
+    </>
+  );
+}
+
 /** Cơ thể em: chạm tên bộ phận để thêm (theo thứ tự hỏi, tối đa 4) hoặc bỏ; chơi thử ngay bên dưới. */
 function BodyFields({ draft, setDraft, question }: { draft: Draft; setDraft(d: Draft): void; question: Omit<CustomQuestion, "id"> }) {
   const { t } = useTranslation();

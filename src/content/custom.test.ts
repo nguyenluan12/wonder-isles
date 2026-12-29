@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { isRegionUnlocked } from "../core/progression";
-import { BALANCE_THING, balancePrompt, BODY_PROMPT, buildCustomSubject, buildPrompt, chartPrompt, PATH_PROMPT, CUSTOM_KINDS, CUSTOM_MIN, PASSAGE_MAX, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, walletFor, type CustomQuestion } from "./custom";
+import { BALANCE_THING, balancePrompt, BODY_PROMPT, buildCustomSubject, buildPrompt, chartPrompt, labPrompt, PATH_PROMPT, CUSTOM_KINDS, CUSTOM_MIN, PASSAGE_MAX, customSets, exportQuestions, mergeQuestions, parsePastedQuestions, parseQuestionsFile, parseSharedQuestions, previewItem, questionProblem, SAMPLE_SETS, walletFor, type CustomQuestion } from "./custom";
 import type { MultipleChoicePayload } from "./types";
 import { validateItem } from "./validate";
 
@@ -998,5 +998,49 @@ describe("touch-your-body questions", () => {
     const file = parseQuestionsFile(exportQuestions([bodyQ(body)]));
     expect(file.ok && file.value[0].body).toEqual(body);
     expect(parseSharedQuestions([bodyQ(body)])[0].body).toEqual(body);
+  });
+});
+
+describe("science lab questions (float or sink, magnet, melt)", () => {
+  const labQ = (lab?: CustomQuestion["lab"], image?: string): CustomQuestion => ({ id: "l1", prompt: lab ? labPrompt(lab) : "Thí nghiệm", answers: [], kind: "lab", ...(lab ? { lab } : {}), ...(image ? { image } : {}) });
+
+  it("turns into the matching lab, with the picture and a capitalised name", () => {
+    const float = previewItem(labQ({ lab: "float", name: "khúc gỗ", yes: true }, "log"))!;
+    expect(float.minigame).toBe("float-sink-lab");
+    expect(float.payload).toEqual({ object: { asset: "log", name: "Khúc gỗ" }, floats: true });
+    expect(float.prompt).toBe(labPrompt({ lab: "float", name: "khúc gỗ", yes: true }));
+    const magnet = previewItem(labQ({ lab: "magnet", name: "cái đinh", yes: true }, "nail"))!;
+    expect(magnet).toMatchObject({ minigame: "magnet-lab", payload: { object: { name: "Cái đinh" }, magnetic: true } });
+    const melt = previewItem(labQ({ lab: "melt", name: "cây nến", yes: true, heat: "fire" }))!;
+    // Không có hình: dùng kính lúp.
+    expect(melt).toMatchObject({ minigame: "melt-lab", payload: { object: { asset: "magnifier", name: "Cây nến" }, melts: true, heat: "fire" } });
+    for (const item of [float, magnet, melt]) expect(validateItem(item).ok).toBe(true);
+  });
+
+  it("needs a lab and the thing's name", () => {
+    expect(questionProblem(labQ({ lab: "float", name: "khúc gỗ", yes: true }))).toBeNull();
+    expect(questionProblem(labQ({ lab: "float", name: " ", yes: true }))).toBe("lab");
+    expect(questionProblem(labQ())).toBe("lab");
+  });
+
+  it("reads `| thí nghiệm: nổi / khúc gỗ`, `chìm`, `hút`, `không hút`, `tan`, `không tan … / gần lửa`", () => {
+    const r = parsePastedQuestions(
+      "| thí nghiệm: nổi / khúc gỗ\n| thí nghiệm: chìm / hòn đá\n| thí nghiệm: không hút / chiếc nhẫn vàng\n| thí nghiệm: tan chảy / cây nến / gần lửa\n| thí nghiệm: không tan / hòn đá\n| thí nghiệm: bay / con chim",
+    );
+    expect(r.questions.map((q) => q.lab)).toEqual([
+      { lab: "float", name: "khúc gỗ", yes: true },
+      { lab: "float", name: "hòn đá", yes: false },
+      { lab: "magnet", name: "chiếc nhẫn vàng", yes: false },
+      { lab: "melt", name: "cây nến", yes: true, heat: "fire" },
+      { lab: "melt", name: "hòn đá", yes: false },
+    ]);
+    expect(r.errors.map((e) => e.line)).toEqual([6]);
+  });
+
+  it("travels in question files and class sets", () => {
+    const lab = { lab: "magnet" as const, name: "cái đinh", yes: true };
+    const file = parseQuestionsFile(exportQuestions([labQ(lab, "nail")]));
+    expect(file.ok && file.value[0].lab).toEqual(lab);
+    expect(parseSharedQuestions([labQ(lab)])[0].lab).toEqual(lab);
   });
 });
