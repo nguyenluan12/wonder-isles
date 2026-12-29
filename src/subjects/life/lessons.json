@@ -1200,6 +1200,70 @@
             "answerId": "a"
           }
         }
+      },
+      {
+        "type": "say",
+        "text": "Làng mình có bản đồ đấy! Trên bản đồ, phía Bắc ở trên, phía Nam ở dưới, phía Đông bên phải, phía Tây bên trái."
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.lang-cua-em.tan.2",
+          "skillId": "life.community",
+          "tier": "tan",
+          "difficulty": 2,
+          "minigame": "compass-map",
+          "prompt": "Nhìn bản đồ làng: chợ ở phía nào của nhà em?",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Bắc ở trên, Nam ở dưới, Đông bên phải, Tây bên trái.",
+            "Đặt ngón tay lên nhà em rồi nhìn sang chợ.",
+            "Chợ ở phía Đông của nhà em."
+          ],
+          "payload": {
+            "cols": 4,
+            "rows": 3,
+            "places": [
+              {
+                "asset": "place-home",
+                "name": "nhà em",
+                "at": [
+                  1,
+                  0
+                ]
+              },
+              {
+                "asset": "place-market",
+                "name": "chợ",
+                "at": [
+                  1,
+                  3
+                ]
+              },
+              {
+                "asset": "school",
+                "name": "trường học",
+                "at": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "asset": "place-pond",
+                "name": "hồ sen",
+                "at": [
+                  2,
+                  2
+                ]
+              }
+            ],
+            "ask": {
+              "kind": "dir",
+              "from": 0,
+              "to": 1
+            }
+          }
+        }
       }
     ]
   },

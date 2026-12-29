@@ -64,6 +64,11 @@ export function DevGallery() {
         <BuildDemo seed={2} hintLevel={0} />
         <BuildDemo seed={7} hintLevel={3} />
       </section>
+      <section className="dev-compass">
+        <h2>Bản đồ phương hướng</h2>
+        <CompassDemo ask={{ kind: "dir", from: 0, to: 3, eight: true }} />
+        <CompassDemo ask={{ kind: "walk", from: 1, steps: [{ dir: "n", n: 2 }, { dir: "e", n: 1 }] }} />
+      </section>
       <section className="dev-shadow">
         <h2>Bóng nắng</h2>
         <ShadowDemo sun="morning" ask="shadow" />
@@ -273,6 +278,19 @@ function BuildDemo({ seed, hintLevel }: { seed: number; hintLevel: 0 | 3 }) {
   const { Component } = getPlugin("shape-build");
   const item = shapeBuildItem("math.shapes", "choi", 5, mulberry32(seed));
   return <Component item={item} tier="choi" hintLevel={hintLevel} onAnswer={() => undefined} />;
+}
+
+const DEMO_PLACES = [
+  { asset: "school", name: "trường học", at: [2, 1] },
+  { asset: "hospital", name: "bệnh viện", at: [3, 3] },
+  { asset: "store", name: "cửa hàng", at: [0, 3] },
+  { asset: "post-office", name: "bưu điện", at: [0, 0] },
+  { asset: "library", name: "thư viện", at: [1, 2] },
+];
+function CompassDemo({ ask }: { ask: object }) {
+  const { Component } = getPlugin("compass-map");
+  const item = { id: `dev.map.${JSON.stringify(ask)}`, skillId: "life.community", tier: "tan", difficulty: 3, minigame: "compass-map", prompt: "?", hints: ["", "", ""], payload: { cols: 4, rows: 4, places: DEMO_PLACES, ask } };
+  return <Component item={item as never} tier="tan" hintLevel={0} onAnswer={() => undefined} />;
 }
 
 function ShadowDemo({ sun, ask }: { sun: string; ask: string }) {

@@ -14,6 +14,7 @@ import { BODY_FINISH_MS } from "./body-map";
 import { MELT_MS } from "./melt-lab";
 import { PLACE_MS } from "./place-it";
 import { SHADOW_MS } from "./shadow-lab";
+import { MAP_MS } from "./compass-map";
 import { BODY_PARTS } from "../content/body";
 import { validateItem } from "../content/validate";
 import { getPlugin } from "./registry";
@@ -1684,5 +1685,59 @@ describe("shadow-lab: the sun on the shadow's side", () => {
     expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "shadow.side" });
     fireEvent.click(screen.getByRole("button", { name: "Mặt Trời trên đỉnh đầu" }));
     expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "shadow.length" });
+  });
+});
+
+describe("compass-map", () => {
+  const places = [
+    { asset: "school", name: "trường học", at: [2, 1] },
+    { asset: "store", name: "cửa hàng", at: [0, 1] },
+    { asset: "hospital", name: "bệnh viện", at: [2, 3] },
+  ];
+
+  it("asks which side one place is of another; the opposite side is named", () => {
+    vi.useFakeTimers();
+    const { onAnswer } = renderPlugin(makeItem("compass-map", { cols: 4, rows: 3, places, ask: { kind: "dir", from: 0, to: 2 } }));
+    fireEvent.click(screen.getByRole("button", { name: "Phía Tây" }));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "map.opposite" });
+    fireEvent.click(screen.getByRole("button", { name: "Phía Bắc" }));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "map.direction" });
+    expect(screen.getByRole("button", { name: "Phía Bắc" })).toBeDisabled();
+    fireEvent.click(screen.getByRole("button", { name: "Phía Đông" }));
+    act(() => vi.advanceTimersByTime(MAP_MS));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: true });
+  });
+
+  it("walks from a place and taps where it ends", () => {
+    vi.useFakeTimers();
+    const { onAnswer } = renderPlugin(makeItem("compass-map", { cols: 4, rows: 3, places, ask: { kind: "walk", from: 0, steps: [{ dir: "n", n: 1 }, { dir: "e", n: 2 }] } }));
+    expect(screen.getByText(/1 ô về phía Bắc/)).toBeInTheDocument();
+    // Đi ngược mọi hướng: xuống Nam 1 (ra ngoài) — chọn một ô sai bất kỳ.
+    fireEvent.click(screen.getByRole("button", { name: "Hàng 1, cột 1" }));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "map.walk" });
+    fireEvent.click(screen.getByRole("button", { name: "Hàng 2, cột 4" }));
+    act(() => vi.advanceTimersByTime(MAP_MS));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: true });
+  });
+
+  it("names walking east for west as the opposite", () => {
+    const { onAnswer } = renderPlugin(makeItem("compass-map", { cols: 5, rows: 3, places: [{ asset: "school", name: "trường học", at: [1, 2] }, { asset: "store", name: "cửa hàng", at: [0, 0] }], ask: { kind: "walk", from: 0, steps: [{ dir: "e", n: 2 }] } }));
+    fireEvent.click(screen.getByRole("button", { name: "Hàng 2, cột 1" }));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "map.opposite" });
+  });
+
+  it("lights the right side at hint 3, and the right cell when walking", () => {
+    renderPlugin(makeItem("compass-map", { cols: 4, rows: 3, places, ask: { kind: "dir", from: 2, to: 1, eight: true } }), 3);
+    expect(screen.getByRole("button", { name: "Phía Tây Bắc" })).toHaveAttribute("data-hint", "true");
+    cleanup();
+    renderPlugin(makeItem("compass-map", { cols: 4, rows: 3, places, ask: { kind: "walk", from: 1, steps: [{ dir: "s", n: 1 }] } }), 3);
+    expect(screen.getByRole("button", { name: "Hàng 2, cột 2" })).toHaveAttribute("data-hint", "true");
+  });
+
+  it("refuses a straight-only question about places not in a line, and walks off the map", () => {
+    const schema = getPlugin("compass-map").payloadSchema;
+    expect(schema.safeParse({ cols: 4, rows: 3, places, ask: { kind: "dir", from: 2, to: 1 } }).success).toBe(false);
+    expect(schema.safeParse({ cols: 4, rows: 3, places, ask: { kind: "dir", from: 2, to: 1, eight: true } }).success).toBe(true);
+    expect(schema.safeParse({ cols: 4, rows: 3, places, ask: { kind: "walk", from: 1, steps: [{ dir: "n", n: 1 }] } }).success).toBe(false);
   });
 });

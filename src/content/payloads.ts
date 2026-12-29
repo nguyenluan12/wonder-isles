@@ -1,4 +1,5 @@
 import { nextSafeStep, PATH_CHARS, SAFE_CELLS } from "./safepath";
+import { walkTo } from "./compass";
 import { BODY_PART_IDS } from "./body";
 import { PLACE_IDS, PLACES, SPOTS } from "./place";
 import { placeTone, stripTone, toneOf } from "./tones";
@@ -182,6 +183,32 @@ export const HundredChartPayloadSchema = z
 export const BodyMapPayloadSchema = z
   .object({ asks: z.array(z.enum(BODY_PART_IDS)).min(1).max(4), lang: z.enum(["vi-VN", "en-US"]).optional() })
   .refine((p) => new Set(p.asks).size === p.asks.length, "each part asked once");
+
+/** Bản đồ phương hướng (Bắc trên, Đông phải): hỏi một nơi ở phía nào của nơi khác, hoặc đi theo chỉ dẫn rồi chạm ô đến. */
+export const CompassMapPayloadSchema = z
+  .object({
+    cols: z.number().int().min(3).max(6),
+    rows: z.number().int().min(3).max(6),
+    places: z.array(z.object({ asset: z.string().min(1), name: z.string().min(1), at: z.tuple([z.number().int().min(0), z.number().int().min(0)]) })).min(2).max(6),
+    ask: z.discriminatedUnion("kind", [
+      z.object({ kind: z.literal("dir"), from: z.number().int().min(0), to: z.number().int().min(0), eight: z.boolean().optional() }),
+      z.object({ kind: z.literal("walk"), from: z.number().int().min(0), steps: z.array(z.object({ dir: z.enum(["n", "e", "s", "w"]), n: z.number().int().min(1).max(5) })).min(1).max(3) }),
+    ]),
+  })
+  .refine((p) => p.places.every((x) => x.at[0] < p.rows && x.at[1] < p.cols), { message: "nơi nằm ngoài bản đồ" })
+  .refine((p) => new Set(p.places.map((x) => x.at.join(","))).size === p.places.length && new Set(p.places.map((x) => x.name)).size === p.places.length, { message: "hai nơi trùng ô hoặc trùng tên" })
+  .refine((p) => p.ask.from < p.places.length && (p.ask.kind === "walk" || p.ask.to < p.places.length), { message: "chỉ số nơi sai" })
+  .refine(
+    (p) => {
+      const from = p.places[p.ask.from]?.at;
+      if (!from) return false;
+      if (p.ask.kind === "walk") return walkTo(from, p.ask.steps, p.cols, p.rows) !== null;
+      const to = p.places[p.ask.to]?.at;
+      if (!to || p.ask.from === p.ask.to) return false;
+      return !!p.ask.eight || to[0] === from[0] || to[1] === from[1];
+    },
+    { message: "câu hỏi phương hướng không hợp lệ (đi ra ngoài bản đồ, hoặc hai nơi không thẳng hàng khi chỉ hỏi 4 hướng)" },
+  );
 
 /** Bóng nắng: Mặt Trời buổi sáng (phía Đông), trưa (trên đỉnh đầu), chiều (phía Tây); hỏi chỗ bóng (mặc định) hay chỗ Mặt Trời. */
 export const ShadowLabPayloadSchema = z.object({
@@ -498,4 +525,5 @@ export const PAYLOAD_SCHEMAS: Record<MiniGameType, z.ZodType> = {
   "picture-graph": PictureGraphPayloadSchema,
   "area-grid": AreaGridPayloadSchema,
   "shadow-lab": ShadowLabPayloadSchema,
+  "compass-map": CompassMapPayloadSchema,
 };

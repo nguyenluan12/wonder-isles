@@ -23054,5 +23054,1330 @@
         }
       ]
     }
+  },
+  {
+    "id": "life.choi.402",
+    "skillId": "life.community",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "compass-map",
+    "prompt": "Nhìn bản đồ: trường học ở phía nào của nhà em?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Trên bản đồ: Bắc ở trên, Nam ở dưới, Đông bên phải, Tây bên trái.",
+      "Đặt ngón tay lên chỗ bắt đầu rồi nhìn về phía cần tìm.",
+      "Trường học ở phía Bắc của nhà em."
+    ],
+    "payload": {
+      "cols": 4,
+      "rows": 4,
+      "places": [
+        {
+          "asset": "place-home",
+          "name": "nhà em",
+          "at": [
+            3,
+            0
+          ]
+        },
+        {
+          "asset": "school",
+          "name": "trường học",
+          "at": [
+            0,
+            0
+          ]
+        },
+        {
+          "asset": "place-market",
+          "name": "chợ",
+          "at": [
+            3,
+            3
+          ]
+        },
+        {
+          "asset": "place-park",
+          "name": "công viên",
+          "at": [
+            1,
+            2
+          ]
+        }
+      ],
+      "ask": {
+        "kind": "dir",
+        "from": 0,
+        "to": 1
+      }
+    }
+  },
+  {
+    "id": "life.choi.403",
+    "skillId": "life.community",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "compass-map",
+    "prompt": "Nhìn bản đồ: chợ ở phía nào của nhà em?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Trên bản đồ: Bắc ở trên, Nam ở dưới, Đông bên phải, Tây bên trái.",
+      "Đặt ngón tay lên chỗ bắt đầu rồi nhìn về phía cần tìm.",
+      "Chợ ở phía Đông của nhà em."
+    ],
+    "payload": {
+      "cols": 4,
+      "rows": 4,
+      "places": [
+        {
+          "asset": "place-home",
+          "name": "nhà em",
+          "at": [
+            3,
+            0
+          ]
+        },
+        {
+          "asset": "school",
+          "name": "trường học",
+          "at": [
+            0,
+            0
+          ]
+        },
+        {
+          "asset": "place-market",
+          "name": "chợ",
+          "at": [
+            3,
+            3
+          ]
+        },
+        {
+          "asset": "place-park",
+          "name": "công viên",
+          "at": [
+            1,
+            2
+          ]
+        }
+      ],
+      "ask": {
+        "kind": "dir",
+        "from": 0,
+        "to": 2
+      }
+    }
+  },
+  {
+    "id": "life.choi.404",
+    "skillId": "life.community",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "compass-map",
+    "prompt": "Nhìn bản đồ: bệnh viện ở phía nào của trường học?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Trên bản đồ: Bắc ở trên, Nam ở dưới, Đông bên phải, Tây bên trái.",
+      "Đặt ngón tay lên chỗ bắt đầu rồi nhìn về phía cần tìm.",
+      "Bệnh viện ở phía Đông của trường học."
+    ],
+    "payload": {
+      "cols": 4,
+      "rows": 4,
+      "places": [
+        {
+          "asset": "school",
+          "name": "trường học",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "asset": "hospital",
+          "name": "bệnh viện",
+          "at": [
+            1,
+            3
+          ]
+        },
+        {
+          "asset": "place-pond",
+          "name": "hồ sen",
+          "at": [
+            3,
+            1
+          ]
+        },
+        {
+          "asset": "post-office",
+          "name": "bưu điện",
+          "at": [
+            0,
+            3
+          ]
+        },
+        {
+          "asset": "place-home",
+          "name": "nhà em",
+          "at": [
+            3,
+            3
+          ]
+        }
+      ],
+      "ask": {
+        "kind": "dir",
+        "from": 0,
+        "to": 1
+      }
+    }
+  },
+  {
+    "id": "life.choi.405",
+    "skillId": "life.community",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "compass-map",
+    "prompt": "Nhìn bản đồ: hồ sen ở phía nào của trường học?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Trên bản đồ: Bắc ở trên, Nam ở dưới, Đông bên phải, Tây bên trái.",
+      "Đặt ngón tay lên chỗ bắt đầu rồi nhìn về phía cần tìm.",
+      "Hồ sen ở phía Nam của trường học."
+    ],
+    "payload": {
+      "cols": 4,
+      "rows": 4,
+      "places": [
+        {
+          "asset": "school",
+          "name": "trường học",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "asset": "hospital",
+          "name": "bệnh viện",
+          "at": [
+            1,
+            3
+          ]
+        },
+        {
+          "asset": "place-pond",
+          "name": "hồ sen",
+          "at": [
+            3,
+            1
+          ]
+        },
+        {
+          "asset": "post-office",
+          "name": "bưu điện",
+          "at": [
+            0,
+            3
+          ]
+        },
+        {
+          "asset": "place-home",
+          "name": "nhà em",
+          "at": [
+            3,
+            3
+          ]
+        }
+      ],
+      "ask": {
+        "kind": "dir",
+        "from": 0,
+        "to": 2
+      }
+    }
+  },
+  {
+    "id": "life.choi.406",
+    "skillId": "life.community",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "compass-map",
+    "prompt": "Nhìn bản đồ: ngôi chùa ở phía nào của nhà em?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Trên bản đồ: Bắc ở trên, Nam ở dưới, Đông bên phải, Tây bên trái.",
+      "Đặt ngón tay lên chỗ bắt đầu rồi nhìn về phía cần tìm.",
+      "Ngôi chùa ở phía Bắc của nhà em."
+    ],
+    "payload": {
+      "cols": 5,
+      "rows": 4,
+      "places": [
+        {
+          "asset": "place-home",
+          "name": "nhà em",
+          "at": [
+            2,
+            2
+          ]
+        },
+        {
+          "asset": "place-pagoda",
+          "name": "ngôi chùa",
+          "at": [
+            0,
+            2
+          ]
+        },
+        {
+          "asset": "store",
+          "name": "cửa hàng",
+          "at": [
+            2,
+            4
+          ]
+        },
+        {
+          "asset": "library",
+          "name": "thư viện",
+          "at": [
+            2,
+            0
+          ]
+        },
+        {
+          "asset": "place-park",
+          "name": "công viên",
+          "at": [
+            3,
+            2
+          ]
+        }
+      ],
+      "ask": {
+        "kind": "dir",
+        "from": 0,
+        "to": 1
+      }
+    }
+  },
+  {
+    "id": "life.choi.407",
+    "skillId": "life.community",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "compass-map",
+    "prompt": "Nhìn bản đồ: cửa hàng ở phía nào của nhà em?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Trên bản đồ: Bắc ở trên, Nam ở dưới, Đông bên phải, Tây bên trái.",
+      "Đặt ngón tay lên chỗ bắt đầu rồi nhìn về phía cần tìm.",
+      "Cửa hàng ở phía Đông của nhà em."
+    ],
+    "payload": {
+      "cols": 5,
+      "rows": 4,
+      "places": [
+        {
+          "asset": "place-home",
+          "name": "nhà em",
+          "at": [
+            2,
+            2
+          ]
+        },
+        {
+          "asset": "place-pagoda",
+          "name": "ngôi chùa",
+          "at": [
+            0,
+            2
+          ]
+        },
+        {
+          "asset": "store",
+          "name": "cửa hàng",
+          "at": [
+            2,
+            4
+          ]
+        },
+        {
+          "asset": "library",
+          "name": "thư viện",
+          "at": [
+            2,
+            0
+          ]
+        },
+        {
+          "asset": "place-park",
+          "name": "công viên",
+          "at": [
+            3,
+            2
+          ]
+        }
+      ],
+      "ask": {
+        "kind": "dir",
+        "from": 0,
+        "to": 2
+      }
+    }
+  },
+  {
+    "id": "life.choi.408",
+    "skillId": "life.community",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "compass-map",
+    "prompt": "Nhìn bản đồ: thư viện ở phía nào của nhà em?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Trên bản đồ: Bắc ở trên, Nam ở dưới, Đông bên phải, Tây bên trái.",
+      "Đặt ngón tay lên chỗ bắt đầu rồi nhìn về phía cần tìm.",
+      "Thư viện ở phía Tây của nhà em."
+    ],
+    "payload": {
+      "cols": 5,
+      "rows": 4,
+      "places": [
+        {
+          "asset": "place-home",
+          "name": "nhà em",
+          "at": [
+            2,
+            2
+          ]
+        },
+        {
+          "asset": "place-pagoda",
+          "name": "ngôi chùa",
+          "at": [
+            0,
+            2
+          ]
+        },
+        {
+          "asset": "store",
+          "name": "cửa hàng",
+          "at": [
+            2,
+            4
+          ]
+        },
+        {
+          "asset": "library",
+          "name": "thư viện",
+          "at": [
+            2,
+            0
+          ]
+        },
+        {
+          "asset": "place-park",
+          "name": "công viên",
+          "at": [
+            3,
+            2
+          ]
+        }
+      ],
+      "ask": {
+        "kind": "dir",
+        "from": 0,
+        "to": 3
+      }
+    }
+  },
+  {
+    "id": "life.choi.409",
+    "skillId": "life.community",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "compass-map",
+    "prompt": "Từ nhà em, đi 2 ô về phía Bắc. Em đến ô nào? Chạm vào ô đó nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Trên bản đồ: Bắc ở trên, Nam ở dưới, Đông bên phải, Tây bên trái.",
+      "Đi từng chặng một: đếm từng ô bằng ngón tay.",
+      "Em đến hàng 2, cột 1."
+    ],
+    "payload": {
+      "cols": 4,
+      "rows": 4,
+      "places": [
+        {
+          "asset": "place-home",
+          "name": "nhà em",
+          "at": [
+            3,
+            0
+          ]
+        },
+        {
+          "asset": "school",
+          "name": "trường học",
+          "at": [
+            0,
+            0
+          ]
+        },
+        {
+          "asset": "place-market",
+          "name": "chợ",
+          "at": [
+            3,
+            3
+          ]
+        },
+        {
+          "asset": "place-park",
+          "name": "công viên",
+          "at": [
+            1,
+            2
+          ]
+        }
+      ],
+      "ask": {
+        "kind": "walk",
+        "from": 0,
+        "steps": [
+          {
+            "dir": "n",
+            "n": 2
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "life.choi.410",
+    "skillId": "life.community",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "compass-map",
+    "prompt": "Từ trường học, đi 1 ô về phía Đông. Em đến ô nào? Chạm vào ô đó nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Trên bản đồ: Bắc ở trên, Nam ở dưới, Đông bên phải, Tây bên trái.",
+      "Đi từng chặng một: đếm từng ô bằng ngón tay.",
+      "Em đến hàng 2, cột 3."
+    ],
+    "payload": {
+      "cols": 4,
+      "rows": 4,
+      "places": [
+        {
+          "asset": "school",
+          "name": "trường học",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "asset": "hospital",
+          "name": "bệnh viện",
+          "at": [
+            1,
+            3
+          ]
+        },
+        {
+          "asset": "place-pond",
+          "name": "hồ sen",
+          "at": [
+            3,
+            1
+          ]
+        },
+        {
+          "asset": "post-office",
+          "name": "bưu điện",
+          "at": [
+            0,
+            3
+          ]
+        },
+        {
+          "asset": "place-home",
+          "name": "nhà em",
+          "at": [
+            3,
+            3
+          ]
+        }
+      ],
+      "ask": {
+        "kind": "walk",
+        "from": 0,
+        "steps": [
+          {
+            "dir": "e",
+            "n": 1
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "life.choi.411",
+    "skillId": "life.community",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "compass-map",
+    "prompt": "Từ nhà em, đi 1 ô về phía Nam rồi 1 ô về phía Tây. Em đến ô nào? Chạm vào ô đó nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Trên bản đồ: Bắc ở trên, Nam ở dưới, Đông bên phải, Tây bên trái.",
+      "Đi từng chặng một: đếm từng ô bằng ngón tay.",
+      "Em đến hàng 4, cột 2."
+    ],
+    "payload": {
+      "cols": 5,
+      "rows": 4,
+      "places": [
+        {
+          "asset": "place-home",
+          "name": "nhà em",
+          "at": [
+            2,
+            2
+          ]
+        },
+        {
+          "asset": "place-pagoda",
+          "name": "ngôi chùa",
+          "at": [
+            0,
+            2
+          ]
+        },
+        {
+          "asset": "store",
+          "name": "cửa hàng",
+          "at": [
+            2,
+            4
+          ]
+        },
+        {
+          "asset": "library",
+          "name": "thư viện",
+          "at": [
+            2,
+            0
+          ]
+        },
+        {
+          "asset": "place-park",
+          "name": "công viên",
+          "at": [
+            3,
+            2
+          ]
+        }
+      ],
+      "ask": {
+        "kind": "walk",
+        "from": 0,
+        "steps": [
+          {
+            "dir": "s",
+            "n": 1
+          },
+          {
+            "dir": "w",
+            "n": 1
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "life.tan.397",
+    "skillId": "life.community",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "compass-map",
+    "prompt": "Nhìn bản đồ: công viên ở phía nào của nhà em?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Trên bản đồ: Bắc ở trên, Nam ở dưới, Đông bên phải, Tây bên trái.",
+      "Đặt ngón tay lên chỗ bắt đầu rồi nhìn về phía cần tìm.",
+      "Công viên ở phía Đông Bắc của nhà em."
+    ],
+    "payload": {
+      "cols": 4,
+      "rows": 4,
+      "places": [
+        {
+          "asset": "place-home",
+          "name": "nhà em",
+          "at": [
+            3,
+            0
+          ]
+        },
+        {
+          "asset": "school",
+          "name": "trường học",
+          "at": [
+            0,
+            0
+          ]
+        },
+        {
+          "asset": "place-market",
+          "name": "chợ",
+          "at": [
+            3,
+            3
+          ]
+        },
+        {
+          "asset": "place-park",
+          "name": "công viên",
+          "at": [
+            1,
+            2
+          ]
+        }
+      ],
+      "ask": {
+        "kind": "dir",
+        "from": 0,
+        "to": 3,
+        "eight": true
+      }
+    }
+  },
+  {
+    "id": "life.tan.398",
+    "skillId": "life.community",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "compass-map",
+    "prompt": "Nhìn bản đồ: bưu điện ở phía nào của hồ sen?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Trên bản đồ: Bắc ở trên, Nam ở dưới, Đông bên phải, Tây bên trái.",
+      "Đặt ngón tay lên chỗ bắt đầu rồi nhìn về phía cần tìm.",
+      "Bưu điện ở phía Đông Bắc của hồ sen."
+    ],
+    "payload": {
+      "cols": 4,
+      "rows": 4,
+      "places": [
+        {
+          "asset": "school",
+          "name": "trường học",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "asset": "hospital",
+          "name": "bệnh viện",
+          "at": [
+            1,
+            3
+          ]
+        },
+        {
+          "asset": "place-pond",
+          "name": "hồ sen",
+          "at": [
+            3,
+            1
+          ]
+        },
+        {
+          "asset": "post-office",
+          "name": "bưu điện",
+          "at": [
+            0,
+            3
+          ]
+        },
+        {
+          "asset": "place-home",
+          "name": "nhà em",
+          "at": [
+            3,
+            3
+          ]
+        }
+      ],
+      "ask": {
+        "kind": "dir",
+        "from": 2,
+        "to": 3,
+        "eight": true
+      }
+    }
+  },
+  {
+    "id": "life.tan.399",
+    "skillId": "life.community",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "compass-map",
+    "prompt": "Nhìn bản đồ: ngôi chùa ở phía nào của công viên?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Trên bản đồ: Bắc ở trên, Nam ở dưới, Đông bên phải, Tây bên trái.",
+      "Đặt ngón tay lên chỗ bắt đầu rồi nhìn về phía cần tìm.",
+      "Ngôi chùa ở phía Bắc của công viên."
+    ],
+    "payload": {
+      "cols": 5,
+      "rows": 4,
+      "places": [
+        {
+          "asset": "place-home",
+          "name": "nhà em",
+          "at": [
+            2,
+            2
+          ]
+        },
+        {
+          "asset": "place-pagoda",
+          "name": "ngôi chùa",
+          "at": [
+            0,
+            2
+          ]
+        },
+        {
+          "asset": "store",
+          "name": "cửa hàng",
+          "at": [
+            2,
+            4
+          ]
+        },
+        {
+          "asset": "library",
+          "name": "thư viện",
+          "at": [
+            2,
+            0
+          ]
+        },
+        {
+          "asset": "place-park",
+          "name": "công viên",
+          "at": [
+            3,
+            2
+          ]
+        }
+      ],
+      "ask": {
+        "kind": "dir",
+        "from": 4,
+        "to": 1,
+        "eight": true
+      }
+    }
+  },
+  {
+    "id": "life.tan.400",
+    "skillId": "life.community",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "compass-map",
+    "prompt": "Nhìn bản đồ: bệnh viện ở phía nào của nhà em?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Trên bản đồ: Bắc ở trên, Nam ở dưới, Đông bên phải, Tây bên trái.",
+      "Đặt ngón tay lên chỗ bắt đầu rồi nhìn về phía cần tìm.",
+      "Bệnh viện ở phía Đông Bắc của nhà em."
+    ],
+    "payload": {
+      "cols": 5,
+      "rows": 4,
+      "places": [
+        {
+          "asset": "place-market",
+          "name": "chợ",
+          "at": [
+            0,
+            0
+          ]
+        },
+        {
+          "asset": "school",
+          "name": "trường học",
+          "at": [
+            3,
+            4
+          ]
+        },
+        {
+          "asset": "place-home",
+          "name": "nhà em",
+          "at": [
+            3,
+            1
+          ]
+        },
+        {
+          "asset": "hospital",
+          "name": "bệnh viện",
+          "at": [
+            0,
+            4
+          ]
+        },
+        {
+          "asset": "place-pond",
+          "name": "hồ sen",
+          "at": [
+            1,
+            2
+          ]
+        }
+      ],
+      "ask": {
+        "kind": "dir",
+        "from": 2,
+        "to": 3,
+        "eight": true
+      }
+    }
+  },
+  {
+    "id": "life.tan.401",
+    "skillId": "life.community",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "compass-map",
+    "prompt": "Nhìn bản đồ: hồ sen ở phía nào của trường học?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Trên bản đồ: Bắc ở trên, Nam ở dưới, Đông bên phải, Tây bên trái.",
+      "Đặt ngón tay lên chỗ bắt đầu rồi nhìn về phía cần tìm.",
+      "Hồ sen ở phía Tây Bắc của trường học."
+    ],
+    "payload": {
+      "cols": 5,
+      "rows": 4,
+      "places": [
+        {
+          "asset": "place-market",
+          "name": "chợ",
+          "at": [
+            0,
+            0
+          ]
+        },
+        {
+          "asset": "school",
+          "name": "trường học",
+          "at": [
+            3,
+            4
+          ]
+        },
+        {
+          "asset": "place-home",
+          "name": "nhà em",
+          "at": [
+            3,
+            1
+          ]
+        },
+        {
+          "asset": "hospital",
+          "name": "bệnh viện",
+          "at": [
+            0,
+            4
+          ]
+        },
+        {
+          "asset": "place-pond",
+          "name": "hồ sen",
+          "at": [
+            1,
+            2
+          ]
+        }
+      ],
+      "ask": {
+        "kind": "dir",
+        "from": 1,
+        "to": 4,
+        "eight": true
+      }
+    }
+  },
+  {
+    "id": "life.tan.402",
+    "skillId": "life.community",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "compass-map",
+    "prompt": "Nhìn bản đồ: trường học ở phía nào của nhà em?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Trên bản đồ: Bắc ở trên, Nam ở dưới, Đông bên phải, Tây bên trái.",
+      "Đặt ngón tay lên chỗ bắt đầu rồi nhìn về phía cần tìm.",
+      "Trường học ở phía Tây Bắc của nhà em."
+    ],
+    "payload": {
+      "cols": 4,
+      "rows": 4,
+      "places": [
+        {
+          "asset": "school",
+          "name": "trường học",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "asset": "hospital",
+          "name": "bệnh viện",
+          "at": [
+            1,
+            3
+          ]
+        },
+        {
+          "asset": "place-pond",
+          "name": "hồ sen",
+          "at": [
+            3,
+            1
+          ]
+        },
+        {
+          "asset": "post-office",
+          "name": "bưu điện",
+          "at": [
+            0,
+            3
+          ]
+        },
+        {
+          "asset": "place-home",
+          "name": "nhà em",
+          "at": [
+            3,
+            3
+          ]
+        }
+      ],
+      "ask": {
+        "kind": "dir",
+        "from": 4,
+        "to": 0,
+        "eight": true
+      }
+    }
+  },
+  {
+    "id": "life.tan.403",
+    "skillId": "life.community",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "compass-map",
+    "prompt": "Từ nhà em, đi 2 ô về phía Bắc rồi 2 ô về phía Đông. Em đến ô nào? Chạm vào ô đó nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Trên bản đồ: Bắc ở trên, Nam ở dưới, Đông bên phải, Tây bên trái.",
+      "Đi từng chặng một: đếm từng ô bằng ngón tay.",
+      "Em đến hàng 2, cột 3 — công viên."
+    ],
+    "payload": {
+      "cols": 4,
+      "rows": 4,
+      "places": [
+        {
+          "asset": "place-home",
+          "name": "nhà em",
+          "at": [
+            3,
+            0
+          ]
+        },
+        {
+          "asset": "school",
+          "name": "trường học",
+          "at": [
+            0,
+            0
+          ]
+        },
+        {
+          "asset": "place-market",
+          "name": "chợ",
+          "at": [
+            3,
+            3
+          ]
+        },
+        {
+          "asset": "place-park",
+          "name": "công viên",
+          "at": [
+            1,
+            2
+          ]
+        }
+      ],
+      "ask": {
+        "kind": "walk",
+        "from": 0,
+        "steps": [
+          {
+            "dir": "n",
+            "n": 2
+          },
+          {
+            "dir": "e",
+            "n": 2
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "life.tan.404",
+    "skillId": "life.community",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "compass-map",
+    "prompt": "Từ nhà em, đi 2 ô về phía Bắc rồi 1 ô về phía Đông rồi 1 ô về phía Bắc. Em đến ô nào? Chạm vào ô đó nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Trên bản đồ: Bắc ở trên, Nam ở dưới, Đông bên phải, Tây bên trái.",
+      "Đi từng chặng một: đếm từng ô bằng ngón tay.",
+      "Em đến hàng 1, cột 3."
+    ],
+    "payload": {
+      "cols": 5,
+      "rows": 4,
+      "places": [
+        {
+          "asset": "place-market",
+          "name": "chợ",
+          "at": [
+            0,
+            0
+          ]
+        },
+        {
+          "asset": "school",
+          "name": "trường học",
+          "at": [
+            3,
+            4
+          ]
+        },
+        {
+          "asset": "place-home",
+          "name": "nhà em",
+          "at": [
+            3,
+            1
+          ]
+        },
+        {
+          "asset": "hospital",
+          "name": "bệnh viện",
+          "at": [
+            0,
+            4
+          ]
+        },
+        {
+          "asset": "place-pond",
+          "name": "hồ sen",
+          "at": [
+            1,
+            2
+          ]
+        }
+      ],
+      "ask": {
+        "kind": "walk",
+        "from": 2,
+        "steps": [
+          {
+            "dir": "n",
+            "n": 2
+          },
+          {
+            "dir": "e",
+            "n": 1
+          },
+          {
+            "dir": "n",
+            "n": 1
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "life.tan.405",
+    "skillId": "life.community",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "compass-map",
+    "prompt": "Từ ngôi chùa, đi 2 ô về phía Nam rồi 2 ô về phía Đông. Em đến ô nào? Chạm vào ô đó nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Trên bản đồ: Bắc ở trên, Nam ở dưới, Đông bên phải, Tây bên trái.",
+      "Đi từng chặng một: đếm từng ô bằng ngón tay.",
+      "Em đến hàng 3, cột 5 — cửa hàng."
+    ],
+    "payload": {
+      "cols": 5,
+      "rows": 4,
+      "places": [
+        {
+          "asset": "place-home",
+          "name": "nhà em",
+          "at": [
+            2,
+            2
+          ]
+        },
+        {
+          "asset": "place-pagoda",
+          "name": "ngôi chùa",
+          "at": [
+            0,
+            2
+          ]
+        },
+        {
+          "asset": "store",
+          "name": "cửa hàng",
+          "at": [
+            2,
+            4
+          ]
+        },
+        {
+          "asset": "library",
+          "name": "thư viện",
+          "at": [
+            2,
+            0
+          ]
+        },
+        {
+          "asset": "place-park",
+          "name": "công viên",
+          "at": [
+            3,
+            2
+          ]
+        }
+      ],
+      "ask": {
+        "kind": "walk",
+        "from": 1,
+        "steps": [
+          {
+            "dir": "s",
+            "n": 2
+          },
+          {
+            "dir": "e",
+            "n": 2
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "life.tan.406",
+    "skillId": "life.community",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "compass-map",
+    "prompt": "Từ hồ sen, đi 2 ô về phía Đông rồi 2 ô về phía Bắc. Em đến ô nào? Chạm vào ô đó nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Trên bản đồ: Bắc ở trên, Nam ở dưới, Đông bên phải, Tây bên trái.",
+      "Đi từng chặng một: đếm từng ô bằng ngón tay.",
+      "Em đến hàng 2, cột 4 — bệnh viện."
+    ],
+    "payload": {
+      "cols": 4,
+      "rows": 4,
+      "places": [
+        {
+          "asset": "school",
+          "name": "trường học",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "asset": "hospital",
+          "name": "bệnh viện",
+          "at": [
+            1,
+            3
+          ]
+        },
+        {
+          "asset": "place-pond",
+          "name": "hồ sen",
+          "at": [
+            3,
+            1
+          ]
+        },
+        {
+          "asset": "post-office",
+          "name": "bưu điện",
+          "at": [
+            0,
+            3
+          ]
+        },
+        {
+          "asset": "place-home",
+          "name": "nhà em",
+          "at": [
+            3,
+            3
+          ]
+        }
+      ],
+      "ask": {
+        "kind": "walk",
+        "from": 2,
+        "steps": [
+          {
+            "dir": "e",
+            "n": 2
+          },
+          {
+            "dir": "n",
+            "n": 2
+          }
+        ]
+      }
+    }
   }
 ]

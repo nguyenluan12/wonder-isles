@@ -152,7 +152,10 @@
     "area_shape": "Xếp các viên gạch lego hoặc ô giấy thành hình chữ nhật: hàng nào cũng dài bằng nhau, không thụt ra thụt vào.",
     "area_count": "Đếm ô theo từng hàng: 3 ô một hàng, 2 hàng là 3 + 3 = 6 — dẫn tới phép nhân 3 × 2.",
     "shadow_side": "Ra sân lúc sáng sớm: con đứng quay lưng về phía Mặt Trời rồi nhìn bóng mình trước mặt. Bóng luôn ở phía bên kia Mặt Trời.",
-    "shadow_length": "Cắm một chiếc đũa xuống đất (hoặc dựng bút trên bàn cạnh đèn): đèn thấp thì bóng dài, đèn cao ngay trên đầu thì bóng ngắn — giống Mặt Trời sáng/chiều và buổi trưa."
+    "shadow_length": "Cắm một chiếc đũa xuống đất (hoặc dựng bút trên bàn cạnh đèn): đèn thấp thì bóng dài, đèn cao ngay trên đầu thì bóng ngắn — giống Mặt Trời sáng/chiều và buổi trưa.",
+    "map_opposite": "Dán bốn mảnh giấy Bắc – Nam – Đông – Tây lên bốn bức tường trong phòng. Chơi \"Thuyền trưởng ra lệnh\": “Đi 2 bước về phía Đông!” — con đi, rồi đổi vai.",
+    "map_direction": "Vẽ cùng con bản đồ khu nhà mình (Bắc ở trên): nhà, trường, chợ. Hỏi: “Chợ ở phía nào của nhà mình?”",
+    "map_walk": "Giấu một món đồ, rồi cho con tờ chỉ dẫn “3 bước về phía Bắc, 2 bước về phía Đông” để tìm kho báu."
   },
   "errorTags": {
     "add_forgot-carry": "Quên nhớ khi cộng",
@@ -307,7 +310,10 @@
     "area_shape": "Tô chưa thành một hình chữ nhật",
     "area_count": "Đếm sai số ô vuông (diện tích)",
     "shadow_side": "Nghĩ bóng đổ cùng phía với Mặt Trời",
-    "shadow_length": "Nhầm bóng dài (sáng, chiều) với bóng ngắn (trưa)"
+    "shadow_length": "Nhầm bóng dài (sáng, chiều) với bóng ngắn (trưa)",
+    "map_opposite": "Nhầm hướng ngược lại (Đông với Tây, Bắc với Nam)",
+    "map_direction": "Chưa xác định đúng phương hướng trên bản đồ",
+    "map_walk": "Đi theo chỉ dẫn trên bản đồ chưa đúng"
   },
   "studio": {
     "tab": "Soạn bài",

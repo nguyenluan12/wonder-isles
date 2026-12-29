@@ -277,7 +277,15 @@
     "shadowSun_afternoon": "Mặt Trời phía Tây",
     "shadowTime_morning": "Buổi sáng — bóng của {{name}}",
     "shadowTime_noon": "Buổi trưa — bóng của {{name}}",
-    "shadowTime_afternoon": "Buổi chiều — bóng của {{name}}"
+    "shadowTime_afternoon": "Buổi chiều — bóng của {{name}}",
+    "mapNorth": "Bắc",
+    "mapSouth": "Nam",
+    "mapEast": "Đông",
+    "mapWest": "Tây",
+    "mapLabel": "Bản đồ",
+    "mapCell": "Hàng {{r}}, cột {{c}}",
+    "mapStep": "{{n}} ô về phía {{dir}}",
+    "mapSide": "Phía {{dir}}"
   },
   "placement": {
     "title": "Kiểm tra hành trang!",
