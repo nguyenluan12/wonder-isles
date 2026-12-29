@@ -64,6 +64,10 @@ export function DevGallery() {
         <BuildDemo seed={2} hintLevel={0} />
         <BuildDemo seed={7} hintLevel={3} />
       </section>
+      <section className="dev-pu">
+        <h2>Đặt dấu câu</h2>
+        <PunctDemo />
+      </section>
       <section className="dev-gc">
         <h2>Vẽ theo mẫu</h2>
         <GridCopyDemo />
@@ -317,6 +321,13 @@ function BuildDemo({ seed, hintLevel }: { seed: number; hintLevel: 0 | 3 }) {
   const { Component } = getPlugin("shape-build");
   const item = shapeBuildItem("math.shapes", "choi", 5, mulberry32(seed));
   return <Component item={item} tier="choi" hintLevel={hintLevel} onAnswer={() => undefined} />;
+}
+
+function PunctDemo() {
+  const { Component } = getPlugin("punctuate");
+  const payload = { words: ["Mẹ", "ơi", "con", "đi", "học", "nhé", "Mẹ", "có", "nhớ", "con", "không"], marks: [null, ",", null, null, null, ".", null, null, null, null, "?"], palette: [".", ",", "?"] };
+  const item = { id: "dev.pu", skillId: "vi.sentences", tier: "tan", difficulty: 3, minigame: "punctuate", prompt: "?", hints: ["", "", ""], payload };
+  return <Component item={item as never} tier="tan" hintLevel={0} onAnswer={() => undefined} />;
 }
 
 function GridCopyDemo({ mirror }: { mirror?: boolean }) {

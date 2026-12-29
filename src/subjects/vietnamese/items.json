@@ -24907,5 +24907,351 @@
         }
       ]
     }
+  },
+  {
+    "id": "vi.tan.200",
+    "skillId": "vi.sentences",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "punctuate",
+    "prompt": "Chọn dấu câu rồi chạm vào chỗ trống sau chữ để đặt dấu cho đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc to cả câu: chỗ nào ngắt hơi, chỗ nào hết ý?",
+      "Câu reo lên vì vui thích thì cuối câu là dấu chấm than.",
+      "Đặt dấu chấm than sau chữ “quá”."
+    ],
+    "payload": {
+      "words": [
+        "Hôm",
+        "nay",
+        "trời",
+        "đẹp",
+        "quá"
+      ],
+      "marks": [
+        null,
+        null,
+        null,
+        null,
+        "!"
+      ],
+      "palette": [
+        ".",
+        "!",
+        "?"
+      ]
+    }
+  },
+  {
+    "id": "vi.tan.201",
+    "skillId": "vi.sentences",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "punctuate",
+    "prompt": "Chọn dấu câu rồi chạm vào chỗ trống sau chữ để đặt dấu cho đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc to cả câu: chỗ nào ngắt hơi, chỗ nào hết ý?",
+      "Câu hỏi thì cuối câu có dấu chấm hỏi.",
+      "Đặt dấu chấm hỏi sau chữ “gì”."
+    ],
+    "payload": {
+      "words": [
+        "Bạn",
+        "tên",
+        "là",
+        "gì"
+      ],
+      "marks": [
+        null,
+        null,
+        null,
+        "?"
+      ],
+      "palette": [
+        ".",
+        "?"
+      ]
+    }
+  },
+  {
+    "id": "vi.tan.202",
+    "skillId": "vi.sentences",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "punctuate",
+    "prompt": "Chọn dấu câu rồi chạm vào chỗ trống sau chữ để đặt dấu cho đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc to cả câu: chỗ nào ngắt hơi, chỗ nào hết ý?",
+      "Kể nhiều thứ liền nhau thì ngăn chúng bằng dấu phẩy.",
+      "Dấu phẩy sau “cam”, dấu chấm sau “chuối”."
+    ],
+    "payload": {
+      "words": [
+        "Em",
+        "thích",
+        "ăn",
+        "cam",
+        "xoài",
+        "và",
+        "chuối"
+      ],
+      "marks": [
+        null,
+        null,
+        null,
+        ",",
+        null,
+        null,
+        "."
+      ],
+      "palette": [
+        ".",
+        ",",
+        "?"
+      ]
+    }
+  },
+  {
+    "id": "vi.tan.203",
+    "skillId": "vi.sentences",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "punctuate",
+    "prompt": "Chọn dấu câu rồi chạm vào chỗ trống sau chữ để đặt dấu cho đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc to cả câu: chỗ nào ngắt hơi, chỗ nào hết ý?",
+      "Gọi “Mẹ ơi” xong thì ngắt bằng dấu phẩy. Chữ viết hoa “Mẹ” thứ hai cho biết câu mới bắt đầu.",
+      "Phẩy sau “ơi”, chấm sau “nhé”, chấm hỏi sau “không”."
+    ],
+    "payload": {
+      "words": [
+        "Mẹ",
+        "ơi",
+        "con",
+        "đi",
+        "học",
+        "nhé",
+        "Mẹ",
+        "có",
+        "nhớ",
+        "con",
+        "không"
+      ],
+      "marks": [
+        null,
+        ",",
+        null,
+        null,
+        null,
+        ".",
+        null,
+        null,
+        null,
+        null,
+        "?"
+      ],
+      "palette": [
+        ".",
+        ",",
+        "?"
+      ]
+    }
+  },
+  {
+    "id": "vi.tan.204",
+    "skillId": "vi.sentences",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "punctuate",
+    "prompt": "Chọn dấu câu rồi chạm vào chỗ trống sau chữ để đặt dấu cho đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc to cả câu: chỗ nào ngắt hơi, chỗ nào hết ý?",
+      "Bộ phận chỉ thời gian ở đầu câu (“Sáng nay”) được ngăn bằng dấu phẩy.",
+      "Phẩy sau “nay”, chấm sau “sớm”, phẩy sau “răng”, chấm sau “sáng”."
+    ],
+    "payload": {
+      "words": [
+        "Sáng",
+        "nay",
+        "em",
+        "dậy",
+        "sớm",
+        "Em",
+        "đánh",
+        "răng",
+        "rửa",
+        "mặt",
+        "rồi",
+        "ăn",
+        "sáng"
+      ],
+      "marks": [
+        null,
+        ",",
+        null,
+        null,
+        ".",
+        null,
+        null,
+        ",",
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "palette": [
+        ".",
+        ",",
+        "!"
+      ]
+    }
+  },
+  {
+    "id": "vi.tan.205",
+    "skillId": "vi.sentences",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "punctuate",
+    "prompt": "Chọn dấu câu rồi chạm vào chỗ trống sau chữ để đặt dấu cho đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc to cả câu: chỗ nào ngắt hơi, chỗ nào hết ý?",
+      "“Ôi” là tiếng reo, ngắt bằng dấu phẩy; câu reo kết thúc bằng dấu chấm than.",
+      "Phẩy sau “Ôi”, chấm than sau “quá”, chấm hỏi sau “thế”."
+    ],
+    "payload": {
+      "words": [
+        "Ôi",
+        "bông",
+        "hoa",
+        "đẹp",
+        "quá",
+        "Ai",
+        "trồng",
+        "hoa",
+        "này",
+        "thế"
+      ],
+      "marks": [
+        ",",
+        null,
+        null,
+        null,
+        "!",
+        null,
+        null,
+        null,
+        null,
+        "?"
+      ],
+      "palette": [
+        ".",
+        ",",
+        "?",
+        "!"
+      ]
+    }
+  },
+  {
+    "id": "vi.tan.206",
+    "skillId": "vi.sentences",
+    "tier": "tan",
+    "difficulty": 5,
+    "minigame": "punctuate",
+    "prompt": "Chọn dấu câu rồi chạm vào chỗ trống sau chữ để đặt dấu cho đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc to cả câu: chỗ nào ngắt hơi, chỗ nào hết ý?",
+      "Trước lời nói của ai đó ta đặt dấu hai chấm.",
+      "Hai chấm sau “em”, chấm sau “nhé”."
+    ],
+    "payload": {
+      "words": [
+        "Bố",
+        "dặn",
+        "em",
+        "Con",
+        "nhớ",
+        "đội",
+        "mũ",
+        "bảo",
+        "hiểm",
+        "nhé"
+      ],
+      "marks": [
+        null,
+        null,
+        ":",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "palette": [
+        ".",
+        ",",
+        ":"
+      ]
+    }
+  },
+  {
+    "id": "vi.tan.207",
+    "skillId": "vi.sentences",
+    "tier": "tan",
+    "difficulty": 5,
+    "minigame": "punctuate",
+    "prompt": "Chọn dấu câu rồi chạm vào chỗ trống sau chữ để đặt dấu cho đúng nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc to cả câu: chỗ nào ngắt hơi, chỗ nào hết ý?",
+      "Ba loại hoa kể liền nhau: giữa chúng là dấu phẩy.",
+      "Phẩy sau “hồng” và “cúc”, chấm sau “lan” và sau “thơm”."
+    ],
+    "payload": {
+      "words": [
+        "Trong",
+        "vườn",
+        "có",
+        "hoa",
+        "hồng",
+        "hoa",
+        "cúc",
+        "hoa",
+        "lan",
+        "Hoa",
+        "nào",
+        "cũng",
+        "thơm"
+      ],
+      "marks": [
+        null,
+        null,
+        null,
+        null,
+        ",",
+        null,
+        ",",
+        null,
+        ".",
+        null,
+        null,
+        null,
+        "."
+      ],
+      "palette": [
+        ".",
+        ",",
+        "?"
+      ]
+    }
   }
 ]

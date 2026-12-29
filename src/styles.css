@@ -2166,3 +2166,15 @@ button.gc-cell { cursor: pointer; }
 .gc-cell[data-hint="true"] { border-color: #f59e0b; animation: pi-glow 1s ease-in-out infinite; }
 button.gc-cell:disabled { cursor: default; }
 .grid-copy[data-done] .gc-grid { border-color: #16a34a; }
+/* Đặt dấu câu */
+.punctuate { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.pu-palette { display: flex; gap: 10px; }
+.pu-mark { width: 56px; height: 56px; border-radius: 14px; border: 3px solid #cbd5e1; background: #fff; font: inherit; font-size: 2rem; font-weight: 900; line-height: 1; color: #1e293b; cursor: pointer; }
+.pu-mark[aria-pressed="true"] { border-color: #f97316; background: #ffedd5; box-shadow: 0 0 0 3px #fdba74; }
+.pu-sentence { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 6px 4px; margin: 0; max-width: 640px; font-size: clamp(1.3rem, 5.5vw, 1.8rem); font-weight: 800; color: #0f172a; }
+.pu-word { display: inline-flex; align-items: flex-end; white-space: nowrap; }
+.pu-gap { min-width: 28px; height: 40px; margin-left: 2px; padding: 0 4px; border: 0; border-bottom: 3px dashed #94a3b8; background: transparent; font: inherit; font-size: 1.3em; line-height: 1; font-weight: 900; color: #dc2626; cursor: pointer; }
+.pu-gap[data-filled] { border-bottom-style: solid; border-bottom-color: #f97316; }
+.pu-gap[data-hint="true"] { background: #fef3c7; animation: pi-glow 1s ease-in-out infinite; }
+.pu-gap:disabled, .pu-mark:disabled { cursor: default; }
+.punctuate[data-done] .pu-gap[data-filled] { color: #16a34a; border-bottom-color: #16a34a; }

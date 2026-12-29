@@ -187,6 +187,25 @@ export const BodyMapPayloadSchema = z
   .object({ asks: z.array(z.enum(BODY_PART_IDS)).min(1).max(4), lang: z.enum(["vi-VN", "en-US"]).optional() })
   .refine((p) => new Set(p.asks).size === p.asks.length, "each part asked once");
 
+/** Các dấu câu bé đặt được trong "Đặt dấu câu". */
+export const PUNCT_MARKS = [".", ",", "?", "!", ":"] as const;
+const PunctMark = z.enum(PUNCT_MARKS);
+/**
+ * Đặt dấu câu: câu tách thành `words`; `marks[i]` là dấu đứng ngay sau `words[i]` (null = không có dấu).
+ * `palette`: 2–4 dấu bé chọn được, phải gồm mọi dấu có trong `marks`.
+ */
+export const PunctuatePayloadSchema = z
+  .object({
+    words: z.array(z.string().min(1).max(20)).min(2).max(14),
+    marks: z.array(PunctMark.nullable()),
+    palette: z.array(PunctMark).min(2).max(4),
+    /** "en-US": chữ trên màn bằng tiếng Anh (đảo Ngôn Từ). */
+    lang: SpeechLangSchema.optional(),
+  })
+  .refine((p) => p.marks.length === p.words.length, { message: "mỗi chữ một chỗ đặt dấu" })
+  .refine((p) => p.marks.some((m) => m !== null), { message: "cần ít nhất một dấu" })
+  .refine((p) => new Set(p.palette).size === p.palette.length && p.marks.every((m) => m === null || p.palette.includes(m)), { message: "bảng dấu gồm mọi dấu cần đặt, không trùng" });
+
 /**
  * Vẽ theo mẫu: lưới `cols`×`rows`, `cells` là các ô tô màu của mẫu. Thường: bé tô lưới trống cho giống mẫu.
  * `mirror`: một lưới có trục dọc ở giữa (`cols` chẵn), mẫu nằm ở nửa trái, bé tô nửa phải đối xứng qua trục.
@@ -699,4 +718,5 @@ export const PAYLOAD_SCHEMAS: Record<MiniGameType, z.ZodType> = {
   "word-search": WordSearchPayloadSchema,
   "ten-frame": TenFramePayloadSchema,
   "grid-copy": GridCopyPayloadSchema,
+  punctuate: PunctuatePayloadSchema,
 };

@@ -23,6 +23,7 @@ import { CODE_MS, CODE_STEP_MS } from "./code-path";
 import { WS_MS } from "./word-search";
 import { FRAME_MS } from "./ten-frame";
 import { GC_MS } from "./grid-copy";
+import { PUNCT_MS } from "./punctuate";
 import { BODY_PARTS } from "../content/body";
 import { validateItem } from "../content/validate";
 import { getPlugin } from "./registry";
@@ -2208,5 +2209,44 @@ describe("grid-copy", () => {
     expect(schema.safeParse({ cols: 3, rows: 3, cells: [[3, 0]] }).success).toBe(false);
     expect(schema.safeParse({ cols: 4, rows: 2, cells: [[0, 2]], mirror: true }).success).toBe(false);
     expect(schema.safeParse({ cols: 3, rows: 2, cells: [[0, 0]], mirror: true }).success).toBe(false);
+  });
+});
+
+describe("punctuate", () => {
+  const payload = { words: ["Mẹ", "ơi", "con", "đi", "học", "nhé", "Mẹ", "có", "nhớ", "con", "không"], marks: [null, ",", null, null, null, ".", null, null, null, null, "?"], palette: [".", ",", "?"] };
+  const gap = (i: number) => screen.getByRole("button", { name: new RegExp(`^Chỗ sau “${payload.words[i]}”`) });
+  const mark = (name: string) => screen.getByRole("button", { name });
+
+  it("pick a mark, tap a gap to place it, tap again to clear; Xong checks every gap", () => {
+    vi.useFakeTimers();
+    const { onAnswer } = renderPlugin(makeItem("punctuate", payload));
+    expect(screen.getAllByRole("button", { name: /^Chỗ sau/ })).toHaveLength(11);
+    fireEvent.click(mark("Dấu chấm"));
+    fireEvent.click(gap(5));
+    expect(gap(5)).toHaveTextContent(".");
+    fireEvent.click(gap(10));
+    fireEvent.click(screen.getByRole("button", { name: "Xong" }));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "punct.miss" });
+    fireEvent.click(gap(10));
+    expect(gap(10)).not.toHaveTextContent(".");
+    fireEvent.click(mark("Dấu chấm hỏi"));
+    fireEvent.click(gap(10));
+    fireEvent.click(mark("Dấu phẩy"));
+    fireEvent.click(gap(1));
+    fireEvent.click(screen.getByRole("button", { name: "Xong" }));
+    act(() => vi.advanceTimersByTime(PUNCT_MS));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: true });
+  });
+
+  it("lights a gap to fix at hint 3, speaks English, and refuses a mark missing from the palette", () => {
+    renderPlugin(makeItem("punctuate", payload), 3);
+    expect(gap(1)).toHaveAttribute("data-hint", "true");
+    cleanup();
+    renderPlugin(makeItem("punctuate", { words: ["I", "like", "cats"], marks: [null, null, "."], palette: [".", "?"], lang: "en-US" }));
+    expect(screen.getByRole("button", { name: "Full stop" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^After “cats”/ })).toBeInTheDocument();
+    const schema = getPlugin("punctuate").payloadSchema;
+    expect(schema.safeParse({ ...payload, palette: [".", ","] }).success).toBe(false);
+    expect(schema.safeParse({ ...payload, marks: payload.marks.slice(1) }).success).toBe(false);
   });
 });

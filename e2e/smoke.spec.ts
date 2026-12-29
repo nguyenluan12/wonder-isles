@@ -91,6 +91,21 @@ async function answerUntil(page: Page, done: () => Promise<boolean>, maxTaps = 8
       await page.waitForTimeout(150);
       continue;
     }
+    const punct = page.locator(".punctuate:not([data-done])").first();
+    if (await punct.isVisible().catch(() => false)) {
+      // data-next="i:dấu": chỗ (đếm từ 0) cần sửa và dấu đúng (rỗng = bỏ dấu); trống thì bấm Xong.
+      const want = await punct.getAttribute("data-next");
+      if (want) {
+        const [i, mark] = want.split(":");
+        const gaps = punct.locator(".pu-gap");
+        const current = (await gaps.nth(Number(i)).textContent()) ?? "";
+        if (mark) await punct.locator(".pu-mark", { hasText: mark }).first().click({ timeout: 2000 }).catch(() => {});
+        else await punct.locator(".pu-mark", { hasText: current }).first().click({ timeout: 2000 }).catch(() => {});
+        await gaps.nth(Number(i)).click({ timeout: 2000 }).catch(() => {});
+      } else await punct.locator(".btn-primary").click({ timeout: 2000 }).catch(() => {});
+      await page.waitForTimeout(100);
+      continue;
+    }
     const copy = page.locator(".grid-copy:not([data-done])").first();
     if (await copy.isVisible().catch(() => false)) {
       // data-next="r,c": ô cần tô/bỏ tô tiếp theo (đếm từ 0); trống thì bấm Xong.
@@ -505,6 +520,30 @@ test("an 8-year-old in Vườn Nhiệt Độ meets the penguin and reads a therm
   await page.getByRole("button", { name: "23", exact: true }).click();
   await page.getByRole("button", { name: "26", exact: true }).click();
   await expect(next).toBeVisible();
+});
+
+test("an 8-year-old in Phố Từ Ngữ orders a sentence, then puts a comma and a full stop in a list of fruit", async ({ page }) => {
+  await restoreChild(page, "Hà", 8, ["lang-chu-cai"]);
+  await page.getByRole("button", { name: /Đảo Chữ Việt/ }).click();
+  await page.getByRole("button", { name: /Phố Từ Ngữ/ }).click();
+  await listenToStory(page, "Phố Từ Ngữ");
+  await page.getByRole("button", { name: "Khám phá" }).click();
+  const next = page.getByRole("button", { name: /^Tiếp ▶/ });
+  await expect(next).toBeVisible();
+  while (await next.isVisible()) await next.click();
+  for (const w of ["Em", "đi", "học", "đúng", "giờ", "."]) await page.getByRole("button", { name: w, exact: true }).click();
+  await expect(next).toBeVisible();
+  while (await next.isVisible()) await next.click();
+  // Em thích ăn cam, xoài và chuối. — chỉ đặt dấu chấm thì chưa đủ.
+  const gap = (w: string) => page.getByRole("button", { name: new RegExp(`^Chỗ sau “${w}”`) });
+  await page.getByRole("button", { name: "Dấu chấm", exact: true }).click();
+  await gap("chuối").click();
+  await page.getByRole("button", { name: "Xong" }).click();
+  await expect(page.getByRole("button", { name: "Dấu phẩy", exact: true })).toBeEnabled();
+  await page.getByRole("button", { name: "Dấu phẩy", exact: true }).click();
+  await gap("cam").click();
+  await page.getByRole("button", { name: "Xong" }).click();
+  await expect(page.getByRole("heading", { name: "Khám phá xong!" })).toBeVisible();
 });
 
 test("a 9-year-old in Vườn Thú hunts for animal words in a letter grid", async ({ page }) => {

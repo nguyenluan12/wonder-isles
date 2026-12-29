@@ -518,6 +518,52 @@
             "lang": "vi-VN"
           }
         }
+      },
+      {
+        "type": "say",
+        "text": "Dấu câu giúp người đọc biết chỗ ngắt hơi: hết ý thì dấu chấm, hỏi thì dấu chấm hỏi, kể nhiều thứ liền nhau thì dấu phẩy."
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.pho-tu-ngu.tan.punct",
+          "skillId": "vi.sentences",
+          "tier": "tan",
+          "difficulty": 2,
+          "minigame": "punctuate",
+          "prompt": "Chọn dấu câu rồi chạm vào chỗ trống sau chữ để đặt dấu cho đúng nhé!",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Đọc to cả câu: chỗ nào ngắt hơi, chỗ nào hết ý?",
+            "Kể nhiều thứ liền nhau thì ngăn chúng bằng dấu phẩy.",
+            "Dấu phẩy sau “cam”, dấu chấm sau “chuối”."
+          ],
+          "payload": {
+            "words": [
+              "Em",
+              "thích",
+              "ăn",
+              "cam",
+              "xoài",
+              "và",
+              "chuối"
+            ],
+            "marks": [
+              null,
+              null,
+              null,
+              ",",
+              null,
+              null,
+              "."
+            ],
+            "palette": [
+              ".",
+              ",",
+              "?"
+            ]
+          }
+        }
       }
     ]
   },

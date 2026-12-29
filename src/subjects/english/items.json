@@ -24442,5 +24442,167 @@
       "target": 12,
       "lang": "en-US"
     }
+  },
+  {
+    "id": "en.tan.234",
+    "skillId": "en.school",
+    "tier": "tan",
+    "difficulty": 2,
+    "minigame": "punctuate",
+    "prompt": "Choose a mark, then tap the gap after a word to put it there!",
+    "promptLang": "en-US",
+    "hints": [
+      "Read the sentence aloud: where do you stop?",
+      "A question ends with a question mark. A sentence that tells something ends with a full stop.",
+      "Put a question mark after “name”."
+    ],
+    "payload": {
+      "words": [
+        "What",
+        "is",
+        "your",
+        "name"
+      ],
+      "marks": [
+        null,
+        null,
+        null,
+        "?"
+      ],
+      "palette": [
+        ".",
+        "?"
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.tan.235",
+    "skillId": "en.school",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "punctuate",
+    "prompt": "Choose a mark, then tap the gap after a word to put it there!",
+    "promptLang": "en-US",
+    "hints": [
+      "Read the sentence aloud: where do you stop?",
+      "A question ends with a question mark. A sentence that tells something ends with a full stop.",
+      "Comma after “pen”, full stop after “bag”."
+    ],
+    "payload": {
+      "words": [
+        "I",
+        "have",
+        "a",
+        "pen",
+        "a",
+        "book",
+        "and",
+        "a",
+        "bag"
+      ],
+      "marks": [
+        null,
+        null,
+        null,
+        ",",
+        null,
+        null,
+        null,
+        null,
+        "."
+      ],
+      "palette": [
+        ".",
+        ",",
+        "?"
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.tan.236",
+    "skillId": "en.animals",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "punctuate",
+    "prompt": "Choose a mark, then tap the gap after a word to put it there!",
+    "promptLang": "en-US",
+    "hints": [
+      "Read the sentence aloud: where do you stop?",
+      "A question ends with a question mark. A sentence that tells something ends with a full stop.",
+      "Question mark after “swim”, comma after “Yes”, full stop after “can”."
+    ],
+    "payload": {
+      "words": [
+        "Can",
+        "a",
+        "fish",
+        "swim",
+        "Yes",
+        "it",
+        "can"
+      ],
+      "marks": [
+        null,
+        null,
+        null,
+        "?",
+        ",",
+        null,
+        "."
+      ],
+      "palette": [
+        ".",
+        ",",
+        "?"
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.tan.237",
+    "skillId": "en.vocab",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "punctuate",
+    "prompt": "Choose a mark, then tap the gap after a word to put it there!",
+    "promptLang": "en-US",
+    "hints": [
+      "Read the sentence aloud: where do you stop?",
+      "A question ends with a question mark. A sentence that tells something ends with a full stop.",
+      "Comma after “Wow”, exclamation mark after “cake”, question mark after “me”."
+    ],
+    "payload": {
+      "words": [
+        "Wow",
+        "what",
+        "a",
+        "big",
+        "cake",
+        "Is",
+        "it",
+        "for",
+        "me"
+      ],
+      "marks": [
+        ",",
+        null,
+        null,
+        null,
+        "!",
+        null,
+        null,
+        null,
+        "?"
+      ],
+      "palette": [
+        ".",
+        ",",
+        "?",
+        "!"
+      ],
+      "lang": "en-US"
+    }
   }
 ]
