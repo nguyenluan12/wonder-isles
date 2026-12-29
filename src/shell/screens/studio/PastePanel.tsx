@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { CUSTOM_KINDS, parsePastedQuestions, type CustomQuestion } from "../../../content/custom";
+import { KIND_GROUPS, parsePastedQuestions, type CustomQuestion } from "../../../content/custom";
 import { withPictures } from "./pictures";
 
 /** Dán nhiều câu một lần — đọc thử ngay khi gõ, báo dòng chưa đọc được. */
@@ -12,13 +12,18 @@ export function PastePanel({ set, onAdd }: { set: { setId: string; setName: stri
     <details className="studio-paste">
       <summary>{t("studio.paste")}</summary>
       <p>{t("studio.pasteHelp")}</p>
-      <ul className="paste-examples">
-        {[...CUSTOM_KINDS, "passage", "lang"].map((k) => (
-          <li key={k}>
-            <code>{t(`studio.pasteEx_${k}`)}</code>
-          </li>
-        ))}
-      </ul>
+      {[...KIND_GROUPS.map((g) => ({ id: g.id as string, keys: g.kinds as readonly string[] })), { id: "more", keys: ["passage", "lang"] }].map((g) => (
+        <div key={g.id} className="paste-group">
+          <p className="kind-group-title">{t(`studio.kindGroup_${g.id}`)}</p>
+          <ul className="paste-examples">
+            {g.keys.map((k) => (
+              <li key={k}>
+                <code>{t(`studio.pasteEx_${k}`)}</code>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
       <label>
         {t("studio.pasteLabel")}
         <textarea rows={6} value={text} onChange={(e) => setText(e.target.value)} />
