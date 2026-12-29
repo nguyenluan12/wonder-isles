@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { questionProblem } from "../../../content/custom";
-import { CLOCK_SKILL, MATH_LEVELS, mathQuestions, MONEY_SKILL, RULER_SKILL } from "./mathSet";
+import { BALANCE_SKILL, CLOCK_SKILL, MATH_LEVELS, mathQuestions, MONEY_SKILL, RULER_SKILL } from "./mathSet";
 
 describe("mathQuestions", () => {
   it("makes ready-to-play number questions at the chosen level, all different", () => {
@@ -77,6 +77,20 @@ describe("mathQuestions", () => {
     expect(hard.some((q) => q.money!.price > 50000)).toBe(true);
     expect(hard.every((q) => questionProblem({ id: "x", ...q }) === null)).toBe(true);
     expect(new Set(hard.map((q) => q.money!.price)).size).toBe(10);
+  });
+
+  it("makes balance questions: kilograms at the first levels, grams for the top ones, never the same thing and mass twice", () => {
+    const easy = mathQuestions({ skillId: BALANCE_SKILL, level: 0, count: 6, kind: "number", seed: 5 });
+    expect(easy).toHaveLength(6);
+    for (const q of easy) {
+      expect(q).toMatchObject({ kind: "balance", answers: [], balance: { unit: "kg" } });
+      expect(q.image).toBeTruthy();
+      expect(questionProblem({ id: "x", ...q })).toBeNull();
+    }
+    const hard = mathQuestions({ skillId: BALANCE_SKILL, level: 4, count: 8, kind: "choice", seed: 5 });
+    expect(hard.every((q) => q.balance!.unit === "g" && questionProblem({ id: "x", ...q }) === null)).toBe(true);
+    const keys = hard.map((q) => `${q.image}:${q.balance!.mass}`);
+    expect(new Set(keys).size).toBe(keys.length);
   });
 
   it("makes clock questions: whole hours with the short hand first, both hands to five minutes at the top level", () => {

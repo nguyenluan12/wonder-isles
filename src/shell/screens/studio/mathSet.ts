@@ -7,6 +7,8 @@ import { RULER_THINGS, rulerPrompt } from "../../../content/ruler";
 import { moneyText } from "../../../content/money";
 import { walletFor } from "../../../content/custom";
 import { clockPrompt } from "../../../content/clock";
+import { balanceItem } from "../../../subjects/math/balance";
+import type { BalanceScalePayload } from "../../../content/types";
 
 /** Các mức đề Toán tự động, từ dễ tới khó (dải tuổi + độ khó của bộ sinh). */
 export const MATH_LEVELS: readonly { key: string; tier: Tier; difficulty: Difficulty }[] = [
@@ -42,6 +44,24 @@ function rulerQuestions(level: number, count: number, seed: number): Omit<Custom
 /** Lựa chọn "Chỉnh đồng hồ": sinh câu `clock` (bé đặt kim trên máy, phiếu in có mặt đồng hồ trống để vẽ kim). */
 export const CLOCK_SKILL = "clock";
 export const MONEY_SKILL = "money";
+/** Lựa chọn "Cân đĩa": câu `balance` từ bộ sinh của Toán (mức 1–3 theo kg, mức 4–5 theo g). */
+export const BALANCE_SKILL = "balance";
+
+function balanceQuestions(level: number, count: number, seed: number): Omit<CustomQuestion, "id">[] {
+  const { tier, difficulty } = MATH_LEVELS[level] ?? MATH_LEVELS[0]!;
+  const rng = mulberry32(seed ^ 0x6261);
+  const out: Omit<CustomQuestion, "id">[] = [];
+  const seen = new Set<string>();
+  for (let tries = 0; out.length < count && tries < count * 40; tries++) {
+    const item = balanceItem("math.length", tier, difficulty, rng);
+    const { object, unit, weights } = item.payload as BalanceScalePayload;
+    const key = `${object.asset}:${object.mass}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push({ kind: "balance", prompt: item.prompt, answers: [], image: object.asset, balance: { mass: object.mass, unit, weights: [...weights] } });
+  }
+  return out;
+}
 
 const GOODS = [
   { asset: "candy", name: "gói kẹo" },
@@ -104,6 +124,7 @@ export function mathQuestions({ skillId, level, count, kind, seed }: MathRequest
   if (skillId === RULER_SKILL) return rulerQuestions(level, count, seed);
   if (skillId === CLOCK_SKILL) return clockQuestions(level, count, seed);
   if (skillId === MONEY_SKILL) return moneyQuestions(level, count, seed);
+  if (skillId === BALANCE_SKILL) return balanceQuestions(level, count, seed);
   const { tier, difficulty } = MATH_LEVELS[level] ?? MATH_LEVELS[0]!;
   const rng = mulberry32(seed ^ 0x6d61);
   // Phiếu in dồn câu thước xuống cuối — đề trên máy thì trộn lại để câu thước nằm xen giữa.

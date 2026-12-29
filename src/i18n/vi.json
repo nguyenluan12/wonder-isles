@@ -747,7 +747,8 @@
     "balanceMass": "Vật nặng:",
     "balanceUnit": "Đơn vị:",
     "balanceWeights": "Các quả cân (ngăn bằng dấu phẩy):",
-    "balanceSheet": "Đánh dấu các quả cân cần đặt lên đĩa:"
+    "balanceSheet": "Đánh dấu các quả cân cần đặt lên đĩa:",
+    "mathBalance": "Cân đĩa"
   },
   "badges": {
     "title": "Bộ sưu tập huy hiệu",
