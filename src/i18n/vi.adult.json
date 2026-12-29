@@ -688,7 +688,10 @@
     "mapStepN": "Chặng {{n}} — số ô:",
     "mapStepDir": "Chặng {{n}} — về phía:",
     "mapAddStep": "+ Thêm chặng",
-    "mapRemoveStep": "− Bớt chặng"
+    "mapRemoveStep": "− Bớt chặng",
+    "mapHeadName": "Tên nơi",
+    "mapHeadRow": "Hàng",
+    "mapHeadCol": "Cột"
   },
   "guide": {
     "title": "Góc phụ huynh có gì?",

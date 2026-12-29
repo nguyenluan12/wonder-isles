@@ -3,7 +3,7 @@ import { areaOk, type CustomMap, MAP_PLACES_MAX, mapOk, BODY_MAX, chartDefaultSt
 import { GRAPH_MAX } from "../../../content/payloads";
 import { PLACE_IDS, PLACES, SPOTS, type PlaceId, type Spot } from "../../../content/place";
 import { BODY_PARTS } from "../../../content/body";
-import { useState, type CSSProperties } from "react";
+import { useState, type CSSProperties, Fragment } from "react";
 import { TRACE_DIGITS, TRACE_ENGLISH_EXTRA, TRACE_ENGLISH_UPPER, TRACE_LETTERS, TRACE_UPPER } from "../../../content/letters";
 import { LetterGlyph } from "../TracingSheet";
 import { useTranslation } from "react-i18next";
@@ -733,16 +733,30 @@ function MapFields({ draft, setDraft, question }: { draft: Draft; setDraft(d: Dr
         {select(t("studio.mapCols"), m.cols, nums(6).slice(2).map((o) => o), (cols) => set({ cols }))}
         {select(t("studio.mapRows"), m.rows, nums(6).slice(2), (rows) => set({ rows }))}
       </div>
-      {m.places.map((p, i) => (
-        <div key={i} className="studio-ruler">
-          <label>
-            {t("studio.mapPlaceName", { n: i + 1 })}
-            <input type="text" value={p.name} maxLength={30} onChange={(e) => setPlace(i, { name: e.target.value })} />
-          </label>
-          {select(t("studio.mapPlaceRow", { n: i + 1 }), p.at[0] + 1, nums(m.rows), (r) => setPlace(i, { at: [r - 1, p.at[1]] }))}
-          {select(t("studio.mapPlaceCol", { n: i + 1 }), p.at[1] + 1, nums(m.cols), (c) => setPlace(i, { at: [p.at[0], c - 1] }))}
-        </div>
-      ))}
+      <div className="studio-map-places">
+        <span aria-hidden="true">{t("studio.mapHeadName")}</span>
+        <span aria-hidden="true">{t("studio.mapHeadRow")}</span>
+        <span aria-hidden="true">{t("studio.mapHeadCol")}</span>
+        {m.places.map((p, i) => (
+          <Fragment key={i}>
+            <input type="text" aria-label={t("studio.mapPlaceName", { n: i + 1 })} value={p.name} maxLength={30} onChange={(e) => setPlace(i, { name: e.target.value })} />
+            <select aria-label={t("studio.mapPlaceRow", { n: i + 1 })} value={p.at[0] + 1} onChange={(e) => setPlace(i, { at: [Number(e.target.value) - 1, p.at[1]] })}>
+              {nums(m.rows).map((o) => (
+                <option key={o.v} value={o.v}>
+                  {o.text}
+                </option>
+              ))}
+            </select>
+            <select aria-label={t("studio.mapPlaceCol", { n: i + 1 })} value={p.at[1] + 1} onChange={(e) => setPlace(i, { at: [p.at[0], Number(e.target.value) - 1] })}>
+              {nums(m.cols).map((o) => (
+                <option key={o.v} value={o.v}>
+                  {o.text}
+                </option>
+              ))}
+            </select>
+          </Fragment>
+        ))}
+      </div>
       <div className="studio-row-buttons">
         {m.places.length < MAP_PLACES_MAX && (
           <button type="button" className="btn btn-ghost" onClick={() => set({ places: [...m.places, { name: "", at: [0, m.cols - 1] }] })}>

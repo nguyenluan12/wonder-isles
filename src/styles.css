@@ -1910,6 +1910,10 @@ button.room-item:hover { transform: translate(-50%, -100%) scale(1.06); }
 .studio-body-parts [aria-pressed="true"] { border-color: #7c3aed; background: #f5f3ff; font-weight: 700; }
 .studio-body-n { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #7c3aed; color: #fff; font-size: 0.75rem; }
 .sheet-body-art { width: 90px; height: 150px; flex-shrink: 0; }
+.studio-map-places { display: grid; grid-template-columns: minmax(0, 1fr) 4.2rem 4.2rem; gap: 6px 8px; align-items: center; }
+.studio-map-places > span { font-weight: 800; font-size: 0.85rem; }
+.studio-map-places input, .studio-map-places select { min-width: 0; width: 100%; box-sizing: border-box; }
+.studio-map-places select { min-height: 40px; font: inherit; border-radius: 10px; }
 .sheet-map { border-collapse: collapse; margin: 6px 0; }
 .sheet-map td { width: 4.2rem; height: 2.4rem; border: 1px solid #64748b; text-align: center; font-size: 0.75rem; font-weight: 700; }
 .sheet-area { display: grid; width: max-content; margin: 6px 0; border: 1px solid #334155; }
