@@ -383,6 +383,35 @@
             "answerId": "banana"
           }
         }
+      },
+      {
+        "type": "say",
+        "text": "Mỗi từ có một hay nhiều tiếng. Mình vỗ tay mỗi tiếng một cái nhé: “quả — chuối” là hai cái vỗ!"
+      },
+      {
+        "type": "try",
+        "item": {
+          "id": "lesson.pho-tu-ngu.mam.clap",
+          "skillId": "vi.words",
+          "tier": "mam",
+          "difficulty": 1,
+          "minigame": "clap-syllables",
+          "prompt": "Nghe từ “quả bóng bay” rồi vỗ tay mỗi tiếng một cái nhé!",
+          "promptLang": "vi-VN",
+          "hints": [
+            "Nói thật chậm, mỗi lần mở miệng là một tiếng.",
+            "Đặt tay dưới cằm, nói “quả bóng bay”: cằm hạ xuống mấy lần?",
+            "“quả bóng bay” có 3 tiếng: quả — bóng — bay. Vỗ 3 cái rồi bấm Xong."
+          ],
+          "payload": {
+            "parts": [
+              "quả",
+              "bóng",
+              "bay"
+            ],
+            "asset": "balloon"
+          }
+        }
       }
     ]
   },

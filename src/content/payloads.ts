@@ -109,6 +109,16 @@ export const MeltLabPayloadSchema = z.object({
   misconceptionTag: z.string().min(1).optional(),
 });
 
+/**
+ * Vỗ tay theo tiếng: từ/cụm từ tách sẵn thành tiếng (`parts`, 1–6); bé nghe rồi vỗ mỗi tiếng một lần.
+ * Tiếng Việt viết cách nhau ("quả bóng bay"); tiếng Anh viết liền ("elephant") — `parts` là âm tiết ("el", "e", "phant").
+ */
+export const ClapSyllablesPayloadSchema = z.object({
+  parts: z.array(z.string().min(1).max(12)).min(1).max(6),
+  asset: z.string().min(1).optional(),
+  lang: SpeechLangSchema.optional(),
+});
+
 /** Thí nghiệm thấm nước: nhỏ nước lên vật — vật thấm (`absorbs`) hay nước đọng thành giọt. Đoán sai → `misconceptionTag` hoặc `absorb.guess`. */
 export const AbsorbLabPayloadSchema = z.object({
   object: z.object({ asset: z.string().min(1), name: z.string().min(1) }),
@@ -727,4 +737,5 @@ export const PAYLOAD_SCHEMAS: Record<MiniGameType, z.ZodType> = {
   "grid-copy": GridCopyPayloadSchema,
   punctuate: PunctuatePayloadSchema,
   "absorb-lab": AbsorbLabPayloadSchema,
+  "clap-syllables": ClapSyllablesPayloadSchema,
 };

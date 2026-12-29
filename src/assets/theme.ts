@@ -586,6 +586,7 @@ export const THEME: Record<string, AssetDef> = {
   "kt-apple": { emoji: "🍎", label: "quả táo" },
   "ui-piggy": { emoji: "🐷", label: "heo đất" },
   "ui-paint": { emoji: "🖌️", label: "trang trí" },
+  "ui-clap": { emoji: "👏", label: "vỗ tay" },
   "ui-box": { emoji: "📦", label: "kho đồ" },
   "ui-hammer": { emoji: "🔨", label: "xây nhà" },
   "ui-lock": { emoji: "🔒", label: "đang khóa" },

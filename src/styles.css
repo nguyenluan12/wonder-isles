@@ -2186,3 +2186,18 @@ button.gc-cell:disabled { cursor: default; }
 .absorb-drop { position: absolute; left: calc(50% - 9px); top: 46px; width: 18px; height: 22px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: #3b82f6; box-shadow: inset -3px -3px 0 #1d4ed855; }
 .absorb-object { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: inline-block; }
 .absorb-wet { position: absolute; left: 30%; top: 8%; width: 40%; height: 40%; border-radius: 50%; background: radial-gradient(#1e3a8a66, #1e3a8a00 70%); pointer-events: none; }
+/* Vỗ tay theo tiếng */
+.clap-syllables { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.cs-word { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.cs-text { margin: 0; display: flex; gap: 10px; font-size: clamp(1.6rem, 7vw, 2.4rem); font-weight: 900; color: #0f172a; }
+.cs-part { padding: 2px 12px; border-radius: 12px; background: #fef3c7; border: 2px dashed #f59e0b; }
+.cs-beads { display: flex; gap: 8px; min-height: 28px; }
+.cs-bead { width: 26px; height: 26px; border-radius: 50%; background: #e2e8f0; border: 2px solid #cbd5e1; }
+.cs-bead[data-on] { background: #f97316; border-color: #c2410c; }
+.cs-count { margin: 0; font-weight: 800; color: #0c4a6e; }
+.cs-controls { display: flex; align-items: center; gap: 18px; }
+.cs-drum { width: 110px; height: 110px; border-radius: 50%; border: 5px solid #f59e0b; background: radial-gradient(#fff7ed, #fed7aa); display: grid; place-items: center; cursor: pointer; box-shadow: 0 6px 0 #c2410c; }
+.cs-drum:active { transform: translateY(4px); box-shadow: 0 2px 0 #c2410c; }
+.cs-less { width: 52px; height: 52px; border-radius: 50%; border: 3px solid #cbd5e1; background: #fff; font: inherit; font-size: 1.8rem; font-weight: 900; cursor: pointer; }
+.cs-drum:disabled, .cs-less:disabled { cursor: default; opacity: 0.6; }
+.clap-syllables[data-done] .cs-bead[data-on] { background: #16a34a; border-color: #15803d; }

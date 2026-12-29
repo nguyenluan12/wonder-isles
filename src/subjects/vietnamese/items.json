@@ -25253,5 +25253,263 @@
         "?"
       ]
     }
+  },
+  {
+    "id": "vi.mam.172",
+    "skillId": "vi.words",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "clap-syllables",
+    "prompt": "Nghe từ “mèo” rồi vỗ tay mỗi tiếng một cái nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nói thật chậm, mỗi lần mở miệng là một tiếng.",
+      "Đặt tay dưới cằm, nói “mèo”: cằm hạ xuống mấy lần?",
+      "“mèo” có 1 tiếng: mèo. Vỗ 1 cái rồi bấm Xong."
+    ],
+    "payload": {
+      "parts": [
+        "mèo"
+      ],
+      "asset": "cat"
+    }
+  },
+  {
+    "id": "vi.mam.173",
+    "skillId": "vi.words",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "clap-syllables",
+    "prompt": "Nghe từ “con cá” rồi vỗ tay mỗi tiếng một cái nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nói thật chậm, mỗi lần mở miệng là một tiếng.",
+      "Đặt tay dưới cằm, nói “con cá”: cằm hạ xuống mấy lần?",
+      "“con cá” có 2 tiếng: con — cá. Vỗ 2 cái rồi bấm Xong."
+    ],
+    "payload": {
+      "parts": [
+        "con",
+        "cá"
+      ],
+      "asset": "fish"
+    }
+  },
+  {
+    "id": "vi.mam.174",
+    "skillId": "vi.words",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "clap-syllables",
+    "prompt": "Nghe từ “quả chuối” rồi vỗ tay mỗi tiếng một cái nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nói thật chậm, mỗi lần mở miệng là một tiếng.",
+      "Đặt tay dưới cằm, nói “quả chuối”: cằm hạ xuống mấy lần?",
+      "“quả chuối” có 2 tiếng: quả — chuối. Vỗ 2 cái rồi bấm Xong."
+    ],
+    "payload": {
+      "parts": [
+        "quả",
+        "chuối"
+      ],
+      "asset": "banana"
+    }
+  },
+  {
+    "id": "vi.mam.175",
+    "skillId": "vi.words",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "clap-syllables",
+    "prompt": "Nghe từ “con vịt” rồi vỗ tay mỗi tiếng một cái nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nói thật chậm, mỗi lần mở miệng là một tiếng.",
+      "Đặt tay dưới cằm, nói “con vịt”: cằm hạ xuống mấy lần?",
+      "“con vịt” có 2 tiếng: con — vịt. Vỗ 2 cái rồi bấm Xong."
+    ],
+    "payload": {
+      "parts": [
+        "con",
+        "vịt"
+      ],
+      "asset": "duck"
+    }
+  },
+  {
+    "id": "vi.mam.176",
+    "skillId": "vi.words",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "clap-syllables",
+    "prompt": "Nghe từ “quả bóng bay” rồi vỗ tay mỗi tiếng một cái nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nói thật chậm, mỗi lần mở miệng là một tiếng.",
+      "Đặt tay dưới cằm, nói “quả bóng bay”: cằm hạ xuống mấy lần?",
+      "“quả bóng bay” có 3 tiếng: quả — bóng — bay. Vỗ 3 cái rồi bấm Xong."
+    ],
+    "payload": {
+      "parts": [
+        "quả",
+        "bóng",
+        "bay"
+      ],
+      "asset": "balloon"
+    }
+  },
+  {
+    "id": "vi.mam.177",
+    "skillId": "vi.words",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "clap-syllables",
+    "prompt": "Nghe từ “con bướm” rồi vỗ tay mỗi tiếng một cái nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nói thật chậm, mỗi lần mở miệng là một tiếng.",
+      "Đặt tay dưới cằm, nói “con bướm”: cằm hạ xuống mấy lần?",
+      "“con bướm” có 2 tiếng: con — bướm. Vỗ 2 cái rồi bấm Xong."
+    ],
+    "payload": {
+      "parts": [
+        "con",
+        "bướm"
+      ],
+      "asset": "butterfly"
+    }
+  },
+  {
+    "id": "vi.mam.178",
+    "skillId": "vi.words",
+    "tier": "mam",
+    "difficulty": 4,
+    "minigame": "clap-syllables",
+    "prompt": "Nghe từ “ông mặt trời” rồi vỗ tay mỗi tiếng một cái nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nói thật chậm, mỗi lần mở miệng là một tiếng.",
+      "Đặt tay dưới cằm, nói “ông mặt trời”: cằm hạ xuống mấy lần?",
+      "“ông mặt trời” có 3 tiếng: ông — mặt — trời. Vỗ 3 cái rồi bấm Xong."
+    ],
+    "payload": {
+      "parts": [
+        "ông",
+        "mặt",
+        "trời"
+      ],
+      "asset": "sun"
+    }
+  },
+  {
+    "id": "vi.mam.179",
+    "skillId": "vi.words",
+    "tier": "mam",
+    "difficulty": 4,
+    "minigame": "clap-syllables",
+    "prompt": "Nghe từ “quả dưa hấu” rồi vỗ tay mỗi tiếng một cái nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nói thật chậm, mỗi lần mở miệng là một tiếng.",
+      "Đặt tay dưới cằm, nói “quả dưa hấu”: cằm hạ xuống mấy lần?",
+      "“quả dưa hấu” có 3 tiếng: quả — dưa — hấu. Vỗ 3 cái rồi bấm Xong."
+    ],
+    "payload": {
+      "parts": [
+        "quả",
+        "dưa",
+        "hấu"
+      ],
+      "asset": "watermelon"
+    }
+  },
+  {
+    "id": "vi.choi.202",
+    "skillId": "vi.words",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "clap-syllables",
+    "prompt": "Nghe từ “con voi con” rồi vỗ tay mỗi tiếng một cái nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nói thật chậm, mỗi lần mở miệng là một tiếng.",
+      "Đặt tay dưới cằm, nói “con voi con”: cằm hạ xuống mấy lần?",
+      "“con voi con” có 3 tiếng: con — voi — con. Vỗ 3 cái rồi bấm Xong."
+    ],
+    "payload": {
+      "parts": [
+        "con",
+        "voi",
+        "con"
+      ],
+      "asset": "elephant"
+    }
+  },
+  {
+    "id": "vi.choi.203",
+    "skillId": "vi.words",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "clap-syllables",
+    "prompt": "Nghe từ “quả dứa” rồi vỗ tay mỗi tiếng một cái nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nói thật chậm, mỗi lần mở miệng là một tiếng.",
+      "Đặt tay dưới cằm, nói “quả dứa”: cằm hạ xuống mấy lần?",
+      "“quả dứa” có 2 tiếng: quả — dứa. Vỗ 2 cái rồi bấm Xong."
+    ],
+    "payload": {
+      "parts": [
+        "quả",
+        "dứa"
+      ],
+      "asset": "pineapple"
+    }
+  },
+  {
+    "id": "vi.choi.204",
+    "skillId": "vi.words",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "clap-syllables",
+    "prompt": "Nghe từ “chú gấu bông” rồi vỗ tay mỗi tiếng một cái nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nói thật chậm, mỗi lần mở miệng là một tiếng.",
+      "Đặt tay dưới cằm, nói “chú gấu bông”: cằm hạ xuống mấy lần?",
+      "“chú gấu bông” có 3 tiếng: chú — gấu — bông. Vỗ 3 cái rồi bấm Xong."
+    ],
+    "payload": {
+      "parts": [
+        "chú",
+        "gấu",
+        "bông"
+      ],
+      "asset": "teddy"
+    }
+  },
+  {
+    "id": "vi.choi.205",
+    "skillId": "vi.words",
+    "tier": "choi",
+    "difficulty": 5,
+    "minigame": "clap-syllables",
+    "prompt": "Nghe từ “ông trăng sáng tỏ” rồi vỗ tay mỗi tiếng một cái nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nói thật chậm, mỗi lần mở miệng là một tiếng.",
+      "Đặt tay dưới cằm, nói “ông trăng sáng tỏ”: cằm hạ xuống mấy lần?",
+      "“ông trăng sáng tỏ” có 4 tiếng: ông — trăng — sáng — tỏ. Vỗ 4 cái rồi bấm Xong."
+    ],
+    "payload": {
+      "parts": [
+        "ông",
+        "trăng",
+        "sáng",
+        "tỏ"
+      ],
+      "asset": "moon"
+    }
   }
 ]

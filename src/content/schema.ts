@@ -57,6 +57,7 @@ export const MiniGameTypeSchema = z.enum([
   "grid-copy",
   "punctuate",
   "absorb-lab",
+  "clap-syllables",
 ]);
 
 /** Một nhóm hình lặp lại, vd. 3 quả táo. */

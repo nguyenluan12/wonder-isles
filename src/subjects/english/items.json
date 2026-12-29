@@ -24604,5 +24604,116 @@
       ],
       "lang": "en-US"
     }
+  },
+  {
+    "id": "en.mam.258",
+    "skillId": "en.animals",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "clap-syllables",
+    "prompt": "Nghe “cat” — con mèo — rồi vỗ tay theo từng phần của từ nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nói chậm từ tiếng Anh, mỗi lần mở miệng vỗ một cái.",
+      "“cat” đọc là cat.",
+      "“cat” có 1 phần: cat. Vỗ 1 cái rồi bấm Done."
+    ],
+    "payload": {
+      "parts": [
+        "cat"
+      ],
+      "asset": "cat",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.mam.259",
+    "skillId": "en.animals",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "clap-syllables",
+    "prompt": "Nghe “rabbit” — con thỏ — rồi vỗ tay theo từng phần của từ nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nói chậm từ tiếng Anh, mỗi lần mở miệng vỗ một cái.",
+      "“rabbit” đọc là rab-bit.",
+      "“rabbit” có 2 phần: rab · bit. Vỗ 2 cái rồi bấm Done."
+    ],
+    "payload": {
+      "parts": [
+        "rab",
+        "bit"
+      ],
+      "asset": "rabbit",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.choi.194",
+    "skillId": "en.animals",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "clap-syllables",
+    "prompt": "Nghe “tiger” — con hổ — rồi vỗ tay theo từng phần của từ nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nói chậm từ tiếng Anh, mỗi lần mở miệng vỗ một cái.",
+      "“tiger” đọc là ti-ger.",
+      "“tiger” có 2 phần: ti · ger. Vỗ 2 cái rồi bấm Done."
+    ],
+    "payload": {
+      "parts": [
+        "ti",
+        "ger"
+      ],
+      "asset": "tiger",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.choi.195",
+    "skillId": "en.animals",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "clap-syllables",
+    "prompt": "Nghe “elephant” — con voi — rồi vỗ tay theo từng phần của từ nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nói chậm từ tiếng Anh, mỗi lần mở miệng vỗ một cái.",
+      "“elephant” đọc là el-e-phant.",
+      "“elephant” có 3 phần: el · e · phant. Vỗ 3 cái rồi bấm Done."
+    ],
+    "payload": {
+      "parts": [
+        "el",
+        "e",
+        "phant"
+      ],
+      "asset": "elephant",
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.choi.196",
+    "skillId": "en.animals",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "clap-syllables",
+    "prompt": "Nghe “butterfly” — con bướm — rồi vỗ tay theo từng phần của từ nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Nói chậm từ tiếng Anh, mỗi lần mở miệng vỗ một cái.",
+      "“butterfly” đọc là but-ter-fly.",
+      "“butterfly” có 3 phần: but · ter · fly. Vỗ 3 cái rồi bấm Done."
+    ],
+    "payload": {
+      "parts": [
+        "but",
+        "ter",
+        "fly"
+      ],
+      "asset": "butterfly",
+      "lang": "en-US"
+    }
   }
 ]

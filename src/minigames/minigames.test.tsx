@@ -25,6 +25,7 @@ import { FRAME_MS } from "./ten-frame";
 import { GC_MS } from "./grid-copy";
 import { PUNCT_MS } from "./punctuate";
 import { ABSORB_MS } from "./absorb-lab";
+import { CLAP_MS } from "./clap-syllables";
 import { BODY_PARTS } from "../content/body";
 import { validateItem } from "../content/validate";
 import { getPlugin } from "./registry";
@@ -2282,5 +2283,37 @@ describe("absorb-lab", () => {
   it("lights the right button at hint 3", () => {
     renderPlugin(makeItem("absorb-lab", spoon), 3);
     expect(screen.getByRole("button", { name: /^Không thấm/ })).toHaveAttribute("data-hint", "true");
+  });
+});
+
+describe("clap-syllables", () => {
+  const ball = { parts: ["quả", "bóng", "bay"], asset: "balloon" };
+
+  it("clap once for each tiếng, take one back, then Xong checks the count", () => {
+    vi.useFakeTimers();
+    const { onAnswer } = renderPlugin(makeItem("clap-syllables", ball));
+    expect(screen.getByText("quả bóng bay")).toBeInTheDocument();
+    const clap = screen.getByRole("button", { name: "Vỗ tay" });
+    fireEvent.click(clap);
+    fireEvent.click(clap);
+    expect(screen.getByRole("status")).toHaveTextContent("Đã vỗ 2 lần");
+    fireEvent.click(screen.getByRole("button", { name: "Xong" }));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: false, errorTag: "clap.count" });
+    fireEvent.click(clap);
+    fireEvent.click(clap);
+    fireEvent.click(screen.getByRole("button", { name: "Bớt một tiếng vỗ" }));
+    fireEvent.click(screen.getByRole("button", { name: "Xong" }));
+    act(() => vi.advanceTimersByTime(CLAP_MS));
+    expect(onAnswer).toHaveBeenLastCalledWith({ correct: true });
+  });
+
+  it("splits the word into tiếng at hint 3; English words are written whole and split into syllables", () => {
+    renderPlugin(makeItem("clap-syllables", ball), 3);
+    expect(document.querySelectorAll(".cs-part")).toHaveLength(3);
+    cleanup();
+    renderPlugin(makeItem("clap-syllables", { parts: ["el", "e", "phant"], lang: "en-US" }));
+    expect(screen.getByText("elephant")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Clap" })).toBeInTheDocument();
+    expect(getPlugin("clap-syllables").payloadSchema.safeParse({ parts: [] }).success).toBe(false);
   });
 });

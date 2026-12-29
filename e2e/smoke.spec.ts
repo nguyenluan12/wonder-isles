@@ -91,6 +91,16 @@ async function answerUntil(page: Page, done: () => Promise<boolean>, maxTaps = 8
       await page.waitForTimeout(150);
       continue;
     }
+    const claps = page.locator(".clap-syllables:not([data-done])").first();
+    if (await claps.isVisible().catch(() => false)) {
+      // data-need: số tiếng còn thiếu (âm là vỗ thừa).
+      const need = Number(await claps.getAttribute("data-need"));
+      const btn = claps.locator(need > 0 ? ".cs-drum" : ".cs-less");
+      for (let k = 0; k < Math.abs(need); k++) await btn.click({ timeout: 2000 }).catch(() => {});
+      await claps.locator(".btn-primary").click({ timeout: 2000 }).catch(() => {});
+      await page.waitForTimeout(100);
+      continue;
+    }
     const punct = page.locator(".punctuate:not([data-done])").first();
     if (await punct.isVisible().catch(() => false)) {
       // data-next="i:dấu": chỗ (đếm từ 0) cần sửa và dấu đúng (rỗng = bỏ dấu); trống thì bấm Xong.
@@ -561,6 +571,29 @@ test("a 6-year-old in Hồ Chìm Nổi guesses whether a sponge soaks up water, 
   }
   await soak.click();
   await expect(page.getByRole("status").filter({ hasText: "Miếng bọt biển thấm nước" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Khám phá xong!" })).toBeVisible();
+});
+
+test("a 5-year-old in Phố Từ Ngữ hears a word, then claps once for each tiếng of “quả bóng bay”", async ({ page }) => {
+  await restoreChild(page, "Bin", 5, ["lang-chu-cai"]);
+  await page.getByRole("button", { name: /Đảo Chữ Việt/ }).click();
+  await page.getByRole("button", { name: /Phố Từ Ngữ/ }).click();
+  await listenToStory(page, "Phố Từ Ngữ");
+  await page.getByRole("button", { name: "Khám phá" }).click();
+  const next = page.getByRole("button", { name: /^Tiếp ▶/ });
+  await expect(next).toBeVisible();
+  const clap = page.getByRole("button", { name: "Vỗ tay" });
+  for (let i = 0; i < 10 && !(await clap.isVisible()); i++) {
+    await answerUntil(page, async () => (await clap.isVisible()) || (await next.isVisible()));
+    while (await next.isVisible()) await next.click();
+  }
+  await clap.click();
+  await clap.click();
+  await page.getByRole("button", { name: "Xong" }).click();
+  await expect(clap).toBeEnabled();
+  await clap.click();
+  await expect(page.getByRole("status").filter({ hasText: "Đã vỗ 3 lần" })).toBeVisible();
+  await page.getByRole("button", { name: "Xong" }).click();
   await expect(page.getByRole("heading", { name: "Khám phá xong!" })).toBeVisible();
 });
 

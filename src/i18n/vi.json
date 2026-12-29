@@ -393,7 +393,16 @@
     "absorbYes": "Thấm nước",
     "absorbNo": "Không thấm",
     "absorbResultYes": "{{name}} thấm nước: nước ngấm vào bên trong.",
-    "absorbResultNo": "{{name}} không thấm nước: giọt nước đọng lại bên ngoài."
+    "absorbResultNo": "{{name}} không thấm nước: giọt nước đọng lại bên ngoài.",
+    "clapDrum": "Vỗ tay",
+    "clapLess": "Bớt một tiếng vỗ",
+    "clapCount": "Đã vỗ {{n}} lần",
+    "clapListen": "Nghe lại",
+    "clapDrumEn": "Clap",
+    "clapLessEn": "Take one clap back",
+    "clapCountEn": "{{n}} claps",
+    "clapCountEnOne": "1 clap",
+    "clapListenEn": "Listen again"
   },
   "placement": {
     "title": "Kiểm tra hành trang!",

@@ -64,6 +64,10 @@ export function DevGallery() {
         <BuildDemo seed={2} hintLevel={0} />
         <BuildDemo seed={7} hintLevel={3} />
       </section>
+      <section className="dev-cs">
+        <h2>Vỗ tay theo tiếng</h2>
+        <ClapDemo />
+      </section>
       <section className="dev-ab">
         <h2>Thí nghiệm thấm nước</h2>
         <AbsorbDemo absorbs />
@@ -326,6 +330,12 @@ function BuildDemo({ seed, hintLevel }: { seed: number; hintLevel: 0 | 3 }) {
   const { Component } = getPlugin("shape-build");
   const item = shapeBuildItem("math.shapes", "choi", 5, mulberry32(seed));
   return <Component item={item} tier="choi" hintLevel={hintLevel} onAnswer={() => undefined} />;
+}
+
+function ClapDemo() {
+  const { Component } = getPlugin("clap-syllables");
+  const item = { id: "dev.cs", skillId: "vi.words", tier: "mam", difficulty: 2, minigame: "clap-syllables", prompt: "?", hints: ["", "", ""], payload: { parts: ["quả", "bóng", "bay"], asset: "balloon" } };
+  return <Component item={item as never} tier="mam" hintLevel={0} onAnswer={() => undefined} />;
 }
 
 function AbsorbDemo({ absorbs }: { absorbs?: boolean }) {
