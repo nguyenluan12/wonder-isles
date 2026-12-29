@@ -21833,5 +21833,162 @@
         }
       ]
     }
+  },
+  {
+    "id": "en.choi.173",
+    "skillId": "en.reading",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "order-sequence",
+    "prompt": "Đọc truyện tiếng Anh rồi xếp các câu theo đúng thứ tự (chạm vào câu để nghe):",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Buổi sáng, việc đầu tiên là thức dậy.",
+      "wake up = thức dậy, eat breakfast = ăn sáng, go to school = đi học.",
+      "I wake up. → I eat breakfast. → I go to school."
+    ],
+    "payload": {
+      "tokens": [
+        "I wake up.",
+        "I eat breakfast.",
+        "I go to school."
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.choi.174",
+    "skillId": "en.reading",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Xếp các câu thành câu chuyện về chú chó Max:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đầu tiên giới thiệu chú chó.",
+      "Max thấy quả bóng rồi mới chạy theo nó.",
+      "This is Max. → Max sees a ball. → Max runs to the ball."
+    ],
+    "payload": {
+      "tokens": [
+        "This is Max.",
+        "Max sees a ball.",
+        "Max runs to the ball."
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.choi.175",
+    "skillId": "en.reading",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Xếp các câu theo thứ tự: bạn nhỏ làm bánh.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Làm bánh: lấy bột, trộn, rồi nướng.",
+      "mix = trộn, bake = nướng.",
+      "I get the flour. → I mix it. → I bake the cake."
+    ],
+    "payload": {
+      "tokens": [
+        "I get the flour.",
+        "I mix it.",
+        "I bake the cake."
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.choi.176",
+    "skillId": "en.reading",
+    "tier": "choi",
+    "difficulty": 4,
+    "minigame": "order-sequence",
+    "prompt": "Đọc và sắp xếp: hạt giống lớn lên thế nào?",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đầu tiên phải trồng hạt.",
+      "water = tưới nước, grows = lớn lên.",
+      "I plant a seed. → I water it. → It grows into a flower."
+    ],
+    "payload": {
+      "tokens": [
+        "I plant a seed.",
+        "I water it.",
+        "It grows into a flower."
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.tan.220",
+    "skillId": "en.reading",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp các câu thành câu chuyện ngày mưa:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Truyện bắt đầu khi trời mưa.",
+      "Mưa tạnh thì cầu vồng mới hiện ra.",
+      "It is raining. → I stay at home and read. → The rain stops. → I see a rainbow."
+    ],
+    "payload": {
+      "tokens": [
+        "It is raining.",
+        "I stay at home and read.",
+        "The rain stops.",
+        "I see a rainbow."
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.tan.221",
+    "skillId": "en.reading",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp các câu thành câu chuyện ở bãi biển:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đầu tiên cả nhà đi tới bãi biển.",
+      "Xây lâu đài cát xong thì sóng tới làm đổ.",
+      "We go to the beach. → We build a sandcastle. → A big wave comes. → The sandcastle falls down."
+    ],
+    "payload": {
+      "tokens": [
+        "We go to the beach.",
+        "We build a sandcastle.",
+        "A big wave comes.",
+        "The sandcastle falls down."
+      ],
+      "lang": "en-US"
+    }
+  },
+  {
+    "id": "en.tan.222",
+    "skillId": "en.reading",
+    "tier": "tan",
+    "difficulty": 5,
+    "minigame": "order-sequence",
+    "prompt": "Sắp xếp các câu thành câu chuyện về chú chim nhỏ:",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Chim nhỏ bị ngã trước, rồi mới được giúp.",
+      "Khi đã khỏe, chim mới bay đi.",
+      "A little bird falls from its nest. → Tom picks it up gently. → He puts it back in the nest. → Later, the bird flies away."
+    ],
+    "payload": {
+      "tokens": [
+        "A little bird falls from its nest.",
+        "Tom picks it up gently.",
+        "He puts it back in the nest.",
+        "Later, the bird flies away."
+      ],
+      "lang": "en-US"
+    }
   }
 ]

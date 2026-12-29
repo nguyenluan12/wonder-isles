@@ -21035,5 +21035,367 @@
         }
       ]
     }
+  },
+  {
+    "id": "vi.mam.157",
+    "skillId": "vi.reading",
+    "tier": "mam",
+    "difficulty": 1,
+    "minigame": "pick-all",
+    "prompt": "Nghe kể chuyện: Bé Na đi chợ với mẹ. Na mua táo, chuối và cá. Chạm vào TẤT CẢ thứ Na mua, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Na mua ba thứ.",
+      "“Na mua táo, chuối và cá.”"
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "asset": "apple",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "asset": "banana",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "asset": "candy",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "asset": "fish",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "asset": "cake",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.mam.158",
+    "skillId": "vi.reading",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "pick-all",
+    "prompt": "Nghe kể chuyện: Trời mưa. Bé Bin mặc áo, quàng khăn và cầm ô đi học. Chạm vào TẤT CẢ thứ Bin mang theo, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Bin mang ba thứ khi trời mưa.",
+      "“Bin mặc áo, quàng khăn và cầm ô.”"
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "asset": "shirt",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "asset": "kite",
+          "ok": false
+        },
+        {
+          "id": "c2",
+          "asset": "scarf",
+          "ok": true
+        },
+        {
+          "id": "c3",
+          "asset": "umbrella",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "asset": "ball",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.mam.159",
+    "skillId": "vi.reading",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "pick-all",
+    "prompt": "Nghe kể chuyện: Ở trang trại của ông có con gà, con vịt và con bò. Chạm vào TẤT CẢ con vật ở trang trại của ông, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Trang trại có ba con vật.",
+      "“Có con gà, con vịt và con bò.”"
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "asset": "chicken",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "asset": "rabbit",
+          "ok": false
+        },
+        {
+          "id": "c2",
+          "asset": "duck",
+          "ok": true
+        },
+        {
+          "id": "c3",
+          "asset": "cow",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "asset": "cat",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.mam.160",
+    "skillId": "vi.reading",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "pick-all",
+    "prompt": "Nghe kể chuyện: Sáng nay Mèo Mun uống sữa và ăn bánh mì. Mun không ăn kẹo. Chạm vào TẤT CẢ thứ Mun đã ăn uống, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Mun KHÔNG ăn kẹo đâu nhé.",
+      "“Mun uống sữa và ăn bánh mì.”"
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "asset": "milk",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "asset": "bread",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "asset": "candy",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "asset": "carrot",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.mam.161",
+    "skillId": "vi.reading",
+    "tier": "mam",
+    "difficulty": 2,
+    "minigame": "order-sequence",
+    "prompt": "Nghe kể chuyện rồi xếp lại cho đúng: Gà mái đẻ trứng. Trứng nứt ra. Gà con chui ra kêu chiếp chiếp. (Chạm vào câu để nghe.)",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Đầu tiên gà mái đẻ trứng.",
+      "Đẻ trứng → trứng nứt → gà con chui ra"
+    ],
+    "payload": {
+      "tokens": [
+        "Gà mái đẻ trứng",
+        "Trứng nứt ra",
+        "Gà con chui ra"
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "vi.mam.162",
+    "skillId": "vi.reading",
+    "tier": "mam",
+    "difficulty": 3,
+    "minigame": "order-sequence",
+    "prompt": "Nghe kể chuyện rồi xếp lại cho đúng: Bé gieo hạt. Bé tưới nước mỗi ngày. Cây mọc lên và nở hoa. (Chạm vào câu để nghe.)",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Bấm loa để nghe lại câu chuyện nhé!",
+      "Phải có hạt trước thì mới có cây.",
+      "Gieo hạt → tưới nước → cây nở hoa"
+    ],
+    "payload": {
+      "tokens": [
+        "Bé gieo hạt",
+        "Bé tưới nước mỗi ngày",
+        "Cây mọc lên và nở hoa"
+      ],
+      "lang": "vi-VN"
+    }
+  },
+  {
+    "id": "vi.choi.187",
+    "skillId": "vi.reading",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "pick-all",
+    "prompt": "Đọc truyện: “Chủ nhật, cả nhà Lan đi biển. Lan mang theo mũ, kính râm và quả bóng. Bố mang theo cái ô to.” Chọn TẤT CẢ đồ Lan mang theo, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc lại câu nói về Lan.",
+      "Cái ô là của bố, không phải của Lan.",
+      "“Lan mang theo mũ, kính râm và quả bóng.”"
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "asset": "hat",
+          "text": "Mũ",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "Kính râm",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "asset": "ball",
+          "text": "Quả bóng",
+          "ok": true
+        },
+        {
+          "id": "c3",
+          "asset": "umbrella",
+          "text": "Cái ô",
+          "ok": false
+        },
+        {
+          "id": "c4",
+          "asset": "book",
+          "text": "Quyển sách",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.choi.188",
+    "skillId": "vi.reading",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "pick-all",
+    "prompt": "Đọc truyện: “Thỏ Trắng rủ bạn đi dã ngoại. Gấu mang bánh, Sóc mang hạt dẻ, Thỏ mang cà rốt. Nhím bị ốm nên ở nhà.” Chọn TẤT CẢ bạn đã đi dã ngoại, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc từng câu và đếm xem ai mang đồ đi.",
+      "Nhím ở nhà vì bị ốm.",
+      "Gấu, Sóc và Thỏ đi dã ngoại."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "text": "Gấu",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "Sóc",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "text": "Thỏ Trắng",
+          "ok": true
+        },
+        {
+          "id": "c3",
+          "text": "Nhím",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.tan.174",
+    "skillId": "vi.reading",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "pick-all",
+    "prompt": "Đọc đoạn văn: “Cây bàng trước sân trường rất to. Mùa hè, tán lá xanh che mát cho chúng em. Mùa đông, lá bàng chuyển đỏ rồi rụng.” Chọn TẤT CẢ ý đúng với đoạn văn, rồi bấm Xong.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đọc kỹ từng câu, so với từng thẻ.",
+      "Lá bàng đỏ vào mùa đông, không phải mùa hè.",
+      "Đúng: cây ở sân trường; mùa hè che mát; mùa đông lá đỏ rồi rụng."
+    ],
+    "payload": {
+      "cards": [
+        {
+          "id": "c0",
+          "text": "Cây bàng ở trước sân trường",
+          "ok": true
+        },
+        {
+          "id": "c1",
+          "text": "Mùa hè cây bàng che mát",
+          "ok": true
+        },
+        {
+          "id": "c2",
+          "text": "Mùa hè lá bàng màu đỏ",
+          "ok": false
+        },
+        {
+          "id": "c3",
+          "text": "Mùa đông lá bàng rụng",
+          "ok": true
+        },
+        {
+          "id": "c4",
+          "text": "Cây bàng rất nhỏ",
+          "ok": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "vi.tan.175",
+    "skillId": "vi.reading",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "order-sequence",
+    "prompt": "Đọc truyện rồi sắp xếp diễn biến: Rùa và Thỏ thi chạy. Thỏ chạy nhanh, rồi nằm ngủ dưới gốc cây. Rùa cứ chậm rãi bò mãi. Rùa về đích trước.",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Truyện bắt đầu bằng cuộc thi.",
+      "Thỏ ngủ quên trước khi Rùa về đích.",
+      "Thi chạy → Thỏ ngủ quên → Rùa bò mãi → Rùa về đích trước"
+    ],
+    "payload": {
+      "tokens": [
+        "Rùa và Thỏ thi chạy",
+        "Thỏ nằm ngủ dưới gốc cây",
+        "Rùa chậm rãi bò mãi",
+        "Rùa về đích trước"
+      ],
+      "lang": "vi-VN"
+    }
   }
 ]
