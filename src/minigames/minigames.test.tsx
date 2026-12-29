@@ -2008,6 +2008,14 @@ describe("code-path", () => {
     expect(screen.getByRole("button", { name: "Xóa bước cuối" })).toHaveAttribute("data-hint", "true");
   });
 
+  it("can walk a child to school around the trees", () => {
+    renderPlugin(makeItem("code-path", { ...map, hero: "girl", goalAsset: "school", wallAsset: "tree" }));
+    expect(screen.getAllByRole("img", { name: "cây xanh" })).toHaveLength(2);
+    expect(document.querySelectorAll('.cp-cell[data-stone] [data-asset="tree"]')).toHaveLength(2);
+    expect(document.querySelector('.cp-hero [data-asset="girl"]')).not.toBeNull();
+    expect(screen.getByRole("img", { name: "trường học" })).toBeInTheDocument();
+  });
+
   it("speaks English on the English island", () => {
     renderPlugin(makeItem("code-path", { ...map, lang: "en-US" }));
     fireEvent.click(screen.getByRole("button", { name: "Add a step: up" }));

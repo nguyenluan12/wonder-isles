@@ -25124,5 +25124,233 @@
         null
       ]
     }
+  },
+  {
+    "id": "life.choi.420",
+    "skillId": "life.community",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "code-path",
+    "prompt": "Chỉ đường cho bạn nhỏ tới trường: xếp các mũi tên rồi bấm Chạy — đi vòng qua hàng cây nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đặt ngón tay lên bạn nhỏ, đi thử từng ô rồi mới xếp mũi tên.",
+      "Đường ngắn nhất cần 5 bước.",
+      "Chạm vào nút đang sáng nhé!"
+    ],
+    "payload": {
+      "cols": 4,
+      "rows": 3,
+      "start": [
+        2,
+        0
+      ],
+      "goal": [
+        0,
+        3
+      ],
+      "walls": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "maxSteps": 7,
+      "hero": "girl",
+      "goalAsset": "school",
+      "wallAsset": "tree"
+    }
+  },
+  {
+    "id": "life.choi.421",
+    "skillId": "life.community",
+    "tier": "choi",
+    "difficulty": 2,
+    "minigame": "code-path",
+    "prompt": "Chỉ đường cho bạn nhỏ tới chợ: xếp các mũi tên rồi bấm Chạy — đi vòng qua hàng cây nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đặt ngón tay lên bạn nhỏ, đi thử từng ô rồi mới xếp mũi tên.",
+      "Đường ngắn nhất cần 5 bước.",
+      "Chạm vào nút đang sáng nhé!"
+    ],
+    "payload": {
+      "cols": 4,
+      "rows": 3,
+      "start": [
+        0,
+        0
+      ],
+      "goal": [
+        2,
+        3
+      ],
+      "walls": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "maxSteps": 7,
+      "hero": "boy",
+      "goalAsset": "place-market",
+      "wallAsset": "tree"
+    }
+  },
+  {
+    "id": "life.choi.422",
+    "skillId": "life.community",
+    "tier": "choi",
+    "difficulty": 3,
+    "minigame": "code-path",
+    "prompt": "Chỉ đường cho bạn nhỏ tới công viên: xếp các mũi tên rồi bấm Chạy — đi vòng qua hàng cây nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đặt ngón tay lên bạn nhỏ, đi thử từng ô rồi mới xếp mũi tên.",
+      "Đường ngắn nhất cần 5 bước.",
+      "Chạm vào nút đang sáng nhé!"
+    ],
+    "payload": {
+      "cols": 4,
+      "rows": 4,
+      "start": [
+        3,
+        0
+      ],
+      "goal": [
+        0,
+        2
+      ],
+      "walls": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "maxSteps": 7,
+      "hero": "girl",
+      "goalAsset": "place-park",
+      "wallAsset": "tree"
+    }
+  },
+  {
+    "id": "life.tan.412",
+    "skillId": "life.community",
+    "tier": "tan",
+    "difficulty": 3,
+    "minigame": "code-path",
+    "prompt": "Chỉ đường cho bạn nhỏ tới trường: xếp các mũi tên rồi bấm Chạy — đi vòng qua hàng cây nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đặt ngón tay lên bạn nhỏ, đi thử từng ô rồi mới xếp mũi tên.",
+      "Đường ngắn nhất cần 7 bước.",
+      "Chạm vào nút đang sáng nhé!"
+    ],
+    "payload": {
+      "cols": 5,
+      "rows": 4,
+      "start": [
+        3,
+        0
+      ],
+      "goal": [
+        0,
+        4
+      ],
+      "walls": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "maxSteps": 9,
+      "hero": "boy",
+      "goalAsset": "school",
+      "wallAsset": "tree"
+    }
+  },
+  {
+    "id": "life.tan.413",
+    "skillId": "life.community",
+    "tier": "tan",
+    "difficulty": 4,
+    "minigame": "code-path",
+    "prompt": "Chỉ đường cho bạn nhỏ tới chùa: xếp các mũi tên rồi bấm Chạy — đi vòng qua hàng cây nhé!",
+    "promptLang": "vi-VN",
+    "hints": [
+      "Đặt ngón tay lên bạn nhỏ, đi thử từng ô rồi mới xếp mũi tên.",
+      "Đường ngắn nhất cần 8 bước.",
+      "Chạm vào nút đang sáng nhé!"
+    ],
+    "payload": {
+      "cols": 5,
+      "rows": 5,
+      "start": [
+        4,
+        2
+      ],
+      "goal": [
+        0,
+        2
+      ],
+      "walls": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "maxSteps": 10,
+      "hero": "girl",
+      "goalAsset": "place-pagoda",
+      "wallAsset": "tree"
+    }
   }
 ]

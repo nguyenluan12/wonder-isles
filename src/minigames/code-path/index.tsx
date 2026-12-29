@@ -4,6 +4,7 @@ import { DIRS, nextMove, runProgram, type Cell, type Dir } from "../../content/c
 import { CodePathPayloadSchema } from "../../content/payloads";
 import type { CodePathPayload } from "../../content/types";
 import { playSfx } from "../../platform/sfx";
+import { assetDef } from "../../assets/theme";
 import { Asset } from "../../shell/components/Asset";
 import type { MiniGamePlugin, MiniGameProps } from "../types";
 
@@ -22,7 +23,7 @@ const ARROW: Record<Dir, string> = { u: "↑", r: "→", d: "↓", l: "←" };
 function CodePath({ item, hintLevel, onAnswer }: MiniGameProps<CodePathPayload>) {
   const { t } = useTranslation();
   const p = item.payload;
-  const { cols, rows, goal, walls, maxSteps, hero = "rabbit", goalAsset = "carrot", lang } = p;
+  const { cols, rows, goal, walls, maxSteps, hero = "rabbit", goalAsset = "carrot", wallAsset = "stone", lang } = p;
   const en = lang === "en-US" ? "En" : "";
   const [program, setProgram] = useState<Dir[]>([]);
   const [at, setAt] = useState<Cell>(p.start);
@@ -82,7 +83,7 @@ function CodePath({ item, hintLevel, onAnswer }: MiniGameProps<CodePathPayload>)
           const c = k % cols;
           const stone = walls.some((w) => isAt(w, r, c));
           const here = isAt(at, r, c);
-          const label = here ? t(`minigame.codeHero${en}`) : isAt(goal, r, c) ? t(`minigame.codeGoal${en}`) : stone ? t(`minigame.codeStone${en}`) : undefined;
+          const label = here ? (hero === "rabbit" ? t(`minigame.codeHero${en}`) : assetDef(hero).label) : isAt(goal, r, c) ? (goalAsset === "carrot" ? t(`minigame.codeGoal${en}`) : assetDef(goalAsset).label) : stone ? (wallAsset === "stone" ? t(`minigame.codeStone${en}`) : assetDef(wallAsset).label) : undefined;
           return (
             <span
               key={k}
@@ -91,7 +92,7 @@ function CodePath({ item, hintLevel, onAnswer }: MiniGameProps<CodePathPayload>)
               data-bump={bump && isAt(bump, r, c) ? "true" : undefined}
               {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true })}
             >
-              {stone && <Asset k="stone" size="md" decorative />}
+              {stone && <Asset k={wallAsset} size="md" decorative />}
               {!stone && isAt(goal, r, c) && !here && <Asset k={goalAsset} size="md" decorative />}
               {here && (
                 <span className="cp-hero">

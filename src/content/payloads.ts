@@ -199,6 +199,8 @@ export const CodePathPayloadSchema = z
     /** Hình nhân vật và đích (mặc định thỏ và cà rốt). */
     hero: z.string().min(1).optional(),
     goalAsset: z.string().min(1).optional(),
+    /** Hình vật cản (mặc định tảng đá) — vd. hàng cây khi đi tới trường. */
+    wallAsset: z.string().min(1).optional(),
     /** "en-US": chữ trên màn bằng tiếng Anh ("Run", "Add a step: up") — đảo Ngôn Từ. */
     lang: SpeechLangSchema.optional(),
   })
